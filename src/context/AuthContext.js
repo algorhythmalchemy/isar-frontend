@@ -1,8 +1,12 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import keycloak from '@/utils/keycloak'; // Singleton Keycloak instance
-import { clearTokenCookie, persistTokenInCookie, setTokenGetter } from '@/utils/authTokenManager'; // Token getter registration
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import keycloak from "@/utils/keycloak"; // Singleton Keycloak instance
+import {
+  clearTokenCookie,
+  persistTokenInCookie,
+  setTokenGetter,
+} from "@/utils/authTokenManager"; // Token getter registration
 
 const AuthContext = createContext();
 
@@ -24,15 +28,15 @@ export const AuthProvider = ({ children }) => {
 
   // ✅ Silent SSO check once
   useEffect(() => {
-    if (typeof window === 'undefined' || initialized.current) return;
+    if (typeof window === "undefined" || initialized.current) return;
     initialized.current = true;
 
     const checkSession = async () => {
       try {
         const auth = await keycloak.init({
-          onLoad: 'check-sso',
+          onLoad: "login-required",
           silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
-          pkceMethod: 'S256',
+          pkceMethod: "S256",
           enableLogging: true,
         });
 
@@ -46,7 +50,8 @@ export const AuthProvider = ({ children }) => {
 
           const token = keycloak.tokenParsed || {};
           const realmRoles = token?.realm_access?.roles || [];
-          const clientRoles = token?.resource_access?.[keycloak.clientId]?.roles || [];
+          const clientRoles =
+            token?.resource_access?.[keycloak.clientId]?.roles || [];
 
           // setRoles([...realmRoles, ...clientRoles]);
           setRoles([...clientRoles]);
@@ -64,7 +69,7 @@ export const AuthProvider = ({ children }) => {
           });
         }
       } catch (error) {
-        console.warn('Silent SSO check failed:', error);
+        console.warn("Silent SSO check failed:", error);
         setAuthenticated(false);
       } finally {
         setLoading(false);
@@ -82,6 +87,8 @@ export const AuthProvider = ({ children }) => {
   // 🚪 Logout
   const logout = () => {
     clearTokenCookie();
+
+    // keycloak.logout({ redirectUri: "https://naacweb-dcstaging.hyderabad.cdac.in" });
     keycloak.logout({ redirectUri: window.location.origin });
   };
 
@@ -89,22 +96,19 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (!authenticated) return;
 
-    const interval = setInterval(
-      () => {
-        keycloak
-          .updateToken(70)
-          .then((refreshed) => {
-            if (refreshed) {
-              console.log('Token refreshed');
-            }
-          })
-          .catch(() => {
-            console.warn('Token refresh failed, logging out...');
-            logout();
-          });
-      },
-      5 * 60 * 1000,
-    ); // 5 minutes
+    const interval = setInterval(() => {
+      keycloak
+        .updateToken(70)
+        .then((refreshed) => {
+          if (refreshed) {
+            console.log("Token refreshed");
+          }
+        })
+        .catch(() => {
+          console.warn("Token refresh failed, logging out...");
+          logout();
+        });
+    }, 5 * 60 * 1000); // 5 minutes
 
     return () => clearInterval(interval);
   }, [authenticated]);

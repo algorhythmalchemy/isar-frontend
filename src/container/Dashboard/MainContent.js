@@ -6,64 +6,63 @@ import ClarificationTableView from "./ClarificationTable";
 import DashboardView from "../DashboardView";
 import UniversityPreview from "../Registrations/UniversityPreview";
 import CollegePreview from "../RegistrationsCollege/CollegePreview";
-import { useAuth } from "@/context/AuthContext";
-import { getInstituteDetails } from "@/lib/axiosApiServices";
+import { useInstituteDetails } from "@/context/InstituteDetailsContext";
+// import { useAuth } from "@/context/AuthContext";
+// import { getInstituteDetails } from "@/lib/axiosApiServices";
 
-// REMOVED: No longer need a static boolean or steps array.
-// const useGeneralDetailsLabel = false; 
-// const previewSteps = [...];
 
 const MainContent = ({ activeView, clarificationData }) => {
-  const { userInfo } = useAuth();
-  const userRegId = userInfo?.family_name;
+    const { previewData, loading, error } = useInstituteDetails();
+  // const { userInfo } = useAuth();
+  // const userRegId = userInfo?.family_name;
 
-  const [previewData, setPreviewData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // const [previewData, setPreviewData] = useState(null);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(null);
 
-  useEffect(() => {
-    // AbortController is good practice for cleanup
-    const controller = new AbortController();
+  // useEffect(() => {
+  //   const controller = new AbortController();
 
-    const fetchInstituteData = async () => {
-      if (!userRegId) {
-        setLoading(false);
-        setError("User Registration ID not found.");
-        return;
-      }
+  //   const fetchInstituteData = async () => {
+  //     if (!userRegId) {
+  //       setLoading(false);
+  //       setError("User Registration ID not found.");
+  //       return;
+  //     }
 
-      setLoading(true);
-      setError(null);
-      setPreviewData(null); // Clear old data on new fetch
+  //     setLoading(true);
+  //     setError(null);
+  //     setPreviewData(null);
 
-      try {
-        const data = await getInstituteDetails(userRegId, { signal: controller.signal });
-        if (data) {
-          setPreviewData(data);
-        } else {
-          setError("No details found for this institute.");
-        }
-      } catch (err) {
-        if (err.name !== 'CanceledError') {
-          console.error("Error fetching institute details:", err);
-          setError("Failed to fetch institute details. Please try again later.");
-        }
-      } finally {
-        // Check if the effect is still active before setting state
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    };
+  //     try {
+  //       const data = await getInstituteDetails(userRegId, { signal: controller.signal });
+  //       if (data) {
+  //         setPreviewData(data);
+  //       } else {
+  //         setError("No details found for this institute.");
+  //       }
+  //     } catch (err) {
+  //       if (err.name !== 'CanceledError') {
+  //         console.error("Error fetching institute details:", err);
+  //         setError("Failed to fetch institute details. Please try again later.");
+  //       }
+  //     } finally {
+  //       if (!controller.signal.aborted) {
+  //         setLoading(false);
+  //       }
+  //     }
+  //   };
 
-    fetchInstituteData();
+  //   fetchInstituteData();
 
-    return () => {
-      controller.abort();
-    };
-  }, [userRegId]);
+  //   return () => {
+  //     controller.abort();
+  //   };
+  // }, [userRegId]);
 
-  const handleEdit = (stepIndex, steps) => { // Pass steps to handleEdit
+
+
+  const handleEdit = (stepIndex, steps) => {
     alert(`Edit button clicked for step: ${steps[stepIndex]}`);
   };
 

@@ -33,9 +33,10 @@ import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import Dashboard from "@/container/Dashboard";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle"; // <-- Icon for Profile
-import LogoutIcon from "@mui/icons-material/Logout"; // <-- Icon for Logout
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
+import { useInstituteDetails } from "@/context/InstituteDetailsContext";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -65,7 +66,12 @@ const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
-console.log("userInfo",userInfo);
+  console.log("userInfo", userInfo);
+   const { previewData, error } = useInstituteDetails();
+   console.log("previewData=====",previewData,"\n","errrorororororo====",error);
+   console.log("previewData.basicDetails.nameOfInstitute",previewData?.basicDetails?.nameOfInstitute);
+   
+   
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -169,10 +175,10 @@ console.log("userInfo",userInfo);
         {userInfo && (
           <Box sx={{ minWidth: 400 }}>
             <Typography variant="h6" component="div" gutterBottom>
-              {userInfo.given_name}
+              {previewData?.basicDetails?.nameOfInstitute}
             </Typography>
             <DialogContentText>
-              <strong>Email:</strong> {userInfo.email}
+              <strong>Email:</strong> {previewData?.basicDetails?.institutionEmailId}
             </DialogContentText>
           </Box>
         )}
@@ -300,7 +306,7 @@ console.log("userInfo",userInfo);
                       fontWeight: "bold",
                     }}
                   >
-                    {userInfo?.given_name}
+                    {previewData?.basicDetails.nameOfInstitute}
                   </Button>
                 </>
               ) : (
