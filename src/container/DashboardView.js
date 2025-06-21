@@ -1,0 +1,320 @@
+import React from "react";
+import {
+  Typography,
+  Box,
+  Grid,
+  Paper,
+  IconButton,
+  LinearProgress,
+  Button,
+  Card,
+  CardContent,
+} from "@mui/material";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Square as SquareIcon,
+} from "@mui/icons-material";
+import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+
+const StatusCard = ({ title, status, date, progress }) => {
+  const isPending = status === "Pending";
+
+  return (
+    <Grid item xs={12} sm={6} md={4}>
+      <Paper
+        variant="outlined"
+        sx={{
+          p: 4,
+          borderRadius: 2,
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          backgroundColor: "#F8F9FA",
+          borderColor: "#E9ECEF",
+        }}
+      >
+        <Typography variant="body1" color="text.secondary" mb={2}>
+          {title}
+        </Typography>
+        {isPending ? (
+          <Box
+            sx={{
+              backgroundColor: "#FFF9E6",
+              p: 1,
+              borderRadius: 2,
+            }}
+          >
+            <Typography variant="caption" color="text.secondary">
+              Extended profile
+            </Typography>
+            <Typography variant="body1" fontWeight="bold" color="#E69B00">
+              {status}
+            </Typography>
+          </Box>
+        ) : (
+          <Box
+            sx={{
+              backgroundColor: "#E6F4EA",
+              color: "#00692B",
+              fontWeight: "bold",
+              borderRadius: "16px",
+              px: 2,
+              py: 0.5,
+              display: "inline-block",
+              alignSelf: "flex-start",
+            }}
+          >
+            {status}
+          </Box>
+        )}
+        <Box sx={{ flexGrow: 1 }} />
+        {progress !== undefined && (
+          <LinearProgress
+            variant="determinate"
+            value={progress}
+            sx={{
+              height: 6,
+              borderRadius: 5,
+              my: 2,
+              backgroundColor: "#E9ECEF",
+              "& .MuiLinearProgress-bar": {
+                backgroundColor: "#ff9800",
+              },
+            }}
+          />
+        )}
+        {date && (
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            fontWeight={600}
+            mt={isPending ? 0 : 2}
+          >
+            {date}
+          </Typography>
+        )}
+      </Paper>
+    </Grid>
+  );
+};
+
+// --- Main Dashboard Component ---
+const DashboardView = () => {
+  // Try changing this to just one object to see that the layout no longer breaks!
+  const cardData = [
+    { title: "Registration", status: "Submitted", date: "09 June 2025" },
+    { title: "Manage ISAR", status: "Pending", progress: 50 },
+    // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
+    // { title: "Manage Assessment", status: "Pending", progress: 40 },
+    // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },
+    // { title: "Manage AQAR", status: "Submitted", date: "09 June 2025" },
+  ];
+
+  const supportChartData = [
+    { name: "Issues Open", value: 70 },
+    { name: "Issues Closed", value: 30 },
+  ];
+  const CHART_COLORS = ["#1E40AF", "#60A5FA"];
+
+  return (
+    <Box
+      sx={{
+        p: { xs: 2, md: 3 },
+        backgroundColor: "#F9FAFB",
+        minHeight: "100vh",
+      }}
+    >
+      <Typography variant="h4" fontWeight="bold" gutterBottom>
+        Dashboard
+      </Typography>
+
+      <Grid container spacing={3} justifyContent={"space-around"} >
+        {/* Left Side: Accreditation Status Grid */}
+        <Grid item xs={12} lg={6} sx={{ p: 2 }}>
+          {/* THIS IS THE CORRECTED PART */}
+          <Box
+            display="flex"
+            alignItems="center" // Align items vertically
+            mb={2}
+            gap={2} // Add a gap for safety on small screens
+          >
+            <Typography
+              variant="h6"
+              fontWeight={500}
+              sx={{ whiteSpace: "nowrap" }}
+            >
+              Accreditation Status: Current Application Status
+            </Typography>
+
+            {/* This spacer box grows to push the buttons to the right */}
+            <Box sx={{ flexGrow: 1 }} />
+
+            <Box sx={{ display: "flex" }}>
+              <IconButton
+                size="small"
+                sx={{
+                  backgroundColor: "#1E40AF",
+                  color: "white",
+                  mr: 1,
+                  "&:hover": { backgroundColor: "#1D3A93" },
+                }}
+              >
+                <ChevronLeft />
+              </IconButton>
+              <IconButton
+                size="small"
+                sx={{
+                  backgroundColor: "#1E40AF",
+                  color: "white",
+                  "&:hover": { backgroundColor: "#1D3A93" },
+                }}
+              >
+                <ChevronRight />
+              </IconButton>
+            </Box>
+          </Box>
+          {/* END OF CORRECTION */}
+
+          <Grid container spacing={2}>
+            {cardData.map((card, index) => (
+              <StatusCard
+                key={index}
+                title={card.title}
+                status={card.status}
+                date={card.date}
+                progress={card.progress}
+              />
+            ))}
+          </Grid>
+        </Grid>
+
+        {/* Right Side: Details Panels */}
+        <Grid item xs={12} lg={6}>
+          <Box display="flex" flexDirection="column" gap={3}>
+            {/* Institution Details Card */}
+            <Card
+              variant="outlined"
+              sx={{ p: 2.5, borderRadius: 2, borderColor: "#E9ECEF" }}
+            >
+              <CardContent sx={{ p: 0 }}>
+                <Typography variant="h6" fontWeight="600" mb={2}>
+                  Institution Details
+                </Typography>
+
+                <Box
+                  sx={{
+                    backgroundColor: "#E9ECEF",
+                    p: 1.5,
+                    borderRadius: 1,
+                    textAlign: "center",
+                    mb: 2.5,
+                  }}
+                >
+                  <Typography
+                    variant="body2"
+                    fontWeight="500"
+                    color="text.secondary"
+                  >
+                    TRACK ID: KLCOGN13779
+                  </Typography>
+                </Box>
+
+                <Box display="flex" flexDirection="column" gap={2}>
+                  {[
+                    { label: "Institution Type", value: "College" },
+                    { label: "Current Cycle", value: "3" },
+                    { label: "Previous Cycle", value: "2" },
+                    { label: "Previous Grade", value: "B+" },
+                  ].map((item) => (
+                    <Box
+                      key={item.label}
+                      display="flex"
+                      justifyContent="space-between"
+                    >
+                      <Typography variant="body2" color="text.secondary">
+                        {item.label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight="bold">
+                        {item.value}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </CardContent>
+            </Card>
+
+            {/* Support / Helpdesk Card */}
+            {/* <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 2, borderColor: '#E9ECEF' }}>
+              <Typography variant="h6" fontWeight="600" mb={2}>
+                Support / Helpdesk
+              </Typography>
+              <Grid container spacing={2} alignItems="center">
+                 <Grid item xs={6}>
+                  <Box sx={{ width: '100%', height: 120 }}>
+                    <ResponsiveContainer>
+                      <PieChart>
+                        <Pie
+                          data={supportChartData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={40}
+                          outerRadius={55}
+                          fill="#8884d8"
+                          paddingAngle={0}
+                          dataKey="value"
+                          stroke="none"
+                        >
+                          {supportChartData.map((entry, index) => (
+                            <Cell
+                              key={`cell-${index}`}
+                              fill={CHART_COLORS[index % CHART_COLORS.length]}
+                            />
+                          ))}
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </Box>
+                 </Grid>
+                 <Grid item xs={6}>
+                    <Box>
+                      <Box display="flex" alignItems="center" mb={1}>
+                        <SquareIcon sx={{ color: CHART_COLORS[0], fontSize: 16, mr: 1 }}/>
+                        <Typography variant="body2">Issues Open</Typography>
+                      </Box>
+                      <Box display="flex" alignItems="center">
+                         <SquareIcon sx={{ color: CHART_COLORS[1], fontSize: 16, mr: 1 }}/>
+                        <Typography variant="body2">Issues Closed</Typography>
+                      </Box>
+                    </Box>
+                 </Grid>
+              </Grid>
+              <Button
+                variant="contained"
+                fullWidth
+                sx={{
+                  mt: 2,
+                  backgroundColor: "#FBBF24",
+                  color: "#422006",
+                  textTransform: "none",
+                  fontWeight: "bold",
+                  fontSize: '0.9rem',
+                  py: 1.2,
+                  boxShadow: 'none',
+                  "&:hover": {
+                    backgroundColor: "#F59E0B",
+                    boxShadow: 'none',
+                  },
+                }}
+              >
+                Report Issue
+              </Button>
+            </Paper> */}
+          </Box>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+};
+
+export default DashboardView;

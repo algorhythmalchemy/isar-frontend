@@ -1,0 +1,140 @@
+import React, { useState } from "react";
+import {
+  Box,
+  Paper,
+  List,
+  ListItemButton,
+  ListItemText,
+  Collapse,
+} from "@mui/material";
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+
+const Sidebar = ({ items, activeView, setActiveView }) => {
+  const [open, setOpen] = useState({ Registration: true });
+
+  const handleParentClick = (item) => {
+    if (item.type === "accordion") {
+      setOpen((prev) => ({ ...prev, [item.text]: !prev[item.text] }));
+    } else if (item.type === "link") {
+      setActiveView(item.text);
+    }
+  };
+
+  const handleChildClick = (childText) => {
+    setActiveView(childText);
+  };
+
+  return (
+    <Paper
+      sx={{
+        width: 280,
+        minHeight: "100vh",
+        bgcolor: "background.paper",
+        borderRight: "1px solid #dfe3e8",
+      }}
+    >
+      <List component="nav" sx={{ pt: 2, px: 2 }}> {/* Use padding on the List for consistency */}
+        {items.map((item) => {
+          const isOpen = open[item.text];
+          return (
+            <React.Fragment key={item.text}>
+              <ListItemButton
+                onClick={() => handleParentClick(item)}
+                sx={{
+                  py: 1.25,
+                  borderRadius: 1.5,
+                  mb: isOpen ? 1 : 0, // Add space below when open
+                  // Match the background style from the image
+                  bgcolor: isOpen ? "#F4F6F8" : "transparent",
+                  "&:hover": {
+                    bgcolor: isOpen ? "#F4F6F8" : "action.hover",
+                  },
+                }}
+              >
+                <ListItemText
+                  primary={item.text}
+                  primaryTypographyProps={{
+                    fontWeight: 600,
+                    color: "text.primary",
+                  }}
+                />
+                {item.type === "accordion" &&
+                  (isOpen ? <KeyboardArrowUpIcon sx={{color: 'text.secondary'}} /> : <KeyboardArrowDownIcon sx={{color: 'text.secondary'}} />)}
+              </ListItemButton>
+              {item.type === "accordion" && (
+                <Collapse in={isOpen} timeout="auto" unmountOnExit>
+                  <List component="div" disablePadding>
+                    {/* We need the index to identify the last child */}
+                    {item.children.map((child, index) => {
+                      const isLastChild = index === item.children.length - 1;
+                      const isActive = activeView === child.text;
+
+                      return (
+                        <ListItemButton
+                          key={child.text}
+                          onClick={() => handleChildClick(child.text)}
+                          sx={{
+                            pl: 5, // Indentation for the text
+                            py: 0.5,
+                            // my: 0.9,
+                            mx: 2,
+                            position: "relative",
+                            borderRadius: 1.5,
+                            // Style active child to look like the 'Form' item
+                            bgcolor: isActive ? "#F4F6F8" : "transparent",
+                            "&:hover": {
+                                bgcolor: isActive ? "#F4F6F8" : "action.hover",
+                            }
+                          }}
+                        >
+                          {/* --- START: The New Curved Line --- */}
+                          <Box
+                            sx={{
+                              position: "absolute",
+                              top: 0,
+                              left: "16px", // Positioned based on parent padding
+                              height: "50%",
+                              width: "15px", 
+                              borderLeft: "1px solid #dfe3e8",
+                              borderBottom: "1px solid #dfe3e8",
+                              borderBottomLeftRadius: "8px", // This creates the curve!
+                            }}
+                          />
+                          {/* This line continues vertically ONLY if it's NOT the last item */}
+                          {!isLastChild && (
+                            <Box
+                              sx={{
+                                position: "absolute",
+                                top: "50%",
+                                bottom: 0,
+                                left: "16px",
+                                borderLeft: "1px solid #dfe3e8",
+                              }}
+                            />
+                          )}
+                          {/* --- END: The New Curved Line --- */}
+                          
+                          <ListItemText
+                            primary={child.text}
+                            primaryTypographyProps={{
+                              fontWeight: isActive ? "bold" : "normal",
+                              // Make inactive text lighter to match 'Clarification'
+                              color: isActive ? "text.primary" : "text.secondary",
+                            }}
+                          />
+                        </ListItemButton>
+                      );
+                    })}
+                  </List>
+                </Collapse>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </List>
+    </Paper>
+  );
+};
+
+export default Sidebar;
