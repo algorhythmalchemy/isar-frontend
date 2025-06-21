@@ -1,28 +1,31 @@
-import { useTheme } from '@emotion/react';
-import Box from '@mui/material/Box';
-import React, { useEffect, useState } from 'react';
-import FeildShower from '../IRBARegistrations/FeildShower';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-import HelpTooltip from '../IRBARegistrations/HelpToolTip';
-import FormControl from '@mui/material/FormControl';
-import RadioGroup from '@mui/material/RadioGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Radio from '@mui/material/Radio';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import SelectDropdown from '@/components/SelectDropdown';
-import MuiFileUploadComponent from '@/components/FileUpload/MuiFileUploadComponent';
-import { styeleTextDropdwon, textField } from '../IRBARegistrations/TextFieldStyle';
-import AddIcon from '@mui/icons-material/Add';
-import { maxDate, maxYear, minYear } from './validationSchemas';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import MonthYearPicker from './MonthYearPicker';
-import DeleteIcon from '@mui/icons-material/Delete';
-import FormHelperText from '@mui/material/FormHelperText';
+import { useTheme } from "@emotion/react";
+import Box from "@mui/material/Box";
+import React, { useEffect, useState } from "react";
+import FeildShower from "../IRBARegistrations/FeildShower";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+import HelpTooltip from "../IRBARegistrations/HelpToolTip";
+import FormControl from "@mui/material/FormControl";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import SelectDropdown from "@/components/SelectDropdown";
+import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
+import {
+  styeleTextDropdwon,
+  textField,
+} from "../IRBARegistrations/TextFieldStyle";
+import AddIcon from "@mui/icons-material/Add";
+import { maxDate, maxYear, minYear } from "./validationSchemas";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import MonthYearPicker from "./MonthYearPicker";
+import DeleteIcon from "@mui/icons-material/Delete";
+import FormHelperText from "@mui/material/FormHelperText";
 import {
   getacadamicProgrammeLevel,
   getAcdamicDegree,
@@ -30,7 +33,7 @@ import {
   getsraRecognizationFirstDropdown,
   getsraRecognizationLevels,
   getStateMinistry,
-} from '@/lib/axiosApiServices';
+} from "@/lib/axiosApiServices";
 
 export default function AcademicInformation({
   formik,
@@ -41,7 +44,8 @@ export default function AcademicInformation({
   handleFileClear,
   requireSpan,
 }) {
-  const { values, errors, touched, handleChange, handleBlur, setFieldValue } = formik;
+  const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
+    formik;
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
@@ -58,47 +62,48 @@ export default function AcademicInformation({
   };
 
   const requiredFields = [
-    'isSRA',
-    'sraRecongnization',
-    'isUniversity',
-    'nameofcampus',
-    'isSRAFile',
-    'uploadUGC',
-    'country',
-    'state',
-    'address',
-    'section2f',
-    'section2fFile',
-    'section12B',
-    'section12BFile',
-    'section3',
-    'section3File',
-    'isUniversityministry',
-    'isUniversitystatecentral',
-    'programmelevel',
-    'department',
-    'specialization',
-    'SRARecognition',
+    "isSRA",
+    "sraRecongnization",
+    "isUniversity",
+    "nameofcampus",
+    "isSRAFile",
+    "uploadUGC",
+    "country",
+    "state",
+    "address",
+    "section2f",
+    "section2fFile",
+    "section12B",
+    "section12BFile",
+    "section3",
+    "section3File",
+    "isUniversityministry",
+    "isUniversitystatecentral",
+    "programmelevel",
+    "department",
+    "specialization",
+    "SRARecognition",
   ];
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
-    (count, field) => count + (values[field] !== null && values[field] !== '' ? 1 : 0),
-    0,
+    (count, field) =>
+      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
+    0
   );
   const ugcSections = [
     {
-      label: 'Section 2(f) of the UGC Act',
-      name: 'section2f',
+      label: "Section 2(f) of the UGC Act",
+      name: "section2f",
       showFileAndDate: true,
     },
     {
-      label: 'Section 12B of the UGC Act',
-      name: 'section12B',
+      label: "Section 12B of the UGC Act",
+      name: "section12B",
       showFileAndDate: true,
     },
     {
-      label: 'Section 3 of the UGC Act',
-      name: 'section3',
+      label: "Section 3 of the UGC Act",
+      name: "section3",
       showFileAndDate: true,
     },
   ];
@@ -107,7 +112,7 @@ export default function AcademicInformation({
     const updated = [...formik.values.programmes];
 
     // For level selection - update selectedLevels state
-    if (field === 'level') {
+    if (field === "level") {
       const oldValue = updated[index][field]; // previous level
       updated[index][field] = value;
 
@@ -144,7 +149,7 @@ export default function AcademicInformation({
     }
 
     // Retain your original discipline expansion logic
-    if (field === 'numberOfProgrammes' && /^\d+$/.test(value)) {
+    if (field === "numberOfProgrammes" && /^\d+$/.test(value)) {
       const num = parseInt(value, 10);
       const currentDisciplines = updated[index].disciplines || [];
       const newDisciplines = [...currentDisciplines];
@@ -152,10 +157,10 @@ export default function AcademicInformation({
       if (currentDisciplines.length < num) {
         for (let i = currentDisciplines.length; i < num; i++) {
           newDisciplines.push({
-            degree: '',
-            department: '',
-            specialization: '',
-            SRARecognition: '',
+            degree: "",
+            department: "",
+            specialization: "",
+            SRARecognition: "",
           });
         }
       } else {
@@ -165,50 +170,55 @@ export default function AcademicInformation({
       updated[index].disciplines = newDisciplines;
     }
 
-    formik.setFieldValue('programmes', updated);
+    formik.setFieldValue("programmes", updated);
   };
 
-  const handleDisciplineChange = (programmeIndex, disciplineIndex, field, value) => {
+  const handleDisciplineChange = (
+    programmeIndex,
+    disciplineIndex,
+    field,
+    value
+  ) => {
     const updated = [...values.programmes];
     updated[programmeIndex].disciplines[disciplineIndex][field] = value;
-    setFieldValue('programmes', updated);
+    setFieldValue("programmes", updated);
   };
 
   const handleAddProgramme = () => {
     const updated = [...formik.values.programmes];
     updated.push({
-      level: '',
-      numberOfProgrammes: '',
+      level: "",
+      numberOfProgrammes: "",
       disciplines: [],
       degreeOptions: [],
       SRARecognitionOptions: [],
     });
-    formik.setFieldValue('programmes', updated);
+    formik.setFieldValue("programmes", updated);
   };
 
   const handleRemoveProgramme = (index) => {
     const removedLevel = values.programmes[index].level;
     const updated = [...values.programmes];
     updated.splice(index, 1);
-    setFieldValue('programmes', updated);
+    setFieldValue("programmes", updated);
 
     setSelectedLevels((prev) => prev.filter((val) => val !== removedLevel));
   };
 
   const handleAddCampus = (setFieldValue, values) => {
     const newCampus = {
-      nameofcampus: '',
+      nameofcampus: "",
       uploadUGC: null,
-      country: '',
-      state: '',
-      address: '',
+      country: "",
+      state: "",
+      address: "",
     };
-    setFieldValue('campuses', [...values.campuses, newCampus]);
+    setFieldValue("campuses", [...values.campuses, newCampus]);
   };
   const handleRemoveCampus = (indexToRemove) => {
     const updated = [...values.campuses];
     updated.splice(indexToRemove, 1);
-    setFieldValue('campuses', updated);
+    setFieldValue("campuses", updated);
   };
   const fetchDropdowns = async () => {
     return Promise.all([
@@ -233,7 +243,7 @@ export default function AcademicInformation({
         }
       })
       .catch((err) => {
-        console.log('Error', err);
+        console.log("Error", err);
       })
       .finally(() => {});
   };
@@ -251,7 +261,7 @@ export default function AcademicInformation({
         }
       })
       .catch((err) => {
-        console.log('Error', err);
+        console.log("Error", err);
       })
       .finally(() => {});
   };
@@ -285,10 +295,10 @@ export default function AcademicInformation({
           }
           // setDegreOption(degreeLevelres);
           // setSraLevelOption(sraLevelOption);
-        },
+        }
       )
       .catch((error) => {
-        console.error('Error fetching university dropdowns:', error);
+        console.error("Error fetching university dropdowns:", error);
       })
       .finally(() => {
         setDropdownLoading(false);
@@ -296,7 +306,7 @@ export default function AcademicInformation({
   }, []);
 
   useEffect(() => {
-    if (values?.isUniversitystatecentral === 'state') {
+    if (values?.isUniversitystatecentral === "state") {
       getStateMiniData();
     } else {
       getCenterMiniData();
@@ -305,7 +315,11 @@ export default function AcademicInformation({
 
   return (
     <Box>
-      <FeildShower title="Academic Information" answered={answered} total={total} />
+      <FeildShower
+        title="Academic Information"
+        answered={answered}
+        total={total}
+      />
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           {/* 3.1 Does the university */}
@@ -313,12 +327,12 @@ export default function AcademicInformation({
           <Grid size={12}>
             <FormControl required>
               <Typography variant="h6">
-                3.1 Does the university offer any programmes recognized by any other Statutory
-                Regulatory Authority (SRA)
+                3.1 Does the university offer any programmes recognized by any
+                other Statutory Regulatory Authority (SRA)
                 {requireSpan()}
               </Typography>
               <RadioGroup
-                sx={{ mt: 1, color: 'grey' }}
+                sx={{ mt: 1, color: "grey" }}
                 row
                 name="isSRA"
                 value={values.isSRA}
@@ -327,12 +341,12 @@ export default function AcademicInformation({
               >
                 <FormControlLabel
                   value="yes"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
                   value="no"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="No"
                 />
               </RadioGroup>
@@ -344,7 +358,7 @@ export default function AcademicInformation({
             </FormControl>
           </Grid>
           <Grid size={12}>
-            {values.isSRA === 'yes' &&
+            {values.isSRA === "yes" &&
               values?.sraRecognitions?.map((sra, index) => {
                 return (
                   <React.Fragment key={index}>
@@ -357,40 +371,57 @@ export default function AcademicInformation({
                           </Typography>
                           <SelectDropdown
                             fullWidth
-                            label={'Select'}
+                            label={"Select"}
                             name={`sraRecognitions[${index}].sraRecognition`}
-                            value={sra?.['sraRecognition']}
+                            value={sra?.["sraRecognition"]}
                             onChange={(e) => {
                               const value = e.target.value;
-                              setFieldValue(`sraRecognitions[${index}].sraRecognition`, value);
-                              const updated = [...formik.values.sraRecognitions];
-                              const oldValue = updated[index]['sraRecognition']; // previous srs vale
-                              updated[index]['sraRecognition'] = value;
+                              setFieldValue(
+                                `sraRecognitions[${index}].sraRecognition`,
+                                value
+                              );
+                              const updated = [
+                                ...formik.values.sraRecognitions,
+                              ];
+                              const oldValue = updated[index]["sraRecognition"]; // previous srs vale
+                              updated[index]["sraRecognition"] = value;
 
                               setSelectedSrs((prev) => {
-                                const filtered = prev.filter((v) => v !== oldValue); // remove old
+                                const filtered = prev.filter(
+                                  (v) => v !== oldValue
+                                ); // remove old
                                 return [...filtered, value]; // add new
                               });
                             }}
                             error={
-                              touched?.sraRecognitions?.[index]?.['sraRecognition'] &&
-                              Boolean(errors?.sraRecognitions?.[index]?.['sraRecognition'])
+                              touched?.sraRecognitions?.[index]?.[
+                                "sraRecognition"
+                              ] &&
+                              Boolean(
+                                errors?.sraRecognitions?.[index]?.[
+                                  "sraRecognition"
+                                ]
+                              )
                             }
                             helperText={
-                              touched?.sraRecognitions?.[index]?.['sraRecognition'] &&
-                              errors?.sraRecognitions?.[index]?.['sraRecognition']
+                              touched?.sraRecognitions?.[index]?.[
+                                "sraRecognition"
+                              ] &&
+                              errors?.sraRecognitions?.[index]?.[
+                                "sraRecognition"
+                              ]
                             }
                             options={sraFirstOption.filter(
                               (opt) =>
                                 !selectedSrs.includes(opt.value) ||
-                                opt.value === sra?.['sraRecognition'],
+                                opt.value === sra?.["sraRecognition"]
                             )}
                             sx={styeleTextDropdwon}
                             MenuProps={{
                               PaperProps: {
                                 sx: {
-                                  borderRadius: '10px',
-                                  boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
+                                  borderRadius: "10px",
+                                  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
                                   mt: 1,
                                   px: 14, // add horizontal padding
                                   py: 5, // add vertical padding
@@ -404,36 +435,44 @@ export default function AcademicInformation({
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
                           <Box
-                            display={'flex'}
+                            display={"flex"}
                             alignItems="center"
-                            justifyContent={'flex-start'}
+                            justifyContent={"flex-start"}
                             mt={5}
                           >
                             <MuiFileUploadComponent
                               name={`sraRecognitions[${index}].isSRAFile`}
                               value={sra?.isSRAFile}
                               onClear={() => {
-                                handleFileClear(`sraRecognitions[${index}].isSRAFile`);
+                                handleFileClear(
+                                  `sraRecognitions[${index}].isSRAFile`
+                                );
                               }}
                               acceptedFileTypes={values?.isSRAFileType}
                               onFileSelect={(file, error) =>
-                                handleFileSelect(file, error, `sraRecognitions[${index}].isSRAFile`)
+                                handleFileSelect(
+                                  file,
+                                  error,
+                                  `sraRecognitions[${index}].isSRAFile`
+                                )
                               }
                               onUpload={async (file) => {
                                 const response = await handleUpload(file);
                                 if (response?.success) {
                                   handleUploadSuccess(
                                     response,
-                                    `sraRecognitions[${index}].isSRAFile`,
+                                    `sraRecognitions[${index}].isSRAFile`
                                   );
                                   return response;
                                 }
                               }}
                               maxFileSizeMB={values.isSRAFileSize}
                               fullWidth
-                              fError={errors?.sraRecognitions?.[index]?.isSRAFile}
+                              fError={
+                                errors?.sraRecognitions?.[index]?.isSRAFile
+                              }
                               onBlur={handleBlur}
-                              title={'Choose a file'}
+                              title={"Choose a file"}
                             />
                           </Box>
                         </Grid>
@@ -448,18 +487,18 @@ export default function AcademicInformation({
                               variant="outlined"
                               onClick={() => {
                                 const newSra = {
-                                  sraRecognition: '',
-                                  isSRAFile: '',
+                                  sraRecognition: "",
+                                  isSRAFile: "",
                                   isSRAFileId: null,
                                   isSRAFileUrl: null,
                                 };
-                                setFieldValue('sraRecognitions', [
+                                setFieldValue("sraRecognitions", [
                                   ...values.sraRecognitions,
                                   newSra,
                                 ]);
                               }}
                               sx={{
-                                color: 'primary',
+                                color: "primary",
                                 px: 4,
                                 py: 1,
                               }}
@@ -471,12 +510,14 @@ export default function AcademicInformation({
                                 aria-label="remove"
                                 sx={{ ml: 1 }}
                                 onClick={() => {
-                                  const removedSrs = values.sraRecognitions[index].sraRecognition;
+                                  const removedSrs =
+                                    values.sraRecognitions[index]
+                                      .sraRecognition;
                                   const updated = [...values.sraRecognitions];
                                   updated.splice(index, 1);
-                                  setFieldValue('sraRecognitions', updated);
+                                  setFieldValue("sraRecognitions", updated);
                                   setSelectedSrs((prev) =>
-                                    prev.filter((val) => val !== removedSrs),
+                                    prev.filter((val) => val !== removedSrs)
                                   );
                                 }}
                                 size="large"
@@ -498,8 +539,8 @@ export default function AcademicInformation({
           <Grid size={12}>
             <FormControl required>
               <Typography variant="h6">
-                3.2 Does the university have a duly recognized Regional Centre/Offshore/off
-                campus/multiple campus/PG Center
+                3.2 Does the university have a duly recognized Regional
+                Centre/Offshore/off campus/multiple campus/PG Center
                 {requireSpan()}
               </Typography>
               <RadioGroup
@@ -508,16 +549,16 @@ export default function AcademicInformation({
                 value={values.hasRegionalCentre}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                sx={{ mt: 2, color: 'grey' }}
+                sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
                   value="yes"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
                   value="no"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="No"
                 />
               </RadioGroup>
@@ -529,13 +570,15 @@ export default function AcademicInformation({
             </FormControl>
           </Grid>
 
-          {values.hasRegionalCentre === 'yes' &&
+          {values.hasRegionalCentre === "yes" &&
             values.campuses.map((campus, index) => (
               <React.Fragment key={index}>
                 <Box border={1} p={2} borderRadius={2}>
                   <Grid container spacing={2} rowGap={4}>
                     <Grid size={{ xs: 12, md: 6 }}>
-                      <Typography variant="h6">Name of the Campus/Centre</Typography>
+                      <Typography variant="h6">
+                        Name of the Campus/Centre
+                      </Typography>
                       <TextField
                         autoComplete="off"
                         fullWidth
@@ -558,9 +601,15 @@ export default function AcademicInformation({
 
                     <Grid size={{ xs: 12, md: 6 }}>
                       <Typography variant="h6">
-                        Upload UGC/MoE approval letter/provision in the university act
+                        Upload UGC/MoE approval letter/provision in the
+                        university act
                       </Typography>
-                      <Box display="flex" alignItems="center" justifyContent="flex-start" mt={1}>
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="flex-start"
+                        mt={1}
+                      >
                         <MuiFileUploadComponent
                           name={`campuses[${index}].uploadUGC`}
                           // value={values?.[`campuses[${index}].uploadUGC`]}
@@ -570,12 +619,19 @@ export default function AcademicInformation({
                           }}
                           acceptedFileTypes=".pdf"
                           onFileSelect={(file, error) =>
-                            handleFileSelect(file, error, `campuses[${index}].uploadUGC`)
+                            handleFileSelect(
+                              file,
+                              error,
+                              `campuses[${index}].uploadUGC`
+                            )
                           }
                           onUpload={async (file) => {
                             const response = await handleUpload(file);
                             if (response?.success) {
-                              handleUploadSuccess(response, `campuses[${index}].uploadUGC`);
+                              handleUploadSuccess(
+                                response,
+                                `campuses[${index}].uploadUGC`
+                              );
                               return response;
                             }
                           }}
@@ -583,7 +639,7 @@ export default function AcademicInformation({
                           fullWidth
                           fError={errors?.campuses?.[index]?.uploadUGC}
                           onBlur={handleBlur}
-                          title={'Choose a file'}
+                          title={"Choose a file"}
                         />
                       </Box>
                     </Grid>
@@ -591,28 +647,34 @@ export default function AcademicInformation({
                     <Grid size={{ xs: 12, md: 6 }}>
                       <FormControl component="fieldset">
                         <RadioGroup
-                          sx={{ color: 'grey' }}
+                          sx={{ color: "grey" }}
                           row
                           name={`campuses[${index}].country`}
                           value={campus.country}
                           onChange={handleChange}
                         >
-                          <Typography variant="h6" mt={0.5} fontWeight={500} color="black" px={1}>
+                          <Typography
+                            variant="h6"
+                            mt={0.5}
+                            fontWeight={500}
+                            color="black"
+                            px={1}
+                          >
                             Country
                           </Typography>
                           <FormControlLabel
                             value="yes"
-                            control={<Radio sx={{ color: 'grey' }} />}
+                            control={<Radio sx={{ color: "grey" }} />}
                             label="India"
                           />
                           <FormControlLabel
                             value="no"
-                            control={<Radio sx={{ color: 'grey' }} />}
+                            control={<Radio sx={{ color: "grey" }} />}
                             label="Other"
                           />
                         </RadioGroup>
                       </FormControl>
-                      {campus.country === 'yes' ? (
+                      {campus.country === "yes" ? (
                         <SelectDropdown
                           fullWidth
                           label="Select"
@@ -624,15 +686,16 @@ export default function AcademicInformation({
                             Boolean(errors?.campuses?.[index]?.state)
                           }
                           helperText={
-                            touched?.campuses?.[index]?.state && errors?.campuses?.[index]?.state
+                            touched?.campuses?.[index]?.state &&
+                            errors?.campuses?.[index]?.state
                           }
                           options={sateOp}
                           sx={styeleTextDropdwon}
                           MenuProps={{
                             PaperProps: {
                               sx: {
-                                borderRadius: '10px',
-                                boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
+                                borderRadius: "10px",
+                                boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
                                 px: 14,
                                 py: 5,
                               },
@@ -654,7 +717,8 @@ export default function AcademicInformation({
                             Boolean(errors?.campuses?.[index]?.state)
                           }
                           helperText={
-                            touched?.campuses?.[index]?.state && errors?.campuses?.[index]?.state
+                            touched?.campuses?.[index]?.state &&
+                            errors?.campuses?.[index]?.state
                           }
                           sx={textField}
                         />
@@ -675,7 +739,8 @@ export default function AcademicInformation({
                           Boolean(errors?.campuses?.[index]?.address)
                         }
                         helperText={
-                          touched?.campuses?.[index]?.address && errors?.campuses?.[index]?.address
+                          touched?.campuses?.[index]?.address &&
+                          errors?.campuses?.[index]?.address
                         }
                         size="medium"
                         sx={textField}
@@ -693,7 +758,7 @@ export default function AcademicInformation({
                           variant="outlined"
                           onClick={() => handleAddCampus(setFieldValue, values)}
                           sx={{
-                            color: 'primary',
+                            color: "primary",
                             px: 4,
                             py: 1,
                           }}
@@ -737,16 +802,16 @@ export default function AcademicInformation({
                     name={section.name}
                     value={values[section.name]}
                     onChange={handleChange}
-                    sx={{ color: 'grey' }}
+                    sx={{ color: "grey" }}
                   >
-                    {['yes', 'no', 'notapplicable'].map((option) => (
+                    {["yes", "no", "notapplicable"].map((option) => (
                       <FormControlLabel
                         key={option}
                         value={option}
-                        control={<Radio sx={{ color: 'grey' }} />}
+                        control={<Radio sx={{ color: "grey" }} />}
                         label={
-                          option === 'notapplicable'
-                            ? 'Not applicable'
+                          option === "notapplicable"
+                            ? "Not applicable"
                             : option.charAt(0).toUpperCase() + option.slice(1)
                         }
                       />
@@ -760,7 +825,7 @@ export default function AcademicInformation({
                   )}
                 </FormControl>
 
-                {section.showFileAndDate && values[section.name] === 'yes' && (
+                {section.showFileAndDate && values[section.name] === "yes" && (
                   <>
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
@@ -777,7 +842,10 @@ export default function AcademicInformation({
                         onUpload={async (file) => {
                           const response = await handleUpload(file);
                           if (response?.success) {
-                            handleUploadSuccess(response, `${section.name}File`);
+                            handleUploadSuccess(
+                              response,
+                              `${section.name}File`
+                            );
                             return response;
                           }
                         }}
@@ -797,9 +865,13 @@ export default function AcademicInformation({
                             name={dateKey}
                             label="Select date (MM-YYYY)"
                             value={values?.[dateKey] || null}
-                            onChange={(field, newValue) => setFieldValue(field, newValue)}
+                            onChange={(field, newValue) =>
+                              setFieldValue(field, newValue)
+                            }
                             onBlur={handleBlur}
-                            error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
+                            error={
+                              touched?.[dateKey] && Boolean(errors?.[dateKey])
+                            }
                             helperText={touched?.[dateKey] && errors?.[dateKey]}
                             minDate={values?.doeotuDate}
                             maxDate={maxDate}
@@ -815,32 +887,36 @@ export default function AcademicInformation({
           {/*3.4 Is the university direct under the purview of the parent Ministry/Authority?*/}
           <Grid size={12}>
             <Typography variant="h6">
-              3.4 Is the university direct under the purview of the parent Ministry/Authority?
+              3.4 Is the university direct under the purview of the parent
+              Ministry/Authority?
               {requireSpan()}
             </Typography>
             <FormControl component="fieldset">
               <RadioGroup
-                sx={{ color: 'grey' }}
+                sx={{ color: "grey" }}
                 row
                 name="isUniversityministry"
                 value={values.isUniversityministry}
                 onChange={(e) => {
                   handleChange(e);
-                  if (e.target.name === 'isUniversityministry' && e.target.value === 'no') {
-                    setFieldValue('isUniversitystatecentral', '');
-                    setFieldValue('nameofministry', '');
-                    setFieldValue('isministryFile', null);
+                  if (
+                    e.target.name === "isUniversityministry" &&
+                    e.target.value === "no"
+                  ) {
+                    setFieldValue("isUniversitystatecentral", "");
+                    setFieldValue("nameofministry", "");
+                    setFieldValue("isministryFile", null);
                   }
                 }}
               >
                 <FormControlLabel
                   value="yes"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
                   value="no"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="No"
                 />
               </RadioGroup>
@@ -852,11 +928,11 @@ export default function AcademicInformation({
             </FormControl>
           </Grid>
 
-          {values.isUniversityministry === 'yes' && (
+          {values.isUniversityministry === "yes" && (
             <Grid size={12}>
               <FormControl component="fieldset">
                 <RadioGroup
-                  sx={{ color: 'grey' }}
+                  sx={{ color: "grey" }}
                   row
                   name="isUniversitystatecentral"
                   value={values.isUniversitystatecentral}
@@ -865,25 +941,26 @@ export default function AcademicInformation({
                 >
                   <FormControlLabel
                     value="state"
-                    control={<Radio sx={{ color: 'grey' }} />}
+                    control={<Radio sx={{ color: "grey" }} />}
                     label="State"
                   />
                   <FormControlLabel
                     value="central"
-                    control={<Radio sx={{ color: 'grey' }} />}
+                    control={<Radio sx={{ color: "grey" }} />}
                     label="Center"
                   />
                 </RadioGroup>
-                {touched.isUniversitystatecentral && errors.isUniversitystatecentral && (
-                  <Typography color="error" variant="caption">
-                    {errors.isUniversitystatecentral}
-                  </Typography>
-                )}
+                {touched.isUniversitystatecentral &&
+                  errors.isUniversitystatecentral && (
+                    <Typography color="error" variant="caption">
+                      {errors.isUniversitystatecentral}
+                    </Typography>
+                  )}
               </FormControl>
             </Grid>
           )}
 
-          {['state', 'central'].includes(values.isUniversitystatecentral) && (
+          {["state", "central"].includes(values.isUniversitystatecentral) && (
             <>
               <Grid size={{ xs: 12, md: 6 }}>
                 <SelectDropdown
@@ -892,15 +969,17 @@ export default function AcademicInformation({
                   name="nameofministry"
                   value={values.nameofministry}
                   onChange={handleChange}
-                  error={touched.nameofministry && Boolean(errors.nameofministry)}
+                  error={
+                    touched.nameofministry && Boolean(errors.nameofministry)
+                  }
                   helperText={touched.nameofministry && errors.nameofministry}
                   sx={styeleTextDropdwon}
                   options={parentMinistryOption}
                   MenuProps={{
                     PaperProps: {
                       sx: {
-                        borderRadius: '10px',
-                        boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
+                        borderRadius: "10px",
+                        boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
                         mt: 1,
                         px: 14,
                         py: 5,
@@ -915,7 +994,12 @@ export default function AcademicInformation({
               </Grid>
 
               <Grid size={{ xs: 12, md: 6 }}>
-                <Box display="flex" alignItems="center" justifyContent="flex-start" mt={1}>
+                <Box
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="flex-start"
+                  mt={1}
+                >
                   <MuiFileUploadComponent
                     name="isministryFile"
                     value={values?.isministryFile}
@@ -923,11 +1007,13 @@ export default function AcademicInformation({
                       handleFileClear(`isministryFile`);
                     }}
                     acceptedFileTypes=".pdf"
-                    onFileSelect={(file, error) => handleFileSelect(file, error, 'isministryFile')}
+                    onFileSelect={(file, error) =>
+                      handleFileSelect(file, error, "isministryFile")
+                    }
                     onUpload={async (file) => {
                       const response = await handleUpload(file);
                       if (response?.success) {
-                        handleUploadSuccess(response, 'isministryFile');
+                        handleUploadSuccess(response, "isministryFile");
                         return response;
                       }
                     }}
@@ -966,7 +1052,11 @@ export default function AcademicInformation({
                         name={`programmes[${pIndex}].level`}
                         value={prog.level}
                         onChange={(e) => {
-                          handleProgrammeChange(pIndex, 'level', e.target.value);
+                          handleProgrammeChange(
+                            pIndex,
+                            "level",
+                            e.target.value
+                          );
                         }}
                         onBlur={handleBlur}
                         error={
@@ -979,14 +1069,18 @@ export default function AcademicInformation({
                           errors?.programmes?.[pIndex]?.level
                         }
                         options={levelOption.filter(
-                          (opt) => !selectedLevels.includes(opt.value) || opt.value === prog.level,
+                          (opt) =>
+                            !selectedLevels.includes(opt.value) ||
+                            opt.value === prog.level
                         )}
                         sx={styeleTextDropdwon}
                       />
                     </Grid>
 
                     <Grid size={5}>
-                      <Typography variant="subtitle1">No. of Programmes</Typography>
+                      <Typography variant="subtitle1">
+                        No. of Programmes
+                      </Typography>
                       <TextField
                         autoComplete="off"
                         fullWidth
@@ -994,12 +1088,20 @@ export default function AcademicInformation({
                         name={`programmes[${pIndex}].numberOfProgrammes`}
                         value={prog.numberOfProgrammes}
                         onChange={(e) =>
-                          handleProgrammeChange(pIndex, 'numberOfProgrammes', e.target.value)
+                          handleProgrammeChange(
+                            pIndex,
+                            "numberOfProgrammes",
+                            e.target.value
+                          )
                         }
                         onBlur={handleBlur}
                         error={
-                          Boolean(errors?.programmes?.[pIndex]?.numberOfProgrammes) &&
-                          Boolean(touched?.programmes?.[pIndex]?.numberOfProgrammes)
+                          Boolean(
+                            errors?.programmes?.[pIndex]?.numberOfProgrammes
+                          ) &&
+                          Boolean(
+                            touched?.programmes?.[pIndex]?.numberOfProgrammes
+                          )
                         }
                         helperText={
                           touched?.programmes?.[pIndex]?.numberOfProgrammes &&
@@ -1017,10 +1119,11 @@ export default function AcademicInformation({
                               <IconButton
                                 onClick={handleAddProgramme}
                                 sx={{
-                                  backgroundColor: (theme) => theme.palette.primary.light,
-                                  color: '#fff',
-                                  borderRadius: '5px',
-                                  px: '10px',
+                                  backgroundColor: (theme) =>
+                                    theme.palette.primary.light,
+                                  color: "#fff",
+                                  borderRadius: "5px",
+                                  px: "10px",
                                 }}
                               >
                                 <AddIcon />
@@ -1042,46 +1145,73 @@ export default function AcademicInformation({
 
                     <Grid size={12}>
                       <Box>
-                        {' '}
+                        {" "}
                         {prog.disciplines.map((d, dIndex) => (
-                          <Box border={1} p={2} borderRadius={2} mt={1}>
-                            <Grid container spacing={2} key={`disc-${pIndex}-${dIndex}`}>
+                          <Box
+                            border={1}
+                            p={2}
+                            borderRadius={2}
+                            mt={1}
+                            key={`disc-${pIndex}-${dIndex}`}
+                          >
+                            <Grid container spacing={2}>
                               <Grid size={12}>
                                 <Typography variant="subtitle1" mt={2}>
                                   List of programmes {dIndex + 1}
                                 </Typography>
                               </Grid>
                               {/* Degree (Select) */}
-                              <Grid size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}>
-                                <Typography variant="subtitle1">Degree</Typography>
+                              <Grid
+                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                              >
+                                <Typography variant="subtitle1">
+                                  Degree
+                                </Typography>
                                 <SelectDropdown
                                   autoComplete="off"
                                   fullWidth
                                   name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                   value={d.degree}
                                   onChange={(e) =>
-                                    handleDisciplineChange(pIndex, dIndex, 'degree', e.target.value)
+                                    handleDisciplineChange(
+                                      pIndex,
+                                      dIndex,
+                                      "degree",
+                                      e.target.value
+                                    )
                                   }
                                   onBlur={handleBlur}
                                   error={
                                     Boolean(
-                                      errors?.programmes?.[pIndex]?.disciplines?.[dIndex]?.degree,
+                                      errors?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.degree
                                     ) &&
                                     Boolean(
-                                      touched?.programmes?.[pIndex]?.disciplines?.[dIndex]?.degree,
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.degree
                                     )
                                   }
                                   helperText={
-                                    touched?.programmes?.[pIndex]?.disciplines?.[dIndex]?.degree &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[dIndex]?.degree
+                                    touched?.programmes?.[pIndex]
+                                      ?.disciplines?.[dIndex]?.degree &&
+                                    errors?.programmes?.[pIndex]?.disciplines?.[
+                                      dIndex
+                                    ]?.degree
                                   }
-                                  options={values.programmes[pIndex].degreeOptions || []}
+                                  options={
+                                    values.programmes[pIndex].degreeOptions ||
+                                    []
+                                  }
                                   sx={styeleTextDropdwon}
                                 />
                               </Grid>
                               {/* Specialization (Text) */}
-                              <Grid size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}>
-                                <Typography variant="subtitle1">Specialization</Typography>
+                              <Grid
+                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                              >
+                                <Typography variant="subtitle1">
+                                  Specialization
+                                </Typography>
                                 <TextField
                                   fullWidth
                                   name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
@@ -1090,34 +1220,39 @@ export default function AcademicInformation({
                                     handleDisciplineChange(
                                       pIndex,
                                       dIndex,
-                                      'specialization',
-                                      e.target.value,
+                                      "specialization",
+                                      e.target.value
                                     )
                                   }
                                   onBlur={handleBlur}
                                   error={
                                     Boolean(
-                                      errors?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                        ?.specialization,
+                                      errors?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.specialization
                                     ) &&
                                     Boolean(
-                                      touched?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                        ?.specialization,
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.specialization
                                     )
                                   }
                                   helperText={
-                                    touched?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                      ?.specialization &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                      ?.specialization
+                                    touched?.programmes?.[pIndex]
+                                      ?.disciplines?.[dIndex]?.specialization &&
+                                    errors?.programmes?.[pIndex]?.disciplines?.[
+                                      dIndex
+                                    ]?.specialization
                                   }
                                   sx={textField}
                                 />
                               </Grid>
 
                               {/* Department (Text) */}
-                              <Grid size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}>
-                                <Typography variant="subtitle1">Department</Typography>
+                              <Grid
+                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                              >
+                                <Typography variant="subtitle1">
+                                  Department
+                                </Typography>
                                 <TextField
                                   fullWidth
                                   name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
@@ -1126,31 +1261,37 @@ export default function AcademicInformation({
                                     handleDisciplineChange(
                                       pIndex,
                                       dIndex,
-                                      'department',
-                                      e.target.value,
+                                      "department",
+                                      e.target.value
                                     )
                                   }
                                   onBlur={handleBlur}
                                   error={
                                     Boolean(
-                                      errors?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                        ?.department,
+                                      errors?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.department
                                     ) &&
                                     Boolean(
-                                      touched?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                        ?.department,
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.department
                                     )
                                   }
                                   helperText={
-                                    touched?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                      ?.department &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[dIndex]?.department
+                                    touched?.programmes?.[pIndex]
+                                      ?.disciplines?.[dIndex]?.department &&
+                                    errors?.programmes?.[pIndex]?.disciplines?.[
+                                      dIndex
+                                    ]?.department
                                   }
                                   sx={textField}
                                 />
                               </Grid>
-                              <Grid size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}>
-                                <Typography variant="subtitle1">SRA Recognition</Typography>
+                              <Grid
+                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                              >
+                                <Typography variant="subtitle1">
+                                  SRA Recognition
+                                </Typography>
                                 <SelectDropdown
                                   fullWidth
                                   name={`programmes[${pIndex}].disciplines[${dIndex}].SRARecognition`}
@@ -1159,28 +1300,32 @@ export default function AcademicInformation({
                                     handleDisciplineChange(
                                       pIndex,
                                       dIndex,
-                                      'SRARecognition',
-                                      e.target.value,
+                                      "SRARecognition",
+                                      e.target.value
                                     )
                                   }
                                   onBlur={handleBlur}
                                   error={
                                     Boolean(
-                                      errors?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                        ?.SRARecognition,
+                                      errors?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.SRARecognition
                                     ) &&
                                     Boolean(
-                                      touched?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                        ?.SRARecognition,
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.SRARecognition
                                     )
                                   }
                                   helperText={
-                                    touched?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                      ?.SRARecognition &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[dIndex]
-                                      ?.SRARecognition
+                                    touched?.programmes?.[pIndex]
+                                      ?.disciplines?.[dIndex]?.SRARecognition &&
+                                    errors?.programmes?.[pIndex]?.disciplines?.[
+                                      dIndex
+                                    ]?.SRARecognition
                                   }
-                                  options={values.programmes[pIndex].SRARecognitionOptions || []}
+                                  options={
+                                    values.programmes[pIndex]
+                                      .SRARecognitionOptions || []
+                                  }
                                   sx={styeleTextDropdwon}
                                 />
                               </Grid>

@@ -1,7 +1,7 @@
 import TextDecreaseIcon from '@mui/icons-material/TextDecrease';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
 import TextIncreaseIcon from '@mui/icons-material/TextIncrease';
-import { AppBar, Box, Divider, IconButton, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Divider, IconButton, TextField, Toolbar, Typography } from '@mui/material';
 import React from 'react';
 
 const UtilityHeader = () => {

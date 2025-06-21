@@ -67,11 +67,18 @@ const Header = () => {
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
   console.log("userInfo", userInfo);
-   const { previewData, error } = useInstituteDetails();
-   console.log("previewData=====",previewData,"\n","errrorororororo====",error);
-   console.log("previewData.basicDetails.nameOfInstitute",previewData?.basicDetails?.nameOfInstitute);
-   
-   
+  const { previewData, error } = useInstituteDetails();
+  console.log(
+    "previewData=====",
+    previewData,
+    "\n",
+    "errrorororororo====",
+    error
+  );
+  console.log(
+    "previewData.basicDetails.nameOfInstitute",
+    previewData?.basicDetails?.nameOfInstitute
+  );
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -178,7 +185,8 @@ const Header = () => {
               {previewData?.basicDetails?.nameOfInstitute}
             </Typography>
             <DialogContentText>
-              <strong>Email:</strong> {previewData?.basicDetails?.institutionEmailId}
+              <strong>Email:</strong>{" "}
+              {previewData?.basicDetails?.institutionEmailId}
             </DialogContentText>
           </Box>
         )}
