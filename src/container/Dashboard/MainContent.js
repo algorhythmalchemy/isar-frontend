@@ -4,9 +4,10 @@ import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import RegistrationStepsView from "./RegistrationStepsView";
 import ClarificationTableView from "./ClarificationTable";
 import DashboardView from "../DashboardView";
-import UniversityPreview from "../Registrations/UniversityPreview";
-import CollegePreview from "../RegistrationsCollege/CollegePreview";
+
 import { useInstituteDetails } from "@/context/InstituteDetailsContext";
+import CollegePreview from "../IrbaRegistrationModel/RegistrationsCollege/CollegePreview";
+import UniversityPreview from "../IrbaRegistrationModel/RegistrationsUniversity/UniversityPreview";
 // import { useAuth } from "@/context/AuthContext";
 // import { getInstituteDetails } from "@/lib/axiosApiServices";
 

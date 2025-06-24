@@ -2,6 +2,8 @@ import { configureStore } from '@reduxjs/toolkit';
 import uiHelperSlice from './uiHelperSlice';
 import instituteSlice from './instituteSlice';
 import alertReducer from './alertSlice';
+import universityBasicSlice from './universityBasicEligibilitySlice';
+
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
 // const persistedThemeState = loadThemeValueState();
@@ -10,6 +12,7 @@ const store = configureStore({
     ui: uiHelperSlice,
     institute: instituteSlice,
     alert: alertReducer,
+    unibasic: universityBasicSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,

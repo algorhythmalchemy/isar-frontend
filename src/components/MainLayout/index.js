@@ -8,6 +8,8 @@ import { useAuth } from "@/context/AuthContext";
 import AuthGuard from "../AuthGuard";
 import NotifierProvider from "../NotifierProvider";
 import GlobalAlert from "../GlobalAlert";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 export default function MainLayout({ children }) {
   const themeValue = useSelector((state) => state.ui.themeValues);
@@ -27,17 +29,19 @@ export default function MainLayout({ children }) {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <NotifierProvider>
-        <GlobalAlert />
-        {/* <AccessibilityTool /> */}
-        {/* <Header /> */}
-        <Box
-          sx={{
-            p: 0,
-            minHeight: "85vh",
-          }}
-        >
-          {authenticated ? <AuthGuard>{children}</AuthGuard> : children}
-        </Box>
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <GlobalAlert />
+          {/* <AccessibilityTool /> */}
+          {/* <Header /> */}
+          <Box
+            sx={{
+              p: 0,
+              minHeight: "85vh",
+            }}
+          >
+            {authenticated ? <AuthGuard>{children}</AuthGuard> : children}
+          </Box>
+        </LocalizationProvider>
       </NotifierProvider>
     </ThemeProvider>
   );

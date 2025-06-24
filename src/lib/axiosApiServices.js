@@ -202,8 +202,8 @@ export const sraRecognazationFetchAll = async (id) => {
 
 //University
 export const universityFetchAll = async (state) => {
-  const path = `/universities/fetchUniversitiesByState/Karnataka`;
-  const res = await axiosInstance(REGESTRATION).get(path);
+  const path = `/university/fetchAll`;
+  const res = await axiosInstance(BASE_URL_MASTER).get(path);
   return res && res.data ? res.data : null;
 };
 
@@ -274,3 +274,14 @@ export const getInstituteDetails = async (instituteId) => {
 //   const res = await axiosInstance(KeyCloakBase, token).get(path);
 //   return res && res.data ? res.data : null;
 // }
+
+export const UpdateNewFile = async (payload) => {
+  const token = getAuthToken();
+  const path = `/update`;
+  const res = await axiosInstance(BASE_URL_MEDIA, token, CONTENT_TYPE_MULTIPART_FORM_DATA).post(
+    path,
+    payload,
+  );
+  return res && res.data ? res.data : null;
+};
+
