@@ -1,0 +1,368 @@
+"use client";
+import React, { useState } from "react";
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  Drawer,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Box,
+  TextField,
+  InputAdornment,
+  Button,
+  Menu,
+  MenuItem,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+} from "@mui/material";
+
+// MUI Icons
+import MenuIcon from "@mui/icons-material/Menu";
+import HomeIcon from "@mui/icons-material/Home";
+import InfoIcon from "@mui/icons-material/Info";
+import ContactMailIcon from "@mui/icons-material/ContactMail";
+import SearchIcon from "@mui/icons-material/Search";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import Dashboard from "@/container/Dashboard";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import LogoutIcon from "@mui/icons-material/Logout";
+import { useAuth } from "@/context/AuthContext";
+import { useInstituteDetails } from "@/context/InstituteDetailsContext";
+
+// Image URLs from the provided crops
+const redLogoUrl = "/logos/naac.png";
+const emblemUrl = "/logos/nationalemblem.png";
+const collegeLogoUrl = "/logos/college.png";
+
+const drawerWidth = 240;
+
+const mockUser = {
+  name: "N.M.S.M. GOVERNMENT COLLEGE, KALPETTA",
+  email: "college@example.com",
+};
+
+const Header = () => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const {
+    keycloak,
+    authenticated,
+    loading,
+    profile,
+    roles,
+    userInfo,
+    login,
+    logout,
+  } = useAuth();
+  const [anchorEl, setAnchorEl] = useState(null);
+  const isMenuOpen = Boolean(anchorEl);
+  const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
+  console.log("userInfo", userInfo);
+  const { previewData, error } = useInstituteDetails();
+  console.log(
+    "previewData=====",
+    previewData,
+    "\n",
+    "errrorororororo====",
+    error
+  );
+  console.log(
+    "previewData.basicDetails.nameOfInstitute",
+    previewData?.basicDetails?.nameOfInstitute
+  );
+
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event.type === "keydown" &&
+      (event.key === "Tab" || event.key === "Shift")
+    ) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
+
+  const handleProfileMenuOpen = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleProfileMenuClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleOpenProfileDialog = () => {
+    setProfileDialogOpen(true);
+  };
+
+  const handleCloseProfileDialog = () => {
+    setProfileDialogOpen(false);
+  };
+
+  const handleProfileClick = () => {
+    handleProfileMenuClose(); // First, close the dropdown menu
+    handleOpenProfileDialog(); // Then, open the dialog
+  };
+
+  const handleLogout = () => {
+    logout();
+  };
+
+  const handleLogin = () => {
+    login(); // Simulate login
+  };
+
+  const drawerItems = [
+    { text: "Home", icon: <HomeIcon /> },
+    { text: "About", icon: <InfoIcon /> },
+    { text: "Contact", icon: <ContactMailIcon /> },
+  ];
+
+  const drawerList = (
+    <Box
+      sx={{ width: drawerWidth }}
+      role="presentation"
+      onClick={toggleDrawer(false)}
+      onKeyDown={toggleDrawer(false)}
+    >
+      <Toolbar />
+      <List>
+        {drawerItems.map(({ text, icon }) => (
+          <ListItem button key={text}>
+            <ListItemIcon>{icon}</ListItemIcon>
+            <ListItemText primary={text} />
+          </ListItem>
+        ))}
+      </List>
+    </Box>
+  );
+
+  const renderProfileMenu = (
+    <Menu
+      anchorEl={anchorEl}
+      anchorOrigin={{
+        vertical: "bottom",
+        horizontal: "right",
+      }}
+      keepMounted
+      transformOrigin={{
+        vertical: "top",
+        horizontal: "right",
+      }}
+      open={isMenuOpen}
+      onClose={handleProfileMenuClose}
+    >
+      <MenuItem onClick={handleProfileClick}>
+        <ListItemIcon>
+          <AccountCircleIcon fontSize="small" />
+        </ListItemIcon>
+        Profile
+      </MenuItem>
+      <MenuItem onClick={handleLogout}>
+        <ListItemIcon>
+          <LogoutIcon fontSize="small" />
+        </ListItemIcon>
+        Logout
+      </MenuItem>
+    </Menu>
+  );
+
+  const renderProfileDialog = (
+    <Dialog open={isProfileDialogOpen} onClose={handleCloseProfileDialog}>
+      <DialogTitle>User Profile</DialogTitle>
+      <DialogContent>
+        {/* We check if user exists before trying to access its properties */}
+        {userInfo && (
+          <Box sx={{ minWidth: 400 }}>
+            <Typography variant="h6" component="div" gutterBottom>
+              {previewData?.basicDetails?.nameOfInstitute}
+            </Typography>
+            <DialogContentText>
+              <strong>Email:</strong>{" "}
+              {previewData?.basicDetails?.institutionEmailId}
+            </DialogContentText>
+          </Box>
+        )}
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={handleCloseProfileDialog}>Close</Button>
+      </DialogActions>
+    </Dialog>
+  );
+
+  return (
+    <Box sx={{ display: "flex" }}>
+      {/* AppBar - Common for both mobile and desktop */}
+      <AppBar
+        position="fixed"
+        sx={{
+          zIndex: (theme) => theme.zIndex.drawer + 1,
+          backgroundColor: "white",
+          color: "black",
+          boxShadow: "0 1px 2px 0 rgba(0,0,0,0.05)",
+        }}
+      >
+        <Toolbar sx={{ justifyContent: "space-between" }}>
+          {/* --- MOBILE/TABLET VIEW --- */}
+          <Box
+            sx={{
+              display: { xs: "flex", md: "none" },
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "100%",
+            }}
+          >
+            {/* Left side - Logo and text */}
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <img
+                src={collegeLogoUrl}
+                alt="College Logo"
+                style={{ height: "40px" }}
+              />
+              <Typography
+                variant="subtitle1"
+                sx={{ ml: 1, fontWeight: "bold" }}
+              >
+                NMSM GC
+              </Typography>
+            </Box>
+
+            {/* Right side - Menu Icon */}
+            <IconButton
+              color="inherit"
+              aria-label="open drawer"
+              edge="end"
+              onClick={toggleDrawer(true)}
+            >
+              <MenuIcon />
+            </IconButton>
+          </Box>
+
+          {/* --- DESKTOP VIEW --- */}
+
+          <Box
+            sx={{
+              display: { xs: "none", md: "flex" },
+              width: "100%",
+              alignItems: "center",
+            }}
+          >
+            {/* Left Section */}
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <img src={redLogoUrl} alt="Red Logo" style={{ height: "50px" }} />
+              <img
+                src={emblemUrl}
+                alt="National Emblem"
+                style={{ height: "50px" }}
+              />
+            </Box>
+
+            {/* Center Section */}
+            <Box
+              sx={{
+                flexGrow: 1,
+                display: "flex",
+                justifyContent: "center",
+                px: 2,
+              }}
+            >
+              {/* <TextField
+                variant="outlined"
+                placeholder="search here"
+                size="small"
+                sx={{
+                  width: "100%",
+                  maxWidth: "400px",
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "20px",
+                    backgroundColor: "#f5f5f5",
+                    "& fieldset": { borderColor: "#e0e0e0" },
+                  },
+                }}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon sx={{ color: "grey.500" }} />
+                    </InputAdornment>
+                  ),
+                }}
+              /> */}
+            </Box>
+
+            {/* Right Section */}
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+              <img
+                src={collegeLogoUrl}
+                alt="College Logo"
+                style={{ height: "25px" }}
+              />
+              {authenticated && userInfo ? (
+                <>
+                  <Button
+                    onClick={handleProfileMenuOpen} // Open menu on click
+                    endIcon={<KeyboardArrowDownIcon />}
+                    sx={{
+                      color: "black",
+                      textTransform: "none",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {previewData?.basicDetails.nameOfInstitute}
+                  </Button>
+                </>
+              ) : (
+                // If user is not logged in, show a Login button
+                <Button
+                  variant="contained"
+                  onClick={handleLogin} // Simulate login on click
+                  sx={{ textTransform: "none" }}
+                >
+                  Login
+                </Button>
+              )}
+              <IconButton size="small" sx={{ color: "grey.700" }}>
+                <MailOutlineIcon />
+              </IconButton>
+              <IconButton size="small" sx={{ color: "grey.700" }}>
+                <NotificationsNoneIcon />
+              </IconButton>
+              <Button
+                endIcon={<KeyboardArrowDownIcon />}
+                sx={{ color: "black", textTransform: "none" }}
+              >
+                ENG
+              </Button>
+            </Box>
+          </Box>
+        </Toolbar>
+      </AppBar>
+      {renderProfileMenu}
+      {renderProfileDialog}
+      {/* --- DRAWER (for Mobile) --- */}
+      <Drawer
+        anchor="right"
+        open={drawerOpen}
+        onClose={toggleDrawer(false)}
+        sx={{
+          display: { xs: "block", md: "none" }, // Only show drawer logic on mobile
+          "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth },
+        }}
+      >
+        {drawerList}
+      </Drawer>
+
+      <Box sx={{ flexGrow: 1, p: 3 }}>
+        <Toolbar /> <Dashboard />
+      </Box>
+    </Box>
+  );
+};
+
+export default Header;
