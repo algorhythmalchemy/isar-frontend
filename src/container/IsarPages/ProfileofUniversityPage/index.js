@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-function ProfileofUniversityPage() {
-  return (
-    <div>ProfileofUniversityPage</div>
-  )
-}
+const ProfileOfUniversityPage = () => {
+  return <div>ProfileOfUniversityPage</div>;
+};
 
-export default ProfileofUniversityPage
+export default ProfileOfUniversityPage;

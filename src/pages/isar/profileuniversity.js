@@ -1,13 +1,18 @@
-import ProfileofUniversityPage from '@/container/IsarPages/ProfileofUniversityPage'
-import { Box } from '@mui/material'
-import React from 'react'
+import React from "react";
+import { Box } from "@mui/material";
+import Head from "next/head";
+import ProfileofUniversityPage from "@/container/IsarPages/ProfileofUniversityPage";
 
-function ProfileofUniversity() {
+export default function ProfileOfUniversity() {
   return (
-   <Box>
-    <ProfileofUniversityPage/>
-   </Box>
-  )
+    <Box>
+      <Head>
+        <title>Profile of University | NAAC</title>
+        <meta name="description" content="NAAC Profile of University" />
+        <meta property="og:title" content="Profile of University" />
+        <meta property="og:description" content="NAAC Profile of University" />
+      </Head>
+      <ProfileofUniversityPage />
+    </Box>
+  );
 }
-
-export default ProfileofUniversity

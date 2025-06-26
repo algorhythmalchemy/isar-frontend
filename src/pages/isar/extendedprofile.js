@@ -1,12 +1,18 @@
-import ExtendedprofilePage from "@/container/IsarPages/ExtendedprofilePage"
-import { Box } from "@mui/material"
+import React from "react";
+import { Box } from "@mui/material";
+import Head from "next/head";
+import ExtendedProfileForm from "@/container/IsarPages/ExtendedProfileForm";
 
-function Extendedprofile() {
+export default function ExtendedProfile() {
   return (
     <Box>
-      <ExtendedprofilePage/>
+      <Head>
+        <title>Executive Profile | NAAC</title>
+        <meta name="description" content="NAAC Executive Profile" />
+        <meta property="og:title" content="Executive Profile" />
+        <meta property="og:description" content="NAAC Executive Profile" />
+      </Head>
+      <ExtendedProfileForm />
     </Box>
-  )
+  );
 }
-
-export default Extendedprofile

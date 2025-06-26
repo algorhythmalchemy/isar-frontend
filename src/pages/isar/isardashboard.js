@@ -1,11 +1,18 @@
-import IsarDashboardPage from '@/container/IsarPages/IsarDashboardPage'
-import { Box } from '@mui/material'
-import React from 'react'
+import React from "react";
+import { Box } from "@mui/material";
+import Head from "next/head";
+import IsarDashboardPage from "@/container/IsarPages/IsarDashboardPage";
 
-function IsarDashboard() {
+export default function ISARDashboard() {
   return (
-    <Box><IsarDashboardPage/></Box>
-  )
+    <Box>
+      <Head>
+        <title>ISAR Dashboard | NAAC</title>
+        <meta name="description" content="NAAC ISAR Dashboard" />
+        <meta property="og:title" content="ISAR Dashboard" />
+        <meta property="og:description" content="NAAC ISAR Dashboard" />
+      </Head>
+      <IsarDashboardPage />
+    </Box>
+  );
 }
-
-export default IsarDashboard

@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-function IsarDashboardPage() {
-  return (
-    <div>IsarDashboardPage</div>
-  )
-}
+const IsarDashboardPage = () => {
+  return <div>IsarDashboardPage</div>;
+};
 
-export default IsarDashboardPage
+export default IsarDashboardPage;

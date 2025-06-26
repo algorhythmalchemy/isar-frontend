@@ -1,7 +1,7 @@
 import React from "react";
 
-function StudentDetailsPage() {
+const StudentDetailsPage = () => {
   return <div>StudentDetailsPage</div>;
-}
+};
 
 export default StudentDetailsPage;
