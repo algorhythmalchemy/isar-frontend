@@ -12,7 +12,14 @@ const routes = {
   MAINCONTENT: "/maincontent",
   CLARIFICATION: "/clarification",
   IRBADASHBOARD:"/irba",
-  IRBATABLE:"/irbatable"
+  IRBATABLE:"/irbatable",
+  ISAREXTENDEDPROFILE:"/isar/extendedprofile",
+  ISARQAF:"/isar/qaf",
+  ISAREXTENDEDSUMMARY:"/isar/executivesummary",
+  ISARPROFILEUNIVERSITY:"/isar/profileuniversity",
+  ISARSTUDENTDETAILS:"/isar/studentdetails",
+  ISARISARDASHBOARD:"/isar/isardashboard"
+
 };
 
 export default routes;

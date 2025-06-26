@@ -10,7 +10,24 @@ export const sidebarItems = [
       { text: "Clarification", path: routes?.CLARIFICATION },
     ],
   },
-  { text: "Manage ISAR", type: "accordion", children: [] },
+  {
+    text: "Manage ISAR",
+    type: "accordion",
+    children: [
+      {
+        text: "ISAR Daashboard",
+        path: routes?.ISARISARDASHBOARD,
+      },
+      { text: "Profile of University", path: routes?.ISARPROFILEUNIVERSITY },
+      { text: "Executive Summary", path: routes?.ISAREXTENDEDSUMMARY },
+      { text: "Extended Profile", path: routes?.ISAREXTENDEDPROFILE },
+      { text: "Quality Attribute Framework (QAF)", path: routes?.ISARQAF },
+      {
+        text: "Student details for satisfaction survey",
+        path: routes?.ISARSTUDENTDETAILS,
+      },
+    ],
+  },
   {
     text: "Manage IRBA",
     type: "accordion",
@@ -45,10 +62,10 @@ export const clarificationData = {
       submissionDate: "30-06-2025",
       status: "open",
       comments: [
-         {
+        {
           section: "Basic Eligibility",
           itemId: "doeotu",
-          label:"Document for Establishment of Institution",
+          label: "Document for Establishment of Institution",
           clarification: "Please upload the correct file",
         },
         {
