@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 import {
   Typography,
@@ -17,6 +18,7 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useRouter } from "next/router";
+import routes from "@/utils/routes";
 
 const ClarificationTableView = ({ data }) => {
   const router = useRouter();
@@ -47,15 +49,15 @@ const ClarificationTableView = ({ data }) => {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent:"space-between",
+                justifyContent: "space-between",
                 width: "100%",
               }}
             >
               <Typography fontWeight="bold">
                 {key} | Review Date: {group.reviewedDate} | Submission Date:{" "}
-                {group.submissionDate}
+                {group.submissionDate}   <Box>{getStatusChip(group?.status)}</Box>
               </Typography>
-              <Button
+              {/* <Button
                 variant="outlined"
                 size="small"
                 onClick={(event) => {
@@ -66,7 +68,7 @@ const ClarificationTableView = ({ data }) => {
                 sx={{ mr: 2 }}
               >
                 View Details
-              </Button>
+              </Button> */}
             </Box>
           </AccordionSummary>
           <AccordionDetails>
@@ -108,6 +110,19 @@ const ClarificationTableView = ({ data }) => {
                 </TableBody>
               </Table>
             </TableContainer>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
+              <Button
+                variant="outlined"
+                size="small"
+                disabled={group.status !== "open"}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  router.push(routes?.MAINCONTENT);
+                }}
+              >
+                View Details
+              </Button>
+            </Box>
           </AccordionDetails>
         </Accordion>
       ))}

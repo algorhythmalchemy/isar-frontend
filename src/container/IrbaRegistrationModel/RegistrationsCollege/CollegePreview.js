@@ -15,6 +15,7 @@ import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
+import { clarificationData } from "@/container/Dashboard/data";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -89,13 +90,14 @@ const formatDisplayValue = (value, fieldType) => {
 
 const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
   const [editIndex, setEditIndex] = useState(null);
-  const [expandedIndex, setExpandedIndex] = React.useState(null);
-
+  const [expandedIndex, setExpandedIndex] = useState(0);
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
 
+    if (editIndex !== stepIndex) {
+      setExpandedIndex(stepIndex);
+    }
     setEditIndex((prev) => (prev === stepIndex ? null : stepIndex));
-    setExpandedIndex(stepIndex);
   };
 
   const renderEditComponent = (stepName) => {
@@ -707,15 +709,27 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
-            <Button
-              variant="text"
-              size="small"
-              startIcon={<EditIcon />}
-              onClick={(event) => handleEditClick(event, index)}
-              sx={{ mr: 2, ml: "auto" }}
-            >
-              {editIndex === index ? "Cancel" : "Edit"}
-            </Button>
+            {editIndex === index ? (
+              <Button
+                variant="outlined"
+                color="error" // This makes the button red
+                size="small"
+                onClick={(event) => handleEditClick(event, index)}
+                sx={{ mr: 2, ml: "auto" }}
+              >
+                Cancel
+              </Button>
+            ) : (
+              <Button
+                variant="text"
+                size="small"
+                startIcon={<EditIcon />}
+                onClick={(event) => handleEditClick(event, index)}
+                sx={{ mr: 2, ml: "auto" }}
+              >
+                Edit
+              </Button>
+            )}
           </AccordionSummary>
           <AccordionDetails>
             {editIndex === index ? (

@@ -7,7 +7,10 @@ export const BASE_URL_MEDIA = "http://10.244.2.155:8989";
 
 // Staging
 export const BASE_URL = "http://10.244.3.37:8000";
-export const PAYMENT_URL = 'http://10.244.3.79:80/payment/api/';
+export const BASE_URL_INSTITUTE="http://10.244.2.184:8000"
+// export const BASE_URL_INSTITUTE =
+//   "https://naacweb-dcstaging.hyderabad.cdac.in/public/";
+export const PAYMENT_URL = "http://10.244.3.79:80/payment/api/";
 
 // export const PAYMENT_URL = "https://naacweb-dcstaging.hyderabad.cdac.in/api/";
 // export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in/api/";

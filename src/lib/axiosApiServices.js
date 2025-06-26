@@ -3,6 +3,7 @@ import axios from "axios";
 import {
   AUTH_URL,
   BASE_URL,
+  BASE_URL_INSTITUTE,
   BASE_URL_MASTER,
   BASE_URL_MEDIA,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
@@ -265,7 +266,7 @@ export const getInstituteDetails = async (instituteId) => {
   const path = `im/getinstitutedetailsbyid?instituteId=${instituteId}`;
   const header = "X-REALM";
   const headerValue = "naac2";
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_INSTITUTE, token).get(path);
   return res && res.data ? res.data : null;
 };
 

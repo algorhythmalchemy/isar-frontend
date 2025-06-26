@@ -359,7 +359,8 @@ const Header = () => {
       </Drawer>
 
       <Box sx={{ flexGrow: 1, p: 3 }}>
-        <Toolbar /> <Dashboard />
+        <Toolbar /> 
+        
       </Box>
     </Box>
   );

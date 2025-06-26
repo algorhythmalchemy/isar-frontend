@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Paper,
@@ -7,35 +7,63 @@ import {
   ListItemText,
   Collapse,
 } from "@mui/material";
-import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { useRouter } from "next/router";
 
 const Sidebar = ({ items, activeView, setActiveView }) => {
-  const [open, setOpen] = useState({ Registration: true });
+  const [open, setOpen] = useState({});
+  const routes = useRouter();
+  const { pathname } = routes;
+
+  useEffect(() => {
+    const activeParent = items.find(
+      (item) =>
+        item.type === "accordion" &&
+        item.children.some((child) => child.path === pathname)
+    );
+
+    if (activeParent) {
+      setOpen((prev) => ({
+        ...prev,
+        [activeParent.text]: true,
+      }));
+    }
+  }, [pathname, items]);
 
   const handleParentClick = (item) => {
     if (item.type === "accordion") {
       setOpen((prev) => ({ ...prev, [item.text]: !prev[item.text] }));
-    } else if (item.type === "link") {
-      setActiveView(item.text);
+    } else if (item.type === "text" && item.path) {
+      // setActiveView(item.text);
+      // if (item.path) {
+      routes.push(item.path);
+      // }
     }
   };
 
-  const handleChildClick = (childText) => {
-    setActiveView(childText);
+  const handleChildClick = (childData) => {
+    // setActiveView(childData?.text);
+    routes.push(childData?.path);
   };
 
   return (
     <Paper
       sx={{
-        width: 280,
+        width: "100%",
         minHeight: "100vh",
         bgcolor: "background.paper",
         borderRight: "1px solid #dfe3e8",
       }}
     >
-      <List component="nav" sx={{ pt: 2, px: 2 }}> {/* Use padding on the List for consistency */}
+      <List component="nav" sx={{ pt: 2, px: 2 }}>
+        {" "}
+        {/* Use padding on the List for consistency */}
         {items.map((item) => {
+          const isParentActive =
+            item.path === pathname ||
+            (item.type === "accordion" &&
+              item.children.some((child) => child.path === pathname));
           const isOpen = open[item.text];
           return (
             <React.Fragment key={item.text}>
@@ -46,21 +74,32 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                   borderRadius: 1.5,
                   mb: isOpen ? 1 : 0, // Add space below when open
                   // Match the background style from the image
-                  bgcolor: isOpen ? "#F4F6F8" : "transparent",
+                  bgcolor: isParentActive || isOpen ? "#F4F6F8" : "transparent",
                   "&:hover": {
-                    bgcolor: isOpen ? "#F4F6F8" : "action.hover",
+                    bgcolor: isParentActive || isOpen ? "#F4F6F8" : "action.hover",
                   },
                 }}
               >
                 <ListItemText
                   primary={item.text}
+                  // slotProps={{
+                  //   primary:{
+                  //     typography:{
+                  //
+                  //     }
+                  //   }
+                  // }}
                   primaryTypographyProps={{
                     fontWeight: 600,
                     color: "text.primary",
                   }}
                 />
                 {item.type === "accordion" &&
-                  (isOpen ? <KeyboardArrowUpIcon sx={{color: 'text.secondary'}} /> : <KeyboardArrowDownIcon sx={{color: 'text.secondary'}} />)}
+                  (isOpen ? (
+                    <KeyboardArrowUpIcon sx={{ color: "text.secondary" }} />
+                  ) : (
+                    <KeyboardArrowDownIcon sx={{ color: "text.secondary" }} />
+                  ))}
               </ListItemButton>
               {item.type === "accordion" && (
                 <Collapse in={isOpen} timeout="auto" unmountOnExit>
@@ -68,12 +107,13 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                     {/* We need the index to identify the last child */}
                     {item.children.map((child, index) => {
                       const isLastChild = index === item.children.length - 1;
-                      const isActive = activeView === child.text;
+                      // const isActive = activeView === child.text;
+                      const isActive = pathname === child.path;
 
                       return (
                         <ListItemButton
                           key={child.text}
-                          onClick={() => handleChildClick(child.text)}
+                          onClick={() => handleChildClick(child)}
                           sx={{
                             pl: 5, // Indentation for the text
                             py: 0.5,
@@ -84,8 +124,8 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                             // Style active child to look like the 'Form' item
                             bgcolor: isActive ? "#F4F6F8" : "transparent",
                             "&:hover": {
-                                bgcolor: isActive ? "#F4F6F8" : "action.hover",
-                            }
+                              bgcolor: isActive ? "#F4F6F8" : "action.hover",
+                            },
                           }}
                         >
                           {/* --- START: The New Curved Line --- */}
@@ -95,7 +135,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                               top: 0,
                               left: "16px", // Positioned based on parent padding
                               height: "50%",
-                              width: "15px", 
+                              width: "15px",
                               borderLeft: "1px solid #dfe3e8",
                               borderBottom: "1px solid #dfe3e8",
                               borderBottomLeftRadius: "8px", // This creates the curve!
@@ -114,13 +154,15 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                             />
                           )}
                           {/* --- END: The New Curved Line --- */}
-                          
+
                           <ListItemText
                             primary={child.text}
                             primaryTypographyProps={{
                               fontWeight: isActive ? "bold" : "normal",
                               // Make inactive text lighter to match 'Clarification'
-                              color: isActive ? "text.primary" : "text.secondary",
+                              color: isActive
+                                ? "text.primary"
+                                : "text.secondary",
                             }}
                           />
                         </ListItemButton>
