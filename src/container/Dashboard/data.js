@@ -45,23 +45,24 @@ export const clarificationData = {
       submissionDate: "30-06-2025",
       status: "open",
       comments: [
-        {
-          section: "section1",
-          itemId: "date_of_establishment_doc",
+         {
+          section: "Basic Eligibility",
+          itemId: "doeotu",
+          label:"Document for Establishment of Institution",
           clarification: "Please upload the correct file",
         },
         {
           section: "section2",
-          itemId: "AISHE_ID_DOC",
+          itemId: "abcf",
           clarification: "AISHE ID is not matching with the uploaded document",
         },
         {
           section: "section2",
-          itemId: "website",
+          itemId: "asdasd",
           clarification: "Provided website url is not working",
         },
         {
-          section: "section2",
+          section: "General Details",
           itemId: "minority_status_doc",
           clarification: "Document is not valid",
         },
