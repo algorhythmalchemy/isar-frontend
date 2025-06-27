@@ -13,10 +13,8 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
-import AcademicInformationCollege from "./AcademicInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
-import { clarificationData } from "@/container/Dashboard/data";
-import InfoIcon from "@mui/icons-material/Info";
+import AcademicInformationCollege from "./AcademicInformationCollege";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -109,13 +107,13 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibilityCollege />;
+        return <BasicEligibilityCollege previewData={previewData} />;
       case "General Details":
-        return <GeneralInformationCollege />;
+        return <GeneralInformationCollege previewData={previewData}/>;
       case "Academic Details":
-        return <AcademicInformationCollege />;
+        return <AcademicInformationCollege previewData={previewData}/>;
       case "Declaration & Payment":
-        return <DeclarationPaymentCollege />;
+        return <DeclarationPaymentCollege previewData={previewData}/>;
       default:
         return null;
     }

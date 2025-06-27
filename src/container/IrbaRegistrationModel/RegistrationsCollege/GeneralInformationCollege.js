@@ -36,6 +36,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import { useDispatch, useSelector } from "react-redux";
+import { maxYear } from "./validationSchemas";
 import { useFormik } from "formik";
 import {
   setIsAishe,
@@ -62,6 +63,7 @@ export default function GeneralInformationCollege() {
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
   const [collegeByManagement, setCollegeByManagement] = useState([]);
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
+    const instituteDetails = useSelector((state) => state.institute.instituteDetails);
 
   const requiredFields = [
     "collegeName",
@@ -349,6 +351,7 @@ export default function GeneralInformationCollege() {
     values?.femaleStudents,
     values?.transgenderStudents,
   ]);
+  const isPreviouslyAccreditedToggle = instituteDetails?.basicDetails?.isPreviouslyAccredited;
 
   // file releted functions
 
@@ -429,7 +432,7 @@ export default function GeneralInformationCollege() {
   };
 
   return (
-    <Box>
+     <Box>
       <FeildShower
         title="2. General Details"
         answered={answered}
@@ -497,10 +500,12 @@ export default function GeneralInformationCollege() {
               acceptedFileTypes=".pdf"
               maxFileSizeMB={values?.aisheCertificateFileSize}
               fullWidth
-              fError={errors?.aisheCertificate}
+              fError={errors?.aisheCertificateFileId}
               onBlur={formik.handleBlur}
               placeholder={"Upload AISHE certificate"}
               required
+              mediaId={values.aisheCertificateFileId || ""}
+              formik={formik}
             />
             {isAishe && (
               <Box
@@ -665,7 +670,7 @@ export default function GeneralInformationCollege() {
               autoComplete="off"
               required
               fullWidth
-              placeholder="Enter Website URL"
+              placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
               name="website"
               value={values?.website}
               onChange={handleChange}
@@ -1004,7 +1009,7 @@ export default function GeneralInformationCollege() {
                 {/* 4. Alternate Mobile */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Alternate Number
+                    Alternate Number (Optional)
                   </Typography>
                   <TextField
                     autoComplete="off"
@@ -1084,7 +1089,7 @@ export default function GeneralInformationCollege() {
                 {/* 6. Alternate Email */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Alternate e-mail
+                    Alternate e-mail (Optional)
                   </Typography>
                   <TextField
                     autoComplete="off"
@@ -1164,9 +1169,11 @@ export default function GeneralInformationCollege() {
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={values?.minorityStatusFileSize}
                       fullWidth
-                      fError={errors?.minorityStatusYes}
+                      fError={errors?.minorityStatusYesFileId}
                       onBlur={formik.handleBlur}
                       placeholder="Upload file"
+                      mediaId={values.minorityStatusYesFileId || ""}
+                      formik={formik}
                     />
                     {isMinirity && (
                       <Box
@@ -1333,6 +1340,7 @@ export default function GeneralInformationCollege() {
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
+                  disabled={isPreviouslyAccreditedToggle}
                 />
               </RadioGroup>
             </FormControl>
@@ -1350,6 +1358,11 @@ export default function GeneralInformationCollege() {
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].cycle`}
                           value={item.cycle}
+                          onInput={(e) => {
+                            e.target.value = e.target.value
+                              .replace(/[^0-9]/g, "")
+                              .slice(0, 5);
+                          }}
                           onChange={formik.handleChange}
                           error={
                             !!formik.errors.previouslyAccreditedYes?.[index]
@@ -1420,7 +1433,15 @@ export default function GeneralInformationCollege() {
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].cgpa`}
                           value={item.cgpa}
-                          onChange={formik.handleChange}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
+                              formik.setFieldValue(
+                                `previouslyAccreditedYes[${index}].cgpa`,
+                                val
+                              );
+                            }
+                          }}
                           error={
                             !!formik.errors.previouslyAccreditedYes?.[index]
                               ?.cgpa
@@ -1432,6 +1453,40 @@ export default function GeneralInformationCollege() {
                         />
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                        {/* <TextField
+                          autoComplete="off"
+                          required
+                          label="Date of Declaration (DD-MM-YYYY)"
+                          name={`previouslyAccreditedYes[${index}].declarationDate`}
+                          type="date"
+                          value={item?.declarationDate}
+                          onChange={(value) => {
+                            const field = `previouslyAccreditedYes[${index}].declarationDate`;
+                            setFieldValue(field, value);
+                            setFieldTouched(field, true, true); // mark as touched
+                          }}
+                          onBlur={handleBlur}
+                          slotProps={{
+                            inputLabel: {
+                              shrink: true,
+                            },
+                            htmlInput: {
+                              max: maxYear,
+                              min: values?.doeotuDate,
+                            },
+                          }}
+                          placeholder="MM-YYYY"
+                          helperText={
+                            touched.previouslyAccreditedYes?.[index]?.declarationDate &&
+                            errors.previouslyAccreditedYes?.[index]?.declarationDate
+                          }
+                          error={
+                            touched?.['declarationDate'] &&
+                            Boolean(errors.previouslyAccreditedYes?.[index]?.declarationDate)
+                          }
+                          sx={textField}
+                          fullWidth
+                        /> */}
                         <DatePicker
                           label="Date of Declaration"
                           name="declarationDate"
@@ -1448,7 +1503,7 @@ export default function GeneralInformationCollege() {
                                 errors.previouslyAccreditedYes?.[index]
                                   ?.declarationDate || " "
                               }`,
-                              error: `${formik.touched.previouslyAccreditedYes?.[index]?.declarationDate}`,
+                              error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
                               onblur: handleBlur,
                               size: "small",
                               style: textField,

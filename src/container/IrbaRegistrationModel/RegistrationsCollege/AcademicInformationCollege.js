@@ -35,11 +35,16 @@ import {
   getUniversityByStateId,
   universityFetchAll,
 } from "@/lib/axiosApiServices";
-import { useFormik } from "formik";
+// import { useFormik } from "formik";
 import { setInstituteDetails } from "@/store/instituteSlice";
+import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
+import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
+import { useFormik } from "formik";
 
 export default function AcademicInformationCollege() {
+  // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
+  //   formik;
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
@@ -54,6 +59,7 @@ export default function AcademicInformationCollege() {
   const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
+  const dispatch = useDispatch();
   const LevelOptionsMap = {
     degree: degreeOption,
     SRARecognition: sraLevelOption,
@@ -143,17 +149,8 @@ export default function AcademicInformationCollege() {
       console.log(values);
     },
   });
-
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
-
+  const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
+    formik;
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette?.error.main}` }}>*</span>;
   };
@@ -197,11 +194,15 @@ export default function AcademicInformationCollege() {
         const filtered = prev.filter((v) => v !== oldValue); // remove old
         return [...filtered, value]; // add new
       });
+      const filteredSRA = sraFirstOption.filter((opt) =>
+        values?.sraRecognitions.some((rec) => rec.sraRecognition === opt.value)
+      );
+      updated[index].SRARecognitionOptions = filteredSRA || [];
 
       try {
         const [degreeRes, sraRes] = await Promise.all([
           getAcdamicDegree(value),
-          getsraRecognizationLevels(), // 👈 your SRA-recognition API
+          // getsraRecognizationLevels(), // 👈 your SRA-recognition API
         ]);
 
         updated[index].degreeOptions =
@@ -210,11 +211,11 @@ export default function AcademicInformationCollege() {
             value: deg.programId,
           })) || [];
 
-        updated[index].SRARecognitionOptions =
-          sraRes?.data?.map((sra) => ({
-            label: sra.sraName,
-            value: sra.sraId,
-          })) || [];
+        // updated[index].SRARecognitionOptions =
+        //   sraRes?.data?.map((sra) => ({
+        //     label: sra.sraName,
+        //     value: sra.sraId,
+        //   })) || [];
       } catch (err) {
         console.error(`Error fetching level-based dropdowns for ${value}`, err);
         updated[index].degreeOptions = [];
@@ -236,7 +237,9 @@ export default function AcademicInformationCollege() {
             degree: "",
             department: "",
             specialization: "",
-            SRARecognition: "",
+            sRARecognition: "",
+            universityAffiliated: "",
+            statusOfAffilation: "",
           });
         }
       } else {
@@ -408,7 +411,31 @@ export default function AcademicInformationCollege() {
       setFieldValue(`affiliations[${index}].university`, "");
     }
   };
+  const getUsedDegrees = (currentProgIndex, currentDiscIndex) => {
+    const used = [];
+    const disciplines = values.programmes[currentProgIndex]?.disciplines || [];
 
+    disciplines.forEach((disc, dIndex) => {
+      if (dIndex !== currentDiscIndex && disc.degree) {
+        used.push(disc.degree);
+      }
+    });
+
+    return used;
+  };
+
+  const getUsedSRARecognitions = (currentProgIndex, currentDiscIndex) => {
+    const used = [];
+    const disciplines = values.programmes[currentProgIndex]?.disciplines || [];
+
+    disciplines.forEach((disc, dIndex) => {
+      if (dIndex !== currentDiscIndex && disc.sRARecognition) {
+        used.push(disc.sRARecognition);
+      }
+    });
+
+    return used;
+  };
   // const getinstitutedData = async () => {
   //   try {
   //     const response = await getinstitutedetails(userInfo.username);
@@ -565,17 +592,17 @@ export default function AcademicInformationCollege() {
                 onBlur={handleBlur}
               >
                 <FormControlLabel
-                  value="affiliated"
+                  value=" Affiliated College "
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Affiliated College"
                 />
                 <FormControlLabel
-                  value="autonomous"
+                  value="Autonomous College"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Autonomous College"
                 />
                 <FormControlLabel
-                  value="standalone"
+                  value="Stand-alone Institution"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Stand-alone Institution"
                 />
@@ -598,9 +625,12 @@ export default function AcademicInformationCollege() {
                     handleFileClear("typeOfCollegeFile");
                   }}
                   acceptedFileTypes=".pdf"
-                  onFileSelect={(file, error) =>
-                    handleFileSelect(file, error, "typeOfCollegeFile")
-                  }
+                  onFileSelect={(file, error) => {
+                    handleFileSelect(file, error, "typeOfCollegeFile");
+                    if (file != null) {
+                      dispatch(setUploadFileTitle(true));
+                    }
+                  }}
                   onUpload={async (file) => {
                     const response = await handleUpload(
                       file,
@@ -613,10 +643,12 @@ export default function AcademicInformationCollege() {
                   }}
                   maxFileSizeMB={values.typeOfCollegeFile || 10}
                   fullWidth
-                  fError={errors?.typeOfCollegeFile}
+                  fError={errors?.typeOfCollegeFileId}
                   onBlur={handleBlur}
                   title={"Choose a file"}
                   placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  mediaId={values.typeOfCollegeFileId || ""}
+                  formik={formik}
                 />
               </Box>
             )}
@@ -749,13 +781,16 @@ export default function AcademicInformationCollege() {
                                 );
                               }}
                               acceptedFileTypes={values?.isSRAFileType}
-                              onFileSelect={(file, error) =>
+                              onFileSelect={(file, error) => {
                                 handleFileSelect(
                                   file,
                                   error,
                                   `sraRecognitions[${index}].isSRAFile`
-                                )
-                              }
+                                );
+                                if (file != null) {
+                                  dispatch(setUploadFileTitle(true));
+                                }
+                              }}
                               onUpload={async (file) => {
                                 const response = await handleUpload(
                                   file,
@@ -766,16 +801,26 @@ export default function AcademicInformationCollege() {
                                     response,
                                     `sraRecognitions[${index}].isSRA`
                                   );
+                                  dispatch(setUploadFileTitle(false));
+                                  await formik.setFieldValue(
+                                    `sraRecognitions[${index}].isSRAFileId`,
+                                    response?.data?.mediaId || ""
+                                  );
                                   return response;
                                 }
                               }}
                               maxFileSizeMB={values.isSRAFileSize}
                               fullWidth
                               fError={
-                                errors?.sraRecognitions?.[index]?.isSRAFile
+                                errors?.sraRecognitions?.[index]?.isSRAFileId
                               }
                               onBlur={handleBlur}
                               title={"Choose a file"}
+                              mediaId={
+                                values?.sraRecognitions?.[index]?.isSRAFileId ||
+                                ""
+                              }
+                              formik={formik}
                             />
                           </Box>
                         </Grid>
@@ -905,7 +950,7 @@ export default function AcademicInformationCollege() {
                           touched.affiliations?.[index]?.university &&
                           errors.affiliations?.[index]?.university
                         }
-                        options={universitynameOption}
+                        options={values.affiliations[index].universityOption}
                         sx={styeleTextDropdwon}
                       />
                     </Grid>
@@ -921,27 +966,40 @@ export default function AcademicInformationCollege() {
                           handleFileClear(`affiliations[${index}].file`)
                         }
                         acceptedFileTypes=".pdf"
-                        onFileSelect={(file, error) =>
+                        onFileSelect={(file, error) => {
                           handleFileSelect(
                             file,
                             error,
                             `affiliations[${index}].file`
-                          )
-                        }
+                          );
+                          if (file != null) {
+                            dispatch(setUploadFileTitle(true));
+                          }
+                        }}
                         onUpload={async (file) => {
                           const response = await handleUpload(
                             file,
                             `affiliations[${index}].file`
                           );
                           if (response?.success) {
-                            handleUploadSuccess(response, `affiliations`);
+                            handleUploadSuccess(
+                              response,
+                              `affiliations[${index}].file`
+                            );
+                            await formik.setFieldValue(
+                              `affiliations[${index}].fileId`,
+                              response?.data?.mediaId || ""
+                            );
+                            dispatch(setUploadFileTitle(false));
                             return response;
                           }
                         }}
                         fullWidth
-                        fError={errors?.affiliations?.[index]?.file}
+                        fError={errors?.affiliations?.[index]?.fileId}
                         onBlur={handleBlur}
                         title="Choose File"
+                        mediaId={values?.affiliations?.[index]?.fileId || ""}
+                        formik={formik}
                       />
                     </Grid>
 
@@ -1072,33 +1130,40 @@ export default function AcademicInformationCollege() {
                         }}
                         maxFileSizeMB={values.uploadUGCFileSize}
                         fullWidth
-                        fError={errors?.[`${section.name}File`]}
+                        fError={errors?.[`${section.name}FileFileId`]}
                         onBlur={handleBlur}
                         title={section.label}
+                        mediaId={values?.[`${section.name}FileFileId`] || ""}
+                        formik={formik}
                       />
                     </Box>
 
                     {/* Date Picker */}
                     <Box>
-                      <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <Box mt={2}>
-                          <MonthYearPicker
-                            name={dateKey}
-                            label="Select date (MM-YYYY)"
-                            value={values?.[dateKey] || null}
-                            onChange={(field, newValue) =>
-                              setFieldValue(field, newValue)
-                            }
-                            onBlur={handleBlur}
-                            error={
-                              touched?.[dateKey] && Boolean(errors?.[dateKey])
-                            }
-                            helperText={touched?.[dateKey] && errors?.[dateKey]}
-                            minDate={minYear}
-                            maxDate={maxYear}
-                          />
-                        </Box>
-                      </LocalizationProvider>
+                      <TextField
+                        autoComplete="off"
+                        required
+                        label="Select date (DD-MM-YYYY)"
+                        name={dateKey}
+                        type="date"
+                        value={values?.[dateKey]}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        slotProps={{
+                          inputLabel: {
+                            shrink: true,
+                          },
+                          htmlInput: {
+                            max: maxYear,
+                            min: values?.doeotuDate,
+                          },
+                        }}
+                        placeholder="MM-YYYY"
+                        helperText={touched?.[dateKey] && errors?.[dateKey]}
+                        error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
+                        sx={textField}
+                        fullWidth
+                      />
                     </Box>
                   </>
                 )}
@@ -1118,423 +1183,491 @@ export default function AcademicInformationCollege() {
                 Number of programmes (level-wise).
               </Typography>
 
-              {formik.values.programmes.map((prog, pIndex) => (
-                <Box key={`programme-${pIndex}`}>
-                  <Grid
-                    container
-                    spacing={2}
-                    alignItems="center"
-                    justifyContent={"center"}
-                    sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
-                  >
-                    <Grid size={6}>
-                      <Typography variant="subtitle1">Level</Typography>
-                      <SelectDropdown
-                        autoComplete="off"
-                        fullWidth
-                        // label="Level"
-                        name={`programmes[${pIndex}].level`}
-                        value={prog.level}
-                        onChange={(e) =>
-                          handleProgrammeChange(pIndex, "level", e.target.value)
-                        }
-                        onBlur={formik.handleBlur}
-                        error={
-                          Boolean(formik.errors.programmes?.[pIndex]?.level) &&
-                          Boolean(formik.touched.programmes?.[pIndex]?.level)
-                        }
-                        helperText={
-                          formik.touched.programmes?.[pIndex]?.level &&
-                          formik.errors.programmes?.[pIndex]?.level
-                        }
-                        options={levelOption.filter(
-                          (opt) =>
-                            !selectedLevels.includes(opt.value) ||
-                            opt.value === prog.level
-                        )}
-                        sx={styeleTextDropdwon}
-                      />
-                    </Grid>
-
-                    <Grid size={6}>
-                      <Typography variant="subtitle1">
-                        No. of Programmes
-                      </Typography>
-                      <TextField
-                        autoComplete="off"
-                        fullWidth
-                        // label="No. of Programmes"
-                        name={`programmes[${pIndex}].numberOfProgrammes`}
-                        value={prog.numberOfProgrammes}
-                        onChange={(e) =>
-                          handleProgrammeChange(
-                            pIndex,
-                            "numberOfProgrammes",
-                            e.target.value
-                          )
-                        }
-                        onInput={(e) => {
-                          const val = e.target.value.replace(/[^0-9]/g, "");
-                          if (parseInt(val, 10) > 10) {
-                            e.target.value = "10";
-                          } else {
-                            e.target.value = val;
+              {formik?.values?.programmes.length > 0 &&
+                formik?.values?.programmes.map((prog, pIndex) => (
+                  <Box key={`programme-${pIndex}`}>
+                    <Grid
+                      container
+                      spacing={2}
+                      alignItems="center"
+                      justifyContent={"center"}
+                      sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
+                    >
+                      <Grid size={6}>
+                        <Typography variant="subtitle1">Level</Typography>
+                        <SelectDropdown
+                          autoComplete="off"
+                          fullWidth
+                          // label="Level"
+                          name={`programmes[${pIndex}].level`}
+                          value={prog.level}
+                          onChange={(e) =>
+                            handleProgrammeChange(
+                              pIndex,
+                              "level",
+                              e.target.value
+                            )
                           }
-                        }}
-                        onBlur={formik.handleBlur}
-                        error={
-                          Boolean(
+                          onBlur={formik.handleBlur}
+                          error={
+                            Boolean(
+                              formik.errors.programmes?.[pIndex]?.level
+                            ) &&
+                            Boolean(formik.touched.programmes?.[pIndex]?.level)
+                          }
+                          helperText={
+                            formik.touched.programmes?.[pIndex]?.level &&
+                            formik.errors.programmes?.[pIndex]?.level
+                          }
+                          options={levelOption.filter(
+                            (opt) =>
+                              !selectedLevels.includes(opt.value) ||
+                              opt.value === prog.level
+                          )}
+                          sx={styeleTextDropdwon}
+                        />
+                      </Grid>
+
+                      <Grid size={6}>
+                        <Typography variant="subtitle1">
+                          No. of Programmes
+                        </Typography>
+                        <TextField
+                          autoComplete="off"
+                          fullWidth
+                          // label="No. of Programmes"
+                          name={`programmes[${pIndex}].numberOfProgrammes`}
+                          value={prog.numberOfProgrammes}
+                          onChange={(e) =>
+                            handleProgrammeChange(
+                              pIndex,
+                              "numberOfProgrammes",
+                              e.target.value
+                            )
+                          }
+                          onInput={(e) => {
+                            const val = e.target.value.replace(/[^0-9]/g, "");
+                            if (parseInt(val, 10) > 10) {
+                              e.target.value = "10";
+                            } else {
+                              e.target.value = val;
+                            }
+                          }}
+                          onBlur={formik.handleBlur}
+                          error={
+                            Boolean(
+                              formik.errors.programmes?.[pIndex]
+                                ?.numberOfProgrammes
+                            ) &&
+                            Boolean(
+                              formik.touched.programmes?.[pIndex]
+                                ?.numberOfProgrammes
+                            )
+                          }
+                          helperText={
+                            formik.touched.programmes?.[pIndex]
+                              ?.numberOfProgrammes &&
                             formik.errors.programmes?.[pIndex]
                               ?.numberOfProgrammes
-                          ) &&
-                          Boolean(
-                            formik.touched.programmes?.[pIndex]
-                              ?.numberOfProgrammes
-                          )
-                        }
-                        helperText={
-                          formik.touched.programmes?.[pIndex]
-                            ?.numberOfProgrammes &&
-                          formik.errors.programmes?.[pIndex]?.numberOfProgrammes
-                        }
-                        sx={textField}
-                      />
-                    </Grid>
+                          }
+                          sx={textField}
+                        />
+                      </Grid>
 
-                    <Grid size={2}>
-                      {pIndex === formik.values.programmes.length - 1 && (
-                        <Box
-                          display={"flex"}
-                          justifyContent={"center"}
-                          alignItems={"center"}
-                        >
-                          <IconButton
-                            onClick={handleAddProgramme}
-                            sx={{
-                              borderRadius: "5px",
-                              px: "10px",
-                              mr: 1,
-                            }}
-                            color="primary"
+                      <Grid size={2}>
+                        {pIndex === formik.values.programmes.length - 1 && (
+                          <Box
+                            display={"flex"}
+                            justifyContent={"center"}
+                            alignItems={"center"}
                           >
-                            <AddIcon />
-                          </IconButton>
-                          {pIndex !== 0 && (
                             <IconButton
-                              onClick={() => handleRemoveProgramme(pIndex)}
+                              onClick={handleAddProgramme}
                               sx={{
-                                ml: 1,
                                 borderRadius: "5px",
                                 px: "10px",
+                                mr: 1,
                               }}
-                              color="error"
+                              color="primary"
                             >
-                              <DeleteIcon />
+                              <AddIcon />
                             </IconButton>
-                          )}
-                        </Box>
-                      )}
-                    </Grid>
-
-                    {/* Discipline Section */}
-                    <Grid size={12}>
-                      <Box>
-                        {prog.disciplines.map((d, dIndex) => (
-                          <Box
-                            border={1}
-                            p={2}
-                            borderRadius={2}
-                            mt={1}
-                            key={`disc-${pIndex}-${dIndex}`}
-                          >
-                            <Grid container spacing={2}>
-                              <Grid size={12}>
-                                <Typography variant="subtitle1" mt={2}>
-                                  List of Programmes {dIndex + 1}
-                                </Typography>
-                              </Grid>
-
-                              {/* Degree (Select) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 2, lg: 4, sm: 4 }}
+                            {pIndex !== 0 && (
+                              <IconButton
+                                onClick={() => handleRemoveProgramme(pIndex)}
+                                sx={{
+                                  ml: 1,
+                                  borderRadius: "5px",
+                                  px: "10px",
+                                }}
+                                color="error"
                               >
-                                <Typography variant="subtitle1">
-                                  Degree
-                                </Typography>
-                                <SelectDropdown
-                                  autoComplete="off"
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                  value={d.degree}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "degree",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={formik.handleBlur}
-                                  error={
-                                    Boolean(
-                                      formik.errors.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree
-                                    ) &&
-                                    Boolean(
-                                      formik.touched.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree
-                                    )
-                                  }
-                                  helperText={
-                                    formik.touched.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.degree &&
-                                    formik.errors.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.degree
-                                  }
-                                  options={
-                                    values.programmes[pIndex].degreeOptions ||
-                                    []
-                                  }
-                                  sx={styeleTextDropdwon}
-                                />
-                              </Grid>
-                              {/* Specialization (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 2, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  Specialization
-                                </Typography>
-                                <TextField
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                  value={d.specialization}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "specialization",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={formik.handleBlur}
-                                  error={
-                                    Boolean(
-                                      formik.errors.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.specialization
-                                    ) &&
-                                    Boolean(
-                                      formik.touched.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.specialization
-                                    )
-                                  }
-                                  helperText={
-                                    formik.touched.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.specialization &&
-                                    formik.errors.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.specialization
-                                  }
-                                  sx={textField}
-                                />
-                              </Grid>
-
-                              {/* Department (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 2, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  Department
-                                </Typography>
-                                <TextField
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                  value={d.department}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "department",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={formik.handleBlur}
-                                  error={
-                                    Boolean(
-                                      formik.errors.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department
-                                    ) &&
-                                    Boolean(
-                                      formik.touched.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department
-                                    )
-                                  }
-                                  helperText={
-                                    formik.touched.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.department &&
-                                    formik.errors.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.department
-                                  }
-                                  sx={textField}
-                                />
-                              </Grid>
-
-                              {/*University Affliated to*/}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 2, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  University affiliated to
-                                </Typography>
-                                <SelectDropdown
-                                  autoComplete="off"
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
-                                  value={d["universityAffiliated"]}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "universityAffiliated",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={formik.handleBlur}
-                                  error={
-                                    Boolean(
-                                      formik.errors.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.[
-                                        "universityAffiliated"
-                                      ]
-                                    ) &&
-                                    Boolean(
-                                      formik.touched.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.[
-                                        "universityAffiliated"
-                                      ]
-                                    )
-                                  }
-                                  helperText={
-                                    formik.touched.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.[
-                                      "universityAffiliated"
-                                    ] &&
-                                    formik.errors.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.[
-                                      "universityAffiliated"
-                                    ]
-                                  }
-                                  options={universityAllData}
-                                  sx={styeleTextDropdwon}
-                                />
-                              </Grid>
-
-                              {/* SRA Recognition (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 2, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  SRA Recognition
-                                </Typography>
-                                <SelectDropdown
-                                  autoComplete="off"
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].SRARecognition`}
-                                  value={d["SRARecognition"]}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "SRARecognition",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={formik.handleBlur}
-                                  error={
-                                    Boolean(
-                                      formik.errors.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.[
-                                        "SRARecognition"
-                                      ]
-                                    ) &&
-                                    Boolean(
-                                      formik.touched.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.[
-                                        "SRARecognition"
-                                      ]
-                                    )
-                                  }
-                                  helperText={
-                                    formik.touched.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.[
-                                      "SRARecognition"
-                                    ] &&
-                                    formik.errors.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.[
-                                      "SRARecognition"
-                                    ]
-                                  }
-                                  options={sraFirstOption}
-                                  sx={styeleTextDropdwon}
-                                />
-                              </Grid>
-
-                              {/* Status of Affiliation (Select) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 2, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  Status of Affiliation
-                                </Typography>
-                                <SelectDropdown
-                                  autoComplete="off"
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].StatusOfAffilation`}
-                                  value={d["StatusOfAffilation"]}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "StatusOfAffilation",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={formik.handleBlur}
-                                  error={
-                                    Boolean(
-                                      formik.errors.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.[
-                                        "StatusOfAffilation"
-                                      ]
-                                    ) &&
-                                    Boolean(
-                                      formik.touched.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.[
-                                        "StatusOfAffilation"
-                                      ]
-                                    )
-                                  }
-                                  helperText={
-                                    formik.touched.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.[
-                                      "StatusOfAffilation"
-                                    ] &&
-                                    formik.errors.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.[
-                                      "StatusOfAffilation"
-                                    ]
-                                  }
-                                  options={statusOfAffilation}
-                                  sx={styeleTextDropdwon}
-                                />
-                              </Grid>
-                            </Grid>
+                                <DeleteIcon />
+                              </IconButton>
+                            )}
                           </Box>
-                        ))}
-                      </Box>
+                        )}
+                      </Grid>
+
+                      {/* Discipline Section */}
+                      <Grid size={12}>
+                        <Box>
+                          {prog?.disciplines?.length > 0 &&
+                            prog?.disciplines.map((d, dIndex) => (
+                              <Box
+                                border={1}
+                                p={2}
+                                borderRadius={2}
+                                mt={1}
+                                key={`disc-${pIndex}-${dIndex}`}
+                              >
+                                <Grid container spacing={2}>
+                                  <Grid size={12}>
+                                    <Typography variant="subtitle1" mt={2}>
+                                      List of Programmes {dIndex + 1}
+                                    </Typography>
+                                  </Grid>
+
+                                  {/* Degree (Select) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 2,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Degree
+                                    </Typography>
+                                    <SelectDropdown
+                                      autoComplete="off"
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                      value={d.degree}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "degree",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={formik.handleBlur}
+                                      error={
+                                        Boolean(
+                                          formik.errors.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree
+                                        ) &&
+                                        Boolean(
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree
+                                        )
+                                      }
+                                      helperText={
+                                        formik.touched.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree &&
+                                        formik.errors.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree
+                                      }
+                                      // options={values.programmes[pIndex].degreeOptions || []}
+                                      options={(
+                                        values.programmes[pIndex]
+                                          .degreeOptions || []
+                                      ).filter(
+                                        (degOpt) =>
+                                          !getUsedDegrees(
+                                            pIndex,
+                                            dIndex
+                                          ).includes(degOpt.value) ||
+                                          degOpt.value === d.degree
+                                      )}
+                                      sx={styeleTextDropdwon}
+                                    />
+                                  </Grid>
+                                  {/* Specialization (Text) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 2,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Specialization
+                                    </Typography>
+                                    <TextField
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                      value={d.specialization}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "specialization",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={formik.handleBlur}
+                                      error={
+                                        Boolean(
+                                          formik.errors.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization
+                                        ) &&
+                                        Boolean(
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization
+                                        )
+                                      }
+                                      helperText={
+                                        formik.touched.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.specialization &&
+                                        formik.errors.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.specialization
+                                      }
+                                      sx={textField}
+                                    />
+                                  </Grid>
+
+                                  {/* Department (Text) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 2,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Department
+                                    </Typography>
+                                    <TextField
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                      value={d.department}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "department",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={formik.handleBlur}
+                                      error={
+                                        Boolean(
+                                          formik.errors.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.department
+                                        ) &&
+                                        Boolean(
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.department
+                                        )
+                                      }
+                                      helperText={
+                                        formik.touched.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.department &&
+                                        formik.errors.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.department
+                                      }
+                                      sx={textField}
+                                    />
+                                  </Grid>
+
+                                  {/*University Affliated to*/}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 2,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      University affiliated to
+                                    </Typography>
+                                    <SelectDropdown
+                                      autoComplete="off"
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
+                                      value={d["universityAffiliated"]}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "universityAffiliated",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={formik.handleBlur}
+                                      error={
+                                        Boolean(
+                                          formik.errors.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "universityAffiliated"
+                                          ]
+                                        ) &&
+                                        Boolean(
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "universityAffiliated"
+                                          ]
+                                        )
+                                      }
+                                      helperText={
+                                        formik.touched.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.[
+                                          "universityAffiliated"
+                                        ] &&
+                                        formik.errors.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.[
+                                          "universityAffiliated"
+                                        ]
+                                      }
+                                      options={universityAllData}
+                                      sx={styeleTextDropdwon}
+                                    />
+                                  </Grid>
+
+                                  {/* SRA Recognition (Text) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 2,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      SRA Recognition
+                                    </Typography>
+                                    <SelectDropdown
+                                      autoComplete="off"
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                      value={d["sRARecognition"]}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "sRARecognition",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={formik.handleBlur}
+                                      error={
+                                        Boolean(
+                                          formik.errors.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "sRARecognition"
+                                          ]
+                                        ) &&
+                                        Boolean(
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "sRARecognition"
+                                          ]
+                                        )
+                                      }
+                                      helperText={
+                                        formik.touched.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.[
+                                          "sRARecognition"
+                                        ] &&
+                                        formik.errors.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.[
+                                          "sRARecognition"
+                                        ]
+                                      }
+                                      // options={(
+                                      //   values.programmes[pIndex].SRARecognitionOptions || []
+                                      // ).filter(
+                                      //   (sraOpt) =>
+                                      //     !getUsedSRARecognitions(pIndex, dIndex).includes(
+                                      //       sraOpt.value,
+                                      //     ) || sraOpt.value === d.sRARecognition,
+                                      // )}
+                                      options={
+                                        values.programmes[pIndex]
+                                          .SRARecognitionOptions || []
+                                      }
+                                      sx={styeleTextDropdwon}
+                                    />
+                                  </Grid>
+
+                                  {/* Status of Affiliation (Select) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 2,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Status of Affiliation
+                                    </Typography>
+                                    <SelectDropdown
+                                      autoComplete="off"
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
+                                      value={d["statusOfAffilation"]}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "statusOfAffilation",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={formik.handleBlur}
+                                      error={
+                                        Boolean(
+                                          formik.errors.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "statusOfAffilation"
+                                          ]
+                                        ) &&
+                                        Boolean(
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "statusOfAffilation"
+                                          ]
+                                        )
+                                      }
+                                      helperText={
+                                        formik.touched.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.[
+                                          "statusOfAffilation"
+                                        ] &&
+                                        formik.errors.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.[
+                                          "statusOfAffilation"
+                                        ]
+                                      }
+                                      options={statusOfAffilation}
+                                      sx={styeleTextDropdwon}
+                                    />
+                                  </Grid>
+                                </Grid>
+                              </Box>
+                            ))}
+                        </Box>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                </Box>
-              ))}
+                  </Box>
+                ))}
             </Box>
           </Grid>
         </Grid>

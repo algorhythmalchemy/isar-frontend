@@ -131,49 +131,40 @@ export default function DeclarationPaymentCollege() {
     }
   };
   return (
-    <Box>
-      <FeildShower
-        title="4. Declaration & Payment"
-        answered={answered}
-        total={total}
-      />
+     <Box>
+      <FeildShower title="4. Declaration & Payment" answered={answered} total={total} />
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              4.1 Upload filled and signed Affidavit as per the template
-              provided
-              {requireSpan()}{" "}
+              4.1 Upload filled and signed Affidavit as per the template provided
+              {requireSpan()}{' '}
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Box
-              display={"flex"}
-              alignItems="center"
-              justifyContent={"flex-start"}
-            >
+            <Box display={'flex'} alignItems="center" justifyContent={'flex-start'}>
               <MuiFileUploadComponent
-                name={"affidavitUgcOthr"}
+                name={'affidavitUgcOthr'}
                 value={values?.affidavitUgcOthr}
                 onClear={() => {
                   handleFileClear(`affidavitUgcOthr`);
                 }}
                 acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                onFileSelect={(file, error) =>
-                  handleFileSelect(file, error, "affidavitUgcOthr")
-                }
+                onFileSelect={(file, error) => handleFileSelect(file, error, 'affidavitUgcOthr')}
                 onUpload={async (file) => {
-                  const response = await handleUpload(file, "affidavitUgcOthr");
+                  const response = await handleUpload(file, 'affidavitUgcOthr');
                   if (response?.success) {
-                    handleUploadSuccess(response, "affidavitUgcOthr");
+                    handleUploadSuccess(response, 'affidavitUgcOthr');
                     return response;
                   }
                 }}
                 maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                 fullWidth
-                fError={formik.errors.affidavitUgcOthr}
+                fError={formik.errors.affidavitUgcOthrFileId}
                 onBlur={formik.handleBlur}
-                title={"Choose a file"}
+                title={'Choose a file'}
+                mediaId={values.affidavitUgcOthrFileId || ''}
+                formik={formik}
               />
             </Box>
           </Grid>

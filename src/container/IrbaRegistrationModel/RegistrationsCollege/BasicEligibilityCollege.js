@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import FeildShower from "../FeildShower";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
@@ -23,14 +23,21 @@ import dayjs from "dayjs";
 import { useDispatch, useSelector } from "react-redux";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
+import { textField } from '../TextFieldStyle';
+import YearDropdown from '@/components/CustomInput/YearDropdown';
+import PopupDialog from '@/container/Auth/PoppupDialog';
 
 /* Icon ends */
 
-export default function BasicEligibilityCollege() {
+export default function BasicEligibilityCollege({previewData}) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
+  const [openPopup, setOpenPopup] = useState(false);
+  const [popupMessage, setPopupMessage] = useState("");
+  const [popupTitle, setPopupTitle] = useState("Notice");
   const requiredFields = ["doeotuDate", "doeotu", "bostugrad"];
+console.log("BasicEligibilityCollege",previewData);
 
   const formik = useFormik({
     initialValues: {
@@ -70,7 +77,7 @@ export default function BasicEligibilityCollege() {
       count + (values[field] !== null && values[field] !== "" ? 1 : 0),
     0
   );
-
+ const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
   const minStartYear1 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
     : dayjs(minYear); // if minYear is already a Day.js object; if not, convert
@@ -88,6 +95,27 @@ export default function BasicEligibilityCollege() {
     link.click();
     document.body.removeChild(link);
   };
+
+    const showMobileConflictPopup = () => {
+    setPopupTitle('Whether the College has record of atleast two batches of students graduated?');
+    setPopupMessage('You are not eligible for submission.');
+    setOpenPopup(true);
+  };
+  const handleChangeForNo = (event) => {
+    const value = event.target.value;
+    formik.setFieldValue('bostugrad', value); // Update Formik
+    if (value === 'no') {
+      showMobileConflictPopup(); // Show popup only if 'no' is selected
+    }
+  };
+  useEffect(() => {
+    if (!formik.values.bostugrad) {
+      formik.setFieldValue('bostugrad', 'yes');
+    }
+    if(previewData){
+      
+    }
+  }, [previewData]);
 
   // file releted functions
 
@@ -168,20 +196,21 @@ export default function BasicEligibilityCollege() {
   };
 
   return (
-    <Box>
-      <FeildShower
-        title="1. Basic Eligibility"
-        answered={answered}
-        total={total}
+     <Box>
+      <FeildShower title="1. Basic Eligibility" answered={answered} total={total} />
+      <PopupDialog
+        open={openPopup}
+        onClose={() => setOpenPopup(false)}
+        title={popupTitle}
+        message={popupMessage}
       />
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              1.1 Institutions are required to submit an Affidavit related to
-              submission of valid data for IRBA and ISAR. You are required to
-              submit the signed copy of the Affidavit at the end of the IRBA
-              submission. Please read the Affidavit before proceeding further.
+              1.1 Institutions are required to submit an Affidavit related to submission of valid
+              data for IRBA and ISAR. You are required to submit the signed copy of the Affidavit at
+              the end of the IRBA submission. Please read the Affidavit before proceeding further.
             </Typography>
           </Grid>
           <Grid size={12}>
@@ -190,15 +219,14 @@ export default function BasicEligibilityCollege() {
                 onClick={downloadPDF}
                 variant="contained"
                 sx={{
-                  height: "43px",
-
+                  height: '43px',
                   padding: 2.5,
-                  backgroundColor: "#d2dfff",
-                  borderRadius: "10px",
-                  color: "#162f6a",
-                  textTransform: "none",
-                  "&:hover": {
-                    backgroundColor: "#c0d0ff",
+                  backgroundColor: '#d2dfff',
+                  borderRadius: '10px',
+                  color: '#162f6a',
+                  textTransform: 'none',
+                  '&:hover': {
+                    backgroundColor: '#c0d0ff',
                   },
                   gap: 1,
                 }}
@@ -207,10 +235,10 @@ export default function BasicEligibilityCollege() {
                 <Typography
                   sx={{
                     fontFamily: "'Noto Sans', Helvetica, sans-serif",
-                    fontSize: "18px",
+                    fontSize: '18px',
                     fontWeight: 400,
-                    letterSpacing: "0.5px",
-                    lineHeight: "24.3px",
+                    letterSpacing: '0.5px',
+                    lineHeight: '24.3px',
                   }}
                 >
                   Download Template
@@ -224,121 +252,89 @@ export default function BasicEligibilityCollege() {
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>
           </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <DatePicker
-              views={["year", "month"]}
+          <Grid size={{ xs: 12, md: 4 }}>
+            <TextField
+              autoComplete="off"
+              required
               label="Select date (MM-YYYY)"
+              name="doeotuDate"
+              type="month"
               value={values?.doeotuDate}
-              onChange={(value) => {
-                setFieldValue("doeotuDate", value);
-                setFieldTouched("doeotuDate", true, true);
-              }}
+              onChange={handleChange}
               onBlur={handleBlur}
-              minDate={minYear}
-              maxDate={maxYear}
-              renderInput={(params) => (
-                <TextField
-                  autoComplete="off"
-                  {...params}
-                  placeholder="Select date (MM-YYYY)"
-                  name="doeotuDate"
-                  error={touched?.doeotuDate && Boolean(errors?.doeotuDate)}
-                  helperText={touched?.doeotuDate && errors?.doeotuDate}
-                  variant="outlined"
-                  fullWidth
-                  sx={{
-                    "& .MuiOutlinedInput-root": {
-                      height: "24px",
-                      borderRadius: "12px", // Rounded corners
-                      paddingRight: "8px",
-                    },
-                    "& .MuiInputBase-input": {
-                      padding: "10px 14px",
-                    },
-                    "& .MuiSvgIcon-root": {
-                      color: "#162f6a", // Calendar icon color
-                    },
-                  }}
-                  slotProps={{
-                    inputLabel: {
-                      shrink: true,
-                    },
-                  }}
-                />
-              )}
+              slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
+                htmlInput: {
+                  max: maxYear,
+                },
+              }}
+              placeholder="MM-YYYY"
+              helperText={touched?.doeotuDate && errors?.doeotuDate}
+              error={touched.doeotuDate && Boolean(errors.doeotuDate)}
+              sx={textField}
+              fullWidth
             />
-            {touched?.doeotuDate && errors?.doeotuDate && (
-              <Typography color="error">{errors?.doeotuDate}</Typography>
-            )}
           </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Box
-              display={"flex"}
-              alignItems="center"
-              justifyContent={"flex-start"}
-            >
+          <Grid size={{ xs: 12, md: 8 }}>
+            <Box display={'flex'} alignItems="center" justifyContent={'flex-start'}>
               <MuiFileUploadComponent
-                name={"doeotu"}
+                name={'doeotu'}
                 value={values?.doeotu}
                 onClear={() => {
-                  handleFileClear("doeotu");
+                  handleFileClear('doeotu');
                   dispatch(setUploadFileTitle(false));
                 }}
                 acceptedFileTypes=".pdf"
                 onFileSelect={(file, error) => {
-                  handleFileSelect(file, error, "doeotu");
+                  handleFileSelect(file, error, 'doeotu');
                   if (file != null) {
                     dispatch(setUploadFileTitle(true));
                   }
                 }}
                 onUpload={async (file) => {
-                  const response = await handleUpload(file, "doeotu");
+                  const response = await handleUpload(file, 'doeotu');
                   if (response?.success) {
-                    handleUploadSuccess(response, "doeotu");
+                    handleUploadSuccess(response, 'doeotu');
                     dispatch(setUploadFileTitle(false));
                     return response;
                   }
                 }}
                 maxFileSizeMB={values.doeotuFileSize}
                 fullWidth
-                fError={errors?.doeotu}
+                fError={
+                  errors?.doeotuFileId || (isUpload && `Click the upload icon to upload the PDF.`)
+                }
                 onBlur={handleBlur}
-                title={"Choose a file"}
+                title={'Choose a file'}
+                mediaId={values.doeotuFileId || ''}
+                formik={formik}
               />
             </Box>
-            {isUpload && (
-              <Box
-                sx={{
-                  color: "red",
-                }}
-              >
-                Click the upload icon to upload the PDF.
-              </Box>
-            )}
           </Grid>
           <Grid size={12}>
             <FormControl>
               <Typography id="demo-bostugrad" variant="h6">
-                1.3 Whether the College has record of atleast two batches of
-                students graduated?
+                1.3 Whether the College has record of atleast two batches of students graduated?
                 {requireSpan()}
               </Typography>
               <RadioGroup
                 row
                 name="bostugrad"
                 value={values?.bostugrad}
-                onChange={handleChange}
+                onChange={handleChangeForNo}
                 onBlur={handleBlur}
-                sx={{ mt: 2, color: "grey" }}
+                sx={{ mt: 2, color: 'grey' }}
               >
                 <FormControlLabel
                   value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
+                  control={<Radio sx={{ color: 'grey' }} />}
                   label="Yes"
                 />
                 <FormControlLabel
                   value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
+                  control={<Radio sx={{ color: 'grey' }} />}
                   label="No"
                 />
               </RadioGroup>
@@ -347,74 +343,48 @@ export default function BasicEligibilityCollege() {
               )}
             </FormControl>
           </Grid>
-          {values?.bostugrad === "yes" && (
+          {values?.bostugrad === 'yes' && (
             <>
               <Grid>
                 <Box>
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
-                <DatePicker
-                  views={["year"]}
+                <YearDropdown
+                  name="startYear1"
                   label="Academic Year1"
                   value={values?.startYear1}
                   onChange={(val) => {
-                    setFieldValue("startYear1", val);
+                    console.log('values of the date', val);
+                    setFieldValue('startYear1', val);
                   }}
-                  onBlur={handleBlur}
-                  minDate={minStartYear1}
-                  maxDate={maxYear}
-                  enableAccessibleFieldDOMStructure={false} // 👈 Required to use classic TextField
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      autoComplete: "off",
-                      inputProps: {
-                        readOnly: true, // 👈 Disable typing
-                      },
-                    },
-                  }}
-                  sx={{
-                    backgroundColor: "#D2DFFF",
-                  }}
+                  minYear={minStartYear1}
+                  maxYear={maxYear}
+                  error={touched.startYear1 && Boolean(errors.startYear1)}
+                  helperText={touched.startYear1 && errors.startYear1}
+                  sx={textField}
+                  required
                 />
-
-                {touched?.startYear1 && errors?.startYear1 && (
-                  <Typography color="error">{errors?.startYear1}</Typography>
-                )}
               </Grid>
 
               <Grid>
                 <Box>
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
-                <DatePicker
-                  views={["year"]}
+                <YearDropdown
+                  name="startYear2"
                   label="Academic Year2"
                   value={values?.startYear2}
                   onChange={(val) => {
-                    setFieldValue("startYear2", val);
+                    console.log('values of the date', val);
+                    setFieldValue('startYear2', val);
                   }}
-                  onBlur={handleBlur}
-                  minDate={minStartYear2}
-                  maxDate={maxYear}
-                  enableAccessibleFieldDOMStructure={false} // 👈 Required to use classic TextField
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      autoComplete: "off",
-                      inputProps: {
-                        readOnly: true, // 👈 Disable typing
-                      },
-                    },
-                  }}
-                  sx={{
-                    backgroundColor: "#D2DFFF",
-                  }}
-                  s
+                  minYear={minStartYear2}
+                  maxYear={maxYear}
+                  error={touched.startYear2 && Boolean(errors.startYear2)}
+                  helperText={touched.startYear2 && errors.startYear2}
+                  sx={textField}
+                  required
                 />
-                {touched?.startYear2 && errors?.startYear2 && (
-                  <Typography color="error">{errors?.startYear2}</Typography>
-                )}
               </Grid>
             </>
           )}
