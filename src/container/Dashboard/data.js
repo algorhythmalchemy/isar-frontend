@@ -15,7 +15,7 @@ export const sidebarItems = [
     type: "accordion",
     children: [
       {
-        text: "ISAR Daashboard",
+        text: "ISAR Dashboard",
         path: routes?.ISARISARDASHBOARD,
       },
       { text: "Profile of University", path: routes?.ISARPROFILEUNIVERSITY },
