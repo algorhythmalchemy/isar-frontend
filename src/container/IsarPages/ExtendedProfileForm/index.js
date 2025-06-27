@@ -1,18 +1,17 @@
 import React, { useState } from "react";
-import {
-  Box,
-  Grid,
-  TextField,
-  Typography,
-  Button,
-  IconButton,
-  Paper,
-} from "@mui/material";
-import UploadIcon from "@mui/icons-material/Upload";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Paper from "@mui/material/Paper";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { useFormik } from "formik";
+import UploadIcon from "@mui/icons-material/Upload";
 import * as Yup from "yup";
+import { useFormik } from "formik";
+import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import {
@@ -25,48 +24,94 @@ import {
   section4,
   section4SD,
 } from "./PFTText";
-import { useTranslation } from "react-i18next";
+import { FILE_SIZE, SUPPORTED_FORMATS } from "@/utils/constant";
 
 const validationSchema = Yup.object().shape({
+  // Section 1: Max 5 digits
   studentYear1: Yup.number()
-    .typeError("Year1 can only be number")
-    .required("Required")
-    .positive("Must be positive"),
+    .typeError("Year 1 must be a number")
+    .required("Year 1 is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
   studentYear2: Yup.number()
-    .typeError("Year2 can only be number")
-    .required("Required")
-    .positive("Must be positive"),
+    .typeError("Year 2 must be a number")
+    .required("Year 2 is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
   studentYear3: Yup.number()
-    .typeError("Year3 can only be number")
-    .required("Required")
-    .positive("Must be positive"),
-  studentFileDesc: Yup.string().required("Required"),
+    .typeError("Year 3 must be a number")
+    .required("Year 3 is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
+  studentFileDesc: Yup.string().required("File description is required"),
+  // studentFile: Yup.mixed()
+  //   .required("Supporting document is required")
+  //   .test("fileSize", "File too large (max 10MB)", (value) =>
+  //     value ? value.size <= FILE_SIZE : false
+  //   )
+  //   .test("fileType", "Only PDF allowed", (value) =>
+  //     value ? SUPPORTED_FORMATS.includes(value.type) : false
+  //   ),
 
+  // Section 2: Max 4 digits
   teacherYear1: Yup.number()
-    .typeError("Teacher Year1 can only be number")
-    .required("Required")
-    .positive("Must be positive"),
+    .typeError("Year 1 must be a number")
+    .required("Year 1 is required")
+    .positive("Must be positive")
+    .max(9999, "Cannot be more than 4 digits"),
   teacherYear2: Yup.number()
-    .typeError("Teacher Year2 can only be number")
-    .required("Required")
-    .positive("Must be positive"),
+    .typeError("Year 2 must be a number")
+    .required("Year 2 is required")
+    .positive("Must be positive")
+    .max(9999, "Cannot be more than 4 digits"),
   teacherYear3: Yup.number()
-    .typeError("Teacher Year3 can only be number")
-    .required("Required")
-    .positive("Must be positive"),
-  teacherFileDesc: Yup.string().required("Required"),
+    .typeError("Year 3 must be a number")
+    .required("Year 3 is required")
+    .positive("Must be positive")
+    .max(9999, "Cannot be more than 4 digits"),
+  teacherFileDesc: Yup.string().required("File description is required"),
+  // teacherFile: Yup.mixed()
+  //   .required("Supporting document is required")
+  //   .test("fileSize", "File too large (max 10MB)", (value) =>
+  //     value ? value.size <= FILE_SIZE : false
+  //   )
+  //   .test("fileType", "Only PDF allowed", (value) =>
+  //     value ? SUPPORTED_FORMATS.includes(value.type) : false
+  //   ),
 
+  // Section 3: Max 4 digits
   noRepeatTeacher: Yup.number()
-    .typeError("Teacher count can only be number")
-    .required("Required")
-    .positive("Must be positive"),
-  noRepeatTeacherFileDesc: Yup.string().required("Required"),
+    .typeError("Teacher count must be a number")
+    .required("Number of full-time teachers is required")
+    .positive("Must be positive")
+    .max(9999, "Cannot be more than 4 digits"),
+  noRepeatTeacherFileDesc: Yup.string().required(
+    "File description is required"
+  ),
+  // noRepeatTeacherFile: Yup.mixed()
+  //   .required("Supporting document is required")
+  //   .test("fileSize", "File too large (max 10MB)", (value) =>
+  //     value ? value.size <= FILE_SIZE : false
+  //   )
+  //   .test("fileType", "Only PDF allowed", (value) =>
+  //     value ? SUPPORTED_FORMATS.includes(value.type) : false
+  //   ),
 
+  // Section 4: Max 5 digits
   noRepeatCourse: Yup.number()
-    .typeError("Course count can only be number")
-    .required("Required")
-    .positive("Must be positive"),
-  noRepeatCourseFileDesc: Yup.string().required("Required"),
+    .typeError("Course count must be a number")
+    .required("Number of courses is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
+  noRepeatCourseFileDesc: Yup.string().required("File description is required"),
+  // noRepeatCourseFile: Yup.mixed()
+  //   .required("Supporting document is required")
+  //   .test("fileSize", "File too large (max 10MB)", (value) =>
+  //     value ? value.size <= FILE_SIZE : false
+  //   )
+  //   .test("fileType", "Only PDF allowed", (value) =>
+  //     value ? SUPPORTED_FORMATS.includes(value.type) : false
+  //   ),
 });
 
 const ExtendedProfileForm = () => {
@@ -79,17 +124,21 @@ const ExtendedProfileForm = () => {
       studentYear2: "",
       studentYear3: "",
       studentFileDesc: "",
+      // studentFile: null,
 
       teacherYear1: "",
       teacherYear2: "",
       teacherYear3: "",
       teacherFileDesc: "",
+      // teacherFile: null,
 
       noRepeatTeacher: "",
       noRepeatTeacherFileDesc: "",
+      // noRepeatTeacherFile: null,
 
       noRepeatCourse: "",
       noRepeatCourseFileDesc: "",
+      // noRepeatCourseFile: null,
     },
     validationSchema,
     onSubmit: (values) => {
@@ -165,6 +214,16 @@ const ExtendedProfileForm = () => {
                   >
                     Choose a file
                     <input type="file" hidden />
+                    {/* <input
+                      type="file"
+                      hidden
+                      onChange={(event) =>
+                        formik.setFieldValue(
+                          "studentFile",
+                          event.currentTarget.files[0]
+                        )
+                      }
+                    /> */}
                   </Button>
                   <Typography variant="caption" color="error">
                     (Max. 10MB)
@@ -231,6 +290,16 @@ const ExtendedProfileForm = () => {
                   >
                     Choose a file
                     <input type="file" hidden />
+                    {/* <input
+                      type="file"
+                      hidden
+                      onChange={(event) =>
+                        formik.setFieldValue(
+                          "teacherFile",
+                          event.currentTarget.files[0]
+                        )
+                      }
+                    /> */}
                   </Button>
                   <Typography variant="caption" color="error">
                     (Max. 10MB)
@@ -290,6 +359,16 @@ const ExtendedProfileForm = () => {
                   >
                     Choose a file
                     <input type="file" hidden />
+                    {/* <input
+                      type="file"
+                      hidden
+                      onChange={(event) =>
+                        formik.setFieldValue(
+                          "noRepeatTeacherFile",
+                          event.currentTarget.files[0]
+                        )
+                      }
+                    /> */}
                   </Button>
                   <Typography variant="caption" color="error">
                     (Max. 10MB)
@@ -359,6 +438,16 @@ const ExtendedProfileForm = () => {
                     >
                       Choose a file
                       <input type="file" hidden />
+                      {/* <input
+                        type="file"
+                        hidden
+                        onChange={(event) =>
+                          formik.setFieldValue(
+                            "boRepeatCourseFile",
+                            event.currentTarget.files[0]
+                          )
+                        }
+                      /> */}
                     </Button>
                     <IconButton color="primary" sx={{ ml: 1 }}>
                       <AddIcon />

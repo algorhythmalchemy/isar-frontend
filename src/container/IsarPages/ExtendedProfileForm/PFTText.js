@@ -11,8 +11,8 @@ export const section1SD = [
 // Section 2
 export const section2 = [
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
-  "Teachers who have taught less than two semesters / ten months to be excluded for all assessment years",
-  "Librarian, Director of Physical Education, etc. not to be considered",
+  "Teachers who have taught less than two semesters/ten months to be excluded for all assessment years",
+  "Librarian, Director of Physical Education not to be considered",
 ];
 export const section2SD = [
   "List of all full-time teachers on rolls department-wise during the last three years, authenticated by the Registrar.",
@@ -23,7 +23,7 @@ export const section3 = [
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
   "“Without repeat count” means one full-time teacher to be counted only once during last three years",
   "Teachers who have taught less than two semesters/ten months to be excluded for all assessment years",
-  "Librarian, Director of Physical Education, etc. not to be considered",
+  "Librarian, Director of Physical Education not to be considered",
 ];
 export const section3SD = [
   "List of all full-time teachers department-wise during the last three years (without repeat count) as certified by the Registrar.",

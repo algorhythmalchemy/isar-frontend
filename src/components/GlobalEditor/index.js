@@ -1,33 +1,15 @@
-import React, { useRef, useState } from "react";
-import Alert from "@mui/material/Alert";
+import React, { useRef } from "react";
 import Box from "@mui/material/Box";
 import FormHelperText from "@mui/material/FormHelperText";
 import { Editor } from "@tinymce/tinymce-react";
 
 import { TINYMCE_SCRIPT_URL } from "@/lib/apiConstant";
 
-const GlobalEditor = ({ value, onChange, onBlur, error }) => {
+const GlobalEditor = ({ value, onChange, onBlur, error, helperText }) => {
   const editorRef = useRef(null);
-  const [isErrorOpen, setIsErrorOpen] = useState(false);
-
-  const handleCloseAlert = () => {
-    setIsErrorOpen(false);
-  };
 
   return (
     <Box>
-      {isErrorOpen && (
-        <Alert
-          onClose={handleCloseAlert}
-          severity="error"
-          variant="filled"
-          sx={{ marginBottom: "5px" }}
-        >
-          External image URLs are not allowed. Please use the Vikaspedia upload
-          feature.
-        </Alert>
-      )}
-
       <Editor
         onInit={(evt, editor) => (editorRef.current = editor)}
         tinymceScriptSrc={TINYMCE_SCRIPT_URL}
@@ -41,42 +23,21 @@ const GlobalEditor = ({ value, onChange, onBlur, error }) => {
           },
           height: 240,
           paste_data_images: false,
-          images_dataimg_filter: (img) => {
-            if (img.src.startsWith("data:")) {
-              setIsErrorOpen(true);
-              return false;
-            }
-            return true;
-          },
           plugins: [
             "autolink",
-            "media",
             "lists",
-            "link",
-            "charmap",
-            "preview",
             "searchreplace",
-            "visualblocks",
-            "code",
-            "fullscreen",
-            "insertdatetime",
-            "table",
             "wordcount",
             "autoresize",
-            "accordion",
-            "emoticons",
             "directionality",
           ],
           toolbar: [
             "sliding",
-            "fullscreen",
             "undo",
             "redo",
-            "blocks",
             "formatselect",
             "bold",
             "italic",
-            "forecolor",
             "alignleft",
             "aligncenter",
             "alignright",
@@ -86,10 +47,8 @@ const GlobalEditor = ({ value, onChange, onBlur, error }) => {
             "outdent",
             "indent",
             "removeformat",
-            "code",
             "searchreplace",
             "quickbars",
-            "charmap",
             "insertvideo",
           ].join("|"),
           menubar: true,
@@ -123,31 +82,6 @@ const GlobalEditor = ({ value, onChange, onBlur, error }) => {
               ""
             );
           },
-          setup: (editor) => {
-            editor.on("BeforeSetContent", (e) => {
-              const imgTagPattern = /<img[^>]*src=["']([^"']*)["'][^>]*>/gi;
-              let isInvalidImageFound = false;
-
-              e.content = e.content.replace(imgTagPattern, (match, src) => {
-                if (
-                  !(
-                    src.startsWith("http://10.244.2.215:8099") ||
-                    src.startsWith("https://static.vikaspedia.in")
-                  )
-                ) {
-                  isInvalidImageFound = true;
-                  return "";
-                }
-                return match;
-              });
-
-              if (isInvalidImageFound) {
-                e.preventDefault();
-                setIsErrorOpen(true);
-                editor.setContent(e.content);
-              }
-            });
-          },
           branding: false,
           content_style: "body { font-family: inherit; }",
           content_css: "",
@@ -156,9 +90,9 @@ const GlobalEditor = ({ value, onChange, onBlur, error }) => {
         onBlur={onBlur}
       />
 
-      {error && (
+      {error && helperText && (
         <FormHelperText error sx={{ pl: 2 }}>
-          {error}
+          {helperText}
         </FormHelperText>
       )}
     </Box>
