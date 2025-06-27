@@ -17,60 +17,30 @@ import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
-import { clarificationData } from "@/container/Dashboard/data"; // Assuming clarification data is here
 
 // Helper to display a key-value pair neatly (with clarification support)
-const DataRow = ({ label, value, itemId, clarificationMap }) => {
-  const hasClarification = clarificationMap && clarificationMap.has(itemId);
-  const clarificationMessage = hasClarification
-    ? clarificationMap.get(itemId)
-    : null;
-  return (
-    <Grid
-      container
-      spacing={2}
-      sx={{
-        mb: 1.5,
-        borderBottom: "1px solid #eee",
-        pb: 1,
-        ...(hasClarification && {
-          backgroundColor: "#fffbe6",
-          borderLeft: "4px solid",
-          borderColor: "warning.main",
-          p: 1.5,
-          borderRadius: 1,
-          mb: 2,
-        }),
-      }}
-    >
-      <Grid item xs={12} md={5}>
-        <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-          {label}:
-        </Typography>
-      </Grid>
-      <Grid item xs={12} md={7}>
-        <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
-          {value}
-        </Typography>
-        {hasClarification && (
-          <Typography
-            variant="caption"
-            color="error"
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              mt: 1,
-              fontStyle: "italic",
-            }}
-          >
-            <InfoIcon sx={{ fontSize: "1rem", mr: 0.5 }} />
-            {clarificationMessage}
-          </Typography>
-        )}
-      </Grid>
+const DataRow = ({ label, value }) => (
+  <Grid
+    container
+    spacing={2}
+    sx={{
+      mb: 1.5,
+      borderBottom: "1px solid #eee",
+      pb: 1,
+    }}
+  >
+    <Grid item xs={12} md={5}>
+      <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+        {label}:
+      </Typography>
     </Grid>
-  );
-};
+    <Grid item xs={12} md={7}>
+      <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
+        {value}
+      </Typography>
+    </Grid>
+  </Grid>
+);
 
 // Helper to format values for display (with file preview and type handling)
 const formatDisplayValue = (value, fieldType) => {
@@ -134,52 +104,6 @@ const UniversityPreview = ({
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
 
-  const { clarificationMap, sectionsWithClarifications } = useMemo(() => {
-    const emptyResult = {
-      clarificationMap: new Map(),
-      sectionsWithClarifications: new Set(),
-    };
-    if (
-      !clarificationData ||
-      !clarificationData.clarifications ||
-      Object.keys(clarificationData.clarifications).length === 0
-    ) {
-      return emptyResult;
-    }
-    const activeClarification = Object.values(
-      clarificationData.clarifications
-    ).find((c) => c && c.status === "open");
-    if (
-      !activeClarification ||
-      !Array.isArray(activeClarification.comments) ||
-      activeClarification.comments.length === 0
-    ) {
-      return emptyResult;
-    }
-    const map = new Map(
-      activeClarification.comments?.map((c) => [c.itemId, c.clarification])
-    );
-    const sections = new Set(
-      activeClarification.comments?.map((c) => c.section)
-    );
-    return { clarificationMap: map, sectionsWithClarifications: sections };
-  }, [clarificationData]);
-
-  useEffect(() => {
-    if (sectionsWithClarifications.size > 0) {
-      const firstClarificationSectionIndex = steps.findIndex((step) =>
-        sectionsWithClarifications.has(step)
-      );
-      setExpandedIndex(
-        firstClarificationSectionIndex !== -1
-          ? firstClarificationSectionIndex
-          : 0
-      );
-    } else {
-      setExpandedIndex(0);
-    }
-  }, [sectionsWithClarifications, steps]);
-
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
     if (editingStepIndex !== stepIndex) {
@@ -215,8 +139,6 @@ const UniversityPreview = ({
       <>
         <DataRow
           label="Document for Establishment of University"
-          itemId="establishmentDocument"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             data?.establishmentInfo?.establishmentDocument,
             "file"
@@ -224,8 +146,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Date of Establishment"
-          itemId="establishmentDate"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             data?.establishmentInfo?.establishmentDate,
             "date"
@@ -233,8 +153,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Two Batches of Students Graduated"
-          itemId="twoBatchesGraduated"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             data?.graduationRecord?.recordsAvailable,
             "boolean"
@@ -242,14 +160,10 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Year of Graduation (Latest Batch)"
-          itemId="latestGraduationYear"
-          clarificationMap={clarificationMap}
           value={data?.graduationRecord?.latestGraduationYear || "N/A"}
         />
         <DataRow
           label="Year of Graduation (Second Latest Batch)"
-          itemId="secondLatestGraduationYear"
-          clarificationMap={clarificationMap}
           value={data?.graduationRecord?.secondLatestGraduationYear || "N/A"}
         />
       </>
@@ -263,20 +177,11 @@ const UniversityPreview = ({
       <>
         <DataRow
           label="Name of the University"
-          itemId="universityName"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.name || "N/A"}
         />
-        <DataRow
-          label="AISHE ID"
-          itemId="aisheId"
-          clarificationMap={clarificationMap}
-          value={basicDetails?.mhrdAisheId || "N/A"}
-        />
+        <DataRow label="AISHE ID" value={basicDetails?.mhrdAisheId || "N/A"} />
         <DataRow
           label="AISHE Certificate"
-          itemId="aisheCertificate"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             generalInfo?.institutionDetails?.aisheCertificateDocument,
             "file"
@@ -284,150 +189,106 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Address Line 1"
-          itemId="addressLine1"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.addressLine1 || "N/A"}
         />
         <DataRow
           label="Address Line 2"
-          itemId="addressLine2"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.addressLine2 || "N/A"}
         />
         <DataRow
           label="State"
-          itemId="state"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.state?.stateName || "N/A"}
         />
         <DataRow
           label="District"
-          itemId="district"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.institutionDetails?.district?.districtName || "N/A"
           }
         />
         <DataRow
           label="City"
-          itemId="city"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.townOrCity || "N/A"}
         />
         <DataRow
           label="Pincode"
-          itemId="pincode"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.pincode || "N/A"}
         />
         <DataRow
           label="Location"
-          itemId="locationType"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.locationType || "N/A"}
         />
         <DataRow
           label="Website"
-          itemId="website"
-          clarificationMap={clarificationMap}
           value={generalInfo?.institutionDetails?.websiteUrl || "N/A"}
         />
         <DataRow
           label="Head of Institution Name"
-          itemId="headOfInstitutionName"
-          clarificationMap={clarificationMap}
           value={generalInfo?.communicationDetails?.headOfInstitution || "N/A"}
         />
         <DataRow
           label="Designation"
-          itemId="headDesignation"
-          clarificationMap={clarificationMap}
           value={generalInfo?.communicationDetails?.headDesignation || "N/A"}
         />
         <DataRow
           label="Registered Mobile Number"
-          itemId="registeredMobile"
-          clarificationMap={clarificationMap}
           value={basicDetails?.mobileNo || "N/A"}
         />
         <DataRow
           label="Alternate Number"
-          itemId="headAlternateMobile"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.communicationDetails?.alternateMobileNumber || "N/A"
           }
         />
         <DataRow
           label="Registered Email"
-          itemId="registeredEmail"
-          clarificationMap={clarificationMap}
           value={basicDetails?.institutionEmailId || "N/A"}
         />
         <DataRow
           label="Alternate e-mail"
-          itemId="headAlternateEmail"
-          clarificationMap={clarificationMap}
           value={generalInfo?.communicationDetails?.alternateEmailId || "N/A"}
         />
         <DataRow
           label="Name of the IQAC Director"
-          itemId="iqacDirectorName"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.qualityAssuranceDetails?.iqacDirectorName || "N/A"
           }
         />
         <DataRow
           label="Designation"
-          itemId="iqacDirectorDesignation"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.qualityAssuranceDetails?.directorDesignation || "N/A"
           }
         />
         <DataRow
           label="Mobile Number"
-          itemId="iqacPrimaryMobile"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.qualityAssuranceDetails?.primaryMobileNumber || "N/A"
           }
         />
         <DataRow
           label="Alternate Number"
-          itemId="iqacAlternateMobile"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.qualityAssuranceDetails?.alternateMobileNumber || "N/A"
           }
         />
         <DataRow
           label="Official e-mail"
-          itemId="iqacOfficialEmail"
-          clarificationMap={clarificationMap}
           value={generalInfo?.qualityAssuranceDetails?.officialEmailId || "N/A"}
         />
         <DataRow
           label="Alternate e-mail"
-          itemId="iqacAlternateEmail"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.qualityAssuranceDetails?.alternateEmailId || "N/A"
           }
         />
         <DataRow
           label="Nature of the University"
-          itemId="universityNature"
-          clarificationMap={clarificationMap}
           value={
             generalInfo?.classification?.natureByAct?.establishName || "N/A"
           }
         />
         <DataRow
           label="Is it a Minority Institution?"
-          itemId="isMinorityInstitution"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityInstitution,
             "boolean"
@@ -435,8 +296,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Minority Status Certificate"
-          itemId="minorityStatusDoc"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityCertificateDocument,
             "file"
@@ -444,32 +303,22 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Male Students"
-          itemId="maleStudents"
-          clarificationMap={clarificationMap}
           value={generalInfo?.studentEnrollment?.male ?? "N/A"}
         />
         <DataRow
           label="Female Students"
-          itemId="femaleStudents"
-          clarificationMap={clarificationMap}
           value={generalInfo?.studentEnrollment?.female ?? "N/A"}
         />
         <DataRow
           label="Transgender Students"
-          itemId="transgenderStudents"
-          clarificationMap={clarificationMap}
           value={generalInfo?.studentEnrollment?.transgender ?? "N/A"}
         />
         <DataRow
           label="Total Students"
-          itemId="totalStudents"
-          clarificationMap={clarificationMap}
           value={generalInfo?.studentEnrollment?.total ?? "N/A"}
         />
         <DataRow
           label="Previously Accredited by NAAC?"
-          itemId="previouslyAccredited"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             generalInfo?.previousAccreditation?.accreditedBefore,
             "boolean"
@@ -497,20 +346,11 @@ const UniversityPreview = ({
           <Box key={index} sx={{ mb: 2, p: 1, borderBottom: "1px solid #ddd" }}>
             <DataRow
               label={`Cycle ${item.cycle || index + 1} Grade`}
-              itemId={`accreditation_cycle_${item.cycle}_grade`}
-              clarificationMap={clarificationMap}
               value={item.grade?.gradeName || "N/A"}
             />
-            <DataRow
-              label="CGPA"
-              itemId={`accreditation_cycle_${item.cycle}_cgpa`}
-              clarificationMap={clarificationMap}
-              value={item.cgpa || "N/A"}
-            />
+            <DataRow label="CGPA" value={item.cgpa || "N/A"} />
             <DataRow
               label="Date of Declaration"
-              itemId={`accreditation_cycle_${item.cycle}_date`}
-              clarificationMap={clarificationMap}
               value={formatDisplayValue(item.declarationDate, "date")}
             />
           </Box>
@@ -525,8 +365,6 @@ const UniversityPreview = ({
       <>
         <DataRow
           label="Offers programs recognized by SRA?"
-          itemId="offersSraRecognizedPrograms"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.sraCompliance?.isOffersRecognizedPrograms,
             "boolean"
@@ -534,8 +372,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Has any recognized Off-campus/Regional Centre?"
-          itemId="hasOffCampus"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.recognizedRegionalUnits?.[0]?.isRecognized,
             "boolean"
@@ -543,8 +379,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Recognized under Section 2(f) of UGC Act"
-          itemId="ugcSection2fStatus"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.recognitionStatus,
             "selectYesNo"
@@ -552,8 +386,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Section 2(f) Document"
-          itemId="ugcSection2fDoc"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument,
             "file"
@@ -561,8 +393,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Date of Recognition under Section 2(f)"
-          itemId="ugcSection2fDate"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.dateOfRecognition,
             "date"
@@ -570,8 +400,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Recognized under Section 12(B) of UGC Act"
-          itemId="ugcSection12bStatus"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b?.recognitionStatus,
             "selectYesNo"
@@ -579,8 +407,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Section 12(B) Document"
-          itemId="ugcSection12bDoc"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b
               ?.recognitionDocument,
@@ -589,8 +415,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Date of Recognition under Section 12(B)"
-          itemId="ugcSection12bDate"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b?.dateOfRecognition,
             "date"
@@ -598,8 +422,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Under the purview of a Central/State Ministry?"
-          itemId="isUnderMinistryJurisdiction"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.isUnderJurisdiction,
             "boolean"
@@ -607,16 +429,12 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Specify Ministry (Central/State)"
-          itemId="ministryJurisdictionType"
-          clarificationMap={clarificationMap}
           value={
             academicInfo?.parentMinistryJurisdiction?.jurisdictionType || "N/A"
           }
         />
         <DataRow
           label="Name of Ministry"
-          itemId="ministryName"
-          clarificationMap={clarificationMap}
           value={
             academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
               ?.centralMinistryName || "N/A"
@@ -624,8 +442,6 @@ const UniversityPreview = ({
         />
         <DataRow
           label="Ministry Jurisdiction Document"
-          itemId="ministryJurisdictionDoc"
-          clarificationMap={clarificationMap}
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.jurisdictionDocument,
             "file"
@@ -672,32 +488,13 @@ const UniversityPreview = ({
               </Typography>
               <DataRow
                 label="Name of Campus"
-                itemId={`campus_${index}_name`}
-                clarificationMap={clarificationMap}
                 value={campus.campusName || "N/A"}
               />
-              <DataRow
-                label="Country"
-                itemId={`campus_${index}_country`}
-                clarificationMap={clarificationMap}
-                value={campus.country || "N/A"}
-              />
-              <DataRow
-                label="State"
-                itemId={`campus_${index}_state`}
-                clarificationMap={clarificationMap}
-                value={campus.state?.stateName || "N/A"}
-              />
-              <DataRow
-                label="Address"
-                itemId={`campus_${index}_address`}
-                clarificationMap={clarificationMap}
-                value={campus.address || "N/A"}
-              />
+              <DataRow label="Country" value={campus.country || "N/A"} />
+              <DataRow label="State" value={campus.state?.stateName || "N/A"} />
+              <DataRow label="Address" value={campus.address || "N/A"} />
               <DataRow
                 label="UGC Approval Document"
-                itemId={`campus_${index}_approvalDoc`}
-                clarificationMap={clarificationMap}
                 value={formatDisplayValue(campus.approvalDocument, "file")}
               />
             </Box>
@@ -755,26 +552,18 @@ const UniversityPreview = ({
                 </Typography>
                 <DataRow
                   label="Department"
-                  itemId={`prog_${levelId}_${index}_dept`}
-                  clarificationMap={clarificationMap}
                   value={prog.departmentName || "N/A"}
                 />
                 <DataRow
                   label="Degree"
-                  itemId={`prog_${levelId}_${index}_degree`}
-                  clarificationMap={clarificationMap}
                   value={prog.degreeName?.programName || "N/A"}
                 />
                 <DataRow
                   label="Specialization"
-                  itemId={`prog_${levelId}_${index}_spec`}
-                  clarificationMap={clarificationMap}
                   value={prog.specializationName || "N/A"}
                 />
                 <DataRow
                   label="SRA Recognition"
-                  itemId={`prog_${levelId}_${index}_sra`}
-                  clarificationMap={clarificationMap}
                   value={prog.sraRecognitionStatus?.sraName || "N/A"}
                 />
               </Box>
@@ -789,8 +578,6 @@ const UniversityPreview = ({
     <>
       <DataRow
         label="Affidavit Document"
-        itemId="affidavitDocument"
-        clarificationMap={clarificationMap}
         value={formatDisplayValue(
           previewData?.declarationAndPayment?.affidavitDocument,
           "file"
@@ -798,8 +585,6 @@ const UniversityPreview = ({
       />
       <DataRow
         label="GST Number"
-        itemId="gstNumber"
-        clarificationMap={clarificationMap}
         value={previewData?.declarationAndPayment?.gstNumber || "N/A"}
       />
     </>
@@ -848,75 +633,61 @@ const UniversityPreview = ({
       <Typography variant="h4" gutterBottom component="h1">
         University Form Preview
       </Typography>
-      {steps?.map((stepName, index) => {
-        const hasClarification = sectionsWithClarifications.has(stepName);
-        return (
-          <Accordion
-            key={stepName}
-            expanded={expandedIndex === index}
-            onChange={() =>
-              setExpandedIndex((prev) => (prev === index ? null : index))
-            }
-            sx={{
-              "&:before": { display: "none" },
-              mb: 1,
-              ...(hasClarification && {
-                borderLeft: "4px solid",
-                borderColor: "warning.main",
-              }),
-            }}
-          >
-            <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
-              sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
-            >
-              <Typography variant="h6">{stepName}</Typography>
-              {editingStepIndex === index ? (
-                <Button
-                  variant="outlined"
-                  color="error"
-                  size="small"
-                  onClick={(e) => handleEditClick(e, index)}
-                  sx={{ mr: 2, ml: "auto" }}
-                >
-                  Cancel
-                </Button>
-              ) : (
-                hasClarification && (
-                  <Button
-                    variant="text"
-                    size="small"
-                    startIcon={<EditIcon />}
-                    onClick={(e) => handleEditClick(e, index)}
-                    sx={{ mr: 2, ml: "auto" }}
-                  >
-                    Edit
-                  </Button>
-                )
-              )}
-            </AccordionSummary>
-            <AccordionDetails>
-              {editingStepIndex === index ? (
-                renderEditComponent(stepName)
-              ) : (
-                <>
-                  {stepRenderers[stepName] ? (
-                    stepRenderers[stepName]()
-                  ) : (
-                    <Typography>
-                      No content configured for {stepName}.
-                    </Typography>
-                  )}
-                  {stepName === generalInfoStepName &&
-                    renderAccreditationHistory()}
-                  {stepName === "Academic Information" && renderCampuses()}
-                  {stepName === "Academic Information" && renderProgrammes()}
-                </>
-              )}
-            </AccordionDetails>
-          </Accordion>
-        );
-      })}
+      {steps?.map((stepName, index) => (
+        <Accordion
+          key={stepName}
+          expanded={expandedIndex === index}
+          onChange={() =>
+            setExpandedIndex((prev) => (prev === index ? null : index))
+          }
+          sx={{
+            "&:before": { display: "none" },
+            mb: 1,
+          }}
+        >
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+            <Typography variant="h6">{stepName}</Typography>
+            {editingStepIndex === index ? (
+              <Button
+                variant="outlined"
+                color="error"
+                size="small"
+                onClick={(e) => handleEditClick(e, index)}
+                sx={{ mr: 2, ml: "auto" }}
+              >
+                Cancel
+              </Button>
+            ) : (
+              <Button
+                variant="text"
+                size="small"
+                startIcon={<EditIcon />}
+                onClick={(e) => handleEditClick(e, index)}
+                sx={{ mr: 2, ml: "auto" }}
+              >
+                Edit
+              </Button>
+            )}
+          </AccordionSummary>
+          <AccordionDetails>
+            {editingStepIndex === index ? (
+              renderEditComponent(stepName)
+            ) : (
+              <>
+                {stepRenderers[stepName] ? (
+                  stepRenderers[stepName]()
+                ) : (
+                  <Typography>No content configured for {stepName}.</Typography>
+                )}
+                {stepName === generalInfoStepName &&
+                  renderAccreditationHistory()}
+                {stepName === "Academic Information" && renderCampuses()}
+                {stepName === "Academic Information" && renderProgrammes()}
+              </>
+            )}
+          </AccordionDetails>
+        </Accordion>
+      ))}
     </Box>
   );
 };
