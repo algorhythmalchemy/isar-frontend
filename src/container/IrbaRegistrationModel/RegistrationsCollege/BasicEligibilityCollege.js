@@ -26,6 +26,7 @@ import { useFormik } from "formik";
 import { textField } from '../TextFieldStyle';
 import YearDropdown from '@/components/CustomInput/YearDropdown';
 import PopupDialog from '@/container/Auth/PoppupDialog';
+import { setBasicEligibility } from "../formikHelpers";
 
 /* Icon ends */
 
@@ -113,7 +114,7 @@ console.log("BasicEligibilityCollege",previewData);
       formik.setFieldValue('bostugrad', 'yes');
     }
     if(previewData){
-      
+       if (previewData?.basicEligibility) setBasicEligibility(formik, previewData.basicEligibility);
     }
   }, [previewData]);
 

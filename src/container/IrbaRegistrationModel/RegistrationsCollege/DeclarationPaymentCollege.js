@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -11,7 +11,7 @@ import { textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
 
-export default function DeclarationPaymentCollege() {
+export default function DeclarationPaymentCollege({previewData}) {
   const theme = useTheme();
 
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
@@ -130,6 +130,19 @@ export default function DeclarationPaymentCollege() {
       };
     }
   };
+
+  useEffect(() => {
+     if (previewData?.declarationAndPayment) {
+        formik.setFieldValue('step3', previewData?.declarationAndPayment);
+
+        formik.setFieldValue(
+          'affidavitUgcOthrFileId',
+          previewData?.declarationAndPayment?.affidavitDocument?.fileId || '',
+        );
+        formik.setFieldValue('gstNumber', previewData?.declarationAndPayment?.gstNumber || '');
+      }
+  }, [previewData])
+  
   return (
      <Box>
       <FeildShower title="4. Declaration & Payment" answered={answered} total={total} />

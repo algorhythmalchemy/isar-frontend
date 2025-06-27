@@ -45,8 +45,9 @@ import {
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { fallbackSchema } from "./validationSchemas";
 import { useAuth } from "@/context/AuthContext";
+import { handleGeneralInfo } from "../formikHelpers";
 
-export default function GeneralInformationCollege() {
+export default function GeneralInformationCollege({ previewData }) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const [districtOp, setDistrictOp] = useState([]);
@@ -63,7 +64,9 @@ export default function GeneralInformationCollege() {
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
   const [collegeByManagement, setCollegeByManagement] = useState([]);
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
-    const instituteDetails = useSelector((state) => state.institute.instituteDetails);
+  const instituteDetails = useSelector(
+    (state) => state.institute.instituteDetails
+  );
 
   const requiredFields = [
     "collegeName",
@@ -351,7 +354,8 @@ export default function GeneralInformationCollege() {
     values?.femaleStudents,
     values?.transgenderStudents,
   ]);
-  const isPreviouslyAccreditedToggle = instituteDetails?.basicDetails?.isPreviouslyAccredited;
+  const isPreviouslyAccreditedToggle =
+    instituteDetails?.basicDetails?.isPreviouslyAccredited;
 
   // file releted functions
 
@@ -430,9 +434,22 @@ export default function GeneralInformationCollege() {
       };
     }
   };
+  const handlePreData = async () => {
+    await handleGeneralInfo(
+      formik,
+      previewData.generalInformationForClg,
+      getDistrictOptions
+    );
+  };
+
+  useEffect(() => {
+    if (previewData?.generalInformationForClg) {
+      handlePreData();
+    }
+  }, [previewData]);
 
   return (
-     <Box>
+    <Box>
       <FeildShower
         title="2. General Details"
         answered={answered}

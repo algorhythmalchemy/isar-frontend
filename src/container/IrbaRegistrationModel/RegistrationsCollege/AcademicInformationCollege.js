@@ -41,8 +41,9 @@ import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
+import { handleAcademicInfo } from "../formikHelpers";
 
-export default function AcademicInformationCollege() {
+export default function AcademicInformationCollege({previewData}) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
   const { authenticated, userInfo } = useAuth();
@@ -485,11 +486,24 @@ export default function AcademicInformationCollege() {
   };
 
   useEffect(() => {
-    // if (authenticated) {
-    //   getinstitutedData();
-    // }
     getSateOptions();
-  }, [authenticated]);
+  }, []);
+
+    const handlePreData = async () => {
+     await handleAcademicInfo(
+          formik,
+          previewData.academicInformationForClg,
+          getUniversityOptions,
+          getAcdamicDegree,
+          getsraRecognizationFirstDropdown,
+        );
+  };
+
+  useEffect(() => {
+    if (previewData?.academicInformationForClg) {
+      handlePreData();
+    }
+  }, [previewData]);
 
   // file releted functions
 
