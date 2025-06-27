@@ -3,8 +3,6 @@ import { useState } from "react";
 import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
 function QualityAttributeFrameworkPage() {
-  const [expanded, setExpanded] = useState(false);
-
   return (
     <Box>
       <Typography

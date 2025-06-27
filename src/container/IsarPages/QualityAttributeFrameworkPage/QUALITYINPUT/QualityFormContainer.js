@@ -11,30 +11,19 @@ import {
   Box,
 } from "@mui/material";
 
-import FormB from "./FormB";
-import FormC from "./FormC";
 import { saveStep, setStep } from "@/store/isrQualitySlice";
 import { CurriculumForm } from "./CurriculumForm";
+import { FacultyForm } from "./FacultyForm";
+import { InfrastructureForm } from "./InfrastructureForm";
+import { FinancialResourcesForm } from "./FinancialResourcesForm";
 
-const stepSchemas = [
-  Yup.object({
-    aField1: Yup.string().required(),
-    aField2: Yup.string().required(),
-  }),
-  Yup.object({
-    bField1: Yup.string().required(),
-    bField2: Yup.string().required(),
-  }),
-  Yup.object({
-    cField1: Yup.string().required(),
-    cField2: Yup.string().required(),
-  }),
-];
+const stepSchemas = [];
 
 export default function QualityFormContainer() {
   const dispatch = useDispatch();
   const { currentStep, values } = useSelector((s) => s.isarqualityform);
-  const isLast = currentStep === 2;
+  console.log(values);
+  const isLast = currentStep === 3;
 
   const handleNext = (stepValues, { setSubmitting }) => {
     dispatch(saveStep(stepValues));
@@ -58,8 +47,9 @@ export default function QualityFormContainer() {
         <Form>
           {[
             { title: "1. Curriculum", questions: 8 },
-            { title: "Form B", questions: 3 },
-            { title: "Form C", questions: 6 },
+            { title: "2. Faculty Resources", questions: 3 },
+            { title: "3. Infrastructure", questions: 6 },
+            { title: "4. Financial Resources & Management", questions: 6 },
           ].map((item, idx) => (
             <Accordion
               key={idx}
@@ -92,8 +82,10 @@ export default function QualityFormContainer() {
               </AccordionSummary>
               <AccordionDetails>
                 {idx === 0 && <CurriculumForm />}
-                {idx === 1 && <FormB />}
-                {idx === 2 && <FormC />}
+                {idx === 1 && <FacultyForm />}
+                {idx === 2 && <InfrastructureForm />}
+                {idx === 3 && <FinancialResourcesForm />}
+
                 <div style={{ marginTop: 16 }}>
                   {idx > 0 && (
                     <Button
@@ -109,7 +101,7 @@ export default function QualityFormContainer() {
                     disabled={isSubmitting}
                     onClick={submitForm}
                   >
-                    {idx < 2 ? "Save & Next" : "Finish"}
+                    {idx < 3 ? "Save & Next" : "Finish"}
                   </Button>
                 </div>
               </AccordionDetails>

@@ -1,20 +1,20 @@
 import React, { useRef, useState } from "react";
-import {
-  Box,
-  TextField,
-  IconButton,
-  InputAdornment,
-} from "@mui/material";
+import { Box, TextField, IconButton, InputAdornment } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import { useFormikContext } from "formik";
 
-const SupportingDocument = () => {
+const SuportingDocument = ({ nameDesc, nameFile }) => {
   const fileInputRef = useRef(null);
   const [fileName, setFileName] = useState("");
+  const { setFieldValue, values, errors, touched } = useFormikContext();
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      console.log("Selected file:", file);
+      // 1️⃣ Tell Formik to store the actual File
+      setFieldValue(fileFieldName, file);
+
+      // 2️⃣ Store the file name locally so we can show it
       setFileName(file.name);
     }
   };
@@ -25,17 +25,17 @@ const SupportingDocument = () => {
 
   return (
     <Box display="flex" gap={2}>
-      {/* File Description Field */}
+      {/* ——— Description TextField ——— */}
       <TextField
+        name={nameDesc}
         label="File Description"
         variant="outlined"
         fullWidth
         margin="normal"
-        slotProps={{
-          input: {
-            readOnly: false,
-          },
-        }}
+       
+        onChange={(e) => setFieldValue(nameDesc, e.target.value)}
+        error={Boolean(touched[nameDesc] && errors[nameDesc])}
+        helperText={touched[nameDesc] && errors[nameDesc]}
         sx={{
           "& .MuiOutlinedInput-root": {
             borderRadius: "10px",
@@ -43,7 +43,7 @@ const SupportingDocument = () => {
         }}
       />
 
-      {/* Upload File Field */}
+      {/* ——— File upload Button/TextField ——— */}
       <Box width="100%">
         <input
           type="file"
@@ -53,19 +53,17 @@ const SupportingDocument = () => {
         />
 
         <TextField
+          name={nameFile}
           label="Upload File"
           variant="outlined"
           fullWidth
           margin="normal"
           value={fileName}
           onClick={handleClickUpload}
-          slotProps={{
-            input: {
-              readOnly: true,
-              style: { cursor: "pointer" },
-            },
-          }}
+          error={Boolean(touched[nameFile] && errors[nameFile])}
+          helperText={touched[nameFile] && errors[nameFile]}
           InputProps={{
+            readOnly: true,
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton onClick={handleClickUpload}>
@@ -75,6 +73,7 @@ const SupportingDocument = () => {
             ),
           }}
           sx={{
+            cursor: "pointer",
             "& .MuiOutlinedInput-root": {
               borderRadius: "10px",
             },
@@ -85,4 +84,4 @@ const SupportingDocument = () => {
   );
 };
 
-export default SupportingDocument;
+export default SuportingDocument;
