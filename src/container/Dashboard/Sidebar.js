@@ -10,17 +10,45 @@ import {
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/router";
+import { useAuth } from "@/context/AuthContext";
 
 const Sidebar = ({ items, activeView, setActiveView }) => {
   const [open, setOpen] = useState({});
+  const [currentPath, setCurrentPath] = useState("");
   const routes = useRouter();
   const { pathname } = routes;
+  const { roles, userInfo } = useAuth();
+  const userRole = userInfo?.instRole?.toLowerCase();
 
   useEffect(() => {
-    const activeParent = items.find(
+    if (typeof window !== "undefined") {
+      setCurrentPath(window.location.pathname);
+    }
+  }, []);
+
+  // Filter the sidebar items based on user's role
+  const filteredItems = items
+    .filter((item) => {
+      const allowedRoles = item.roles || [];
+      return allowedRoles.includes("all") || allowedRoles.includes(userRole);
+    })
+    .map((item) => {
+      // For accordions, also filter children
+      if (item.type === "accordion" && item.children?.length) {
+        const filteredChildren = item.children.filter((child) => {
+          const childRoles = child.roles || item.roles || [];
+          return childRoles.includes("all") || childRoles.includes(userRole);
+        });
+        return { ...item, children: filteredChildren };
+      }
+      return item;
+    });
+
+  useEffect(() => {
+    const activeParent = filteredItems?.find(
       (item) =>
         item.type === "accordion" &&
-        item.children.some((child) => child.path === pathname)
+        item.children.some((child) => child.path === currentPath)
     );
 
     if (activeParent) {
@@ -29,21 +57,17 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
         [activeParent.text]: true,
       }));
     }
-  }, [pathname, items]);
+  }, [currentPath, items]);
 
   const handleParentClick = (item) => {
     if (item.type === "accordion") {
       setOpen((prev) => ({ ...prev, [item.text]: !prev[item.text] }));
     } else if (item.type === "text" && item.path) {
-      // setActiveView(item.text);
-      // if (item.path) {
       routes.push(item.path);
-      // }
     }
   };
 
   const handleChildClick = (childData) => {
-    // setActiveView(childData?.text);
     routes.push(childData?.path);
   };
 
@@ -58,12 +82,11 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
     >
       <List component="nav" sx={{ pt: 2, px: 2 }}>
         {" "}
-        {/* Use padding on the List for consistency */}
-        {items.map((item) => {
+        {filteredItems.map((item) => {
           const isParentActive =
-            item.path === pathname ||
+            item.path === currentPath ||
             (item.type === "accordion" &&
-              item.children.some((child) => child.path === pathname));
+              item.children.some((child) => child.path === currentPath));
           const isOpen = open[item.text];
           return (
             <React.Fragment key={item.text}>
@@ -76,7 +99,8 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                   // Match the background style from the image
                   bgcolor: isParentActive || isOpen ? "#F4F6F8" : "transparent",
                   "&:hover": {
-                    bgcolor: isParentActive || isOpen ? "#F4F6F8" : "action.hover",
+                    bgcolor:
+                      isParentActive || isOpen ? "#F4F6F8" : "action.hover",
                   },
                 }}
               >
@@ -108,7 +132,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                     {item.children.map((child, index) => {
                       const isLastChild = index === item.children.length - 1;
                       // const isActive = activeView === child.text;
-                      const isActive = pathname === child.path;
+                      const isActive = currentPath === child.path;
 
                       return (
                         <ListItemButton

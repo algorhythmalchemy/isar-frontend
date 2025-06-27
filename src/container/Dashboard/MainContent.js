@@ -14,6 +14,7 @@ import UniversityPreview from "../IrbaRegistrationModel/RegistrationsUniversity/
 
 const MainContent = ({ activeView, clarificationData }) => {
     const { previewData, loading, error } = useInstituteDetails();
+    
   // const { userInfo } = useAuth();
   // const userRegId = userInfo?.family_name;
 

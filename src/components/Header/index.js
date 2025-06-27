@@ -66,19 +66,7 @@ const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
-  console.log("userInfo", userInfo);
   const { previewData, error } = useInstituteDetails();
-  console.log(
-    "previewData=====",
-    previewData,
-    "\n",
-    "errrorororororo====",
-    error
-  );
-  console.log(
-    "previewData.basicDetails.nameOfInstitute",
-    previewData?.basicDetails?.nameOfInstitute
-  );
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -359,8 +347,7 @@ const Header = () => {
       </Drawer>
 
       <Box sx={{ flexGrow: 1, p: 3 }}>
-        <Toolbar /> 
-        
+        <Toolbar />
       </Box>
     </Box>
   );
