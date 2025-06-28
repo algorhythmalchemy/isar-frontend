@@ -109,11 +109,11 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       case "Basic Eligibility":
         return <BasicEligibilityCollege previewData={previewData} />;
       case "General Details":
-        return <GeneralInformationCollege previewData={previewData}/>;
+        return <GeneralInformationCollege previewData={previewData} />;
       case "Academic Details":
-        return <AcademicInformationCollege previewData={previewData}/>;
+        return <AcademicInformationCollege previewData={previewData} />;
       case "Declaration & Payment":
-        return <DeclarationPaymentCollege previewData={previewData}/>;
+        return <DeclarationPaymentCollege previewData={previewData} />;
       default:
         return null;
     }
@@ -817,7 +817,7 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
             // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
           >
             <Typography variant="h6">{stepName}</Typography>
-            {editIndex === index ? (
+            {/* {editIndex === index ? (
               <Button
                 variant="outlined"
                 color="error"
@@ -837,7 +837,7 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
               >
                 Edit
               </Button>
-            )}
+            )} */}
           </AccordionSummary>
           <AccordionDetails>
             {editIndex === index ? (

@@ -12,8 +12,8 @@ import ClarificationTableView from "./ClarificationTable";
 import DashboardView from "../DashboardView";
 
 import { useInstituteDetails } from "@/context/InstituteDetailsContext";
-import CollegePreview from "../IrbaRegistrationModelCoOrdi/RegistrationsCollege/CollegePreview";
-import UniversityPreview from "../IrbaRegistrationModelCoOrdi/RegistrationsUniversity/UniversityPreview";
+import CollegePreview from "../IrbaRegistrationModel/RegistrationsCollege/CollegePreview";
+import UniversityPreview from "../IrbaRegistrationModel/RegistrationsUniversity/UniversityPreview";
 // import { useAuth } from "@/context/AuthContext";
 // import { getInstituteDetails } from "@/lib/axiosApiServices";
 

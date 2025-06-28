@@ -7,7 +7,7 @@ import {
 import MainContent from "@/container/Dashboard/MainContent";
 import { Box } from "@mui/material";
 
-const index = () => {
+const Index = () => {
   const [activeView, setActiveView] = useState("Form");
   return (
     <Box>
@@ -20,4 +20,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default Index;
