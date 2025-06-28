@@ -3,6 +3,7 @@ import axios from "axios";
 import {
   AUTH_URL,
   BASE_URL,
+  BASE_URL_FEATURES,
   BASE_URL_INSTITUTE,
   BASE_URL_MASTER,
   BASE_URL_MEDIA,
@@ -38,22 +39,22 @@ const axiosInstance = (
     headers: {
       "Content-Type": contentType,
       "Access-Control-Allow-Origin": "*",
-      "X-REALM": "naac2"
+      "X-REALM": "naac2",
     },
   });
-  
+
   instance.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   });
-  
+
   instance.interceptors.response.use(
     (response) => response,
     (error) => Promise.reject(error)
   );
-  
+
   return instance;
 };
 
@@ -279,10 +280,11 @@ export const getInstituteDetails = async (instituteId) => {
 export const UpdateNewFile = async (payload) => {
   const token = getAuthToken();
   const path = `/update`;
-  const res = await axiosInstance(BASE_URL_MEDIA, token, CONTENT_TYPE_MULTIPART_FORM_DATA).post(
-    path,
-    payload,
-  );
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -291,4 +293,11 @@ export const deleteUploadeFile = async (mediaId) => {
   const path = `/delete/${mediaId}`;
   const res = await axiosInstance(BASE_URL_MEDIA, token).post(path);
   return res?.data ?? null;
+};
+
+export const clarificationStep1 = async (payload, clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-1?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
 };

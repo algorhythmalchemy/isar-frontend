@@ -15,6 +15,8 @@ export const PAYMENT_URL = "http://10.244.3.79:80/payment/api/";
 // export const PAYMENT_URL = "https://naacweb-dcstaging.hyderabad.cdac.in/api/";
 // export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in/api/";
 export const BASE_URL_STG = "https://naacweb-dcstaging.hyderabad.cdac.in/api/";
+export const BASE_URL_FEATURES =
+  "https://naacweb-dcstaging.hyderabad.cdac.in/features/";
 // export const BASE_URL_MEDIA =
 //   "https://naacweb-dcstaging.hyderabad.cdac.in/api/";
 // live

@@ -1,20 +1,25 @@
 import React, { useEffect, useState } from "react";
-import { Box, Breadcrumbs, Link, Typography, CircularProgress } from "@mui/material";
+import {
+  Box,
+  Breadcrumbs,
+  Link,
+  Typography,
+  CircularProgress,
+} from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import RegistrationStepsView from "./RegistrationStepsView";
 import ClarificationTableView from "./ClarificationTable";
 import DashboardView from "../DashboardView";
 
 import { useInstituteDetails } from "@/context/InstituteDetailsContext";
-import CollegePreview from "../IrbaRegistrationModel/RegistrationsCollege/CollegePreview";
-import UniversityPreview from "../IrbaRegistrationModel/RegistrationsUniversity/UniversityPreview";
+import CollegePreview from "../IrbaRegistrationModelCoOrdi/RegistrationsCollege/CollegePreview";
+import UniversityPreview from "../IrbaRegistrationModelCoOrdi/RegistrationsUniversity/UniversityPreview";
 // import { useAuth } from "@/context/AuthContext";
 // import { getInstituteDetails } from "@/lib/axiosApiServices";
 
-
 const MainContent = ({ activeView, clarificationData }) => {
-    const { previewData, loading, error } = useInstituteDetails();
-    
+  const { previewData, loading, error } = useInstituteDetails();
+
   // const { userInfo } = useAuth();
   // const userRegId = userInfo?.family_name;
 
@@ -62,8 +67,6 @@ const MainContent = ({ activeView, clarificationData }) => {
   //   };
   // }, [userRegId]);
 
-
-
   const handleEdit = (stepIndex, steps) => {
     alert(`Edit button clicked for step: ${steps[stepIndex]}`);
   };
@@ -72,7 +75,7 @@ const MainContent = ({ activeView, clarificationData }) => {
   const renderPreviewComponent = () => {
     if (loading) {
       return (
-        <Box sx={{ display: 'flex', justifyContent: 'center', p: 5 }}>
+        <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
           <CircularProgress />
         </Box>
       );
@@ -88,8 +91,8 @@ const MainContent = ({ activeView, clarificationData }) => {
 
     // --- DYNAMIC STEP GENERATION ---
     // Here we create the steps array based on the fetched institutionType.
-    const isCollege = institutionType === 'College';
-    
+    const isCollege = institutionType === "College";
+
     const dynamicPreviewSteps = [
       "Basic Eligibility",
       isCollege ? "General Details" : "General Information",
@@ -102,13 +105,13 @@ const MainContent = ({ activeView, clarificationData }) => {
       previewData: previewData,
       steps: dynamicPreviewSteps, // Pass the new DYNAMIC array
       // Pass a modified onEdit that includes the dynamic steps
-      onEdit: (stepIndex) => handleEdit(stepIndex, dynamicPreviewSteps), 
+      onEdit: (stepIndex) => handleEdit(stepIndex, dynamicPreviewSteps),
     };
 
     if (institutionType === "University") {
       return <UniversityPreview {...commonProps} />;
     }
-    
+
     if (institutionType === "College") {
       return <CollegePreview {...commonProps} />;
     }
@@ -140,7 +143,7 @@ const MainContent = ({ activeView, clarificationData }) => {
           {activeView}
         </Typography>
       </Breadcrumbs>
-      
+
       {/* Simplified main content rendering */}
       {activeView === "Dashboard" && <DashboardView />}
       {activeView === "Form" && renderPreviewComponent()}

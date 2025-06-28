@@ -1,5 +1,5 @@
 export const ROLES = {
-  HEI: "institute",
+  HEI: "hei",
   COORDINATOR: "coordinator",
   ADMIN: "Admin",
   DIRECTOR: "Director",
