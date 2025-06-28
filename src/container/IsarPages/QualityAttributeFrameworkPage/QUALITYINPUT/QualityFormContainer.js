@@ -16,6 +16,13 @@ import { CurriculumForm } from "./CurriculumForm";
 import { FacultyForm } from "./FacultyForm";
 import { InfrastructureForm } from "./InfrastructureForm";
 import { FinancialResourcesForm } from "./FinancialResourcesForm";
+import ExtendedCurricularForm from "./ExtendedCurricularForm";
+import LearningTeachingForm from "./LearningTeachingForm";
+import GovernanceAdministrationForm from "./GovernanceAdministrationForm";
+import StudentOutcomesForm from "./StudentOutcomesForm";
+import ResearchInnovationOutcomesForm from "./ResearchInnovationOutcomesForm";
+import SustainabilityOutcomesForm from "./SustainabilityOutcomesForm";
+import UniquenessImpactForm from "./UniquenessImpactForm";
 
 const stepSchemas = [];
 
@@ -23,7 +30,7 @@ export default function QualityFormContainer() {
   const dispatch = useDispatch();
   const { currentStep, values } = useSelector((s) => s.isarqualityform);
   console.log(values);
-  const isLast = currentStep === 3;
+  const isLast = currentStep === 11;
 
   const handleNext = (stepValues, { setSubmitting }) => {
     dispatch(saveStep(stepValues));
@@ -50,6 +57,16 @@ export default function QualityFormContainer() {
             { title: "2. Faculty Resources", questions: 3 },
             { title: "3. Infrastructure", questions: 6 },
             { title: "4. Financial Resources & Management", questions: 6 },
+            { title: "5. Learning & Teaching", questions: 6 },
+            { title: "6. Extended Curricular Engagements", questions: 6 },
+            { title: "7. Governance and Administration", questions: 6 },
+            { title: "8. Student Outcomes", questions: 6 },
+            { title: "9. Research and Innovation Outcomes", questions: 6 },
+            {
+              title: "10. Sustainability Outcomes & Green Initiatives",
+              questions: 6,
+            },
+            { title: "11. Uniqueness-Impact/Situatedness", questions: 6 },
           ].map((item, idx) => (
             <Accordion
               key={idx}
@@ -85,6 +102,13 @@ export default function QualityFormContainer() {
                 {idx === 1 && <FacultyForm />}
                 {idx === 2 && <InfrastructureForm />}
                 {idx === 3 && <FinancialResourcesForm />}
+                {idx === 4 && <LearningTeachingForm />}
+                {idx === 5 && <ExtendedCurricularForm />}
+                {idx === 6 && <GovernanceAdministrationForm />}
+                {idx === 7 && <StudentOutcomesForm />}
+                {idx === 8 && <ResearchInnovationOutcomesForm />}
+                {idx === 9 && <SustainabilityOutcomesForm />}
+                {idx === 10 && <UniquenessImpactForm />}
 
                 <div style={{ marginTop: 16 }}>
                   {idx > 0 && (

@@ -13,7 +13,10 @@ function QualityAttributeFrameworkPage() {
       >
         Attributes of Quality (AoQ)
       </Typography>
-      <QualityInput />
+      <Box>
+        <Typography  variant="h5"> A. Input Attribute </Typography>
+         <QualityInput />
+      </Box>
     </Box>
   );
 }
