@@ -463,7 +463,7 @@ const ExtendedProfileForm = () => {
         </Paper>
 
         {/* Navigation Buttons */}
-        <Box display="flex" justifyContent="space-between" mt={3}>
+        <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
           <Button variant="outlined">{t("Back")}</Button>
           <Button
             type="submit"

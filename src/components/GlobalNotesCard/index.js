@@ -12,15 +12,15 @@ import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { useTranslation } from "react-i18next";
 
 const noteItems = [
-  "The ISAR has to be filled in an online format available on the NAAC website.",
+  "The ISAR has to be filled in an online format available on the NAAC portal.",
   "The QAF given below presents the Metrics for all the eleven Attributes.",
   <>
     For the Metrics wherever formula is given, it must be noted that these are
     given merely to inform the HEIs about the manner in which data submitted
     will be used.{" "}
     <Typography component="span" fontStyle="italic" display="inline">
-      That is the actual online format seeks only data in specified manner which
-      will be processed digitally.
+      The actual online format seeks only data in specified manner which will be
+      processed digitally.
     </Typography>
   </>,
   "Metric wise score is also given.",
