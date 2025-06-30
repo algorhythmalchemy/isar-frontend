@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -8,6 +8,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
@@ -16,16 +17,14 @@ import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
 
+dayjs.extend(customParseFormat);
+
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
   <Grid
     container
     spacing={2}
-    sx={{
-      mb: 1.5,
-      borderBottom: "1px solid #eee",
-      pb: 1,
-    }}
+    sx={{ mb: 1.5, borderBottom: "1px solid #eee", pb: 1 }}
   >
     <Grid item xs={12} md={5}>
       <Typography variant="body1" sx={{ fontWeight: "bold" }}>
@@ -39,20 +38,20 @@ const DataRow = ({ label, value }) => (
     </Grid>
   </Grid>
 );
-// };
 
-// Helper to format values for display
+// REFINED Helper to format values for display
 const formatDisplayValue = (value, fieldType) => {
-  if (value === null || value === undefined || value === "") return "N/A";
+  // Handles null, undefined, and empty strings, which are all considered "Not Applicable"
+  if (value === null || value === undefined || value === "") {
+    return "N/A";
+  }
+
   if (fieldType === "file") {
     const handlePreview = async (e) => {
       e.preventDefault();
       try {
         const mediaId = String(value);
-        if (!mediaId) {
-          alert("Invalid file reference.");
-          return;
-        }
+        // The check at the top already handles an empty fileId
         const result = await PreviewFile(mediaId);
         if (result instanceof Blob) {
           const blobUrl = URL.createObjectURL(result);
@@ -65,7 +64,6 @@ const formatDisplayValue = (value, fieldType) => {
         alert("Failed to preview file.");
       }
     };
-
     return (
       <Button
         variant="outlined"
@@ -77,17 +75,22 @@ const formatDisplayValue = (value, fieldType) => {
       </Button>
     );
   }
+
   if (fieldType === "date") {
-    if (!value) return "N/A";
-    // Handles various date-like strings from your API
-    if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true).isValid()) {
+    if (dayjs(value, ["MM-YYYY", "YYYY-MM"], true).isValid()) {
       return value;
     }
-    if (dayjs(value).isValid()) return dayjs(value).format("DD-MM-YYYY");
+    if (dayjs(value).isValid()) {
+      return dayjs(value).format("DD-MM-YYYY");
+    }
     return String(value);
   }
-  if (fieldType === "boolean") return value ? "Yes" : "No";
 
+  if (fieldType === "boolean") {
+    return value ? "Yes" : "No";
+  }
+
+  // For all other cases (including the number 0), convert to a string and return.
   return String(value);
 };
 
@@ -97,7 +100,6 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
 
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
-
     if (editIndex !== stepIndex) {
       setExpandedIndex(stepIndex);
     }
@@ -118,7 +120,6 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
         return null;
     }
   };
-  // --- RENDER FUNCTIONS UPDATED TO USE `previewData` WITH CORRECT PATHS ---
 
   const renderBasicEligibility = () => (
     <>
@@ -152,8 +153,7 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
-              ?.latestGraduationYear,
-          "date"
+              ?.latestGraduationYear
         )}
       />
       <DataRow
@@ -161,8 +161,7 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
-              ?.secondLatestGraduationYear,
-          "date"
+              ?.secondLatestGraduationYear
         )}
       />
     </>
@@ -172,15 +171,16 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
     <>
       <DataRow
         label="Name of the College"
-        value={
-          (previewData &&
-            previewData?.generalInformationForClg?.institutionDetails?.name) ||
-          "N/A"
-        }
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.generalInformationForClg?.institutionDetails?.name
+        )}
       />
       <DataRow
         label="AISHE ID"
-        value={(previewData && previewData?.basicDetails?.mhrdAisheId) || "N/A"}
+        value={formatDisplayValue(
+          previewData && previewData?.basicDetails?.mhrdAisheId
+        )}
       />
       <DataRow
         label="AISHE Certificate"
@@ -193,203 +193,180 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       />
       <DataRow
         label="Address Line 1"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails
-              ?.addressLine1) ||
-          "N/A"
-        }
+              ?.addressLine1
+        )}
       />
       <DataRow
         label="Address Line 2"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails
-              ?.addressLine2) ||
-          "N/A"
-        }
+              ?.addressLine2
+        )}
       />
       <DataRow
         label="State"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails?.state
-              ?.stateCode) ||
-          "N/A"
-        }
+              ?.stateName
+        )}
       />
       <DataRow
         label="District"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails?.district
-              ?.districtName) ||
-          "N/A"
-        }
+              ?.districtName
+        )}
       />
       <DataRow
         label="City"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails
-              ?.townOrCity) ||
-          "N/A"
-        }
+              ?.townOrCity
+        )}
       />
       <DataRow
         label="Pincode"
-        value={
-          (previewData &&
-            previewData?.generalInformationForClg?.institutionDetails
-              ?.pincode) ||
-          "N/A"
-        }
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.generalInformationForClg?.institutionDetails?.pincode
+        )}
       />
       <DataRow
         label="Location"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails
-              ?.locationType) ||
-          "N/A"
-        }
+              ?.locationType
+        )}
       />
       <DataRow
         label="Website"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.institutionDetails
-              ?.websiteUrl) ||
-          "N/A"
-        }
+              ?.websiteUrl
+        )}
       />
       <DataRow
         label="Head of Institution Name"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.communicationDetails
-              ?.headOfInstitution) ||
-          "N/A"
-        }
+              ?.headOfInstitution
+        )}
       />
       <DataRow
         label="Designation"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.communicationDetails
-              ?.headDesignation) ||
-          "N/A"
-        }
+              ?.headDesignation
+        )}
       />
       <DataRow
         label="Registered Mobile Number"
-        value={(previewData && previewData?.basicDetails?.mobileNo) || "N/A"}
+        value={formatDisplayValue(previewData?.basicDetails?.mobileNo)}
       />
       <DataRow
         label="Alternate Number"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.communicationDetails
-              ?.alternateMobileNumber) ||
-          "N/A"
-        }
+              ?.alternateMobileNumber
+        )}
       />
       <DataRow
         label="Registered Email"
-        value={
-          (previewData && previewData?.basicDetails?.institutionEmailId) ||
-          "N/A"
-        }
+        value={formatDisplayValue(
+          previewData && previewData?.basicDetails?.institutionEmailId
+        )}
       />
       <DataRow
         label="Alternate e-mail"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.communicationDetails
-              ?.alternateEmailId) ||
-          "N/A"
-        }
+              ?.alternateEmailId
+        )}
       />
       <DataRow
         label="Name of the IQAC Director"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.qualityAssuranceDetails
-              ?.iqacDirectorName) ||
-          "N/A"
-        }
+              ?.iqacDirectorName
+        )}
       />
       <DataRow
         label="Designation"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.qualityAssuranceDetails
-              ?.directorDesignation) ||
-          "N/A"
-        }
+              ?.directorDesignation
+        )}
       />
       <DataRow
         label="Mobile Number"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.qualityAssuranceDetails
-              ?.primaryMobileNumber) ||
-          "N/A"
-        }
+              ?.primaryMobileNumber
+        )}
       />
       <DataRow
         label="Alternate Number"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.qualityAssuranceDetails
-              ?.alternateMobileNumber) ||
-          "N/A"
-        }
+              ?.alternateMobileNumber
+        )}
       />
       <DataRow
         label="Official e-mail"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.qualityAssuranceDetails
-              ?.officialEmailId) ||
-          "N/A"
-        }
+              ?.officialEmailId
+        )}
       />
       <DataRow
         label="Alternate e-mail"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.qualityAssuranceDetails
-              ?.alternateEmailId) ||
-          "N/A"
-        }
+              ?.alternateEmailId
+        )}
       />
       <DataRow
         label="Nature of College (Gender)"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.classificationForClg
-              ?.genderClassification?.genderCategory) ||
-          "N/A"
-        }
+              ?.genderClassification?.genderCategory
+        )}
       />
       <DataRow
         label="Nature of College (Management)"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.classificationForClg
-              ?.natureByManagement?.ownership) ||
-          "N/A"
-        }
+              ?.natureByManagement?.ownership
+        )}
       />
       <DataRow
         label="Private Category"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.generalInformationForClg?.classificationForClg
-              ?.natureByManagement?.privateCategory?.managementTypeName) ||
-          "N/A"
-        }
+              ?.natureByManagement?.privateCategory?.managementTypeName
+        )}
       />
       <DataRow
         label="Is it a Minority Institution?"
@@ -411,30 +388,32 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       />
       <DataRow
         label="Male Students"
-        value={
-          previewData.generalInformationForClg?.studentEnrollment?.male ?? "N/A" // Use ?? for 0 values
-        }
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.generalInformationForClg?.studentEnrollment?.male
+        )}
       />
       <DataRow
         label="Female Students"
-        value={
-          previewData.generalInformationForClg?.studentEnrollment?.female ??
-          "N/A"
-        }
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.generalInformationForClg?.studentEnrollment?.female
+        )}
       />
       <DataRow
         label="Transgender Students"
-        value={
-          previewData.generalInformationForClg?.studentEnrollment
-            ?.transgender ?? "N/A"
-        }
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.generalInformationForClg?.studentEnrollment
+              ?.transgender
+        )}
       />
       <DataRow
         label="Total Students"
-        value={
-          previewData.generalInformationForClg?.studentEnrollment?.total ??
-          "N/A"
-        }
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.generalInformationForClg?.studentEnrollment?.total
+        )}
       />
       <DataRow
         label="Previously Accredited by NAAC?"
@@ -459,25 +438,24 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
         <Typography variant="h6" gutterBottom>
           Accreditation History
         </Typography>
-        {previewData &&
-          previewData?.generalInformationForClg.previousAccreditation.accreditationRecords?.map(
-            (item, index) => (
-              <Box
-                key={index}
-                sx={{ mb: 2, p: 1, borderBottom: "1px solid #ddd" }}
-              >
-                <DataRow
-                  label={`Cycle ${item.cycle || index + 1} Grade`}
-                  value={item.grade?.gradeName || "N/A"} // <-- FIX: Access the gradeName property
-                />
-                <DataRow label="CGPA" value={item.cgpa || "N/A"} />
-                <DataRow
-                  label="Date of Declaration"
-                  value={formatDisplayValue(item.declarationDate, "date")}
-                />
-              </Box>
-            )
-          )}
+        {previewData.generalInformationForClg.previousAccreditation.accreditationRecords.map(
+          (item, index) => (
+            <Box
+              key={index}
+              sx={{ mb: 2, p: 1, borderBottom: "1px solid #ddd" }}
+            >
+              <DataRow
+                label={`Cycle ${item.cycle || index + 1} Grade`}
+                value={formatDisplayValue(item.grade?.gradeName)}
+              />
+              <DataRow label="CGPA" value={formatDisplayValue(item.cgpa)} />
+              <DataRow
+                label="Date of Declaration"
+                value={formatDisplayValue(item.declarationDate, "date")}
+              />
+            </Box>
+          )
+        )}
       </Box>
     );
 
@@ -494,30 +472,27 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       />
       <DataRow
         label="Type of College"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.academicInformationForClg?.collegeAffiliationDetails
-              ?.collegeType) ||
-          "N/A"
-        }
+              ?.collegeType
+        )}
       />
       <DataRow
         label="College Discipline"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.academicInformationForClg?.collegeAffiliationDetails
-              ?.collegeDiscipline?.disciplineName) ||
-          "N/A"
-        }
+              ?.collegeDiscipline?.disciplineName
+        )}
       />
       <DataRow
         label="Recognized under Section 2(f) of UGC Act"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.academicInformationForClg?.ugcRecognitionDetails
-              ?.section2f?.recognitionStatus) ||
-          "N/A"
-        }
+              ?.section2f?.recognitionStatus
+        )}
       />
       <DataRow
         label="Section 2(f) Document"
@@ -539,12 +514,11 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       />
       <DataRow
         label="Recognized under Section 12(B) of UGC Act"
-        value={
-          (previewData &&
+        value={formatDisplayValue(
+          previewData &&
             previewData?.academicInformationForClg?.ugcRecognitionDetails
-              ?.section12b?.recognitionStatus) ||
-          "N/A"
-        }
+              ?.section12b?.recognitionStatus
+        )}
       />
       <DataRow
         label="Section 12(B) Document"
@@ -572,118 +546,118 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       previewData &&
       previewData?.academicInformationForClg?.academicProgramDetails
         ?.totalProgramsByLevel;
-    const disciplines =
+    const disciplinesByLevel =
       previewData &&
       previewData?.academicInformationForClg?.academicProgramDetails
         ?.programDisciplinesByLevel;
 
-    // Use optional chaining for safer access
-    const levelKeys = disciplines ? Object.keys(disciplines) : [];
+    if (!levels || levels.length === 0) {
+      return null;
+    }
 
     return (
-      levels?.length > 0 && (
-        <Box
-          sx={{
-            mt: 3,
-            p: 2,
-            border: "1px solid #ccc",
-            borderRadius: 2,
-            bgcolor: "#f9f9f9",
-          }}
-        >
-          <Typography variant="h6" gutterBottom>
-            Programmes Offered
-          </Typography>
-          {levels?.map((prog, index) => (
-            <Box
-              key={index}
-              sx={{
-                mb: 2,
-                p: 2,
-                border: "1px solid #ddd",
-                borderRadius: 1,
-                backgroundColor: "white",
-              }}
-            >
-              <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                Programme Entry {index + 1}
-              </Typography>
-              <DataRow
-                label="Level"
-                value={prog.level?.levelName || "N/A"} // <-- FIX: Access levelName
-              />
-              <DataRow
-                label="Number of Programmes"
-                value={prog.numberOfPrograms ?? "N/A"} // Use ?? to allow 0
-              />
-              {disciplines &&
-                disciplines[prog.level.levelId] && ( // <-- FIX: Use levelId for key
-                  <Box sx={{ mt: 2, pl: 2, borderLeft: "3px solid #1976d2" }}>
-                    <Typography
-                      variant="subtitle1"
-                      sx={{ fontWeight: "bold", mb: 1.5 }}
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          Programmes Offered
+        </Typography>
+        {levels.map((prog, index) => (
+          <Box
+            key={index}
+            sx={{
+              mb: 2,
+              p: 2,
+              border: "1px solid #ddd",
+              borderRadius: 1,
+              backgroundColor: "white",
+            }}
+          >
+            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+              Programme Entry {index + 1}
+            </Typography>
+            <DataRow
+              label="Level"
+              value={formatDisplayValue(prog.level?.levelName)}
+            />
+            <DataRow
+              label="Number of Programmes"
+              value={formatDisplayValue(prog.numberOfPrograms)}
+            />
+            {disciplinesByLevel && disciplinesByLevel[prog.level.levelId] && (
+              <Box sx={{ mt: 2, pl: 2, borderLeft: "3px solid #1976d2" }}>
+                <Typography
+                  variant="subtitle1"
+                  sx={{ fontWeight: "bold", mb: 1.5 }}
+                >
+                  Discipline Details:
+                </Typography>
+                {disciplinesByLevel[prog.level.levelId].map(
+                  (discipline, discIndex) => (
+                    <Box
+                      key={discIndex}
+                      sx={{
+                        mb: 2,
+                        p: 2,
+                        border: "1px solid #e0e0e0",
+                        borderRadius: 1,
+                        backgroundColor: "#fafafa",
+                      }}
                     >
-                      Discipline Details:
-                    </Typography>
-                    {disciplines[prog.level.levelId]?.map(
-                      (discipline, discIndex) => (
-                        <Box
-                          key={discIndex}
-                          sx={{
-                            mb: 2,
-                            p: 2,
-                            border: "1px solid #e0e0e0",
-                            borderRadius: 1,
-                            backgroundColor: "#fafafa",
-                          }}
-                        >
-                          <Typography
-                            variant="body1"
-                            sx={{ fontWeight: "bold", mb: 1 }}
-                          >
-                            Discipline {discIndex + 1}
-                          </Typography>
-                          <DataRow
-                            label="Degree"
-                            value={discipline.degreeName?.programName || "N/A"} // <-- FIX
-                          />
-                          <DataRow
-                            label="Specialization"
-                            value={discipline.specializationName || "N/A"}
-                          />
-                          <DataRow
-                            label="Department"
-                            value={discipline.departmentName || "N/A"}
-                          />
-                          <DataRow
-                            label="Affiliated University"
-                            value={
-                              discipline.universityAffiliated?.universityName ||
-                              "N/A"
-                            } // <-- FIX
-                          />
-                          <DataRow
-                            label="SRA Recognized"
-                            value={
-                              discipline.sraRecognitionStatus?.sraName || "N/A"
-                            } // <-- FIX: Corrected key from JSON
-                          />
-                          <DataRow
-                            label="Affiliation Status"
-                            value={
-                              discipline.affiliationStatus
-                                ?.affiliationStatusName || "N/A"
-                            } // <-- FIX
-                          />
-                        </Box>
-                      )
-                    )}
-                  </Box>
+                      <Typography
+                        variant="body1"
+                        sx={{ fontWeight: "bold", mb: 1 }}
+                      >
+                        Discipline {discIndex + 1}
+                      </Typography>
+                      <DataRow
+                        label="Degree"
+                        value={formatDisplayValue(
+                          discipline.degreeName?.programName
+                        )}
+                      />
+                      <DataRow
+                        label="Specialization"
+                        value={formatDisplayValue(
+                          discipline.specializationName
+                        )}
+                      />
+                      <DataRow
+                        label="Department"
+                        value={formatDisplayValue(discipline.departmentName)}
+                      />
+                      <DataRow
+                        label="Affiliated University"
+                        value={formatDisplayValue(
+                          discipline.universityAffiliated?.universityName
+                        )}
+                      />
+                      <DataRow
+                        label="SRA Recognized"
+                        value={formatDisplayValue(
+                          discipline.sraRecognitionStatus?.sraName
+                        )}
+                      />
+                      <DataRow
+                        label="Affiliation Status"
+                        value={formatDisplayValue(
+                          discipline.affiliationStatus?.affiliationStatusName
+                        )}
+                      />
+                    </Box>
+                  )
                 )}
-            </Box>
-          ))}
-        </Box>
-      )
+              </Box>
+            )}
+          </Box>
+        ))}
+      </Box>
     );
   };
 
@@ -706,36 +680,35 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
         <Typography variant="h6" gutterBottom>
           SRA Recognitions
         </Typography>
-        {previewData &&
-          previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
-            (recognition, index) => (
-              <Box
-                key={index}
-                sx={{
-                  mb: 2,
-                  p: 2,
-                  border: "1px solid #ddd",
-                  borderRadius: 1,
-                  backgroundColor: "white",
-                }}
-              >
-                <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Recognition {index + 1}
-                </Typography>
-                <DataRow
-                  label="SRA Recognition Body"
-                  value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
-                />
-                <DataRow
-                  label="SRA Recognition Document"
-                  value={formatDisplayValue(
-                    recognition.recognitionDocument?.fileId,
-                    "file"
-                  )}
-                />
-              </Box>
-            )
-          )}
+        {previewData.academicInformationForClg.sraCompliance.recognizedPrograms.map(
+          (recognition, index) => (
+            <Box
+              key={index}
+              sx={{
+                mb: 2,
+                p: 2,
+                border: "1px solid #ddd",
+                borderRadius: 1,
+                backgroundColor: "white",
+              }}
+            >
+              <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+                Recognition {index + 1}
+              </Typography>
+              <DataRow
+                label="SRA Recognition Body"
+                value={formatDisplayValue(recognition.selectedSra?.sraName)}
+              />
+              <DataRow
+                label="SRA Recognition Document"
+                value={formatDisplayValue(
+                  recognition.recognitionDocument?.fileId,
+                  "file"
+                )}
+              />
+            </Box>
+          )
+        )}
       </Box>
     );
 
@@ -751,15 +724,16 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
       />
       <DataRow
         label="GST Number"
-        value={
-          (previewData && previewData?.declarationAndPayment?.gstNumber) ||
-          "N/A"
-        }
+        value={formatDisplayValue(
+          previewData && previewData?.declarationAndPayment?.gstNumber
+        )}
       />
     </>
   );
 
   // --- Main Render Logic ---
+  // (This part remains the same as the previous correct answer)
+  // ...
 
   if (loading) {
     return (
@@ -807,37 +781,12 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
             setExpandedIndex((prev) => (prev === index ? null : index))
           }
           sx={{
-            borderColor: "warning.main",
             "&:before": { display: "none" },
             mb: 1,
           }}
         >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
-          >
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
-            {/* {editIndex === index ? (
-              <Button
-                variant="outlined"
-                color="error"
-                size="small"
-                onClick={(event) => handleEditClick(event, index)}
-                sx={{ mr: 2, ml: "auto" }}
-              >
-                Cancel
-              </Button>
-            ) : (
-              <Button
-                variant="text"
-                size="small"
-                startIcon={<EditIcon />}
-                onClick={(event) => handleEditClick(event, index)}
-                sx={{ mr: 2, ml: "auto" }}
-              >
-                Edit
-              </Button>
-            )} */}
           </AccordionSummary>
           <AccordionDetails>
             {editIndex === index ? (
@@ -850,8 +799,12 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
                   <Typography>No content configured for this step.</Typography>
                 )}
                 {stepName === "General Details" && renderAccreditationHistory()}
-                {stepName === "Academic Details" && renderSraRecognitions()}
-                {stepName === "Academic Details" && renderProgrammes()}
+                {stepName === "Academic Details" && (
+                  <>
+                    {renderSraRecognitions()}
+                    {renderProgrammes()}
+                  </>
+                )}
               </>
             )}
           </AccordionDetails>
