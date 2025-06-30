@@ -10,11 +10,14 @@ import Box from "@mui/material/Box";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -91,10 +94,48 @@ const formatDisplayValue = (value, fieldType) => {
   return String(value);
 };
 
-const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
+const steps = [
+  "Basic Eligibility",
+  "General Details",
+  "Academic Details",
+  "Declaration & Payment",
+];
+
+const CollegePreview = ({ onEdit, error }) => {
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
+  const [previewData, setPreviewData] = useState(null);
+  const id = "e7adb16d-f8c6-4313-8e7b-a187b1f32ef4";
   const clarificationId = "685fdf9278417eabdba1086b";
+  const [basicEligibilityClaId, setBasicEligibilityClaId] = useState(null);
+  const [generalDetailsClaId, setGeneralDetailsClaId] = useState(null);
+  const [acadamicDetailsClaId, setAcadamicDetailsClaId] = useState(null);
+  const [declarationClaId, setDeclarationClaId] = useState(null);
+
+  const loader = useSelector((state) => state?.ui?.loader);
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
+
+  const hanndleClarification = (event, step) => {
+    handleEditClick(event, step);
+    switch (step) {
+      case 0:
+        setBasicEligibilityClaId(clarificationId);
+        break;
+      case 1:
+        setGeneralDetailsClaId(clarificationId);
+        break;
+      case 2:
+        setAcadamicDetailsClaId(clarificationId);
+        break;
+      case 3:
+        setDeclarationClaId(clarificationId);
+        break;
+      default:
+        notify({ message: "Warning: Check your inputs.", variant: "warning" });
+        break;
+    }
+  };
 
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
@@ -186,6 +227,15 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
           "date"
         )}
       />
+      <Box display={"flex"} justifyContent={"center"}>
+        <Button
+          onClick={(e) => {
+            hanndleClarification(e, 0);
+          }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
     </>
   );
 
@@ -466,6 +516,15 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
           "boolean"
         )}
       />
+      <Box display={"flex"} justifyContent={"center"}>
+        <Button
+          onClick={(e) => {
+            hanndleClarification(e, 1);
+          }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
     </>
   );
 
@@ -585,6 +644,15 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
           "date"
         )}
       />
+      <Box display={"flex"} justifyContent={"center"}>
+        <Button
+          onClick={(e) => {
+            hanndleClarification(e, 2);
+          }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
     </>
   );
 
@@ -777,25 +845,52 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
           "N/A"
         }
       />
+      <Box display={"flex"} justifyContent={"center"}>
+        <Button
+          onClick={(e) => {
+            hanndleClarification(e, 3);
+          }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
     </>
   );
 
+  useEffect(() => {
+    dispatch(setLoader(true));
+    getInstituteDetails(id)
+      .then((res) => {
+        if (res) {
+          setPreviewData(res);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            err ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  }, []);
+
   // --- Main Render Logic ---
 
-  if (loading) {
+  if (loader) {
     return (
       <Box p={3}>
         <Typography variant="h6">Loading Institute Details...</Typography>
-      </Box>
-    );
-  }
-
-  if (error) {
-    return (
-      <Box p={3}>
-        <Typography variant="h6" color="error">
-          {error}
-        </Typography>
       </Box>
     );
   }
@@ -838,27 +933,6 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
             // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
           >
             <Typography variant="h6">{stepName}</Typography>
-            {editIndex === index ? (
-              <Button
-                variant="outlined"
-                color="error"
-                size="small"
-                onClick={(event) => handleEditClick(event, index)}
-                sx={{ mr: 2, ml: "auto" }}
-              >
-                Cancel
-              </Button>
-            ) : (
-              <Button
-                variant="text"
-                size="small"
-                startIcon={<EditIcon />}
-                onClick={(event) => handleEditClick(event, index)}
-                sx={{ mr: 2, ml: "auto" }}
-              >
-                Edit
-              </Button>
-            )}
           </AccordionSummary>
           <AccordionDetails>
             {editIndex === index ? (

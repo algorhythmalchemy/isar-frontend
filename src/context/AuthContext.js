@@ -55,6 +55,7 @@ export const AuthProvider = ({ children }) => {
 
           // setRoles([...realmRoles, ...clientRoles]);
           setRoles([...clientRoles]);
+          console.log("clientRoles", clientRoles);
 
           setUserInfo({
             ...token,

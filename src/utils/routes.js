@@ -11,15 +11,15 @@ const routes = {
   PREVIEW: "/preview",
   MAINCONTENT: "/maincontent",
   CLARIFICATION: "/clarification",
-  IRBADASHBOARD:"/irba",
-  IRBATABLE:"/irbatable",
-  ISAREXTENDEDPROFILE:"/isar/extendedprofile",
-  ISARQAF:"/isar/qaf",
-  ISAREXTENDEDSUMMARY:"/isar/executivesummary",
-  ISARPROFILEUNIVERSITY:"/isar/profileuniversity",
-  ISARSTUDENTDETAILS:"/isar/studentdetails",
-  ISARISARDASHBOARD:"/isar/isardashboard"
-
+  IRBADASHBOARD: "/irba",
+  IRBATABLE: "/irbatable",
+  ISAREXTENDEDPROFILE: "/isar/extendedprofile",
+  ISARQAF: "/isar/qaf",
+  ISAREXTENDEDSUMMARY: "/isar/executivesummary",
+  ISARPROFILEUNIVERSITY: "/isar/profileuniversity",
+  ISARSTUDENTDETAILS: "/isar/studentdetails",
+  ISARISARDASHBOARD: "/isar/isardashboard",
+  COORDINATOR_CLARIFICATION: "/coordinator",
 };
 
 export default routes;
