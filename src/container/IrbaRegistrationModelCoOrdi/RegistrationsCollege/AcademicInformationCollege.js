@@ -24,6 +24,7 @@ import MonthYearPicker from "./MonthYearPicker";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FormHelperText from "@mui/material/FormHelperText";
 import {
+  clarificationStep3College,
   fetchAllStates,
   getacadamicProgrammeLevel,
   getAcdamicDegree,
@@ -42,8 +43,13 @@ import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
+import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
+import ClarifiableField from "@/components/Clarification/ClarifiableField";
 
-export default function AcademicInformationCollege({previewData}) {
+export default function AcademicInformationCollege({
+  previewData,
+  clarificationId,
+}) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
   const { authenticated, userInfo } = useAuth();
@@ -65,7 +71,111 @@ export default function AcademicInformationCollege({previewData}) {
     degree: degreeOption,
     SRARecognition: sraLevelOption,
   };
+  const [clarificationDialog, setClarificationDialog] = useState({
+    open: false,
+    fieldName: "",
+    label: "",
+    message: "",
+  });
 
+  const openClarificationDialog = (fieldName, label) => {
+    const existing = formik.values.clarificationData?.[fieldName];
+    setClarificationDialog({
+      open: true,
+      fieldName,
+      label,
+      message: existing?.clarificationMessage || "",
+    });
+  };
+
+  //all fields pending
+  const clarificationFieldPathMap = {
+    collegeName: "institutionDetails.name",
+    aisheCertificate: "institutionDetails.aisheCertificateDocument",
+    addressLine1: "institutionDetails.addressLine1",
+    addressLine2: "institutionDetails.addressLine2",
+    state: "institutionDetails.state",
+    district: "institutionDetails.district",
+    city: "institutionDetails.latestGraduationYear",
+    pincode: "institutionDetails.pincode",
+    location: "institutionDetails.locationType",
+    website: "institutionDetails.websiteUrl",
+
+    instiHeadName: "communicationDetails.headOfInstitution",
+    instiDesignation: "communicationDetails.headDesignation",
+    // instiRegisteredMobile: "communicationDetails.latestGraduationYear",
+    instiAlternateMobile: "communicationDetails.alternateMobileNumber",
+    // instiRegisteredEmail: "communicationDetails.latestGraduationYear",
+    instiAlternateEmail: "communicationDetails.alternateEmailId",
+
+    iqacName: "qualityAssuranceDetails.iqacDirectorName",
+    iqacDesignation: "qualityAssuranceDetails.directorDesignation",
+    iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
+    iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
+    iqacEmail: "qualityAssuranceDetails.officialEmailId",
+    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
+
+    natureByManagement: "graduationRecord.latestGraduationYear",
+    genderSpecific: "graduationRecord.secondLatestGraduationYear",
+    natureOfFunding: "graduationRecord.secondLatestGraduationYear",
+    minorityStatus: "graduationRecord.latestGraduationYear",
+    minorityStatusYes: "graduationRecord.secondLatestGraduationYear",
+    minorityStatusFileSize: "graduationRecord.latestGraduationYear",
+    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear",
+    minorityStatusFileUrl: "graduationRecord.latestGraduationYear",
+    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear",
+    minorityStatusFileType: "graduationRecord.latestGraduationYear",
+    typeOfUniversity: "graduationRecord.secondLatestGraduationYear",
+    specificType: "graduationRecord.secondLatestGraduationYear",
+    maleStudents: "graduationRecord.latestGraduationYear",
+    femaleStudents: "graduationRecord.secondLatestGraduationYear",
+    transgenderStudents: "graduationRecord.latestGraduationYear",
+    totalStudents: "graduationRecord.secondLatestGraduationYear",
+    previouslyAccredited: "graduationRecord.latestGraduationYear",
+    previouslyAccreditedYes: "graduationRecord.secondLatestGraduationYear",
+  };
+
+  const closeClarificationDialog = () =>
+    setClarificationDialog((prev) => ({ ...prev, open: false }));
+
+  const getClarificationPayload = useClarificationMapper(
+    clarificationFieldPathMap
+  );
+
+  const saveClarificationMessage = async () => {
+    const field = clarificationDialog.fieldName;
+    const message = clarificationDialog.message;
+
+    if (!field || !message?.trim()) return;
+
+    // 1. Update Formik state (optional for UI)
+    await formik.setFieldValue(`clarificationData.${field}`, {
+      isClarificationRequired: true,
+      clarificationMessage: message,
+    });
+
+    // 2. Build payload using combined data (old + new message)
+    const newClarificationData = {
+      ...formik.values.clarificationData,
+      [field]: {
+        isClarificationRequired: true,
+        clarificationMessage: message,
+      },
+    };
+
+    const payload = getClarificationPayload(newClarificationData);
+
+    // 3. Close dialog
+    closeClarificationDialog();
+
+    // 4. Submit API
+    try {
+      await clarificationStep3College(payload, clarificationId);
+      console.log("✅ Clarification submitted");
+    } catch (err) {
+      console.error("❌ API failed", err);
+    }
+  };
   const requiredFields = [
     "typeOfCollege",
     "isSRA",
@@ -489,14 +599,14 @@ export default function AcademicInformationCollege({previewData}) {
     getSateOptions();
   }, []);
 
-    const handlePreData = async () => {
-     await handleAcademicInfo(
-          formik,
-          previewData.academicInformationForClg,
-          getUniversityOptions,
-          getAcdamicDegree,
-          getsraRecognizationFirstDropdown,
-        );
+  const handlePreData = async () => {
+    await handleAcademicInfo(
+      formik,
+      previewData.academicInformationForClg,
+      getUniversityOptions,
+      getAcdamicDegree,
+      getsraRecognizationFirstDropdown
+    );
   };
 
   useEffect(() => {
@@ -596,76 +706,90 @@ export default function AcademicInformationCollege({previewData}) {
             <Typography variant="h6">
               3.1 Type of College{requireSpan()}
             </Typography>
-            <FormControl component="fieldset">
-              <RadioGroup
-                sx={{ mt: 1, color: "grey" }}
-                row
-                name="typeOfCollege"
-                value={values.typeOfCollege}
-                onChange={handleChange}
-                onBlur={handleBlur}
-              >
-                <FormControlLabel
-                  value=" Affiliated College "
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Affiliated College"
-                />
-                <FormControlLabel
-                  value="Autonomous College"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Autonomous College"
-                />
-                <FormControlLabel
-                  value="Stand-alone Institution"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Stand-alone Institution"
-                />
-              </RadioGroup>
-              {touched?.typeOfCollege && errors?.typeOfCollege && (
-                <Typography color="error">{errors?.typeOfCollege}</Typography>
-              )}
-            </FormControl>
-            {values.typeOfCollege && (
-              <Box
-                display={"flex"}
-                alignItems="center"
-                justifyContent={"flex-start"}
-                mt={5}
-              >
-                <MuiFileUploadComponent
-                  name={"typeOfCollegeFile"}
-                  value={values?.typeOfCollegeFile}
-                  onClear={() => {
-                    handleFileClear("typeOfCollegeFile");
-                  }}
-                  acceptedFileTypes=".pdf"
-                  onFileSelect={(file, error) => {
-                    handleFileSelect(file, error, "typeOfCollegeFile");
-                    if (file != null) {
-                      dispatch(setUploadFileTitle(true));
-                    }
-                  }}
-                  onUpload={async (file) => {
-                    const response = await handleUpload(
-                      file,
-                      "typeOfCollegeFile"
-                    );
-                    if (response?.success) {
-                      handleUploadSuccess(response, "typeOfCollege");
-                      return response;
-                    }
-                  }}
-                  maxFileSizeMB={values.typeOfCollegeFile || 10}
-                  fullWidth
-                  fError={errors?.typeOfCollegeFileId}
+            <ClarifiableField
+              fieldName="typeOfCollege"
+              fieldLabel="Type of College"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <FormControl component="fieldset">
+                <RadioGroup
+                  sx={{ mt: 1, color: "grey" }}
+                  row
+                  name="typeOfCollege"
+                  value={values.typeOfCollege}
+                  onChange={handleChange}
                   onBlur={handleBlur}
-                  title={"Choose a file"}
-                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                  mediaId={values.typeOfCollegeFileId || ""}
-                  formik={formik}
-                />
-              </Box>
-            )}
+                >
+                  <FormControlLabel
+                    value=" Affiliated College "
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Affiliated College"
+                  />
+                  <FormControlLabel
+                    value="Autonomous College"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Autonomous College"
+                  />
+                  <FormControlLabel
+                    value="Stand-alone Institution"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Stand-alone Institution"
+                  />
+                </RadioGroup>
+                {touched?.typeOfCollege && errors?.typeOfCollege && (
+                  <Typography color="error">{errors?.typeOfCollege}</Typography>
+                )}
+              </FormControl>
+            </ClarifiableField>
+            <ClarifiableField
+              fieldName="typeOfCollegeFile"
+              fieldLabel="Upload University Affiliation Letter / AU degree equivalence Letter"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              {values.typeOfCollege && (
+                <Box
+                  display={"flex"}
+                  alignItems="center"
+                  justifyContent={"flex-start"}
+                  mt={5}
+                >
+                  <MuiFileUploadComponent
+                    name={"typeOfCollegeFile"}
+                    value={values?.typeOfCollegeFile}
+                    onClear={() => {
+                      handleFileClear("typeOfCollegeFile");
+                    }}
+                    acceptedFileTypes=".pdf"
+                    onFileSelect={(file, error) => {
+                      handleFileSelect(file, error, "typeOfCollegeFile");
+                      if (file != null) {
+                        dispatch(setUploadFileTitle(true));
+                      }
+                    }}
+                    onUpload={async (file) => {
+                      const response = await handleUpload(
+                        file,
+                        "typeOfCollegeFile"
+                      );
+                      if (response?.success) {
+                        handleUploadSuccess(response, "typeOfCollege");
+                        return response;
+                      }
+                    }}
+                    maxFileSizeMB={values.typeOfCollegeFile || 10}
+                    fullWidth
+                    fError={errors?.typeOfCollegeFileId}
+                    onBlur={handleBlur}
+                    title={"Choose a file"}
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    mediaId={values.typeOfCollegeFileId || ""}
+                    formik={formik}
+                  />
+                </Box>
+              )}
+            </ClarifiableField>
           </Grid>
 
           {/* 3.2 SRA COLLEGE */}
@@ -677,31 +801,39 @@ export default function AcademicInformationCollege({previewData}) {
             </Typography>
           </Grid>
           <Grid size={12}>
-            <FormControl component="fieldset">
-              <RadioGroup
-                sx={{ mt: 1, color: "grey" }}
-                row
-                name="isSRA"
-                value={values.isSRA}
-                onChange={handleChange}
-              >
-                <FormControlLabel
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                />
-                <FormControlLabel
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                />
-              </RadioGroup>
-              {touched.isSRA && errors.isSRA && (
-                <Typography color="error" variant="caption">
-                  {errors.isSRA}
-                </Typography>
-              )}
-            </FormControl>
+            <ClarifiableField
+              fieldName="isSRA"
+              fieldLabel="college offer any programmes recognized by Statutory
+              Regulatory Authority (SRA)"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <FormControl component="fieldset">
+                <RadioGroup
+                  sx={{ mt: 1, color: "grey" }}
+                  row
+                  name="isSRA"
+                  value={values.isSRA}
+                  onChange={handleChange}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                  />
+                </RadioGroup>
+                {touched.isSRA && errors.isSRA && (
+                  <Typography color="error" variant="caption">
+                    {errors.isSRA}
+                  </Typography>
+                )}
+              </FormControl>
+            </ClarifiableField>
           </Grid>
           <Grid size={12}>
             {values.isSRA === "yes" &&
@@ -715,128 +847,144 @@ export default function AcademicInformationCollege({previewData}) {
                             SRA Recognition
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
-                          <SelectDropdown
-                            fullWidth
-                            label={"Select"}
-                            name={`sraRecognitions[${index}].sraRecognition`}
-                            value={sra?.["sraRecognition"]}
-                            onChange={(e) => {
-                              const value = e.target.value;
-                              setFieldValue(
-                                `sraRecognitions[${index}].sraRecognition`,
-                                value
-                              );
-                              const updated = [
-                                ...formik.values.sraRecognitions,
-                              ];
-                              const oldValue = updated[index]["sraRecognition"]; // previous srs vale
-                              updated[index]["sraRecognition"] = value;
+                          <ClarifiableField
+                            fieldName="sraRecognitions[${index}].sraRecognition"
+                            fieldLabel=" SRA Recognition"
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <SelectDropdown
+                              fullWidth
+                              label={"Select"}
+                              name={`sraRecognitions[${index}].sraRecognition`}
+                              value={sra?.["sraRecognition"]}
+                              onChange={(e) => {
+                                const value = e.target.value;
+                                setFieldValue(
+                                  `sraRecognitions[${index}].sraRecognition`,
+                                  value
+                                );
+                                const updated = [
+                                  ...formik.values.sraRecognitions,
+                                ];
+                                const oldValue =
+                                  updated[index]["sraRecognition"]; // previous srs vale
+                                updated[index]["sraRecognition"] = value;
 
-                              setSelectedSrs((prev) => {
-                                const filtered = prev.filter(
-                                  (v) => v !== oldValue
-                                ); // remove old
-                                return [...filtered, value]; // add new
-                              });
-                            }}
-                            error={
-                              touched?.sraRecognitions?.[index]?.[
-                                "sraRecognition"
-                              ] &&
-                              Boolean(
+                                setSelectedSrs((prev) => {
+                                  const filtered = prev.filter(
+                                    (v) => v !== oldValue
+                                  ); // remove old
+                                  return [...filtered, value]; // add new
+                                });
+                              }}
+                              error={
+                                touched?.sraRecognitions?.[index]?.[
+                                  "sraRecognition"
+                                ] &&
+                                Boolean(
+                                  errors?.sraRecognitions?.[index]?.[
+                                    "sraRecognition"
+                                  ]
+                                )
+                              }
+                              helperText={
+                                touched?.sraRecognitions?.[index]?.[
+                                  "sraRecognition"
+                                ] &&
                                 errors?.sraRecognitions?.[index]?.[
                                   "sraRecognition"
                                 ]
-                              )
-                            }
-                            helperText={
-                              touched?.sraRecognitions?.[index]?.[
-                                "sraRecognition"
-                              ] &&
-                              errors?.sraRecognitions?.[index]?.[
-                                "sraRecognition"
-                              ]
-                            }
-                            options={sraFirstOption.filter(
-                              (opt) =>
-                                !selectedSrs.includes(opt.value) ||
-                                opt.value === sra?.["sraRecognition"]
-                            )}
-                            sx={styeleTextDropdwon}
-                            MenuProps={{
-                              PaperProps: {
-                                sx: {
-                                  borderRadius: "10px",
-                                  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                                  mt: 1,
-                                  px: 14, // add horizontal padding
-                                  py: 5, // add vertical padding
+                              }
+                              options={sraFirstOption.filter(
+                                (opt) =>
+                                  !selectedSrs.includes(opt.value) ||
+                                  opt.value === sra?.["sraRecognition"]
+                              )}
+                              sx={styeleTextDropdwon}
+                              MenuProps={{
+                                PaperProps: {
+                                  sx: {
+                                    borderRadius: "10px",
+                                    boxShadow:
+                                      "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                                    mt: 1,
+                                    px: 14, // add horizontal padding
+                                    py: 5, // add vertical padding
+                                  },
                                 },
-                              },
-                              MenuListProps: {
-                                disablePadding: true, // remove default list padding
-                              },
-                            }}
-                          />
+                                MenuListProps: {
+                                  disablePadding: true, // remove default list padding
+                                },
+                              }}
+                            />
+                          </ClarifiableField>
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
-                          <Box
-                            display={"flex"}
-                            alignItems="center"
-                            justifyContent={"flex-start"}
-                            mt={5}
+                          <ClarifiableField
+                            fieldName={`sraRecognitions[${index}].isSRAFile`}
+                            fieldLabel="SRA Recognition Document"
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
                           >
-                            <MuiFileUploadComponent
-                              name={`sraRecognitions[${index}].isSRAFile`}
-                              value={sra?.isSRAFile}
-                              onClear={() => {
-                                handleFileClear(
-                                  `sraRecognitions[${index}].isSRAFile`
-                                );
-                              }}
-                              acceptedFileTypes={values?.isSRAFileType}
-                              onFileSelect={(file, error) => {
-                                handleFileSelect(
-                                  file,
-                                  error,
-                                  `sraRecognitions[${index}].isSRAFile`
-                                );
-                                if (file != null) {
-                                  dispatch(setUploadFileTitle(true));
-                                }
-                              }}
-                              onUpload={async (file) => {
-                                const response = await handleUpload(
-                                  file,
-                                  `sraRecognitions[${index}].isSRAFile`
-                                );
-                                if (response?.success) {
-                                  handleUploadSuccess(
-                                    response,
-                                    `sraRecognitions[${index}].isSRA`
+                            <Box
+                              display={"flex"}
+                              alignItems="center"
+                              justifyContent={"flex-start"}
+                              mt={5}
+                            >
+                              <MuiFileUploadComponent
+                                name={`sraRecognitions[${index}].isSRAFile`}
+                                value={sra?.isSRAFile}
+                                onClear={() => {
+                                  handleFileClear(
+                                    `sraRecognitions[${index}].isSRAFile`
                                   );
-                                  dispatch(setUploadFileTitle(false));
-                                  await formik.setFieldValue(
-                                    `sraRecognitions[${index}].isSRAFileId`,
-                                    response?.data?.mediaId || ""
+                                }}
+                                acceptedFileTypes={values?.isSRAFileType}
+                                onFileSelect={(file, error) => {
+                                  handleFileSelect(
+                                    file,
+                                    error,
+                                    `sraRecognitions[${index}].isSRAFile`
                                   );
-                                  return response;
+                                  if (file != null) {
+                                    dispatch(setUploadFileTitle(true));
+                                  }
+                                }}
+                                onUpload={async (file) => {
+                                  const response = await handleUpload(
+                                    file,
+                                    `sraRecognitions[${index}].isSRAFile`
+                                  );
+                                  if (response?.success) {
+                                    handleUploadSuccess(
+                                      response,
+                                      `sraRecognitions[${index}].isSRA`
+                                    );
+                                    dispatch(setUploadFileTitle(false));
+                                    await formik.setFieldValue(
+                                      `sraRecognitions[${index}].isSRAFileId`,
+                                      response?.data?.mediaId || ""
+                                    );
+                                    return response;
+                                  }
+                                }}
+                                maxFileSizeMB={values.isSRAFileSize}
+                                fullWidth
+                                fError={
+                                  errors?.sraRecognitions?.[index]?.isSRAFileId
                                 }
-                              }}
-                              maxFileSizeMB={values.isSRAFileSize}
-                              fullWidth
-                              fError={
-                                errors?.sraRecognitions?.[index]?.isSRAFileId
-                              }
-                              onBlur={handleBlur}
-                              title={"Choose a file"}
-                              mediaId={
-                                values?.sraRecognitions?.[index]?.isSRAFileId ||
-                                ""
-                              }
-                              formik={formik}
-                            />
-                          </Box>
+                                onBlur={handleBlur}
+                                title={"Choose a file"}
+                                mediaId={
+                                  values?.sraRecognitions?.[index]
+                                    ?.isSRAFileId || ""
+                                }
+                                formik={formik}
+                              />
+                            </Box>
+                          </ClarifiableField>
                         </Grid>
                         {index === values?.sraRecognitions.length - 1 && (
                           <Grid
@@ -927,94 +1075,115 @@ export default function AcademicInformationCollege({previewData}) {
                       }}
                     >
                       <Typography variant="h6">State</Typography>
-                      <SelectDropdown
-                        fullWidth
-                        label="Select"
-                        name={`affiliations[${index}].state`}
-                        value={item?.state}
-                        onChange={(e) => handleChangeState(e, index)}
-                        onBlur={handleBlur}
-                        error={Boolean(
-                          touched.affiliations?.[index]?.state &&
+                      <ClarifiableField
+                        fieldName={`affiliations[${index}].state`}
+                        fieldLabel="State"
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        <SelectDropdown
+                          fullWidth
+                          label="Select"
+                          name={`affiliations[${index}].state`}
+                          value={item?.state}
+                          onChange={(e) => handleChangeState(e, index)}
+                          onBlur={handleBlur}
+                          error={Boolean(
+                            touched.affiliations?.[index]?.state &&
+                              errors.affiliations?.[index]?.state
+                          )}
+                          helperText={
+                            touched.affiliations?.[index]?.state &&
                             errors.affiliations?.[index]?.state
-                        )}
-                        helperText={
-                          touched.affiliations?.[index]?.state &&
-                          errors.affiliations?.[index]?.state
-                        }
-                        options={sateOp}
-                        sx={textField}
-                      />
+                          }
+                          options={sateOp}
+                          sx={textField}
+                        />
+                      </ClarifiableField>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                       <Typography variant="h6">University Name</Typography>
-                      <SelectDropdown
-                        fullWidth
-                        label="Select"
-                        name={`affiliations[${index}].university`}
-                        value={item.university}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        error={Boolean(
-                          touched.affiliations?.[index]?.university &&
+                      <ClarifiableField
+                        fieldName={`affiliations[${index}].university`}
+                        fieldLabel="University Name"
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        <SelectDropdown
+                          fullWidth
+                          label="Select"
+                          name={`affiliations[${index}].university`}
+                          value={item.university}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          error={Boolean(
+                            touched.affiliations?.[index]?.university &&
+                              errors.affiliations?.[index]?.university
+                          )}
+                          helperText={
+                            touched.affiliations?.[index]?.university &&
                             errors.affiliations?.[index]?.university
-                        )}
-                        helperText={
-                          touched.affiliations?.[index]?.university &&
-                          errors.affiliations?.[index]?.university
-                        }
-                        options={values.affiliations[index].universityOption}
-                        sx={styeleTextDropdwon}
-                      />
+                          }
+                          options={values.affiliations[index].universityOption}
+                          sx={styeleTextDropdwon}
+                        />
+                      </ClarifiableField>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                       <Typography variant="h6">
                         Latest Affiliation letter to be uploaded
                       </Typography>
-                      <MuiFileUploadComponent
-                        name={`affiliations[${index}].file`}
-                        value={item.file}
-                        onClear={() =>
-                          handleFileClear(`affiliations[${index}].file`)
-                        }
-                        acceptedFileTypes=".pdf"
-                        onFileSelect={(file, error) => {
-                          handleFileSelect(
-                            file,
-                            error,
-                            `affiliations[${index}].file`
-                          );
-                          if (file != null) {
-                            dispatch(setUploadFileTitle(true));
+                      <ClarifiableField
+                        fieldName={`affiliations[${index}].file`}
+                        fieldLabel=" Latest Affiliation letter to be uploaded"
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        <MuiFileUploadComponent
+                          name={`affiliations[${index}].file`}
+                          value={item.file}
+                          onClear={() =>
+                            handleFileClear(`affiliations[${index}].file`)
                           }
-                        }}
-                        onUpload={async (file) => {
-                          const response = await handleUpload(
-                            file,
-                            `affiliations[${index}].file`
-                          );
-                          if (response?.success) {
-                            handleUploadSuccess(
-                              response,
+                          acceptedFileTypes=".pdf"
+                          onFileSelect={(file, error) => {
+                            handleFileSelect(
+                              file,
+                              error,
                               `affiliations[${index}].file`
                             );
-                            await formik.setFieldValue(
-                              `affiliations[${index}].fileId`,
-                              response?.data?.mediaId || ""
+                            if (file != null) {
+                              dispatch(setUploadFileTitle(true));
+                            }
+                          }}
+                          onUpload={async (file) => {
+                            const response = await handleUpload(
+                              file,
+                              `affiliations[${index}].file`
                             );
-                            dispatch(setUploadFileTitle(false));
-                            return response;
-                          }
-                        }}
-                        fullWidth
-                        fError={errors?.affiliations?.[index]?.fileId}
-                        onBlur={handleBlur}
-                        title="Choose File"
-                        mediaId={values?.affiliations?.[index]?.fileId || ""}
-                        formik={formik}
-                      />
+                            if (response?.success) {
+                              handleUploadSuccess(
+                                response,
+                                `affiliations[${index}].file`
+                              );
+                              await formik.setFieldValue(
+                                `affiliations[${index}].fileId`,
+                                response?.data?.mediaId || ""
+                              );
+                              dispatch(setUploadFileTitle(false));
+                              return response;
+                            }
+                          }}
+                          fullWidth
+                          fError={errors?.affiliations?.[index]?.fileId}
+                          onBlur={handleBlur}
+                          title="Choose File"
+                          mediaId={values?.affiliations?.[index]?.fileId || ""}
+                          formik={formik}
+                        />
+                      </ClarifiableField>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 1 }} textAlign="right">
@@ -1042,36 +1211,43 @@ export default function AcademicInformationCollege({previewData}) {
               3.4 Specific Type of College(Discipline){requireSpan()}
               <HelpTooltip title={"Somthing need to Add here"} />
             </Typography>
-            <SelectDropdown
-              fullWidth
-              label={"Select"}
-              name={"specTypeOfCollege"}
-              value={values["specTypeOfCollege"]}
-              onChange={handleChange}
-              error={
-                touched["specTypeOfCollege"] &&
-                Boolean(errors["specTypeOfCollege"])
-              }
-              helperText={
-                touched["specTypeOfCollege"] && errors["specTypeOfCollege"]
-              }
-              options={collegeByDisciplines}
-              sx={styeleTextDropdwon}
-              MenuProps={{
-                PaperProps: {
-                  sx: {
-                    borderRadius: "10px",
-                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                    mt: 1,
-                    px: 14, // add horizontal padding
-                    py: 5, // add vertical padding
+            <ClarifiableField
+              fieldName="specTypeOfCollege"
+              fieldLabel="Specific Type of College(Discipline)"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <SelectDropdown
+                fullWidth
+                label={"Select"}
+                name={"specTypeOfCollege"}
+                value={values["specTypeOfCollege"]}
+                onChange={handleChange}
+                error={
+                  touched["specTypeOfCollege"] &&
+                  Boolean(errors["specTypeOfCollege"])
+                }
+                helperText={
+                  touched["specTypeOfCollege"] && errors["specTypeOfCollege"]
+                }
+                options={collegeByDisciplines}
+                sx={styeleTextDropdwon}
+                MenuProps={{
+                  PaperProps: {
+                    sx: {
+                      borderRadius: "10px",
+                      boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                      mt: 1,
+                      px: 14, // add horizontal padding
+                      py: 5, // add vertical padding
+                    },
                   },
-                },
-                MenuListProps: {
-                  disablePadding: true, // remove default list padding
-                },
-              }}
-            />
+                  MenuListProps: {
+                    disablePadding: true, // remove default list padding
+                  },
+                }}
+              />
+            </ClarifiableField>
           </Grid>
           {/*3.5 Recognition Details  */}
           <Grid size={12}>
@@ -1086,98 +1262,119 @@ export default function AcademicInformationCollege({previewData}) {
                 <Typography variant="h6" mb={1}>
                   {section.label}
                 </Typography>
-
-                <FormControl component="fieldset">
-                  <RadioGroup
-                    row
-                    name={section.name}
-                    value={values[section.name]}
-                    onChange={handleChange}
-                    sx={{ color: "grey" }}
-                  >
-                    {["yes", "no", "notapplicable"].map((option) => (
-                      <FormControlLabel
-                        key={option}
-                        value={option}
-                        control={<Radio sx={{ color: "grey" }} />}
-                        label={
-                          option === "notapplicable"
-                            ? "Not applicable"
-                            : option.charAt(0).toUpperCase() + option.slice(1)
-                        }
-                      />
-                    ))}
-                  </RadioGroup>
-                  {touched?.[section.name] && errors?.[section.name] && (
-                    <Typography color="error">
-                      {errors[section.name]}
-                    </Typography>
-                  )}
-                </FormControl>
-
+                <ClarifiableField
+                  fieldName={section.name}
+                  fieldLabel={section.label}
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
+                >
+                  <FormControl component="fieldset">
+                    <RadioGroup
+                      row
+                      name={section.name}
+                      value={values[section.name]}
+                      onChange={handleChange}
+                      sx={{ color: "grey" }}
+                    >
+                      {["yes", "no", "notapplicable"].map((option) => (
+                        <FormControlLabel
+                          key={option}
+                          value={option}
+                          control={<Radio sx={{ color: "grey" }} />}
+                          label={
+                            option === "notapplicable"
+                              ? "Not applicable"
+                              : option.charAt(0).toUpperCase() + option.slice(1)
+                          }
+                        />
+                      ))}
+                    </RadioGroup>
+                    {touched?.[section.name] && errors?.[section.name] && (
+                      <Typography color="error">
+                        {errors[section.name]}
+                      </Typography>
+                    )}
+                  </FormControl>
+                </ClarifiableField>
                 {section.showFileAndDate && values[section.name] === "yes" && (
                   <>
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
-                      <MuiFileUploadComponent
-                        name={`${section.name}File`}
-                        value={values?.[`${section.name}File`]}
-                        onClear={() => {
-                          handleFileClear(`${section.name}File`);
-                        }}
-                        acceptedFileTypes=".pdf"
-                        onFileSelect={(file, error) =>
-                          handleFileSelect(file, error, `${section.name}File`)
-                        }
-                        onUpload={async (file) => {
-                          const response = await handleUpload(
-                            file,
-                            `${section.name}File`
-                          );
-                          if (response?.success) {
-                            handleUploadSuccess(
-                              response,
+                      <ClarifiableField
+                        fieldName={`${section.name}File`}
+                        fieldLabel={section.name}
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        <MuiFileUploadComponent
+                          name={`${section.name}File`}
+                          value={values?.[`${section.name}File`]}
+                          onClear={() => {
+                            handleFileClear(`${section.name}File`);
+                          }}
+                          acceptedFileTypes=".pdf"
+                          onFileSelect={(file, error) =>
+                            handleFileSelect(file, error, `${section.name}File`)
+                          }
+                          onUpload={async (file) => {
+                            const response = await handleUpload(
+                              file,
                               `${section.name}File`
                             );
-                            return response;
-                          }
-                        }}
-                        maxFileSizeMB={values.uploadUGCFileSize}
-                        fullWidth
-                        fError={errors?.[`${section.name}FileFileId`]}
-                        onBlur={handleBlur}
-                        title={section.label}
-                        mediaId={values?.[`${section.name}FileFileId`] || ""}
-                        formik={formik}
-                      />
+                            if (response?.success) {
+                              handleUploadSuccess(
+                                response,
+                                `${section.name}File`
+                              );
+                              return response;
+                            }
+                          }}
+                          maxFileSizeMB={values.uploadUGCFileSize}
+                          fullWidth
+                          fError={errors?.[`${section.name}FileFileId`]}
+                          onBlur={handleBlur}
+                          title={section.label}
+                          mediaId={values?.[`${section.name}FileFileId`] || ""}
+                          formik={formik}
+                        />
+                      </ClarifiableField>
                     </Box>
 
                     {/* Date Picker */}
                     <Box>
-                      <TextField
-                        autoComplete="off"
-                        required
-                        label="Select date (DD-MM-YYYY)"
-                        name={dateKey}
-                        type="date"
-                        value={values?.[dateKey]}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        slotProps={{
-                          inputLabel: {
-                            shrink: true,
-                          },
-                          htmlInput: {
-                            max: maxYear,
-                            min: values?.doeotuDate,
-                          },
-                        }}
-                        placeholder="MM-YYYY"
-                        helperText={touched?.[dateKey] && errors?.[dateKey]}
-                        error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                        sx={textField}
-                        fullWidth
-                      />
+                      <ClarifiableField
+                        fieldName={dateKey}
+                        fieldLabel="Select date (DD-MM-YYYY)"
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        <TextField
+                          autoComplete="off"
+                          required
+                          label="Select date (DD-MM-YYYY)"
+                          name={dateKey}
+                          type="date"
+                          value={values?.[dateKey]}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          slotProps={{
+                            inputLabel: {
+                              shrink: true,
+                            },
+                            htmlInput: {
+                              max: maxYear,
+                              min: values?.doeotuDate,
+                            },
+                          }}
+                          placeholder="MM-YYYY"
+                          helperText={touched?.[dateKey] && errors?.[dateKey]}
+                          error={
+                            touched?.[dateKey] && Boolean(errors?.[dateKey])
+                          }
+                          sx={textField}
+                          fullWidth
+                        />
+                      </ClarifiableField>
                     </Box>
                   </>
                 )}
@@ -1209,83 +1406,99 @@ export default function AcademicInformationCollege({previewData}) {
                     >
                       <Grid size={6}>
                         <Typography variant="subtitle1">Level</Typography>
-                        <SelectDropdown
-                          autoComplete="off"
-                          fullWidth
-                          // label="Level"
-                          name={`programmes[${pIndex}].level`}
-                          value={prog.level}
-                          onChange={(e) =>
-                            handleProgrammeChange(
-                              pIndex,
-                              "level",
-                              e.target.value
-                            )
-                          }
-                          onBlur={formik.handleBlur}
-                          error={
-                            Boolean(
+                        <ClarifiableField
+                          fieldName={`programmes[${pIndex}].level`}
+                          fieldLabel="Level"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <SelectDropdown
+                            autoComplete="off"
+                            fullWidth
+                            // label="Level"
+                            name={`programmes[${pIndex}].level`}
+                            value={prog.level}
+                            onChange={(e) =>
+                              handleProgrammeChange(
+                                pIndex,
+                                "level",
+                                e.target.value
+                              )
+                            }
+                            onBlur={formik.handleBlur}
+                            error={
+                              Boolean(
+                                formik.errors.programmes?.[pIndex]?.level
+                              ) &&
+                              Boolean(
+                                formik.touched.programmes?.[pIndex]?.level
+                              )
+                            }
+                            helperText={
+                              formik.touched.programmes?.[pIndex]?.level &&
                               formik.errors.programmes?.[pIndex]?.level
-                            ) &&
-                            Boolean(formik.touched.programmes?.[pIndex]?.level)
-                          }
-                          helperText={
-                            formik.touched.programmes?.[pIndex]?.level &&
-                            formik.errors.programmes?.[pIndex]?.level
-                          }
-                          options={levelOption.filter(
-                            (opt) =>
-                              !selectedLevels.includes(opt.value) ||
-                              opt.value === prog.level
-                          )}
-                          sx={styeleTextDropdwon}
-                        />
+                            }
+                            options={levelOption.filter(
+                              (opt) =>
+                                !selectedLevels.includes(opt.value) ||
+                                opt.value === prog.level
+                            )}
+                            sx={styeleTextDropdwon}
+                          />
+                        </ClarifiableField>
                       </Grid>
 
                       <Grid size={6}>
                         <Typography variant="subtitle1">
                           No. of Programmes
                         </Typography>
-                        <TextField
-                          autoComplete="off"
-                          fullWidth
-                          // label="No. of Programmes"
-                          name={`programmes[${pIndex}].numberOfProgrammes`}
-                          value={prog.numberOfProgrammes}
-                          onChange={(e) =>
-                            handleProgrammeChange(
-                              pIndex,
-                              "numberOfProgrammes",
-                              e.target.value
-                            )
-                          }
-                          onInput={(e) => {
-                            const val = e.target.value.replace(/[^0-9]/g, "");
-                            if (parseInt(val, 10) > 10) {
-                              e.target.value = "10";
-                            } else {
-                              e.target.value = val;
+                        <ClarifiableField
+                          fieldName={`programmes[${pIndex}].numberOfProgrammes`}
+                          fieldLabel="  No. of Programmes"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <TextField
+                            autoComplete="off"
+                            fullWidth
+                            // label="No. of Programmes"
+                            name={`programmes[${pIndex}].numberOfProgrammes`}
+                            value={prog.numberOfProgrammes}
+                            onChange={(e) =>
+                              handleProgrammeChange(
+                                pIndex,
+                                "numberOfProgrammes",
+                                e.target.value
+                              )
                             }
-                          }}
-                          onBlur={formik.handleBlur}
-                          error={
-                            Boolean(
+                            onInput={(e) => {
+                              const val = e.target.value.replace(/[^0-9]/g, "");
+                              if (parseInt(val, 10) > 10) {
+                                e.target.value = "10";
+                              } else {
+                                e.target.value = val;
+                              }
+                            }}
+                            onBlur={formik.handleBlur}
+                            error={
+                              Boolean(
+                                formik.errors.programmes?.[pIndex]
+                                  ?.numberOfProgrammes
+                              ) &&
+                              Boolean(
+                                formik.touched.programmes?.[pIndex]
+                                  ?.numberOfProgrammes
+                              )
+                            }
+                            helperText={
+                              formik.touched.programmes?.[pIndex]
+                                ?.numberOfProgrammes &&
                               formik.errors.programmes?.[pIndex]
                                 ?.numberOfProgrammes
-                            ) &&
-                            Boolean(
-                              formik.touched.programmes?.[pIndex]
-                                ?.numberOfProgrammes
-                            )
-                          }
-                          helperText={
-                            formik.touched.programmes?.[pIndex]
-                              ?.numberOfProgrammes &&
-                            formik.errors.programmes?.[pIndex]
-                              ?.numberOfProgrammes
-                          }
-                          sx={textField}
-                        />
+                            }
+                            sx={textField}
+                          />
+                        </ClarifiableField>
                       </Grid>
 
                       <Grid size={2}>
@@ -1355,50 +1568,59 @@ export default function AcademicInformationCollege({previewData}) {
                                     <Typography variant="subtitle1">
                                       Degree
                                     </Typography>
-                                    <SelectDropdown
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                      value={d.degree}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "degree",
-                                          e.target.value
-                                        )
+                                    <ClarifiableField
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                      fieldLabel="Degree"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
                                       }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                    >
+                                      <SelectDropdown
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                        value={d.degree}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "degree",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.degree
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.degree
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.degree
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.degree
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree
-                                      }
-                                      // options={values.programmes[pIndex].degreeOptions || []}
-                                      options={(
-                                        values.programmes[pIndex]
-                                          .degreeOptions || []
-                                      ).filter(
-                                        (degOpt) =>
-                                          !getUsedDegrees(
-                                            pIndex,
-                                            dIndex
-                                          ).includes(degOpt.value) ||
-                                          degOpt.value === d.degree
-                                      )}
-                                      sx={styeleTextDropdwon}
-                                    />
+                                        }
+                                        // options={values.programmes[pIndex].degreeOptions || []}
+                                        options={(
+                                          values.programmes[pIndex]
+                                            .degreeOptions || []
+                                        ).filter(
+                                          (degOpt) =>
+                                            !getUsedDegrees(
+                                              pIndex,
+                                              dIndex
+                                            ).includes(degOpt.value) ||
+                                            degOpt.value === d.degree
+                                        )}
+                                        sx={styeleTextDropdwon}
+                                      />
+                                    </ClarifiableField>
                                   </Grid>
                                   {/* Specialization (Text) */}
                                   <Grid
@@ -1413,41 +1635,50 @@ export default function AcademicInformationCollege({previewData}) {
                                     <Typography variant="subtitle1">
                                       Specialization
                                     </Typography>
-                                    <TextField
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                      value={d.specialization}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "specialization",
-                                          e.target.value
-                                        )
+                                    <ClarifiableField
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                      fieldLabel="Specialization"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
                                       }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                    >
+                                      <TextField
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                        value={d.specialization}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "specialization",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]
+                                              ?.specialization
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]
+                                              ?.specialization
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]
                                             ?.specialization
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]
-                                            ?.specialization
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]
-                                          ?.specialization &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]
-                                          ?.specialization
-                                      }
-                                      sx={textField}
-                                    />
+                                        }
+                                        sx={textField}
+                                      />
+                                    </ClarifiableField>
                                   </Grid>
 
                                   {/* Department (Text) */}
@@ -1463,37 +1694,49 @@ export default function AcademicInformationCollege({previewData}) {
                                     <Typography variant="subtitle1">
                                       Department
                                     </Typography>
-                                    <TextField
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                      value={d.department}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "department",
-                                          e.target.value
-                                        )
+                                    <ClarifiableField
+                                      fieldName="collegeName"
+                                      fieldLabel="Department"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
                                       }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                    >
+                                      <TextField
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                        value={d.department}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "department",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]
+                                              ?.department
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]
+                                              ?.department
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.department &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.department
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.department
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.department &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.department
-                                      }
-                                      sx={textField}
-                                    />
+                                        }
+                                        sx={textField}
+                                      />
+                                    </ClarifiableField>
                                   </Grid>
 
                                   {/*University Affliated to*/}
@@ -1509,47 +1752,56 @@ export default function AcademicInformationCollege({previewData}) {
                                     <Typography variant="subtitle1">
                                       University affiliated to
                                     </Typography>
-                                    <SelectDropdown
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
-                                      value={d["universityAffiliated"]}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "universityAffiliated",
-                                          e.target.value
-                                        )
+                                    <ClarifiableField
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
+                                      fieldLabel="University affiliated to"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
                                       }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                    >
+                                      <SelectDropdown
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
+                                        value={d["universityAffiliated"]}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "universityAffiliated",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "universityAffiliated"
+                                            ]
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "universityAffiliated"
+                                            ]
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "universityAffiliated"
+                                          ] &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.[
                                             "universityAffiliated"
                                           ]
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.[
-                                            "universityAffiliated"
-                                          ]
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "universityAffiliated"
-                                        ] &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "universityAffiliated"
-                                        ]
-                                      }
-                                      options={universityAllData}
-                                      sx={styeleTextDropdwon}
-                                    />
+                                        }
+                                        options={universityAllData}
+                                        sx={styeleTextDropdwon}
+                                      />
+                                    </ClarifiableField>
                                   </Grid>
 
                                   {/* SRA Recognition (Text) */}
@@ -1565,58 +1817,67 @@ export default function AcademicInformationCollege({previewData}) {
                                     <Typography variant="subtitle1">
                                       SRA Recognition
                                     </Typography>
-                                    <SelectDropdown
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                      value={d["sRARecognition"]}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "sRARecognition",
-                                          e.target.value
-                                        )
+                                    <ClarifiableField
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                      fieldLabel=" SRA Recognition"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
                                       }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                    >
+                                      <SelectDropdown
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                        value={d["sRARecognition"]}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "sRARecognition",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "sRARecognition"
+                                            ]
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "sRARecognition"
+                                            ]
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "sRARecognition"
+                                          ] &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.[
                                             "sRARecognition"
                                           ]
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.[
-                                            "sRARecognition"
-                                          ]
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "sRARecognition"
-                                        ] &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "sRARecognition"
-                                        ]
-                                      }
-                                      // options={(
-                                      //   values.programmes[pIndex].SRARecognitionOptions || []
-                                      // ).filter(
-                                      //   (sraOpt) =>
-                                      //     !getUsedSRARecognitions(pIndex, dIndex).includes(
-                                      //       sraOpt.value,
-                                      //     ) || sraOpt.value === d.sRARecognition,
-                                      // )}
-                                      options={
-                                        values.programmes[pIndex]
-                                          .SRARecognitionOptions || []
-                                      }
-                                      sx={styeleTextDropdwon}
-                                    />
+                                        }
+                                        // options={(
+                                        //   values.programmes[pIndex].SRARecognitionOptions || []
+                                        // ).filter(
+                                        //   (sraOpt) =>
+                                        //     !getUsedSRARecognitions(pIndex, dIndex).includes(
+                                        //       sraOpt.value,
+                                        //     ) || sraOpt.value === d.sRARecognition,
+                                        // )}
+                                        options={
+                                          values.programmes[pIndex]
+                                            .SRARecognitionOptions || []
+                                        }
+                                        sx={styeleTextDropdwon}
+                                      />
+                                    </ClarifiableField>
                                   </Grid>
 
                                   {/* Status of Affiliation (Select) */}
@@ -1632,47 +1893,56 @@ export default function AcademicInformationCollege({previewData}) {
                                     <Typography variant="subtitle1">
                                       Status of Affiliation
                                     </Typography>
-                                    <SelectDropdown
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
-                                      value={d["statusOfAffilation"]}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "statusOfAffilation",
-                                          e.target.value
-                                        )
+                                    <ClarifiableField
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
+                                      fieldLabel="Status of Affiliation"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
                                       }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                    >
+                                      <SelectDropdown
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
+                                        value={d["statusOfAffilation"]}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "statusOfAffilation",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "statusOfAffilation"
+                                            ]
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "statusOfAffilation"
+                                            ]
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "statusOfAffilation"
+                                          ] &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.[
                                             "statusOfAffilation"
                                           ]
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.[
-                                            "statusOfAffilation"
-                                          ]
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "statusOfAffilation"
-                                        ] &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "statusOfAffilation"
-                                        ]
-                                      }
-                                      options={statusOfAffilation}
-                                      sx={styeleTextDropdwon}
-                                    />
+                                        }
+                                        options={statusOfAffilation}
+                                        sx={styeleTextDropdwon}
+                                      />
+                                    </ClarifiableField>
                                   </Grid>
                                 </Grid>
                               </Box>
@@ -1685,6 +1955,16 @@ export default function AcademicInformationCollege({previewData}) {
             </Box>
           </Grid>
         </Grid>
+        <ClarificationDialog
+          open={clarificationDialog.open}
+          fieldLabel={clarificationDialog.label}
+          value={clarificationDialog.message}
+          onChange={(msg) =>
+            setClarificationDialog((prev) => ({ ...prev, message: msg }))
+          }
+          onClose={closeClarificationDialog}
+          onSubmit={saveClarificationMessage}
+        />
       </Container>
     </Box>
   );
