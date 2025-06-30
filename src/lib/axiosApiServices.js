@@ -12,17 +12,7 @@ import {
   PAYMENT_URL,
   REGESTRATION,
 } from "./apiConstant";
-import {
-  specialStatus,
-  universityTypes,
-  universityManagementTypes,
-  universityGenderType,
-  universityProgramTypes,
-  sraRecognizationFirstDropdown,
-  acadamicProgrammeLevel,
-  acadamicDegree,
-  sraRecognizationLevel,
-} from "@/container/IRBARegistrations/Data";
+
 import { getAuthToken } from "@/utils/authTokenManager";
 
 const token = getAuthToken();
@@ -76,13 +66,6 @@ export const VerifyOtp = async (payload) => {
   return res && res.data ? res.data : null;
 };
 
-export const getUniversityDropdown = async (payload) => {
-  // const path = `universityTypes`;
-  // const res = await axiosInstance(AUTH_URL).get(path, payload);
-  // return res && res.data ? res.data : null;
-  return universityTypes;
-};
-
 // establish
 export const getEstablishUniFetchAll = async (state) => {
   const path = `establish/fetchAll`;
@@ -116,13 +99,6 @@ export const getDisciplineUniversity = async (state) => {
   const path = `university-discipline/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
-};
-
-export const getUniversityProgramTypes = async () => {
-  // const path = `universityTypes`;
-  // const res = await axiosInstance(AUTH_URL).get(path, payload);
-  // return res && res.data ? res.data : null;
-  return universityProgramTypes;
 };
 
 export const getsraRecognizationFirstDropdown = async () => {
