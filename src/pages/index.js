@@ -11,10 +11,10 @@ export default function Home() {
 
   return (
     <>
-      {userRole === "institute" && <DashboardView />}
+      {userRole === "hei" && <DashboardView />}
       {userRole === "coordinator" && <Coordinator />}
       {/* Optional fallback for unknown roles */}
-      {!["institute", "coordinator"].includes(userRole) && (
+      {!["hei", "coordinator"].includes(userRole) && (
         <div>No dashboard available for this role.</div>
       )}
     </>

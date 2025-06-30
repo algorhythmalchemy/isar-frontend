@@ -7,7 +7,8 @@ dayjs.extend(isSameOrAfter);
 export const minYear = dayjs('1700-01-01');
 
 // This will give you Dec 31st of the previous year
-export const maxYear = dayjs().subtract(1, 'year').endOf('year');
+// export const maxYear = dayjs().subtract(1, 'year').endOf('year');
+export const maxYear = dayjs().subtract(1, 'year').format('YYYY-MM');
 export const maxDate = dayjs();
 
 // Custom Email Regex
@@ -40,35 +41,30 @@ const campusSchema = Yup.object().shape({
       "Only alphabets and the characters . - ( ) / , ' & space are allowed",
     ),
 
-  uploadUGC: Yup.mixed()
-    .required('Upload is required and must be a PDF')
-    .test('fileType', 'Only PDF files are allowed', (value) => {
-      return value && value.type === 'application/pdf';
-    }),
-
+  uploadUGCFileId: Yup.string().required('Upload is required and must be a PDF'),
   country: Yup.string().required('Country is required'),
 
-  state: Yup.string()
-    .required('State is required')
-    .test('state-condition', 'Invalid or missing state', function (value) {
-      const { country } = this.parent;
-      const regex = /^[A-Za-z.\-(),\/ ]+$/;
+  state: Yup.string().required('State is required'),
+  // .test('state-condition', 'Invalid or missing state', function (value) {
+  //   const { country } = this.parent;
+  //   const regex = /^[A-Za-z.\-(),\/ ]+$/;
 
-      if (country === 'India') {
-        if (!value || !value.trim()) {
-          return this.createError({ message: 'At least one state must be selected for India' });
-        }
-        return true;
-      }
+  //   if (country === 'India') {
+  //     if (!value || !value.trim()) {
+  //       return this.createError({ message: 'At least one state must be selected for India' });
+  //     }
+  //     return true;
+  //   }
 
-      if (!value || value.length > 100 || !regex.test(value)) {
-        return this.createError({
-          message: 'Only alphabets and . - ( ) / , spaces are allowed (max 100 chars)',
-        });
-      }
+  //   if (!value || value.length > 100 || !regex.test(value)) {
+  //     return this.createError({
+  //       message: 'Only alphabets and . - ( ) / , spaces are allowed (max 100 chars)',
+  //     });
+  //   }
 
-      return true;
-    }),
+  //   return true;
+  // }
+  // ),
 
   address: Yup.string()
     .required('Address is required')
@@ -76,68 +72,63 @@ const campusSchema = Yup.object().shape({
     .max(500, 'Maximum 500 characters allowed'),
 });
 
-const sraFileSchema = Yup.mixed()
-  .required('Upload is required')
-  .test('is-pdf', 'Only PDF files are allowed', (value) => {
-    if (!value || typeof value !== 'object') return false;
-    return value.type === 'application/pdf';
-  });
+const sraFileSchema = Yup.string().required('Upload is required');
 
 const sraRecognitionSchema = Yup.object().shape({
   sraRecognition: Yup.string()
     .required('SRA Recognition is required')
     .min(1, 'Must select a valid SRA'),
-  isSRAFile: sraFileSchema,
+  isSRAFileId: sraFileSchema,
 });
 
 const validationSchemas = [
   // Basic Eligibility Step 1
 
   Yup.object({
-    doeotu: Yup.mixed().required('File is required'),
+    doeotuFileId: Yup.string().required('File is required'),
     doeotuDate: Yup.date().nullable().required('Date is required').typeError('Invalid date format'),
     bostugrad: Yup.string().required('This field is required'),
 
-    startYear1: Yup.date()
+    startYear1: Yup.string()
       .nullable()
       .test('startYear1-required', 'Year1 is required', function (value) {
-        return this.parent.bostugrad !== 'yes' || (value && dayjs(value).isValid());
+        return this.parent.bostugrad !== 'yes' || (!!value && /^\d{4}$/.test(value));
       })
       .test('startYear1-range', function (value) {
         const { bostugrad } = this.parent;
         if (bostugrad !== 'yes' || !value) return true;
 
-        const min = dayjs(minYear).startOf('year');
-        const max = dayjs(maxYear).endOf('year');
-        const isValid = dayjs(value).isBetween(min, max, null, '[]');
+        const year = parseInt(value, 10);
+        const min = dayjs(minYear).year();
+        const max = dayjs(maxYear).year() - 1;
 
-        if (!isValid) {
+        if (year < min || year > max) {
           return this.createError({
-            message: `Must be between ${min.format('MMM YYYY')} and ${max.format('MMM YYYY')}`,
+            // message: `Year must be between ${min} and ${max}`,
+            message: `You are not eligible`,
           });
         }
-
         return true;
       })
       .test('startYear1-after-doeotuDate', function (value) {
         const { bostugrad, doeotuDate } = this.parent;
         if (bostugrad !== 'yes' || !value || !doeotuDate) return true;
 
-        const minStartYear1 = dayjs(doeotuDate).add(2, 'year').startOf('year');
+        const selectedYear = parseInt(value, 10);
+        const minStartYear = dayjs(doeotuDate).add(2, 'year').year();
 
-        if (!dayjs(value).isSameOrAfter(minStartYear1)) {
+        if (selectedYear < minStartYear) {
           return this.createError({
-            message: `Must be at least ${minStartYear1.format('MMM YYYY')} after selected Date of establishment of the University`,
+            message: `Must be at least ${minStartYear} (2 years after University establishment)`,
           });
         }
-
         return true;
       })
       .test('startYear1-after-startYear2', function (value) {
         const { bostugrad, startYear2 } = this.parent;
         if (bostugrad !== 'yes' || !value || !startYear2) return true;
 
-        if (!dayjs(value).isAfter(dayjs(startYear2))) {
+        if (parseInt(value, 10) <= parseInt(startYear2, 10)) {
           return this.createError({
             message: `Year1 should be greater than Year2`,
           });
@@ -145,39 +136,39 @@ const validationSchemas = [
         return true;
       }),
 
-    startYear2: Yup.date()
+    startYear2: Yup.string()
       .nullable()
       .test('startYear2-required', 'Year2 is required', function (value) {
-        return this.parent.bostugrad !== 'yes' || (value && dayjs(value).isValid());
+        return this.parent.bostugrad !== 'yes' || (!!value && /^\d{4}$/.test(value));
       })
       .test('startYear2-range', function (value) {
         const { bostugrad } = this.parent;
         if (bostugrad !== 'yes' || !value) return true;
 
-        const min = dayjs(minYear).startOf('year');
-        const max = dayjs(maxYear).endOf('year');
-        const isValid = dayjs(value).isBetween(min, max, null, '[]');
+        const year = parseInt(value, 10);
+        const min = dayjs(minYear).year();
+        const max = dayjs(maxDate).year() - 1;
 
-        if (!isValid) {
+        if (year < min || year > max) {
           return this.createError({
-            message: `Must be between ${min.format('MMM YYYY')} and ${max.format('MMM YYYY')}`,
+            message: `You are not eligible`,
+            // message: `Year must be between ${min} and ${max}`,
           });
         }
-
         return true;
       })
       .test('startYear2-after-doeotuDate', function (value) {
         const { bostugrad, doeotuDate } = this.parent;
         if (bostugrad !== 'yes' || !value || !doeotuDate) return true;
 
-        const minStartYear2 = dayjs(doeotuDate).add(2, 'year').startOf('year');
+        const selectedYear = parseInt(value, 10);
+        const minStartYear = dayjs(doeotuDate).add(2, 'year').year();
 
-        if (!dayjs(value).isSameOrAfter(minStartYear2)) {
+        if (selectedYear < minStartYear) {
           return this.createError({
-            message: `Must be at least ${minStartYear2.format('MMM YYYY')} after selected Date of establishment of the University`,
+            message: `Must be at least ${minStartYear} (2 years after University establishment)`,
           });
         }
-
         return true;
       }),
 
@@ -214,7 +205,7 @@ const validationSchemas = [
         "Only alphabets and the following characters are allowed: . - ( ) / , ' &",
       ),
 
-    aisheCertificate: Yup.mixed().required('AISHE Certificate in PDF File is Required'),
+    aisheCertificateFileId: Yup.mixed().required('AISHE Certificate in PDF File is Required'),
     addressLine1: Yup.string()
       .required('Address Line 1 is required')
       .min(10, 'Minimum 10 characters required')
@@ -341,8 +332,8 @@ const validationSchemas = [
     genderSpecific: Yup.string().required('select any one value'),
 
     minorityStatus: Yup.string().required('select any one value'),
-    minorityStatusYes: Yup.mixed()
-      .nullable() // 👈 This allows null values
+    minorityStatusYesFileId: Yup.string()
+      .nullable()
       .test(
         'required-if-minorityStatus-yes',
         'Required when Minority Status is "yes". Supported documents must be uploaded in PDF format.',
@@ -350,15 +341,9 @@ const validationSchemas = [
           const { minorityStatus } = this.parent;
 
           if (minorityStatus === 'yes') {
-            const isEmpty =
-              value === null ||
-              value === undefined ||
-              value === '' ||
-              (Array.isArray(value) && value.length === 0);
-            return !isEmpty;
+            return !!value; // ✅ file ID is required when 'yes'
           }
-
-          return true; // Valid if minorityStatus is not 'yes'
+          return true; // ✅ valid if minorityStatus is not 'yes'
         },
       ),
 
@@ -404,40 +389,49 @@ const validationSchemas = [
           },
         ),
 
-        grade: Yup.string().test(
-          'grade-validation',
-          'Grade is required and must be 1–3 valid characters',
-          function (value) {
-            const { previouslyAccredited } = this.options.context || {};
-            if (previouslyAccredited !== 'yes') return true;
-            if (!value) return this.createError({ message: 'Grade is required' });
-            if (value.length < 1 || value.length > 3) {
-              return this.createError({ message: 'Grade must be 1 to 3 characters long' });
-            }
-            if (!gradeRegex.test(value)) {
-              return this.createError({ message: 'Only alphabets and + are allowed' });
-            }
-            return true;
-          },
-        ),
+        grade: Yup.string().required('Grade is required'),
+        // grade: Yup.string().test(
+        //   'grade-validation',
+        //   'Grade is required and must be 1–3 valid characters',
+        //   function (value) {
+        //     const { previouslyAccredited } = this.options.context || {};
+        //     if (previouslyAccredited !== 'yes') return true;
+        //     if (!value) return this.createError({ message: 'Grade is required' });
+        //     if (value.length < 1 || value.length > 3) {
+        //       return this.createError({ message: 'Grade must be 1 to 3 characters long' });
+        //     }
+        //     if (!gradeRegex.test(value)) {
+        //       return this.createError({ message: 'Only alphabets and + are allowed' });
+        //     }
+        //     return true;
+        //   },
+        // ),
 
-        cgpa: Yup.string().test(
-          'cgpa-validation',
-          'CGPA is required and must be valid',
-          function (value) {
-            const { previouslyAccredited } = this.options.context || {};
-            if (previouslyAccredited !== 'yes') return true;
-            if (!value) return this.createError({ message: 'CGPA is required' });
-            if (value.length < 1 || value.length > 5) {
-              return this.createError({ message: 'CGPA must be 1 to 5 characters long' });
-            }
-            if (!cgpaRegex.test(value)) {
-              return this.createError({ message: 'Only digits and dot (.) are allowed' });
-            }
-            return true;
-          },
-        ),
-
+        // cgpa: Yup.string().test(
+        //   'cgpa-validation',
+        //   'CGPA is required and must be valid',
+        //   function (value) {
+        //     const { previouslyAccredited } = this.options.context || {};
+        //     if (previouslyAccredited !== 'yes') return true;
+        //     if (!value) return this.createError({ message: 'CGPA is required' });
+        //     if (value.length < 1 || value.length > 5) {
+        //       return this.createError({ message: 'CGPA must be 1 to 5 characters long' });
+        //     }
+        //     if (!cgpaRegex.test(value)) {
+        //       return this.createError({ message: 'Only digits and dot (.) are allowed' });
+        //     }
+        //     return true;
+        //   },
+        // ),
+        cgpa: Yup.number()
+          .typeError('CGPA must be a number')
+          .required('CGPA is required')
+          .min(1, 'Minimum CGPA is 1.0')
+          .max(4, 'Maximum CGPA is 4.0')
+          .test('max-1-decimal', 'Only one decimal place allowed', (value) => {
+            if (value == null) return true; // allow Yup to handle required
+            return /^\d+(\.\d)?$/.test(value.toString());
+          }),
         declarationDate: Yup.date()
           .nullable()
           .test(
@@ -494,7 +488,8 @@ const validationSchemas = [
     // 3.3 Recognition Details
     // === Section 2(f) ===
     section2f: Yup.string().required('Please select an option for Section 2(f) of the UGC Act'),
-    section2fFile: Yup.mixed().when('section2f', {
+
+    section2fFileId: Yup.string().when('section2f', {
       is: 'yes',
       then: (schema) => schema.required('PDF file is required when section 2(f) is "yes"'),
       otherwise: (schema) => schema.nullable(),
@@ -507,7 +502,7 @@ const validationSchemas = [
 
     // === Section 12B ===
     section12B: Yup.string().required('Please select an option for Section 12(B) of the UGC Act'),
-    section12BFile: Yup.mixed().when('section12B', {
+    section12BFileId: Yup.string().when('section12B', {
       is: 'yes',
       then: (schema) => schema.required('PDF file is required when section 12(B) is "yes"'),
       otherwise: (schema) => schema.nullable(),
@@ -521,7 +516,7 @@ const validationSchemas = [
     // === Section 3 ===
     section3: Yup.string().required('Please select an option for Section 3 of the UGC Act'),
     // FIX: Corrected the condition from 'section2fDuplicate' to 'section3'.
-    section3File: Yup.mixed().when('section3', {
+    section3FileId: Yup.string().when('section3', {
       is: 'yes',
       then: (schema) => schema.required('PDF file is required when section 3 is "yes"'),
       otherwise: (schema) => schema.nullable(),
@@ -549,8 +544,7 @@ const validationSchemas = [
       then: (schema) => schema.required('Please select the name of the ministry'),
       otherwise: (schema) => schema.notRequired(),
     }),
-
-    isministryFile: Yup.mixed().when('isUniversitystatecentral', {
+    isministryFileId: Yup.string().when('isUniversitystatecentral', {
       is: (val) => val === 'state' || val === 'central',
       then: (schema) => schema.required('Upload proof of establishment'),
       otherwise: (schema) => schema.nullable(),
@@ -587,7 +581,7 @@ const validationSchemas = [
                   .required('Department is required')
                   .min(2, 'Minimum 2 characters required')
                   .max(100, 'Maximum 100 characters allowed'),
-                SRARecognition: Yup.string().required('SRA Recognition is required'),
+                sRARecognition: Yup.string().required('SRA Recognition is required'),
               }),
             ),
         }),
@@ -597,7 +591,7 @@ const validationSchemas = [
 
   //Declaration and payment
   Yup.object().shape({
-    affidavitUgcOthr: Yup.mixed().required('File is required'),
+    affidavitUgcOthrFileId: Yup.string().required('File is required'),
     gstNumber: Yup.string()
       .trim()
       .matches(

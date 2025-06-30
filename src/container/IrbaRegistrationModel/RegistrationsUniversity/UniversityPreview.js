@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,12 +11,12 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import InfoIcon from "@mui/icons-material/Info";
 import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
+import { useAuth } from "@/context/AuthContext";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -95,21 +95,80 @@ const formatDisplayValue = (value, fieldType) => {
 
 const UniversityPreview = ({
   steps,
-  onEdit,
   previewData,
-  loading,
-  error,
   useGeneralDetailsLabel,
+  setPreviewData,
+  open,
+  onClose,
+  onEdit,
 }) => {
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
 
+  // useEffect(() => {
+  //   if (!userRegId) {
+  //     setLoading(false);
+  //     setError("User Registration ID not found.");
+  //     return;
+  //   }
+
+  //   // AbortController is a best practice for cleanup to avoid memory leaks
+  //   const controller = new AbortController();
+
+  //   // Reset state and start loading for a new fetch
+  //   setLoading(true);
+  //   setError(null);
+  //   setPreviewData(null);
+
+  //   getInstituteDetails(userRegId, { signal: controller.signal })
+  //     .then((data) => {
+  //       if (data) {
+  //         setPreviewData(data);
+  //       } else {
+  //         setError("No details found for this institute.");
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       if (err.name !== "CanceledError") {
+  //         console.error("Error fetching institute details:", err);
+  //         setError(
+  //           "Failed to fetch institute details. Please try again later."
+  //         );
+  //       }
+  //     })
+  //     .finally(() => {
+  //       if (!controller.signal.aborted) {
+  //         setLoading(false);
+  //       }
+  //     });
+
+  //   return () => {
+  //     controller.abort();
+  //   };
+  // }, [userRegId]);
+
+  if (!previewData) {
+    return (
+      <Box p={3} display="flex" justifyContent="center" alignItems="center">
+        <CircularProgress />
+        <Typography variant="h6" sx={{ ml: 2 }}>
+          Loading Preview...
+        </Typography>
+      </Box>
+    );
+  }
+  if (!steps) {
+    return (
+      <Box p={3}>
+        <Typography variant="h6">Preview Not Available</Typography>
+        <Typography>
+          Form data could be loaded, but step configuration is missing.
+        </Typography>
+      </Box>
+    );
+  }
   const handleEditClick = (event, stepIndex) => {
-    event.stopPropagation();
-    if (editingStepIndex !== stepIndex) {
-      setExpandedIndex(stepIndex);
-    }
-    setEditingStepIndex((prev) => (prev === stepIndex ? null : stepIndex));
+    onEdit(stepIndex);
   };
 
   const generalInfoStepName = useGeneralDetailsLabel
@@ -452,10 +511,20 @@ const UniversityPreview = ({
   };
 
   const renderCampuses = () => {
-    const campuses =
-      previewData?.academicInformation?.recognizedRegionalUnits || [];
-    if (campuses.length === 0 || !campuses.some((c) => c.isRecognized))
+    // Get the entire regional units info object
+    const regionalUnitsInfo =
+      previewData?.academicInformation?.recognizedRegionalUnits;
+
+    // Check the top-level flag and if the list exists and has items
+    if (
+      !regionalUnitsInfo?.isRecognized ||
+      !regionalUnitsInfo.recognizedRegionalUnitsList?.length
+    ) {
       return null;
+    }
+
+    // Now, we are sure the list exists and we should render it
+    const campuses = regionalUnitsInfo.recognizedRegionalUnitsList;
 
     return (
       <Box
@@ -470,35 +539,34 @@ const UniversityPreview = ({
         <Typography variant="h6" gutterBottom>
           Off-Campus / Regional Centres
         </Typography>
-        {campuses
-          .filter((c) => c.isRecognized)
-          .map((campus, index) => (
-            <Box
-              key={index}
-              sx={{
-                mb: 2,
-                p: 2,
-                border: "1px solid #ddd",
-                borderRadius: 1,
-                backgroundColor: "white",
-              }}
-            >
-              <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                Campus {index + 1}
-              </Typography>
-              <DataRow
-                label="Name of Campus"
-                value={campus.campusName || "N/A"}
-              />
-              <DataRow label="Country" value={campus.country || "N/A"} />
-              <DataRow label="State" value={campus.state?.stateName || "N/A"} />
-              <DataRow label="Address" value={campus.address || "N/A"} />
-              <DataRow
-                label="UGC Approval Document"
-                value={formatDisplayValue(campus.approvalDocument, "file")}
-              />
-            </Box>
-          ))}
+        {campuses.map((campus, index) => (
+          <Box
+            key={index}
+            sx={{
+              mb: 2,
+              p: 2,
+              border: "1px solid #ddd",
+              borderRadius: 1,
+              backgroundColor: "white",
+            }}
+          >
+            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+              Campus {index + 1}
+            </Typography>
+            <DataRow
+              label="Name of Campus"
+              value={campus.campusName || "N/A"}
+            />
+            <DataRow label="Country" value={campus.country || "N/A"} />
+            {/* Note: In your sample data, state is missing from the campus object, but this code will handle it if it's there. */}
+            <DataRow label="State" value={campus.state?.stateName || "N/A"} />
+            <DataRow label="Address" value={campus.address || "N/A"} />
+            <DataRow
+              label="UGC Approval Document"
+              value={formatDisplayValue(campus.approvalDocument, "file")}
+            />
+          </Box>
+        ))}
       </Box>
     );
   };
@@ -590,37 +658,6 @@ const UniversityPreview = ({
     </>
   );
 
-  if (loading) {
-    return (
-      <Box p={3} display="flex" justifyContent="center" alignItems="center">
-        <CircularProgress />
-        <Typography variant="h6" sx={{ ml: 2 }}>
-          Loading Preview...
-        </Typography>
-      </Box>
-    );
-  }
-
-  if (error) {
-    return (
-      <Box p={3}>
-        <Typography variant="h6" color="error">
-          Error
-        </Typography>
-        <Typography>{error}</Typography>
-      </Box>
-    );
-  }
-
-  if (!previewData || !steps) {
-    return (
-      <Box p={3}>
-        <Typography variant="h6">Preview Not Available</Typography>
-        <Typography>Form data could not be loaded.</Typography>
-      </Box>
-    );
-  }
-
   const stepRenderers = {
     "Basic Eligibility": renderBasicEligibility,
     [generalInfoStepName]: renderGeneralInformation,
@@ -647,27 +684,6 @@ const UniversityPreview = ({
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
-            {editingStepIndex === index ? (
-              <Button
-                variant="outlined"
-                color="error"
-                size="small"
-                onClick={(e) => handleEditClick(e, index)}
-                sx={{ mr: 2, ml: "auto" }}
-              >
-                Cancel
-              </Button>
-            ) : (
-              <Button
-                variant="text"
-                size="small"
-                startIcon={<EditIcon />}
-                onClick={(e) => handleEditClick(e, index)}
-                sx={{ mr: 2, ml: "auto" }}
-              >
-                Edit
-              </Button>
-            )}
           </AccordionSummary>
           <AccordionDetails>
             {editingStepIndex === index ? (

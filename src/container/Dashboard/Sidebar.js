@@ -19,6 +19,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
   const { pathname } = routes;
   const { roles, userInfo } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
+  console.log("userRole", userRole);
 
   useEffect(() => {
     if (typeof window !== "undefined") {

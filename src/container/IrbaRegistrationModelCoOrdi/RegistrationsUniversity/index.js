@@ -1,68 +1,108 @@
-import LayoutRegistration from '@/components/MainLayout/LayoutRegistration';
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import React, { useEffect, useState } from 'react';
-import BasicEligibility from './BasicEligibility';
-import { useFormik } from 'formik';
-import initialValues from './initialValues';
-import validationSchemas, { fallbackSchema } from './validationSchemas';
-import { useDispatch, useSelector } from 'react-redux';
-import { setInstituteDetails } from '@/store/instituteSlice';
-import { useAuth } from '@/context/AuthContext';
+import LayoutRegistration from "@/components/MainLayout/LayoutRegistration";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import React, { useEffect, useState } from "react";
+import BasicEligibility from "./BasicEligibility";
+import { useFormik } from "formik";
+import initialValues from "./initialValues";
+import validationSchemas, { fallbackSchema } from "./validationSchemas";
+import { useDispatch, useSelector } from "react-redux";
+import { useAuth } from "@/context/AuthContext";
 import {
   fetchAllStates,
   fetchDistrictByStateId,
+  getAcdamicDegree,
   getinstitutedetails,
+  getsraRecognizationFirstDropdown,
+  getUniversityByStateId,
   submitCollegeStep1,
   submitCollegeStep4,
   submitUniversityStep2,
   submitUniversityStep3,
   UpdateNewFile,
   UploadFile,
-} from '@/lib/axiosApiServices';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import GeneralInformation from './GeneralInformation';
-import AcademicInformation from './AcademicInformation';
-import DeclarationPayment from './DeclarationPayment';
-import { useTheme } from '@mui/material/styles';
-import Container from '@mui/material/Container';
-import PaymentForIRBA from './PaymentForIRBA';
-import { buttonStyle } from '../TextFieldStyle';
-import StepperHeader from './StepperHeader';
-import dayjs from 'dayjs';
-import { MEDIA_VIEW_URL } from '@/lib/apiConstant';
-import UniversityPreview from './UniversityPreview';
+} from "@/lib/axiosApiServices";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import GeneralInformation from "./GeneralInformation";
+import AcademicInformation from "./AcademicInformation";
+import DeclarationPayment from "./DeclarationPayment";
+import { useTheme } from "@mui/material/styles";
+import Container from "@mui/material/Container";
+import { buttonStyle } from "../TextFieldStyle";
+import StepperHeader from "../StepperHeader";
+import dayjs from "dayjs";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+import UniversityPreview from "./UniversityPreview";
+import PaymentForIRBA from "../PaymentForIRBA";
+import {
+  handleAcademicInfoUni,
+  handleGeneralInfoUni,
+  setBasicDetailsUni,
+  setBasicEligibility,
+} from "../formikHelpers";
+import { setInstituteDetails } from "@/store/instituteSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 // Stepper Steps
 const steps = [
-  'Basic Eligibility',
-  'General Information',
-  'Academic Information',
-  'Declaration & Payment',
+  "Basic Eligibility",
+  "General Information",
+  "Academic Information",
+  "Declaration & Payment",
 ];
 
 export default function RegistrationsUniversity() {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const [activeStep, setActiveStep] = useState(0);
-  const instituteDetails = useSelector((state) => state.institute.instituteDetails);
+  const instituteDetails = useSelector(
+    (state) => state.institute.instituteDetails
+  );
   const [sateOp, setSateOp] = useState([]);
   const [districtOp, setDistrictOp] = useState([]);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  console.log('instituteDetails', instituteDetails);
+  const [sraFirstOption, setSraFirstOption] = useState([]);
+  const [previewData, setPreviewData] = useState(null);
+
   const formik = useFormik({
     initialValues: initialValues,
-    validateOnBlur: true,
-    validateOnChange: true,
+    // REMOVE OR SET TO FALSE
+    validateOnBlur: false, // <-- Change this
+    validateOnChange: false, // <-- Change this
     validationSchema: validationSchemas[activeStep] || fallbackSchema,
+    validateOnMount: false,
+    onSubmit: async (values) => {
+      // Manually trigger validation for the current step
+      const errors = await formik.validateForm();
 
-    onSubmit: (values) => {
-      console.log(`formik onSubmit Respose For the ${steps[activeStep]}`, formik.values);
-      if (activeStep === steps.length) {
+      if (Object.keys(errors).length === 0) {
+        // If no errors, proceed with your existing handleNext logic
+        if (activeStep === steps.length - 1) {
+          // Corrected: last step is steps.length - 1
+          // This is the final step, handle final submission
+          handleNext();
+        } else {
+          handleNext();
+        }
       } else {
-        handleNext();
+        // If there are errors, mark all fields as touched to display errors
+        // You can optimize this to only touch fields relevant to the current step's schema
+        const currentStepSchema =
+          validationSchemas[activeStep] || fallbackSchema;
+        const fieldsToTouch = Object.keys(currentStepSchema.fields); // Get fields from current schema
+
+        const newTouched = fieldsToTouch.reduce(
+          (acc, fieldName) => {
+            acc[fieldName] = true;
+            return acc;
+          },
+          { ...formik.touched }
+        ); // Spread existing touched for persistence
+
+        formik.setTouched(newTouched);
       }
     },
   });
@@ -71,14 +111,180 @@ export default function RegistrationsUniversity() {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
 
-  const getinstitutedData = () => {
-    formik.setFieldValue('aisheId', instituteDetails?.basicDetails?.mhrdAisheId);
-    formik.setFieldValue('instiRegisteredMobile', instituteDetails?.basicDetails?.mobileNo);
-    formik.setFieldValue(
-      'instiRegisteredEmail',
-      instituteDetails?.basicDetails?.institutionEmailId,
-    );
-    formik.setFieldValue('universityName', instituteDetails?.basicDetails?.nameOfInstitute);
+  const getUniversityOptions = (stateId, index) => {
+    getUniversityByStateId(stateId)
+      .then((res) => {
+        if (res && res?.data?.length > 0) {
+          const newData = res?.data?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.universityName,
+              value: ele?.universityId,
+            };
+          });
+          formik.setFieldValue(
+            `affiliations[${index}].universityOption`,
+            newData
+          );
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+
+  const getSRAOptions = () => {
+    getsraRecognizationFirstDropdown()
+      .then((res) => {
+        if (res && res?.data?.length > 0) {
+          const newSrsData = res?.data?.map((ele, idx) => {
+            return {
+              label: ele?.sraName,
+              value: ele?.sraId,
+            };
+          });
+          setSraFirstOption(newSrsData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  const getSateOptions = () => {
+    fetchAllStates()
+      .then((res) => {
+        if (res?.data && res?.data?.length > 0) {
+          const newData = res?.data?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.stateName,
+              value: ele?.stateId,
+            };
+          });
+          setSateOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+
+  const getDistrictOptions = (stateId) => {
+    fetchDistrictByStateId(stateId)
+      .then((res) => {
+        if (res && res?.length > 0) {
+          const newData = res?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.districtName,
+              value: ele?.districtId,
+            };
+          });
+          setDistrictOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+
+  const getinstitutedData = async () => {
+    try {
+      const response = await getinstitutedetails(userInfo.username);
+      if (!response) return;
+      setPreviewData(response);
+      dispatch(setInstituteDetails(response));
+
+      const completedSteps = response?.completedSteps ?? 0;
+
+      if (completedSteps <= 4) {
+        if (completedSteps >= 1) getSRAOptions();
+        setActiveStep(
+          completedSteps === 4 ? completedSteps - 1 : completedSteps
+        );
+      }
+
+      setBasicDetailsUni(formik, response?.basicDetails);
+      if (response?.basicEligibility)
+        setBasicEligibility(formik, response.basicEligibility);
+
+      if (response?.generalInformation)
+        await handleGeneralInfoUni(
+          formik,
+          response.generalInformation,
+          getDistrictOptions
+        );
+
+      if (response?.academicInformation)
+        await handleAcademicInfoUni(
+          formik,
+          response.academicInformation,
+          getUniversityOptions,
+          getAcdamicDegree,
+          getsraRecognizationFirstDropdown
+        );
+
+      if (response?.declarationAndPayment) {
+        formik.setFieldValue(
+          "affidavitUgcOthrFileId",
+          response.declarationAndPayment.affidavitDocument?.fileId || ""
+        );
+        formik.setFieldValue(
+          "gstNumber",
+          response.declarationAndPayment.gstNumber || ""
+        );
+      }
+    } catch (error) {
+      console.error("Error loading institute data:", error);
+    }
   };
 
   // file releted functions
@@ -88,9 +294,11 @@ export default function RegistrationsUniversity() {
       formik.setFieldError(fieldName, error);
       formik.setFieldValue(fieldName, null);
     } else if (file) {
-      const isPdf = file.type === 'application/pdf' && file.name.toLowerCase().endsWith('.pdf');
+      const isPdf =
+        file.type === "application/pdf" &&
+        file.name.toLowerCase().endsWith(".pdf");
       if (!isPdf) {
-        formik.setFieldError(fieldName, 'Only PDF files are allowed');
+        formik.setFieldError(fieldName, "Only PDF files are allowed");
         formik.setFieldValue(fieldName, null);
       } else {
         formik.setFieldValue(fieldName, file);
@@ -107,20 +315,23 @@ export default function RegistrationsUniversity() {
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-      formik.setFieldValue(`${fieldName}FileUrl`, MEDIA_VIEW_URL + response?.data?.previewUrl);
+      formik.setFieldValue(
+        `${fieldName}FileUrl`,
+        MEDIA_VIEW_URL + response?.data?.previewUrl
+      );
     }
     return;
   };
 
   const handleUpload = async (file, fieldName) => {
     const formData = new FormData();
-    formData.append('file', file);
-    formData.append('mediaPurpose', 'testing');
+    formData.append("file", file);
+    formData.append("mediaPurpose", "testing");
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
-      UpdatedFormData.append('file', file);
-      UpdatedFormData.append('mediaVersionId', existingMediaId);
+      UpdatedFormData.append("file", file);
+      UpdatedFormData.append("mediaVersionId", existingMediaId);
     }
     try {
       const res = existingMediaId
@@ -132,19 +343,19 @@ export default function RegistrationsUniversity() {
       } else {
         return {
           success: false,
-          error: res?.message || 'Unexpected server error.',
+          error: res?.message || "Unexpected server error.",
         };
       }
     } catch (error) {
-      console.error('Upload error:', error);
+      console.error("Upload error:", error);
       return {
         success: false,
         error:
           error?.response?.status === 500
-            ? 'Server error (500). Please try again later.'
-            : error.message === 'Network Error'
-              ? 'Network error. Check your internet connection.'
-              : 'Something went wrong while uploading.',
+            ? "Server error (500). Please try again later."
+            : error.message === "Network Error"
+            ? "Network error. Check your internet connection."
+            : "Something went wrong while uploading.",
       };
     }
   };
@@ -154,90 +365,139 @@ export default function RegistrationsUniversity() {
   };
 
   const getStatusLabel = (status) => {
-    if (!status) return '';
+    if (!status) return "";
     switch (status.toLowerCase()) {
-      case 'yes':
-        return 'Yes';
-      case 'no':
-        return 'No';
-      case 'notapplicable':
-        return 'Not Applicable';
+      case "yes":
+        return "Yes";
+      case "no":
+        return "No";
+      case "notapplicable":
+        return "Not Applicable";
       default:
-        return '';
+        return "";
     }
   };
-  const getDistrictOptions = (stateId) => {
-    fetchDistrictByStateId(stateId)
-      .then((res) => {
-        if (res && res?.length > 0) {
-          const newData = res?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.districtName,
-              value: ele?.districtId,
-            };
-          });
-          setDistrictOp(newData);
-        }
-      })
-      .catch((err) => {
-        console.log(':Errror fetchAllStates', err);
-      })
-      .finally(() => {});
-  };
+
   const saveBasicEligibilityData = async (payload) => {
-    const id = 'a4e307ab-dc0e-4215-855a-f557e0f00f69';
+    const id = "a4e307ab-dc0e-4215-855a-f557e0f00f69";
     try {
       if (!instituteDetails?.id) {
-        throw new Error('Institute ID is required');
+        throw new Error("Institute ID is required");
       }
-      const saveDataStep1 = await submitCollegeStep1(instituteDetails?.id, payload);
-      console.log('saveDataStep1', saveDataStep1);
+      const saveDataStep1 = await submitCollegeStep1(
+        instituteDetails?.id,
+        payload
+      );
+      if (saveDataStep1) {
+        notify({ message: saveDataStep1?.message, variant: "success" });
+        formik.setFieldValue(`step0`, saveDataStep1);
+        setActiveStep((prev) => prev + 1); // move to next step
+      }
     } catch (err) {
-      console.error('Error saving step 1 data:', err.message || err);
-      throw err; // Re-throw to allow calling code to handle the error
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const saveGeneralInformationForUniversityData = async (payload) => {
-    const id = 'a4e307ab-dc0e-4215-855a-f557e0f00f69';
+    const id = "a4e307ab-dc0e-4215-855a-f557e0f00f69";
     try {
       if (!instituteDetails?.id) {
-        throw new Error('Institute ID is required');
+        throw new Error("Institute ID is required");
       }
-      const saveDataStep1 = await submitUniversityStep2(instituteDetails?.id, payload);
-      console.log('saveDataStep1', saveDataStep1);
+      const saveDataStep2 = await submitUniversityStep2(
+        instituteDetails?.id,
+        payload
+      );
+      if (saveDataStep2) {
+        notify({ message: saveDataStep2?.message, variant: "success" });
+        formik.setFieldValue(`step1`, saveDataStep2);
+        setActiveStep((prev) => prev + 1); // move to next step
+      }
     } catch (err) {
-      console.error('Error saving step 1 data:', err.message || err);
-      throw err; // Re-throw to allow calling code to handle the error
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const saveAcademicInformationForUniversityData = async (payload) => {
-    const id = 'a4e307ab-dc0e-4215-855a-f557e0f00f69';
+    const id = "a4e307ab-dc0e-4215-855a-f557e0f00f69";
     try {
       if (!instituteDetails?.id) {
-        throw new Error('Institute ID is required');
+        throw new Error("Institute ID is required");
       }
-      const saveDataStep1 = await submitUniversityStep3(instituteDetails?.id, payload);
-      console.log('saveDataStep1', saveDataStep1);
+      const saveDataStep3 = await submitUniversityStep3(
+        instituteDetails?.id,
+        payload
+      );
+      if (saveDataStep3) {
+        notify({ message: saveDataStep3?.message, variant: "success" });
+        formik.setFieldValue(`step2`, saveDataStep3);
+        setActiveStep((prev) => prev + 1); // move to next step
+      }
     } catch (err) {
-      console.error('Error saving step 1 data:', err.message || err);
-      throw err; // Re-throw to allow calling code to handle the error
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const saveDeclationPaymentData = async (payload) => {
-    const id = 'a4e307ab-dc0e-4215-855a-f557e0f00f69';
+    const id = "a4e307ab-dc0e-4215-855a-f557e0f00f69";
     try {
       if (!instituteDetails?.id) {
-        throw new Error('Institute ID is required');
+        throw new Error("Institute ID is required");
       }
-      const saveDataStep1 = await submitCollegeStep4(instituteDetails?.id, payload);
-      console.log('saveDataStep1', saveDataStep1);
+      const saveDataStep4 = await submitCollegeStep4(
+        instituteDetails?.id,
+        payload
+      );
+      if (saveDataStep4) {
+        notify({ message: saveDataStep4?.message, variant: "success" });
+        formik.setFieldValue(`step3`, saveDataStep4);
+      }
     } catch (err) {
-      console.error('Error saving step 1 data:', err.message || err);
-      throw err; // Re-throw to allow calling code to handle the error
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
@@ -248,213 +508,227 @@ export default function RegistrationsUniversity() {
           const basicEligibility = {
             establishmentInfo: {
               establishmentDocument: {
-                token: formik.values.doeotuFileId,
-                purpose: 'establishmentDocument',
+                fileId: formik.values.doeotuFileId,
+                purpose: "establishmentDocument",
               },
 
               establishmentDate: formik.values.doeotuDate
-                ? dayjs(formik.values.doeotuDate).format('MM-YYYY')
-                : '',
+                ? dayjs(formik.values.doeotuDate).format("MM-YYYY")
+                : "",
             },
             graduationRecord: {
-              isRecordsAvailable: formik.values.bostugrad === 'yes',
+              isRecordsAvailable: formik.values.bostugrad === "yes",
               latestGraduationYear:
-                formik.values.bostugrad === 'yes' && formik.values.startYear1
-                  ? dayjs(formik.values.startYear1).format('YYYY')
-                  : '',
+                formik.values.bostugrad === "yes" && formik.values.startYear1
+                  ? formik.values.startYear1
+                  : "",
               secondLatestGraduationYear:
-                formik.values.bostugrad === 'yes' && formik.values.startYear2
-                  ? dayjs(formik.values.startYear2).format('YYYY')
-                  : '',
+                formik.values.bostugrad === "yes" && formik.values.startYear2
+                  ? formik.values.startYear2
+                  : "",
             },
           };
-
-          console.log('Payload for Step 0 (basicEligibility):', basicEligibility);
           saveBasicEligibilityData(basicEligibility);
-          setActiveStep((prev) => prev + 1); // move to next step
         }
         break;
       case 1:
         if (formik.isValid) {
           const generalInformationForUniversity = {
             institutionDetails: {
-              name: formik.values.universityName || '',
+              name: formik.values.universityName || "",
               aisheCertificateDocument: {
-                token: formik.values.aisheCertificateFileId || '',
-                purpose: 'aisheCertificateDocument',
+                fileId: formik.values.aisheCertificateFileId || "",
+                purpose: "aisheCertificateDocument",
               },
-              addressLine1: formik.values.addressLine1 || '',
-              addressLine2: formik.values.addressLine2 || '',
-              townOrCity: formik.values.city || '',
-              district: formik.values.district || '',
-              state: formik.values.state || '',
-              pincode: formik.values.pincode || '',
-              locationType: formik.values.location || '',
-              websiteUrl: formik.values.website || '',
+              addressLine1: formik.values.addressLine1 || "",
+              addressLine2: formik.values.addressLine2 || "",
+              townOrCity: formik.values.city || "",
+              district: formik.values.district || "",
+              state: formik.values.state || "",
+              pincode: formik.values.pincode || "",
+              locationType: formik.values.location || "",
+              websiteUrl: formik.values.website || "",
             },
             communicationDetails: {
-              headOfInstitution: formik.values?.instiHeadName || '',
-              headDesignation: formik.values?.instiDesignation || '',
-              alternateMobileNumber: formik.values?.instiAlternateMobile || '',
-              alternateEmailId: formik.values?.instiAlternateEmail || '',
+              headOfInstitution: formik.values?.instiHeadName || "",
+              headDesignation: formik.values?.instiDesignation || "",
+              alternateMobileNumber: formik.values?.instiAlternateMobile || "",
+              alternateEmailId: formik.values?.instiAlternateEmail || "",
             },
+
             qualityAssuranceDetails: {
-              iqacDirectorName: formik.values?.iqacName || '',
-              directorDesignation: formik.values?.iqacDesignation || '',
-              primaryMobileNumber: formik.values?.iqacMobile || '',
-              alternateMobileNumber: formik.values?.iqacAlternateMobile || '',
-              officialEmailId: formik.values?.iqacEmail || '',
-              alternateEmailId: formik.values?.iqacAlternateEmail || '',
+              iqacDirectorName: formik.values?.iqacName || "",
+              directorDesignation: formik.values?.iqacDesignation || "",
+              primaryMobileNumber: formik.values?.iqacMobile || "",
+              alternateMobileNumber: formik.values?.iqacAlternateMobile || "",
+              officialEmailId: formik.values?.iqacEmail || "",
+              alternateEmailId: formik.values?.iqacAlternateEmail || "",
             },
             classification: {
-              natureByAct: formik.values?.natureOfUniversityAct || '',
-              specialStatus: formik.values?.specialStatus || '',
-              natureByManagement: formik.values?.natureByManagement || '',
-              genderClassification: formik.values?.genderSpecific || '',
-              type: formik.values?.typeOfUniversity || '',
-              discipline: formik.values?.specificType || '',
+              natureByAct: formik.values?.natureOfUniversityAct || "",
+              specialStatus: formik.values?.specialStatus || "",
+              natureByManagement: formik.values?.natureByManagement || "",
+              genderClassification: formik.values?.genderSpecific || "",
+              type: formik.values?.typeOfUniversity || "",
+              discipline: formik.values?.specificType || "",
             },
             minorityStatus: {
-              isMinorityInstitution: formik.values?.minorityStatus === 'yes',
-              minorityCertificateDocument: {
-                token: formik.values?.minorityStatusFileId,
-                purpose: 'minorityCertificateDocument',
-              },
+              isMinorityInstitution: formik.values?.minorityStatus === "yes",
+              minorityCertificateDocument:
+                formik.values?.minorityStatus === "yes"
+                  ? {
+                      fileId: formik.values?.minorityStatusYesFileId,
+                      purpose: "minorityCertificateDocument",
+                    }
+                  : {},
             },
+
             studentEnrollment: {
-              male: formik.values?.maleStudents || '',
-              female: formik.values?.femaleStudents || '',
-              transgender: formik.values?.transgenderStudents || '',
-              total: formik.values?.totalStudents || '',
+              male: formik.values?.maleStudents || "",
+              female: formik.values?.femaleStudents || "",
+              transgender: formik.values?.transgenderStudents || "",
+              total: formik.values?.totalStudents || "",
             },
             previousAccreditation: {
-              isAccreditedBefore: formik.values?.previouslyAccredited === 'yes',
+              isAccreditedBefore: formik.values?.previouslyAccredited === "yes",
               accreditationRecords:
-                formik.values?.previouslyAccredited === 'yes'
+                formik.values?.previouslyAccredited === "yes"
                   ? formik.values?.previouslyAccreditedYes.map((item) => ({
-                      cycle: item.cycle || '',
-                      grade: item.grade || '',
-                      cgpa: item.cgpa || '',
-                      declarationDate: item.declarationDate || '',
+                      cycle: item.cycle || "",
+                      grade: item.grade || "",
+                      cgpa: parseFloat(item.cgpa).toFixed(2) || "",
+                      declarationDate:
+                        dayjs(item.declarationDate).format("DD-MM-YYYY") || "",
                     }))
                   : [],
             },
           };
 
-          console.log('Payload for Step 1 (generalInformation):', generalInformationForUniversity);
-          saveGeneralInformationForUniversityData(generalInformationForUniversity);
-          // addGeneralInformation({ generalInformation }); // your API call or state update
-          setActiveStep((prev) => prev + 1); // proceed to next step
+          saveGeneralInformationForUniversityData(
+            generalInformationForUniversity
+          );
         }
         break;
       case 2:
         if (formik.isValid) {
           const academicInformationForUniversity = {
             sraCompliance: {
-              isOffersRecognizedPrograms: formik.values.isSRA === 'yes',
+              isOffersRecognizedPrograms: formik.values.isSRA === "yes",
               recognizedPrograms:
-                formik.values.isSRA === 'yes'
+                formik.values.isSRA === "yes"
                   ? formik.values.sraRecognitions.map((item) => ({
                       selectedSra: item.sraRecognition,
                       recognitionDocument: {
-                        token: item.isSRAFileId || '', // uploaded file token
-                        purpose: 'recognizedProgram-recognitionDocument',
+                        fileId: item.isSRAFileId || "", // uploaded file fileId
+                        purpose: "recognizedProgram-recognitionDocument",
                       },
                     }))
                   : [],
             },
-            academicSummary: {
-              recognizedRegionalUnits:
-                formik.values.hasRegionalCentre === 'yes'
+
+            recognizedRegionalUnits: {
+              isRecognized: formik.values.hasRegionalCentre === "yes",
+              recognizedRegionalUnitsList:
+                formik.values.hasRegionalCentre === "yes"
                   ? formik.values.campuses.map((campus) => ({
-                      isRecognized: true,
-                      campusName: campus.nameofcampus || '',
+                      campusName: campus.nameofcampus || "",
                       approvalDocument: {
-                        token: campus.uploadUGCFileId || '',
-                        purpose: 'approvalDocument-1',
+                        fileId: campus.uploadUGCFileId || "",
+                        purpose: "approvalDocument-1",
                       },
-                      country: campus.country === 'yes' ? 'India' : 'Other',
-                      state: campus.state || '',
-                      address: campus.address || '',
+                      country: campus.country === "yes" ? "India" : "Others",
+                      state: campus.state || "",
+                      address: campus.address || "",
                     }))
                   : [],
             },
+
             ugcRecognitionDetails: {
-              section2F: {
+              section2f: {
                 recognitionStatus: getStatusLabel(formik.values.section2f),
-                recognitionDocument: {
-                  token: formik.values.section2fFileUrl,
-                  purpose: 'section2f-recognitionDocument',
-                },
-                dateOfRecognition: formik.values.section2fDate || '',
+
+                ...(formik.values.section2f === "yes" && {
+                  recognitionDocument: {
+                    fileId: formik.values.section2fFileId,
+                    purpose: "section2f-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section2fDate
+                    ? dayjs(formik.values.section2fDate).format("DD-MM-YYYY")
+                    : "",
+                }),
               },
-              section12B: {
+              section12b: {
                 recognitionStatus: getStatusLabel(formik.values.section12B),
-                recognitionDocument: {
-                  token: formik.values.section12BFileId,
-                  purpose: 'section2f-recognitionDocument',
-                },
-                dateOfRecognition: formik.values.section12BDate || '',
+                ...(formik.values.section12B === "yes" && {
+                  recognitionDocument: {
+                    fileId: formik.values.section12BFileId,
+                    purpose: "section12b-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section12BDate
+                    ? dayjs(formik.values.section12BDate).format("DD-MM-YYYY")
+                    : "",
+                }),
               },
               section3: {
                 recognitionStatus: getStatusLabel(formik.values.section3),
-                recognitionDocument: {
-                  token: formik.values.section3FileId,
-                  purpose: 'section2f-recognitionDocument',
-                },
-                dateOfRecognition: formik.values.section3Date || '',
+                ...(formik.values.section3 === "yes" && {
+                  recognitionDocument: {
+                    fileId: formik.values.section3FileId,
+                    purpose: "section3-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section3Date
+                    ? dayjs(formik.values.section3Date).format("DD-MM-YYYY")
+                    : "",
+                }),
               },
             },
             parentMinistryJurisdiction: {
-              isUnderJurisdiction: formik.values.isUniversityministry === 'yes',
-              jurisdictionType: formik.values.isUniversitystatecentral || '',
-              nameOfTheMinistry: formik.values.nameofministry || '',
-              jurisdictionDocument: {
-                token: formik.values.isministryFileId || '',
-                purpose: 'section2f-recognitionDocument',
-              },
+              isUnderJurisdiction: formik.values.isUniversityministry === "yes",
+              ...(formik.values.isUniversityministry === "yes" && {
+                jurisdictionType: formik.values.isUniversitystatecentral || "",
+                nameOfTheMinistry: formik.values.nameofministry || "",
+                jurisdictionDocument: {
+                  fileId: formik.values.isministryFileId || "",
+                  purpose: "jurisdictionDocument",
+                },
+              }),
             },
             academicProgramDetails: {
               totalProgramsByLevel: formik.values.programmes.map((prog) => ({
                 level: prog.level,
                 numberOfPrograms: prog.numberOfProgrammes,
               })),
-              programDisciplinesByLevel: formik.values.programmes.reduce((acc, prog) => {
-                if (prog.level) {
-                  acc[prog.level] = prog.disciplines.map((disc) => ({
-                    degreeName: disc.degree || '',
-                    departmentName: disc.department || '',
-                    specializationName: disc.specialization || '',
-                    sraRecognitionStatus: disc.SRARecognition || '',
-                  }));
-                }
-                return acc;
-              }, {}),
+              programDisciplinesByLevel: formik.values.programmes.reduce(
+                (acc, prog) => {
+                  if (prog.level) {
+                    acc[prog.level] = prog.disciplines.map((disc) => ({
+                      degreeName: disc.degree || "",
+                      departmentName: disc.department || "",
+                      specializationName: disc.specialization || "",
+                      sraRecognitionStatus: disc.sRARecognition || "",
+                    }));
+                  }
+                  return acc;
+                },
+                {}
+              ),
             },
           };
-
-          console.log('Payload for Step 2:', academicInformationForUniversity);
-          saveAcademicInformationForUniversityData(academicInformationForUniversity);
-          // addAcademicInformation({ academicInformation });
-          setActiveStep((prev) => prev + 1);
+          saveAcademicInformationForUniversityData(
+            academicInformationForUniversity
+          );
         }
         break;
       case 3:
         if (formik.isValid) {
           const declarationAndPayment = {
-            declarationAndPayment: {
-              affidavitDocument: {
-                token: formik.values.affidavitUgcOthrFileId,
-                purpose: 'affidavitDocument',
-              },
-              gstNumber: formik.values.gstNumber || '',
-              isPaymentCompleted: true,
+            affidavitDocument: {
+              fileId: formik.values.affidavitUgcOthrFileId,
+              purpose: "affidavitDocument",
             },
-            stepsCompleted: 4,
-            databaseVersion: '3.0.0',
+            gstNumber: formik.values.gstNumber || "",
           };
           saveDeclationPaymentData(declarationAndPayment);
-          console.log('✅ Final Submission Payload:', declarationAndPayment);
         }
         break;
       default:
@@ -520,33 +794,12 @@ export default function RegistrationsUniversity() {
     }
   };
 
-  const getSateOptions = () => {
-    fetchAllStates()
-      .then((res) => {
-        console.log('res', res);
-        if (res?.data && res?.data?.length > 0) {
-          const newData = res?.data?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.stateName,
-              value: ele?.stateId,
-            };
-          });
-          setSateOp(newData);
-        }
-      })
-      .catch((err) => {
-        console.log(':Errror fetchAllStates', err);
-      })
-      .finally(() => {});
-  };
-
   useEffect(() => {
-    if (instituteDetails) {
+    if (authenticated) {
       getinstitutedData();
     }
     getSateOptions();
-  }, [instituteDetails]);
+  }, [authenticated]);
 
   const handleOpenPreview = () => setIsPreviewOpen(true);
   const handleClosePreview = () => setIsPreviewOpen(false);
@@ -568,8 +821,14 @@ export default function RegistrationsUniversity() {
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={2}>
             <Grid size={12}>{getStepContent(activeStep)}</Grid>
+            {JSON.stringify(formik.errors)}
             <Grid size={12}>
-              <Box mx={2} display={'flex'} justifyContent={'flex-end'} alignItems={'center'}>
+              <Box
+                mx={2}
+                display={"flex"}
+                justifyContent={"flex-end"}
+                alignItems={"center"}
+              >
                 <Button
                   disabled={activeStep === 0}
                   onClick={handleBack}
@@ -584,14 +843,16 @@ export default function RegistrationsUniversity() {
                   type="submit"
                   variant="contained"
                   color={
-                    formik.values[`step${activeStep}`] !== null && activeStep === steps.length
-                      ? 'warning'
-                      : 'primary'
+                    formik.values[`step${activeStep}`] !== null
+                      ? "warning"
+                      : "primary"
                   }
                   // disabled={!formik.isValid}
                   sx={{ ...buttonStyle, mx: 2 }}
                 >
-                  {activeStep === steps.length - 1 ? 'Save' : 'Save & Next'}
+                  {formik.values[`step${activeStep}`] === null
+                    ? "Save & Next"
+                    : "Update"}
                 </Button>
                 {/*  
               // use this for the only next button
@@ -611,17 +872,23 @@ export default function RegistrationsUniversity() {
             </Grid>
           </Grid>
         </form>
-        {activeStep === 3 && (
+        {formik.values?.step3 !== null && (
           <Container sx={{ my: 2 }}>
             <Grid container spacing={2}>
               <Grid size={12}>
                 <Typography variant="h6">
-                  The details provided may be saved before submission. Click Preview button to
-                  review all the information you’ve entered before final submission.{requireSpan()}
+                  The details provided may be saved before submission. Click
+                  Preview button to review all the information you’ve entered
+                  before final submission.{requireSpan()}
                 </Typography>
               </Grid>
               <Grid size={12}>
-                <Box mx={2} display={'flex'} justifyContent={'flex-end'} alignItems={'center'}>
+                <Box
+                  mx={2}
+                  display={"flex"}
+                  justifyContent={"flex-end"}
+                  alignItems={"center"}
+                >
                   <Button
                     // disabled={activeStep === 0}
                     disabled={!formik.dirty}
@@ -638,7 +905,6 @@ export default function RegistrationsUniversity() {
             </Grid>
           </Container>
         )}
-        {/* {JSON.stringify(formik.errors)} */}
       </Box>
       <UniversityPreview
         open={isPreviewOpen}
@@ -646,6 +912,8 @@ export default function RegistrationsUniversity() {
         values={formik.values}
         steps={steps}
         onEdit={handleEditStep}
+        previewData={previewData}
+        setPreviewData={setPreviewData}
       />
     </LayoutRegistration>
   );
