@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,17 +11,12 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import InfoIcon from "@mui/icons-material/Info";
-import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
 import { useAuth } from "@/context/AuthContext";
-import DialogActions from "@mui/material/DialogActions";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -109,53 +104,69 @@ const UniversityPreview = ({
 }) => {
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const { userInfo } = useAuth();
-  const userRegId = userInfo?.family_name;
 
-  useEffect(() => {
-    if (!userRegId) {
-      setLoading(false);
-      setError("User Registration ID not found.");
-      return;
-    }
+  // useEffect(() => {
+  //   if (!userRegId) {
+  //     setLoading(false);
+  //     setError("User Registration ID not found.");
+  //     return;
+  //   }
 
-    // AbortController is a best practice for cleanup to avoid memory leaks
-    const controller = new AbortController();
+  //   // AbortController is a best practice for cleanup to avoid memory leaks
+  //   const controller = new AbortController();
 
-    // Reset state and start loading for a new fetch
-    setLoading(true);
-    setError(null);
-    setPreviewData(null);
+  //   // Reset state and start loading for a new fetch
+  //   setLoading(true);
+  //   setError(null);
+  //   setPreviewData(null);
 
-    getInstituteDetails(userRegId, { signal: controller.signal })
-      .then((data) => {
-        if (data) {
-          setPreviewData(data);
-        } else {
-          setError("No details found for this institute.");
-        }
-      })
-      .catch((err) => {
-        if (err.name !== "CanceledError") {
-          console.error("Error fetching institute details:", err);
-          setError(
-            "Failed to fetch institute details. Please try again later."
-          );
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      });
+  //   getInstituteDetails(userRegId, { signal: controller.signal })
+  //     .then((data) => {
+  //       if (data) {
+  //         setPreviewData(data);
+  //       } else {
+  //         setError("No details found for this institute.");
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       if (err.name !== "CanceledError") {
+  //         console.error("Error fetching institute details:", err);
+  //         setError(
+  //           "Failed to fetch institute details. Please try again later."
+  //         );
+  //       }
+  //     })
+  //     .finally(() => {
+  //       if (!controller.signal.aborted) {
+  //         setLoading(false);
+  //       }
+  //     });
 
-    return () => {
-      controller.abort();
-    };
-  }, [userRegId]);
+  //   return () => {
+  //     controller.abort();
+  //   };
+  // }, [userRegId]);
 
+  if (!previewData) {
+    return (
+      <Box p={3} display="flex" justifyContent="center" alignItems="center">
+        <CircularProgress />
+        <Typography variant="h6" sx={{ ml: 2 }}>
+          Loading Preview...
+        </Typography>
+      </Box>
+    );
+  }
+  if (!steps) {
+    return (
+      <Box p={3}>
+        <Typography variant="h6">Preview Not Available</Typography>
+        <Typography>
+          Form data could be loaded, but step configuration is missing.
+        </Typography>
+      </Box>
+    );
+  }
   const handleEditClick = (event, stepIndex) => {
     onEdit(stepIndex);
   };
@@ -647,37 +658,6 @@ const UniversityPreview = ({
     </>
   );
 
-  if (loading) {
-    return (
-      <Box p={3} display="flex" justifyContent="center" alignItems="center">
-        <CircularProgress />
-        <Typography variant="h6" sx={{ ml: 2 }}>
-          Loading Preview...
-        </Typography>
-      </Box>
-    );
-  }
-
-  if (error) {
-    return (
-      <Box p={3}>
-        <Typography variant="h6" color="error">
-          Error
-        </Typography>
-        <Typography>{error}</Typography>
-      </Box>
-    );
-  }
-
-  if (!previewData || !steps) {
-    return (
-      <Box p={3}>
-        <Typography variant="h6">Preview Not Available</Typography>
-        <Typography>Form data could not be loaded.</Typography>
-      </Box>
-    );
-  }
-
   const stepRenderers = {
     "Basic Eligibility": renderBasicEligibility,
     [generalInfoStepName]: renderGeneralInformation,
@@ -686,73 +666,45 @@ const UniversityPreview = ({
   };
 
   return (
-    <Dialog open={open} fullWidth maxWidth="lg">
-      <DialogTitle> University Form Preview</DialogTitle>
-      <DialogContent dividers>
-        {steps?.map((stepName, index) => (
-          <Accordion
-            key={stepName}
-            expanded={expandedIndex === index}
-            onChange={() =>
-              setExpandedIndex((prev) => (prev === index ? null : index))
-            }
-            sx={{
-              "&:before": { display: "none" },
-              mb: 1,
-            }}
-          >
-            <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Typography variant="h6">{stepName}</Typography>
-              {editingStepIndex === index ? (
-                <Button
-                  variant="outlined"
-                  color="error"
-                  size="small"
-                  onClick={(e) => handleEditClick(e, index)}
-                  sx={{ mr: 2, ml: "auto" }}
-                >
-                  Cancel
-                </Button>
-              ) : (
-                <Button
-                  variant="text"
-                  size="small"
-                  startIcon={<EditIcon />}
-                  onClick={(e) => handleEditClick(e, index)}
-                  sx={{ mr: 2, ml: "auto" }}
-                >
-                  Edit
-                </Button>
-              )}
-            </AccordionSummary>
-            <AccordionDetails>
-              {editingStepIndex === index ? (
-                renderEditComponent(stepName)
-              ) : (
-                <>
-                  {stepRenderers[stepName] ? (
-                    stepRenderers[stepName]()
-                  ) : (
-                    <Typography>
-                      No content configured for {stepName}.
-                    </Typography>
-                  )}
-                  {stepName === generalInfoStepName &&
-                    renderAccreditationHistory()}
-                  {stepName === "Academic Information" && renderCampuses()}
-                  {stepName === "Academic Information" && renderProgrammes()}
-                </>
-              )}
-            </AccordionDetails>
-          </Accordion>
-        ))}
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} variant="contained">
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
+    <Box>
+      <Typography variant="h4" gutterBottom component="h1">
+        University Form Preview
+      </Typography>
+      {steps?.map((stepName, index) => (
+        <Accordion
+          key={stepName}
+          expanded={expandedIndex === index}
+          onChange={() =>
+            setExpandedIndex((prev) => (prev === index ? null : index))
+          }
+          sx={{
+            "&:before": { display: "none" },
+            mb: 1,
+          }}
+        >
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+            <Typography variant="h6">{stepName}</Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            {editingStepIndex === index ? (
+              renderEditComponent(stepName)
+            ) : (
+              <>
+                {stepRenderers[stepName] ? (
+                  stepRenderers[stepName]()
+                ) : (
+                  <Typography>No content configured for {stepName}.</Typography>
+                )}
+                {stepName === generalInfoStepName &&
+                  renderAccreditationHistory()}
+                {stepName === "Academic Information" && renderCampuses()}
+                {stepName === "Academic Information" && renderProgrammes()}
+              </>
+            )}
+          </AccordionDetails>
+        </Accordion>
+      ))}
+    </Box>
   );
 };
 
