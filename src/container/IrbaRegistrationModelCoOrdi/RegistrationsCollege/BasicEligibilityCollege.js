@@ -368,7 +368,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 8 }}>
             <ClarifiableField
-              fieldName="doeotuFileId"
+              fieldName="doeotu"
               fieldLabel="Document Establishment"
               values={values}
               openClarificationDialog={openClarificationDialog}
@@ -410,6 +410,7 @@ export default function BasicEligibilityCollege({
                   title={"Choose a file"}
                   mediaId={values.doeotuFileId || ""}
                   formik={formik}
+                  disabled={true}
                 />
               </Box>
             </ClarifiableField>
@@ -433,11 +434,13 @@ export default function BasicEligibilityCollege({
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
+                  disabled={clarificationId}
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
+                  disabled={clarificationId}
                 />
               </RadioGroup>
               {touched?.bostugrad && errors?.bostugrad && (
@@ -470,6 +473,7 @@ export default function BasicEligibilityCollege({
                     error={touched.startYear1 && Boolean(errors.startYear1)}
                     helperText={touched.startYear1 && errors.startYear1}
                     sx={textField}
+                    disabled={clarificationId}
                     required
                   />{" "}
                 </ClarifiableField>
@@ -498,6 +502,7 @@ export default function BasicEligibilityCollege({
                     error={touched.startYear2 && Boolean(errors.startYear2)}
                     helperText={touched.startYear2 && errors.startYear2}
                     sx={textField}
+                    disabled={clarificationId}
                     required
                   />
                 </ClarifiableField>

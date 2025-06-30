@@ -1,23 +1,49 @@
-const buildClarificationPayload = (clarificationData, fieldPathMap) => {
+// utils/buildClarificationPayload.js
+
+const buildClarificationPayload = (
+  clarificationData = {},
+  fieldPathMap = {}
+) => {
   const result = {};
 
-  Object.entries(clarificationData || {}).forEach(([field, val]) => {
+  Object.entries(clarificationData).forEach(([field, val]) => {
     if (!val?.isClarificationRequired) return;
 
     const dotPath = fieldPathMap[field];
     if (!dotPath) return;
 
-    const keys = dotPath.split(".");
+    // Convert bracket notation to dot: "a[0].b" → "a.0.b"
+    const keys = dotPath.replace(/\[(\d+)\]/g, ".$1").split(".");
+
     let current = result;
 
     keys.forEach((key, index) => {
-      if (index === keys.length - 1) {
+      const isLast = index === keys.length - 1;
+      const nextKey = keys[index + 1];
+
+      const isNextIndex = /^\d+$/.test(nextKey);
+      const isCurrentIndex = /^\d+$/.test(key);
+
+      // If last key, assign value
+      if (isLast) {
         current[key] = {
           isClarificationRequired: true,
-          clarificationMessage: val.clarificationMessage, // ✅ Use user message
+          clarificationMessage: val.clarificationMessage,
         };
       } else {
-        current[key] = current[key] || {};
+        // Init next level as array or object
+        if (!current[key]) {
+          current[key] = isNextIndex ? [] : {};
+        }
+
+        // If it's an array, ensure array slot exists
+        if (Array.isArray(current[key])) {
+          const idx = parseInt(nextKey, 10);
+          if (typeof current[key][idx] === "undefined") {
+            current[key][idx] = {};
+          }
+        }
+
         current = current[key];
       }
     });

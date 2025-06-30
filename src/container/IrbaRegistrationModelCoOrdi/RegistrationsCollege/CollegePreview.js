@@ -152,28 +152,28 @@ const CollegePreview = ({ onEdit, error }) => {
         return (
           <BasicEligibilityCollege
             previewData={previewData}
-            clarificationId={clarificationId}
+            clarificationId={basicEligibilityClaId}
           />
         );
       case "General Details":
         return (
           <GeneralInformationCollege
             previewData={previewData}
-            clarificationId={clarificationId}
+            clarificationId={generalDetailsClaId}
           />
         );
       case "Academic Details":
         return (
           <AcademicInformationCollege
             previewData={previewData}
-            clarificationId={clarificationId}
+            clarificationId={acadamicDetailsClaId}
           />
         );
       case "Declaration & Payment":
         return (
           <DeclarationPaymentCollege
             previewData={previewData}
-            clarificationId={clarificationId}
+            clarificationId={declarationClaId}
           />
         );
       default:
