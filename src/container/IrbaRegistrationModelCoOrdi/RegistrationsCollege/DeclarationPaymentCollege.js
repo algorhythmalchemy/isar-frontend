@@ -272,6 +272,7 @@ export default function DeclarationPaymentCollege({
                   title={"Choose a file"}
                   mediaId={values.affidavitUgcOthrFileId || ""}
                   formik={formik}
+                  disabled={clarificationId}
                 />
               </Box>
             </ClarifiableField>
@@ -299,6 +300,7 @@ export default function DeclarationPaymentCollege({
                 helperText={touched.gstNumber && errors.gstNumber}
                 size="medium"
                 sx={textField}
+                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>
