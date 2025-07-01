@@ -1518,7 +1518,13 @@ export default function AcademicInformation() {
                     <Grid size={12}>
                       <Box>
                         {prog.disciplines.map((d, dIndex) => (
-                          <Box border={1} p={2} borderRadius={2} mt={1}>
+                          <Box
+                            border={1}
+                            p={2}
+                            borderRadius={2}
+                            mt={1}
+                            key={dIndex}
+                          >
                             <Grid
                               container
                               spacing={2}
