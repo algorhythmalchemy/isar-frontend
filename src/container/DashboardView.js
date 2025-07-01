@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import {
   Typography,
@@ -130,7 +130,7 @@ const DashboardView = () => {
         Dashboard
       </Typography>
 
-      <Grid container spacing={3} justifyContent={"space-around"} >
+      <Grid container spacing={3} justifyContent={"space-around"}>
         {/* Left Side: Accreditation Status Grid */}
         <Grid item xs={12} lg={6} sx={{ p: 2 }}>
           {/* THIS IS THE CORRECTED PART */}

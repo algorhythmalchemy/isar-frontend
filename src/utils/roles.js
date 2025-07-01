@@ -1,7 +1,7 @@
 export const ROLES = {
   HEI: "hei",
   COORDINATOR: "coordinator",
-  ADMIN: "Admin",
+  ADMIN: "admin",
   DIRECTOR: "Director",
   ALL: "all",
 };

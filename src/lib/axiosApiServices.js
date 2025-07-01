@@ -342,3 +342,164 @@ export const clarificationStep3University = async (
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
+
+const USER_MANAGEMENT_BASE_URL = "http://10.244.2.184:8081";
+
+// ***************** START MANAGE ROLE ***************** //
+
+// Add Role API
+export const addRole = async (payload) => {
+  const token = getAuthToken();
+  const path = "/um/role/create-new";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+    path,
+    payload
+  );
+  return res && res.data ? res.data : null;
+};
+
+// Fetch All Roles API
+export const getAllRoles = async () => {
+  const token = getAuthToken();
+  const path = "/um/role/get-all";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Delete Role API (POST method as per Postman collection)
+export const deleteRole = async (roleId) => {
+  const token = getAuthToken();
+  const path = `/um/role/delete?roleId=${roleId}`;
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(path);
+  return res && res.data ? res.data : null;
+};
+
+// ***************** END MANAGE ROLE ***************** //
+
+// ***************** START MANAGE ORGANISATION ***************** //
+
+// Create Organisation
+export const createOrganisation = async (orgData) => {
+  try {
+    const response = await axios.post(
+      `${USER_MANAGEMENT_BASE_URL}/um/organisation/create`,
+      orgData
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error creating organisation:", error);
+    throw error;
+  }
+};
+
+// Get All Organisations
+export const getAllOrganisations = async () => {
+  try {
+    const response = await axios.get(
+      `${USER_MANAGEMENT_BASE_URL}/um/organisation/get-all-list`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching organisations:", error);
+    throw error;
+  }
+};
+
+// Get Organisation By ID
+export const getOrganisationById = async (orgId) => {
+  try {
+    const response = await axios.get(
+      `${USER_MANAGEMENT_BASE_URL}/um/organisation/get-by-id`,
+      {
+        params: { orgId },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching organisation by ID:", error);
+    throw error;
+  }
+};
+
+// Update Organisation
+export const updateOrganisation = async (orgData) => {
+  try {
+    const response = await axios.post(
+      `${USER_MANAGEMENT_BASE_URL}/um/organisation/update`,
+      orgData
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error updating organisation:", error);
+    throw error;
+  }
+};
+
+// Delete Organisation
+export const deleteOrganisation = async (orgId) => {
+  try {
+    const response = await axios.post(
+      `${USER_MANAGEMENT_BASE_URL}/um/organisation/delete`,
+      {},
+      {
+        params: { orgId },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error deleting organisation:", error);
+    throw error;
+  }
+};
+
+// ***************** END MANAGE ORGANISATION ***************** //
+
+// ***************** START MANAGE USERS ***************** //
+
+// Create New User API
+export const createUser = async (payload) => {
+  const token = getAuthToken();
+  const path = "/um/user/create";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+    path,
+    payload
+  );
+  return res && res.data ? res.data : null;
+};
+
+// Get All Users API
+export const getAllUsers = async () => {
+  const token = getAuthToken();
+  const path = "/um/user/getall";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Get User By Role API
+export const getUsersByRole = async (roleId) => {
+  const token = getAuthToken();
+  const path = `/um/user/get-by-role?roleId=${roleId}`;
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Get User By Organisation API
+export const getUsersByOrganisation = async (orgId) => {
+  const token = getAuthToken();
+  const path = `/um/user/get-by-org?orgId=${orgId}`;
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Update User Details API
+export const updateUser = async (payload) => {
+  const token = getAuthToken();
+  const path = "/um/user/update";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+    path,
+    payload
+  );
+  return res && res.data ? res.data : null;
+};
+
+// ***************** END MANAGE USERS ***************** //

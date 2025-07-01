@@ -13,8 +13,9 @@ export default function Home() {
     <>
       {userRole === "hei" && <DashboardView />}
       {userRole === "coordinator" && <Coordinator />}
+      {userRole === "admin" && <Coordinator />}
       {/* Optional fallback for unknown roles */}
-      {!["hei", "coordinator"].includes(userRole) && (
+      {!["hei", "coordinator", "admin"].includes(userRole) && (
         <div>No dashboard available for this role.</div>
       )}
     </>

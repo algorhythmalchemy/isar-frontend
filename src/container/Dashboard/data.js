@@ -9,6 +9,12 @@ export const sidebarItems = [
     roles: [ROLES?.ALL],
   },
   {
+    text: "Admin Dashboard",
+    type: "text",
+    path: routes?.ADMINDASHBOARD,
+    roles: [ROLES?.ADMIN],
+  },
+  {
     text: "Registration",
     type: "accordion",
     roles: [ROLES?.HEI],
@@ -17,7 +23,7 @@ export const sidebarItems = [
       { text: "Clarification", path: routes?.CLARIFICATION },
     ],
   },
- 
+
   {
     text: "Manage IRBA",
     type: "accordion",
@@ -27,7 +33,32 @@ export const sidebarItems = [
       { text: "IRBA Table", path: routes?.IRBATABLE },
     ],
   },
-   {
+
+  {
+    text: "Admin Settings",
+    roles: [ROLES?.ADMIN],
+    type: "accordion",
+    path: routes?.MANAGEROLE,
+    children: [
+      {
+        text: "Manage Role",
+        path: routes?.MANAGEROLE,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Manage Organization",
+        path: routes?.MANAGEORGANIZATION,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Manage Users",
+        path: routes?.MANAGEUSER,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
+  },
+
+  {
     text: "Manage ISAR",
     type: "accordion",
     roles: [ROLES?.HEI, ROLES?.COORDINATOR],

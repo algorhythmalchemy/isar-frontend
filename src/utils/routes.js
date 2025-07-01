@@ -20,6 +20,10 @@ const routes = {
   ISARSTUDENTDETAILS: "/isar/studentdetails",
   ISARISARDASHBOARD: "/isar/isardashboard",
   COORDINATOR_CLARIFICATION: "/coordinator",
+  ADMINDASHBOARD: "/admin/dashboard",
+  MANAGEUSER: "/admin/manageuser",
+  MANAGEROLE: "/admin/managerole",
+  MANAGEORGANIZATION: "/admin/manageorganization",
 };
 
 export default routes;

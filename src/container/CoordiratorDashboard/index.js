@@ -45,11 +45,11 @@ const Coordinator = () => {
         data: barChart.newRegistration,
         backgroundColor: "#e74c3c",
       },
-    //   {
-    //     label: "Old Registration",
-    //     data: barChart.oldRegistration,
-    //     backgroundColor: "#27ae60",
-    //   },
+      //   {
+      //     label: "Old Registration",
+      //     data: barChart.oldRegistration,
+      //     backgroundColor: "#27ae60",
+      //   },
       {
         label: "Total",
         data: barChart.total,
