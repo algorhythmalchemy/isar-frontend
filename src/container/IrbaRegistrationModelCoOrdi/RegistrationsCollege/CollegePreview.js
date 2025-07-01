@@ -10,7 +10,11 @@ import Box from "@mui/material/Box";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import {
+  createClarification,
+  getInstituteDetails,
+  PreviewFile,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
@@ -105,8 +109,6 @@ const CollegePreview = ({ onEdit, error }) => {
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [previewData, setPreviewData] = useState(null);
-  const id = "e7adb16d-f8c6-4313-8e7b-a187b1f32ef4";
-  const clarificationId = "685fdf9278417eabdba1086b";
   const [basicEligibilityClaId, setBasicEligibilityClaId] = useState(null);
   const [generalDetailsClaId, setGeneralDetailsClaId] = useState(null);
   const [acadamicDetailsClaId, setAcadamicDetailsClaId] = useState(null);
@@ -116,6 +118,40 @@ const CollegePreview = ({ onEdit, error }) => {
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
+
+  const handleCreateClarification = () => {
+    if (institutionData && clarificationId === null) {
+      dispatch(setLoader(true));
+
+      createClarification(
+        institutionData?.instituteId,
+        institutionData?.instituteType
+      )
+        .then((res) => {})
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  };
+
   const dispatch = useDispatch();
   const { notify } = useNotifier();
 
@@ -920,6 +956,16 @@ const CollegePreview = ({ onEdit, error }) => {
       <Typography variant="h4" gutterBottom component="h1">
         College Form Preview
       </Typography>
+      <Box display={"flex"} justifyContent={"flex-end"}>
+        <Button
+          variant="contained"
+          onClick={handleCreateClarification}
+          color="warning"
+          sx={{ textTransform: "capitalize" }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
       {steps?.map((stepName, index) => (
         <Accordion
           key={index}

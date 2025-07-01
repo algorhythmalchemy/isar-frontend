@@ -364,3 +364,10 @@ export const getAssignedInstitutes = async (username) => {
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
+
+export const createClarification = async (tempId, institution_type) => {
+  const token = getAuthToken();
+  const path = `clarification/create-clarification?institutionId=${tempId}&institutionType=${institution_type}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
