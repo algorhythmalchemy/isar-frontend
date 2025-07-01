@@ -1049,7 +1049,8 @@ const CollegePreview = ({ onEdit, error }) => {
           >
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
+          <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          {/* <AccordionDetails>
             {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
@@ -1064,7 +1065,7 @@ const CollegePreview = ({ onEdit, error }) => {
                 {stepName === "Academic Details" && renderProgrammes()}
               </>
             )}
-          </AccordionDetails>
+          </AccordionDetails> */}
         </Accordion>
       ))}
     </Box>

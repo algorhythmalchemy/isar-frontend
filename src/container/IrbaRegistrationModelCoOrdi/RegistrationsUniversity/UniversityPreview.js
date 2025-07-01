@@ -11,7 +11,11 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import {
+  createClarification,
+  getInstituteDetails,
+  PreviewFile,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
@@ -121,6 +125,36 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
     (state) => state?.irbaClarification?.institutionData
   );
   const loader = useSelector((state) => state?.ui?.loader);
+
+  const handleCreateClarification = () => {
+    if (institutionData && clarificationId === null) {
+      dispatch(setLoader(true));
+
+      createClarification(
+        institutionData?.instituteId,
+        institutionData?.instituteType
+      )
+        .then((res) => {})
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  };
   const dispatch = useDispatch();
   const { notify } = useNotifier();
 
@@ -758,6 +792,16 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
       <Typography variant="h4" gutterBottom component="h1">
         University Form Preview
       </Typography>
+      <Box display={"flex"} justifyContent={"flex-end"}>
+        <Button
+          variant="contained"
+          onClick={handleCreateClarification}
+          color="warning"
+          sx={{ textTransform: "capitalize" }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
       {steps?.map((stepName, index) => (
         <Accordion
           key={stepName}
@@ -773,7 +817,8 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
+          <AccordionSummary>{renderEditComponent(stepName)}</AccordionSummary>
+          {/* <AccordionDetails>
             {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
@@ -788,7 +833,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
                 {stepName === "Academic Information" && renderProgrammes()}
               </>
             )}
-          </AccordionDetails>
+          </AccordionDetails> */}
         </Accordion>
       ))}
     </Box>
