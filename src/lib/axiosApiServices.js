@@ -367,7 +367,14 @@ export const getAssignedInstitutes = async (username) => {
 
 export const createClarification = async (tempId, institution_type) => {
   const token = getAuthToken();
-  const path = `clarification/create-clarification?institutionId=${tempId}&institutionType=${institution_type}`;
+  const path = `clarification/create-clarification?institutionId=${tempId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getAllClarification = async (tempId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-all-clarifications-minified?institutionId=${tempId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };

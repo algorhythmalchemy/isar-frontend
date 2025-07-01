@@ -17,7 +17,11 @@ import { useDispatch } from "react-redux";
 import { getAssignedInstitutes } from "@/lib/axiosApiServices";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setIrbainstitutionData } from "@/store/irbaClarificationSlice";
+import {
+  clearClarificationData,
+  clearIrbainstitutionData,
+  setIrbainstitutionData,
+} from "@/store/irbaClarificationSlice";
 
 const ManageIrbaTable = () => {
   const { userInfo } = useAuth();
@@ -49,6 +53,8 @@ const ManageIrbaTable = () => {
   useEffect(() => {
     if (userInfo?.subId) {
       dispatch(setLoader(true));
+      dispatch(clearClarificationData());
+      dispatch(clearIrbainstitutionData());
       getAssignedInstitutes(userInfo?.subId)
         .then((res) => {
           if (res) {

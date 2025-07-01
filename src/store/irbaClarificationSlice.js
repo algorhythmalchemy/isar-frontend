@@ -22,7 +22,7 @@ const initialState = {
     name: "",
   }),
   clarificationData: getLocalData("clarificationData", {
-    clarificationId: "685fdf9278417eabdba1086b",
+    clarificationId: null,
   }),
 };
 
@@ -67,7 +67,7 @@ const irbaClarificationSlice = createSlice({
 
     clearClarificationData: (state) => {
       state.clarificationData = {
-        clarificationId: "685fdf9278417eabdba1086b",
+        clarificationId: null,
       };
       localStorage.removeItem("clarificationData");
     },
