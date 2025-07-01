@@ -486,20 +486,21 @@ const AdminDashboard = () => {
           }}
         >
           {/* Registration Overview */}
+
           <Grid
             item
             xs={12}
+            sm={6}
             md={4}
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
             }}
           >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "300px",
+                minHeight: "280px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -607,7 +608,7 @@ const AdminDashboard = () => {
             <Card
               sx={{
                 height: "100%",
-                minHeight: "300px",
+                minHeight: "280px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -774,7 +775,7 @@ const AdminDashboard = () => {
             <Card
               sx={{
                 height: "100%",
-                minHeight: "300px",
+                minHeight: "280px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
