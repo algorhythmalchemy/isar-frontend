@@ -118,27 +118,26 @@ export default function GeneralInformationCollege({
     iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
     iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
     iqacEmail: "qualityAssuranceDetails.officialEmailId",
-    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId", //done
+    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
 
-    //pending
-    natureByManagement: "graduationRecord.latestGraduationYear",
-    genderSpecific: "graduationRecord.secondLatestGraduationYear",
-    natureOfFunding: "graduationRecord.secondLatestGraduationYear",
-    minorityStatus: "graduationRecord.latestGraduationYear",
-    minorityStatusYes: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileSize: "graduationRecord.latestGraduationYear",
-    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileUrl: "graduationRecord.latestGraduationYear",
-    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileType: "graduationRecord.latestGraduationYear",
-    typeOfUniversity: "graduationRecord.secondLatestGraduationYear",
-    specificType: "graduationRecord.secondLatestGraduationYear",
-    maleStudents: "graduationRecord.latestGraduationYear",
-    femaleStudents: "graduationRecord.secondLatestGraduationYear",
-    transgenderStudents: "graduationRecord.latestGraduationYear",
-    totalStudents: "graduationRecord.secondLatestGraduationYear",
-    previouslyAccredited: "graduationRecord.latestGraduationYear",
-    previouslyAccreditedYes: "graduationRecord.secondLatestGraduationYear",
+    natureByManagement: "graduationRecord.latestGraduationYear", //object
+    genderSpecific: "graduationRecord.secondLatestGraduationYear", //nf
+    natureOfFunding: "graduationRecord.secondLatestGraduationYear", //nf
+    minorityStatus: "minorityStatus.minorityCertificateDocument",
+    minorityStatusYes: "graduationRecord.secondLatestGraduationYear", //nf
+    minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
+    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
+    minorityStatusFileUrl: "graduationRecord.latestGraduationYear", //nf
+    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear", //nf
+    minorityStatusFileType: "graduationRecord.latestGraduationYear", //nf
+    typeOfUniversity: "graduationRecord.secondLatestGraduationYear", //nf
+    specificType: "graduationRecord.secondLatestGraduationYear", //nf
+    maleStudents: "studentEnrollment.male",
+    femaleStudents: "studentEnrollment.female",
+    transgenderStudents: "studentEnrollment.transgender",
+    totalStudents: "studentEnrollment.total",
+    previouslyAccredited: "previousAccreditation.accreditationRecords", //array
+    previouslyAccreditedYes: "previousAccreditation.accreditationRecords", //array
   };
 
   const closeClarificationDialog = () =>

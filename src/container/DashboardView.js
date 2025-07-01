@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import {
   Typography,
@@ -17,6 +17,7 @@ import {
   Square as SquareIcon,
 } from "@mui/icons-material";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+import { useSelector } from "react-redux";
 
 const StatusCard = ({ title, status, date, progress }) => {
   const isPending = status === "Pending";
@@ -111,6 +112,9 @@ const DashboardView = () => {
     // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage AQAR", status: "Submitted", date: "09 June 2025" },
   ];
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
 
   const supportChartData = [
     { name: "Issues Open", value: 70 },
@@ -130,7 +134,7 @@ const DashboardView = () => {
         Dashboard
       </Typography>
 
-      <Grid container spacing={3} justifyContent={"space-around"} >
+      <Grid container spacing={3} justifyContent={"space-around"}>
         {/* Left Side: Accreditation Status Grid */}
         <Grid item xs={12} lg={6} sx={{ p: 2 }}>
           {/* THIS IS THE CORRECTED PART */}
@@ -217,16 +221,19 @@ const DashboardView = () => {
                     fontWeight="500"
                     color="text.secondary"
                   >
-                    TRACK ID: KLCOGN13779
+                    TRACK ID: ---
                   </Typography>
                 </Box>
 
                 <Box display="flex" flexDirection="column" gap={2}>
                   {[
-                    { label: "Institution Type", value: "College" },
-                    { label: "Current Cycle", value: "3" },
-                    { label: "Previous Cycle", value: "2" },
-                    { label: "Previous Grade", value: "B+" },
+                    {
+                      label: "Institution Type",
+                      value: institutionData?.instituteType || "-",
+                    },
+                    { label: "Current Cycle", value: "-" },
+                    { label: "Previous Cycle", value: "-" },
+                    { label: "Previous Grade", value: "-" },
                   ].map((item) => (
                     <Box
                       key={item.label}
