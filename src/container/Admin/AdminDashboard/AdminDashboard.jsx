@@ -190,9 +190,37 @@ const AdminDashboard = () => {
             outerRadius={isSmallScreen ? 70 : 90}
             fill="#8884d8"
             dataKey="value"
-            label={({ name, percent }) =>
-              `${name}: ${(percent * 100).toFixed(0)}%`
-            }
+            label={({
+              cx,
+              cy,
+              midAngle,
+              innerRadius,
+              outerRadius,
+              percent,
+              index,
+              name,
+            }) => {
+              const RADIAN = Math.PI / 180;
+              const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+              const x = cx + radius * Math.cos(-midAngle * RADIAN);
+              const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+              return (
+                <text
+                  x={x}
+                  y={y}
+                  fill={theme.palette.text.primary}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  style={{
+                    fontSize: isSmallScreen ? "10px" : "12px",
+                    fontWeight: 500,
+                  }}
+                >
+                  {`${(percent * 100).toFixed(0)}%`}
+                </text>
+              );
+            }}
             animationDuration={1500}
             animationEasing="ease-out"
           >
@@ -211,11 +239,23 @@ const AdminDashboard = () => {
               boxShadow: theme.shadows[2],
             }}
           />
+          <Legend
+            layout="horizontal"
+            verticalAlign="bottom"
+            align="center"
+            wrapperStyle={{
+              paddingTop: isSmallScreen ? "10px" : "20px",
+              fontSize: isSmallScreen ? "12px" : "14px",
+              color: theme.palette.text.primary,
+            }}
+            formatter={(value, entry, index) => (
+              <span style={{ color: theme.palette.text.primary }}>{value}</span>
+            )}
+          />
         </PieChart>
       </ResponsiveContainer>
     );
   };
-
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
 
   return (
