@@ -12,7 +12,7 @@ export const sidebarItems = [
     text: "Admin Dashboard",
     type: "text",
     path: routes?.ADMINDASHBOARD,
-    roles: [ROLES?.ADMIN],
+    roles: [ROLES?.ALL],
   },
   {
     text: "Registration",
