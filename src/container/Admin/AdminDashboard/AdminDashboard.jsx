@@ -270,7 +270,7 @@ const AdminDashboard = () => {
       }}
     >
       {/* Header Section */}
-      <Box
+      {/* <Box
         sx={{
           display: "flex",
           justifyContent: "space-between",
@@ -293,7 +293,7 @@ const AdminDashboard = () => {
         >
           Admin Dashboard
         </Typography>
-      </Box>
+      </Box> */}
 
       {/* Main Content Area */}
       <Box
