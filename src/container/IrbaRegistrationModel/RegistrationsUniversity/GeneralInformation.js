@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import { useTheme } from '@mui/material/styles';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import HelpTooltip from '../HelpToolTip';
-import { styeleTextDropdwon, textField } from '../TextFieldStyle';
-import MuiFileUploadComponent from '@/components/FileUpload/MuiFileUploadComponent';
-import SelectDropdown from '@/components/SelectDropdown';
-import InputAdornment from '@mui/material/InputAdornment';
-import Divider from '@mui/material/Divider';
-import FormControl from '@mui/material/FormControl';
-import RadioGroup from '@mui/material/RadioGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Radio from '@mui/material/Radio';
-import { DatePicker } from '@mui/x-date-pickers';
-import FeildShower from '../FeildShower';
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import { useTheme } from "@mui/material/styles";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import HelpTooltip from "../HelpToolTip";
+import { styeleTextDropdwon, textField } from "../TextFieldStyle";
+import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
+import SelectDropdown from "@/components/SelectDropdown";
+import InputAdornment from "@mui/material/InputAdornment";
+import Divider from "@mui/material/Divider";
+import FormControl from "@mui/material/FormControl";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import { DatePicker } from "@mui/x-date-pickers";
+import FeildShower from "../FeildShower";
 import {
   fetchDistrictByStateId,
   getDisciplineUniversity,
@@ -25,69 +25,143 @@ import {
   getSpecialStatus,
   getUniversityGenderType,
   getUniversityManagementTypes,
-} from '@/lib/axiosApiServices';
+} from "@/lib/axiosApiServices";
 
 // icon
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import IconButton from '@mui/material/IconButton';
-import { maxDate, maxYear, minYear } from './validationSchemas';
-import { useSelector } from 'react-redux';
-import useNotifier from '@/components/NotifierProvider/useNotifier';
+import AddIcon from "@mui/icons-material/Add";
+import DeleteIcon from "@mui/icons-material/Delete";
+import IconButton from "@mui/material/IconButton";
+import { maxDate, maxYear, minYear } from "./validationSchemas";
+import { useDispatch, useSelector } from "react-redux";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
+import { useFormik } from "formik";
 
-export default function GeneralInformation({
-  formik,
-  handleUpload,
-  handleUploadSuccess,
-  handleFileSelect,
-  sateOp,
-  requireSpan,
-  handleFileClear,
-  getDistrictOptions,
-  districtOp,
-}) {
-  const { values, errors, touched, handleChange, handleBlur, setFieldValue, setFieldTouched } =
-    formik;
+export default function GeneralInformation() {
   const theme = useTheme();
   const { notify } = useNotifier();
+  const dispatch = useDispatch();
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
+  const [sateOp, setSateOp] = useState([]);
+  const [districtOp, setDistrictOp] = useState([]);
   const [specialStatus, setSpecialStatus] = useState([]);
-  const [UniversityManagementoptions, setUniversityManagementoptions] = useState([]);
+  const [UniversityManagementoptions, setUniversityManagementoptions] =
+    useState([]);
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
-  const [programTypesforUniversity, setProgramTypesforUniversity] = useState([]);
+  const [programTypesforUniversity, setProgramTypesforUniversity] = useState(
+    []
+  );
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
-  const instituteDetails = useSelector((state) => state.institute.instituteDetails);
+  const instituteDetails = useSelector(
+    (state) => state.institute.instituteDetails
+  );
   const requiredFields = [
-    'universityName',
-    'aisheCertificate',
-    'addressLine1',
-    'location',
-    'website',
-    'instiHeadName',
-    'iqacName',
-    'natureOfUniversityAct',
-    'natureByManagement',
-    'genderSpecific',
-    'previouslyAccredited',
-    'minorityStatus',
-    'typeOfUniversity',
-    'specificType',
-    'totalStudents',
-    'previouslyAccredited',
+    "universityName",
+    "aisheCertificate",
+    "addressLine1",
+    "location",
+    "website",
+    "instiHeadName",
+    "iqacName",
+    "natureOfUniversityAct",
+    "natureByManagement",
+    "genderSpecific",
+    "previouslyAccredited",
+    "minorityStatus",
+    "typeOfUniversity",
+    "specificType",
+    "totalStudents",
+    "previouslyAccredited",
   ];
 
+  const formik = useFormik({
+    initialValues: {
+      universityName: "",
+      aisheId: "", // disabled field
+      aisheCertificate: null,
+      aisheCertificateFileSize: 2,
+      aisheCertificateFileType: ".pdf",
+      aisheCertificateFileId: null,
+      aisheCertificateFileUrl: null,
+      addressLine1: "",
+      addressLine2: "",
+      state: "",
+      district: "",
+      city: "",
+      pincode: "",
+      location: "",
+      // 2.6
+      instiHeadName: "",
+      instiDesignation: "",
+      instiRegisteredMobile: "", // disabled field
+      instiAlternateMobile: "",
+      instiRegisteredEmail: "", // disabled field
+      instiAlternateEmail: "",
+
+      iqacName: "",
+      iqacDesignation: "",
+      iqacMobile: "",
+      iqacAlternateMobile: "",
+      iqacEmail: "",
+      iqacAlternateEmail: "",
+      website: "",
+      natureOfUniversityAct: "",
+      specialStatus: "",
+      natureByManagement: "",
+      genderSpecific: "",
+
+      minorityStatus: "",
+      minorityStatusYes: null,
+      minorityStatusFileSize: 2,
+      minorityStatusYesFileId: null,
+      minorityStatusYesFileUrl: null,
+
+      typeOfUniversity: "",
+      specificType: "",
+
+      maleStudents: "",
+      femaleStudents: "",
+      transgenderStudents: "",
+      totalStudents: "", // calculated
+
+      previouslyAccredited: true,
+      previouslyAccreditedYes: [],
+    },
+    validateOnBlur: true,
+    validateOnChange: true,
+    validationSchema: fallbackSchema,
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
+
+  const {
+    values,
+    touched,
+    errors,
+    handleChange,
+    handleBlur,
+    setFieldValue,
+    setFieldTouched,
+  } = formik;
+  const requireSpan = () => {
+    return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
+  };
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
     (count, field) =>
-      count + (values[field] !== 0 && values[field] !== null && values[field] !== '' ? 1 : 0),
-    0,
+      count +
+      (values[field] !== 0 && values[field] !== null && values[field] !== ""
+        ? 1
+        : 0),
+    0
   );
 
   const handleChangeState = (e) => {
     const { name, value } = e.target;
     if (value) {
-      setFieldValue('state', value);
+      setFieldValue("state", value);
       getDistrictOptions(value);
     }
   };
@@ -96,35 +170,38 @@ export default function GeneralInformation({
     const updated = [
       ...formik.values?.previouslyAccreditedYes,
       {
-        cycle: '',
-        grade: '',
-        cgpa: '',
+        cycle: "",
+        grade: "",
+        cgpa: "",
         declarationDate: null,
       },
     ];
-    setFieldValue('previouslyAccreditedYes', updated);
+    setFieldValue("previouslyAccreditedYes", updated);
   };
 
   const handleRemove = (index) => {
     const updated = [...formik.values?.previouslyAccreditedYes];
     updated.splice(index, 1);
-    setFieldValue('previouslyAccreditedYes', updated);
+    setFieldValue("previouslyAccreditedYes", updated);
   };
 
   useEffect(() => {
-    if (values?.previouslyAccredited === 'yes' && values?.previouslyAccreditedYes.length === 0) {
-      setFieldValue('previouslyAccreditedYes', [
+    if (
+      values?.previouslyAccredited === "yes" &&
+      values?.previouslyAccreditedYes.length === 0
+    ) {
+      setFieldValue("previouslyAccreditedYes", [
         {
-          cycle: '',
-          grade: '',
-          cgpa: '',
+          cycle: "",
+          grade: "",
+          cgpa: "",
           declarationDate: null,
         },
       ]);
     }
 
-    if (formik.values?.previouslyAccredited === 'no') {
-      setFieldValue('previouslyAccreditedYes', []);
+    if (formik.values?.previouslyAccredited === "no") {
+      setFieldValue("previouslyAccreditedYes", []);
     }
   }, [formik.values?.previouslyAccredited]);
 
@@ -199,15 +276,19 @@ export default function GeneralInformation({
             });
             setProgramTypesforUniversity(newDeciTyres);
           }
-        },
+        }
       )
       .catch((err) => {
         notify({
-          message: ` ${err.response.data?.message || err?.message || 'An unexpected server error occurred.'}`,
-          variant: 'error',
+          message: ` ${
+            err.response.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
           anchorOrigin: {
-            vertical: 'bottom',
-            horizontal: 'center',
+            vertical: "bottom",
+            horizontal: "center",
           },
         });
       })
@@ -221,14 +302,161 @@ export default function GeneralInformation({
     const male = Number(values?.maleStudents) || 0;
     const female = Number(values?.femaleStudents) || 0;
     const trans = Number(values?.transgenderStudents) || 0;
-    setFieldValue('totalStudents', male + female + trans);
-  }, [values?.maleStudents, values?.femaleStudents, values?.transgenderStudents]);
+    setFieldValue("totalStudents", male + female + trans);
+  }, [
+    values?.maleStudents,
+    values?.femaleStudents,
+    values?.transgenderStudents,
+  ]);
 
-  const isPreviouslyAccreditedToggle = instituteDetails?.basicDetails?.isPreviouslyAccredited;
+  const isPreviouslyAccreditedToggle =
+    instituteDetails?.basicDetails?.isPreviouslyAccredited;
+  const isUpload = useSelector((state) => state.unibasic.isUpload);
+
+  const getSateOptions = () => {
+    fetchAllStates()
+      .then((res) => {
+        if (res?.data && res?.data?.length > 0) {
+          const newData = res?.data?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.stateName,
+              value: ele?.stateId,
+            };
+          });
+          setSateOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  const getDistrictOptions = (stateId) => {
+    fetchDistrictByStateId(stateId)
+      .then((res) => {
+        if (res && res?.length > 0) {
+          const newData = res?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.districtName,
+              value: ele?.districtId,
+            };
+          });
+          setDistrictOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  useEffect(() => {
+    getSateOptions();
+  }, []);
+
+  // file releted functions
+
+  const handleFileSelect = (file, error, fieldName) => {
+    if (error) {
+      formik.setFieldError(fieldName, error);
+      formik.setFieldValue(fieldName, null);
+    } else if (file) {
+      const isPdf =
+        file.type === "application/pdf" &&
+        file.name.toLowerCase().endsWith(".pdf");
+      if (!isPdf) {
+        formik.setFieldError(fieldName, "Only PDF files are allowed");
+        formik.setFieldValue(fieldName, null);
+      } else {
+        formik.setFieldValue(fieldName, file);
+      }
+    }
+  };
+
+  const handleFileClear = (fieldName) => {
+    formik.setFieldValue(`${fieldName}`, null);
+    formik.setFieldValue(`${fieldName}FileId`, null);
+    formik.setFieldValue(`${fieldName}FileUrl`, null);
+  };
+
+  const handleUploadSuccess = (response, fieldName) => {
+    if (response?.data?.mediaId) {
+      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
+      formik.setFieldValue(
+        `${fieldName}FileUrl`,
+        MEDIA_VIEW_URL + response?.data?.previewUrl
+      );
+    }
+    return;
+  };
+
+  const handleUpload = async (file, fieldName) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("mediaPurpose", "testing");
+    const existingMediaId = formik.values?.[`${fieldName}FileId`];
+    const UpdatedFormData = new FormData();
+    if (existingMediaId) {
+      UpdatedFormData.append("file", file);
+      UpdatedFormData.append("mediaVersionId", existingMediaId);
+    }
+    try {
+      const res = existingMediaId
+        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        : await UploadFile(formData);
+      // const res = await UploadFile(formData); // <- actual API call
+      if (res?.status === 200 || res?.success) {
+        return res;
+      } else {
+        return {
+          success: false,
+          error: res?.message || "Unexpected server error.",
+        };
+      }
+    } catch (error) {
+      console.error("Upload error:", error);
+      return {
+        success: false,
+        error:
+          error?.response?.status === 500
+            ? "Server error (500). Please try again later."
+            : error.message === "Network Error"
+            ? "Network error. Check your internet connection."
+            : "Something went wrong while uploading.",
+      };
+    }
+  };
 
   return (
     <Box>
-      <FeildShower title="2. General Details" answered={answered} total={total} />
+      <FeildShower
+        title="2. General Details"
+        answered={answered}
+        total={total}
+      />
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2} rowGap={3}>
           <Grid size={12}>
@@ -238,7 +466,7 @@ export default function GeneralInformation({
             </Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               placeholder="Enter Name of the University"
               name="universityName"
@@ -255,7 +483,7 @@ export default function GeneralInformation({
             <Typography variant="h6">2.2 AISHE ID</Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               value={values?.aisheId}
               disabled
@@ -268,27 +496,39 @@ export default function GeneralInformation({
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
             <MuiFileUploadComponent
-              name={'aisheCertificate'}
+              name={"aisheCertificate"}
               value={values?.aisheCertificate}
               onClear={() => {
                 handleFileClear(`aisheCertificate`);
               }}
-              onFileSelect={handleFileSelect}
+              onFileSelect={async (file, error) => {
+                await handleFileSelect(file, error, "aisheCertificate");
+              }}
               onUpload={async (file) => {
-                const response = await handleUpload(file, 'aisheCertificate');
+                const response = await handleUpload(file, "aisheCertificate");
                 if (response?.success) {
-                  handleUploadSuccess(response, 'aisheCertificate');
+                  handleUploadSuccess(response, "aisheCertificate");
+                  await formik.setFieldValue(
+                    "aisheCertificateFileId",
+                    response?.data?.mediaId || ""
+                  );
                   return response;
                 }
               }}
               acceptedFileTypes=".pdf"
               maxFileSizeMB={values?.aisheCertificateFileSize}
               fullWidth
-              fError={errors?.aisheCertificateFileId}
+              fError={
+                (formik.values?.aisheCertificate &&
+                  !formik.values?.aisheCertificateFileId &&
+                  `Click the upload icon to upload the PDF.`) ||
+                errors?.aisheCertificateFileId ||
+                errors?.aisheCertificate
+              }
               onBlur={formik.handleBlur}
-              placeholder={'Upload AISHE certificate'}
-              required
-              mediaId={values?.aisheCertificateFileId || ''}
+              placeholder={"Upload AISHE certificate"}
+              // required
+              mediaId={values?.aisheCertificateFileId || ""}
               formik={formik}
             />
           </Grid>
@@ -296,7 +536,7 @@ export default function GeneralInformation({
             <Typography variant="h6">2.3 Address Line 1</Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               placeholder="Enter Address Line 1"
               name="addressLine1"
@@ -312,7 +552,7 @@ export default function GeneralInformation({
           {/* Address Line 2 */}
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">
-              Address Line 2 <span style={{ color: 'grey' }}>(optional)</span>
+              Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
             <TextField
               autoComplete="off"
@@ -333,9 +573,9 @@ export default function GeneralInformation({
             <Typography variant="h6">State/UT</Typography>
 
             <SelectDropdown
-              required
+              // required
               fullWidth
-              label={`${!values?.state ? 'Select' : ''}`}
+              label={`${!values?.state ? "Select" : ""}`}
               name="state"
               value={values?.state}
               onChange={handleChangeState}
@@ -352,9 +592,9 @@ export default function GeneralInformation({
             <Typography variant="h6">District</Typography>
 
             <SelectDropdown
-              required
+              // required
               fullWidth
-              label={`${!values?.district ? 'Select' : ''}`}
+              label={`${!values?.district ? "Select" : ""}`}
               name="district"
               value={values?.district}
               onChange={handleChange}
@@ -372,7 +612,7 @@ export default function GeneralInformation({
             <Typography variant="h6">Town/City</Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               name="city"
               value={values?.city}
@@ -390,14 +630,14 @@ export default function GeneralInformation({
             <Typography variant="h6">Pincode</Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               name="pincode"
               value={values.pincode}
               onChange={(e) => {
                 // strip non‑digits & cap at 6
-                const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
-                formik.setFieldValue('pincode', digits);
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+                formik.setFieldValue("pincode", digits);
               }}
               onBlur={handleBlur}
               error={touched.pincode && Boolean(errors.pincode)}
@@ -407,28 +647,30 @@ export default function GeneralInformation({
               slotProps={{
                 input: {
                   maxLength: 6,
-                  inputMode: 'numeric',
-                  pattern: '[0-9]*',
+                  inputMode: "numeric",
+                  pattern: "[0-9]*",
                 },
               }}
             />
           </Grid>
           <Grid size={12}>
             <FormControl>
-              <Typography variant="h6">2.4 Location (Type) {requireSpan()}</Typography>
+              <Typography variant="h6">
+                2.4 Location (Type) {requireSpan()}
+              </Typography>
               <RadioGroup
                 row
                 name="location"
                 value={values?.location}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                sx={{ mt: 1, color: 'grey' }}
+                sx={{ mt: 1, color: "grey" }}
               >
-                {['Urban', 'Semi-Urban', 'Rural', 'Tribal'].map((loc) => (
+                {["Urban", "Semi-Urban", "Rural", "Tribal"].map((loc) => (
                   <FormControlLabel
                     key={loc}
                     value={loc}
-                    control={<Radio sx={{ color: 'grey' }} />}
+                    control={<Radio sx={{ color: "grey" }} />}
                     label={loc}
                   />
                 ))}
@@ -442,10 +684,12 @@ export default function GeneralInformation({
           </Grid>
           {/* Website URL */}
           <Grid size={{ xs: 12 }}>
-            <Typography variant="h6">2.5 Website URL {requireSpan()}</Typography>
+            <Typography variant="h6">
+              2.5 Website URL {requireSpan()}
+            </Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
               name="website"
@@ -462,7 +706,9 @@ export default function GeneralInformation({
             <Box border={1} p={2} borderRadius={2}>
               <Grid container spacing={2} rowGap={4}>
                 <Grid size={12}>
-                  <Typography variant="h6">2.6 Communication Details</Typography>
+                  <Typography variant="h6">
+                    2.6 Communication Details
+                  </Typography>
                 </Grid>
                 {/* Head Name */}
                 <Grid size={{ xs: 12, sm: 6 }}>
@@ -471,14 +717,18 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     name="instiHeadName"
                     value={formik.values?.instiHeadName}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={Boolean(formik.touched.instiHeadName && errors.instiHeadName)}
-                    helperText={formik.touched.instiHeadName && errors.instiHeadName}
+                    error={Boolean(
+                      formik.touched.instiHeadName && errors.instiHeadName
+                    )}
+                    helperText={
+                      formik.touched.instiHeadName && errors.instiHeadName
+                    }
                     placeholder="Institution Head Name"
                     sx={textField}
                   />
@@ -491,14 +741,18 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     name="instiDesignation"
                     value={formik.values?.instiDesignation}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={Boolean(touched.instiDesignation && errors.instiDesignation)}
-                    helperText={formik.touched.instiDesignation && errors.instiDesignation}
+                    error={Boolean(
+                      touched.instiDesignation && errors.instiDesignation
+                    )}
+                    helperText={
+                      formik.touched.instiDesignation && errors.instiDesignation
+                    }
                     placeholder="Enter the Designation"
                     sx={textField}
                   />
@@ -517,19 +771,25 @@ export default function GeneralInformation({
                     value={formik.values?.instiRegisteredMobile}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={Boolean(touched.instiRegisteredMobile && errors.instiRegisteredMobile)}
-                    helperText={touched.instiRegisteredMobile && errors.instiRegisteredMobile}
+                    error={Boolean(
+                      touched.instiRegisteredMobile &&
+                        errors.instiRegisteredMobile
+                    )}
+                    helperText={
+                      touched.instiRegisteredMobile &&
+                      errors.instiRegisteredMobile
+                    }
                     sx={textField}
                     slotProps={{
                       maxLength: 10,
                       input: {
-                        inputMode: 'numeric',
+                        inputMode: "numeric",
                         startAdornment: (
                           <InputAdornment position="start">
                             <span
                               style={{
-                                display: 'flex',
-                                alignItems: 'center',
+                                display: "flex",
+                                alignItems: "center",
                                 fontWeight: 500,
                               }}
                             >
@@ -562,27 +822,33 @@ export default function GeneralInformation({
                     autoComplete="off"
                     value={formik.values?.instiAlternateMobile}
                     onChange={(e) => {
-                      const onlyNums = e.target.value.replace(/\D/g, ''); // remove non-digits
+                      const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
                       if (onlyNums.length <= 10) {
-                        formik.setFieldValue('instiAlternateMobile', onlyNums);
+                        formik.setFieldValue("instiAlternateMobile", onlyNums);
                       }
                     }}
                     onBlur={formik.handleBlur}
-                    error={Boolean(touched.instiAlternateMobile && errors.instiAlternateMobile)}
-                    helperText={touched.instiAlternateMobile && errors.instiAlternateMobile}
+                    error={Boolean(
+                      touched.instiAlternateMobile &&
+                        errors.instiAlternateMobile
+                    )}
+                    helperText={
+                      touched.instiAlternateMobile &&
+                      errors.instiAlternateMobile
+                    }
                     placeholder="Enter alternate mobile Number"
                     sx={textField}
                     slotProps={{
                       maxLength: 10,
                       input: {
-                        inputMode: 'numeric',
-                        pattern: '[0-9]*',
+                        inputMode: "numeric",
+                        pattern: "[0-9]*",
                         startAdornment: (
                           <InputAdornment position="start">
                             <span
                               style={{
-                                display: 'flex',
-                                alignItems: 'center',
+                                display: "flex",
+                                alignItems: "center",
                                 fontWeight: 500,
                               }}
                             >
@@ -611,15 +877,21 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     fullWidth
-                    required
+                    // required
                     name="instiRegisteredEmail"
                     disabled
                     autoComplete="off"
                     value={formik.values?.instiRegisteredEmail}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={Boolean(touched.instiRegisteredEmail && errors.instiRegisteredEmail)}
-                    helperText={touched.instiRegisteredEmail && errors.instiRegisteredEmail}
+                    error={Boolean(
+                      touched.instiRegisteredEmail &&
+                        errors.instiRegisteredEmail
+                    )}
+                    helperText={
+                      touched.instiRegisteredEmail &&
+                      errors.instiRegisteredEmail
+                    }
                     sx={textField}
                   />
                 </Grid>
@@ -636,8 +908,12 @@ export default function GeneralInformation({
                     value={formik.values?.instiAlternateEmail}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={Boolean(touched.instiAlternateEmail && errors.instiAlternateEmail)}
-                    helperText={touched.instiAlternateEmail && errors.instiAlternateEmail}
+                    error={Boolean(
+                      touched.instiAlternateEmail && errors.instiAlternateEmail
+                    )}
+                    helperText={
+                      touched.instiAlternateEmail && errors.instiAlternateEmail
+                    }
                     placeholder="Enter alternate Email-id"
                     sx={textField}
                   />
@@ -656,14 +932,16 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     placeholder="Name of the IQAC Director"
                     name="iqacName"
                     value={formik.values?.iqacName}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={formik.touched.iqacName && Boolean(formik.errors.iqacName)}
+                    error={
+                      formik.touched.iqacName && Boolean(formik.errors.iqacName)
+                    }
                     helperText={formik.touched.iqacName && errors.iqacName}
                     sx={textField}
                   />
@@ -676,15 +954,20 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     placeholder="Enter Designation"
                     name="iqacDesignation"
                     value={formik.values?.iqacDesignation}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={formik.touched.iqacDesignation && Boolean(formik.errors.iqacDesignation)}
-                    helperText={formik.touched.iqacDesignation && errors.iqacDesignation}
+                    error={
+                      formik.touched.iqacDesignation &&
+                      Boolean(formik.errors.iqacDesignation)
+                    }
+                    helperText={
+                      formik.touched.iqacDesignation && errors.iqacDesignation
+                    }
                     sx={textField}
                   />
                 </Grid>
@@ -696,31 +979,34 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     name="iqacMobile"
                     value={formik.values?.iqacMobile}
                     placeholder="Enter your Mobile number"
                     onChange={(e) => {
-                      const onlyNums = e.target.value.replace(/\D/g, ''); // remove non-digits
+                      const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
                       if (onlyNums.length <= 10) {
-                        formik.setFieldValue('iqacMobile', onlyNums);
+                        formik.setFieldValue("iqacMobile", onlyNums);
                       }
                     }}
                     onBlur={formik.handleBlur}
-                    error={formik.touched.iqacMobile && Boolean(formik.errors.iqacMobile)}
+                    error={
+                      formik.touched.iqacMobile &&
+                      Boolean(formik.errors.iqacMobile)
+                    }
                     helperText={formik.touched.iqacMobile && errors.iqacMobile}
                     slotProps={{
                       maxLength: 10,
                       input: {
-                        inputMode: 'numeric',
-                        pattern: '[0-9]*',
+                        inputMode: "numeric",
+                        pattern: "[0-9]*",
                         startAdornment: (
                           <InputAdornment position="start">
                             <span
                               style={{
-                                display: 'flex',
-                                alignItems: 'center',
+                                display: "flex",
+                                alignItems: "center",
                                 fontWeight: 500,
                               }}
                             >
@@ -755,27 +1041,30 @@ export default function GeneralInformation({
                     name="iqacAlternateMobile"
                     value={formik.values?.iqacAlternateMobile}
                     onChange={(e) => {
-                      const onlyNums = e.target.value.replace(/\D/g, ''); // remove non-digits
+                      const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
                       if (onlyNums.length <= 10) {
-                        formik.setFieldValue('iqacAlternateMobile', onlyNums);
+                        formik.setFieldValue("iqacAlternateMobile", onlyNums);
                       }
                     }}
                     onBlur={formik.handleBlur}
                     error={
-                      touched.iqacAlternateMobile && Boolean(formik.errors.iqacAlternateMobile)
+                      touched.iqacAlternateMobile &&
+                      Boolean(formik.errors.iqacAlternateMobile)
                     }
-                    helperText={touched.iqacAlternateMobile && errors.iqacAlternateMobile}
+                    helperText={
+                      touched.iqacAlternateMobile && errors.iqacAlternateMobile
+                    }
                     slotProps={{
                       maxLength: 10,
                       input: {
-                        inputMode: 'numeric',
-                        pattern: '[0-9]*',
+                        inputMode: "numeric",
+                        pattern: "[0-9]*",
                         startAdornment: (
                           <InputAdornment position="start">
                             <span
                               style={{
-                                display: 'flex',
-                                alignItems: 'center',
+                                display: "flex",
+                                alignItems: "center",
                                 fontWeight: 500,
                               }}
                             >
@@ -805,14 +1094,17 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     placeholder="Enter Email-id"
                     name="iqacEmail"
                     value={formik.values?.iqacEmail}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={formik.touched.iqacEmail && Boolean(formik.errors.iqacEmail)}
+                    error={
+                      formik.touched.iqacEmail &&
+                      Boolean(formik.errors.iqacEmail)
+                    }
                     helperText={formik.touched.iqacEmail && errors.iqacEmail}
                     sx={textField}
                   />
@@ -831,8 +1123,13 @@ export default function GeneralInformation({
                     value={formik.values?.iqacAlternateEmail}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={touched.iqacAlternateEmail && Boolean(formik.errors.iqacAlternateEmail)}
-                    helperText={touched.iqacAlternateEmail && errors.iqacAlternateEmail}
+                    error={
+                      touched.iqacAlternateEmail &&
+                      Boolean(formik.errors.iqacAlternateEmail)
+                    }
+                    helperText={
+                      touched.iqacAlternateEmail && errors.iqacAlternateEmail
+                    }
                     sx={textField}
                   />
                 </Grid>
@@ -841,25 +1138,32 @@ export default function GeneralInformation({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">
-              2.8 Nature of the University (Established as per Act) {requireSpan()}
+              2.8 Nature of the University (Established as per Act){" "}
+              {requireSpan()}
             </Typography>
             <SelectDropdown
               fullWidth
-              required
-              label={'Select'}
-              name={'natureOfUniversityAct'}
-              value={values['natureOfUniversityAct']}
+              // required
+              label={"Select"}
+              name={"natureOfUniversityAct"}
+              value={values["natureOfUniversityAct"]}
               onChange={handleChange}
               onBlur={formik.handleBlur}
-              error={touched['natureOfUniversityAct'] && Boolean(errors['natureOfUniversityAct'])}
-              helperText={touched['natureOfUniversityAct'] && errors['natureOfUniversityAct']}
+              error={
+                touched["natureOfUniversityAct"] &&
+                Boolean(errors["natureOfUniversityAct"])
+              }
+              helperText={
+                touched["natureOfUniversityAct"] &&
+                errors["natureOfUniversityAct"]
+              }
               options={UniversityActoptions}
               sx={styeleTextDropdwon}
               MenuProps={{
                 PaperProps: {
                   sx: {
-                    borderRadius: '10px',
-                    boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
+                    borderRadius: "10px",
+                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
                     mt: 1,
                     px: 14, // add horizontal padding
                     py: 5, // add vertical padding
@@ -875,13 +1179,15 @@ export default function GeneralInformation({
             <Typography variant="h6">2.9 Special Status (If any) </Typography>
             <SelectDropdown
               fullWidth
-              label={'Select'}
-              name={'specialStatus'}
-              value={values['specialStatus']}
+              label={"Select"}
+              name={"specialStatus"}
+              value={values["specialStatus"]}
               onChange={handleChange}
               onBlur={formik.handleBlur}
-              error={touched['specialStatus'] && Boolean(errors['specialStatus'])}
-              helperText={touched['specialStatus'] && errors['specialStatus']}
+              error={
+                touched["specialStatus"] && Boolean(errors["specialStatus"])
+              }
+              helperText={touched["specialStatus"] && errors["specialStatus"]}
               options={specialStatus}
               sx={styeleTextDropdwon}
             />
@@ -892,14 +1198,19 @@ export default function GeneralInformation({
             </Typography>
             <SelectDropdown
               fullWidth
-              required
-              label={'Select'}
-              name={'natureByManagement'}
-              value={values['natureByManagement']}
+              // required
+              label={"Select"}
+              name={"natureByManagement"}
+              value={values["natureByManagement"]}
               onChange={handleChange}
               onBlur={formik.handleBlur}
-              error={touched['natureByManagement'] && Boolean(errors['natureByManagement'])}
-              helperText={touched['natureByManagement'] && errors['natureByManagement']}
+              error={
+                touched["natureByManagement"] &&
+                Boolean(errors["natureByManagement"])
+              }
+              helperText={
+                touched["natureByManagement"] && errors["natureByManagement"]
+              }
               options={UniversityManagementoptions}
               sx={styeleTextDropdwon}
             />
@@ -910,14 +1221,16 @@ export default function GeneralInformation({
             </Typography>
             <SelectDropdown
               fullWidth
-              required
-              label={'Select'}
-              name={'genderSpecific'}
-              value={values['genderSpecific']}
+              // required
+              label={"Select"}
+              name={"genderSpecific"}
+              value={values["genderSpecific"]}
               onChange={handleChange}
               onBlur={formik.handleBlur}
-              error={touched['genderSpecific'] && Boolean(errors['genderSpecific'])}
-              helperText={touched['genderSpecific'] && errors['genderSpecific']}
+              error={
+                touched["genderSpecific"] && Boolean(errors["genderSpecific"])
+              }
+              helperText={touched["genderSpecific"] && errors["genderSpecific"]}
               options={genderTypeforUniversity}
               sx={styeleTextDropdwon}
             />
@@ -935,16 +1248,16 @@ export default function GeneralInformation({
                 value={values?.minorityStatus}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                sx={{ mt: 2, color: 'grey' }}
+                sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
                   value="yes"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="yes"
                 />
                 <FormControlLabel
                   value="no"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="no"
                 />
               </RadioGroup>
@@ -955,29 +1268,44 @@ export default function GeneralInformation({
               )}
             </FormControl>
           </Grid>
-          {values?.minorityStatus === 'yes' && (
+          {values?.minorityStatus === "yes" && (
             <Grid size={12}>
               <MuiFileUploadComponent
-                name={'minorityStatusYes'}
+                name={"minorityStatusYes"}
                 value={values?.minorityStatusYes}
                 onClear={() => {
                   handleFileClear(`minorityStatusYes`);
                 }}
-                onFileSelect={handleFileSelect}
+                onFileSelect={async (file, error) => {
+                  await handleFileSelect(file, error, "minorityStatusYes");
+                }}
                 onUpload={async (file) => {
-                  const response = await handleUpload(file, 'minorityStatusYes');
+                  const response = await handleUpload(
+                    file,
+                    "minorityStatusYes"
+                  );
                   if (response?.success) {
-                    handleUploadSuccess(response, 'minorityStatusYes');
+                    handleUploadSuccess(response, "minorityStatusYes");
+                    await formik.setFieldValue(
+                      "minorityStatusYesFileId",
+                      response?.data?.mediaId || ""
+                    );
                     return response;
                   }
                 }}
                 acceptedFileTypes=".pdf"
                 maxFileSizeMB={values?.minorityStatusFileSize}
                 fullWidth
-                fError={errors?.minorityStatusYes}
+                fError={
+                  errors?.minorityStatusYes ||
+                  errors?.minorityStatusYesFileId ||
+                  (values?.minorityStatusYes &&
+                    !values?.minorityStatusYesFileId &&
+                    `Click the upload icon to upload the PDF.`)
+                }
                 onBlur={formik.handleBlur}
                 placeholder="Upload file"
-                mediaId={values.minorityStatusYesFileId || ''}
+                mediaId={values.minorityStatusYesFileId || ""}
                 formik={formik}
               />
             </Grid>
@@ -986,22 +1314,24 @@ export default function GeneralInformation({
           {/* Type of University */}
           <Grid size={{ xs: 12, sm: 6 }}>
             <FormControl required>
-              <Typography variant="h6">2.13 Type of University {requireSpan()}</Typography>
+              <Typography variant="h6">
+                2.13 Type of University {requireSpan()}
+              </Typography>
               <RadioGroup
                 row
                 name="typeOfUniversity"
                 value={values?.typeOfUniversity}
                 onChange={handleChange}
-                sx={{ mt: 2, color: 'grey' }}
+                sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
                   value="Affiliating"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="Affiliating"
                 />
                 <FormControlLabel
                   value="Unitary"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="Unitary"
                 />
               </RadioGroup>
@@ -1022,7 +1352,7 @@ export default function GeneralInformation({
             </Typography>
             <SelectDropdown
               fullWidth
-              required
+              // required
               label="Select"
               name="specificType"
               value={values?.specificType}
@@ -1042,14 +1372,22 @@ export default function GeneralInformation({
 
             <Box display="flex" gap={2} flexWrap="wrap">
               {[
-                { label: 'Male', name: 'maleStudents', placeholder: 'Enter the male count' },
-                { label: 'Female', name: 'femaleStudents', placeholder: 'Enter the Female count' },
                 {
-                  label: 'Transgender',
-                  name: 'transgenderStudents',
-                  placeholder: 'Enter the Transgender count',
+                  label: "Male",
+                  name: "maleStudents",
+                  placeholder: "Enter the male count",
                 },
-                { label: 'Total', name: 'totalStudents', disabled: true },
+                {
+                  label: "Female",
+                  name: "femaleStudents",
+                  placeholder: "Enter the Female count",
+                },
+                {
+                  label: "Transgender",
+                  name: "transgenderStudents",
+                  placeholder: "Enter the Transgender count",
+                },
+                { label: "Total", name: "totalStudents", disabled: true },
               ].map(({ label, name, disabled, placeholder }) => (
                 <Grid
                   size={{ xs: 6, sm: 3, md: 3 }}
@@ -1062,13 +1400,23 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     type="number"
                     fullWidth
                     name={name}
                     placeholder={placeholder}
                     value={values[name]}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      if (Number(value) < 0) return;
+                      handleChange(e);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "-" || e.key === "e" || e.key === "+") {
+                        e.preventDefault(); // block "-", "e", "+"
+                      }
+                    }}
+                    // inputProps={{ min: 0 }}
                     onBlur={handleBlur}
                     disabled={disabled}
                     error={touched[name] && Boolean(errors[name])}
@@ -1092,23 +1440,23 @@ export default function GeneralInformation({
                 name="previouslyAccredited"
                 value={values?.previouslyAccredited}
                 onChange={handleChange}
-                sx={{ mt: 2, color: 'grey' }}
+                sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
                   value="yes"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
                   value="no"
-                  control={<Radio sx={{ color: 'grey' }} />}
+                  control={<Radio sx={{ color: "grey" }} />}
                   label="No"
                   disabled={isPreviouslyAccreditedToggle}
                 />
               </RadioGroup>
             </FormControl>
 
-            {formik.values?.previouslyAccredited === 'yes' && (
+            {formik.values?.previouslyAccredited === "yes" && (
               <Box>
                 {formik.values?.previouslyAccreditedYes.map((item, index) => (
                   <Box key={index}>
@@ -1116,24 +1464,32 @@ export default function GeneralInformation({
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
                           autoComplete="off"
-                          required
+                          // required
                           placeholder="Enter Cycle details"
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].cycle`}
                           value={item.cycle}
                           onInput={(e) => {
-                            e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 5);
+                            e.target.value = e.target.value
+                              .replace(/[^0-9]/g, "")
+                              .slice(0, 5);
                           }}
                           onChange={formik.handleChange}
-                          error={!!formik.errors.previouslyAccreditedYes?.[index]?.cycle}
-                          helperText={formik.errors.previouslyAccreditedYes?.[index]?.cycle}
+                          error={
+                            !!formik.errors.previouslyAccreditedYes?.[index]
+                              ?.cycle
+                          }
+                          helperText={
+                            formik.errors.previouslyAccreditedYes?.[index]
+                              ?.cycle
+                          }
                           sx={textField}
                         />
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         {/* <TextField
                           autoComplete="off"
-                          required
+                          // required
                           placeholder="Enter Grade"
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].grade`}
@@ -1145,29 +1501,36 @@ export default function GeneralInformation({
                         /> */}
                         <SelectDropdown
                           fullWidth
-                          required
+                          // required
                           label="Select Grade"
                           name={`previouslyAccreditedYes[${index}].grade`}
-                          value={formik.values.previouslyAccreditedYes?.[index]?.grade || ''}
+                          value={
+                            formik.values.previouslyAccreditedYes?.[index]
+                              ?.grade || ""
+                          }
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
                           error={Boolean(
-                            formik.touched.previouslyAccreditedYes?.[index]?.grade &&
-                              formik.errors.previouslyAccreditedYes?.[index]?.grade,
+                            formik.touched.previouslyAccreditedYes?.[index]
+                              ?.grade &&
+                              formik.errors.previouslyAccreditedYes?.[index]
+                                ?.grade
                           )}
                           helperText={
-                            formik.touched.previouslyAccreditedYes?.[index]?.grade &&
-                            formik.errors.previouslyAccreditedYes?.[index]?.grade
+                            formik.touched.previouslyAccreditedYes?.[index]
+                              ?.grade &&
+                            formik.errors.previouslyAccreditedYes?.[index]
+                              ?.grade
                           }
                           options={[
-                            { label: 'A++', value: '1' },
-                            { label: 'A+', value: '2' },
-                            { label: 'A', value: '3' },
-                            { label: 'B++', value: '4' },
-                            { label: 'B+', value: '5' },
-                            { label: 'B', value: '6' },
-                            { label: 'C', value: '7' },
-                            { label: 'D', value: '8' },
+                            { label: "A++", value: "1" },
+                            { label: "A+", value: "2" },
+                            { label: "A", value: "3" },
+                            { label: "B++", value: "4" },
+                            { label: "B+", value: "5" },
+                            { label: "B", value: "6" },
+                            { label: "C", value: "7" },
+                            { label: "D", value: "8" },
                           ]}
                           sx={styeleTextDropdwon}
                         />
@@ -1175,7 +1538,7 @@ export default function GeneralInformation({
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
                           autoComplete="off"
-                          required
+                          // required
                           placeholder="Enter CGPA"
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].cgpa`}
@@ -1183,15 +1546,23 @@ export default function GeneralInformation({
                           onChange={(e) => {
                             const val = e.target.value;
                             if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
-                              formik.setFieldValue(`previouslyAccreditedYes[${index}].cgpa`, val);
+                              formik.setFieldValue(
+                                `previouslyAccreditedYes[${index}].cgpa`,
+                                val
+                              );
                             }
                           }}
-                          error={!!formik.errors.previouslyAccreditedYes?.[index]?.cgpa}
-                          helperText={formik.errors.previouslyAccreditedYes?.[index]?.cgpa}
+                          error={
+                            !!formik.errors.previouslyAccreditedYes?.[index]
+                              ?.cgpa
+                          }
+                          helperText={
+                            formik.errors.previouslyAccreditedYes?.[index]?.cgpa
+                          }
                           sx={textField}
                         />
                       </Grid>
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                      <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <DatePicker
                           label="Date of Declaration"
                           name="declarationDate"
@@ -1205,16 +1576,21 @@ export default function GeneralInformation({
                             textField: {
                               require: true,
                               helperText:
-                                formik.touched.previouslyAccreditedYes?.[index]?.declarationDate &&
-                                formik.errors.previouslyAccreditedYes?.[index]?.declarationDate
-                                  ? formik.errors.previouslyAccreditedYes[index].declarationDate
-                                  : ' ',
+                                formik.touched.previouslyAccreditedYes?.[index]
+                                  ?.declarationDate &&
+                                formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.declarationDate
+                                  ? formik.errors.previouslyAccreditedYes[index]
+                                      .declarationDate
+                                  : " ",
                               error: Boolean(
-                                formik.touched.previouslyAccreditedYes?.[index]?.declarationDate &&
-                                  formik.errors.previouslyAccreditedYes?.[index]?.declarationDate,
+                                formik.touched.previouslyAccreditedYes?.[index]
+                                  ?.declarationDate &&
+                                  formik.errors.previouslyAccreditedYes?.[index]
+                                    ?.declarationDate
                               ),
                               onblur: handleBlur,
-                              size: 'small',
+                              size: "small",
                               style: textField,
                             },
                           }}
@@ -1223,24 +1599,31 @@ export default function GeneralInformation({
                         />
                       </Grid>
                       <Grid size={12}>
-                        {index === values?.previouslyAccreditedYes.length - 1 && (
+                        {index ===
+                          values?.previouslyAccreditedYes.length - 1 && (
                           <Box>
                             <Grid
                               container
                               spacing={4}
-                              justifyContent={'center'}
-                              alignItems={'center'}
+                              justifyContent={"center"}
+                              alignItems={"center"}
                             >
                               {values?.previouslyAccreditedYes.length < 10 && (
                                 <Grid>
-                                  <IconButton color="primary" onClick={handleAdd}>
+                                  <IconButton
+                                    color="primary"
+                                    onClick={handleAdd}
+                                  >
                                     <AddIcon />
                                   </IconButton>
                                 </Grid>
                               )}
                               {index !== 0 && (
                                 <Grid>
-                                  <IconButton onClick={() => handleRemove(index)} color="error">
+                                  <IconButton
+                                    onClick={() => handleRemove(index)}
+                                    color="error"
+                                  >
                                     <DeleteIcon />
                                   </IconButton>
                                 </Grid>

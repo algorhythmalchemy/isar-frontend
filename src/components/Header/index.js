@@ -21,6 +21,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
+  capitalize,
 } from "@mui/material";
 
 // MUI Icons
@@ -36,7 +37,6 @@ import Dashboard from "@/container/Dashboard";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
-import { useInstituteDetails } from "@/context/InstituteDetailsContext";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -66,7 +66,6 @@ const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
-  const { previewData, error } = useInstituteDetails();
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -170,11 +169,10 @@ const Header = () => {
         {userInfo && (
           <Box sx={{ minWidth: 400 }}>
             <Typography variant="h6" component="div" gutterBottom>
-              {previewData?.basicDetails?.nameOfInstitute}
+              {userInfo?.given_name}
             </Typography>
             <DialogContentText>
-              <strong>Email:</strong>{" "}
-              {previewData?.basicDetails?.institutionEmailId}
+              <strong>Email:</strong> {userInfo?.email}
             </DialogContentText>
           </Box>
         )}
@@ -302,7 +300,7 @@ const Header = () => {
                       fontWeight: "bold",
                     }}
                   >
-                    {previewData?.basicDetails.nameOfInstitute}
+                    {userInfo?.given_name}
                   </Button>
                 </>
               ) : (

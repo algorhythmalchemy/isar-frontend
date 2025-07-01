@@ -120,6 +120,7 @@ export default function GeneralInformationCollege({
     iqacEmail: "qualityAssuranceDetails.officialEmailId",
     iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId", //done
 
+    //pending
     natureByManagement: "graduationRecord.latestGraduationYear",
     genderSpecific: "graduationRecord.secondLatestGraduationYear",
     natureOfFunding: "graduationRecord.secondLatestGraduationYear",

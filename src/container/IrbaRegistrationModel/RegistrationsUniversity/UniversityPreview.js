@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,7 +11,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
@@ -95,9 +95,7 @@ const formatDisplayValue = (value, fieldType) => {
 
 const UniversityPreview = ({
   steps,
-  previewData,
   useGeneralDetailsLabel,
-  setPreviewData,
   open,
   onClose,
   onEdit,
@@ -105,47 +103,52 @@ const UniversityPreview = ({
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
 
-  // useEffect(() => {
-  //   if (!userRegId) {
-  //     setLoading(false);
-  //     setError("User Registration ID not found.");
-  //     return;
-  //   }
+  const { userInfo } = useAuth();
+  const userRegId = userInfo?.family_name;
+  const [previewData, setPreviewData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  //   // AbortController is a best practice for cleanup to avoid memory leaks
-  //   const controller = new AbortController();
+  useEffect(() => {
+    const controller = new AbortController();
+    const fetchInstituteData = async () => {
+      if (!userRegId) {
+        setLoading(false);
+        setError("User Registration ID not found.");
+        return;
+      }
+      setLoading(true);
+      setError(null);
+      setPreviewData(null);
+      try {
+        const data = await getInstituteDetails(userRegId, {
+          signal: controller.signal,
+        });
+        if (data) {
+          setPreviewData(data);
+        } else {
+          setError("No details found for this institute.");
+        }
+      } catch (err) {
+        if (err.name !== "CanceledError") {
+          console.error("Error fetching institute details:", err);
+          setError(
+            "Failed to fetch institute details. Please try again later."
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
 
-  //   // Reset state and start loading for a new fetch
-  //   setLoading(true);
-  //   setError(null);
-  //   setPreviewData(null);
+    fetchInstituteData();
 
-  //   getInstituteDetails(userRegId, { signal: controller.signal })
-  //     .then((data) => {
-  //       if (data) {
-  //         setPreviewData(data);
-  //       } else {
-  //         setError("No details found for this institute.");
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       if (err.name !== "CanceledError") {
-  //         console.error("Error fetching institute details:", err);
-  //         setError(
-  //           "Failed to fetch institute details. Please try again later."
-  //         );
-  //       }
-  //     })
-  //     .finally(() => {
-  //       if (!controller.signal.aborted) {
-  //         setLoading(false);
-  //       }
-  //     });
-
-  //   return () => {
-  //     controller.abort();
-  //   };
-  // }, [userRegId]);
+    return () => {
+      controller.abort();
+    };
+  }, [userRegId]);
 
   if (!previewData) {
     return (
