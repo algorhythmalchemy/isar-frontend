@@ -46,10 +46,11 @@ import {
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { fallbackSchema } from "./validationSchemas";
 import { useAuth } from "@/context/AuthContext";
-import { handleGeneralInfo } from "../formikHelpers";
+import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
+import Button from "@mui/material/Button";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -62,6 +63,7 @@ export default function GeneralInformationCollege({
   const dispatch = useDispatch();
   const isAishe = useSelector((state) => state.unibasic.isAishe);
   const isMinirity = useSelector((state) => state.unibasic.isMinirity);
+  const [payload, setPayload] = useState(null);
 
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
@@ -166,11 +168,13 @@ export default function GeneralInformationCollege({
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savePayload = getClarificationPayload(newClarificationData);
+    setPayload(savePayload);
     // 3. Close dialog
     closeClarificationDialog();
+  };
 
+  const handleSubmit = async () => {
     // 4. Submit API
     try {
       await clarificationStep2College(payload, clarificationId);
@@ -556,6 +560,7 @@ export default function GeneralInformationCollege({
 
   useEffect(() => {
     if (previewData?.generalInformationForClg) {
+      setBasicDetails(formik, previewData?.basicDetails);
       handlePreData();
     }
   }, [previewData]);
@@ -1921,6 +1926,18 @@ export default function GeneralInformationCollege({
                 ))}
               </Box>
             )}
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
+            </Box>
           </Grid>
         </Grid>
         <ClarificationDialog

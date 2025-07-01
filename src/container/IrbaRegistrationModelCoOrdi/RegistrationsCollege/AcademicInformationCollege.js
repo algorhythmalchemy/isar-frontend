@@ -45,6 +45,7 @@ import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
+import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -77,6 +78,7 @@ export default function AcademicInformationCollege({
     label: "",
     message: "",
   });
+  const [payload, setPayload] = useState(null);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
@@ -163,11 +165,13 @@ export default function AcademicInformationCollege({
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savePayload = getClarificationPayload(newClarificationData);
+    setPayload(savePayload);
     // 3. Close dialog
     closeClarificationDialog();
+  };
 
+  const handleSubmit = async () => {
     // 4. Submit API
     try {
       await clarificationStep3College(payload, clarificationId);
@@ -176,6 +180,7 @@ export default function AcademicInformationCollege({
       console.error("❌ API failed", err);
     }
   };
+
   const requiredFields = [
     "typeOfCollege",
     "isSRA",
@@ -1952,6 +1957,18 @@ export default function AcademicInformationCollege({
                     </Grid>
                   </Box>
                 ))}
+            </Box>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
             </Box>
           </Grid>
         </Grid>

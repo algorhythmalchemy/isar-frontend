@@ -56,3 +56,26 @@ export const useClarificationMapper = (fieldPathMap) => {
   return (clarificationData) =>
     buildClarificationPayload(clarificationData, fieldPathMap);
 };
+
+export const buildClarificationData = (data, fieldPathMap) => {
+  const clarificationData = {};
+
+  Object.entries(fieldPathMap).forEach(([fieldName, path]) => {
+    const keys = path.split(".");
+    let current = data;
+
+    for (let key of keys) {
+      current = current?.[key];
+      if (!current) break;
+    }
+
+    if (current?.isClarificationRequired) {
+      clarificationData[fieldName] = {
+        isClarificationRequired: true,
+        clarificationMessage: current.clarificationMessage || "",
+      };
+    }
+  });
+
+  return clarificationData;
+};

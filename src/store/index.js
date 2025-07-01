@@ -3,7 +3,7 @@ import uiHelperSlice from "./uiHelperSlice";
 import instituteSlice from "./instituteSlice";
 import alertReducer from "./alertSlice";
 import isarqualityform from "./isrQualitySlice";
-
+import irbaClarificationReducer from "./irbaClarificationSlice";
 import universityBasicSlice from "./universityBasicEligibilitySlice";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
@@ -16,6 +16,7 @@ const store = configureStore({
     alert: alertReducer,
     unibasic: universityBasicSlice,
     isarqualityform: isarqualityform,
+    irbaClarification: irbaClarificationReducer,
   },
   // preloadedState: {
   //   ui: persistedThemeState,

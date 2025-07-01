@@ -7,6 +7,7 @@ import {
   BASE_URL_INSTITUTE,
   BASE_URL_MASTER,
   BASE_URL_MEDIA,
+  BASE_URL_STG,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
   KeyCloakBase,
   PAYMENT_URL,
@@ -316,5 +317,50 @@ export const clarificationStep3University = async (
   const token = getAuthToken();
   const path = `clarification/update-step-3?clarificationId=${clarificationId}&institutionType=University`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getClarificationStep1 = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-1?clarificationId==${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getClarificationStep4 = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-4?clarificationId==${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep2College = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-2?clarificationId==${clarificationId}&institutionType=College`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep2University = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-2?clarificationId==${clarificationId}&institutionType=University`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep3College = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-3?clarificationId==${clarificationId}&institutionType=College`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep3University = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-3?clarificationId==${clarificationId}&institutionType=University`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getAssignedInstitutes = async (username) => {
+  const token = getAuthToken();
+  const path = `/um/irba/getAssignedInstitutes?username=${username}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };

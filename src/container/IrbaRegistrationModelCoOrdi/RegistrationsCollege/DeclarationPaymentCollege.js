@@ -14,13 +14,14 @@ import { clarificationStep4 } from "@/lib/axiosApiServices";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import Button from "@mui/material/Button";
 
 export default function DeclarationPaymentCollege({
   previewData,
   clarificationId,
 }) {
   const theme = useTheme();
-
+  const [payload, setPayload] = useState(null);
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
 
   const formik = useFormik({
@@ -100,11 +101,13 @@ export default function DeclarationPaymentCollege({
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savePayload = getClarificationPayload(newClarificationData);
+    setPayload(savePayload);
     // 3. Close dialog
     closeClarificationDialog();
+  };
 
+  const handleSubmit = async () => {
     // 4. Submit API
     try {
       await clarificationStep4(payload, clarificationId);
@@ -303,6 +306,18 @@ export default function DeclarationPaymentCollege({
                 disabled={clarificationId}
               />
             </ClarifiableField>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
+            </Box>
           </Grid>
         </Grid>
         <ClarificationDialog

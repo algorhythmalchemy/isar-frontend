@@ -113,6 +113,9 @@ const CollegePreview = ({ onEdit, error }) => {
   const [declarationClaId, setDeclarationClaId] = useState(null);
 
   const loader = useSelector((state) => state?.ui?.loader);
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
   const dispatch = useDispatch();
   const { notify } = useNotifier();
 
@@ -858,32 +861,34 @@ const CollegePreview = ({ onEdit, error }) => {
   );
 
   useEffect(() => {
-    dispatch(setLoader(true));
-    getInstituteDetails(id)
-      .then((res) => {
-        if (res) {
-          setPreviewData(res);
-        }
-      })
-      .catch((err) => {
-        notify({
-          message: ` ${
-            err?.response?.data?.message ||
-            err?.message ||
-            err ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
+    if (institutionData?.instituteId) {
+      dispatch(setLoader(true));
+      getInstituteDetails(institutionData?.instituteId)
+        .then((res) => {
+          if (res) {
+            setPreviewData(res);
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
         });
-      })
-      .finally(() => {
-        dispatch(setLoader(false));
-      });
-  }, []);
+    }
+  }, [institutionData]);
 
   // --- Main Render Logic ---
 
