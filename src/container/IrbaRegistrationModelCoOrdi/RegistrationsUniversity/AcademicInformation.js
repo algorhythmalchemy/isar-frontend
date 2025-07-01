@@ -56,6 +56,7 @@ export default function AcademicInformation({ previewData, clarificationId }) {
   const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
+  const [payload, setPayload] = useState(null);
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -149,11 +150,13 @@ export default function AcademicInformation({ previewData, clarificationId }) {
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savePayload = getClarificationPayload(newClarificationData);
+    setPayload(savePayload);
     // 3. Close dialog
     closeClarificationDialog();
+  };
 
+  const handleSubmit = async () => {
     // 4. Submit API
     try {
       await clarificationStep3University(payload, clarificationId);
@@ -1805,7 +1808,13 @@ export default function AcademicInformation({ previewData, clarificationId }) {
                     <Grid size={12}>
                       <Box>
                         {prog.disciplines.map((d, dIndex) => (
-                          <Box border={1} p={2} borderRadius={2} mt={1}>
+                          <Box
+                            border={1}
+                            p={2}
+                            borderRadius={2}
+                            mt={1}
+                            key={dIndex}
+                          >
                             <Grid
                               container
                               spacing={2}
@@ -2049,6 +2058,18 @@ export default function AcademicInformation({ previewData, clarificationId }) {
                   </Grid>
                 </Box>
               ))}
+            </Box>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
             </Box>
           </Grid>
         </Grid>

@@ -109,6 +109,8 @@ const steps = [
 ];
 
 const CollegePreview = ({ onEdit, error }) => {
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [previewData, setPreviewData] = useState(null);
@@ -167,9 +169,6 @@ const CollegePreview = ({ onEdit, error }) => {
         });
     }
   };
-
-  const dispatch = useDispatch();
-  const { notify } = useNotifier();
 
   const hanndleClarification = (event, step) => {
     handleEditClick(event, step);
@@ -915,6 +914,10 @@ const CollegePreview = ({ onEdit, error }) => {
   const handleClarify = (row) => {
     console.log("Clarify", row);
     const clarificationId = row?.id;
+    setBasicEligibilityClaId(row?.id);
+    setGeneralDetailsClaId(row?.id);
+    setAcadamicDetailsClaId(row?.id);
+    setDeclarationClaId(row?.id);
     dispatch(setClarificationData({ clarificationId }));
   };
 
@@ -926,34 +929,37 @@ const CollegePreview = ({ onEdit, error }) => {
     console.log("Reopen", row);
   };
 
+  const getInitData = () => {
+    getAllClarification(institutionData?.instituteId)
+      .then((res) => {
+        if (res) {
+          setClarificationHistData(res);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            err ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  };
+
   useEffect(() => {
     if (institutionData?.instituteId) {
       dispatch(setLoader(true));
-      getAllClarification(institutionData?.instituteId)
-        .then((res) => {
-          if (res) {
-            setClarificationHistData(res);
-          }
-        })
-        .catch((err) => {
-          notify({
-            message: ` ${
-              err?.response?.data?.message ||
-              err?.message ||
-              err ||
-              "An unexpected server error occurred."
-            }`,
-            variant: "error",
-            anchorOrigin: {
-              vertical: "top",
-              horizontal: "center",
-            },
-          });
-        })
-        .finally(() => {
-          dispatch(setLoader(false));
-        });
-
+      getInitData();
       getInstituteDetails(institutionData?.instituteId)
         .then((res) => {
           if (res) {
@@ -1017,6 +1023,7 @@ const CollegePreview = ({ onEdit, error }) => {
           onClarify={handleClarify}
           onView={handleView}
           onReopen={handleReopen}
+          getInitData={getInitData}
         />
       ) : (
         <Box display={"flex"} justifyContent={"flex-end"}>
@@ -1040,7 +1047,7 @@ const CollegePreview = ({ onEdit, error }) => {
           sx={{
             borderColor: "warning.main",
             "&:before": { display: "none" },
-            mb: 1,
+            my: 1,
           }}
         >
           <AccordionSummary
@@ -1049,7 +1056,9 @@ const CollegePreview = ({ onEdit, error }) => {
           >
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          {clarificationId && (
+            <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          )}
           {/* <AccordionDetails>
             {editIndex === index ? (
               renderEditComponent(stepName)

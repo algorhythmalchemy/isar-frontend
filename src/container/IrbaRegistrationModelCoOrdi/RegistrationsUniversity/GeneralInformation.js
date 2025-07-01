@@ -49,6 +49,7 @@ import {
 } from "../formikHelpers";
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
+import Button from "@mui/material/Button";
 
 export default function GeneralInformation({ previewData, clarificationId }) {
   const { authenticated, userInfo } = useAuth();
@@ -76,6 +77,7 @@ export default function GeneralInformation({ previewData, clarificationId }) {
     label: "",
     message: "",
   });
+  const [payload, setPayload] = useState(null);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
@@ -128,11 +130,13 @@ export default function GeneralInformation({ previewData, clarificationId }) {
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savePayload = getClarificationPayload(newClarificationData);
+    setPayload(savePayload);
     // 3. Close dialog
     closeClarificationDialog();
+  };
 
+  const handleSubmit = async () => {
     // 4. Submit API
     try {
       await clarificationStep2University(payload, clarificationId);
@@ -2044,6 +2048,18 @@ export default function GeneralInformation({ previewData, clarificationId }) {
                 ))}
               </Box>
             )}
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
+            </Box>
           </Grid>
         </Grid>
         <ClarificationDialog

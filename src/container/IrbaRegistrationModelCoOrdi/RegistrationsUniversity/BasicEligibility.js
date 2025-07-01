@@ -42,6 +42,7 @@ export default function BasicEligibility({ previewData, clarificationId }) {
   const [popupMessage, setPopupMessage] = useState("");
   const [popupTitle, setPopupTitle] = useState("Notice");
   const requiredFields = ["doeotuDate", "doeotu", "bostugrad"];
+  const [payload, setPayload] = useState(null);
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -95,11 +96,12 @@ export default function BasicEligibility({ previewData, clarificationId }) {
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savedPayload = getClarificationPayload(newClarificationData);
+    setPayload(savedPayload);
     // 3. Close dialog
     closeClarificationDialog();
-
+  };
+  const handleSubmit = async () => {
     // 4. Submit API
     try {
       await clarificationStep1(payload, clarificationId);
@@ -505,6 +507,18 @@ export default function BasicEligibility({ previewData, clarificationId }) {
               </Grid>
             </>
           )}
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
+            </Box>
+          </Grid>
         </Grid>
         <ClarificationDialog
           open={clarificationDialog.open}
