@@ -29,23 +29,33 @@ import PopupDialog from "@/container/Auth/PoppupDialog";
 import { setBasicEligibility } from "../formikHelpers";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import { clarificationStep1 } from "@/lib/axiosApiServices";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
 export default function BasicEligibilityCollege({
   previewData,
-  clarificationId,
+  clarificationData,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const [openPopup, setOpenPopup] = useState(false);
+  const [payload, setPayload] = useState(null);
   const [popupMessage, setPopupMessage] = useState("");
   const [popupTitle, setPopupTitle] = useState("Notice");
   const requiredFields = ["doeotuDate", "doeotu", "bostugrad"];
-  console.log("BasicEligibilityCollege", previewData);
+
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
     fieldName: "",
@@ -98,18 +108,10 @@ export default function BasicEligibilityCollege({
       },
     };
 
-    const payload = getClarificationPayload(newClarificationData);
-
+    const savedPayload = getClarificationPayload(newClarificationData);
+    setPayload(savedPayload);
     // 3. Close dialog
     closeClarificationDialog();
-
-    // 4. Submit API
-    try {
-      await clarificationStep1(payload, clarificationId);
-      console.log("✅ Clarification submitted");
-    } catch (err) {
-      console.error("❌ API failed", err);
-    }
   };
 
   const formik = useFormik({
@@ -145,12 +147,14 @@ export default function BasicEligibilityCollege({
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
+
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
     (count, field) =>
       count + (values[field] !== null && values[field] !== "" ? 1 : 0),
     0
   );
+
   const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
   const minStartYear1 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
@@ -184,16 +188,16 @@ export default function BasicEligibilityCollege({
       showMobileConflictPopup(); // Show popup only if 'no' is selected
     }
   };
-  useEffect(() => {
-    if (!formik.values.bostugrad) {
-      formik.setFieldValue("bostugrad", "yes");
-    }
-    if (previewData) {
-      if (previewData?.basicEligibility)
-        setBasicEligibility(formik, previewData.basicEligibility);
-    }
-  }, [previewData]);
 
+  const handleSubmit = async () => {
+    // 4. Submit API
+    try {
+      await clarificationStep1(payload, clarificationId);
+      console.log("✅ Clarification submitted");
+    } catch (err) {
+      console.error("❌ API failed", err);
+    }
+  };
   // file releted functions
 
   const handleFileSelect = (file, error, fieldName) => {
@@ -221,7 +225,6 @@ export default function BasicEligibilityCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -236,7 +239,6 @@ export default function BasicEligibilityCollege({
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
     // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -271,6 +273,26 @@ export default function BasicEligibilityCollege({
       };
     }
   };
+
+  useEffect(() => {
+    if (!formik.values.bostugrad) {
+      formik.setFieldValue("bostugrad", "yes");
+    }
+    if (previewData) {
+      if (previewData?.basicEligibility)
+        setBasicEligibility(formik, previewData.basicEligibility);
+    }
+  }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
 
   return (
     <Box>
@@ -334,7 +356,7 @@ export default function BasicEligibilityCollege({
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>
           </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
               fieldName="doeotuDate"
               fieldLabel="Date of Establishment"
@@ -366,9 +388,9 @@ export default function BasicEligibilityCollege({
               />
             </ClarifiableField>
           </Grid>
-          <Grid size={{ xs: 12, md: 8 }}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
-              fieldName="doeotuFileId"
+              fieldName="doeotu"
               fieldLabel="Document Establishment"
               values={values}
               openClarificationDialog={openClarificationDialog}
@@ -410,11 +432,12 @@ export default function BasicEligibilityCollege({
                   title={"Choose a file"}
                   mediaId={values.doeotuFileId || ""}
                   formik={formik}
+                  disabled={true}
                 />
               </Box>
             </ClarifiableField>
           </Grid>
-          <Grid size={12}>
+          <Grid size={{ xs: 12 }}>
             <FormControl>
               <Typography id="demo-bostugrad" variant="h6">
                 1.3 Whether the College has record of atleast two batches of
@@ -433,11 +456,13 @@ export default function BasicEligibilityCollege({
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
+                  disabled={clarificationId}
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
+                  disabled={clarificationId}
                 />
               </RadioGroup>
               {touched?.bostugrad && errors?.bostugrad && (
@@ -447,7 +472,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           {values?.bostugrad === "yes" && (
             <>
-              <Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Box>
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
@@ -462,7 +487,6 @@ export default function BasicEligibilityCollege({
                     label="Academic Year1"
                     value={values?.startYear1}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear1", val);
                     }}
                     minYear={minStartYear1}
@@ -470,12 +494,13 @@ export default function BasicEligibilityCollege({
                     error={touched.startYear1 && Boolean(errors.startYear1)}
                     helperText={touched.startYear1 && errors.startYear1}
                     sx={textField}
+                    disabled={clarificationId}
                     required
                   />{" "}
                 </ClarifiableField>
               </Grid>
 
-              <Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Box>
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
@@ -490,7 +515,6 @@ export default function BasicEligibilityCollege({
                     label="Academic Year2"
                     value={values?.startYear2}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear2", val);
                     }}
                     minYear={minStartYear2}
@@ -498,12 +522,25 @@ export default function BasicEligibilityCollege({
                     error={touched.startYear2 && Boolean(errors.startYear2)}
                     helperText={touched.startYear2 && errors.startYear2}
                     sx={textField}
+                    disabled={clarificationId}
                     required
                   />
                 </ClarifiableField>
               </Grid>
             </>
           )}
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
+            </Box>
+          </Grid>
         </Grid>
         <ClarificationDialog
           open={clarificationDialog.open}

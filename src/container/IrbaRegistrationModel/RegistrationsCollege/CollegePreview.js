@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,11 +11,12 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
+import { useAuth } from "@/context/AuthContext";
 
 dayjs.extend(customParseFormat);
 
@@ -94,9 +95,55 @@ const formatDisplayValue = (value, fieldType) => {
   return String(value);
 };
 
-const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
+const CollegePreview = ({ steps, onEdit }) => {
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
+  const { userInfo } = useAuth();
+  const userRegId = userInfo?.family_name;
+  const [previewData, setPreviewData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const fetchInstituteData = async () => {
+      if (!userRegId) {
+        setLoading(false);
+        setError("User Registration ID not found.");
+        return;
+      }
+      setLoading(true);
+      setError(null);
+      setPreviewData(null);
+      try {
+        const data = await getInstituteDetails(userRegId, {
+          signal: controller.signal,
+        });
+        if (data) {
+          setPreviewData(data);
+        } else {
+          setError("No details found for this institute.");
+        }
+      } catch (err) {
+        if (err.name !== "CanceledError") {
+          console.error("Error fetching institute details:", err);
+          setError(
+            "Failed to fetch institute details. Please try again later."
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchInstituteData();
+
+    return () => {
+      controller.abort();
+    };
+  }, [userRegId]);
 
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
@@ -788,7 +835,8 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
+          <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          {/* <AccordionDetails>
             {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
@@ -807,7 +855,7 @@ const CollegePreview = ({ steps, onEdit, previewData, loading, error }) => {
                 )}
               </>
             )}
-          </AccordionDetails>
+          </AccordionDetails> */}
         </Accordion>
       ))}
     </Box>

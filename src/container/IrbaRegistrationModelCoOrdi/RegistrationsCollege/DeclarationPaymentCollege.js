@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -10,12 +10,26 @@ import TextField from "@mui/material/TextField";
 import { textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
+import { clarificationStep4 } from "@/lib/axiosApiServices";
+import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
+import ClarifiableField from "@/components/Clarification/ClarifiableField";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
+import Button from "@mui/material/Button";
+import { useSelector } from "react-redux";
 
-export default function DeclarationPaymentCollege({previewData}) {
+export default function DeclarationPaymentCollege({
+  previewData,
+  clarificationData,
+}) {
   const theme = useTheme();
-
+  const [payload, setPayload] = useState(null);
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
-
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const formik = useFormik({
     initialValues: {
       affidavitUgcOthr: "",
@@ -42,6 +56,72 @@ export default function DeclarationPaymentCollege({previewData}) {
     setFieldValue,
     setFieldTouched,
   } = formik;
+
+  const [clarificationDialog, setClarificationDialog] = useState({
+    open: false,
+    fieldName: "",
+    label: "",
+    message: "",
+  });
+
+  const openClarificationDialog = (fieldName, label) => {
+    const existing = formik.values.clarificationData?.[fieldName];
+    setClarificationDialog({
+      open: true,
+      fieldName,
+      label,
+      message: existing?.clarificationMessage || "",
+    });
+  };
+
+  const clarificationFieldPathMap = {
+    affidavitUgcOthr: "affidavitDocument",
+    gstNumber: "gstNumber",
+  };
+
+  const closeClarificationDialog = () =>
+    setClarificationDialog((prev) => ({ ...prev, open: false }));
+
+  const getClarificationPayload = useClarificationMapper(
+    clarificationFieldPathMap
+  );
+
+  const saveClarificationMessage = async () => {
+    const field = clarificationDialog.fieldName;
+    const message = clarificationDialog.message;
+
+    if (!field || !message?.trim()) return;
+
+    // 1. Update Formik state (optional for UI)
+    await formik.setFieldValue(`clarificationData.${field}`, {
+      isClarificationRequired: true,
+      clarificationMessage: message,
+    });
+
+    // 2. Build payload using combined data (old + new message)
+    const newClarificationData = {
+      ...formik.values.clarificationData,
+      [field]: {
+        isClarificationRequired: true,
+        clarificationMessage: message,
+      },
+    };
+
+    const savePayload = getClarificationPayload(newClarificationData);
+    setPayload(savePayload);
+    // 3. Close dialog
+    closeClarificationDialog();
+  };
+
+  const handleSubmit = async () => {
+    // 4. Submit API
+    try {
+      await clarificationStep4(payload, clarificationId);
+      console.log("✅ Clarification submitted");
+    } catch (err) {
+      console.error("❌ API failed", err);
+    }
+  };
 
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette?.error.main}` }}>*</span>;
@@ -132,75 +212,140 @@ export default function DeclarationPaymentCollege({previewData}) {
   };
 
   useEffect(() => {
-     if (previewData?.declarationAndPayment) {
-        formik.setFieldValue('step3', previewData?.declarationAndPayment);
+    if (previewData?.declarationAndPayment) {
+      formik.setFieldValue("step3", previewData?.declarationAndPayment);
 
-        formik.setFieldValue(
-          'affidavitUgcOthrFileId',
-          previewData?.declarationAndPayment?.affidavitDocument?.fileId || '',
-        );
-        formik.setFieldValue('gstNumber', previewData?.declarationAndPayment?.gstNumber || '');
-      }
-  }, [previewData])
-  
+      formik.setFieldValue(
+        "affidavitUgcOthrFileId",
+        previewData?.declarationAndPayment?.affidavitDocument?.fileId || ""
+      );
+      formik.setFieldValue(
+        "gstNumber",
+        previewData?.declarationAndPayment?.gstNumber || ""
+      );
+    }
+  }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
+
   return (
-     <Box>
-      <FeildShower title="4. Declaration & Payment" answered={answered} total={total} />
+    <Box>
+      <FeildShower
+        title="4. Declaration & Payment"
+        answered={answered}
+        total={total}
+      />
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              4.1 Upload filled and signed Affidavit as per the template provided
-              {requireSpan()}{' '}
+              4.1 Upload filled and signed Affidavit as per the template
+              provided
+              {requireSpan()}{" "}
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Box display={'flex'} alignItems="center" justifyContent={'flex-start'}>
-              <MuiFileUploadComponent
-                name={'affidavitUgcOthr'}
-                value={values?.affidavitUgcOthr}
-                onClear={() => {
-                  handleFileClear(`affidavitUgcOthr`);
-                }}
-                acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                onFileSelect={(file, error) => handleFileSelect(file, error, 'affidavitUgcOthr')}
-                onUpload={async (file) => {
-                  const response = await handleUpload(file, 'affidavitUgcOthr');
-                  if (response?.success) {
-                    handleUploadSuccess(response, 'affidavitUgcOthr');
-                    return response;
+            <ClarifiableField
+              fieldName="affidavitUgcOthr"
+              fieldLabel="Affidavit"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <Box
+                display={"flex"}
+                alignItems="center"
+                justifyContent={"flex-start"}
+              >
+                <MuiFileUploadComponent
+                  name={"affidavitUgcOthr"}
+                  value={values?.affidavitUgcOthr}
+                  onClear={() => {
+                    handleFileClear(`affidavitUgcOthr`);
+                  }}
+                  acceptedFileTypes={values?.affidavitUgcOthrFileType}
+                  onFileSelect={(file, error) =>
+                    handleFileSelect(file, error, "affidavitUgcOthr")
                   }
-                }}
-                maxFileSizeMB={values?.affidavitUgcOthrFileSize}
-                fullWidth
-                fError={formik.errors.affidavitUgcOthrFileId}
-                onBlur={formik.handleBlur}
-                title={'Choose a file'}
-                mediaId={values.affidavitUgcOthrFileId || ''}
-                formik={formik}
-              />
-            </Box>
+                  onUpload={async (file) => {
+                    const response = await handleUpload(
+                      file,
+                      "affidavitUgcOthr"
+                    );
+                    if (response?.success) {
+                      handleUploadSuccess(response, "affidavitUgcOthr");
+                      return response;
+                    }
+                  }}
+                  maxFileSizeMB={values?.affidavitUgcOthrFileSize}
+                  fullWidth
+                  fError={formik.errors.affidavitUgcOthrFileId}
+                  onBlur={formik.handleBlur}
+                  title={"Choose a file"}
+                  mediaId={values.affidavitUgcOthrFileId || ""}
+                  formik={formik}
+                  disabled={clarificationId}
+                />
+              </Box>
+            </ClarifiableField>
           </Grid>
 
           <Grid size={12}>
             <Typography variant="h6">4.2 GST Number (if applicable)</Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <TextField
-              autoComplete="off"
-              fullWidth
-              placeholder="Enter GST number"
-              name="gstNumber"
-              value={values.gstNumber}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.gstNumber && Boolean(errors.gstNumber)}
-              helperText={touched.gstNumber && errors.gstNumber}
-              size="medium"
-              sx={textField}
-            />
+            <ClarifiableField
+              fieldName="gstNumber"
+              fieldLabel="GST number"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <TextField
+                autoComplete="off"
+                fullWidth
+                placeholder="Enter GST number"
+                name="gstNumber"
+                value={values.gstNumber}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.gstNumber && Boolean(errors.gstNumber)}
+                helperText={touched.gstNumber && errors.gstNumber}
+                size="medium"
+                sx={textField}
+                disabled={clarificationId}
+              />
+            </ClarifiableField>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Box display={"flex"} justifyContent={"center"}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={payload === null ? true : false}
+              >
+                {" "}
+                Save
+              </Button>
+            </Box>
           </Grid>
         </Grid>
+        <ClarificationDialog
+          open={clarificationDialog.open}
+          fieldLabel={clarificationDialog.label}
+          value={clarificationDialog.message}
+          onChange={(msg) =>
+            setClarificationDialog((prev) => ({ ...prev, message: msg }))
+          }
+          onClose={closeClarificationDialog}
+          onSubmit={saveClarificationMessage}
+        />
       </Container>
     </Box>
   );

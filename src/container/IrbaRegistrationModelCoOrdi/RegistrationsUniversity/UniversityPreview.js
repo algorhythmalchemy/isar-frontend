@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,12 +11,23 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import {
+  createClarification,
+  getAllClarification,
+  getClarificationStepAll,
+  getInstituteDetails,
+  PreviewFile,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
 import { useAuth } from "@/context/AuthContext";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { setClarificationData } from "@/store/irbaClarificationSlice";
+import ClarificationTable from "../ClarificationTable";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -93,83 +104,236 @@ const formatDisplayValue = (value, fieldType) => {
   return String(value);
 };
 
-const UniversityPreview = ({
-  steps,
-  previewData,
-  useGeneralDetailsLabel,
-  setPreviewData,
-  open,
-  onClose,
-  onEdit,
-}) => {
+const steps = [
+  "Basic Eligibility",
+  "General Details",
+  "Academic Details",
+  "Declaration & Payment",
+];
+
+const UniversityPreview = ({ useGeneralDetailsLabel }) => {
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
+  const { userInfo } = useAuth();
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
+  const [editIndex, setEditIndex] = useState(null);
+  const [previewData, setPreviewData] = useState(null);
 
-  // useEffect(() => {
-  //   if (!userRegId) {
-  //     setLoading(false);
-  //     setError("User Registration ID not found.");
-  //     return;
-  //   }
+  const [basicEligibilityData, setBasicEligibilityData] = useState(null);
+  const [generalDetailsData, setGeneralDetailsData] = useState(null);
+  const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
+  const [declarationData, setDeclarationData] = useState(null);
+  const [clarificationHistData, setClarificationHistData] = useState(null);
 
-  //   // AbortController is a best practice for cleanup to avoid memory leaks
-  //   const controller = new AbortController();
+  const loader = useSelector((state) => state?.ui?.loader);
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
 
-  //   // Reset state and start loading for a new fetch
-  //   setLoading(true);
-  //   setError(null);
-  //   setPreviewData(null);
+  const handleCreateClarification = () => {
+    if (institutionData && clarificationId === null) {
+      dispatch(setLoader(true));
 
-  //   getInstituteDetails(userRegId, { signal: controller.signal })
-  //     .then((data) => {
-  //       if (data) {
-  //         setPreviewData(data);
-  //       } else {
-  //         setError("No details found for this institute.");
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       if (err.name !== "CanceledError") {
-  //         console.error("Error fetching institute details:", err);
-  //         setError(
-  //           "Failed to fetch institute details. Please try again later."
-  //         );
-  //       }
-  //     })
-  //     .finally(() => {
-  //       if (!controller.signal.aborted) {
-  //         setLoading(false);
-  //       }
-  //     });
+      createClarification(
+        institutionData?.instituteId,
+        institutionData?.instituteType
+      )
+        .then((res) => {
+          if (res?.data) {
+            dispatch(setClarificationData(res?.data));
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+          if (err?.response?.data?.description) {
+            notify({
+              message: ` ${err?.response?.data?.description}`,
+              variant: "info",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+          }
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  };
 
-  //   return () => {
-  //     controller.abort();
-  //   };
-  // }, [userRegId]);
+  const hanndleClarification = (event, step) => {
+    handleEditClick(event, step);
+    /* switch (step) {
+      case 0:
+        setBasicEligibilityUniId(clarificationId);
+        break;
+      case 1:
+        setGeneralDetailsUniId(clarificationId);
+        break;
+      case 2:
+        setAcadamicDetailsUniId(clarificationId);
+        break;
+      case 3:
+        setDeclarationUniId(clarificationId);
+        break;
+      default:
+        notify({ message: "Warning: Check your inputs.", variant: "warning" });
+        break;
+    } */
+  };
+
+  const handleEditClick = (event, stepIndex) => {
+    event.stopPropagation();
+
+    if (editIndex !== stepIndex) {
+      setExpandedIndex(stepIndex);
+    }
+    setEditIndex((prev) => (prev === stepIndex ? null : stepIndex));
+  };
+
+  const handlePreClarificationAll = (id) => {
+    dispatch(setLoader(true));
+    getClarificationStepAll(id)
+      .then((res) => {
+        if (res) {
+          console.log("getClarificationStep1", res);
+
+          setBasicEligibilityData(res?.data?.basicEligibility);
+          setDeclarationData(res?.data?.declarationAndPayment);
+          setAcadamicDetailsData(res?.data?.academicInformation);
+          setGeneralDetailsData(res?.data?.generalInformation);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  };
+
+  const handleClarify = (row) => {
+    console.log("Clarify", row);
+    const clarificationId = row?.id;
+    handlePreClarificationAll(clarificationId);
+    dispatch(setClarificationData({ clarificationId }));
+  };
+
+  const handleView = (row) => {
+    const clarificationId = row?.id;
+    handlePreClarificationAll(clarificationId);
+    dispatch(setClarificationData({ clarificationId }));
+  };
+
+  const handleReopen = (row) => {
+    console.log("Reopen", row);
+  };
+
+  const getInitData = () => {
+    getAllClarification(institutionData?.instituteId)
+      .then((res) => {
+        if (res) {
+          setClarificationHistData(res);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            err ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  };
+
+  useEffect(() => {
+    if (institutionData?.instituteId) {
+      dispatch(setLoader(true));
+      getInitData();
+      getInstituteDetails(institutionData?.instituteId)
+        .then((res) => {
+          if (res) {
+            setPreviewData(res);
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  }, [institutionData]);
+
+  if (loader) {
+    return (
+      <Box p={3}>
+        <Typography variant="h6">Loading Institute Details...</Typography>
+      </Box>
+    );
+  }
 
   if (!previewData) {
     return (
-      <Box p={3} display="flex" justifyContent="center" alignItems="center">
-        <CircularProgress />
-        <Typography variant="h6" sx={{ ml: 2 }}>
-          Loading Preview...
-        </Typography>
-      </Box>
-    );
-  }
-  if (!steps) {
-    return (
       <Box p={3}>
-        <Typography variant="h6">Preview Not Available</Typography>
-        <Typography>
-          Form data could be loaded, but step configuration is missing.
-        </Typography>
+        <Typography variant="h6">No data available</Typography>
       </Box>
     );
   }
-  const handleEditClick = (event, stepIndex) => {
-    onEdit(stepIndex);
-  };
+
+  // const handleEditClick = (event, stepIndex) => {
+  //   onEdit(stepIndex);
+  // };
 
   const generalInfoStepName = useGeneralDetailsLabel
     ? "General Details"
@@ -178,15 +342,35 @@ const UniversityPreview = ({
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibility />;
+        return (
+          <BasicEligibility
+            previewData={previewData}
+            clarificationData={basicEligibilityData}
+          />
+        );
       case "General Information":
       case "General Details":
-        return <GeneralInformation />;
+        return (
+          <GeneralInformation
+            previewData={previewData}
+            clarificationData={generalDetailsData}
+          />
+        );
       case "Academic Information":
       case "Academic Details":
-        return <AcademicInformation />;
+        return (
+          <AcademicInformation
+            previewData={previewData}
+            clarificationData={acadamicDetailsData}
+          />
+        );
       case "Declaration & Payment":
-        return <DeclarationPayment />;
+        return (
+          <DeclarationPayment
+            previewData={previewData}
+            clarificationData={declarationData}
+          />
+        );
       default:
         return null;
     }
@@ -225,6 +409,15 @@ const UniversityPreview = ({
           label="Year of Graduation (Second Latest Batch)"
           value={data?.graduationRecord?.secondLatestGraduationYear || "N/A"}
         />
+        <Box display={"flex"} justifyContent={"center"}>
+          <Button
+            onClick={(e) => {
+              hanndleClarification(e, 0);
+            }}
+          >
+            Start Clarification
+          </Button>
+        </Box>
       </>
     );
   };
@@ -383,6 +576,15 @@ const UniversityPreview = ({
             "boolean"
           )}
         />
+        <Box display={"flex"} justifyContent={"center"}>
+          <Button
+            onClick={(e) => {
+              hanndleClarification(e, 1);
+            }}
+          >
+            Start Clarification
+          </Button>
+        </Box>
       </>
     );
   };
@@ -506,6 +708,15 @@ const UniversityPreview = ({
             "file"
           )}
         />
+        <Box display={"flex"} justifyContent={"center"}>
+          <Button
+            onClick={(e) => {
+              hanndleClarification(e, 2);
+            }}
+          >
+            Start Clarification
+          </Button>
+        </Box>
       </>
     );
   };
@@ -655,13 +866,22 @@ const UniversityPreview = ({
         label="GST Number"
         value={previewData?.declarationAndPayment?.gstNumber || "N/A"}
       />
+      <Box display={"flex"} justifyContent={"center"}>
+        <Button
+          onClick={(e) => {
+            hanndleClarification(e, 3);
+          }}
+        >
+          Start Clarification
+        </Button>
+      </Box>
     </>
   );
 
   const stepRenderers = {
     "Basic Eligibility": renderBasicEligibility,
-    [generalInfoStepName]: renderGeneralInformation,
-    "Academic Information": renderAcademicInformation,
+    "General Details": renderGeneralInformation,
+    "Academic Details": renderAcademicInformation,
     "Declaration & Payment": renderDeclarationPayment,
   };
 
@@ -670,6 +890,26 @@ const UniversityPreview = ({
       <Typography variant="h4" gutterBottom component="h1">
         University Form Preview
       </Typography>
+      {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
+        <ClarificationTable
+          data={clarificationHistData?.data}
+          onClarify={handleClarify}
+          onView={handleView}
+          onReopen={handleReopen}
+          getInitData={getInitData}
+        />
+      ) : (
+        <Box display={"flex"} justifyContent={"flex-end"}>
+          <Button
+            variant="contained"
+            onClick={handleCreateClarification}
+            color="warning"
+            sx={{ textTransform: "capitalize" }}
+          >
+            Start Clarification
+          </Button>
+        </Box>
+      )}
       {steps?.map((stepName, index) => (
         <Accordion
           key={stepName}
@@ -685,8 +925,11 @@ const UniversityPreview = ({
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            {editingStepIndex === index ? (
+          {clarificationId && (
+            <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          )}
+          {/* <AccordionDetails>
+            {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
               <>
@@ -695,13 +938,12 @@ const UniversityPreview = ({
                 ) : (
                   <Typography>No content configured for {stepName}.</Typography>
                 )}
-                {stepName === generalInfoStepName &&
-                  renderAccreditationHistory()}
+                {stepName === "General Details" && renderAccreditationHistory()}
                 {stepName === "Academic Information" && renderCampuses()}
                 {stepName === "Academic Information" && renderProgrammes()}
               </>
             )}
-          </AccordionDetails>
+          </AccordionDetails> */}
         </Accordion>
       ))}
     </Box>

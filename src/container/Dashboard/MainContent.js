@@ -11,62 +11,57 @@ import RegistrationStepsView from "./RegistrationStepsView";
 import ClarificationTableView from "./ClarificationTable";
 import DashboardView from "../DashboardView";
 
-import { useInstituteDetails } from "@/context/InstituteDetailsContext";
 import CollegePreview from "../IrbaRegistrationModel/RegistrationsCollege/CollegePreview";
 import UniversityPreview from "../IrbaRegistrationModel/RegistrationsUniversity/UniversityPreview";
-// import { useAuth } from "@/context/AuthContext";
+import { setLoader } from "@/store/uiHelperSlice";
+import { getInstituteDetails } from "@/lib/axiosApiServices";
+import { useDispatch } from "react-redux";
+import { useAuth } from "@/context/AuthContext";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 // import { getInstituteDetails } from "@/lib/axiosApiServices";
 
 const MainContent = ({ activeView, clarificationData }) => {
-  const { previewData, loading, error } = useInstituteDetails();
+  const { userInfo } = useAuth();
+  console.log("userrrrrrr", userInfo?.instituteId);
 
-  // const { userInfo } = useAuth();
-  // const userRegId = userInfo?.family_name;
+  const [previewData, setPreviewData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
+  const [error, setError] = useState(false);
+  const institutionData = userInfo?.instituteId;
 
-  // const [previewData, setPreviewData] = useState(null);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
+  console.log("previewData1235468", previewData);
 
-  // useEffect(() => {
-  //   const controller = new AbortController();
-
-  //   const fetchInstituteData = async () => {
-  //     if (!userRegId) {
-  //       setLoading(false);
-  //       setError("User Registration ID not found.");
-  //       return;
-  //     }
-
-  //     setLoading(true);
-  //     setError(null);
-  //     setPreviewData(null);
-
-  //     try {
-  //       const data = await getInstituteDetails(userRegId, { signal: controller.signal });
-  //       if (data) {
-  //         setPreviewData(data);
-  //       } else {
-  //         setError("No details found for this institute.");
-  //       }
-  //     } catch (err) {
-  //       if (err.name !== 'CanceledError') {
-  //         console.error("Error fetching institute details:", err);
-  //         setError("Failed to fetch institute details. Please try again later.");
-  //       }
-  //     } finally {
-  //       if (!controller.signal.aborted) {
-  //         setLoading(false);
-  //       }
-  //     }
-  //   };
-
-  //   fetchInstituteData();
-
-  //   return () => {
-  //     controller.abort();
-  //   };
-  // }, [userRegId]);
-
+  useEffect(() => {
+    if (institutionData) {
+      dispatch(setLoader(true));
+      getInstituteDetails(institutionData)
+        .then((res) => {
+          if (res) {
+            setPreviewData(res);
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  }, [institutionData]);
   const handleEdit = (stepIndex, steps) => {
     alert(`Edit button clicked for step: ${steps[stepIndex]}`);
   };

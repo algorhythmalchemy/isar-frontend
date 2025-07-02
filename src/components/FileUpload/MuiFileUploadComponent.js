@@ -8,14 +8,11 @@ import {
   Button,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import ClearIcon from "@mui/icons-material/Clear";
 import { useTheme } from "@mui/material/styles";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { deleteUploadeFile, PreviewFile } from "@/lib/axiosApiServices";
-import SnackBarMessage from "../Snackbar/SnackBarMessage";
-import { useSnackbarContext } from "@/context/SnackBarContext";
+
 import useNotifier from "../NotifierProvider/useNotifier";
 
 const MuiFileUploadComponent = ({
@@ -46,7 +43,6 @@ const MuiFileUploadComponent = ({
     success: false,
     message: "",
   });
-  const { showSnackbar } = useSnackbarContext();
   useEffect(() => {
     if (fError) setError(fError);
   }, [fError]);
@@ -235,12 +231,12 @@ const MuiFileUploadComponent = ({
                 variant="outlined"
                 endIcon={<OpenInNewIcon />}
                 onClick={handlePreview}
-                size="small"
+                // size="small"
               >
                 View File
               </Button>
             )}
-            {mediaId && (
+            {mediaId && disabled === false && (
               <IconButton
                 size="small"
                 title="Delete Uploaded File"
@@ -334,21 +330,22 @@ const MuiFileUploadComponent = ({
                   display: { xs: "none", sm: "block" },
                 }}
               />
-
-              <IconButton
-                onClick={handleUploadClick}
-                disabled={uploading || !value}
-                aria-label="Upload file"
-                color="primary"
-                sx={{ p: "8px" }}
-                title="Upload File "
-              >
-                {uploading ? (
-                  <CircularProgress size={24} color="inherit" />
-                ) : (
-                  <CloudUploadIcon />
-                )}
-              </IconButton>
+              {disabled === false && (
+                <IconButton
+                  onClick={handleUploadClick}
+                  disabled={uploading || !value}
+                  aria-label="Upload file"
+                  color="primary"
+                  sx={{ p: "8px" }}
+                  title="Upload File "
+                >
+                  {uploading ? (
+                    <CircularProgress size={24} color="inherit" />
+                  ) : (
+                    <CloudUploadIcon />
+                  )}
+                </IconButton>
+              )}
             </Box>
           </Box>
         )}

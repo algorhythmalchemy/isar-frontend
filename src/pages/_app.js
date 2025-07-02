@@ -20,15 +20,13 @@ export default function MyApp(props) {
       <AuthProvider>
         {/* 2. Wrap the components that need the data with your new provider */}
         {/*    It MUST be inside AuthProvider because it depends on it. */}
-        <InstituteDetailsProvider>
-          <SnackbarProvider>
-            <Provider store={store}>
-              <MainLayout>
-                <Component {...pageProps} />
-              </MainLayout>
-            </Provider>
-          </SnackbarProvider>
-        </InstituteDetailsProvider>
+        <SnackbarProvider>
+          <Provider store={store}>
+            <MainLayout>
+              <Component {...pageProps} />
+            </MainLayout>
+          </Provider>
+        </SnackbarProvider>
       </AuthProvider>
     </AppCacheProvider>
   );
