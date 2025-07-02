@@ -114,10 +114,10 @@ const CollegePreview = ({ onEdit, error }) => {
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [previewData, setPreviewData] = useState(null);
-  const [basicEligibilityClaId, setBasicEligibilityClaId] = useState(null);
-  const [generalDetailsClaId, setGeneralDetailsClaId] = useState(null);
-  const [acadamicDetailsClaId, setAcadamicDetailsClaId] = useState(null);
-  const [declarationClaId, setDeclarationClaId] = useState(null);
+  const [basicEligibilityData, setBasicEligibilityData] = useState(null);
+  const [generalDetailsData, setGeneralDetailsData] = useState(null);
+  const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
+  const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
 
   const loader = useSelector((state) => state?.ui?.loader);
@@ -172,23 +172,23 @@ const CollegePreview = ({ onEdit, error }) => {
 
   const hanndleClarification = (event, step) => {
     handleEditClick(event, step);
-    switch (step) {
+    /*  switch (step) {
       case 0:
-        setBasicEligibilityClaId(clarificationId);
+        setBasicEligibilityData(clarificationId);
         break;
       case 1:
-        setGeneralDetailsClaId(clarificationId);
+        setGeneralDetailsData(clarificationId);
         break;
       case 2:
-        setAcadamicDetailsClaId(clarificationId);
+        setAcadamicDetailsData(clarificationId);
         break;
       case 3:
-        setDeclarationClaId(clarificationId);
+        setDeclarationData(clarificationId);
         break;
       default:
         notify({ message: "Warning: Check your inputs.", variant: "warning" });
         break;
-    }
+    } */
   };
 
   const handleEditClick = (event, stepIndex) => {
@@ -206,28 +206,28 @@ const CollegePreview = ({ onEdit, error }) => {
         return (
           <BasicEligibilityCollege
             previewData={previewData}
-            clarificationId={basicEligibilityClaId}
+            clarificationData={basicEligibilityData}
           />
         );
       case "General Details":
         return (
           <GeneralInformationCollege
             previewData={previewData}
-            clarificationId={generalDetailsClaId}
+            clarificationData={generalDetailsData}
           />
         );
       case "Academic Details":
         return (
           <AcademicInformationCollege
             previewData={previewData}
-            clarificationId={acadamicDetailsClaId}
+            clarificationData={acadamicDetailsData}
           />
         );
       case "Declaration & Payment":
         return (
           <DeclarationPaymentCollege
             previewData={previewData}
-            clarificationId={declarationClaId}
+            clarificationData={declarationData}
           />
         );
       default:
@@ -914,10 +914,7 @@ const CollegePreview = ({ onEdit, error }) => {
   const handleClarify = (row) => {
     console.log("Clarify", row);
     const clarificationId = row?.id;
-    setBasicEligibilityClaId(row?.id);
-    setGeneralDetailsClaId(row?.id);
-    setAcadamicDetailsClaId(row?.id);
-    setDeclarationClaId(row?.id);
+
     dispatch(setClarificationData({ clarificationId }));
   };
 

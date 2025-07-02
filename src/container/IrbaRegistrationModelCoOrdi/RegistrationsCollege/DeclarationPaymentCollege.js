@@ -15,15 +15,15 @@ import ClarificationDialog from "@/components/Clarification/ClarificationDialog"
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
+import { useSelector } from "react-redux";
 
-export default function DeclarationPaymentCollege({
-  previewData,
-  clarificationId,
-}) {
+export default function DeclarationPaymentCollege({ previewData }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
-
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const formik = useFormik({
     initialValues: {
       affidavitUgcOthr: "",

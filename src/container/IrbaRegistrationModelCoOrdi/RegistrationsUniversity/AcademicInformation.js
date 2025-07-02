@@ -45,10 +45,13 @@ import { useClarificationMapper } from "@/components/Clarification/clarification
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
 
-export default function AcademicInformation({ previewData, clarificationId }) {
+export default function AcademicInformation({ previewData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
   const [sateOp, setSateOp] = useState([]);

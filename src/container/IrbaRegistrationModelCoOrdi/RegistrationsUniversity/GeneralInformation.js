@@ -51,11 +51,14 @@ import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
 
-export default function GeneralInformation({ previewData, clarificationId }) {
+export default function GeneralInformation({ previewData }) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
   const [sateOp, setSateOp] = useState([]);

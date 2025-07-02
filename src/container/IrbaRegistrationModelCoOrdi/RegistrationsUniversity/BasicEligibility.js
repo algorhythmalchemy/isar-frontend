@@ -34,10 +34,13 @@ import { setBasicEligibility } from "../formikHelpers";
 
 /* Icon ends */
 
-export default function BasicEligibility({ previewData, clarificationId }) {
+export default function BasicEligibility({ previewData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const [openPopup, setOpenPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState("");
   const [popupTitle, setPopupTitle] = useState("Notice");

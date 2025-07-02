@@ -118,10 +118,11 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [editIndex, setEditIndex] = useState(null);
   const [previewData, setPreviewData] = useState(null);
-  const [basicEligibilityUniId, setBasicEligibilityUniId] = useState(null);
-  const [generalDetailsUniId, setGeneralDetailsUniId] = useState(null);
-  const [acadamicDetailsUniId, setAcadamicDetailsUniId] = useState(null);
-  const [declarationUniId, setDeclarationUniId] = useState(null);
+
+  const [basicEligibilityData, setBasicEligibilityData] = useState(null);
+  const [generalDetailsData, setGeneralDetailsData] = useState(null);
+  const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
+  const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
 
   const loader = useSelector((state) => state?.ui?.loader);
@@ -178,7 +179,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
 
   const hanndleClarification = (event, step) => {
     handleEditClick(event, step);
-    switch (step) {
+    /* switch (step) {
       case 0:
         setBasicEligibilityUniId(clarificationId);
         break;
@@ -194,7 +195,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
       default:
         notify({ message: "Warning: Check your inputs.", variant: "warning" });
         break;
-    }
+    } */
   };
 
   const handleEditClick = (event, stepIndex) => {
@@ -209,11 +210,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   const handleClarify = (row) => {
     console.log("Clarify", row);
     const clarificationId = row?.id;
-
-    setBasicEligibilityUniId(row?.id);
-    setGeneralDetailsUniId(row?.id);
-    setAcadamicDetailsUniId(row?.id);
-    setDeclarationUniId(row?.id);
 
     dispatch(setClarificationData({ clarificationId }));
   };
@@ -314,7 +310,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
         return (
           <BasicEligibility
             previewData={previewData}
-            clarificationId={basicEligibilityUniId}
+            clarificationData={basicEligibilityData}
           />
         );
       case "General Information":
@@ -322,7 +318,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
         return (
           <GeneralInformation
             previewData={previewData}
-            clarificationId={generalDetailsUniId}
+            clarificationData={generalDetailsData}
           />
         );
       case "Academic Information":
@@ -330,14 +326,14 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
         return (
           <AcademicInformation
             previewData={previewData}
-            clarificationId={acadamicDetailsUniId}
+            clarificationData={acadamicDetailsData}
           />
         );
       case "Declaration & Payment":
         return (
           <DeclarationPayment
             previewData={previewData}
-            clarificationId={declarationUniId}
+            clarificationData={declarationData}
           />
         );
       default:

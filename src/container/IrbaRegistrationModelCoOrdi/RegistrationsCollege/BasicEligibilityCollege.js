@@ -30,17 +30,23 @@ import { setBasicEligibility } from "../formikHelpers";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
-import { clarificationStep1 } from "@/lib/axiosApiServices";
+import {
+  clarificationStep1,
+  getClarificationStep1,
+} from "@/lib/axiosApiServices";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
-export default function BasicEligibilityCollege({
-  previewData,
-  clarificationId,
-}) {
+export default function BasicEligibilityCollege({ previewData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const [openPopup, setOpenPopup] = useState(false);
   const [payload, setPayload] = useState(null);
   const [popupMessage, setPopupMessage] = useState("");
@@ -138,12 +144,14 @@ export default function BasicEligibilityCollege({
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
+
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
     (count, field) =>
       count + (values[field] !== null && values[field] !== "" ? 1 : 0),
     0
   );
+
   const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
   const minStartYear1 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
@@ -177,15 +185,6 @@ export default function BasicEligibilityCollege({
       showMobileConflictPopup(); // Show popup only if 'no' is selected
     }
   };
-  useEffect(() => {
-    if (!formik.values.bostugrad) {
-      formik.setFieldValue("bostugrad", "yes");
-    }
-    if (previewData) {
-      if (previewData?.basicEligibility)
-        setBasicEligibility(formik, previewData.basicEligibility);
-    }
-  }, [previewData]);
 
   const handleSubmit = async () => {
     // 4. Submit API
@@ -273,6 +272,22 @@ export default function BasicEligibilityCollege({
       };
     }
   };
+
+  useEffect(() => {
+    if (!formik.values.bostugrad) {
+      formik.setFieldValue("bostugrad", "yes");
+    }
+    if (previewData) {
+      if (previewData?.basicEligibility)
+        setBasicEligibility(formik, previewData.basicEligibility);
+    }
+  }, [previewData]);
+
+  // useEffect(() => {
+  //   if (clarificationId) {
+  //     handlePreClarification();
+  //   }
+  // }, []);
 
   return (
     <Box>

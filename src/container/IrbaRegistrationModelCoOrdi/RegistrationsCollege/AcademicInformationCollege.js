@@ -39,7 +39,7 @@ import {
 // import { useFormik } from "formik";
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
@@ -47,13 +47,11 @@ import ClarificationDialog from "@/components/Clarification/ClarificationDialog"
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
 
-export default function AcademicInformationCollege({
-  previewData,
-  clarificationId,
-}) {
-  // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
-  //   formik;
+export default function AcademicInformationCollege({ previewData }) {
   const { authenticated, userInfo } = useAuth();
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
