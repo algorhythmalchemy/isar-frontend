@@ -41,11 +41,17 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
 
-export default function AcademicInformation({ previewData }) {
+export default function AcademicInformation({
+  previewData,
+  clarificationData,
+}) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
@@ -580,9 +586,7 @@ export default function AcademicInformation({ previewData }) {
 
   useEffect(() => {
     getSateOptions();
-  }, []);
 
-  useEffect(() => {
     setDropdownLoading(true);
 
     fetchDropdowns()
@@ -657,6 +661,16 @@ export default function AcademicInformation({ previewData }) {
       handlePreData();
     }
   }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
 
   // file releted functions
 

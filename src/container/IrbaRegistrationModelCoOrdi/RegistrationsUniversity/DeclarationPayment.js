@@ -13,11 +13,14 @@ import ClarificationDialog from "@/components/Clarification/ClarificationDialog"
 import { clarificationStep4 } from "@/lib/axiosApiServices";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { fallbackSchema } from "./validationSchemas";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
 import { useSelector } from "react-redux";
 
-export default function DeclarationPayment({ previewData }) {
+export default function DeclarationPayment({ previewData, clarificationData }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
   const clarificationId = useSelector(
@@ -213,6 +216,16 @@ export default function DeclarationPayment({ previewData }) {
       );
     }
   }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
 
   return (
     <Box>

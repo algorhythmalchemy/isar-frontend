@@ -28,13 +28,16 @@ import PopupDialog from "@/container/Auth/PoppupDialog";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import { clarificationStep1 } from "@/lib/axiosApiServices";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { setBasicEligibility } from "../formikHelpers";
 
 /* Icon ends */
 
-export default function BasicEligibility({ previewData }) {
+export default function BasicEligibility({ previewData, clarificationData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
@@ -142,6 +145,7 @@ export default function BasicEligibility({ previewData }) {
     setFieldValue,
     setFieldTouched,
   } = formik;
+
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
@@ -194,6 +198,16 @@ export default function BasicEligibility({ previewData }) {
         setBasicEligibility(formik, previewData.basicEligibility);
     }
   }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
 
   // file releted functions
 

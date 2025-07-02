@@ -14,6 +14,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import {
   createClarification,
   getAllClarification,
+  getClarificationStepAll,
   getInstituteDetails,
   PreviewFile,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
@@ -207,15 +208,49 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
     setEditIndex((prev) => (prev === stepIndex ? null : stepIndex));
   };
 
+  const handlePreClarificationAll = (id) => {
+    dispatch(setLoader(true));
+    getClarificationStepAll(id)
+      .then((res) => {
+        if (res) {
+          console.log("getClarificationStep1", res);
+
+          setBasicEligibilityData(res?.data?.basicEligibility);
+          setDeclarationData(res?.data?.declarationAndPayment);
+          setAcadamicDetailsData(res?.data?.academicInformation);
+          setGeneralDetailsData(res?.data?.generalInformation);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  };
+
   const handleClarify = (row) => {
     console.log("Clarify", row);
     const clarificationId = row?.id;
-
+    handlePreClarificationAll(clarificationId);
     dispatch(setClarificationData({ clarificationId }));
   };
 
   const handleView = (row) => {
-    console.log("View", row);
+    const clarificationId = row?.id;
+    handlePreClarificationAll(clarificationId);
+    dispatch(setClarificationData({ clarificationId }));
   };
 
   const handleReopen = (row) => {

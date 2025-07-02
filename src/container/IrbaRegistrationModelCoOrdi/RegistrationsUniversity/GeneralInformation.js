@@ -40,7 +40,10 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import {
   handleGeneralInfo,
@@ -51,7 +54,7 @@ import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
 
-export default function GeneralInformation({ previewData }) {
+export default function GeneralInformation({ previewData, clarificationData }) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const { notify } = useNotifier();
@@ -590,6 +593,17 @@ export default function GeneralInformation({ previewData }) {
       handlePreData();
     }
   }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
+
   return (
     <Box>
       <FeildShower

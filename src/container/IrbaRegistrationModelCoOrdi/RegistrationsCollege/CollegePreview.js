@@ -13,7 +13,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import {
   createClarification,
   getAllClarification,
-  getClarificationStep1,
+  getClarificationStepAll,
   getInstituteDetails,
   PreviewFile,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
@@ -912,14 +912,17 @@ const CollegePreview = ({ onEdit, error }) => {
     </>
   );
 
-  const handlePreClarificationStep1 = (id) => {
+  const handlePreClarificationAll = (id) => {
     dispatch(setLoader(true));
-    getClarificationStep1(id)
+    getClarificationStepAll(id)
       .then((res) => {
         if (res) {
           console.log("getClarificationStep1", res);
 
-          setBasicEligibilityData(res?.data);
+          setBasicEligibilityData(res?.data?.basicEligibility);
+          setDeclarationData(res?.data?.declarationAndPayment);
+          setAcadamicDetailsData(res?.data?.academicInformation);
+          setGeneralDetailsData(res?.data?.generalInformation);
         }
       })
       .catch((err) => {
@@ -944,12 +947,14 @@ const CollegePreview = ({ onEdit, error }) => {
   const handleClarify = (row) => {
     console.log("Clarify", row);
     const clarificationId = row?.id;
-    handlePreClarificationStep1(clarificationId);
+    handlePreClarificationAll(clarificationId);
     dispatch(setClarificationData({ clarificationId }));
   };
 
   const handleView = (row) => {
-    console.log("View", row);
+    const clarificationId = row?.id;
+    handlePreClarificationAll(clarificationId);
+    dispatch(setClarificationData({ clarificationId }));
   };
 
   const handleReopen = (row) => {

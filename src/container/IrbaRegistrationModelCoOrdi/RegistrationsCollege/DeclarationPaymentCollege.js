@@ -13,11 +13,17 @@ import { fallbackSchema } from "./validationSchemas";
 import { clarificationStep4 } from "@/lib/axiosApiServices";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
 import { useSelector } from "react-redux";
 
-export default function DeclarationPaymentCollege({ previewData }) {
+export default function DeclarationPaymentCollege({
+  previewData,
+  clarificationData,
+}) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
@@ -219,6 +225,16 @@ export default function DeclarationPaymentCollege({ previewData }) {
       );
     }
   }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
 
   return (
     <Box>

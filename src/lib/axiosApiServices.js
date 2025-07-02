@@ -320,6 +320,13 @@ export const clarificationStep3University = async (
   return res && res.data ? res.data : null;
 };
 
+export const getClarificationStepAll = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-all-steps?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
 export const getClarificationStep1 = async (clarificationId) => {
   const token = getAuthToken();
   const path = `clarification/get-step-1?clarificationId=${clarificationId}`;
