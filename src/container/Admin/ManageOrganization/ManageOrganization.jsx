@@ -942,7 +942,7 @@ const OrganisationManagement = () => {
   );
 };
 
-const OrganisationManagementWithProvider = () => (
+const ManageOrganization = () => (
   <SnackbarProvider
     maxSnack={3}
     anchorOrigin={{
@@ -955,4 +955,4 @@ const OrganisationManagementWithProvider = () => (
   </SnackbarProvider>
 );
 
-export default OrganisationManagementWithProvider;
+export default ManageOrganization;
