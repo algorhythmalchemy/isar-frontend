@@ -852,10 +852,9 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 <Grid item xs={12}>
-                  <Alert severity="info" sx={{ mb: 2 }}>
-                    Note: Role updates may require separate API call as per
-                    current API specification.
-                  </Alert>
+                  {/* <Alert severity="info" sx={{ mb: 2 }}>
+                    Note: Role updates may require separate API call as per current API specification.
+                  </Alert> */}
                   <FormControl fullWidth error={!!errors.roles} disabled>
                     <InputLabel>Roles (View Only)</InputLabel>
                     <Select

@@ -463,8 +463,7 @@ const AddAndViewRoles = () => {
           <DialogContent>
             <DialogContentText id="delete-dialog-description">
               Are you sure you want to delete the role "{roleToDelete?.roleName}
-              "? This action cannot be undone and may affect users assigned to
-              this role.
+              "? This action cannot be undone.
             </DialogContentText>
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2 }}>
