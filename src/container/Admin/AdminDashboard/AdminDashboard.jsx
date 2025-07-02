@@ -176,7 +176,6 @@ const AdminDashboard = () => {
     const data = [
       { name: "College", value: 8500 },
       { name: "University", value: 1500 },
-      { name: "Others", value: 500 },
     ];
 
     return (
@@ -526,21 +525,20 @@ const AdminDashboard = () => {
           }}
         >
           {/* Registration Overview */}
-
           <Grid
             item
             xs={12}
-            sm={6}
             md={4}
             sx={{
               display: "flex",
               flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
             }}
           >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "280px",
+                minHeight: "250px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -573,7 +571,7 @@ const AdminDashboard = () => {
                   >
                     Registration Overview
                   </Typography>
-                  <Chip
+                  {/* <Chip
                     label="Live Data"
                     color="primary"
                     size={isSmallScreen ? "small" : "medium"}
@@ -587,7 +585,7 @@ const AdminDashboard = () => {
                       color: theme.palette.primary.contrastText,
                       fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
                     }}
-                  />
+                  /> */}
                 </Box>
 
                 <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 1 }}>
@@ -634,6 +632,84 @@ const AdminDashboard = () => {
             </Card>
           </Grid>
 
+          {/* Institution Distribution */}
+          <Grid
+            item
+            xs={12}
+            md={4}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
+            }}
+          >
+            <Card
+              sx={{
+                height: "100%",
+                minHeight: "250px",
+                boxShadow: theme.shadows[1],
+                borderRadius: "12px",
+                transition: "box-shadow 0.3s ease",
+                "&:hover": { boxShadow: theme.shadows[3] },
+              }}
+            >
+              <CardContent
+                sx={{
+                  p: isSmallScreen ? 2 : 3,
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  component="h2"
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: isSmallScreen ? "1rem" : "1.25rem",
+                    mb: isSmallScreen ? 1 : 2,
+                  }}
+                >
+                  Institution Distribution
+                </Typography>
+                {/* <Box
+                  sx={{
+                    flex: 1,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                > */}
+                {renderPieChart()}
+                {/* </Box> */}
+                <Box
+                  sx={{
+                    mt: 1,
+                    display: "flex",
+                    justifyContent: "center",
+                    flexWrap: "wrap",
+                    gap: 1,
+                  }}
+                >
+                  {["College", "University"].map((label, index) => (
+                    <Chip
+                      key={label}
+                      label={label}
+                      size="small"
+                      sx={{
+                        backgroundColor: COLORS[index % COLORS.length],
+                        color: theme.palette.getContrastText(
+                          COLORS[index % COLORS.length]
+                        ),
+                        fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
+                      }}
+                    />
+                  ))}
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
           {/* Recent Activities */}
           <Grid
             item
@@ -648,7 +724,7 @@ const AdminDashboard = () => {
             <Card
               sx={{
                 height: "100%",
-                minHeight: "280px",
+                minHeight: "250px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -795,84 +871,6 @@ const AdminDashboard = () => {
                         }}
                       />
                     </Box>
-                  ))}
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          {/* Institution Distribution */}
-          <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
-            }}
-          >
-            <Card
-              sx={{
-                height: "100%",
-                minHeight: "280px",
-                boxShadow: theme.shadows[1],
-                borderRadius: "12px",
-                transition: "box-shadow 0.3s ease",
-                "&:hover": { boxShadow: theme.shadows[3] },
-              }}
-            >
-              <CardContent
-                sx={{
-                  p: isSmallScreen ? 2 : 3,
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  component="h2"
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: isSmallScreen ? "1rem" : "1.25rem",
-                    mb: isSmallScreen ? 1 : 2,
-                  }}
-                >
-                  Institution Distribution
-                </Typography>
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  {renderPieChart()}
-                </Box>
-                <Box
-                  sx={{
-                    mt: 1,
-                    display: "flex",
-                    justifyContent: "center",
-                    flexWrap: "wrap",
-                    gap: 1,
-                  }}
-                >
-                  {["College", "University", "Others"].map((label, index) => (
-                    <Chip
-                      key={label}
-                      label={label}
-                      size="small"
-                      sx={{
-                        backgroundColor: COLORS[index % COLORS.length],
-                        color: theme.palette.getContrastText(
-                          COLORS[index % COLORS.length]
-                        ),
-                        fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
-                      }}
-                    />
                   ))}
                 </Box>
               </CardContent>
