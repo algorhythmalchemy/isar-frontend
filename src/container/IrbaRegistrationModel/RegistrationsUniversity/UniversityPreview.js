@@ -688,7 +688,8 @@ const UniversityPreview = ({
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
+          <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          {/* <AccordionDetails>
             {editingStepIndex === index ? (
               renderEditComponent(stepName)
             ) : (
@@ -704,7 +705,7 @@ const UniversityPreview = ({
                 {stepName === "Academic Information" && renderProgrammes()}
               </>
             )}
-          </AccordionDetails>
+          </AccordionDetails> */}
         </Accordion>
       ))}
     </Box>

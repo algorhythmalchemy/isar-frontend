@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import { textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
+import { fallbackSchema } from "./validationSchemas";
 
 export default function DeclarationPayment() {
   const theme = useTheme();

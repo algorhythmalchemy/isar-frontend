@@ -17,7 +17,7 @@ import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../TextFieldStyle";
 import AddIcon from "@mui/icons-material/Add";
-import { maxDate, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import MonthYearPicker from "./MonthYearPicker";

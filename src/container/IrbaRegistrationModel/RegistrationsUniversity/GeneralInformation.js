@@ -19,6 +19,7 @@ import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
 import FeildShower from "../FeildShower";
 import {
+  fetchAllStates,
   fetchDistrictByStateId,
   getDisciplineUniversity,
   getEstablishUniFetchAll,
@@ -31,7 +32,7 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
-import { maxDate, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";

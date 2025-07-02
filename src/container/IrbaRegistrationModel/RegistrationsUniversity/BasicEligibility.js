@@ -13,7 +13,7 @@ import TextField from "@mui/material/TextField";
 // icon
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import DownloadIcon from "@mui/icons-material/Download";
-import { maxDate, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import FormControl from "@mui/material/FormControl";
 import RadioGroup from "@mui/material/RadioGroup";
