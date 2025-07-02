@@ -255,55 +255,30 @@ const AdminDashboard = () => {
       </ResponsiveContainer>
     );
   };
+
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
 
   return (
     <Box
       sx={{
-        p: isSmallScreen ? 2 : 4, // Increased padding
-        width: "100%", // Changed from maxWidth to width
+        p: isSmallScreen ? 2 : 4,
+        width: "100%",
         overflowX: "hidden",
         height: "100vh",
         display: "flex",
         flexDirection: "column",
       }}
     >
-      {/* Header Section */}
-      {/* <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          mb: isSmallScreen ? 2 : 3,
-          maxWidth: 1800, // Increased maxWidth
-          mx: "auto", // Center the content
-          width: "100%", // Full width
-          px: isSmallScreen ? 2 : 4, // Added horizontal padding
-        }}
-      >
-        <Typography
-          variant={isSmallScreen ? "h5" : "h4"}
-          component="h1"
-          sx={{
-            fontWeight: 700,
-            letterSpacing: "-0.5px",
-            color: theme.palette.text.primary,
-          }}
-        >
-          Admin Dashboard
-        </Typography>
-      </Box> */}
-
       {/* Main Content Area */}
       <Box
         sx={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          maxWidth: 1800, // Increased maxWidth
-          mx: "auto", // Center the content
-          width: "100%", // Full width
-          px: isSmallScreen ? 2 : 4, // Added horizontal padding
+          maxWidth: 1800,
+          mx: "auto",
+          width: "100%",
+          px: isSmallScreen ? 2 : 4,
         }}
       >
         {/* Top Row - Stats Cards */}
@@ -312,7 +287,7 @@ const AdminDashboard = () => {
           spacing={isSmallScreen ? 2 : 3}
           sx={{
             mb: isSmallScreen ? 2 : 3,
-            width: "100%", // Ensure full width
+            width: "100%",
           }}
         >
           {dashboardData.cards.map((card, index) => (
@@ -324,7 +299,7 @@ const AdminDashboard = () => {
               sx={{
                 display: "flex",
                 flexDirection: "column",
-                minWidth: isSmallScreen ? "100%" : "48%", // Increased width control
+                minWidth: isSmallScreen ? "100%" : "48%",
               }}
             >
               <Card
@@ -521,7 +496,7 @@ const AdminDashboard = () => {
           spacing={isSmallScreen ? 2 : 3}
           sx={{
             flex: 1,
-            width: "100%", // Ensure full width
+            width: "100%",
           }}
         >
           {/* Registration Overview */}
@@ -532,7 +507,7 @@ const AdminDashboard = () => {
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
+              minWidth: isSmallScreen ? "100%" : "32%",
             }}
           >
             <Card
@@ -571,21 +546,6 @@ const AdminDashboard = () => {
                   >
                     Registration Overview
                   </Typography>
-                  {/* <Chip
-                    label="Live Data"
-                    color="primary"
-                    size={isSmallScreen ? "small" : "medium"}
-                    icon={
-                      <EventIcon
-                        fontSize={isSmallScreen ? "small" : "medium"}
-                      />
-                    }
-                    sx={{
-                      backgroundColor: theme.palette.primary.light,
-                      color: theme.palette.primary.contrastText,
-                      fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
-                    }}
-                  /> */}
                 </Box>
 
                 <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 1 }}>
@@ -640,7 +600,7 @@ const AdminDashboard = () => {
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
+              minWidth: isSmallScreen ? "100%" : "32%",
             }}
           >
             <Card
@@ -672,16 +632,7 @@ const AdminDashboard = () => {
                 >
                   Institution Distribution
                 </Typography>
-                {/* <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                > */}
                 {renderPieChart()}
-                {/* </Box> */}
                 <Box
                   sx={{
                     mt: 1,
@@ -718,7 +669,7 @@ const AdminDashboard = () => {
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%", // Increased width control
+              minWidth: isSmallScreen ? "100%" : "32%",
             }}
           >
             <Card
