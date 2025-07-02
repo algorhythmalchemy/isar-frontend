@@ -64,10 +64,12 @@ import {
 // Validation Schema
 const userValidationSchema = Yup.object({
   firstName: Yup.string()
+    .matches(/^[A-Za-z]+$/, "First name must contain only letters")
     .min(2, "First name must be at least 2 characters")
     .max(50, "First name must not exceed 50 characters")
     .required("First name is required"),
   lastName: Yup.string()
+    .matches(/^[A-Za-z]+$/, "Last name must contain only letters")
     .min(2, "Last name must be at least 2 characters")
     .max(50, "Last name must not exceed 50 characters")
     .required("Last name is required"),
@@ -740,7 +742,11 @@ const ManageUser = () => {
                   name="firstName"
                   label="First Name"
                   value={formik.values.firstName}
-                  onChange={formik.handleChange}
+                  onChange={(e) => {
+                    // Only allow alphabetic characters
+                    const value = e.target.value.replace(/[^A-Za-z]/g, "");
+                    formik.setFieldValue("firstName", value);
+                  }}
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.firstName && Boolean(formik.errors.firstName)
@@ -749,6 +755,10 @@ const ManageUser = () => {
                     formik.touched.firstName && formik.errors.firstName
                   }
                   variant="outlined"
+                  inputProps={{
+                    pattern: "[A-Za-z]+", // HTML5 pattern validation
+                    title: "Only letters are allowed", // Error message for pattern
+                  }}
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -757,13 +767,21 @@ const ManageUser = () => {
                   name="lastName"
                   label="Last Name"
                   value={formik.values.lastName}
-                  onChange={formik.handleChange}
+                  onChange={(e) => {
+                    // Only allow alphabetic characters
+                    const value = e.target.value.replace(/[^A-Za-z]/g, "");
+                    formik.setFieldValue("lastName", value);
+                  }}
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.lastName && Boolean(formik.errors.lastName)
                   }
                   helperText={formik.touched.lastName && formik.errors.lastName}
                   variant="outlined"
+                  inputProps={{
+                    pattern: "[A-Za-z]+",
+                    title: "Only letters are allowed",
+                  }}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -778,6 +796,7 @@ const ManageUser = () => {
                   error={formik.touched.email && Boolean(formik.errors.email)}
                   helperText={formik.touched.email && formik.errors.email}
                   variant="outlined"
+                  disabled={editMode} // Disable in edit mode
                 />
               </Grid>
               <Grid item xs={12}>
@@ -786,11 +805,22 @@ const ManageUser = () => {
                   name="mobile"
                   label="Mobile Number"
                   value={formik.values.mobile}
-                  onChange={formik.handleChange}
+                  onChange={(e) => {
+                    // Only allow numbers and limit to 10 digits
+                    const value = e.target.value
+                      .replace(/\D/g, "")
+                      .slice(0, 10);
+                    formik.setFieldValue("mobile", value);
+                  }}
                   onBlur={formik.handleBlur}
                   error={formik.touched.mobile && Boolean(formik.errors.mobile)}
                   helperText={formik.touched.mobile && formik.errors.mobile}
                   variant="outlined"
+                  inputProps={{
+                    maxLength: 10, // HTML5 max length
+                    pattern: "\\d{10}", // HTML5 pattern for exactly 10 digits
+                    title: "Please enter exactly 10 digits", // Error message for pattern
+                  }}
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
