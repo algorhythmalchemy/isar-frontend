@@ -13,6 +13,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import {
   createClarification,
   getAllClarification,
+  getClarificationStep1,
   getInstituteDetails,
   PreviewFile,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
@@ -911,10 +912,39 @@ const CollegePreview = ({ onEdit, error }) => {
     </>
   );
 
+  const handlePreClarificationStep1 = (id) => {
+    dispatch(setLoader(true));
+    getClarificationStep1(id)
+      .then((res) => {
+        if (res) {
+          console.log("getClarificationStep1", res);
+
+          setBasicEligibilityData(res?.data);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  };
+
   const handleClarify = (row) => {
     console.log("Clarify", row);
     const clarificationId = row?.id;
-
+    handlePreClarificationStep1(clarificationId);
     dispatch(setClarificationData({ clarificationId }));
   };
 

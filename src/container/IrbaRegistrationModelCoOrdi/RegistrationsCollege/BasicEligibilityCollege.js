@@ -29,17 +29,20 @@ import PopupDialog from "@/container/Auth/PoppupDialog";
 import { setBasicEligibility } from "../formikHelpers";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
 import {
-  clarificationStep1,
-  getClarificationStep1,
-} from "@/lib/axiosApiServices";
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
+import { clarificationStep1 } from "@/lib/axiosApiServices";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
-export default function BasicEligibilityCollege({ previewData }) {
+export default function BasicEligibilityCollege({
+  previewData,
+  clarificationData,
+}) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
@@ -222,7 +225,6 @@ export default function BasicEligibilityCollege({ previewData }) {
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -237,7 +239,6 @@ export default function BasicEligibilityCollege({ previewData }) {
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
     // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -283,11 +284,15 @@ export default function BasicEligibilityCollege({ previewData }) {
     }
   }, [previewData]);
 
-  // useEffect(() => {
-  //   if (clarificationId) {
-  //     handlePreClarification();
-  //   }
-  // }, []);
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(`clarificationData`, newClarificationData);
+    }
+  }, [clarificationData]);
 
   return (
     <Box>
@@ -482,7 +487,6 @@ export default function BasicEligibilityCollege({ previewData }) {
                     label="Academic Year1"
                     value={values?.startYear1}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear1", val);
                     }}
                     minYear={minStartYear1}
@@ -511,7 +515,6 @@ export default function BasicEligibilityCollege({ previewData }) {
                     label="Academic Year2"
                     value={values?.startYear2}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear2", val);
                     }}
                     minYear={minStartYear2}
