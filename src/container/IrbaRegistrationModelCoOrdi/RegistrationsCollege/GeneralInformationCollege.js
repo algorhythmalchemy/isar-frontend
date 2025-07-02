@@ -48,15 +48,21 @@ import { fallbackSchema } from "./validationSchemas";
 import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapper,
+} from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import Button from "@mui/material/Button";
 
 export default function GeneralInformationCollege({
   previewData,
-  clarificationId,
+  clarificationData,
 }) {
   const { authenticated, userInfo } = useAuth();
+  const clarificationId = useSelector(
+    (state) => state.irbaClarification.clarificationData.clarificationId
+  );
   const theme = useTheme();
   const [districtOp, setDistrictOp] = useState([]);
   const [sateOp, setSateOp] = useState([]);
@@ -120,11 +126,16 @@ export default function GeneralInformationCollege({
     iqacEmail: "qualityAssuranceDetails.officialEmailId",
     iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
 
-    natureByManagement: "graduationRecord.latestGraduationYear", //object
-    genderSpecific: "graduationRecord.secondLatestGraduationYear", //nf
-    natureOfFunding: "graduationRecord.secondLatestGraduationYear", //nf
+    natureByManagement: "classification.natureByManagement.ownership",
+    natureOfFunding: "classification.natureByManagement.privateCategory",
+    genderSpecific: "classification.genderClassification",
+
+    // natureByManagement: "graduationRecord.latestGraduationYear", //object
+    // genderSpecific: "graduationRecord.secondLatestGraduationYear", //nf
+    // natureOfFunding: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatus: "minorityStatus.minorityCertificateDocument",
-    minorityStatusYes: "graduationRecord.secondLatestGraduationYear", //nf
+    minorityStatusYes: "minorityStatus.minorityCertificateDocument",
+    // minorityStatusYes: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
     minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatusFileUrl: "graduationRecord.latestGraduationYear", //nf
@@ -136,8 +147,9 @@ export default function GeneralInformationCollege({
     femaleStudents: "studentEnrollment.female",
     transgenderStudents: "studentEnrollment.transgender",
     totalStudents: "studentEnrollment.total",
-    previouslyAccredited: "previousAccreditation.accreditationRecords", //array
-    previouslyAccreditedYes: "previousAccreditation.accreditationRecords", //array
+    previouslyAccredited: "previousAccreditation.isPreviouslyAccredited",
+    // previouslyAccredited: "previousAccreditation.accreditationRecords", //array
+    // previouslyAccreditedYes: "previousAccreditation.accreditationRecords", //array
   };
 
   const closeClarificationDialog = () =>
@@ -153,11 +165,11 @@ export default function GeneralInformationCollege({
 
     if (!field || !message?.trim()) return;
 
-    // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+    // // 1. Update Formik state (optional for UI)
+    // await formik.setFieldValue(`clarificationData.${field}`, {
+    //   isClarificationRequired: true,
+    //   clarificationMessage: message,
+    // });
 
     // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
@@ -167,6 +179,7 @@ export default function GeneralInformationCollege({
         clarificationMessage: message,
       },
     };
+    await formik.setFieldValue("clarificationData", newClarificationData);
 
     const savePayload = getClarificationPayload(newClarificationData);
     setPayload(savePayload);
@@ -564,6 +577,16 @@ export default function GeneralInformationCollege({
       handlePreData();
     }
   }, [previewData]);
+
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(clarificationData, newClarificationData);
+    }
+  }, [clarificationData]);
 
   return (
     <Box>
@@ -1540,13 +1563,14 @@ export default function GeneralInformationCollege({
                 </RadioGroup>
               </FormControl>
             </ClarifiableField>
-            <ClarifiableField
-              fieldName="natureOfFunding"
-              fieldLabel="nature by management"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              {values?.natureByManagement === "Private" && (
+
+            {values?.natureByManagement === "Private" && (
+              <ClarifiableField
+                fieldName="natureOfFunding"
+                fieldLabel="nature by management"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
                 <SelectDropdown
                   fullWidth
                   required
@@ -1565,8 +1589,8 @@ export default function GeneralInformationCollege({
                   options={collegeByManagement}
                   sx={styeleTextDropdwon}
                 />
-              )}
-            </ClarifiableField>
+              </ClarifiableField>
+            )}
           </Grid>
           {/*  Specify the College by Gender */}
           <Grid size={{ xs: 12, md: 6 }}>
@@ -1639,7 +1663,7 @@ export default function GeneralInformationCollege({
                     {label}
                   </Typography>
                   <ClarifiableField
-                    fieldName="name"
+                    fieldName={name}
                     fieldLabel={label}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
@@ -1707,8 +1731,8 @@ export default function GeneralInformationCollege({
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
-                          fieldName="previouslyAccreditedYes[${index}].cycle"
-                          fieldLabel="Cycle details"
+                          fieldName={`previouslyAccreditedYes[${index}].cycle`}
+                          fieldLabel={`Cycle ${index + 1} - Number`}
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
@@ -1751,8 +1775,8 @@ export default function GeneralInformationCollege({
                           sx={textField}
                         /> */}
                         <ClarifiableField
-                          fieldName="previouslyAccreditedYes[${index}].grade"
-                          fieldLabel="Select Grade"
+                          fieldName={`previouslyAccreditedYes[${index}].grade`}
+                          fieldLabel={`Cycle ${index + 1} - Grade`}
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
@@ -1796,8 +1820,8 @@ export default function GeneralInformationCollege({
 
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
-                          fieldName="previouslyAccreditedYes[${index}].cgpa"
-                          fieldLabel="Enter CGPA"
+                          fieldName={`previouslyAccreditedYes[${index}].cgpa`}
+                          fieldLabel={`Cycle ${index + 1} - CGPA`}
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
@@ -1865,8 +1889,8 @@ export default function GeneralInformationCollege({
                           fullWidth
                         /> */}
                         <ClarifiableField
-                          fieldName="declarationDate"
-                          fieldLabel="Date of Declaration"
+                          fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
+                          fieldLabel={`Cycle ${index + 1} - Date`}
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >

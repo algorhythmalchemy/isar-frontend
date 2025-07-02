@@ -45,9 +45,13 @@ import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import { useClarificationMapper } from "@/components/Clarification/clarificationMapper";
+import { useClarificationMapperForAcadamicClg } from "@/components/Clarification/clarificationMapperForAcadamicCollege";
+import { buildClarificationData } from "@/components/Clarification/clarificationMapper";
 
-export default function AcademicInformationCollege({ previewData }) {
+export default function AcademicInformationCollege({
+  previewData,
+  clarificationData,
+}) {
   const { authenticated, userInfo } = useAuth();
   const clarificationId = useSelector(
     (state) => state.irbaClarification.clarificationData.clarificationId
@@ -88,74 +92,73 @@ export default function AcademicInformationCollege({ previewData }) {
     });
   };
 
-  //all fields pending
   const clarificationFieldPathMap = {
-    collegeName: "institutionDetails.name",
-    aisheCertificate: "institutionDetails.aisheCertificateDocument",
-    addressLine1: "institutionDetails.addressLine1",
-    addressLine2: "institutionDetails.addressLine2",
-    state: "institutionDetails.state",
-    district: "institutionDetails.district",
-    city: "institutionDetails.latestGraduationYear",
-    pincode: "institutionDetails.pincode",
-    location: "institutionDetails.locationType",
-    website: "institutionDetails.websiteUrl",
+    // 3.1 Type of College
+    typeOfCollege: "collegeAffiliationDetails.collegeType",
+    typeOfCollegeFile:
+      "collegeAffiliationDetails.universityAffiliationDocument",
 
-    instiHeadName: "communicationDetails.headOfInstitution",
-    instiDesignation: "communicationDetails.headDesignation",
-    // instiRegisteredMobile: "communicationDetails.latestGraduationYear",
-    instiAlternateMobile: "communicationDetails.alternateMobileNumber",
-    // instiRegisteredEmail: "communicationDetails.latestGraduationYear",
-    instiAlternateEmail: "communicationDetails.alternateEmailId",
+    // 3.2 SRA Compliance (Dynamic Array with one index)
+    "sraRecognitions.sraRecognition":
+      "sraCompliance.recognizedPrograms[INDEX_1].selectedSra",
+    "sraRecognitions.isSRAFile":
+      "sraCompliance.recognizedPrograms[INDEX_1].recognitionDocument",
 
-    iqacName: "qualityAssuranceDetails.iqacDirectorName",
-    iqacDesignation: "qualityAssuranceDetails.directorDesignation",
-    iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
-    iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
-    iqacEmail: "qualityAssuranceDetails.officialEmailId",
-    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
+    // 3.3 Affiliating Universities (Dynamic Array with one index)
+    "affiliations.state": "affiliatingUniversities[INDEX_1].state",
+    "affiliations.university":
+      "affiliatingUniversities[INDEX_1].universityName",
+    "affiliations.file":
+      "affiliatingUniversities[INDEX_1].affiliationLetterDocument",
 
-    natureByManagement: "classification.natureByManagement", //object
-    genderSpecific: "graduationRecord.secondLatestGraduationYear", //nf
-    natureOfFunding: "graduationRecord.secondLatestGraduationYear", //nf
+    // 3.4 Specific Type of College
+    specTypeOfCollege: "collegeAffiliationDetails.collegeDiscipline",
 
-    minorityStatus: "minorityStatus.minorityCertificateDocument",
-    minorityStatusYes: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
-    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatusFileUrl: "graduationRecord.latestGraduationYear", //nf
-    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatusFileType: "graduationRecord.latestGraduationYear", //nf
-    typeOfUniversity: "graduationRecord.secondLatestGraduationYear", //nf
-    specificType: "graduationRecord.secondLatestGraduationYear", //nf
-    maleStudents: "studentEnrollment.male",
-    femaleStudents: "studentEnrollment.female",
-    transgenderStudents: "studentEnrollment.transgender",
-    totalStudents: "studentEnrollment.total",
-    previouslyAccredited: "previousAccreditation.accreditationRecords", //array
-    previouslyAccreditedYes: "previousAccreditation.accreditationRecords", //array
+    // 3.5 UGC Recognition
+    section2f: "ugcRecognitionDetails.section2f.status",
+    section2fFile: "ugcRecognitionDetails.section2f.recognitionDocument",
+    section2fDate: "ugcRecognitionDetails.section2f.dateOfRecognition",
+    section12B: "ugcRecognitionDetails.section12b.status",
+    section12BFile: "ugcRecognitionDetails.section12b.recognitionDocument",
+    section12BDate: "ugcRecognitionDetails.section12b.dateOfRecognition",
+
+    // --- PROGRAMME DETAILS ---
+
+    // 3.6a Programme Level & Count (One-level dynamic array)
+    "programmes.level":
+      "academicProgramDetails.totalProgramsByLevel[INDEX_1].level",
+    "programmes.numberOfProgrammes":
+      "academicProgramDetails.totalProgramsByLevel[INDEX_1].numberOfPrograms",
+
+    // 3.6b Programme Disciplines (Two-level dynamic array with dynamic object key)
+    // Maps source key 'programmes.disciplines.degree' to a target path that uses the levelId and a different property name.
+    "programmes.disciplines.degree":
+      "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].degreeName",
+    "programmes.disciplines.department":
+      "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].departmentName",
+    "programmes.disciplines.specialization":
+      "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].specializationName",
+    "programmes.disciplines.sRARecognition":
+      "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].sraRecognitionStatus",
+    "programmes.disciplines.universityAffiliated":
+      "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].universityAffiliated",
+    "programmes.disciplines.statusOfAffilation":
+      "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].affiliationStatus",
   };
 
   const closeClarificationDialog = () =>
     setClarificationDialog((prev) => ({ ...prev, open: false }));
 
-  const getClarificationPayload = useClarificationMapper(
+  const getClarificationPayload = useClarificationMapperForAcadamicClg(
     clarificationFieldPathMap
   );
-
   const saveClarificationMessage = async () => {
     const field = clarificationDialog.fieldName;
     const message = clarificationDialog.message;
 
     if (!field || !message?.trim()) return;
 
-    // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
-
-    // 2. Build payload using combined data (old + new message)
+    // Create a snapshot of the clarification data with the new message
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -164,11 +167,47 @@ export default function AcademicInformationCollege({ previewData }) {
       },
     };
 
-    const savePayload = getClarificationPayload(newClarificationData);
+    // Update formik's state so the UI reflects the change
+    await formik.setFieldValue("clarificationData", newClarificationData);
+
+    // CRITICAL: Call the mapper with the updated data AND all form values
+    // The second argument `formik.values` provides the `levelId` needed for the mapping.
+    const savePayload = getClarificationPayload(
+      newClarificationData,
+      formik.values
+    );
+
+    console.log("Generated Payload:", JSON.stringify(savePayload, null, 2)); // Add for debugging
     setPayload(savePayload);
-    // 3. Close dialog
+
     closeClarificationDialog();
   };
+  // const saveClarificationMessage = async () => {
+  //   const field = clarificationDialog.fieldName;
+  //   const message = clarificationDialog.message;
+
+  //   if (!field || !message?.trim()) return;
+
+  //   // 1. Update Formik state (optional for UI)
+  //   // await formik.setFieldValue(`clarificationData.${field}`, {
+  //   //   isClarificationRequired: true,
+  //   //   clarificationMessage: message,
+  //   // });
+
+  //   // 2. Build payload using combined data (old + new message)
+  //   const newClarificationData = {
+  //     ...formik.values.clarificationData,
+  //     [field]: {
+  //       isClarificationRequired: true,
+  //       clarificationMessage: message,
+  //     },
+  //   };
+  //   await formik.setFieldValue("clarificationData", newClarificationData);
+  //   const savePayload = getClarificationPayload(newClarificationData);
+  //   setPayload(savePayload);
+  //   // 3. Close dialog
+  //   closeClarificationDialog();
+  // };
 
   const handleSubmit = async () => {
     // 4. Submit API
@@ -619,6 +658,16 @@ export default function AcademicInformationCollege({ previewData }) {
     }
   }, [previewData]);
 
+  useEffect(() => {
+    if (clarificationData) {
+      const newClarificationData = buildClarificationData(
+        clarificationData,
+        clarificationFieldPathMap
+      );
+      formik.setFieldValue(clarificationData, newClarificationData);
+    }
+  }, [clarificationData]);
+
   // file releted functions
 
   const handleFileSelect = (file, error, fieldName) => {
@@ -852,7 +901,7 @@ export default function AcademicInformationCollege({ previewData }) {
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
                           <ClarifiableField
-                            fieldName="sraRecognitions[${index}].sraRecognition"
+                            fieldName={`sraRecognitions[${index}].sraRecognition`}
                             fieldLabel=" SRA Recognition"
                             values={values}
                             openClarificationDialog={openClarificationDialog}
@@ -1699,7 +1748,7 @@ export default function AcademicInformationCollege({ previewData }) {
                                       Department
                                     </Typography>
                                     <ClarifiableField
-                                      fieldName="collegeName"
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                       fieldLabel="Department"
                                       values={values}
                                       openClarificationDialog={
