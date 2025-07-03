@@ -111,11 +111,16 @@ const ClarificationTableHei = ({
                           })
                         }
                         disabled={
-                          row?.status == "clarification_closed" ? true : false
+                          row?.status == "clarification_closed" ||
+                          row?.status == "clarification_submitted"
+                            ? true
+                            : false
                         }
                       >
                         {row?.status == "clarification_closed"
                           ? "closed"
+                          : row?.status == "clarification_submitted"
+                          ? "Review"
                           : "Open"}
                       </Button>
                     </TableCell>
