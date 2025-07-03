@@ -47,6 +47,8 @@ import ClarificationDialog from "@/components/Clarification/ClarificationDialog"
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { useClarificationMapperForAcadamicClg } from "@/components/Clarification/clarificationMapperForAcadamicCollege";
 import { buildClarificationData } from "@/components/Clarification/clarificationMapper";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -70,6 +72,7 @@ export default function AcademicInformationCollege({
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
   const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const LevelOptionsMap = {
     degree: degreeOption,
     SRARecognition: sraLevelOption,
@@ -212,10 +215,40 @@ export default function AcademicInformationCollege({
   const handleSubmit = async () => {
     // 4. Submit API
     try {
-      await clarificationStep3College(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep3College(payload, clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+      if (res?.detailedMessage) {
+        notify({
+          message: `${res.detailedMessage}`,
+          variant: "info",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      }
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
@@ -664,7 +697,7 @@ export default function AcademicInformationCollege({
         clarificationData,
         clarificationFieldPathMap
       );
-      formik.setFieldValue(clarificationData, newClarificationData);
+      formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);
 

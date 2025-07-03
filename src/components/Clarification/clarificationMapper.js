@@ -83,6 +83,136 @@ export const useClarificationMapper = (fieldPathMap) => {
     buildClarificationPayload(clarificationData, fieldPathMap);
 };
 
+export const buildClarificationDataForGeneralClg = (data, fieldPathMap) => {
+  const clarificationResult = {};
+
+  // 1. Create an "inverse map" for quick lookups of static paths.
+  // e.g., { 'institutionDetails.name': 'collegeName' }
+  const inverseFieldPathMap = Object.entries(fieldPathMap).reduce(
+    (acc, [key, value]) => {
+      if (value) {
+        acc[value] = key;
+      }
+      return acc;
+    },
+    {}
+  );
+
+  // 2. A recursive helper function to traverse the data.
+  const traverse = (current, path) => {
+    // If not a valid object or array, stop.
+    if (current === null || typeof current !== "object") {
+      return;
+    }
+
+    // A. Check if the current node is a clarification leaf node.
+    if (current.isClarificationRequired === true) {
+      let formFieldName = null;
+
+      // B. --- MAPPING LOGIC (API Path -> Form Field) ---
+
+      // B1. Try to find a static mapping first.
+      formFieldName = inverseFieldPathMap[path];
+
+      // B2. If not found, check for known dynamic array patterns.
+      if (!formFieldName) {
+        // CORRECTION HERE: The regex now correctly matches the path
+        // generated from your input data, which starts with 'previousAccreditation...'.
+        const accreditationMatch = path.match(
+          /^previousAccreditation\.accreditationRecords\[(\d+)\]\.(.+)$/
+        );
+
+        if (accreditationMatch) {
+          const index = accreditationMatch[1]; // e.g., "0"
+          const property = accreditationMatch[2]; // e.g., "cycle", "grade"
+
+          // Construct the dynamic Formik field name, which matches your component's `name` attribute.
+          formFieldName = `previouslyAccreditedYes[${index}].${property}`;
+        }
+      }
+
+      // Add more 'else if' blocks here for other dynamic arrays if needed.
+
+      // C. If a form field name was found, add it to the result.
+      if (formFieldName) {
+        clarificationResult[formFieldName] = {
+          isClarificationRequired: true,
+          clarificationMessage: current.clarificationMessage || "",
+        };
+      }
+
+      // Stop traversing deeper from a clarification leaf.
+      return;
+    }
+
+    // 3. --- RECURSION STEP ---
+    // If the current node is an array, iterate and recurse.
+    if (Array.isArray(current)) {
+      current.forEach((item, index) => {
+        traverse(item, `${path}[${index}]`);
+      });
+    }
+    // If it's an object, iterate over its properties and recurse.
+    else {
+      Object.keys(current).forEach((key) => {
+        const newPath = path ? `${path}.${key}` : key;
+        traverse(current[key], newPath);
+      });
+    }
+  };
+
+  // Start the traversal from the root of the data object.
+  traverse(data, "");
+
+  return clarificationResult;
+};
+
+export const buildClarificationDataForAcadamicInfoClg = (data) => {
+  const clarificationData = {};
+
+  // Inner recursive function
+  const findClarifications = (currentValue, path) => {
+    // Stop if the value is not an object or is null (base case for recursion)
+    if (typeof currentValue !== "object" || currentValue === null) {
+      return;
+    }
+
+    // Check if the current object is a clarification field
+    if (currentValue.isClarificationRequired === true) {
+      // We found one! Add it to our results using its path as the key.
+      clarificationData[path] = {
+        isClarificationRequired: true,
+        clarificationMessage: currentValue.clarificationMessage || "",
+      };
+      // Once found, we don't need to look inside this clarification object's children
+      // (like 'clarificationMessage' itself), so we return.
+      return;
+    }
+
+    // If it's not a clarification field, continue searching its children.
+    // Check if the current value is an array
+    if (Array.isArray(currentValue)) {
+      currentValue.forEach((item, index) => {
+        // For arrays, the path segment is `[index]`
+        const newPath = `${path}[${index}]`;
+        findClarifications(item, newPath);
+      });
+    } else {
+      // Otherwise, it's a regular object
+      Object.entries(currentValue).forEach(([key, value]) => {
+        // For objects, the path segment is `.key`
+        const newPath = path ? `${path}.${key}` : key;
+        findClarifications(value, newPath);
+      });
+    }
+  };
+
+  // Start the recursive search from the top level
+  findClarifications(data, "");
+
+  return clarificationData;
+};
+
 export const buildClarificationData = (data, fieldPathMap) => {
   const clarificationData = {};
   Object.entries(fieldPathMap).forEach(([fieldName, path]) => {
@@ -101,3 +231,12 @@ export const buildClarificationData = (data, fieldPathMap) => {
   });
   return clarificationData;
 };
+
+/**
+ * Recursively traverses a data structure (object or array) and returns a new
+ * structure containing only the nodes (and their parents) that have
+ * the property `isClarificationRequired: true`.
+ *
+ * @param {any} data The data to process (typically the root object of your response).
+ * @returns {object | null} A new object with the filtered structure, or null if no clarifications are found.
+ */

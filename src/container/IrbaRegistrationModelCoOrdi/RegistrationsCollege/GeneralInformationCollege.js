@@ -49,11 +49,13 @@ import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import {
-  buildClarificationData,
+  buildClarificationDataForGeneralClg,
   useClarificationMapper,
 } from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import Button from "@mui/material/Button";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { setLoader } from "@/store/uiHelperSlice";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -64,9 +66,10 @@ export default function GeneralInformationCollege({
     (state) => state.irbaClarification.clarificationData
   );
   const theme = useTheme();
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const [districtOp, setDistrictOp] = useState([]);
   const [sateOp, setSateOp] = useState([]);
-  const dispatch = useDispatch();
   const isAishe = useSelector((state) => state.unibasic.isAishe);
   const isMinirity = useSelector((state) => state.unibasic.isMinirity);
   const [payload, setPayload] = useState(null);
@@ -190,10 +193,40 @@ export default function GeneralInformationCollege({
   const handleSubmit = async () => {
     // 4. Submit API
     try {
-      await clarificationStep2College(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep2College(payload, clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+      if (res?.detailedMessage) {
+        notify({
+          message: `${res.detailedMessage}`,
+          variant: "info",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      }
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
@@ -580,11 +613,12 @@ export default function GeneralInformationCollege({
 
   useEffect(() => {
     if (clarificationData) {
-      const newClarificationData = buildClarificationData(
+      console.log("clarificationData useEffect", clarificationData);
+      const newClarificationData = buildClarificationDataForGeneralClg(
         clarificationData,
         clarificationFieldPathMap
       );
-      formik.setFieldValue(clarificationData, newClarificationData);
+      formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);
 
