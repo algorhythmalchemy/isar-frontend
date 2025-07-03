@@ -11,6 +11,7 @@ import {
   Button,
   Grid,
 } from "@mui/material";
+import dayjs from "dayjs";
 import { useRouter } from "next/router";
 import routes from "@/utils/routes";
 import { useAuth } from "@/context/AuthContext";
@@ -143,8 +144,14 @@ const ManageIrbaTable = () => {
                 <TableCell>{institution.aisheId}</TableCell>
                 <TableCell>{institution.name}</TableCell>
                 <TableCell>{institution.instituteType}</TableCell>
-                <TableCell>{institution.assigned_date}</TableCell>
-                <TableCell>{institution.due_date}</TableCell>
+                <TableCell>
+                  {dayjs(institution.assigned_date).format(
+                    "DD/MM/YYYY, hh:mm A"
+                  )}
+                </TableCell>
+                <TableCell>
+                  {dayjs(institution.due_date).format("DD/MM/YYYY, hh:mm A")}
+                </TableCell>
                 <TableCell>{institution.status}</TableCell>
                 <TableCell>
                   <Grid container spacing={1}>
