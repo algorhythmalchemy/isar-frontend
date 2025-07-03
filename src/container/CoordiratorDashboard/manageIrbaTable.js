@@ -158,7 +158,7 @@ const ManageIrbaTable = () => {
                           handleView(institution);
                         }}
                       >
-                        View
+                        Review
                       </Button>
                     </Grid>
                     <Grid size={"auto"}>

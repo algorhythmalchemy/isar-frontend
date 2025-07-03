@@ -7,9 +7,7 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
-import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import {
   createClarification,
@@ -32,6 +30,7 @@ import {
   setClarificationData,
 } from "@/store/irbaClarificationSlice";
 import ClarificationTable from "../ClarificationTable";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -134,9 +133,11 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
-  const { clarificationId, status } = useSelector(
-    (state) => state.irbaClarification.clarificationData
-  );
+  const {
+    clarificationId,
+    status,
+    number: clarificationVer,
+  } = useSelector((state) => state.irbaClarification.clarificationData);
 
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
@@ -245,34 +246,35 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
 
     const { id: clarificationId, status } = row;
 
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleView = (row) => {
     if (!row?.id) return;
 
     const { id: clarificationId, status } = row;
-
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleReopen = (row) => {
@@ -280,17 +282,18 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
 
     const { id: clarificationId, status } = row;
 
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleOnSubmitted = (row) => {
@@ -298,17 +301,17 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
 
     const { id: clarificationId, status } = row;
 
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
-
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleSubmitClarification = (status) => {
@@ -951,7 +954,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   return (
     <Box>
       <Typography variant="h4" gutterBottom component="h1">
-        University Form Preview
+        University -{institutionData?.name}
       </Typography>
       {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
         <ClarificationTable
@@ -987,7 +990,19 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography variant="h6">{stepName}</Typography>
+            <Grid
+              container
+              spacing={2}
+              justifyContent={"space-between"}
+              alignItems={"center"}
+            >
+              <Grid size="auto">
+                <Typography variant="h6">{stepName}</Typography>
+              </Grid>
+              {clarificationVer && (
+                <Grid size="auto">clarificationVer {clarificationVer}</Grid>
+              )}
+            </Grid>
           </AccordionSummary>
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
@@ -1018,20 +1033,20 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
               size="large"
               sx={{ textTransform: "none" }}
               onClick={() => {
-                handleSubmitClarification("clarification_closed");
+                handleSubmitClarification(STATUS_CLARIFICATIONS?.CLOSED);
               }}
             >
               Close Clarification
             </Button>
           ) : (
-            status === "clarification_created" && (
+            status === STATUS_CLARIFICATIONS?.CREATE && (
               <Button
                 variant="contained"
                 color="success"
                 size="large"
                 sx={{ textTransform: "none" }}
                 onClick={() => {
-                  handleSubmitClarification("clarification_required");
+                  handleSubmitClarification(STATUS_CLARIFICATIONS?.REQUIRED);
                 }}
               >
                 Submit Clarification

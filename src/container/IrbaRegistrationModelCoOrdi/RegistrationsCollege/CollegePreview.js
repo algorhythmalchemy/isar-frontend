@@ -30,6 +30,7 @@ import {
   clearClarificationData,
   setClarificationData,
 } from "@/store/irbaClarificationSlice";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -129,9 +130,12 @@ const CollegePreview = ({ onEdit, error }) => {
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
-  const { clarificationId, status } = useSelector(
-    (state) => state.irbaClarification.clarificationData
-  );
+  const {
+    clarificationId,
+    status,
+    number: clarificationVer,
+  } = useSelector((state) => state.irbaClarification.clarificationData);
+
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
       dispatch(setLoader(true));
@@ -914,35 +918,35 @@ const CollegePreview = ({ onEdit, error }) => {
 
     const { id: clarificationId, status } = row;
 
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleView = (row) => {
     if (!row?.id) return;
 
     const { id: clarificationId, status } = row;
-
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
-
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleReopen = (row) => {
@@ -950,17 +954,18 @@ const CollegePreview = ({ onEdit, error }) => {
 
     const { id: clarificationId, status } = row;
 
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleOnSubmitted = (row) => {
@@ -968,23 +973,21 @@ const CollegePreview = ({ onEdit, error }) => {
 
     const { id: clarificationId, status } = row;
 
-    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
 
     const isViewOnlyStatus = [
-      "clarification_closed",
-      "clarification_required",
-      "clarification_submitted",
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
-
-    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
-  const handleSubmitClarification = () => {
+  const handleSubmitClarification = (status) => {
     dispatch(setLoader(true));
-
-    const status = "clarification_required";
     statusClarification(clarificationId, status)
       .then((res) => {
         if (res) {
@@ -1186,20 +1189,20 @@ const CollegePreview = ({ onEdit, error }) => {
               size="large"
               sx={{ textTransform: "none" }}
               onClick={() => {
-                handleSubmitClarification("clarification_closed");
+                handleSubmitClarification(STATUS_CLARIFICATIONS?.CLOSED);
               }}
             >
               Close Clarification
             </Button>
           ) : (
-            status === "clarification_created" && (
+            status === STATUS_CLARIFICATIONS?.CREATE && (
               <Button
                 variant="contained"
                 color="success"
                 size="large"
                 sx={{ textTransform: "none" }}
                 onClick={() => {
-                  handleSubmitClarification("clarification_required");
+                  handleSubmitClarification(STATUS_CLARIFICATIONS?.REQUIRED);
                 }}
               >
                 Submit Clarification

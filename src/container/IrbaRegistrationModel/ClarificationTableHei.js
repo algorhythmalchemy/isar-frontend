@@ -18,6 +18,7 @@ import { getAllClarification } from "@/lib/axiosApiServices";
 import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
 const ClarificationTableHei = ({
   data = [],
@@ -111,15 +112,15 @@ const ClarificationTableHei = ({
                           })
                         }
                         disabled={
-                          row?.status == "clarification_closed" ||
-                          row?.status == "clarification_submitted"
+                          row?.status == STATUS_CLARIFICATIONS?.CLOSED ||
+                          row?.status == STATUS_CLARIFICATIONS?.SUBMITTED
                             ? true
                             : false
                         }
                       >
-                        {row?.status == "clarification_closed"
+                        {row?.status == STATUS_CLARIFICATIONS?.CLOSED
                           ? "closed"
-                          : row?.status == "clarification_submitted"
+                          : row?.status == STATUS_CLARIFICATIONS?.SUBMITTED
                           ? "submitted"
                           : "Open"}
                       </Button>

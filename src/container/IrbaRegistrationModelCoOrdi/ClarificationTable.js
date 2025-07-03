@@ -15,6 +15,7 @@ import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
 const ClarificationTable = ({
   data = [],
@@ -35,16 +36,16 @@ const ClarificationTable = ({
     if (!Array.isArray(data)) return;
 
     const hasCreated = data.some(
-      (item) => item.status === "clarification_created"
+      (item) => item.status === STATUS_CLARIFICATIONS?.CREATE
     );
     const hasRequired = data.some(
-      (item) => item.status === "clarification_required"
+      (item) => item.status === STATUS_CLARIFICATIONS?.REQUIRED
     );
     const hasSubmitted = data.some(
-      (item) => item.status === "clarification_submitted"
+      (item) => item.status === STATUS_CLARIFICATIONS?.SUBMITTED
     );
     const hasClosed = data.some(
-      (item) => item.status === "clarification_closed"
+      (item) => item.status === STATUS_CLARIFICATIONS?.CLOSED
     );
     setIsCreatedRequired(
       !hasCreated && !hasRequired && !hasSubmitted && hasClosed
@@ -116,7 +117,7 @@ const ClarificationTable = ({
 
   const renderActionButton = (row) => {
     switch (row.status) {
-      case "clarification_created":
+      case STATUS_CLARIFICATIONS?.CREATE:
         return (
           <Button
             variant="contained"
@@ -127,7 +128,7 @@ const ClarificationTable = ({
             Clarify
           </Button>
         );
-      case "clarification_closed":
+      case STATUS_CLARIFICATIONS?.CLOSED:
         return (
           <Button
             variant="outlined"
@@ -138,7 +139,7 @@ const ClarificationTable = ({
             View
           </Button>
         );
-      case "clarification_submitted":
+      case STATUS_CLARIFICATIONS?.SUBMITTED:
         return (
           <Button
             variant="contained"
@@ -149,7 +150,7 @@ const ClarificationTable = ({
             Reopen
           </Button>
         );
-      case "clarification_required":
+      case STATUS_CLARIFICATIONS?.REQUIRED:
         return (
           <Button
             variant="contained"
