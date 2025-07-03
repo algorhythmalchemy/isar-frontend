@@ -60,8 +60,8 @@ export default function GeneralInformation({ previewData, clarificationData }) {
   const theme = useTheme();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
@@ -668,6 +668,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="universityName"
               fieldLabel="Enter Name of the University"
               values={values}
@@ -692,6 +693,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 AISHE ID</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="aisheId"
               fieldLabel="AISHE ID"
               values={values}
@@ -713,6 +715,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="aisheCertificate"
               fieldLabel="Upload AISHE certificate"
               values={values}
@@ -759,6 +762,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="addressLine1"
               fieldLabel="Address Line 1"
               values={values}
@@ -786,6 +790,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="addressLine2"
               fieldLabel="Address Line 2"
               values={values}
@@ -810,6 +815,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">State/UT</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="state"
               fieldLabel="State/UT"
               values={values}
@@ -835,6 +841,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">District</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="district"
               fieldLabel="District"
               values={values}
@@ -861,6 +868,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Town/City</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="city"
               fieldLabel="Enter Town/City Name"
               values={values}
@@ -886,6 +894,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Pincode</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="pincode"
               fieldLabel="Enter Pincode"
               values={values}
@@ -919,6 +928,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           </Grid>
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="location"
               fieldLabel="Enter location"
               values={values}
@@ -959,6 +969,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               2.5 Website URL {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="website"
               fieldLabel="e.g https://example.com | http://example.com | www.example.com |example.com"
               values={values}
@@ -994,6 +1005,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Name of the Head of the Institution
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiHeadName"
                     fieldLabel="Institution Head Name"
                     values={values}
@@ -1025,6 +1037,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Designation
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiDesignation"
                     fieldLabel="Enter the Designation"
                     values={values}
@@ -1057,6 +1070,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Registered Mobile Number
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiRegisteredMobile"
                     fieldLabel=" Registered Mobile Number"
                     values={values}
@@ -1117,6 +1131,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate Number (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiAlternateMobile"
                     fieldLabel="Alternate Number (Optional)"
                     values={values}
@@ -1186,6 +1201,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Registered Official e-mail
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiRegisteredEmail"
                     fieldLabel="Registered Official e-mail"
                     values={values}
@@ -1219,6 +1235,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate e-mail (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiAlternateEmail"
                     fieldLabel=" Alternate e-mail (Optional)"
                     values={values}
@@ -1257,6 +1274,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     2.7 Name of the IQAC Director {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacName"
                     fieldLabel="Name of the IQAC Director"
                     values={values}
@@ -1287,6 +1305,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Designation {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacDesignation"
                     fieldLabel="Enter Designation"
                     values={values}
@@ -1319,6 +1338,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Mobile Number {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacMobile"
                     fieldLabel=" Mobile Number"
                     values={values}
@@ -1385,6 +1405,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate Number
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacAlternateMobile"
                     fieldLabel="Alternate Number"
                     values={values}
@@ -1451,6 +1472,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Official e-mail {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacEmail"
                     fieldLabel="Official e-mail"
                     values={values}
@@ -1481,6 +1503,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate e-mail
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacAlternateEmail"
                     fieldLabel=" Alternate e-mail"
                     values={values}
@@ -1514,6 +1537,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="natureOfUniversityAct"
               fieldLabel="Select"
               values={values}
@@ -1557,6 +1581,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.9 Special Status (If any) </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="specialStatus"
               fieldLabel="Select"
               values={values}
@@ -1583,6 +1608,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               2.10 Nature of the University (by Management) {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="natureByManagement"
               fieldLabel="Select"
               values={values}
@@ -1613,6 +1639,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               2.11 Specify the University by Gender {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="genderSpecific"
               fieldLabel="Select"
               values={values}
@@ -1641,6 +1668,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {/* Minority Status */}
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="minorityStatus"
               fieldLabel="Minority Status of the University"
               values={values}
@@ -1680,6 +1708,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {values?.minorityStatus === "yes" && (
             <Grid size={12}>
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="minorityStatusYes"
                 fieldLabel="Upload file"
                 values={values}
@@ -1730,6 +1759,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {/* Type of University */}
           <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="typeOfUniversity"
               fieldLabel="Type of University"
               values={values}
@@ -1774,6 +1804,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="specificType"
               fieldLabel="Select"
               values={values}
@@ -1829,6 +1860,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     {label}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName={name}
                     fieldLabel={placeholder}
                     values={values}
@@ -1868,6 +1900,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {/* Previously Accredited */}
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="previouslyAccredited"
               fieldLabel="Are you previously accredited or not"
               values={values}
@@ -1908,6 +1941,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cycle`}
                           fieldLabel="Enter Cycle details"
                           values={values}
@@ -1952,6 +1986,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                           sx={textField}
                         /> */}
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].grade`}
                           fieldLabel="Select Grade"
                           values={values}
@@ -1996,6 +2031,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                           fieldLabel="Enter CGPA"
                           values={values}
@@ -2031,6 +2067,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                           fieldLabel="Date of Declaration"
                           values={values}

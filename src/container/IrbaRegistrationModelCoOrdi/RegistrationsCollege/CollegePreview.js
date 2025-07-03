@@ -26,7 +26,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import ClarificationTable from "../ClarificationTable";
-import { setClarificationData } from "@/store/irbaClarificationSlice";
+import {
+  clearClarificationData,
+  setClarificationData,
+} from "@/store/irbaClarificationSlice";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -126,10 +129,9 @@ const CollegePreview = ({ onEdit, error }) => {
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, status } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
-
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
       dispatch(setLoader(true));
@@ -922,7 +924,7 @@ const CollegePreview = ({ onEdit, error }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleView = (row) => {
@@ -940,7 +942,7 @@ const CollegePreview = ({ onEdit, error }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleReopen = (row) => {
@@ -958,7 +960,7 @@ const CollegePreview = ({ onEdit, error }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleOnSubmitted = (row) => {
@@ -976,7 +978,7 @@ const CollegePreview = ({ onEdit, error }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleSubmitClarification = () => {
@@ -1002,6 +1004,8 @@ const CollegePreview = ({ onEdit, error }) => {
               horizontal: "center",
             },
           });
+          dispatch(clearClarificationData());
+          getInitData();
         }
       })
       .catch((err) => {
@@ -1173,15 +1177,33 @@ const CollegePreview = ({ onEdit, error }) => {
       ))}
       {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
-          <Button
-            variant="contained"
-            color="success"
-            size="large"
-            sx={{ textTransform: "none" }}
-            onClick={handleSubmitClarification}
-          >
-            Submit Clarification
-          </Button>
+          {status === "clarification_submitted" ? (
+            <Button
+              variant="contained"
+              color="warning"
+              size="large"
+              sx={{ textTransform: "none" }}
+              onClick={() => {
+                handleSubmitClarification("clarification_closed");
+              }}
+            >
+              Close Clarification
+            </Button>
+          ) : (
+            status === "clarification_created" && (
+              <Button
+                variant="contained"
+                color="success"
+                size="large"
+                sx={{ textTransform: "none" }}
+                onClick={() => {
+                  handleSubmitClarification("clarification_required");
+                }}
+              >
+                Submit Clarification
+              </Button>
+            )
+          )}
         </Box>
       )}
     </Box>

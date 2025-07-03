@@ -53,8 +53,8 @@ export default function AcademicInformationCollege({
   clarificationData,
 }) {
   const { authenticated, userInfo } = useAuth();
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
@@ -760,6 +760,7 @@ export default function AcademicInformationCollege({
               3.1 Type of College{requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="typeOfCollege"
               fieldLabel="Type of College"
               values={values}
@@ -796,6 +797,7 @@ export default function AcademicInformationCollege({
               </FormControl>
             </ClarifiableField>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="typeOfCollegeFile"
               fieldLabel="Upload University Affiliation Letter / AU degree equivalence Letter"
               values={values}
@@ -855,6 +857,7 @@ export default function AcademicInformationCollege({
           </Grid>
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="isSRA"
               fieldLabel="college offer any programmes recognized by Statutory
               Regulatory Authority (SRA)"
@@ -901,6 +904,7 @@ export default function AcademicInformationCollege({
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
                           <ClarifiableField
+                            viewOnly={viewOnly}
                             fieldName={`sraRecognitions[${index}].sraRecognition`}
                             fieldLabel=" SRA Recognition"
                             values={values}
@@ -975,6 +979,7 @@ export default function AcademicInformationCollege({
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
                           <ClarifiableField
+                            viewOnly={viewOnly}
                             fieldName={`sraRecognitions[${index}].isSRAFile`}
                             fieldLabel="SRA Recognition Document"
                             values={values}
@@ -1129,6 +1134,7 @@ export default function AcademicInformationCollege({
                     >
                       <Typography variant="h6">State</Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`affiliations[${index}].state`}
                         fieldLabel="State"
                         values={values}
@@ -1158,6 +1164,7 @@ export default function AcademicInformationCollege({
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                       <Typography variant="h6">University Name</Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`affiliations[${index}].university`}
                         fieldLabel="University Name"
                         values={values}
@@ -1189,6 +1196,7 @@ export default function AcademicInformationCollege({
                         Latest Affiliation letter to be uploaded
                       </Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`affiliations[${index}].file`}
                         fieldLabel=" Latest Affiliation letter to be uploaded"
                         values={values}
@@ -1265,6 +1273,7 @@ export default function AcademicInformationCollege({
               <HelpTooltip title={"Somthing need to Add here"} />
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="specTypeOfCollege"
               fieldLabel="Specific Type of College(Discipline)"
               values={values}
@@ -1316,6 +1325,7 @@ export default function AcademicInformationCollege({
                   {section.label}
                 </Typography>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName={section.name}
                   fieldLabel={section.label}
                   values={values}
@@ -1354,6 +1364,7 @@ export default function AcademicInformationCollege({
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.name}
                         values={values}
@@ -1396,6 +1407,7 @@ export default function AcademicInformationCollege({
                     {/* Date Picker */}
                     <Box>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={dateKey}
                         fieldLabel="Select date (DD-MM-YYYY)"
                         values={values}
@@ -1460,6 +1472,7 @@ export default function AcademicInformationCollege({
                       <Grid size={6}>
                         <Typography variant="subtitle1">Level</Typography>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`programmes[${pIndex}].level`}
                           fieldLabel="Level"
                           values={values}
@@ -1506,6 +1519,7 @@ export default function AcademicInformationCollege({
                           No. of Programmes
                         </Typography>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                           fieldLabel="  No. of Programmes"
                           values={values}
@@ -1622,6 +1636,7 @@ export default function AcademicInformationCollege({
                                       Degree
                                     </Typography>
                                     <ClarifiableField
+                                      viewOnly={viewOnly}
                                       fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                       fieldLabel="Degree"
                                       values={values}
@@ -1689,6 +1704,7 @@ export default function AcademicInformationCollege({
                                       Specialization
                                     </Typography>
                                     <ClarifiableField
+                                      viewOnly={viewOnly}
                                       fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                       fieldLabel="Specialization"
                                       values={values}
@@ -1748,6 +1764,7 @@ export default function AcademicInformationCollege({
                                       Department
                                     </Typography>
                                     <ClarifiableField
+                                      viewOnly={viewOnly}
                                       fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                       fieldLabel="Department"
                                       values={values}
@@ -1806,6 +1823,7 @@ export default function AcademicInformationCollege({
                                       University affiliated to
                                     </Typography>
                                     <ClarifiableField
+                                      viewOnly={viewOnly}
                                       fieldName={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
                                       fieldLabel="University affiliated to"
                                       values={values}
@@ -1871,6 +1889,7 @@ export default function AcademicInformationCollege({
                                       SRA Recognition
                                     </Typography>
                                     <ClarifiableField
+                                      viewOnly={viewOnly}
                                       fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                       fieldLabel=" SRA Recognition"
                                       values={values}
@@ -1947,6 +1966,7 @@ export default function AcademicInformationCollege({
                                       Status of Affiliation
                                     </Typography>
                                     <ClarifiableField
+                                      viewOnly={viewOnly}
                                       fieldName={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
                                       fieldLabel="Status of Affiliation"
                                       values={values}

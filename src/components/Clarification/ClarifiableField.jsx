@@ -22,8 +22,6 @@ const ClarifiableField = ({
   openClarificationDialog,
   viewOnly,
 }) => {
-  console.log("viewOnly", fieldName, "=>", viewOnly);
-
   const clarification = values?.clarificationData?.[fieldName];
   const hasClarification =
     clarification?.isClarificationRequired &&
@@ -72,11 +70,11 @@ const ClarifiableField = ({
       )}
 
       {clarification?.clarificationMessage && (
-        <Typography variant="body2" color={theme?.palette.info.main} my={1}>
+        <Typography variant="body2" color={theme?.palette.success.light} my={1}>
           {clarification?.clarificationMessage}{" "}
           {viewOnly === false && (
             <IconButton
-              color="info"
+              color="warning"
               size="medium"
               onClick={() => openClarificationDialog(fieldName, fieldLabel)}
               sx={{ p: 0.5 }}

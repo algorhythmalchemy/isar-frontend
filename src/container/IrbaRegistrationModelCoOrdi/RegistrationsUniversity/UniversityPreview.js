@@ -27,7 +27,10 @@ import { useAuth } from "@/context/AuthContext";
 import { useDispatch, useSelector } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setClarificationData } from "@/store/irbaClarificationSlice";
+import {
+  clearClarificationData,
+  setClarificationData,
+} from "@/store/irbaClarificationSlice";
 import ClarificationTable from "../ClarificationTable";
 
 // Helper to display a key-value pair neatly (with clarification support)
@@ -131,8 +134,8 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, status } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
 
   const handleCreateClarification = () => {
@@ -252,7 +255,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleView = (row) => {
@@ -269,8 +272,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
       "clarification_submitted",
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
-
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleReopen = (row) => {
@@ -288,7 +290,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
   const handleOnSubmitted = (row) => {
@@ -306,13 +308,12 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
     ];
     const viewOnly = isViewOnlyStatus.includes(status);
 
-    dispatch(setClarificationData({ clarificationId, viewOnly }));
+    dispatch(setClarificationData({ clarificationId, viewOnly, status }));
   };
 
-  const handleSubmitClarification = () => {
+  const handleSubmitClarification = (status) => {
     dispatch(setLoader(true));
 
-    const status = "clarification_required";
     statusClarification(clarificationId, status)
       .then((res) => {
         if (res) {
@@ -332,6 +333,8 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
               horizontal: "center",
             },
           });
+          dispatch(clearClarificationData());
+          getInitData();
         }
       })
       .catch((err) => {
@@ -1008,15 +1011,33 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
       ))}
       {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
-          <Button
-            variant="contained"
-            color="success"
-            size="large"
-            sx={{ textTransform: "none" }}
-            onClick={handleSubmitClarification}
-          >
-            Submit Clarification
-          </Button>
+          {status === "clarification_submitted" ? (
+            <Button
+              variant="contained"
+              color="warning"
+              size="large"
+              sx={{ textTransform: "none" }}
+              onClick={() => {
+                handleSubmitClarification("clarification_closed");
+              }}
+            >
+              Close Clarification
+            </Button>
+          ) : (
+            status === "clarification_created" && (
+              <Button
+                variant="contained"
+                color="success"
+                size="large"
+                sx={{ textTransform: "none" }}
+                onClick={() => {
+                  handleSubmitClarification("clarification_required");
+                }}
+              >
+                Submit Clarification
+              </Button>
+            )
+          )}
         </Box>
       )}
     </Box>

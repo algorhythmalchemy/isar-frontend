@@ -56,8 +56,8 @@ export default function AcademicInformation({
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
@@ -773,6 +773,7 @@ export default function AcademicInformation({
 
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="isSRA"
               fieldLabel="Does the university offer any programmes recognized by any
                   other Statutory Regulatory Authority (SRA)"
@@ -825,6 +826,7 @@ export default function AcademicInformation({
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
                           <ClarifiableField
+                            viewOnly={viewOnly}
                             fieldName={`sraRecognitions[${index}].sraRecognition`}
                             fieldLabel="Select"
                             values={values}
@@ -905,6 +907,7 @@ export default function AcademicInformation({
                             mt={5}
                           >
                             <ClarifiableField
+                              viewOnly={viewOnly}
                               fieldName={`sraRecognitions[${index}].isSRAFile`}
                               fieldLabel="Choose a file"
                               values={values}
@@ -1032,6 +1035,7 @@ export default function AcademicInformation({
                 {requireSpan()}
               </Typography>
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="hasRegionalCentre"
                 fieldLabel="Does the university have a duly recognized Regional
                 Centre/Offshore/off campus/multiple campus/PG Center"
@@ -1076,6 +1080,7 @@ export default function AcademicInformation({
                         Name of the Campus/Centre
                       </Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].nameofcampus`}
                         fieldLabel="Name of the University"
                         values={values}
@@ -1114,6 +1119,7 @@ export default function AcademicInformation({
                         mt={1}
                       >
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`campuses[${index}].uploadUGC`}
                           fieldLabel="Upload UGC/MoE approval letter/provision in the
                         university act"
@@ -1178,6 +1184,7 @@ export default function AcademicInformation({
 
                     <Grid size={{ xs: 12, md: 6 }}>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].country`}
                         fieldLabel="country"
                         values={values}
@@ -1214,6 +1221,7 @@ export default function AcademicInformation({
                         </FormControl>
                       </ClarifiableField>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].state`}
                         fieldLabel="Select"
                         values={values}
@@ -1274,6 +1282,7 @@ export default function AcademicInformation({
                     <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
                       <Typography variant="h6">Address</Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].address`}
                         fieldLabel="Address"
                         values={values}
@@ -1347,6 +1356,7 @@ export default function AcademicInformation({
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName={section.name}
                   fieldLabel={section.label}
                   values={values}
@@ -1391,6 +1401,7 @@ export default function AcademicInformation({
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.label}
                         values={values}
@@ -1459,6 +1470,7 @@ export default function AcademicInformation({
                         </Box>
                       </LocalizationProvider> */}
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={dateKey}
                         fieldLabel={`Select date for ${section.label}`}
                         values={values}
@@ -1538,6 +1550,7 @@ export default function AcademicInformation({
               {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="isUniversityministry"
               fieldLabel="Is the university direct under the purview of the parent
               Ministry/Authority?"
@@ -1586,6 +1599,7 @@ export default function AcademicInformation({
           {values.isUniversityministry === "yes" && (
             <Grid size={12}>
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="isUniversitystatecentral"
                 fieldLabel="is university state central"
                 values={values}
@@ -1626,6 +1640,7 @@ export default function AcademicInformation({
             <>
               <Grid size={{ xs: 12, md: 6 }}>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="nameofministry"
                   fieldLabel="Select"
                   values={values}
@@ -1670,6 +1685,7 @@ export default function AcademicInformation({
                   mt={1}
                 >
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="isministryFile"
                     fieldLabel="Upload proof of establishment"
                     values={values}
@@ -1732,6 +1748,7 @@ export default function AcademicInformation({
                     <Grid size={5}>
                       <Typography variant="subtitle1">Level</Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`programmes[${pIndex}].level`}
                         fieldLabel="Level"
                         values={values}
@@ -1775,6 +1792,7 @@ export default function AcademicInformation({
                         No. of Programmes
                       </Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                         fieldLabel="No. of Programmes"
                         values={values}
@@ -1871,6 +1889,7 @@ export default function AcademicInformation({
                                   Degree
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                   fieldLabel="Degree"
                                   values={values}
@@ -1934,6 +1953,7 @@ export default function AcademicInformation({
                                   Specialization
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                   fieldLabel="Specialization"
                                   values={values}
@@ -1986,6 +2006,7 @@ export default function AcademicInformation({
                                   Department
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                   fieldLabel="Department"
                                   values={values}
@@ -2033,6 +2054,7 @@ export default function AcademicInformation({
                                   SRA Recognition
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                   fieldLabel=" SRA Recognition"
                                   values={values}

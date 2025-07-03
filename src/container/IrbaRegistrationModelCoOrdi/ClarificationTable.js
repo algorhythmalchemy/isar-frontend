@@ -43,8 +43,12 @@ const ClarificationTable = ({
     const hasSubmitted = data.some(
       (item) => item.status === "clarification_submitted"
     );
-
-    setIsCreatedRequired(!hasCreated && !hasRequired && hasSubmitted);
+    const hasClosed = data.some(
+      (item) => item.status === "clarification_closed"
+    );
+    setIsCreatedRequired(
+      !hasCreated && !hasRequired && !hasSubmitted && hasClosed
+    );
   }, [data]);
 
   const handleCreateClarification = () => {

@@ -60,8 +60,8 @@ export default function GeneralInformationCollege({
   clarificationData,
 }) {
   const { authenticated, userInfo } = useAuth();
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const theme = useTheme();
   const [districtOp, setDistrictOp] = useState([]);
@@ -603,6 +603,7 @@ export default function GeneralInformationCollege({
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="collegeName"
               fieldLabel="Enter Name of the University"
               values={values}
@@ -627,6 +628,7 @@ export default function GeneralInformationCollege({
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 AISHE ID{requireSpan()}</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="aisheId"
               fieldLabel="AISHE ID"
               values={values}
@@ -648,6 +650,7 @@ export default function GeneralInformationCollege({
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="aisheCertificate"
               fieldLabel="AISHE Certificate"
               values={values}
@@ -698,6 +701,7 @@ export default function GeneralInformationCollege({
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="addressLine1"
               fieldLabel="Address Line 1"
               values={values}
@@ -725,6 +729,7 @@ export default function GeneralInformationCollege({
               Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="addressLine2"
               fieldLabel="Address Line 2"
               values={values}
@@ -749,6 +754,7 @@ export default function GeneralInformationCollege({
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">State/UT</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="state"
               fieldLabel="State"
               values={values}
@@ -774,6 +780,7 @@ export default function GeneralInformationCollege({
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">District</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="district"
               fieldLabel="District"
               values={values}
@@ -800,6 +807,7 @@ export default function GeneralInformationCollege({
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Town/City</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="city"
               fieldLabel="Town/City "
               values={values}
@@ -825,6 +833,7 @@ export default function GeneralInformationCollege({
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Pincode</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="pincode"
               fieldLabel="Pincode"
               values={values}
@@ -852,6 +861,7 @@ export default function GeneralInformationCollege({
           </Grid>
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="location"
               fieldLabel="Location(Type)"
               values={values}
@@ -895,6 +905,7 @@ export default function GeneralInformationCollege({
               2.5 Website URL {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="website"
               fieldLabel="Website URL"
               values={values}
@@ -930,6 +941,7 @@ export default function GeneralInformationCollege({
                     Name of the Head of the Institution
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiHeadName"
                     fieldLabel="Name of the Head of the Institution"
                     values={values}
@@ -961,6 +973,7 @@ export default function GeneralInformationCollege({
                     Designation {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiDesignation"
                     fieldLabel="Designation"
                     values={values}
@@ -993,6 +1006,7 @@ export default function GeneralInformationCollege({
                     Registered Mobile Number
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiRegisteredMobile"
                     fieldLabel=" Registered Mobile Number"
                     values={values}
@@ -1053,6 +1067,7 @@ export default function GeneralInformationCollege({
                     Alternate Number (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiAlternateMobile"
                     fieldLabel=" Alternate Number (Optional)"
                     values={values}
@@ -1118,6 +1133,7 @@ export default function GeneralInformationCollege({
                     Registered Official e-mail
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiRegisteredEmail"
                     fieldLabel=" Registered Official e-mail"
                     values={values}
@@ -1151,6 +1167,7 @@ export default function GeneralInformationCollege({
                     Alternate e-mail (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiAlternateEmail"
                     fieldLabel=" Alternate e-mail (Optional)"
                     values={values}
@@ -1189,6 +1206,7 @@ export default function GeneralInformationCollege({
                     2.7 Name of the IQAC Director {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacName"
                     fieldLabel="Name of the IQAC Director"
                     values={values}
@@ -1219,6 +1237,7 @@ export default function GeneralInformationCollege({
                     Designation {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacDesignation"
                     fieldLabel="Designation"
                     values={values}
@@ -1251,6 +1270,7 @@ export default function GeneralInformationCollege({
                     Mobile Number {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacMobile"
                     fieldLabel="Mobile Number"
                     values={values}
@@ -1316,6 +1336,7 @@ export default function GeneralInformationCollege({
                     Alternate Number (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacAlternateMobile"
                     fieldLabel=" Alternate Number (Optional)"
                     values={values}
@@ -1381,6 +1402,7 @@ export default function GeneralInformationCollege({
                     Official e-mail {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacEmail"
                     fieldLabel="Official e-mail"
                     values={values}
@@ -1411,6 +1433,7 @@ export default function GeneralInformationCollege({
                     Alternate e-mail (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacAlternateEmail"
                     fieldLabel="Alternate e-mail (Optional)"
                     values={values}
@@ -1441,6 +1464,7 @@ export default function GeneralInformationCollege({
           {/* Minority Status of the College */}
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="minorityStatus"
               fieldLabel="Minority Status of the College"
               values={values}
@@ -1477,6 +1501,7 @@ export default function GeneralInformationCollege({
                 {values?.minorityStatus === "yes" && (
                   <Grid size={12}>
                     <ClarifiableField
+                      viewOnly={viewOnly}
                       fieldName="minorityStatusYes"
                       fieldLabel="Minority status"
                       values={values}
@@ -1536,6 +1561,7 @@ export default function GeneralInformationCollege({
               2.9 Nature of the College by Management{requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="natureByManagement"
               fieldLabel="Nature of the College by Management"
               values={values}
@@ -1566,6 +1592,7 @@ export default function GeneralInformationCollege({
 
             {values?.natureByManagement === "Private" && (
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="natureOfFunding"
                 fieldLabel="nature by management"
                 values={values}
@@ -1598,6 +1625,7 @@ export default function GeneralInformationCollege({
               2.10 Specify the College by Gender {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="genderSpecific"
               fieldLabel="Specify the College by Gender"
               values={values}
@@ -1663,6 +1691,7 @@ export default function GeneralInformationCollege({
                     {label}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName={name}
                     fieldLabel={label}
                     values={values}
@@ -1692,6 +1721,7 @@ export default function GeneralInformationCollege({
           {/* Previously Accredited */}
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="previouslyAccredited"
               fieldLabel="Are you previously accredited?"
               values={values}
@@ -1731,6 +1761,7 @@ export default function GeneralInformationCollege({
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cycle`}
                           fieldLabel={`Cycle ${index + 1} - Number`}
                           values={values}
@@ -1775,6 +1806,7 @@ export default function GeneralInformationCollege({
                           sx={textField}
                         /> */}
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].grade`}
                           fieldLabel={`Cycle ${index + 1} - Grade`}
                           values={values}
@@ -1820,6 +1852,7 @@ export default function GeneralInformationCollege({
 
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                           fieldLabel={`Cycle ${index + 1} - CGPA`}
                           values={values}
@@ -1889,6 +1922,7 @@ export default function GeneralInformationCollege({
                           fullWidth
                         /> */}
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                           fieldLabel={`Cycle ${index + 1} - Date`}
                           values={values}
