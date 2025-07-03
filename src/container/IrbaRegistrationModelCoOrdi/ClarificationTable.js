@@ -13,7 +13,6 @@ import {
 } from "@mui/material";
 import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
-import { setClarificationData } from "@/store/irbaClarificationSlice";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -22,6 +21,7 @@ const ClarificationTable = ({
   onClarify = () => {},
   onView = () => {},
   onReopen = () => {},
+  onSubmitted = () => {},
   getInitData = () => {},
 }) => {
   const [isCreatedRequired, setIsCreatedRequired] = useState(false);
@@ -30,19 +30,22 @@ const ClarificationTable = ({
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
-  useEffect(() => {
-    filterClarificationStatus(data);
-  }, [data]);
 
-  const filterClarificationStatus = (clarifications) => {
-    const found = clarifications.some(
+  useEffect(() => {
+    if (!Array.isArray(data)) return;
+
+    const hasCreated = data.some(
       (item) => item.status === "clarification_created"
     );
+    const hasRequired = data.some(
+      (item) => item.status === "clarification_required"
+    );
+    const hasSubmitted = data.some(
+      (item) => item.status === "clarification_submitted"
+    );
 
-    if (!found) {
-      setIsCreatedRequired(true);
-    }
-  };
+    setIsCreatedRequired(!hasCreated && !hasRequired && hasSubmitted);
+  }, [data]);
 
   const handleCreateClarification = () => {
     if (institutionData) {
@@ -131,7 +134,7 @@ const ClarificationTable = ({
             View
           </Button>
         );
-      case "clarification_resolved":
+      case "clarification_submitted":
         return (
           <Button
             variant="contained"
@@ -140,6 +143,17 @@ const ClarificationTable = ({
             onClick={() => onReopen(row)}
           >
             Reopen
+          </Button>
+        );
+      case "clarification_required":
+        return (
+          <Button
+            variant="contained"
+            color="success"
+            size="small"
+            onClick={() => onSubmitted(row)}
+          >
+            Submited
           </Button>
         );
       default:

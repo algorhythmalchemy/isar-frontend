@@ -47,8 +47,8 @@ export default function BasicEligibilityCollege({
   const dispatch = useDispatch();
   const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const [openPopup, setOpenPopup] = useState(false);
   const [payload, setPayload] = useState(null);
@@ -358,6 +358,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="doeotuDate"
               fieldLabel="Date of Establishment"
               values={values}
@@ -390,6 +391,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="doeotu"
               fieldLabel="Document Establishment"
               values={values}
@@ -477,6 +479,7 @@ export default function BasicEligibilityCollege({
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear1"
                   fieldLabel="Academic Year1"
                   values={values}
@@ -505,6 +508,7 @@ export default function BasicEligibilityCollege({
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear2"
                   fieldLabel="Academic Year2"
                   values={values}

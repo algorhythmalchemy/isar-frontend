@@ -41,8 +41,8 @@ export default function BasicEligibility({ previewData, clarificationData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const [openPopup, setOpenPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState("");
@@ -345,6 +345,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="doeotuDate"
               fieldLabel="Date of Establishment"
               values={values}
@@ -385,6 +386,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
               justifyContent={"flex-start"}
             >
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="doeotu"
                 fieldLabel="Choose a file"
                 values={values}
@@ -428,6 +430,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
           </Grid>
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="bostugrad"
               fieldLabel="Whether the University has record of atleast two batches
                   of students graduated?"
@@ -472,6 +475,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear1"
                   fieldLabel="Academic Year1"
                   values={values}
@@ -500,6 +504,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear2"
                   fieldLabel="Academic Year2"
                   values={values}

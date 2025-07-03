@@ -139,14 +139,33 @@ const CollegePreview = ({ onEdit, error }) => {
         institutionData?.instituteType
       )
         .then((res) => {
-          dispatch(setClarificationData(res));
+          if (res) {
+            notify({
+              message: `${res?.message || "Success"}`,
+              variant: "success",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+            if (res?.detailedMessage) {
+              notify({
+                message: `${res.description}`,
+                variant: "info",
+                anchorOrigin: {
+                  vertical: "top",
+                  horizontal: "center",
+                },
+              });
+            }
+            getInitData();
+          }
         })
         .catch((err) => {
           notify({
             message: ` ${
               err?.response?.data?.message ||
               err?.message ||
-              err ||
               "An unexpected server error occurred."
             }`,
             variant: "error",
@@ -889,20 +908,75 @@ const CollegePreview = ({ onEdit, error }) => {
   };
 
   const handleClarify = (row) => {
-    console.log("Clarify", row);
-    const clarificationId = row?.id;
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
+    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
-    dispatch(setClarificationData({ clarificationId }));
+
+    const isViewOnlyStatus = [
+      "clarification_closed",
+      "clarification_required",
+      "clarification_submitted",
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+
+    dispatch(setClarificationData({ clarificationId, viewOnly }));
   };
 
   const handleView = (row) => {
-    const clarificationId = row?.id;
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
+    console.log("Reopen", row);
     handlePreClarificationAll(clarificationId);
-    dispatch(setClarificationData({ clarificationId }));
+
+    const isViewOnlyStatus = [
+      "clarification_closed",
+      "clarification_required",
+      "clarification_submitted",
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+
+    dispatch(setClarificationData({ clarificationId, viewOnly }));
   };
 
   const handleReopen = (row) => {
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
     console.log("Reopen", row);
+    handlePreClarificationAll(clarificationId);
+
+    const isViewOnlyStatus = [
+      "clarification_closed",
+      "clarification_required",
+      "clarification_submitted",
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+
+    dispatch(setClarificationData({ clarificationId, viewOnly }));
+  };
+
+  const handleOnSubmitted = (row) => {
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
+    console.log("Reopen", row);
+    handlePreClarificationAll(clarificationId);
+
+    const isViewOnlyStatus = [
+      "clarification_closed",
+      "clarification_required",
+      "clarification_submitted",
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+
+    dispatch(setClarificationData({ clarificationId, viewOnly }));
   };
 
   const handleSubmitClarification = () => {
@@ -957,19 +1031,20 @@ const CollegePreview = ({ onEdit, error }) => {
         }
       })
       .catch((err) => {
-        notify({
-          message: ` ${
-            err?.response?.data?.message ||
-            err?.message ||
-            err ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
+        if (err?.response?.data?.message !== "Clarifications Not Found") {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        }
       })
       .finally(() => {
         dispatch(setLoader(false));
@@ -991,12 +1066,11 @@ const CollegePreview = ({ onEdit, error }) => {
             message: ` ${
               err?.response?.data?.message ||
               err?.message ||
-              err ||
               "An unexpected server error occurred."
             }`,
             variant: "error",
             anchorOrigin: {
-              vertical: "bottom",
+              vertical: "top",
               horizontal: "center",
             },
           });
@@ -1035,7 +1109,7 @@ const CollegePreview = ({ onEdit, error }) => {
   return (
     <Box>
       <Typography variant="h4" gutterBottom component="h1">
-        College Form Preview
+        College -{institutionData?.name}
       </Typography>
       {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
         <ClarificationTable
@@ -1044,6 +1118,7 @@ const CollegePreview = ({ onEdit, error }) => {
           onView={handleView}
           onReopen={handleReopen}
           getInitData={getInitData}
+          onSubmitted={handleOnSubmitted}
         />
       ) : (
         <Box display={"flex"} justifyContent={"flex-end"}>

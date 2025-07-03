@@ -27,8 +27,8 @@ export default function DeclarationPaymentCollege({
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const formik = useFormik({
     initialValues: {
@@ -254,6 +254,7 @@ export default function DeclarationPaymentCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="affidavitUgcOthr"
               fieldLabel="Affidavit"
               values={values}
@@ -302,6 +303,7 @@ export default function DeclarationPaymentCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="gstNumber"
               fieldLabel="GST number"
               values={values}

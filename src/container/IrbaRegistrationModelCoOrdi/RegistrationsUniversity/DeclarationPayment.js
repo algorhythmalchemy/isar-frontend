@@ -23,8 +23,8 @@ import { useSelector } from "react-redux";
 export default function DeclarationPayment({ previewData, clarificationData }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
   const formik = useFormik({
@@ -249,6 +249,7 @@ export default function DeclarationPayment({ previewData, clarificationData }) {
               justifyContent={"flex-start"}
             >
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="affidavitUgcOthr"
                 fieldLabel="Affidavit"
                 values={values}
@@ -295,6 +296,7 @@ export default function DeclarationPayment({ previewData, clarificationData }) {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="gstNumber"
               fieldLabel="GST number"
               values={values}
