@@ -120,7 +120,7 @@ const ClarificationTableHei = ({
                         {row?.status == "clarification_closed"
                           ? "closed"
                           : row?.status == "clarification_submitted"
-                          ? "Review"
+                          ? "submitted"
                           : "Open"}
                       </Button>
                     </TableCell>

@@ -878,7 +878,7 @@ const CollegePreview = ({ steps, onEdit }) => {
           horizontal: "right",
         },
       });
-      getClarificationStepAllData();
+      router.push("/clarification/");
     } catch (err) {
       notify({
         message: `${

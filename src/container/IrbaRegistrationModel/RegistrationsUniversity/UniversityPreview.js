@@ -11,12 +11,19 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import {
+  getClarificationStepAll,
+  getInstituteDetails,
+  PreviewFile,
+  statusClarification,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
 import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/router";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -100,6 +107,8 @@ const UniversityPreview = ({
   onClose,
   onEdit,
 }) => {
+  const router = useRouter();
+  const { clarificationId } = router?.query;
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
 
@@ -108,6 +117,18 @@ const UniversityPreview = ({
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [requireFieldData, setRequireFieldData] = useState({});
+  const { notify } = useNotifier();
+
+  const getClarificationStepAllData = async (clarificationId) => {
+    try {
+      const res = await getClarificationStepAll(clarificationId);
+      console.log(res?.data, "update data");
+      setRequireFieldData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -150,6 +171,12 @@ const UniversityPreview = ({
     };
   }, [userRegId]);
 
+  useEffect(() => {
+    if (clarificationId !== undefined) {
+      getClarificationStepAllData(clarificationId);
+    }
+  }, [clarificationId]);
+
   if (!previewData) {
     return (
       <Box p={3} display="flex" justifyContent="center" alignItems="center">
@@ -174,6 +201,37 @@ const UniversityPreview = ({
     onEdit(stepIndex);
   };
 
+  const statusClarificationUpdate = async () => {
+    try {
+      const data = statusClarification(
+        clarificationId,
+        "clarification_submitted"
+      );
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+      router.push(`/clarification`);
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const generalInfoStepName = useGeneralDetailsLabel
     ? "General Details"
     : "General Information";
@@ -181,7 +239,13 @@ const UniversityPreview = ({
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibility previewData={previewData} />;
+        return (
+          <BasicEligibility
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.basicEligibility}
+          />
+        );
       case "General Information":
       case "General Details":
         return <GeneralInformation />;
@@ -189,7 +253,13 @@ const UniversityPreview = ({
       case "Academic Details":
         return <AcademicInformation />;
       case "Declaration & Payment":
-        return <DeclarationPayment previewData={previewData} />;
+        return (
+          <DeclarationPayment
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.declarationAndPayment}
+          />
+        );
       default:
         return null;
     }
@@ -708,6 +778,23 @@ const UniversityPreview = ({
           </AccordionDetails> */}
         </Accordion>
       ))}
+
+      <Grid container justifyContent="center" sx={{ mt: 2 }} size={{ xs: 12 }}>
+        <Grid item>
+          <Button
+            disabled={clarificationId === undefined ? true : false}
+            variant="contained"
+            color="warning"
+            onClick={() => {
+              if (clarificationId !== undefined) {
+                statusClarificationUpdate();
+              }
+            }}
+          >
+            Update
+          </Button>
+        </Grid>
+      </Grid>
     </Box>
   );
 };
