@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FeildShower from "../FeildShower";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
@@ -26,10 +26,11 @@ import { textField } from "../TextFieldStyle";
 import YearDropdown from "@/components/CustomInput/YearDropdown";
 import PopupDialog from "@/container/Auth/PoppupDialog";
 import { useFormik } from "formik";
+import { setBasicEligibility } from "../formikHelpers";
 
 /* Icon ends */
 
-export default function BasicEligibility() {
+export default function BasicEligibility({ previewData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
@@ -66,6 +67,19 @@ export default function BasicEligibility() {
     setFieldValue,
     setFieldTouched,
   } = formik;
+
+  useEffect(() => {
+    if (!formik.values.bostugrad) {
+      formik.setFieldValue("bostugrad", "yes");
+    }
+
+    console.log(previewData, "previewData");
+    if (previewData) {
+      if (previewData?.basicEligibility)
+        setBasicEligibility(formik, previewData.basicEligibility);
+    }
+  }, [previewData]);
+
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };

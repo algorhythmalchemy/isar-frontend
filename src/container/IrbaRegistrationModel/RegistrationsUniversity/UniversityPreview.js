@@ -181,7 +181,7 @@ const UniversityPreview = ({
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibility />;
+        return <BasicEligibility previewData={previewData} />;
       case "General Information":
       case "General Details":
         return <GeneralInformation />;
@@ -189,7 +189,7 @@ const UniversityPreview = ({
       case "Academic Details":
         return <AcademicInformation />;
       case "Declaration & Payment":
-        return <DeclarationPayment />;
+        return <DeclarationPayment previewData={previewData} />;
       default:
         return null;
     }
