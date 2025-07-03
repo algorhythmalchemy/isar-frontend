@@ -20,6 +20,7 @@ const ClarifiableField = ({
   fieldLabel,
   values,
   openClarificationDialog,
+  viewOnly = false,
 }) => {
   const clarification = values?.clarificationData?.[fieldName];
   const hasClarification =

@@ -151,6 +151,8 @@ export const fetchDistrictByStateId = async (stateId) => {
 };
 
 export const UploadFile = async (payload) => {
+  const token = getAuthToken();
+
   const path = `/media/upload`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
@@ -187,6 +189,8 @@ export const universityFetchAll = async (state) => {
 };
 
 export const PreviewFile = async (mediaId) => {
+  const token = getAuthToken();
+
   const path = `media/preview-file/${mediaId}`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
