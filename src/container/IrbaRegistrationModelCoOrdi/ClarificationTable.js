@@ -72,7 +72,6 @@ const ClarificationTable = ({
             });
 
             if (res?.data) {
-              dispatch(setClarificationData(res?.data));
               getInitData();
             }
           }

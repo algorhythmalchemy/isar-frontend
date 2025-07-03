@@ -17,6 +17,7 @@ import {
   getClarificationStepAll,
   getInstituteDetails,
   PreviewFile,
+  statusClarification,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
@@ -143,8 +144,8 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
         institutionData?.instituteType
       )
         .then((res) => {
-          if (res?.data) {
-            dispatch(setClarificationData(res?.data));
+          if (res) {
+            getInitData();
           }
         })
         .catch((err) => {
@@ -176,27 +177,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           dispatch(setLoader(false));
         });
     }
-  };
-
-  const hanndleClarification = (event, step) => {
-    handleEditClick(event, step);
-    /* switch (step) {
-      case 0:
-        setBasicEligibilityUniId(clarificationId);
-        break;
-      case 1:
-        setGeneralDetailsUniId(clarificationId);
-        break;
-      case 2:
-        setAcadamicDetailsUniId(clarificationId);
-        break;
-      case 3:
-        setDeclarationUniId(clarificationId);
-        break;
-      default:
-        notify({ message: "Warning: Check your inputs.", variant: "warning" });
-        break;
-    } */
   };
 
   const handleEditClick = (event, stepIndex) => {
@@ -255,6 +235,50 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
 
   const handleReopen = (row) => {
     console.log("Reopen", row);
+  };
+
+  const handleSubmitClarification = () => {
+    dispatch(setLoader(true));
+
+    const status = "clarification_required";
+    statusClarification(clarificationId, status)
+      .then((res) => {
+        if (res) {
+          notify({
+            message: ` ${res?.message}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+          notify({
+            message: ` ${res?.detailedMessage}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
   };
 
   const getInitData = () => {
@@ -409,15 +433,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           label="Year of Graduation (Second Latest Batch)"
           value={data?.graduationRecord?.secondLatestGraduationYear || "N/A"}
         />
-        <Box display={"flex"} justifyContent={"center"}>
-          <Button
-            onClick={(e) => {
-              hanndleClarification(e, 0);
-            }}
-          >
-            Start Clarification
-          </Button>
-        </Box>
       </>
     );
   };
@@ -576,15 +591,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
             "boolean"
           )}
         />
-        <Box display={"flex"} justifyContent={"center"}>
-          <Button
-            onClick={(e) => {
-              hanndleClarification(e, 1);
-            }}
-          >
-            Start Clarification
-          </Button>
-        </Box>
       </>
     );
   };
@@ -708,15 +714,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
             "file"
           )}
         />
-        <Box display={"flex"} justifyContent={"center"}>
-          <Button
-            onClick={(e) => {
-              hanndleClarification(e, 2);
-            }}
-          >
-            Start Clarification
-          </Button>
-        </Box>
       </>
     );
   };
@@ -866,15 +863,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
         label="GST Number"
         value={previewData?.declarationAndPayment?.gstNumber || "N/A"}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 3);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -925,27 +913,39 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          {clarificationId && (
+          {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
-          )}
-          {/* <AccordionDetails>
-            {editIndex === index ? (
+          ) : (
+            <AccordionDetails>
+              {/* {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
-              <>
-                {stepRenderers[stepName] ? (
-                  stepRenderers[stepName]()
-                ) : (
-                  <Typography>No content configured for {stepName}.</Typography>
-                )}
-                {stepName === "General Details" && renderAccreditationHistory()}
-                {stepName === "Academic Information" && renderCampuses()}
-                {stepName === "Academic Information" && renderProgrammes()}
-              </>
-            )}
-          </AccordionDetails> */}
+              <> */}
+              {stepRenderers[stepName] ? (
+                stepRenderers[stepName]()
+              ) : (
+                <Typography>No content configured for {stepName}.</Typography>
+              )}
+              {stepName === "General Details" && renderAccreditationHistory()}
+              {stepName === "Academic Information" && renderCampuses()}
+              {stepName === "Academic Information" && renderProgrammes()}
+            </AccordionDetails>
+          )}
         </Accordion>
       ))}
+      {clarificationId && (
+        <Box display={"flex"} justifyContent={"center"} my={2}>
+          <Button
+            variant="contained"
+            color="success"
+            size="large"
+            sx={{ textTransform: "none" }}
+            onClick={handleSubmitClarification}
+          >
+            Submit Clarification
+          </Button>
+        </Box>
+      )}
     </Box>
   );
 };

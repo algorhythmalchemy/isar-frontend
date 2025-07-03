@@ -9,12 +9,16 @@ import {
   TableRow,
   Paper,
   Button,
+  Grid,
 } from "@mui/material";
 import { useRouter } from "next/router";
 import routes from "@/utils/routes";
 import { useAuth } from "@/context/AuthContext";
 import { useDispatch } from "react-redux";
-import { getAssignedInstitutes } from "@/lib/axiosApiServices";
+import {
+  getAssignedInstitutes,
+  statusForAssignedInstitutes,
+} from "@/lib/axiosApiServices";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
@@ -48,6 +52,40 @@ const ManageIrbaTable = () => {
         notify({ message: "Warning: Check your inputs.", variant: "warning" });
         break;
     }
+  };
+
+  const handleAction = (data, type) => {
+    console.log("💵 this is the type", type);
+    dispatch(setLoader(true));
+
+    statusForAssignedInstitutes(data?.instituteId, type)
+      .then((res) => {
+        notify({
+          message: `Success ${type} for ${data?.name}`,
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
   };
 
   useEffect(() => {
@@ -109,15 +147,45 @@ const ManageIrbaTable = () => {
                 <TableCell>{institution.due_date}</TableCell>
                 <TableCell>{institution.status}</TableCell>
                 <TableCell>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={() => {
-                      handleView(institution);
-                    }}
-                  >
-                    View
-                  </Button>
+                  <Grid container spacing={1}>
+                    <Grid size={12}>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        color="info"
+                        fullWidth
+                        onClick={() => {
+                          handleView(institution);
+                        }}
+                      >
+                        View
+                      </Button>
+                    </Grid>
+                    <Grid size={"auto"}>
+                      <Button
+                        variant="contained"
+                        size="small"
+                        color="success"
+                        onClick={() => {
+                          handleAction(institution, "Accept");
+                        }}
+                      >
+                        Accept
+                      </Button>
+                    </Grid>
+                    <Grid size="auto">
+                      <Button
+                        variant="contained"
+                        size="small"
+                        color="error"
+                        onClick={() => {
+                          handleAction(institution, "Reject");
+                        }}
+                      >
+                        Reject
+                      </Button>
+                    </Grid>
+                  </Grid>
                 </TableCell>
               </TableRow>
             ))}

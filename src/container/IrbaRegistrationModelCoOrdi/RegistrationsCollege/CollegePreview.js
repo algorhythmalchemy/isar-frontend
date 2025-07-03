@@ -16,6 +16,7 @@ import {
   getClarificationStepAll,
   getInstituteDetails,
   PreviewFile,
+  statusClarification,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
@@ -171,27 +172,6 @@ const CollegePreview = ({ onEdit, error }) => {
     }
   };
 
-  const hanndleClarification = (event, step) => {
-    handleEditClick(event, step);
-    /*  switch (step) {
-      case 0:
-        setBasicEligibilityData(clarificationId);
-        break;
-      case 1:
-        setGeneralDetailsData(clarificationId);
-        break;
-      case 2:
-        setAcadamicDetailsData(clarificationId);
-        break;
-      case 3:
-        setDeclarationData(clarificationId);
-        break;
-      default:
-        notify({ message: "Warning: Check your inputs.", variant: "warning" });
-        break;
-    } */
-  };
-
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
 
@@ -282,15 +262,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "date"
         )}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 0);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -571,15 +542,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "boolean"
         )}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 1);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -699,15 +661,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "date"
         )}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 2);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -900,15 +853,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "N/A"
         }
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 3);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -959,6 +903,50 @@ const CollegePreview = ({ onEdit, error }) => {
 
   const handleReopen = (row) => {
     console.log("Reopen", row);
+  };
+
+  const handleSubmitClarification = () => {
+    dispatch(setLoader(true));
+
+    const status = "clarification_required";
+    statusClarification(clarificationId, status)
+      .then((res) => {
+        if (res) {
+          notify({
+            message: ` ${res?.message}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+          notify({
+            message: ` ${res?.detailedMessage}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
   };
 
   const getInitData = () => {
@@ -1088,27 +1076,39 @@ const CollegePreview = ({ onEdit, error }) => {
           >
             <Typography variant="h6">{stepName}</Typography>
           </AccordionSummary>
-          {clarificationId && (
+          {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
-          )}
-          {/* <AccordionDetails>
-            {editIndex === index ? (
+          ) : (
+            <AccordionDetails>
+              {/* {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
-              <>
-                {stepRenderers[stepName] ? (
-                  stepRenderers[stepName]()
-                ) : (
-                  <Typography>No content configured for this step.</Typography>
-                )}
-                {stepName === "General Details" && renderAccreditationHistory()}
-                {stepName === "Academic Details" && renderSraRecognitions()}
-                {stepName === "Academic Details" && renderProgrammes()}
-              </>
-            )}
-          </AccordionDetails> */}
+              <> */}
+              {stepRenderers[stepName] ? (
+                stepRenderers[stepName]()
+              ) : (
+                <Typography>No content configured for this step.</Typography>
+              )}
+              {stepName === "General Details" && renderAccreditationHistory()}
+              {stepName === "Academic Details" && renderSraRecognitions()}
+              {stepName === "Academic Details" && renderProgrammes()}
+            </AccordionDetails>
+          )}
         </Accordion>
       ))}
+      {clarificationId && (
+        <Box display={"flex"} justifyContent={"center"} my={2}>
+          <Button
+            variant="contained"
+            color="success"
+            size="large"
+            sx={{ textTransform: "none" }}
+            onClick={handleSubmitClarification}
+          >
+            Submit Clarification
+          </Button>
+        </Box>
+      )}
     </Box>
   );
 };
