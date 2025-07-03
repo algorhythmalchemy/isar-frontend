@@ -18,11 +18,15 @@ import {
   useClarificationMapper,
 } from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { setLoader } from "@/store/uiHelperSlice";
 
 export default function DeclarationPayment({ previewData, clarificationData }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
@@ -120,12 +124,42 @@ export default function DeclarationPayment({ previewData, clarificationData }) {
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
     try {
-      await clarificationStep4(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep4(payload, clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+      if (res?.detailedMessage) {
+        notify({
+          message: `${res.detailedMessage}`,
+          variant: "info",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      }
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
