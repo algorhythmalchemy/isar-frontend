@@ -158,7 +158,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
             });
             if (res?.detailedMessage) {
               notify({
-                message: `${res.description}`,
+                message: `${res.detailedMessage}`,
                 variant: "info",
                 anchorOrigin: {
                   vertical: "top",

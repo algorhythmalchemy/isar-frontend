@@ -152,7 +152,7 @@ const CollegePreview = ({ onEdit, error }) => {
             });
             if (res?.detailedMessage) {
               notify({
-                message: `${res.description}`,
+                message: `${res.detailedMessage}`,
                 variant: "info",
                 anchorOrigin: {
                   vertical: "top",
@@ -1153,7 +1153,9 @@ const CollegePreview = ({ onEdit, error }) => {
             expandIcon={<ExpandMoreIcon />}
             // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
           >
-            <Typography variant="h6">{stepName}</Typography>
+            <Box display={"flex"} justifyContent={"space-between"}>
+              <Typography variant="h6">{stepName}</Typography>
+            </Box>
           </AccordionSummary>
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
