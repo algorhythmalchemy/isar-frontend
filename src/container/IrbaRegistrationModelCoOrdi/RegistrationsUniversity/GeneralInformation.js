@@ -53,6 +53,7 @@ import {
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
+import { useClarificationMapperForUniGeneralInfo } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
 
 export default function GeneralInformation({ previewData, clarificationData }) {
   const { authenticated, userInfo } = useAuth();
@@ -96,22 +97,70 @@ export default function GeneralInformation({ previewData, clarificationData }) {
   };
 
   const clarificationFieldPathMap = {
-    collegeName: "institutionDetails.name",
+    // 2.1 - 2.5: Institution Details
+    universityName: "institutionDetails.name",
     aisheCertificate: "institutionDetails.aisheCertificateDocument",
     addressLine1: "institutionDetails.addressLine1",
     addressLine2: "institutionDetails.addressLine2",
     state: "institutionDetails.state",
     district: "institutionDetails.district",
-    city: "institutionDetails.latestGraduationYear",
+    city: "institutionDetails.townOrCity",
     pincode: "institutionDetails.pincode",
     location: "institutionDetails.locationType",
     website: "institutionDetails.websiteUrl",
+
+    // 2.6: Communication Details (Head of Institution)
+    instiHeadName: "communicationDetails.headOfInstitution",
+    instiDesignation: "communicationDetails.headDesignation",
+    instiAlternateMobile: "communicationDetails.alternateMobileNumber",
+    instiAlternateEmail: "communicationDetails.alternateEmailId",
+
+    // 2.7: Quality Assurance Details (IQAC)
+    iqacName: "qualityAssuranceDetails.iqacDirectorName",
+    iqacDesignation: "qualityAssuranceDetails.directorDesignation",
+    iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
+    iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
+    iqacEmail: "qualityAssuranceDetails.officialEmailId",
+    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
+
+    // 2.8 - 2.14: Classification & Type
+    natureOfUniversityAct: "classification.natureByAct",
+    specialStatus: "classification.specialStatus",
+    natureByManagement: "classification.natureByManagement",
+    genderSpecific: "classification.genderClassification",
+    typeOfUniversity: "classification.type",
+    specificType: "classification.discipline",
+
+    // 2.12: Minority Status
+    // Note: The clarification is on the uploaded document, not the radio button itself.
+    minorityStatusYes: "minorityStatus.minorityCertificateDocument",
+
+    // 2.15: Student Enrollment
+    maleStudents: "studentEnrollment.male",
+    femaleStudents: "studentEnrollment.female",
+    transgenderStudents: "studentEnrollment.transgender",
+    totalStudents: "studentEnrollment.total",
+
+    // 2.16: Previous Accreditation
+    // These keys are dynamic. The mapper function should handle the index replacement.
+    // e.g., 'previouslyAccreditedYes[0].cycle' maps to 'previousAccreditation.accreditationRecords[0].cycle'
+    "previouslyAccreditedYes[].cycle":
+      "previousAccreditation.accreditationRecords[].cycle",
+    "previouslyAccreditedYes[].grade":
+      "previousAccreditation.accreditationRecords[].grade",
+    "previouslyAccreditedYes[].cgpa":
+      "previousAccreditation.accreditationRecords[].cgpa",
+    "previouslyAccreditedYes[].declarationDate":
+      "previousAccreditation.accreditationRecords[].declarationDate",
+
+    // The logic in your `useClarificationMapper` and `buildClarificationData` hooks
+    // will use these mappings to correctly structure the payload for the API.
   };
 
   const closeClarificationDialog = () =>
     setClarificationDialog((prev) => ({ ...prev, open: false }));
 
-  const getClarificationPayload = useClarificationMapper(
+  const getClarificationPayload = useClarificationMapperForUniGeneralInfo(
     clarificationFieldPathMap
   );
 
@@ -122,10 +171,10 @@ export default function GeneralInformation({ previewData, clarificationData }) {
     if (!field || !message?.trim()) return;
 
     // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+    // await formik.setFieldValue(`clarificationData.${field}`, {
+    //   isClarificationRequired: true,
+    //   clarificationMessage: message,
+    // });
 
     // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
@@ -135,7 +184,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
         clarificationMessage: message,
       },
     };
-
+    await formik.setFieldValue("clarificationData", newClarificationData);
     const savePayload = getClarificationPayload(newClarificationData);
     setPayload(savePayload);
     // 3. Close dialog
@@ -762,7 +811,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
             <Typography variant="h6">State/UT</Typography>
             <ClarifiableField
               fieldName="state"
-              fieldLabel={`${!values?.state ? "Select" : ""}`}
+              fieldLabel="State/UT"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
@@ -787,7 +836,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
             <Typography variant="h6">District</Typography>
             <ClarifiableField
               fieldName="district"
-              fieldLabel={`${!values?.district ? "Select" : ""}`}
+              fieldLabel="District"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
@@ -1818,17 +1867,18 @@ export default function GeneralInformation({ previewData, clarificationData }) {
 
           {/* Previously Accredited */}
           <Grid size={12}>
-            <FormControl>
-              <Typography variant="h6">
-                2.16 Are you previously accredited or not ? &nbsp;
-                <HelpTooltip title="NAAC Accreditation Status" />
-              </Typography>
-              <ClarifiableField
-                fieldName="previouslyAccredited"
-                fieldLabel="Are you previously accredited or not"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              >
+            <ClarifiableField
+              fieldName="previouslyAccredited"
+              fieldLabel="Are you previously accredited or not"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <FormControl>
+                <Typography variant="h6">
+                  2.16 Are you previously accredited or not ? &nbsp;
+                  <HelpTooltip title="NAAC Accreditation Status" />
+                </Typography>
+
                 <RadioGroup
                   row
                   name="previouslyAccredited"
@@ -1848,8 +1898,8 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     disabled={isPreviouslyAccreditedToggle}
                   />
                 </RadioGroup>
-              </ClarifiableField>
-            </FormControl>
+              </FormControl>
+            </ClarifiableField>
 
             {formik.values?.previouslyAccredited === "yes" && (
               <Box>
@@ -1981,14 +2031,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <ClarifiableField
-                          fieldName="declarationDate"
+                          fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                           fieldLabel="Date of Declaration"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <DatePicker
                             label="Date of Declaration"
-                            name="declarationDate"
+                            name={`previouslyAccreditedYes[${index}].declarationDate`}
                             value={item.declarationDate}
                             onChange={(value) => {
                               const field = `previouslyAccreditedYes[${index}].declarationDate`;

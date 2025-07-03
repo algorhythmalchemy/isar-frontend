@@ -47,6 +47,7 @@ import {
 } from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
+import { useClarificationMapperForUniAcadanicInfo } from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
 
 export default function AcademicInformation({
   previewData,
@@ -84,57 +85,66 @@ export default function AcademicInformation({
     });
   };
 
-  //all fields pending
   const clarificationFieldPathMap = {
-    collegeName: "institutionDetails.name",
-    aisheCertificate: "institutionDetails.aisheCertificateDocument",
-    addressLine1: "institutionDetails.addressLine1",
-    addressLine2: "institutionDetails.addressLine2",
-    state: "institutionDetails.state",
-    district: "institutionDetails.district",
-    city: "institutionDetails.latestGraduationYear",
-    pincode: "institutionDetails.pincode",
-    location: "institutionDetails.locationType",
-    website: "institutionDetails.websiteUrl",
+    // 3.1 SRA Compliance
+    // The mapper must dynamically replace '[${index}]' with the actual index (0, 1, 2...).
+    "sraRecognitions[${index}].sraRecognition":
+      "sraCompliance.recognizedPrograms[${index}].selectedSra",
+    "sraRecognitions[${index}].isSRAFile":
+      "sraCompliance.recognizedPrograms[${index}].recognitionDocument",
 
-    instiHeadName: "communicationDetails.headOfInstitution",
-    instiDesignation: "communicationDetails.headDesignation",
-    // instiRegisteredMobile: "communicationDetails.latestGraduationYear",
-    instiAlternateMobile: "communicationDetails.alternateMobileNumber",
-    // instiRegisteredEmail: "communicationDetails.latestGraduationYear",
-    instiAlternateEmail: "communicationDetails.alternateEmailId",
+    // 3.2 Regional Centres / Campuses
+    // The mapper must dynamically replace '[${index}]' with the actual index.
+    "campuses[${index}].nameofcampus":
+      "recognizedRegionalUnits[${index}].campusName",
+    "campuses[${index}].uploadUGC":
+      "recognizedRegionalUnits[${index}].approvalDocument",
+    "campuses[${index}].country": "recognizedRegionalUnits[${index}].country",
+    "campuses[${index}].state": "recognizedRegionalUnits[${index}].state",
+    "campuses[${index}].address": "recognizedRegionalUnits[${index}].address",
 
-    iqacName: "qualityAssuranceDetails.iqacDirectorName",
-    iqacDesignation: "qualityAssuranceDetails.directorDesignation",
-    iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
-    iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
-    iqacEmail: "qualityAssuranceDetails.officialEmailId",
-    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
+    // 3.3 UGC Recognition Details
+    section2fFile: "ugcRecognitionDetails.section2f.recognitionDocument",
+    section2fDate: "ugcRecognitionDetails.section2f.dateOfRecognition",
+    section12BFile: "ugcRecognitionDetails.section12b.recognitionDocument",
+    section12BDate: "ugcRecognitionDetails.section12b.dateOfRecognition",
+    section3: "ugcRecognitionDetails.section3.recognitionStatus", // Note: This maps the radio button value
+    section3File: "ugcRecognitionDetails.section3.recognitionDocument",
+    section3Date: "ugcRecognitionDetails.section3.dateOfRecognition",
 
-    natureByManagement: "graduationRecord.latestGraduationYear",
-    genderSpecific: "graduationRecord.secondLatestGraduationYear",
-    natureOfFunding: "graduationRecord.secondLatestGraduationYear",
-    minorityStatus: "graduationRecord.latestGraduationYear",
-    minorityStatusYes: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileSize: "graduationRecord.latestGraduationYear",
-    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileUrl: "graduationRecord.latestGraduationYear",
-    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileType: "graduationRecord.latestGraduationYear",
-    typeOfUniversity: "graduationRecord.secondLatestGraduationYear",
-    specificType: "graduationRecord.secondLatestGraduationYear",
-    maleStudents: "graduationRecord.latestGraduationYear",
-    femaleStudents: "graduationRecord.secondLatestGraduationYear",
-    transgenderStudents: "graduationRecord.latestGraduationYear",
-    totalStudents: "graduationRecord.secondLatestGraduationYear",
-    previouslyAccredited: "graduationRecord.latestGraduationYear",
-    previouslyAccreditedYes: "graduationRecord.secondLatestGraduationYear",
+    // 3.4 Parent Ministry Jurisdiction
+    isUniversitystatecentral: "parentMinistryJurisdiction.jurisdictionType",
+    nameofministry: "parentMinistryJurisdiction.nameOfTheMinistry",
+    isministryFile: "parentMinistryJurisdiction.jurisdictionDocument",
+
+    // 3.5 Academic Programme Details
+
+    // Part 1: Level-wise program counts
+    // The mapper must dynamically replace '[${index}]' with the actual index.
+    "programmes[${index}].level":
+      "academicProgramDetails.totalProgramsByLevel[${index}].level",
+    "programmes[${index}].numberOfProgrammes":
+      "academicProgramDetails.totalProgramsByLevel[${index}].numberOfPrograms",
+
+    // Part 2: Discipline details by level
+    // SPECIAL HANDLING REQUIRED: The mapper needs to be more advanced for this part.
+    // It must parse pIndex and dIndex from the Formik field name,
+    // then look up the actual `levelId` from `formik.values.programmes[pIndex].level`,
+    // and finally, use that `levelId` to construct the backend path.
+    "programmes[${pIndex}].disciplines[${dIndex}].degree":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].degreeName",
+    "programmes[${pIndex}].disciplines[${dIndex}].department":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].departmentName",
+    "programmes[${pIndex}].disciplines[${dIndex}].specialization":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].specializationName",
+    "programmes[${pIndex}].disciplines[${dIndex}].sRARecognition":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].sraRecognitionStatus",
   };
 
   const closeClarificationDialog = () =>
     setClarificationDialog((prev) => ({ ...prev, open: false }));
 
-  const getClarificationPayload = useClarificationMapper(
+  const getClarificationPayload = useClarificationMapperForUniAcadanicInfo(
     clarificationFieldPathMap
   );
 
@@ -145,10 +155,10 @@ export default function AcademicInformation({
     if (!field || !message?.trim()) return;
 
     // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+    // await formik.setFieldValue(`clarificationData.${field}`, {
+    //   isClarificationRequired: true,
+    //   clarificationMessage: message,
+    // });
 
     // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
@@ -158,9 +168,14 @@ export default function AcademicInformation({
         clarificationMessage: message,
       },
     };
-
-    const savePayload = getClarificationPayload(newClarificationData);
+    // await formik.setFieldValue("clarificationData", newClarificationData);
+    const updatedFormikValues = {
+      ...formik.values,
+      clarificationData: newClarificationData,
+    };
+    const savePayload = getClarificationPayload(updatedFormikValues);
     setPayload(savePayload);
+    await formik.setFieldValue("clarificationData", newClarificationData);
     // 3. Close dialog
     closeClarificationDialog();
   };
@@ -1444,8 +1459,8 @@ export default function AcademicInformation({
                         </Box>
                       </LocalizationProvider> */}
                       <ClarifiableField
-                        fieldName="doeotuDate"
-                        fieldLabel="Select date (DD-MM-YYYY)"
+                        fieldName={dateKey}
+                        fieldLabel={`Select date for ${section.label}`}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
@@ -1453,21 +1468,27 @@ export default function AcademicInformation({
                           fullWidth
                           views={["year", "month", "day"]}
                           label="Select date (DD-MM-YYYY)"
-                          name="doeotuDate"
-                          value={values?.[dateKey] || null}
+                          name={dateKey}
+                          value={
+                            values?.[dateKey] ? dayjs(values?.[dateKey]) : null
+                          }
                           onChange={(value) => {
-                            formik.setFieldValue("dateKey", value);
+                            formik.setFieldValue(
+                              dateKey,
+                              value ? dayjs(value).format("YYYY-MM-DD") : null
+                            );
                           }}
-                          onBlur={() => formik.setFieldTouched("dateKey", true)}
+                          onBlur={() => formik.setFieldTouched(dateKey, true)}
                           minDate={dayjs(minYear)}
                           maxDate={dayjs(maxDate)}
                           slotProps={{
                             textField: {
                               required: true,
+                              // CORRECT: Use dateKey to access touched and errors state
                               helperText:
                                 formik.touched?.[dateKey] &&
                                 formik.errors?.[dateKey]
-                                  ? formik.errors?.[dateKey]
+                                  ? formik.errors[dateKey]
                                   : " ",
                               error: Boolean(
                                 formik.touched?.[dateKey] &&
