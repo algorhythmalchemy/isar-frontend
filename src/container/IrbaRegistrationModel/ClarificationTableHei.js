@@ -28,7 +28,7 @@ const ClarificationTableHei = ({
     (state) => state?.irbaClarification?.institutionData
   );
   const dispatch = useDispatch();
-  const [clarificationHistData, setClarificationHistData] = useState(null);
+  const [clarificationHistData, setClarificationHistData] = useState([]);
   const router = useRouter();
   const { notify } = useNotifier();
 
@@ -41,6 +41,8 @@ const ClarificationTableHei = ({
         }
       })
       .catch((err) => {
+        console.log(err, "error item");
+        setClarificationHistData([]);
         notify({
           message: ` ${
             err?.response?.data?.message ||
@@ -64,65 +66,91 @@ const ClarificationTableHei = ({
     getInitData();
   }, []);
 
+  console.log(clarificationHistData, "clarificationHistData");
+
   return (
     <Grid container direction={"column"}>
       <Grid item>
         <Typography variant="h5">Clarification Table</Typography>
       </Grid>
 
-      <Grid item>
-        <TableContainer component={Paper} sx={{ mt: 2 }}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Status</TableCell>
-                <TableCell>Created At</TableCell>
-                <TableCell>Updated At</TableCell>
-                <TableCell align="center">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {clarificationHistData?.data?.map((row, idx) => (
-                <TableRow key={idx} hover>
-                  <TableCell>{row.status}</TableCell>
-                  <TableCell>
-                    {new Date(row.createdAt).toLocaleString()}
-                  </TableCell>
-                  <TableCell>
-                    {new Date(row.updatedAt).toLocaleString()}
-                  </TableCell>
-                  <TableCell align="center">
-                    <Button
-                      variant="contained"
-                      size="small"
-                      onClick={() =>
-                        router.push({
-                          pathname: "/maincontent",
-                          query: { clarificationId: row?.id },
-                        })
-                      }
-                      disabled={
-                        row?.status == "clarification_closed" ? true : false
-                      }
-                    >
-                      {row?.status == "clarification_closed"
-                        ? "closed"
-                        : "Opean"}
-                    </Button>
-                  </TableCell>
+      {clarificationHistData.length !== 0 ? (
+        <Grid item>
+          <TableContainer component={Paper} sx={{ mt: 2 }}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Created At</TableCell>
+                  <TableCell>Updated At</TableCell>
+                  <TableCell align="center">Action</TableCell>
                 </TableRow>
-              ))}
-              {clarificationHistData?.data?.length === 0 && (
+              </TableHead>
+              <TableBody>
+                {clarificationHistData?.data?.map((row, idx) => (
+                  <TableRow key={idx} hover>
+                    <TableCell>{row.status}</TableCell>
+                    <TableCell>
+                      {new Date(row.createdAt).toLocaleString()}
+                    </TableCell>
+                    <TableCell>
+                      {new Date(row.updatedAt).toLocaleString()}
+                    </TableCell>
+                    <TableCell align="center">
+                      <Button
+                        variant="contained"
+                        size="small"
+                        onClick={() =>
+                          router.push({
+                            pathname: "/maincontent",
+                            query: { clarificationId: row?.id },
+                          })
+                        }
+                        disabled={
+                          row?.status == "clarification_closed" ? true : false
+                        }
+                      >
+                        {row?.status == "clarification_closed"
+                          ? "closed"
+                          : "Opean"}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {clarificationHistData?.data?.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={4} align="center">
+                      No Clarification data available
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Grid>
+      ) : (
+        <Grid item>
+          <TableContainer component={Paper} sx={{ mt: 2 }}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Created At</TableCell>
+                  <TableCell>Updated At</TableCell>
+                  <TableCell align="center">Action</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 <TableRow>
                   <TableCell colSpan={4} align="center">
                     No Clarification data available
                   </TableCell>
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </Grid>
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Grid>
+      )}
     </Grid>
   );
 };
