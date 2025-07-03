@@ -400,3 +400,17 @@ export const statusForAssignedInstitutes = async (id, status) => {
   // return res && res.data ? res.data : null;
   return true;
 };
+
+export const submitCollegeStep1 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `common/update-step-1?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const submitCollegeStep4 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `common/update-step-4?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};

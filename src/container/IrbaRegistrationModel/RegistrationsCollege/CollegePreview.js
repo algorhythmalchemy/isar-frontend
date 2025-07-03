@@ -11,12 +11,17 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import {
+  getClarificationStepAll,
+  getInstituteDetails,
+  PreviewFile,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
 import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/router";
 
 dayjs.extend(customParseFormat);
 
@@ -96,6 +101,9 @@ const formatDisplayValue = (value, fieldType) => {
 };
 
 const CollegePreview = ({ steps, onEdit }) => {
+  const router = useRouter();
+  const { clarificationId } = router?.query;
+
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
   const { userInfo } = useAuth();
@@ -103,6 +111,16 @@ const CollegePreview = ({ steps, onEdit }) => {
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [requireFieldData, setRequireFieldData] = useState({});
+
+  const getClarificationStepAllData = async (clarificationId) => {
+    try {
+      const res = await getClarificationStepAll(clarificationId);
+      setRequireFieldData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -145,6 +163,12 @@ const CollegePreview = ({ steps, onEdit }) => {
     };
   }, [userRegId]);
 
+  useEffect(() => {
+    if (clarificationId !== undefined) {
+      getClarificationStepAllData(clarificationId);
+    }
+  }, [clarificationId]);
+
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
     if (editIndex !== stepIndex) {
@@ -156,13 +180,35 @@ const CollegePreview = ({ steps, onEdit }) => {
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibilityCollege previewData={previewData} />;
+        return (
+          <BasicEligibilityCollege
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.basicEligibility}
+          />
+        );
       case "General Details":
-        return <GeneralInformationCollege previewData={previewData} />;
+        return (
+          <GeneralInformationCollege
+            previewData={previewData}
+            clarificationId={true}
+          />
+        );
       case "Academic Details":
-        return <AcademicInformationCollege previewData={previewData} />;
+        return (
+          <AcademicInformationCollege
+            previewData={previewData}
+            clarificationId={true}
+          />
+        );
       case "Declaration & Payment":
-        return <DeclarationPaymentCollege previewData={previewData} />;
+        return (
+          <DeclarationPaymentCollege
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.declarationAndPayment}
+          />
+        );
       default:
         return null;
     }

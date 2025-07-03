@@ -47,7 +47,10 @@ import { fallbackSchema } from "./validationSchemas";
 import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo } from "../formikHelpers";
 
-export default function GeneralInformationCollege({ previewData }) {
+export default function GeneralInformationCollege({
+  previewData,
+  clarificationId,
+}) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const [districtOp, setDistrictOp] = useState([]);
@@ -464,7 +467,7 @@ export default function GeneralInformationCollege({ previewData }) {
             </Typography>
             <TextField
               autoComplete="off"
-              disabled
+              disabled={clarificationId}
               fullWidth
               placeholder="Enter Name of the University"
               name="collegeName"
@@ -481,10 +484,10 @@ export default function GeneralInformationCollege({ previewData }) {
             <Typography variant="h6">2.2 AISHE ID{requireSpan()}</Typography>
             <TextField
               autoComplete="off"
+              disabled={clarificationId}
               required
               fullWidth
               value={values?.aisheId}
-              disabled
               error={touched.aisheId && Boolean(errors.aisheId)}
               helperText={touched.aisheId && errors.aisheId}
               size="small"
@@ -523,6 +526,7 @@ export default function GeneralInformationCollege({ previewData }) {
               required
               mediaId={values.aisheCertificateFileId || ""}
               formik={formik}
+              disabled={clarificationId}
             />
             {isAishe && (
               <Box
@@ -548,6 +552,7 @@ export default function GeneralInformationCollege({ previewData }) {
               error={touched.addressLine1 && Boolean(errors.addressLine1)}
               helperText={touched.addressLine1 && errors.addressLine1}
               sx={textField}
+              disabled={clarificationId}
             />
           </Grid>
 
@@ -567,6 +572,7 @@ export default function GeneralInformationCollege({ previewData }) {
               error={touched.addressLine2 && Boolean(errors.addressLine2)}
               helperText={touched.addressLine2 && errors.addressLine2}
               sx={textField}
+              disabled={clarificationId}
             />
           </Grid>
 
@@ -586,6 +592,7 @@ export default function GeneralInformationCollege({ previewData }) {
               helperText={touched.state && errors.state}
               options={sateOp}
               sx={styeleTextDropdwon}
+              disabled={clarificationId}
             />
           </Grid>
 
@@ -605,7 +612,7 @@ export default function GeneralInformationCollege({ previewData }) {
               helperText={touched.district && errors.district}
               options={districtOp}
               sx={styeleTextDropdwon}
-              disabled={!values?.state}
+              disabled={!values?.state || clarificationId}
             />
           </Grid>
 
@@ -624,6 +631,7 @@ export default function GeneralInformationCollege({ previewData }) {
               helperText={touched.city && errors.city}
               placeholder="Enter Town/City Name"
               sx={textField}
+              disabled={clarificationId}
             />
           </Grid>
 
@@ -647,6 +655,7 @@ export default function GeneralInformationCollege({ previewData }) {
               helperText={touched.pincode && errors.pincode}
               placeholder="Enter Pincode"
               sx={textField}
+              disabled={clarificationId}
             />
           </Grid>
           <Grid size={12}>
@@ -668,6 +677,7 @@ export default function GeneralInformationCollege({ previewData }) {
                     value={loc}
                     control={<Radio sx={{ color: "grey" }} />}
                     label={loc}
+                    disabled={clarificationId}
                   />
                 ))}
               </RadioGroup>
@@ -695,6 +705,7 @@ export default function GeneralInformationCollege({ previewData }) {
               error={touched.website && Boolean(errors.website)}
               helperText={touched.website && errors.website}
               sx={textField}
+              disabled={clarificationId}
             />
           </Grid>
           {/* Communication Details */}
@@ -713,6 +724,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     required
                     fullWidth
                     name="instiHeadName"
@@ -737,6 +749,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     required
                     fullWidth
                     name="instiDesignation"
@@ -762,7 +775,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   <TextField
                     fullWidth
                     name="instiRegisteredMobile"
-                    disabled
+                    disabled={clarificationId}
                     autoComplete="off"
                     value={formik.values?.instiRegisteredMobile}
                     onChange={formik.handleChange}
@@ -815,6 +828,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   <TextField
                     fullWidth
                     name="instiAlternateMobile"
+                    disabled={clarificationId}
                     autoComplete="off"
                     onInput={(e) => {
                       e.target.value = e.target.value
@@ -874,7 +888,7 @@ export default function GeneralInformationCollege({ previewData }) {
                     fullWidth
                     required
                     name="instiRegisteredEmail"
-                    disabled
+                    disabled={clarificationId}
                     autoComplete="off"
                     value={formik.values?.instiRegisteredEmail}
                     onChange={formik.handleChange}
@@ -898,6 +912,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     fullWidth
+                    disabled={clarificationId}
                     name="instiAlternateEmail"
                     autoComplete="off"
                     value={formik.values?.instiAlternateEmail}
@@ -927,6 +942,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     required
                     fullWidth
                     placeholder="Name of the IQAC Director"
@@ -949,6 +965,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     required
                     fullWidth
                     placeholder="Enter Designation"
@@ -974,6 +991,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     required
                     fullWidth
                     name="iqacMobile"
@@ -1030,6 +1048,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     fullWidth
                     placeholder="Enter your mobile number"
                     name="iqacAlternateMobile"
@@ -1087,6 +1106,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     required
                     fullWidth
                     placeholder="Enter Email-id"
@@ -1110,6 +1130,7 @@ export default function GeneralInformationCollege({ previewData }) {
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={clarificationId}
                     fullWidth
                     placeholder="Enter Email-id"
                     name="iqacAlternateEmail"
@@ -1160,6 +1181,7 @@ export default function GeneralInformationCollege({ previewData }) {
                 {values?.minorityStatus === "yes" && (
                   <Grid size={12}>
                     <MuiFileUploadComponent
+                      disabled={clarificationId}
                       name={"minorityStatusYes"}
                       value={values?.minorityStatusYes}
                       onClear={() => {
@@ -1234,6 +1256,7 @@ export default function GeneralInformationCollege({ previewData }) {
             </FormControl>
             {values?.natureByManagement === "Private" && (
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 required
                 label={"Select"}
@@ -1259,6 +1282,7 @@ export default function GeneralInformationCollege({ previewData }) {
               2.10 Specify the College by Gender {requireSpan()}
             </Typography>
             <SelectDropdown
+              disabled={clarificationId}
               fullWidth
               required
               label={"Select"}
@@ -1324,7 +1348,7 @@ export default function GeneralInformationCollege({ previewData }) {
                     value={values[name]}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    disabled={disabled}
+                    disabled={disabled || clarificationId}
                     error={touched[name] && Boolean(errors[name])}
                     helperText={touched[name] && errors[name]}
                     sx={textField}
@@ -1369,6 +1393,7 @@ export default function GeneralInformationCollege({ previewData }) {
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
+                          disabled={clarificationId}
                           autoComplete="off"
                           required
                           placeholder="Enter Cycle details"
@@ -1406,6 +1431,7 @@ export default function GeneralInformationCollege({ previewData }) {
                           sx={textField}
                         /> */}
                         <SelectDropdown
+                          disabled={clarificationId}
                           fullWidth
                           required
                           label="Select Grade"
@@ -1445,6 +1471,7 @@ export default function GeneralInformationCollege({ previewData }) {
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
                           autoComplete="off"
+                          disabled={clarificationId}
                           required
                           placeholder="Enter CGPA"
                           fullWidth
@@ -1508,6 +1535,7 @@ export default function GeneralInformationCollege({ previewData }) {
                           label="Date of Declaration"
                           name="declarationDate"
                           value={item.declarationDate}
+                          disabled={clarificationId}
                           onChange={(value) => {
                             const field = `previouslyAccreditedYes[${index}].declarationDate`;
                             setFieldValue(field, value);
