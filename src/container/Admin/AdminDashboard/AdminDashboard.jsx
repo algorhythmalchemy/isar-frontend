@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -14,6 +14,7 @@ import {
   LinearProgress,
   useMediaQuery,
   Button,
+  CircularProgress,
 } from "@mui/material";
 import {
   BarChart,
@@ -36,88 +37,65 @@ import {
   ArrowDownward as ArrowDownwardIcon,
 } from "@mui/icons-material";
 
+import { getDashboardStatistics } from "@/lib/axiosApiServices";
+
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("all");
+  const [dashboardData, setDashboardData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // Sample data for the dashboard
-  const dashboardData = {
-    cards: [
-      {
-        title: "Total IRBA",
-        value: 12,
-        college: 8,
-        university: 4,
-        bgColor: theme.palette.warning.main,
-        icon: <SchoolIcon />,
-        trend: "up",
-        trendValue: "12%",
-      },
-      {
-        title: "Total ISAR",
-        value: 8,
-        college: 5,
-        university: 3,
-        bgColor: theme.palette.success.main,
-        icon: <CheckCircleIcon />,
-        trend: "up",
-        trendValue: "8%",
-      },
-    ],
-    registrationData: {
-      all: {
-        labels: ["College", "University", "Total"],
-        newRegistration: [8500, 1500, 10000],
-        total: [9000, 1800, 10800],
-      },
-      today: {
-        labels: ["College", "University", "Total"],
-        newRegistration: [85, 15, 100],
-        total: [90, 18, 108],
-      },
-      lastWeek: {
-        labels: ["College", "University", "Total"],
-        newRegistration: [600, 100, 700],
-        total: [630, 120, 750],
-      },
-      lastMonth: {
-        labels: ["College", "University", "Total"],
-        newRegistration: [2500, 400, 2900],
-        total: [2700, 500, 3200],
-      },
-    },
-    recentActivities: [
-      {
-        id: 1,
-        title: "New college registration",
-        time: "10 min ago",
-        type: "college",
-        unread: true,
-      },
-      {
-        id: 2,
-        title: "University approval completed",
-        time: "25 min ago",
-        type: "university",
-        unread: false,
-      },
-      {
-        id: 3,
-        title: "IRBA submission received",
-        time: "1 hour ago",
-        type: "college",
-        unread: true,
-      },
-      {
-        id: 4,
-        title: "New university registration",
-        time: "2 hours ago",
-        type: "university",
-        unread: false,
-      },
-    ],
-  };
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await getDashboardStatistics();
+
+        if (response && response.success) {
+          // Transform the API data to match our component's expected structure
+          const transformedData = {
+            cards: response.data.cards.map((card) => ({
+              ...card,
+              bgColor:
+                card.title === "Total IRBA"
+                  ? theme.palette.warning.main
+                  : theme.palette.success.main,
+              icon:
+                card.title === "Total IRBA" ? (
+                  <SchoolIcon />
+                ) : (
+                  <CheckCircleIcon />
+                ),
+            })),
+            registrationData: response.data.registrationData,
+            recentActivities: response.data.recentActivities,
+            institutionDistribution: response.data.institutionDistribution || [
+              {
+                name: "College",
+                value: response.data.registrationData.all.total[0],
+              },
+              {
+                name: "University",
+                value: response.data.registrationData.all.total[1],
+              },
+            ],
+          };
+
+          setDashboardData(transformedData);
+        } else {
+          setError("Failed to fetch dashboard data");
+        }
+      } catch (err) {
+        setError(err.message || "An error occurred while fetching data");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [theme]);
 
   const COLORS = [
     theme.palette.primary.main,
@@ -126,6 +104,8 @@ const AdminDashboard = () => {
   ];
 
   const renderBarChart = (data) => {
+    if (!data) return null;
+
     const chartData = data.labels.map((label, index) => ({
       name: label,
       "New Registration": data.newRegistration[index],
@@ -173,10 +153,21 @@ const AdminDashboard = () => {
   };
 
   const renderPieChart = () => {
-    const data = [
-      { name: "College", value: 8500 },
-      { name: "University", value: 1500 },
-    ];
+    if (!dashboardData) return null;
+
+    const data =
+      dashboardData.institutionDistribution.length > 0
+        ? dashboardData.institutionDistribution
+        : [
+            {
+              name: "College",
+              value: dashboardData.registrationData.all.total[0],
+            },
+            {
+              name: "University",
+              value: dashboardData.registrationData.all.total[1],
+            },
+          ];
 
     return (
       <ResponsiveContainer width="100%" height={isSmallScreen ? 200 : 250}>
@@ -187,7 +178,7 @@ const AdminDashboard = () => {
             cy="50%"
             labelLine={false}
             outerRadius={isSmallScreen ? 70 : 90}
-            fill="#8884d8"
+            fill={theme.palette.warning.main}
             dataKey="value"
             label={({
               cx,
@@ -257,6 +248,62 @@ const AdminDashboard = () => {
   };
 
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
+
+  if (loading) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (error) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+          flexDirection: "column",
+        }}
+      >
+        <Typography color="error" variant="h6">
+          {error}
+        </Typography>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={() => window.location.reload()}
+          sx={{ mt: 2 }}
+        >
+          Retry
+        </Button>
+      </Box>
+    );
+  }
+
+  if (!dashboardData) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
+      >
+        <Typography variant="h6">No data available</Typography>
+      </Box>
+    );
+  }
 
   return (
     <Box
@@ -470,7 +517,7 @@ const AdminDashboard = () => {
                     />
                     <LinearProgress
                       variant="determinate"
-                      value={(card.college / card.value) * 100}
+                      value={(card.college / (card.value || 1)) * 100}
                       sx={{
                         flexGrow: 1,
                         height: 6,
@@ -736,93 +783,111 @@ const AdminDashboard = () => {
                     },
                   }}
                 >
-                  {dashboardData.recentActivities.map((activity) => (
-                    <Box
-                      key={activity.id}
-                      sx={{
-                        mb: 1.5,
-                        cursor: "pointer",
-                        transition: "background-color 0.2s",
-                        borderRadius: "8px",
-                        p: 1,
-                        backgroundColor: activity.unread
-                          ? theme.palette.action.selected
-                          : "transparent",
-                        "&:hover": {
-                          backgroundColor: theme.palette.action.hover,
-                        },
-                      }}
-                    >
+                  {dashboardData.recentActivities.length > 0 ? (
+                    dashboardData.recentActivities.map((activity) => (
                       <Box
+                        key={activity.id}
                         sx={{
-                          display: "flex",
-                          alignItems: "flex-start",
+                          mb: 1.5,
+                          cursor: "pointer",
+                          transition: "background-color 0.2s",
+                          borderRadius: "8px",
+                          p: 1,
+                          backgroundColor: activity.unread
+                            ? theme.palette.action.selected
+                            : "transparent",
+                          "&:hover": {
+                            backgroundColor: theme.palette.action.hover,
+                          },
                         }}
                       >
-                        <Avatar
+                        <Box
                           sx={{
-                            bgcolor:
-                              activity.type === "college"
-                                ? theme.palette.info.main
-                                : theme.palette.warning.main,
-                            width: isSmallScreen ? 32 : 36,
-                            height: isSmallScreen ? 32 : 36,
-                            mr: 1.5,
+                            display: "flex",
+                            alignItems: "flex-start",
                           }}
                         >
-                          {activity.type === "college" ? (
-                            <SchoolIcon fontSize="small" />
-                          ) : (
-                            <EventIcon fontSize="small" />
-                          )}
-                        </Avatar>
-                        <Box sx={{ flex: 1 }}>
-                          <Typography
-                            variant="body2"
-                            fontWeight="medium"
+                          <Avatar
                             sx={{
-                              fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
-                              lineHeight: 1.4,
+                              bgcolor:
+                                activity.type === "college"
+                                  ? theme.palette.info.main
+                                  : theme.palette.warning.main,
+                              width: isSmallScreen ? 32 : 36,
+                              height: isSmallScreen ? 32 : 36,
+                              mr: 1.5,
                             }}
                           >
-                            {activity.title}
-                            {activity.unread && (
-                              <Box
-                                component="span"
-                                sx={{
-                                  display: "inline-block",
-                                  width: "6px",
-                                  height: "6px",
-                                  borderRadius: "50%",
-                                  backgroundColor: theme.palette.primary.main,
-                                  ml: 1,
-                                  verticalAlign: "middle",
-                                }}
-                              />
+                            {activity.type === "college" ? (
+                              <SchoolIcon fontSize="small" />
+                            ) : (
+                              <EventIcon fontSize="small" />
                             )}
-                          </Typography>
-                          <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            sx={{
-                              fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
-                              display: "block",
-                              mt: 0.25,
-                            }}
-                          >
-                            {activity.time}
-                          </Typography>
+                          </Avatar>
+                          <Box sx={{ flex: 1 }}>
+                            <Typography
+                              variant="body2"
+                              fontWeight="medium"
+                              sx={{
+                                fontSize: isSmallScreen
+                                  ? "0.75rem"
+                                  : "0.875rem",
+                                lineHeight: 1.4,
+                              }}
+                            >
+                              {activity.title}
+                              {activity.unread && (
+                                <Box
+                                  component="span"
+                                  sx={{
+                                    display: "inline-block",
+                                    width: "6px",
+                                    height: "6px",
+                                    borderRadius: "50%",
+                                    backgroundColor: theme.palette.primary.main,
+                                    ml: 1,
+                                    verticalAlign: "middle",
+                                  }}
+                                />
+                              )}
+                            </Typography>
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              sx={{
+                                fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
+                                display: "block",
+                                mt: 0.25,
+                              }}
+                            >
+                              {activity.time}
+                            </Typography>
+                          </Box>
                         </Box>
+                        <Divider
+                          sx={{
+                            mt: 1,
+                            borderColor: theme.palette.divider,
+                            opacity: 0.5,
+                          }}
+                        />
                       </Box>
-                      <Divider
-                        sx={{
-                          mt: 1,
-                          borderColor: theme.palette.divider,
-                          opacity: 0.5,
-                        }}
-                      />
+                    ))
+                  ) : (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        height: "100%",
+                        minHeight: "150px",
+                      }}
+                    >
+                      <Typography variant="body2" color="text.secondary">
+                        No recent activities
+                      </Typography>
                     </Box>
-                  ))}
+                  )}
                 </Box>
               </CardContent>
             </Card>

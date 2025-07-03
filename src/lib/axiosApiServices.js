@@ -386,8 +386,10 @@ export const getAllClarification = async (tempId) => {
   return res && res.data ? res.data : null;
 };
 
+// ***************** ADMIN ROLE ***************** //
+
 const USER_MANAGEMENT_BASE_URL = "http://10.244.2.184:8081";
-const DASHBOARD_BASE_URL = "http://10.244.2.184:8008";
+const DASHBOARD_BASE_URL = "http://10.244.2.191:8008";
 
 // ***************** START MANAGE ROLE ***************** //
 
@@ -551,9 +553,8 @@ export const updateUser = async (payload) => {
 // ***************** START ADMIN DASHBOARD ***************** //
 
 export const getDashboardStatistics = async () => {
-  const token = getAuthToken();
   const path = `/dashboard/stats`;
-  const res = await axiosInstance(DASHBOARD_BASE_URL, token).get(path);
+  const res = await axiosInstance(DASHBOARD_BASE_URL).get(path);
   return res && res.data ? res.data : null;
 };
 
