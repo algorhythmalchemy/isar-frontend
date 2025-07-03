@@ -15,6 +15,7 @@ import {
   getClarificationStepAll,
   getInstituteDetails,
   PreviewFile,
+  statusClarification,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
@@ -22,6 +23,7 @@ import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/router";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 dayjs.extend(customParseFormat);
 
@@ -112,6 +114,7 @@ const CollegePreview = ({ steps, onEdit }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [requireFieldData, setRequireFieldData] = useState({});
+  const { notify } = useNotifier();
 
   const getClarificationStepAllData = async (clarificationId) => {
     try {
@@ -861,6 +864,37 @@ const CollegePreview = ({ steps, onEdit }) => {
     "Declaration & Payment": renderDeclarationPayment,
   };
 
+  const statusClarificationUpdate = async () => {
+    try {
+      const data = statusClarification(
+        clarificationId,
+        "clarification_submitted"
+      );
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+      getClarificationStepAllData();
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   return (
     <Box>
       <Typography variant="h4" gutterBottom component="h1">
@@ -904,6 +938,23 @@ const CollegePreview = ({ steps, onEdit }) => {
           </AccordionDetails> */}
         </Accordion>
       ))}
+
+      <Grid container justifyContent="center" sx={{ mt: 2 }} size={{ xs: 12 }}>
+        <Grid item>
+          <Button
+            disabled={clarificationId === undefined ? true : false}
+            variant="contained"
+            color="warning"
+            onClick={() => {
+              if (clarificationId !== undefined) {
+                statusClarificationUpdate();
+              }
+            }}
+          >
+            Update
+          </Button>
+        </Grid>
+      </Grid>
     </Box>
   );
 };

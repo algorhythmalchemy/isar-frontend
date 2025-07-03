@@ -17,6 +17,7 @@ import { setLoader } from "@/store/uiHelperSlice";
 import { getAllClarification } from "@/lib/axiosApiServices";
 import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useAuth } from "@/context/AuthContext";
 
 const ClarificationTableHei = ({
   data = [],
@@ -24,16 +25,16 @@ const ClarificationTableHei = ({
   onView = () => {},
   onReopen = () => {},
 }) => {
-  const institutionData = useSelector(
-    (state) => state?.irbaClarification?.institutionData
-  );
   const dispatch = useDispatch();
   const [clarificationHistData, setClarificationHistData] = useState([]);
   const router = useRouter();
   const { notify } = useNotifier();
+  const { userInfo } = useAuth();
+
+  const userRegId = userInfo?.family_name;
 
   const getInitData = () => {
-    getAllClarification(institutionData?.instituteId)
+    getAllClarification(userRegId)
       .then((res) => {
         if (res) {
           setClarificationHistData(res);
@@ -63,7 +64,10 @@ const ClarificationTableHei = ({
   };
 
   useEffect(() => {
-    getInitData();
+    console.log(userRegId, "userRegId");
+    if (userRegId !== undefined) {
+      getInitData();
+    }
   }, []);
 
   console.log(clarificationHistData, "clarificationHistData");
@@ -112,7 +116,7 @@ const ClarificationTableHei = ({
                       >
                         {row?.status == "clarification_closed"
                           ? "closed"
-                          : "Opean"}
+                          : "Open"}
                       </Button>
                     </TableCell>
                   </TableRow>

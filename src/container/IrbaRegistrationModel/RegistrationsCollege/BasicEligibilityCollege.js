@@ -33,6 +33,8 @@ import {
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
@@ -41,9 +43,9 @@ export default function BasicEligibilityCollege({
   clarificationId,
   requireToUpadte,
 }) {
-  const instituteDetails = useSelector(
-    (state) => state.institute.instituteDetails
-  );
+  const { userInfo } = useAuth();
+
+  const userRegId = userInfo?.family_name;
 
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -62,6 +64,7 @@ export default function BasicEligibilityCollege({
     useState({});
   const [fieldEstablishmentInfoYear2, setfieldEstablishmentInfoYear2] =
     useState({});
+  const { notify } = useNotifier();
 
   const formik = useFormik({
     initialValues: {
@@ -77,53 +80,37 @@ export default function BasicEligibilityCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      alert("submit");
-      console.log(values);
-
-      const basicEligibility = {
-        establishmentInfo: {
-          establishmentDocument: {
-            token: formik.values?.doeotuFileId || "",
-            purpose: "establishmentDocument",
-          },
-          establishmentDate: formik.values.doeotuDate
-            ? dayjs(formik.values.doeotuDate).format("MM-YYYY")
-            : "",
-        },
-        graduationRecord: {
-          isRecordsAvailable: formik.values.bostugrad === "yes",
-          latestGraduationYear:
-            formik.values.bostugrad === "yes" && formik.values.startYear1
-              ? dayjs(formik.values.startYear1).format("YYYY")
-              : "",
-          secondLatestGraduationYear:
-            formik.values.bostugrad === "yes" && formik.values.startYear2
-              ? dayjs(formik.values.startYear2).format("YYYY")
-              : "",
-        },
-      };
-      saveBasicEligibilityData(basicEligibility);
-      console.log("Payload for Step 0 (basicEligibility):", basicEligibility);
-      // addBasicInformation({ basicEligibility }); // send to backend
-      setActiveStep((prev) => prev + 1); // move to next step
-    },
+    onSubmit: (values) => {},
   });
 
-  const saveBasicEligibilityData = async (payload) => {
-    console.log(instituteDetails);
+  const saveBasicEligibilityData = async (payload, userRegId) => {
     try {
-      if (!instituteDetails?.id) {
+      if (userRegId === undefined) {
         throw new Error("Institute ID is required");
       }
-      const saveDataStep1 = await submitCollegeStep1(
-        instituteDetails?.id,
-        payload
-      );
-      console.log("saveDataStep1", saveDataStep1);
+      const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } catch (err) {
-      console.error("Error saving step 1 data:", err.message || err);
-      throw err; // Re-throw to allow calling code to handle the error
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
@@ -160,6 +147,7 @@ export default function BasicEligibilityCollege({
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
+
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
     (count, field) =>
@@ -203,6 +191,8 @@ export default function BasicEligibilityCollege({
     if (!formik.values.bostugrad) {
       formik.setFieldValue("bostugrad", "yes");
     }
+
+    console.log(previewData, "previewData");
     if (previewData) {
       if (previewData?.basicEligibility)
         setBasicEligibility(formik, previewData.basicEligibility);
@@ -246,7 +236,7 @@ export default function BasicEligibilityCollege({
     return;
   };
 
-  const handleUpload = async (file, fieldName, instituteDetails) => {
+  const handleUpload = async (file, fieldName) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
@@ -554,7 +544,7 @@ export default function BasicEligibilityCollege({
                   const basicEligibility = {
                     establishmentInfo: {
                       establishmentDocument: {
-                        token: formik.values?.doeotuFileId || "",
+                        fileId: formik.values?.doeotuFileId || "",
                         purpose: "establishmentDocument",
                       },
                       establishmentDate: formik.values.doeotuDate
@@ -565,17 +555,15 @@ export default function BasicEligibilityCollege({
                       isRecordsAvailable: formik.values.bostugrad === "yes",
                       latestGraduationYear:
                         formik.values.bostugrad === "yes" &&
-                        formik.values.startYear1
-                          ? dayjs(formik.values.startYear1).format("YYYY")
-                          : "",
+                        formik.values.startYear1,
+
                       secondLatestGraduationYear:
                         formik.values.bostugrad === "yes" &&
-                        formik.values.startYear2
-                          ? dayjs(formik.values.startYear2).format("YYYY")
-                          : "",
+                        formik.values.startYear2,
                     },
                   };
-                  saveBasicEligibilityData(basicEligibility, instituteDetails);
+                  // console.log(basicEligibility);
+                  saveBasicEligibilityData(basicEligibility, userRegId);
                 }}
               >
                 Update

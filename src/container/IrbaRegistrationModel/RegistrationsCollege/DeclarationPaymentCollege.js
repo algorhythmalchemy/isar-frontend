@@ -13,6 +13,7 @@ import { fallbackSchema } from "./validationSchemas";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { submitCollegeStep4 } from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
 
 export default function DeclarationPaymentCollege({
   previewData,
@@ -23,6 +24,8 @@ export default function DeclarationPaymentCollege({
   const [fileUplodItems, setFileUplodItems] = useState({});
   const [gstNumber, setgstNumber] = useState({});
   const { notify } = useNotifier();
+  const { userInfo } = useAuth();
+  const userRegId = userInfo?.family_name;
 
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
@@ -151,17 +154,11 @@ export default function DeclarationPaymentCollege({
 
   const saveDeclationPaymentData = async (payload) => {
     try {
-      if (!instituteDetails?.id) {
+      if (userRegId == undefined) {
         throw new Error("Institute ID is required");
       }
-      const saveDataStep4 = await submitCollegeStep4(
-        instituteDetails?.id,
-        payload
-      );
-      if (saveDataStep4) {
-        notify({ message: saveDataStep4?.message, variant: "success" });
-        formik.setFieldValue(step3, saveDataStep4);
-      }
+      const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
+      notify({ message: saveDataStep4?.message, variant: "success" });
     } catch (err) {
       notify({
         message: `${
