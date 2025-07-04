@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Breadcrumbs,
@@ -31,7 +31,7 @@ const MainContent = ({ activeView, clarificationData }) => {
   const [error, setError] = useState(false);
   const institutionData = userInfo?.instituteId;
 
-  console.log("previewData1235468", previewData);
+  // console.log("previewData1235468", previewData);
 
   useEffect(() => {
     if (institutionData) {
@@ -62,6 +62,7 @@ const MainContent = ({ activeView, clarificationData }) => {
         });
     }
   }, [institutionData]);
+
   const handleEdit = (stepIndex, steps) => {
     alert(`Edit button clicked for step: ${steps[stepIndex]}`);
   };
