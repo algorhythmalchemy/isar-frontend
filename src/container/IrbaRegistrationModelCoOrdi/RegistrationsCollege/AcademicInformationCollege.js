@@ -12,17 +12,12 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../TextFieldStyle";
-import AddIcon from "@mui/icons-material/Add";
+
 import { fallbackSchema, maxYear, minYear } from "./validationSchemas";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import MonthYearPicker from "./MonthYearPicker";
-import DeleteIcon from "@mui/icons-material/Delete";
-import FormHelperText from "@mui/material/FormHelperText";
+
 import {
   clarificationStep3College,
   fetchAllStates,
@@ -36,8 +31,7 @@ import {
   getUniversityByStateId,
   universityFetchAll,
 } from "@/lib/axiosApiServices";
-// import { useFormik } from "formik";
-import { setInstituteDetails } from "@/store/instituteSlice";
+
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
@@ -67,7 +61,6 @@ export default function AcademicInformationCollege({
   const [sraLevelOption, setSraLevelOption] = useState([]);
   const [collegeByDisciplines, setCollegeByDisciplines] = useState([]);
   const [statusOfAffilation, setStatusOfAffilation] = useState([]);
-  const [universitynameOption, setUniversityOption] = useState([]);
   const [universityAllData, setUniversityAllData] = useState([]);
   const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
@@ -186,32 +179,6 @@ export default function AcademicInformationCollege({
 
     closeClarificationDialog();
   };
-  // const saveClarificationMessage = async () => {
-  //   const field = clarificationDialog.fieldName;
-  //   const message = clarificationDialog.message;
-
-  //   if (!field || !message?.trim()) return;
-
-  //   // 1. Update Formik state (optional for UI)
-  //   // await formik.setFieldValue(`clarificationData.${field}`, {
-  //   //   isClarificationRequired: true,
-  //   //   clarificationMessage: message,
-  //   // });
-
-  //   // 2. Build payload using combined data (old + new message)
-  //   const newClarificationData = {
-  //     ...formik.values.clarificationData,
-  //     [field]: {
-  //       isClarificationRequired: true,
-  //       clarificationMessage: message,
-  //     },
-  //   };
-  //   await formik.setFieldValue("clarificationData", newClarificationData);
-  //   const savePayload = getClarificationPayload(newClarificationData);
-  //   setPayload(savePayload);
-  //   // 3. Close dialog
-  //   closeClarificationDialog();
-  // };
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
@@ -352,14 +319,6 @@ export default function AcademicInformationCollege({
       showFileAndDate: true,
     },
   ];
-  const disciplineFields = [
-    { label: "Degree", name: "degree" },
-    { label: "Specialization", name: "specialization" },
-    { label: "Department", name: "department" },
-    { label: "University affiliated to", name: "universityAffiliated" },
-    { label: "SRA Recognition", name: "SRARecognition" },
-    { label: "Status Of Affiliation", name: "StatusOfAffilation" },
-  ];
 
   const handleProgrammeChange = async (index, field, value) => {
     const updated = [...formik.values.programmes];
@@ -390,12 +349,6 @@ export default function AcademicInformationCollege({
             label: deg.programName,
             value: deg.programId,
           })) || [];
-
-        // updated[index].SRARecognitionOptions =
-        //   sraRes?.data?.map((sra) => ({
-        //     label: sra.sraName,
-        //     value: sra.sraId,
-        //   })) || [];
       } catch (err) {
         console.error(`Error fetching level-based dropdowns for ${value}`, err);
         updated[index].degreeOptions = [];
@@ -440,18 +393,6 @@ export default function AcademicInformationCollege({
   ) => {
     const updated = [...formik.values.programmes];
     updated[programmeIndex].disciplines[disciplineIndex][field] = value;
-    formik.setFieldValue("programmes", updated);
-  };
-
-  const handleAddProgramme = () => {
-    const updated = [...formik.values.programmes];
-    updated.push({ level: "", numberOfProgrammes: "", disciplines: [] });
-    formik.setFieldValue("programmes", updated);
-  };
-
-  const handleRemoveProgramme = (index) => {
-    const updated = [...formik.values.programmes];
-    updated.splice(index, 1);
     formik.setFieldValue("programmes", updated);
   };
 
@@ -540,26 +481,10 @@ export default function AcademicInformationCollege({
       });
   }, []);
 
-  const handleAddAffiliation = () => {
-    const newAffiliation = { state: "", university: "", file: "" };
-
-    const currentList = Array.isArray(values.affiliations)
-      ? values.affiliations
-      : [];
-
-    setFieldValue("affiliations", [...currentList, newAffiliation]);
-  };
-
-  const handleRemoveAffiliation = (index) => {
-    const updated = values.affiliations.filter((_, i) => i !== index);
-    setFieldValue("affiliations", updated);
-  };
-
-  const getUniversityOptions = (stateId) => {
+  const getUniversityOptions = (stateId, index) => {
     getUniversityByStateId(stateId)
       .then((res) => {
         if (res && res?.data?.length > 0) {
-          console.log("res univeristy name", res);
           const newData = res?.data?.map((ele) => {
             return {
               ...ele,
@@ -567,27 +492,34 @@ export default function AcademicInformationCollege({
               value: ele?.universityId,
             };
           });
-          setUniversityOption(newData);
+          formik.setFieldValue(
+            `affiliations[${index}].universityOption`,
+            newData
+          );
         }
       })
       .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
       })
       .finally(() => {});
   };
-
   const handleChangeState = (e, index) => {
     const { value } = e.target;
     setFieldValue(`affiliations[${index}].state`, value);
     if (value) {
       getUniversityOptions(value, index);
     } else {
-      // Clear university options if state is cleared
-      setUniversityOption((prev) => {
-        const updated = [...prev];
-        updated[index] = [];
-        return updated;
-      });
       setFieldValue(`affiliations[${index}].university`, "");
     }
   };
@@ -603,45 +535,6 @@ export default function AcademicInformationCollege({
 
     return used;
   };
-
-  const getUsedSRARecognitions = (currentProgIndex, currentDiscIndex) => {
-    const used = [];
-    const disciplines = values.programmes[currentProgIndex]?.disciplines || [];
-
-    disciplines.forEach((disc, dIndex) => {
-      if (dIndex !== currentDiscIndex && disc.sRARecognition) {
-        used.push(disc.sRARecognition);
-      }
-    });
-
-    return used;
-  };
-  // const getinstitutedData = async () => {
-  //   try {
-  //     const response = await getinstitutedetails(userInfo.username);
-  //     if (response) {
-  //       dispatch(setInstituteDetails(response));
-  //       if (response?.completedSteps === 0 || response?.completedSteps < 4) {
-  //         setActiveStep(response?.completedSteps);
-  //       }
-  //       formik.setFieldValue("aisheId", response?.basicDetails?.mhrdAisheId);
-  //       formik.setFieldValue(
-  //         "instiRegisteredMobile",
-  //         response?.basicDetails?.mobileNo
-  //       );
-  //       formik.setFieldValue(
-  //         "instiRegisteredEmail",
-  //         response?.basicDetails?.institutionEmailId
-  //       );
-  //       formik.setFieldValue(
-  //         "collegeName",
-  //         response?.basicDetails?.nameOfInstitute
-  //       );
-  //     }
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
 
   const getSateOptions = () => {
     fetchAllStates()
@@ -803,16 +696,19 @@ export default function AcademicInformationCollege({
                   onBlur={handleBlur}
                 >
                   <FormControlLabel
-                    value=" Affiliated College "
+                    disabled={clarificationId}
+                    value="Affiliated College"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Affiliated College"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="Autonomous College"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Autonomous College"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="Stand-alone Institution"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Stand-alone Institution"
@@ -838,6 +734,7 @@ export default function AcademicInformationCollege({
                   mt={5}
                 >
                   <MuiFileUploadComponent
+                    disabled={clarificationId}
                     name={"typeOfCollegeFile"}
                     value={values?.typeOfCollegeFile}
                     onClear={() => {
@@ -900,11 +797,13 @@ export default function AcademicInformationCollege({
                   onChange={handleChange}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
@@ -938,6 +837,7 @@ export default function AcademicInformationCollege({
                             openClarificationDialog={openClarificationDialog}
                           >
                             <SelectDropdown
+                              disabled={clarificationId}
                               fullWidth
                               label={"Select"}
                               name={`sraRecognitions[${index}].sraRecognition`}
@@ -1019,6 +919,7 @@ export default function AcademicInformationCollege({
                               mt={5}
                             >
                               <MuiFileUploadComponent
+                                disabled={clarificationId}
                                 name={`sraRecognitions[${index}].isSRAFile`}
                                 value={sra?.isSRAFile}
                                 onClear={() => {
@@ -1071,58 +972,6 @@ export default function AcademicInformationCollege({
                             </Box>
                           </ClarifiableField>
                         </Grid>
-                        {index === values?.sraRecognitions.length - 1 && (
-                          <Grid
-                            size={12}
-                            display="flex"
-                            justifyContent="center"
-                            alignItems="center"
-                          >
-                            <Button
-                              variant="outlined"
-                              onClick={() => {
-                                const newSra = {
-                                  sraRecognition: "",
-                                  isSRAFile: "",
-                                  isSRAFileId: null,
-                                  isSRAFileUrl: null,
-                                };
-                                setFieldValue("sraRecognitions", [
-                                  ...values.sraRecognitions,
-                                  newSra,
-                                ]);
-                              }}
-                              sx={{
-                                color: "primary",
-                                px: 4,
-                                py: 1,
-                              }}
-                            >
-                              <AddIcon />
-                            </Button>
-                            {index !== 0 && (
-                              <IconButton
-                                aria-label="remove"
-                                sx={{ ml: 1 }}
-                                onClick={() => {
-                                  const removedSrs =
-                                    values.sraRecognitions[index]
-                                      .sraRecognition;
-                                  const updated = [...values.sraRecognitions];
-                                  updated.splice(index, 1);
-                                  setFieldValue("sraRecognitions", updated);
-                                  setSelectedSrs((prev) =>
-                                    prev.filter((val) => val !== removedSrs)
-                                  );
-                                }}
-                                size="large"
-                                color="error"
-                              >
-                                <DeleteIcon />
-                              </IconButton>
-                            )}
-                          </Grid>
-                        )}
                       </Grid>
                     </Box>
                   </React.Fragment>
@@ -1152,11 +1001,7 @@ export default function AcademicInformationCollege({
                       size={{
                         xs: 12,
                         sm: 6,
-                        md:
-                          values.affiliations.length > 1 &&
-                          index === values.affiliations.length - 1
-                            ? 3
-                            : 4,
+                        md: 4,
                       }}
                     >
                       <Typography variant="h6">State</Typography>
@@ -1168,6 +1013,7 @@ export default function AcademicInformationCollege({
                         openClarificationDialog={openClarificationDialog}
                       >
                         <SelectDropdown
+                          disabled={clarificationId}
                           fullWidth
                           label="Select"
                           name={`affiliations[${index}].state`}
@@ -1198,6 +1044,7 @@ export default function AcademicInformationCollege({
                         openClarificationDialog={openClarificationDialog}
                       >
                         <SelectDropdown
+                          disabled={clarificationId}
                           fullWidth
                           label="Select"
                           name={`affiliations[${index}].university`}
@@ -1230,6 +1077,7 @@ export default function AcademicInformationCollege({
                         openClarificationDialog={openClarificationDialog}
                       >
                         <MuiFileUploadComponent
+                          disabled={clarificationId}
                           name={`affiliations[${index}].file`}
                           value={item.file}
                           onClear={() =>
@@ -1273,25 +1121,8 @@ export default function AcademicInformationCollege({
                         />
                       </ClarifiableField>
                     </Grid>
-
-                    <Grid size={{ xs: 12, sm: 6, md: 1 }} textAlign="right">
-                      {values.affiliations.length > 1 &&
-                        index === values.affiliations.length - 1 && (
-                          <IconButton
-                            onClick={() => handleRemoveAffiliation(index)}
-                          >
-                            <DeleteIcon color="error" />
-                          </IconButton>
-                        )}
-                    </Grid>
                   </Grid>
                 ))}
-
-              <Box textAlign="center" mt={2}>
-                <IconButton onClick={handleAddAffiliation} color="primary">
-                  <AddIcon />
-                </IconButton>
-              </Box>
             </Box>
           </Grid>
           <Grid size={6}>
@@ -1307,6 +1138,7 @@ export default function AcademicInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 label={"Select"}
                 name={"specTypeOfCollege"}
@@ -1366,8 +1198,9 @@ export default function AcademicInformationCollege({
                       onChange={handleChange}
                       sx={{ color: "grey" }}
                     >
-                      {["yes", "no", "notapplicable"].map((option) => (
+                      {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
+                          disabled={clarificationId}
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
@@ -1386,7 +1219,7 @@ export default function AcademicInformationCollege({
                     )}
                   </FormControl>
                 </ClarifiableField>
-                {section.showFileAndDate && values[section.name] === "yes" && (
+                {section.showFileAndDate && values[section.name] === "Yes" && (
                   <>
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
@@ -1398,6 +1231,7 @@ export default function AcademicInformationCollege({
                         openClarificationDialog={openClarificationDialog}
                       >
                         <MuiFileUploadComponent
+                          disabled={clarificationId}
                           name={`${section.name}File`}
                           value={values?.[`${section.name}File`]}
                           onClear={() => {
@@ -1441,6 +1275,7 @@ export default function AcademicInformationCollege({
                         openClarificationDialog={openClarificationDialog}
                       >
                         <TextField
+                          disabled={clarificationId}
                           autoComplete="off"
                           required
                           label="Select date (DD-MM-YYYY)"
@@ -1506,6 +1341,7 @@ export default function AcademicInformationCollege({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <SelectDropdown
+                            disabled={clarificationId}
                             autoComplete="off"
                             fullWidth
                             // label="Level"
@@ -1553,6 +1389,7 @@ export default function AcademicInformationCollege({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
+                            disabled={clarificationId}
                             autoComplete="off"
                             fullWidth
                             // label="No. of Programmes"
@@ -1593,41 +1430,6 @@ export default function AcademicInformationCollege({
                             sx={textField}
                           />
                         </ClarifiableField>
-                      </Grid>
-
-                      <Grid size={2}>
-                        {pIndex === formik.values.programmes.length - 1 && (
-                          <Box
-                            display={"flex"}
-                            justifyContent={"center"}
-                            alignItems={"center"}
-                          >
-                            <IconButton
-                              onClick={handleAddProgramme}
-                              sx={{
-                                borderRadius: "5px",
-                                px: "10px",
-                                mr: 1,
-                              }}
-                              color="primary"
-                            >
-                              <AddIcon />
-                            </IconButton>
-                            {pIndex !== 0 && (
-                              <IconButton
-                                onClick={() => handleRemoveProgramme(pIndex)}
-                                sx={{
-                                  ml: 1,
-                                  borderRadius: "5px",
-                                  px: "10px",
-                                }}
-                                color="error"
-                              >
-                                <DeleteIcon />
-                              </IconButton>
-                            )}
-                          </Box>
-                        )}
                       </Grid>
 
                       {/* Discipline Section */}
@@ -1672,6 +1474,7 @@ export default function AcademicInformationCollege({
                                       }
                                     >
                                       <SelectDropdown
+                                        disabled={clarificationId}
                                         autoComplete="off"
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
@@ -1740,6 +1543,7 @@ export default function AcademicInformationCollege({
                                       }
                                     >
                                       <TextField
+                                        disabled={clarificationId}
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                         value={d.specialization}
@@ -1800,6 +1604,7 @@ export default function AcademicInformationCollege({
                                       }
                                     >
                                       <TextField
+                                        disabled={clarificationId}
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                         value={d.department}
@@ -1859,6 +1664,7 @@ export default function AcademicInformationCollege({
                                       }
                                     >
                                       <SelectDropdown
+                                        disabled={clarificationId}
                                         autoComplete="off"
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
@@ -1925,6 +1731,7 @@ export default function AcademicInformationCollege({
                                       }
                                     >
                                       <SelectDropdown
+                                        disabled={clarificationId}
                                         autoComplete="off"
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
@@ -2002,6 +1809,7 @@ export default function AcademicInformationCollege({
                                       }
                                     >
                                       <SelectDropdown
+                                        disabled={clarificationId}
                                         autoComplete="off"
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}

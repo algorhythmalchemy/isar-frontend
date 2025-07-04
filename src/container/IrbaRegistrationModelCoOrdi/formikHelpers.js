@@ -12,6 +12,7 @@ export const setBasicDetails = (formik, details = {}) => {
     details.institutionEmailId || ""
   );
   formik.setFieldValue("collegeName", details.nameOfInstitute || "");
+  formik.setFieldValue("universityName", details.nameOfInstitute || "");
 };
 
 export const setBasicEligibility = (formik, eligibility = {}) => {
@@ -219,10 +220,7 @@ export const handleAcademicInfo = async (
     data.collegeAffiliationDetails?.collegeDiscipline?.disciplineId || ""
   );
   const ugc = data.ugcRecognitionDetails || {};
-  formik.setFieldValue(
-    "section2f",
-    ugc.section2f?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section2f", ugc.section2f?.recognitionStatus || "");
   formik.setFieldValue(
     "section2fFileFileId",
     ugc.section2f?.recognitionDocument?.fileId || ""
@@ -232,10 +230,7 @@ export const handleAcademicInfo = async (
     dayjs(ugc.section2f?.dateOfRecognition, "DD-MM-YYYY").format("YYYY-MM-DD")
   );
 
-  formik.setFieldValue(
-    "section12B",
-    ugc.section12b?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section12B", ugc.section12b?.recognitionStatus || "");
   formik.setFieldValue(
     "section12BFileFileId",
     ugc.section12b?.recognitionDocument?.fileId || ""
@@ -541,10 +536,7 @@ export const handleAcademicInfoUni = async (
     data.collegeAffiliationDetails?.discipline || ""
   );
   const ugc = data.ugcRecognitionDetails || {};
-  formik.setFieldValue(
-    "section2f",
-    ugc.section2f?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section2f", ugc.section2f?.recognitionStatus || "");
   formik.setFieldValue(
     "section2fFileId",
     ugc.section2f?.recognitionDocument?.fileId || ""
@@ -555,10 +547,7 @@ export const handleAcademicInfoUni = async (
     dayjs(ugc.section2f?.dateOfRecognition, "DD-MM-YYYY").format("YYYY-MM-DD")
   );
 
-  formik.setFieldValue(
-    "section12B",
-    ugc.section12b?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section12B", ugc.section12b?.recognitionStatus || "");
   formik.setFieldValue(
     "section12BFileId",
     ugc.section12b?.recognitionDocument?.fileId || ""
@@ -568,10 +557,7 @@ export const handleAcademicInfoUni = async (
     dayjs(ugc.section12b?.dateOfRecognition, "DD-MM-YYYY").format("YYYY-MM-DD")
   );
 
-  formik.setFieldValue(
-    "section3",
-    ugc.section3?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section3", ugc.section3?.recognitionStatus || "");
   formik.setFieldValue(
     "section3FileId",
     ugc.section3?.recognitionDocument?.fileId || ""

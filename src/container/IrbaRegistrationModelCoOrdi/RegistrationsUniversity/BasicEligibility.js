@@ -406,6 +406,7 @@ export default function BasicEligibility({
                     style: textField,
                   },
                 }}
+                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>
@@ -454,6 +455,7 @@ export default function BasicEligibility({
                   title={"Choose a file"}
                   mediaId={values.doeotuFileId || ""}
                   formik={formik}
+                  disabled={clarificationId}
                 />
               </ClarifiableField>
             </Box>
@@ -480,16 +482,19 @@ export default function BasicEligibility({
                   onChange={handleChangeForNo}
                   onBlur={handleBlur}
                   sx={{ mt: 2, color: "grey" }}
+                  disabled={clarificationId}
                 >
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
+                    disabled={clarificationId}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
+                    disabled={clarificationId}
                   />
                 </RadioGroup>
                 {touched?.bostugrad && errors?.bostugrad && (
@@ -525,6 +530,7 @@ export default function BasicEligibility({
                     helperText={touched.startYear1 && errors.startYear1}
                     sx={textField}
                     required
+                    disabled={clarificationId}
                   />
                 </ClarifiableField>
               </Grid>
@@ -554,6 +560,7 @@ export default function BasicEligibility({
                     helperText={touched.startYear2 && errors.startYear2}
                     sx={textField}
                     required
+                    disabled={clarificationId}
                   />
                 </ClarifiableField>
               </Grid>

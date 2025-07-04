@@ -409,6 +409,7 @@ export default function BasicEligibilityCollege({
                 error={touched.doeotuDate && Boolean(errors.doeotuDate)}
                 sx={textField}
                 fullWidth
+                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>

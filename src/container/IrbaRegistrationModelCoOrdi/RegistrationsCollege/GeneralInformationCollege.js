@@ -638,8 +638,8 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
-                disabled
                 fullWidth
                 placeholder="Enter Name of the University"
                 name="collegeName"
@@ -663,11 +663,11 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 required
                 fullWidth
                 value={values?.aisheId}
-                disabled
                 error={touched.aisheId && Boolean(errors.aisheId)}
                 helperText={touched.aisheId && errors.aisheId}
                 size="small"
@@ -685,6 +685,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <MuiFileUploadComponent
+                disabled={clarificationId}
                 name={"aisheCertificate"}
                 value={values?.aisheCertificate}
                 onClear={() => {
@@ -736,6 +737,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 required
                 fullWidth
@@ -764,6 +766,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 fullWidth
                 placeholder="Enter Address Line 2"
@@ -789,6 +792,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 required
                 fullWidth
                 label={`${!values?.state ? "Select" : ""}`}
@@ -815,6 +819,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 required
                 fullWidth
                 label={`${!values?.district ? "Select" : ""}`}
@@ -826,7 +831,6 @@ export default function GeneralInformationCollege({
                 helperText={touched.district && errors.district}
                 options={districtOp}
                 sx={styeleTextDropdwon}
-                disabled={!values?.state}
               />
             </ClarifiableField>
           </Grid>
@@ -842,6 +846,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 required
                 fullWidth
@@ -868,6 +873,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 required
                 fullWidth
@@ -911,6 +917,7 @@ export default function GeneralInformationCollege({
                   {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
                     (loc) => (
                       <FormControlLabel
+                        disabled={clarificationId}
                         key={loc}
                         value={loc}
                         control={<Radio sx={{ color: "grey" }} />}
@@ -940,6 +947,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 required
                 fullWidth
@@ -976,6 +984,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       fullWidth
@@ -1008,6 +1017,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       fullWidth
@@ -1041,9 +1051,9 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       name="instiRegisteredMobile"
-                      disabled
                       autoComplete="off"
                       value={formik.values?.instiRegisteredMobile}
                       onChange={formik.handleChange}
@@ -1102,6 +1112,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       name="instiAlternateMobile"
                       autoComplete="off"
@@ -1168,10 +1179,10 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       required
                       name="instiRegisteredEmail"
-                      disabled
                       autoComplete="off"
                       value={formik.values?.instiRegisteredEmail}
                       onChange={formik.handleChange}
@@ -1202,6 +1213,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       name="instiAlternateEmail"
                       autoComplete="off"
@@ -1241,6 +1253,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       fullWidth
@@ -1272,6 +1285,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       fullWidth
@@ -1305,6 +1319,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       fullWidth
@@ -1371,6 +1386,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       fullWidth
                       placeholder="Enter your mobile number"
@@ -1437,6 +1453,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       fullWidth
@@ -1468,6 +1485,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       fullWidth
                       placeholder="Enter Email-id"
@@ -1512,11 +1530,13 @@ export default function GeneralInformationCollege({
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
@@ -1536,6 +1556,7 @@ export default function GeneralInformationCollege({
                       openClarificationDialog={openClarificationDialog}
                     >
                       <MuiFileUploadComponent
+                        disabled={clarificationId}
                         name={"minorityStatusYes"}
                         value={values?.minorityStatusYes}
                         onClear={() => {
@@ -1605,11 +1626,13 @@ export default function GeneralInformationCollege({
                   onBlur={handleBlur}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="Private"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Private"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="Government"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Government"
@@ -1627,6 +1650,7 @@ export default function GeneralInformationCollege({
                 openClarificationDialog={openClarificationDialog}
               >
                 <SelectDropdown
+                  disabled={clarificationId}
                   fullWidth
                   required
                   label={"Select"}
@@ -1660,6 +1684,7 @@ export default function GeneralInformationCollege({
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 required
                 label={"Select"}
@@ -1726,6 +1751,7 @@ export default function GeneralInformationCollege({
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       required
                       type="number"
@@ -1735,7 +1761,6 @@ export default function GeneralInformationCollege({
                       value={values[name]}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      disabled={disabled}
                       error={touched[name] && Boolean(errors[name])}
                       helperText={touched[name] && errors[name]}
                       sx={textField}
@@ -1768,15 +1793,16 @@ export default function GeneralInformationCollege({
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
-                    disabled={isPreviouslyAccreditedToggle}
                   />
                 </RadioGroup>
               </FormControl>
@@ -1796,6 +1822,7 @@ export default function GeneralInformationCollege({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
+                            disabled={clarificationId}
                             autoComplete="off"
                             required
                             placeholder="Enter Cycle details"
@@ -1821,18 +1848,6 @@ export default function GeneralInformationCollege({
                         </ClarifiableField>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        {/* <TextField
-                          autoComplete="off"
-                          required
-                          placeholder="Enter Grade"
-                          fullWidth
-                          name={`previouslyAccreditedYes[${index}].grade`}
-                          value={item.grade}
-                          onChange={formik.handleChange}
-                          error={!!formik.errors.previouslyAccreditedYes?.[index]?.grade}
-                          helperText={formik.errors.previouslyAccreditedYes?.[index]?.grade}
-                          sx={textField}
-                        /> */}
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].grade`}
@@ -1841,6 +1856,7 @@ export default function GeneralInformationCollege({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <SelectDropdown
+                            disabled={clarificationId}
                             fullWidth
                             required
                             label="Select Grade"
@@ -1887,6 +1903,7 @@ export default function GeneralInformationCollege({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
+                            disabled={clarificationId}
                             autoComplete="off"
                             required
                             placeholder="Enter CGPA"
@@ -1915,40 +1932,6 @@ export default function GeneralInformationCollege({
                         </ClarifiableField>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        {/* <TextField
-                          autoComplete="off"
-                          required
-                          label="Date of Declaration (DD-MM-YYYY)"
-                          name={`previouslyAccreditedYes[${index}].declarationDate`}
-                          type="date"
-                          value={item?.declarationDate}
-                          onChange={(value) => {
-                            const field = `previouslyAccreditedYes[${index}].declarationDate`;
-                            setFieldValue(field, value);
-                            setFieldTouched(field, true, true); // mark as touched
-                          }}
-                          onBlur={handleBlur}
-                          slotProps={{
-                            inputLabel: {
-                              shrink: true,
-                            },
-                            htmlInput: {
-                              max: maxYear,
-                              min: values?.doeotuDate,
-                            },
-                          }}
-                          placeholder="MM-YYYY"
-                          helperText={
-                            touched.previouslyAccreditedYes?.[index]?.declarationDate &&
-                            errors.previouslyAccreditedYes?.[index]?.declarationDate
-                          }
-                          error={
-                            touched?.['declarationDate'] &&
-                            Boolean(errors.previouslyAccreditedYes?.[index]?.declarationDate)
-                          }
-                          sx={textField}
-                          fullWidth
-                        /> */}
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
@@ -1957,6 +1940,7 @@ export default function GeneralInformationCollege({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <DatePicker
+                            disabled={clarificationId}
                             label="Date of Declaration"
                             name="declarationDate"
                             value={item.declarationDate}
@@ -1981,32 +1965,6 @@ export default function GeneralInformationCollege({
                           />
                         </ClarifiableField>
                       </Grid>
-                      {index === values?.previouslyAccreditedYes.length - 1 && (
-                        <Box>
-                          <Grid
-                            container
-                            spacing={4}
-                            justifyContent={"space-between"}
-                            alignItems={"center"}
-                          >
-                            <Grid>
-                              <IconButton color="primary" onClick={handleAdd}>
-                                <AddIcon />
-                              </IconButton>
-                            </Grid>
-                            {index !== 0 && (
-                              <Grid>
-                                <IconButton
-                                  onClick={() => handleRemove(index)}
-                                  color="error"
-                                >
-                                  <DeleteIcon />
-                                </IconButton>
-                              </Grid>
-                            )}
-                          </Grid>
-                        </Box>
-                      )}
                     </Grid>
                   </Box>
                 ))}
