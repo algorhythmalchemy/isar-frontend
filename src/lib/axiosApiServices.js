@@ -12,6 +12,8 @@ import {
   KeyCloakBase,
   PAYMENT_URL,
   REGESTRATION,
+  USER_MANAGEMENT_BASE_URL,
+  DASHBOARD_BASE_URL,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -385,11 +387,6 @@ export const getAllClarification = async (tempId) => {
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
-
-// ***************** ADMIN ROLE ***************** //
-
-const USER_MANAGEMENT_BASE_URL = "http://10.244.2.184:8081";
-const DASHBOARD_BASE_URL = "http://10.244.2.191:8008";
 
 // ***************** START MANAGE ROLE ***************** //
 
