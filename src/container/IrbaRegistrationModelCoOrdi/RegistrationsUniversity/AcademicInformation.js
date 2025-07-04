@@ -661,10 +661,10 @@ export default function AcademicInformation({
   }, [values?.isUniversitystatecentral]);
   const isUpload = useSelector((state) => state.unibasic.isUpload);
 
-  const handlePreData = async () => {
+  const handlePreData = async (data) => {
     await handleAcademicInfoUni(
       formik,
-      previewData.AcademicInformation,
+      data,
       getUniversityOptions,
       getAcdamicDegree,
       getsraRecognizationFirstDropdown
@@ -672,8 +672,9 @@ export default function AcademicInformation({
   };
 
   useEffect(() => {
-    if (previewData?.academicInformation) {
-      handlePreData();
+    const data = previewData?.academicInformation || null;
+    if (data) {
+      handlePreData(data);
     }
   }, [previewData]);
 
