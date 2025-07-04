@@ -39,18 +39,15 @@ import {
 import {
   Add as AddIcon,
   Edit as EditIcon,
-  Delete as DeleteIcon,
   Search as SearchIcon,
   Refresh as RefreshIcon,
-  FilterList as FilterIcon,
   Person as PersonIcon,
   Business as BusinessIcon,
   Group as GroupIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  ArrowDownward as ArrowDownwardIcon,
 } from "@mui/icons-material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import axios from "axios";
 import {
   createUser,
   getAllUsers,
@@ -59,6 +56,7 @@ import {
   updateUser,
   getAllOrganisations,
   getAllRoles,
+  getAllRoleGroups,
 } from "@/lib/axiosApiServices";
 
 // Validation Schema
@@ -85,6 +83,9 @@ const userValidationSchema = Yup.object({
   roleId: Yup.number()
     .required("Role is required")
     .min(1, "Please select a role"),
+  roleGroupId: Yup.number()
+    .required("Role Group is required")
+    .min(1, "Please select a role group"),
 });
 
 const ManageUser = () => {
@@ -92,6 +93,7 @@ const ManageUser = () => {
   const [users, setUsers] = useState([]);
   const [organizations, setOrganizations] = useState([]);
   const [roles, setRoles] = useState([]);
+  const [roleGroups, setRoleGroups] = useState([]);
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editMode, setEditMode] = useState(false);
@@ -104,6 +106,9 @@ const ManageUser = () => {
   const [tabValue, setTabValue] = useState(0);
   const [filterRole, setFilterRole] = useState("");
   const [filterOrg, setFilterOrg] = useState("");
+
+  const [filteredRoleGroups, setFilteredRoleGroups] = useState([]); // Role groups filtered by selected org
+  const [filteredRoles, setFilteredRoles] = useState([]); // Roles filtered by selected role group
 
   // Table state
   const [order, setOrder] = useState("asc");
@@ -121,6 +126,7 @@ const ManageUser = () => {
       mobile: "",
       orgId: "",
       roleId: "",
+      roleGroupId: "",
     },
     validationSchema: userValidationSchema,
     onSubmit: handleSubmit,
@@ -155,6 +161,42 @@ const ManageUser = () => {
     }
   };
 
+  // Fetch role groups by organization ID
+  const fetchRoleGroupsByOrg = async (orgId) => {
+    try {
+      if (!orgId) {
+        setFilteredRoleGroups([]);
+        return;
+      }
+      const data = await getRoleGroupsByOrgId(orgId); // You'll need to implement this API
+      setFilteredRoleGroups(data || []);
+      setFilteredRoles([]); // Reset roles when org changes
+      formik.setFieldValue("roleGroupId", ""); // Reset role group selection
+      formik.setFieldValue("roleId", ""); // Reset role selection
+    } catch (error) {
+      console.error("Failed to fetch role groups:", error);
+      showSnackbar(error.message || "Failed to fetch role groups", "error");
+      setFilteredRoleGroups([]);
+    }
+  };
+
+  // Fetch roles by role group ID
+  const fetchRolesByGroup = async (roleGroupId) => {
+    try {
+      if (!roleGroupId) {
+        setFilteredRoles([]);
+        return;
+      }
+      const data = await getRolesByRoleGroupId(roleGroupId);
+      setFilteredRoles(data || []);
+      formik.setFieldValue("roleId", ""); // Reset role selection when group changes
+    } catch (error) {
+      console.error("Failed to fetch roles by group:", error);
+      showSnackbar(error.message || "Failed to fetch roles by group", "error");
+      setFilteredRoles([]);
+    }
+  };
+
   // Fetch users by organization
   const fetchUsersByOrg = async (orgId) => {
     if (!orgId) return;
@@ -176,11 +218,30 @@ const ManageUser = () => {
   // Fetch all organizations
   const fetchOrganizations = async () => {
     try {
-      const response = await getAllOrganisations();
-      setOrganizations(response.data || []);
+      const response = await getAllOrganisations(); // this returns the whole object
+      // console.log(response);
+
+      if (Array.isArray(response.data)) {
+        setOrganizations(response.data);
+      } else {
+        setOrganizations([]);
+        showSnackbar("Invalid organizations data format", "error");
+      }
     } catch (error) {
       console.error("Failed to fetch organizations:", error);
       showSnackbar(error.message || "Failed to fetch organizations", "error");
+      setOrganizations([]);
+    }
+  };
+
+  // Fetch all roles groups
+  const fetchRoleGroups = async () => {
+    try {
+      const data = await getAllRoleGroups(); // Use your actual API service
+      setRoleGroups(data || []);
+    } catch (error) {
+      console.error("Failed to fetch role groups:", error);
+      showSnackbar(error.message || "Failed to fetch role groups", "error");
     }
   };
 
@@ -188,6 +249,7 @@ const ManageUser = () => {
   const fetchRoles = async () => {
     try {
       const data = await getAllRoles();
+      // console.log(data);
       setRoles(data || []);
     } catch (error) {
       console.error("Failed to fetch roles:", error);
@@ -198,19 +260,17 @@ const ManageUser = () => {
   // Handle form submission
   async function handleSubmit(values) {
     try {
+      const payload = {
+        ...values,
+        mobile: values.mobile.toString(),
+        updateBy: "3d188576-45de-454b-bc48-6896ee3aff38",
+      };
+
       if (editMode) {
-        const payload = {
-          ...values,
-          username: selectedUser.userName,
-          updateBy: "3d188576-45de-454b-bc48-6896ee3aff38",
-        };
+        payload.username = selectedUser.username;
         await updateUser(payload);
         showSnackbar("User updated successfully!", "success");
       } else {
-        const payload = {
-          ...values,
-          updateBy: "3d188576-45de-454b-bc48-6896ee3aff38",
-        };
         await createUser(payload);
         showSnackbar("User created successfully!", "success");
       }
@@ -232,13 +292,24 @@ const ManageUser = () => {
         lastName: user.lastName,
         email: user.email,
         mobile: user.mobile.toString(),
-        orgId: user.orgMaster?.orgId || "",
-        roleId: user.roleMaster?.roleId || "",
+        orgId: user.orgId || "",
+        roleId: user.roleId || "",
+        roleGroupId: user.roleGroupId || "",
       });
+      // Fetch role groups for the user's organization
+      if (user.orgId) {
+        fetchRoleGroupsByOrg(user.orgId);
+        // Fetch roles for the user's role group
+        if (user.roleGroupId) {
+          fetchRolesByGroup(user.roleGroupId);
+        }
+      }
     } else {
       setEditMode(false);
       setSelectedUser(null);
       formik.resetForm();
+      setFilteredRoleGroups([]);
+      setFilteredRoles([]);
     }
     setDialogOpen(true);
   };
@@ -271,10 +342,8 @@ const ManageUser = () => {
         fetchUsers();
         break;
       case 1:
-        // Filter by role tab
         break;
       case 2:
-        // Filter by organization tab
         break;
       default:
         break;
@@ -320,7 +389,7 @@ const ManageUser = () => {
   // Search handler
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
-    setPage(0); // Reset to first page when search changes
+    setPage(0);
   };
 
   // Filter and sort users
@@ -328,61 +397,59 @@ const ManageUser = () => {
     return users.filter((user) => {
       const searchLower = searchTerm.toLowerCase();
       return (
-        user.firstName.toLowerCase().includes(searchLower) ||
-        user.lastName.toLowerCase().includes(searchLower) ||
-        user.email.toLowerCase().includes(searchLower) ||
-        user.mobile.toString().includes(searchTerm) ||
-        user.orgMaster?.orgName?.toLowerCase().includes(searchLower) ||
-        false ||
-        user.roleMaster?.roleName?.toLowerCase().includes(searchLower) ||
-        false ||
-        user.status.toLowerCase().includes(searchLower)
+        user.firstName?.toLowerCase().includes(searchLower) ||
+        user.lastName?.toLowerCase().includes(searchLower) ||
+        user.email?.toLowerCase().includes(searchLower) ||
+        user.mobile?.toString().includes(searchTerm) ||
+        (Array.isArray(organizations) &&
+          organizations
+            .find((org) => org.orgId === user.orgId)
+            ?.orgName?.toLowerCase()
+            .includes(searchLower)) ||
+        (Array.isArray(roles) &&
+          roles
+            .find((role) => role.roleId === user.roleId)
+            ?.roleName?.toLowerCase()
+            .includes(searchLower)) ||
+        user.status?.toLowerCase().includes(searchLower)
       );
     });
-  }, [users, searchTerm]);
+  }, [users, searchTerm, organizations, roles]);
 
   const sortedUsers = useMemo(() => {
     return [...filteredUsers].sort((a, b) => {
       let comparison = 0;
-
-      // Get values for comparison based on orderBy
       let aValue, bValue;
 
       if (orderBy === "orgName") {
-        aValue = a.orgMaster?.orgName || "";
-        bValue = b.orgMaster?.orgName || "";
+        const orgA = organizations.find((org) => org.orgId === a.orgId);
+        const orgB = organizations.find((org) => org.orgId === b.orgId);
+        aValue = orgA?.orgName || "";
+        bValue = orgB?.orgName || "";
       } else if (orderBy === "roleName") {
-        aValue = a.roleMaster?.roleName || "";
-        bValue = b.roleMaster?.roleName || "";
+        const roleA = roles.find((role) => role.roleId === a.roleId);
+        const roleB = roles.find((role) => role.roleId === b.roleId);
+        aValue = roleA?.roleName || "";
+        bValue = roleB?.roleName || "";
       } else if (orderBy === "status") {
         aValue = a.status || "";
         bValue = b.status || "";
-      } else if (orderBy === "actions") {
-        // For actions, we'll sort by editability or some other criteria
-        // Here we'll just sort by firstName as a fallback
-        aValue = a.firstName || "";
-        bValue = b.firstName || "";
       } else {
         aValue = a[orderBy] || "";
         bValue = b[orderBy] || "";
       }
 
-      // Handle numeric comparison for mobile
       if (orderBy === "mobile") {
-        aValue = parseInt(aValue, 10);
-        bValue = parseInt(bValue, 10);
+        aValue = parseInt(aValue, 10) || 0;
+        bValue = parseInt(bValue, 10) || 0;
       }
 
-      // Perform comparison
-      if (aValue < bValue) {
-        comparison = -1;
-      } else if (aValue > bValue) {
-        comparison = 1;
-      }
+      if (aValue < bValue) comparison = -1;
+      if (aValue > bValue) comparison = 1;
 
       return order === "desc" ? comparison * -1 : comparison;
     });
-  }, [filteredUsers, order, orderBy]);
+  }, [filteredUsers, order, orderBy, organizations, roles]);
 
   const paginatedUsers = useMemo(() => {
     return sortedUsers.slice(
@@ -392,11 +459,26 @@ const ManageUser = () => {
   }, [sortedUsers, page, rowsPerPage]);
 
   // Initialize data
+  // useEffect(() => {
+  //   fetchUsers();
+  //   fetchOrganizations();
+  //   fetchRoles();
+  //   fetchRoleGroups();
+  // }, []);
+
+  // Initialize data
   useEffect(() => {
     fetchUsers();
     fetchOrganizations();
     fetchRoles();
   }, []);
+
+  // Update roles when role group changes
+  useEffect(() => {
+    if (formik.values.roleGroupId) {
+      formik.setFieldValue("roleId", "");
+    }
+  }, [formik.values.roleGroupId]);
 
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
@@ -493,7 +575,6 @@ const ManageUser = () => {
             </Tooltip>
           </Box>
 
-          {/* Search Field */}
           <TextField
             variant="outlined"
             size="small"
@@ -573,33 +654,10 @@ const ManageUser = () => {
                     onClick={() => handleRequestSort("firstName")}
                   >
                     Name
-                    {orderBy === "firstName" && (
-                      <Box component="span" sx={{ display: "none" }}>
-                        {order === "desc"
-                          ? "sorted descending"
-                          : "sorted ascending"}
-                      </Box>
-                    )}
                   </TableSortLabel>
                 </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "email"}
-                    direction={orderBy === "email" ? order : "asc"}
-                    onClick={() => handleRequestSort("email")}
-                  >
-                    Email
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "mobile"}
-                    direction={orderBy === "mobile" ? order : "asc"}
-                    onClick={() => handleRequestSort("mobile")}
-                  >
-                    Mobile
-                  </TableSortLabel>
-                </TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Email</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Mobile</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>
                   <TableSortLabel
                     active={orderBy === "orgName"}
@@ -609,15 +667,7 @@ const ManageUser = () => {
                     Organization
                   </TableSortLabel>
                 </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "roleName"}
-                    direction={orderBy === "roleName" ? order : "asc"}
-                    onClick={() => handleRequestSort("roleName")}
-                  >
-                    Role
-                  </TableSortLabel>
-                </TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Role Group</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>
                   <TableSortLabel
                     active={orderBy === "status"}
@@ -627,27 +677,24 @@ const ManageUser = () => {
                     Status
                   </TableSortLabel>
                 </TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Institute ID</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>AISHE ID</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "actions"}
-                    direction={orderBy === "actions" ? order : "asc"}
-                    onClick={() => handleRequestSort("actions")}
-                  >
-                    Actions
-                  </TableSortLabel>
+                  Organization Type
                 </TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
+                  <TableCell colSpan={10} align="center" sx={{ py: 4 }}>
                     <CircularProgress />
                   </TableCell>
                 </TableRow>
               ) : paginatedUsers.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
+                  <TableCell colSpan={10} align="center" sx={{ py: 4 }}>
                     <Typography variant="body2" color="text.secondary">
                       No users found
                     </Typography>
@@ -655,7 +702,7 @@ const ManageUser = () => {
                 </TableRow>
               ) : (
                 paginatedUsers.map((user) => (
-                  <TableRow key={user.userName} hover>
+                  <TableRow key={user.userName || user.email} hover>
                     <TableCell>
                       <Typography variant="body2" sx={{ fontWeight: 500 }}>
                         {user.firstName} {user.lastName}
@@ -673,7 +720,9 @@ const ManageUser = () => {
                     </TableCell>
                     <TableCell>
                       <Chip
-                        label={user.roleMaster?.roleName || "N/A"}
+                        label={
+                          user.orgMaster?.roleGroup?.roleGroupName || "N/A"
+                        }
                         size="small"
                         color="secondary"
                       />
@@ -686,6 +735,15 @@ const ManageUser = () => {
                           user.status === "registered" ? "success" : "default"
                         }
                       />
+                    </TableCell>
+                    <TableCell>{user.instituteId || "NA"}</TableCell>
+                    <TableCell>{user.aisheId || "N/A"}</TableCell>
+                    <TableCell>
+                      {user.orgType === 1
+                        ? "University"
+                        : user.orgType === 2
+                        ? "College"
+                        : "N/A"}
                     </TableCell>
                     <TableCell>
                       <Tooltip title="Edit User">
@@ -743,7 +801,6 @@ const ManageUser = () => {
                   label="First Name"
                   value={formik.values.firstName}
                   onChange={(e) => {
-                    // Only allow alphabetic characters
                     const value = e.target.value.replace(/[^A-Za-z]/g, "");
                     formik.setFieldValue("firstName", value);
                   }}
@@ -756,8 +813,8 @@ const ManageUser = () => {
                   }
                   variant="outlined"
                   inputProps={{
-                    pattern: "[A-Za-z]+", // HTML5 pattern validation
-                    title: "Only letters are allowed", // Error message for pattern
+                    pattern: "[A-Za-z]+",
+                    title: "Only letters are allowed",
                   }}
                 />
               </Grid>
@@ -768,7 +825,6 @@ const ManageUser = () => {
                   label="Last Name"
                   value={formik.values.lastName}
                   onChange={(e) => {
-                    // Only allow alphabetic characters
                     const value = e.target.value.replace(/[^A-Za-z]/g, "");
                     formik.setFieldValue("lastName", value);
                   }}
@@ -796,7 +852,7 @@ const ManageUser = () => {
                   error={formik.touched.email && Boolean(formik.errors.email)}
                   helperText={formik.touched.email && formik.errors.email}
                   variant="outlined"
-                  disabled={editMode} // Disable in edit mode
+                  disabled={editMode}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -806,7 +862,6 @@ const ManageUser = () => {
                   label="Mobile Number"
                   value={formik.values.mobile}
                   onChange={(e) => {
-                    // Only allow numbers and limit to 10 digits
                     const value = e.target.value
                       .replace(/\D/g, "")
                       .slice(0, 10);
@@ -817,12 +872,14 @@ const ManageUser = () => {
                   helperText={formik.touched.mobile && formik.errors.mobile}
                   variant="outlined"
                   inputProps={{
-                    maxLength: 10, // HTML5 max length
-                    pattern: "\\d{10}", // HTML5 pattern for exactly 10 digits
-                    title: "Please enter exactly 10 digits", // Error message for pattern
+                    maxLength: 10,
+                    pattern: "\\d{10}",
+                    title: "Please enter exactly 10 digits",
                   }}
                 />
               </Grid>
+
+              {/* Organization Field */}
               <Grid item xs={12} sm={6}>
                 <FormControl
                   fullWidth
@@ -832,7 +889,10 @@ const ManageUser = () => {
                   <Select
                     name="orgId"
                     value={formik.values.orgId}
-                    onChange={formik.handleChange}
+                    onChange={(e) => {
+                      formik.setFieldValue("orgId", e.target.value);
+                      fetchRoleGroupsByOrg(e.target.value);
+                    }}
                     onBlur={formik.handleBlur}
                     label="Organization"
                   >
@@ -847,6 +907,44 @@ const ManageUser = () => {
                   )}
                 </FormControl>
               </Grid>
+
+              {/* Role Group Field */}
+              <Grid item xs={12} sm={6}>
+                <FormControl
+                  fullWidth
+                  error={
+                    formik.touched.roleGroupId &&
+                    Boolean(formik.errors.roleGroupId)
+                  }
+                >
+                  <InputLabel>Role Group</InputLabel>
+                  <Select
+                    name="roleGroupId"
+                    value={formik.values.roleGroupId}
+                    onChange={(e) => {
+                      formik.setFieldValue("roleGroupId", e.target.value);
+                      fetchRolesByGroup(e.target.value);
+                    }}
+                    onBlur={formik.handleBlur}
+                    label="Role Group"
+                    disabled={!formik.values.orgId}
+                  >
+                    {filteredRoleGroups.map((group) => (
+                      <MenuItem
+                        key={group.roleGroupId}
+                        value={group.roleGroupId}
+                      >
+                        {group.roleGroupName}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                  {formik.touched.roleGroupId && formik.errors.roleGroupId && (
+                    <FormHelperText>{formik.errors.roleGroupId}</FormHelperText>
+                  )}
+                </FormControl>
+              </Grid>
+
+              {/* Role Field */}
               <Grid item xs={12} sm={6}>
                 <FormControl
                   fullWidth
@@ -859,8 +957,9 @@ const ManageUser = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     label="Role"
+                    disabled={!formik.values.roleGroupId}
                   >
-                    {roles.map((role) => (
+                    {filteredRoles.map((role) => (
                       <MenuItem key={role.roleId} value={role.roleId}>
                         {role.roleName}
                       </MenuItem>

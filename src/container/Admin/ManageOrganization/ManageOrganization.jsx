@@ -44,7 +44,7 @@ import {
   deleteOrganisation,
   updateOrganisation,
   getOrganisationById,
-  getAllRoles,
+  getAllRoleGroups,
 } from "@/lib/axiosApiServices";
 
 const ITEM_HEIGHT = 48;
@@ -60,14 +60,13 @@ const MenuProps = {
 
 const OrganisationManagement = () => {
   const [formData, setFormData] = useState({
-    orgCode: "",
     orgName: "",
     orgAddress: "",
-    roles: [],
+    roleGroupId: "",
   });
   const [errors, setErrors] = useState({});
   const [organisations, setOrganisations] = useState([]);
-  const [roles, setRoles] = useState([]);
+  const [roleGroups, setRoleGroups] = useState([]);
   const [loading, setLoading] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [addDialogOpen, setAddDialogOpen] = useState(false);
@@ -86,7 +85,7 @@ const OrganisationManagement = () => {
 
   useEffect(() => {
     fetchOrganisations();
-    fetchRoles();
+    fetchRoleGroups();
   }, []);
 
   const fetchOrganisations = async () => {
@@ -107,18 +106,18 @@ const OrganisationManagement = () => {
     }
   };
 
-  const fetchRoles = async () => {
+  const fetchRoleGroups = async () => {
     try {
-      const response = await getAllRoles();
-      const fetchedRoles = response?.data || response;
-      if (Array.isArray(fetchedRoles)) {
-        setRoles(fetchedRoles);
+      const response = await getAllRoleGroups();
+      const fetchedRoleGroups = response?.data || response;
+      if (Array.isArray(fetchedRoleGroups)) {
+        setRoleGroups(fetchedRoleGroups);
       } else {
-        setRoles([]);
+        setRoleGroups([]);
       }
     } catch (err) {
-      console.error("Failed to fetch roles", err);
-      enqueueSnackbar("Failed to fetch roles", { variant: "error" });
+      console.error("Failed to fetch role groups", err);
+      enqueueSnackbar("Failed to fetch role groups", { variant: "error" });
     }
   };
 
@@ -169,10 +168,11 @@ const OrganisationManagement = () => {
   const filteredOrganisations = organisations.filter((org) => {
     const searchLower = searchTerm.toLowerCase();
     return (
-      org.orgCode?.toLowerCase().includes(searchLower) ||
       org.orgName?.toLowerCase().includes(searchLower) ||
       org.orgAddress?.toLowerCase().includes(searchLower) ||
-      getRoleNames(org.roles).toLowerCase().includes(searchLower)
+      getRoleGroupName(org.roleGroup.roleGroupId)
+        ?.toLowerCase()
+        .includes(searchLower)
     );
   });
 
@@ -195,12 +195,6 @@ const OrganisationManagement = () => {
   const validateForm = (data) => {
     const newErrors = {};
 
-    if (!data.orgCode.trim()) {
-      newErrors.orgCode = "Organisation code is required";
-    } else if (data.orgCode.length < 2) {
-      newErrors.orgCode = "Organisation code must be at least 2 characters";
-    }
-
     if (!data.orgName.trim()) {
       newErrors.orgName = "Organisation name is required";
     } else if (data.orgName.length < 3) {
@@ -211,20 +205,8 @@ const OrganisationManagement = () => {
       newErrors.orgAddress = "Organisation address is required";
     }
 
-    if (!data.roles || data.roles.length === 0) {
-      newErrors.roles = "At least one role must be selected";
-    }
-
-    // Check for duplicate org code (only for new organisations)
-    if (
-      !editingOrg &&
-      organisations.some(
-        (org) =>
-          org.orgCode?.toLowerCase() === data.orgCode.toLowerCase() &&
-          org.orgId !== editingOrg?.orgId
-      )
-    ) {
-      newErrors.orgCode = "Organisation code already exists";
+    if (!data.roleGroupId) {
+      newErrors.roleGroupId = "Role group must be selected";
     }
 
     return newErrors;
@@ -260,9 +242,9 @@ const OrganisationManagement = () => {
       if (editingOrg) {
         const payload = {
           id: editingOrg.orgId,
-          orgCode: formData.orgCode.trim(),
           orgName: formData.orgName.trim(),
           orgAddress: formData.orgAddress.trim(),
+          roleGroupId: formData.roleGroupId,
         };
         await updateOrganisation(payload);
         enqueueSnackbar("Organisation updated successfully!", {
@@ -272,10 +254,9 @@ const OrganisationManagement = () => {
         setEditingOrg(null);
       } else {
         const payload = {
-          orgCode: formData.orgCode.trim(),
           orgName: formData.orgName.trim(),
           orgAddress: formData.orgAddress.trim(),
-          roles: formData.roles,
+          roleGroupId: formData.roleGroupId,
         };
         await createOrganisation(payload);
         enqueueSnackbar("Organisation created successfully!", {
@@ -300,10 +281,9 @@ const OrganisationManagement = () => {
 
   const resetForm = () => {
     setFormData({
-      orgCode: "",
       orgName: "",
       orgAddress: "",
-      roles: [],
+      roleGroupId: "",
     });
     setErrors({});
   };
@@ -348,10 +328,9 @@ const OrganisationManagement = () => {
       const orgDetails = response?.data || response;
       if (orgDetails) {
         setFormData({
-          orgCode: orgDetails.orgCode || "",
           orgName: orgDetails.orgName || "",
           orgAddress: orgDetails.orgAddress || "",
-          roles: orgDetails.roles?.map((role) => role.roleId) || [],
+          roleGroupId: orgDetails.roleGroup.roleGroupId || "",
         });
         setEditingOrg(orgDetails);
         setEditDialogOpen(true);
@@ -379,24 +358,12 @@ const OrganisationManagement = () => {
     resetForm();
   };
 
-  const getRoleNames = (roleData) => {
-    if (!roleData || roleData.length === 0) return "No roles assigned";
-
-    if (
-      roleData[0] &&
-      typeof roleData[0] === "object" &&
-      roleData[0].roleName
-    ) {
-      return roleData.map((role) => role.roleName).join(", ");
-    } else {
-      return roleData
-        .map(
-          (roleId) =>
-            roles.find((role) => role.roleId === roleId)?.roleName ||
-            `Role ${roleId}`
-        )
-        .join(", ");
-    }
+  const getRoleGroupName = (roleGroupId) => {
+    if (!roleGroupId) return "No role group assigned";
+    const roleGroup = roleGroups.find(
+      (group) => group.roleGroupId === roleGroupId
+    );
+    return roleGroup?.roleGroupName || `Role Group ${roleGroupId}`;
   };
 
   return (
@@ -413,7 +380,7 @@ const OrganisationManagement = () => {
             Organisation Management
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            Create and manage organisations with role assignments
+            Create and manage organisations with role group assignments
           </Typography>
         </Box>
 
@@ -476,17 +443,6 @@ const OrganisationManagement = () => {
                   </TableCell>
                   <TableCell>
                     <TableSortLabel
-                      active={orderBy === "orgCode"}
-                      direction={orderBy === "orgCode" ? order : "asc"}
-                      onClick={() => handleRequestSort("orgCode")}
-                    >
-                      <Typography variant="subtitle2" fontWeight="bold">
-                        Code
-                      </Typography>
-                    </TableSortLabel>
-                  </TableCell>
-                  <TableCell>
-                    <TableSortLabel
                       active={orderBy === "orgName"}
                       direction={orderBy === "orgName" ? order : "asc"}
                       onClick={() => handleRequestSort("orgName")}
@@ -503,7 +459,7 @@ const OrganisationManagement = () => {
                   </TableCell>
                   <TableCell>
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Roles
+                      Role Group
                     </Typography>
                   </TableCell>
                   <TableCell align="center">
@@ -519,9 +475,6 @@ const OrganisationManagement = () => {
                     <TableRow key={index}>
                       <TableCell>
                         <Skeleton variant="text" width={40} />
-                      </TableCell>
-                      <TableCell>
-                        <Skeleton variant="text" width={80} />
                       </TableCell>
                       <TableCell>
                         <Skeleton variant="text" width={120} />
@@ -553,11 +506,6 @@ const OrganisationManagement = () => {
                         />
                       </TableCell>
                       <TableCell>
-                        <Typography variant="body2" fontWeight="medium">
-                          {org.orgCode}
-                        </Typography>
-                      </TableCell>
-                      <TableCell>
                         <Typography variant="body2">{org.orgName}</Typography>
                       </TableCell>
                       <TableCell>
@@ -571,7 +519,7 @@ const OrganisationManagement = () => {
                       </TableCell>
                       <TableCell>
                         <Typography variant="body2" color="text.secondary">
-                          {getRoleNames(org.roles)}
+                          {getRoleGroupName(org.roleGroup.roleGroupId)}
                         </Typography>
                       </TableCell>
                       <TableCell align="center">
@@ -602,7 +550,7 @@ const OrganisationManagement = () => {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
+                    <TableCell colSpan={5} align="center" sx={{ py: 4 }}>
                       <Alert severity="info" sx={{ display: "inline-flex" }}>
                         {searchTerm
                           ? "No organisations match your search criteria"
@@ -613,7 +561,7 @@ const OrganisationManagement = () => {
                 )}
                 {!loading && emptyRows > 0 && (
                   <TableRow style={{ height: 53 * emptyRows }}>
-                    <TableCell colSpan={6} />
+                    <TableCell colSpan={5} />
                   </TableRow>
                 )}
               </TableBody>
@@ -653,27 +601,7 @@ const OrganisationManagement = () => {
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
               <Grid container spacing={2}>
-                <Grid item xs={12} md={6}>
-                  <TextField
-                    fullWidth
-                    label="Organisation Code"
-                    variant="outlined"
-                    value={formData.orgCode}
-                    onChange={(e) =>
-                      handleInputChange("orgCode", e.target.value.trimStart())
-                    }
-                    error={!!errors.orgCode}
-                    helperText={
-                      errors.orgCode || "Enter a unique organisation code"
-                    }
-                    required
-                    disabled={submitting}
-                    placeholder="e.g., Dean, NAAC, DEPT01"
-                    autoFocus
-                  />
-                </Grid>
-
-                <Grid item xs={12} md={6}>
+                <Grid item xs={12}>
                   <TextField
                     fullWidth
                     label="Organisation Name"
@@ -689,6 +617,7 @@ const OrganisationManagement = () => {
                     required
                     disabled={submitting}
                     placeholder="e.g., Dean Organisation"
+                    autoFocus
                   />
                 </Grid>
 
@@ -717,47 +646,32 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 <Grid item xs={12}>
-                  <FormControl fullWidth error={!!errors.roles}>
-                    <InputLabel>Roles</InputLabel>
+                  <FormControl fullWidth error={!!errors.roleGroupId}>
+                    <InputLabel>Role Group</InputLabel>
                     <Select
-                      multiple
-                      value={formData.roles}
+                      value={formData.roleGroupId}
                       onChange={(e) =>
-                        handleInputChange("roles", e.target.value)
+                        handleInputChange("roleGroupId", e.target.value)
                       }
-                      input={<OutlinedInput label="Roles" />}
-                      renderValue={(selected) => (
-                        <Box
-                          sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}
-                        >
-                          {selected.map((value) => {
-                            const role = roles.find((r) => r.roleId === value);
-                            return (
-                              <Chip
-                                key={value}
-                                label={role?.roleName || `Role ${value}`}
-                                size="small"
-                              />
-                            );
-                          })}
-                        </Box>
-                      )}
-                      MenuProps={MenuProps}
+                      input={<OutlinedInput label="Role Group" />}
                       disabled={submitting}
                     >
-                      {roles.map((role) => (
-                        <MenuItem key={role.roleId} value={role.roleId}>
-                          {role.roleName}
+                      {roleGroups.map((group) => (
+                        <MenuItem
+                          key={group.roleGroupId}
+                          value={group.roleGroupId}
+                        >
+                          {group.roleGroupName}
                         </MenuItem>
                       ))}
                     </Select>
-                    {errors.roles && (
+                    {errors.roleGroupId && (
                       <Typography
                         variant="caption"
                         color="error"
                         sx={{ ml: 2, mt: 0.5 }}
                       >
-                        {errors.roles}
+                        {errors.roleGroupId}
                       </Typography>
                     )}
                   </FormControl>
@@ -798,23 +712,7 @@ const OrganisationManagement = () => {
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
               <Grid container spacing={2}>
-                <Grid item xs={12} md={6}>
-                  <TextField
-                    fullWidth
-                    label="Organisation Code"
-                    variant="outlined"
-                    value={formData.orgCode}
-                    onChange={(e) =>
-                      handleInputChange("orgCode", e.target.value.trimStart())
-                    }
-                    error={!!errors.orgCode}
-                    helperText={errors.orgCode}
-                    required
-                    disabled={submitting}
-                  />
-                </Grid>
-
-                <Grid item xs={12} md={6}>
+                <Grid item xs={12}>
                   <TextField
                     fullWidth
                     label="Organisation Name"
@@ -852,39 +750,34 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 <Grid item xs={12}>
-                  {/* <Alert severity="info" sx={{ mb: 2 }}>
-                    Note: Role updates may require separate API call as per current API specification.
-                  </Alert> */}
-                  <FormControl fullWidth error={!!errors.roles} disabled>
-                    <InputLabel>Roles (View Only)</InputLabel>
+                  <FormControl fullWidth error={!!errors.roleGroupId}>
+                    <InputLabel>Role Group</InputLabel>
                     <Select
-                      multiple
-                      value={formData.roles}
-                      input={<OutlinedInput label="Roles (View Only)" />}
-                      renderValue={(selected) => (
-                        <Box
-                          sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}
-                        >
-                          {selected.map((value) => {
-                            const role = roles.find((r) => r.roleId === value);
-                            return (
-                              <Chip
-                                key={value}
-                                label={role?.roleName || `Role ${value}`}
-                                size="small"
-                              />
-                            );
-                          })}
-                        </Box>
-                      )}
-                      MenuProps={MenuProps}
+                      value={formData.roleGroupId}
+                      onChange={(e) =>
+                        handleInputChange("roleGroupId", e.target.value)
+                      }
+                      input={<OutlinedInput label="Role Group" />}
+                      disabled={submitting}
                     >
-                      {roles.map((role) => (
-                        <MenuItem key={role.roleId} value={role.roleId}>
-                          {role.roleName}
+                      {roleGroups.map((group) => (
+                        <MenuItem
+                          key={group.roleGroupId}
+                          value={group.roleGroupId}
+                        >
+                          {group.roleGroupName}
                         </MenuItem>
                       ))}
                     </Select>
+                    {errors.roleGroupId && (
+                      <Typography
+                        variant="caption"
+                        color="error"
+                        sx={{ ml: 2, mt: 0.5 }}
+                      >
+                        {errors.roleGroupId}
+                      </Typography>
+                    )}
                   </FormControl>
                 </Grid>
               </Grid>

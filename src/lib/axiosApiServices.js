@@ -18,6 +18,8 @@ import {
 
 import { getAuthToken } from "@/utils/authTokenManager";
 
+// ==================== IMPORTS & SETUP ==================== //
+
 const token = getAuthToken();
 console.log("token fron api services", token);
 
@@ -50,6 +52,8 @@ const axiosInstance = (
 
   return instance;
 };
+
+// ==================== IMPORTS & SETUP ==================== //
 
 export const addAccountCreadtionForm = async (payload) => {
   const path = `create`;
@@ -388,9 +392,64 @@ export const getAllClarification = async (tempId) => {
   return res && res.data ? res.data : null;
 };
 
-// ***************** START MANAGE ROLE ***************** //
+// ==================== ROLE GROUP APIs ==================== //
 
-// Add Role API
+// Integrated addRoleGroup
+export const addRoleGroup = async (payload) => {
+  const token = getAuthToken();
+  const path = "/um/role/group/create";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+// Integrated getAllRoleGroups
+export const getAllRoleGroups = async () => {
+  const token = getAuthToken();
+  const path = "/um/role/group/get-all";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Integrated updateRoleGroup
+export const updateRoleGroup = async (payload) => {
+  const token = getAuthToken();
+  const path = "/um/role/group/update";
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+// Integrated fetch Roles By RoleGroupId --
+export const getRolesByRoleGroupId = async (rolegGroupId) => {
+  const token = getAuthToken();
+  const path = `/um/role/group/get-all-roles?groupId=${rolegGroupId}`;
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+export const getRoleGroupsByOrgId = async (orgId) => {
+  const token = getAuthToken();
+  const path = `/um/role/group/get-by-org?orgId=${orgId}`;
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Integrated
+export const deleteRoleGroup = async (roleGroupId) => {
+  const token = getAuthToken();
+  const path = `/um/role/group/delete?roleGroupId=${roleGroupId}`;
+  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(path);
+  return res?.data ?? null;
+};
+
+// ==================== ROLE APIs ==================== //
+
+// Integrated addRole
 export const addRole = async (payload) => {
   const token = getAuthToken();
   const path = "/um/role/create-new";
@@ -398,10 +457,10 @@ export const addRole = async (payload) => {
     path,
     payload
   );
-  return res && res.data ? res.data : null;
+  return res?.data ?? null;
 };
 
-// Fetch All Roles API
+// Integrated getAllRoles
 export const getAllRoles = async () => {
   const token = getAuthToken();
   const path = "/um/role/get-all";
@@ -409,143 +468,180 @@ export const getAllRoles = async () => {
   return res?.data?.data ?? [];
 };
 
-// Delete Role API (POST method as per Postman collection)
+// Integrated deleteRole
 export const deleteRole = async (roleId) => {
   const token = getAuthToken();
   const path = `/um/role/delete?roleId=${roleId}`;
   const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(path);
-  return res && res.data ? res.data : null;
+  return res?.data ?? null;
 };
 
-// ***************** END MANAGE ROLE ***************** //
+// ==================== ORGANISATION APIs ==================== //
 
-// ***************** START MANAGE ORGANISATION ***************** //
-
-// Create Organisation
+// Integrated createOrganisation
 export const createOrganisation = async (orgData) => {
   try {
-    const response = await axios.post(
-      `${USER_MANAGEMENT_BASE_URL}/um/organisation/create`,
+    const token = getAuthToken();
+    const path = "/um/organisation/create";
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+      path,
       orgData
     );
-    return response.data;
+    return res?.data ?? null;
   } catch (error) {
     console.error("Error creating organisation:", error);
     throw error;
   }
 };
 
-// Get All Organisations
+// Integrated getAllOrganisations
 export const getAllOrganisations = async () => {
   try {
-    const response = await axios.get(
-      `${USER_MANAGEMENT_BASE_URL}/um/organisation/get-all-list`
-    );
-    return response.data;
+    const token = getAuthToken();
+    const path = "/um/organisation/get-all-list";
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+    return res?.data ?? [];
   } catch (error) {
     console.error("Error fetching organisations:", error);
     throw error;
   }
 };
 
-// Get Organisation By ID
+// Integrated getOrganisationById
 export const getOrganisationById = async (orgId) => {
   try {
-    const response = await axios.get(
-      `${USER_MANAGEMENT_BASE_URL}/um/organisation/get-by-id`,
-      {
-        params: { orgId },
-      }
-    );
-    return response.data;
+    if (!orgId) throw new Error("Organisation ID is required");
+
+    const token = getAuthToken();
+    const path = `/um/organisation/get-by-id?orgId=${orgId}`;
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+    return res?.data ?? null;
   } catch (error) {
-    console.error("Error fetching organisation by ID:", error);
+    console.error(`Error fetching organisation ${orgId}:`, error);
     throw error;
   }
 };
 
-// Update Organisation
+// Integrated updateOrganisation
 export const updateOrganisation = async (orgData) => {
   try {
-    const response = await axios.post(
-      `${USER_MANAGEMENT_BASE_URL}/um/organisation/update`,
+    if (!orgData.id) throw new Error("Organisation ID is required for update");
+
+    const token = getAuthToken();
+    const path = "/um/organisation/update";
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+      path,
       orgData
     );
-    return response.data;
+    return res?.data ?? null;
   } catch (error) {
     console.error("Error updating organisation:", error);
     throw error;
   }
 };
 
-// Delete Organisation
+// Integrated deleteOrganisation
 export const deleteOrganisation = async (orgId) => {
   try {
-    const response = await axios.post(
-      `${USER_MANAGEMENT_BASE_URL}/um/organisation/delete`,
-      {},
-      {
-        params: { orgId },
-      }
-    );
-    return response.data;
+    if (!orgId) throw new Error("Organisation ID is required");
+
+    const token = getAuthToken();
+    const path = `/um/organisation/delete?orgId=${orgId}`;
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(path);
+    return res?.data ?? null;
   } catch (error) {
-    console.error("Error deleting organisation:", error);
+    console.error(`Error deleting organisation ${orgId}:`, error);
     throw error;
   }
 };
 
-// ***************** END MANAGE ORGANISATION ***************** //
+// ==================== USER APIs ==================== //
 
-// ***************** START MANAGE USERS ***************** //
-
-// Create New User API
 export const createUser = async (payload) => {
-  const token = getAuthToken();
-  const path = "/um/user/create";
-  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
-    path,
-    payload
-  );
-  return res && res.data ? res.data : null;
+  try {
+    const token = getAuthToken();
+    const path = "/um/user/create";
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+      path,
+      payload
+    );
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
 };
 
-// Get All Users API
 export const getAllUsers = async () => {
-  const token = getAuthToken();
-  const path = "/um/user/getall";
-  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
-  return res?.data?.data ?? [];
+  try {
+    const token = getAuthToken();
+    const path = "/um/user/getall";
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
 };
 
-// Get User By Role API
 export const getUsersByRole = async (roleId) => {
-  const token = getAuthToken();
-  const path = `/um/user/get-by-role?roleId=${roleId}`;
-  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
-  return res?.data?.data ?? [];
+  try {
+    if (!roleId) throw new Error("Role ID is required");
+
+    const token = getAuthToken();
+    const path = `/um/user/get-by-role?roleId=${roleId}`;
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error(`Error fetching users by role ${roleId}:`, error);
+    throw error;
+  }
 };
 
-// Get User By Organisation API
 export const getUsersByOrganisation = async (orgId) => {
-  const token = getAuthToken();
-  const path = `/um/user/get-by-org?orgId=${orgId}`;
-  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
-  return res?.data?.data ?? [];
+  try {
+    if (!orgId) throw new Error("Organization ID is required");
+
+    const token = getAuthToken();
+    const path = `/um/user/get-by-org?orgId=${orgId}`;
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error(`Error fetching users by organization ${orgId}:`, error);
+    throw error;
+  }
 };
 
-// Update User Details API
 export const updateUser = async (payload) => {
-  const token = getAuthToken();
-  const path = "/um/user/update";
-  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
-    path,
-    payload
-  );
-  return res && res.data ? res.data : null;
+  try {
+    if (!payload.username) throw new Error("Username is required for update");
+
+    const token = getAuthToken();
+    const path = "/um/user/update";
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
+      path,
+      payload
+    );
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error updating user:", error);
+    throw error;
+  }
 };
 
-// ***************** END MANAGE USERS ***************** //
+export const getUserById = async (username) => {
+  try {
+    if (!username) throw new Error("Username is required");
+
+    const token = getAuthToken();
+    const path = `/um/user/get-by-id?username=${username}`;
+    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error(`Error fetching user ${username}:`, error);
+    throw error;
+  }
+};
 
 // ***************** START ADMIN DASHBOARD ***************** //
 
