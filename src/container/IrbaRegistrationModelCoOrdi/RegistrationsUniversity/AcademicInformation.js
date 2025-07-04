@@ -134,13 +134,13 @@ export default function AcademicInformation({
     // then look up the actual `levelId` from `formik.values.programmes[pIndex].level`,
     // and finally, use that `levelId` to construct the backend path.
     "programmes[${pIndex}].disciplines[${dIndex}].degree":
-      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].degreeName",
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].degreeName",
     "programmes[${pIndex}].disciplines[${dIndex}].department":
-      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].departmentName",
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].departmentName",
     "programmes[${pIndex}].disciplines[${dIndex}].specialization":
-      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].specializationName",
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].specializationName",
     "programmes[${pIndex}].disciplines[${dIndex}].sRARecognition":
-      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID].[${dIndex}].sraRecognitionStatus",
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].sraRecognitionStatus",
   };
 
   const closeClarificationDialog = () =>

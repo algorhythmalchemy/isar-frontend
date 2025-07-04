@@ -1,35 +1,63 @@
 /**
  * A robust helper function to set a value at a deep path within an object.
- * It creates nested objects and arrays as needed.
+ * It intelligently creates nested objects and arrays based on the path notation.
+ * - 'key' creates an object property.
+ * - '[index]' creates an array element.
+ *
  * @param {object} obj - The object to modify.
- * @param {string} path - The dot-and-bracket-notation path.
+ * @param {string} path - The dot-and-bracket-notation path (e.g., 'a.b[0].c').
  * @param {*} value - The value to set at the path.
  */
 const deepSet = (obj, path, value) => {
-  // Handles paths like 'a.b[0].c'
-  const keys = path.replace(/\[(\d+)\]/g, ".$1").split(".");
+  // Regex to split the path into property names and array indices.
+  // It matches sequences of non-dot/bracket characters, OR bracketed numbers.
+  // e.g., 'a.b[0][1].c' -> ['a', 'b', '[0]', '[1]', 'c']
+  const keys = path.match(/[^.\[\]]+|\[\d+\]/g);
+
+  if (!keys) {
+    throw new Error(`Invalid path: ${path}`);
+  }
+
   let current = obj;
 
   for (let i = 0; i < keys.length - 1; i++) {
     const key = keys[i];
     const nextKey = keys[i + 1];
 
-    if (
-      current[key] === undefined ||
-      current[key] === null ||
-      typeof current[key] !== "object"
-    ) {
-      // Look ahead to see if the next part of the path is an array index
-      if (/^\d+$/.test(nextKey)) {
-        current[key] = []; // Create an array
-      } else {
-        current[key] = {}; // Create an object
+    // Determine if the *next* segment is an array index (e.g., "[0]")
+    const nextIsArray = nextKey.startsWith("[");
+
+    if (key.startsWith("[")) {
+      // Current key is an array index like "[0]"
+      const index = parseInt(key.slice(1, -1));
+
+      // If the slot in the array doesn't exist, create it.
+      // It will be an array if the next key is an index, otherwise an object.
+      if (current[index] === undefined || current[index] === null) {
+        current[index] = nextIsArray ? [] : {};
       }
+      current = current[index];
+    } else {
+      // Current key is a property name like "programDisciplinesByLevel"
+
+      // If the property doesn't exist, create it.
+      // It will be an array if the next key is an index, otherwise an object.
+      if (current[key] === undefined || current[key] === null) {
+        current[key] = nextIsArray ? [] : {};
+      }
+      current = current[key];
     }
-    current = current[key];
   }
 
-  current[keys[keys.length - 1]] = value;
+  // Set the final value
+  const lastKey = keys[keys.length - 1];
+  if (lastKey.startsWith("[")) {
+    const index = parseInt(lastKey.slice(1, -1));
+    current[index] = value;
+  } else {
+    current[lastKey] = value;
+  }
+
   return obj;
 };
 
@@ -162,6 +190,7 @@ export const buildClarificationData = (apiData, fieldPathMap, previewData) => {
  * @returns {function(object): object} A function that takes formikValues and returns the API payload.
  */
 export const useClarificationMapperForUniAcadanicInfo = (fieldPathMap) => {
+  // The hook returns a function that expects the complete formik values
   return (formikValues) =>
     buildClarificationPayload(formikValues, fieldPathMap);
 };
