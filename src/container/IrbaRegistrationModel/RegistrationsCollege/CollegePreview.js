@@ -20,6 +20,7 @@ import DialogActions from "@mui/material/DialogActions";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
+import { useRouter } from "next/router";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -112,62 +113,96 @@ const CollegePreview = ({
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
 
-  useEffect(() => {
-    if (!userRegId) {
-      setLoading(false);
-      setError("User Registration ID not found.");
-      return;
-    }
+  const router = useRouter();
+  const { clarificationId } = router?.query;
+  const [requireFieldData, setRequireFieldData] = useState({});
 
-    // AbortController is a best practice for cleanup to avoid memory leaks
-    const controller = new AbortController();
+  // useEffect(() => {
+  //   if (!userRegId) {
+  //     setLoading(false);
+  //     setError("User Registration ID not found.");
+  //     return;
+  //   }
 
-    // Reset state and start loading for a new fetch
-    setLoading(true);
-    setError(null);
-    setPreviewData(null);
+  //   // AbortController is a best practice for cleanup to avoid memory leaks
+  //   const controller = new AbortController();
 
-    getInstituteDetailsForID(userRegId, { signal: controller.signal })
-      .then((data) => {
-        if (data) {
-          setPreviewData(data);
-        } else {
-          setError("No details found for this institute.");
-        }
-      })
-      .catch((err) => {
-        if (err.name !== "CanceledError") {
-          console.error("Error fetching institute details:", err);
-          setError(
-            "Failed to fetch institute details. Please try again later."
-          );
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      });
+  //   // Reset state and start loading for a new fetch
+  //   setLoading(true);
+  //   setError(null);
+  //   setPreviewData(null);
 
-    return () => {
-      controller.abort();
-    };
-  }, [userRegId]);
+  //   getInstituteDetailsForID(userRegId, { signal: controller.signal })
+  //     .then((data) => {
+  //       if (data) {
+  //         setPreviewData(data);
+  //       } else {
+  //         setError("No details found for this institute.");
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       if (err.name !== "CanceledError") {
+  //         console.error("Error fetching institute details:", err);
+  //         setError(
+  //           "Failed to fetch institute details. Please try again later."
+  //         );
+  //       }
+  //     })
+  //     .finally(() => {
+  //       if (!controller.signal.aborted) {
+  //         setLoading(false);
+  //       }
+  //     });
+
+  //   return () => {
+  //     controller.abort();
+  //   };
+  // }, [userRegId]);
 
   const handleEditClick = (event, stepIndex) => {
     onEdit(stepIndex);
   };
 
+  useEffect(() => {
+    if (previewData && Object.keys(previewData).length > 0) {
+      setLoading(false);
+    }
+  }, [previewData]);
+
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibilityCollege />;
+        return (
+          <BasicEligibilityCollege
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.basicEligibility}
+          />
+        );
       case "General Details":
-        return <GeneralInformationCollege />;
+        return (
+          <GeneralInformationCollege
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.generalInformation}
+          />
+        );
       case "Academic Details":
-        return <AcademicInformationCollege />;
+        return (
+          <AcademicInformationCollege
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.academicInformation}
+          />
+        );
       case "Declaration & Payment":
-        return <DeclarationPaymentCollege />;
+        return (
+          <DeclarationPaymentCollege
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.declarationAndPayment}
+          />
+        );
       default:
         return null;
     }
@@ -854,26 +889,71 @@ const CollegePreview = ({
         College Form Preview
       </Typography>
 
-      {steps?.map((stepName, index) => (
-        <Accordion
-          key={index}
-          expanded={expandedIndex === index}
-          onChange={() =>
-            setExpandedIndex((prev) => (prev === index ? null : index))
-          }
-          sx={{
-            borderColor: "warning.main",
-            "&:before": { display: "none" },
-            mb: 1,
-          }}
-        >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
-          >
-            <Typography variant="h6">{stepName}</Typography>
-          </AccordionSummary>
-          <AccordionDetails>
+      {clarificationId === undefined ? (
+        <>
+          {" "}
+          {steps?.map((stepName, index) => (
+            <Accordion
+              key={index}
+              expanded={expandedIndex === index}
+              onChange={() =>
+                setExpandedIndex((prev) => (prev === index ? null : index))
+              }
+              sx={{
+                borderColor: "warning.main",
+                "&:before": { display: "none" },
+                mb: 1,
+              }}
+            >
+              <AccordionSummary
+                expandIcon={<ExpandMoreIcon />}
+                // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
+              >
+                <Typography variant="h6">{stepName}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                {editIndex === index ? (
+                  renderEditComponent(stepName)
+                ) : (
+                  <>
+                    {stepRenderers[stepName] ? (
+                      stepRenderers[stepName]()
+                    ) : (
+                      <Typography>
+                        No content configured for this step.
+                      </Typography>
+                    )}
+                    {stepName === "General Details" &&
+                      renderAccreditationHistory()}
+                    {stepName === "Academic Details" && renderSraRecognitions()}
+                    {stepName === "Academic Details" && renderProgrammes()}
+                  </>
+                )}
+              </AccordionDetails>
+            </Accordion>
+          ))}
+        </>
+      ) : (
+        <>
+          {steps?.map((stepName, index) => (
+            <Accordion
+              key={index}
+              expanded={expandedIndex === index}
+              onChange={() =>
+                setExpandedIndex((prev) => (prev === index ? null : index))
+              }
+              sx={{
+                "&:before": { display: "none" },
+                mb: 1,
+              }}
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography variant="h6">{stepName}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                {renderEditComponent(stepName)}
+              </AccordionDetails>
+              {/* <AccordionDetails>
             {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
@@ -884,13 +964,41 @@ const CollegePreview = ({
                   <Typography>No content configured for this step.</Typography>
                 )}
                 {stepName === "General Details" && renderAccreditationHistory()}
-                {stepName === "Academic Details" && renderSraRecognitions()}
-                {stepName === "Academic Details" && renderProgrammes()}
+                {stepName === "Academic Details" && (
+                  <>
+                    {renderSraRecognitions()}
+                    {renderProgrammes()}
+                  </>
+                )}
               </>
             )}
-          </AccordionDetails>
-        </Accordion>
-      ))}
+          </AccordionDetails> */}
+            </Accordion>
+          ))}
+
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId === undefined ? true : false}
+                variant="contained"
+                color="warning"
+                onClick={() => {
+                  if (clarificationId !== undefined) {
+                    statusClarificationUpdate();
+                  }
+                }}
+              >
+                Update
+              </Button>
+            </Grid>
+          </Grid>
+        </>
+      )}
     </Box>
   );
 };
