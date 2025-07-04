@@ -157,6 +157,8 @@ export const fetchDistrictByStateId = async (stateId) => {
 };
 
 export const UploadFile = async (payload) => {
+  const token = getAuthToken();
+
   const path = `/media/upload`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
@@ -193,6 +195,8 @@ export const universityFetchAll = async (state) => {
 };
 
 export const PreviewFile = async (mediaId) => {
+  const token = getAuthToken();
+
   const path = `media/preview-file/${mediaId}`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
@@ -652,3 +656,40 @@ export const getDashboardStatistics = async () => {
 };
 
 // ***************** END ADMIN DASHBOARD ***************** //
+export const statusClarification = async (clarificationId, status) => {
+  const token = getAuthToken();
+  const path = `clarification/update-status?clarificationId=${clarificationId}&status=${status}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
+  return res && res.data ? res.data : null;
+};
+
+export const statusForAssignedInstitutes = async (id, status) => {
+  // const token = getAuthToken();
+  // const path = `clarification/update-status?clarificationId=${clarificationId}&status=${status}`;
+  // const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
+  // return res && res.data ? res.data : null;
+  return true;
+};
+
+export const submitCollegeStep1 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `common/update-step-1?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const submitCollegeStep4 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `common/update-step-4?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const getInstituteDetailsForID = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `getinstitutedetailsbyid?instituteId=${instituteId}`;
+  const header = "X-REALM";
+  const headerValue = "naac2";
+  const res = await axiosInstance(AUTH_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};

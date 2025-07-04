@@ -12,17 +12,12 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../TextFieldStyle";
-import AddIcon from "@mui/icons-material/Add";
+
 import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import MonthYearPicker from "./MonthYearPicker";
-import DeleteIcon from "@mui/icons-material/Delete";
-import FormHelperText from "@mui/material/FormHelperText";
+
 import {
   clarificationStep3University,
   fetchAllStates,
@@ -47,16 +42,19 @@ import {
 } from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
+import { useClarificationMapperForUniAcadanicInfo } from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
+import { setLoader } from "@/store/uiHelperSlice";
 
 export default function AcademicInformation({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
@@ -84,57 +82,66 @@ export default function AcademicInformation({
     });
   };
 
-  //all fields pending
   const clarificationFieldPathMap = {
-    collegeName: "institutionDetails.name",
-    aisheCertificate: "institutionDetails.aisheCertificateDocument",
-    addressLine1: "institutionDetails.addressLine1",
-    addressLine2: "institutionDetails.addressLine2",
-    state: "institutionDetails.state",
-    district: "institutionDetails.district",
-    city: "institutionDetails.latestGraduationYear",
-    pincode: "institutionDetails.pincode",
-    location: "institutionDetails.locationType",
-    website: "institutionDetails.websiteUrl",
+    // 3.1 SRA Compliance
+    // The mapper must dynamically replace '[${index}]' with the actual index (0, 1, 2...).
+    "sraRecognitions[${index}].sraRecognition":
+      "sraCompliance.recognizedPrograms[${index}].selectedSra",
+    "sraRecognitions[${index}].isSRAFile":
+      "sraCompliance.recognizedPrograms[${index}].recognitionDocument",
 
-    instiHeadName: "communicationDetails.headOfInstitution",
-    instiDesignation: "communicationDetails.headDesignation",
-    // instiRegisteredMobile: "communicationDetails.latestGraduationYear",
-    instiAlternateMobile: "communicationDetails.alternateMobileNumber",
-    // instiRegisteredEmail: "communicationDetails.latestGraduationYear",
-    instiAlternateEmail: "communicationDetails.alternateEmailId",
+    // 3.2 Regional Centres / Campuses
+    // The mapper must dynamically replace '[${index}]' with the actual index.
+    "campuses[${index}].nameofcampus":
+      "recognizedRegionalUnits[${index}].campusName",
+    "campuses[${index}].uploadUGC":
+      "recognizedRegionalUnits[${index}].approvalDocument",
+    "campuses[${index}].country": "recognizedRegionalUnits[${index}].country",
+    "campuses[${index}].state": "recognizedRegionalUnits[${index}].state",
+    "campuses[${index}].address": "recognizedRegionalUnits[${index}].address",
 
-    iqacName: "qualityAssuranceDetails.iqacDirectorName",
-    iqacDesignation: "qualityAssuranceDetails.directorDesignation",
-    iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
-    iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
-    iqacEmail: "qualityAssuranceDetails.officialEmailId",
-    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
+    // 3.3 UGC Recognition Details
+    section2fFile: "ugcRecognitionDetails.section2f.recognitionDocument",
+    section2fDate: "ugcRecognitionDetails.section2f.dateOfRecognition",
+    section12BFile: "ugcRecognitionDetails.section12b.recognitionDocument",
+    section12BDate: "ugcRecognitionDetails.section12b.dateOfRecognition",
+    section3: "ugcRecognitionDetails.section3.recognitionStatus", // Note: This maps the radio button value
+    section3File: "ugcRecognitionDetails.section3.recognitionDocument",
+    section3Date: "ugcRecognitionDetails.section3.dateOfRecognition",
 
-    natureByManagement: "graduationRecord.latestGraduationYear",
-    genderSpecific: "graduationRecord.secondLatestGraduationYear",
-    natureOfFunding: "graduationRecord.secondLatestGraduationYear",
-    minorityStatus: "graduationRecord.latestGraduationYear",
-    minorityStatusYes: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileSize: "graduationRecord.latestGraduationYear",
-    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileUrl: "graduationRecord.latestGraduationYear",
-    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear",
-    minorityStatusFileType: "graduationRecord.latestGraduationYear",
-    typeOfUniversity: "graduationRecord.secondLatestGraduationYear",
-    specificType: "graduationRecord.secondLatestGraduationYear",
-    maleStudents: "graduationRecord.latestGraduationYear",
-    femaleStudents: "graduationRecord.secondLatestGraduationYear",
-    transgenderStudents: "graduationRecord.latestGraduationYear",
-    totalStudents: "graduationRecord.secondLatestGraduationYear",
-    previouslyAccredited: "graduationRecord.latestGraduationYear",
-    previouslyAccreditedYes: "graduationRecord.secondLatestGraduationYear",
+    // 3.4 Parent Ministry Jurisdiction
+    isUniversitystatecentral: "parentMinistryJurisdiction.jurisdictionType",
+    nameofministry: "parentMinistryJurisdiction.nameOfTheMinistry",
+    isministryFile: "parentMinistryJurisdiction.jurisdictionDocument",
+
+    // 3.5 Academic Programme Details
+
+    // Part 1: Level-wise program counts
+    // The mapper must dynamically replace '[${index}]' with the actual index.
+    "programmes[${index}].level":
+      "academicProgramDetails.totalProgramsByLevel[${index}].level",
+    "programmes[${index}].numberOfProgrammes":
+      "academicProgramDetails.totalProgramsByLevel[${index}].numberOfPrograms",
+
+    // Part 2: Discipline details by level
+    // SPECIAL HANDLING REQUIRED: The mapper needs to be more advanced for this part.
+    // It must parse pIndex and dIndex from the Formik field name,
+    // then look up the actual `levelId` from `formik.values.programmes[pIndex].level`,
+    // and finally, use that `levelId` to construct the backend path.
+    "programmes[${pIndex}].disciplines[${dIndex}].degree":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].degreeName",
+    "programmes[${pIndex}].disciplines[${dIndex}].department":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].departmentName",
+    "programmes[${pIndex}].disciplines[${dIndex}].specialization":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].specializationName",
+    "programmes[${pIndex}].disciplines[${dIndex}].sRARecognition":
+      "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].sraRecognitionStatus",
   };
 
   const closeClarificationDialog = () =>
     setClarificationDialog((prev) => ({ ...prev, open: false }));
 
-  const getClarificationPayload = useClarificationMapper(
+  const getClarificationPayload = useClarificationMapperForUniAcadanicInfo(
     clarificationFieldPathMap
   );
 
@@ -145,10 +152,10 @@ export default function AcademicInformation({
     if (!field || !message?.trim()) return;
 
     // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+    // await formik.setFieldValue(`clarificationData.${field}`, {
+    //   isClarificationRequired: true,
+    //   clarificationMessage: message,
+    // });
 
     // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
@@ -158,20 +165,47 @@ export default function AcademicInformation({
         clarificationMessage: message,
       },
     };
-
-    const savePayload = getClarificationPayload(newClarificationData);
+    // await formik.setFieldValue("clarificationData", newClarificationData);
+    const updatedFormikValues = {
+      ...formik.values,
+      clarificationData: newClarificationData,
+    };
+    const savePayload = getClarificationPayload(updatedFormikValues);
     setPayload(savePayload);
+    await formik.setFieldValue("clarificationData", newClarificationData);
     // 3. Close dialog
     closeClarificationDialog();
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
-      await clarificationStep3University(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep3University(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
@@ -646,10 +680,10 @@ export default function AcademicInformation({
   }, [values?.isUniversitystatecentral]);
   const isUpload = useSelector((state) => state.unibasic.isUpload);
 
-  const handlePreData = async () => {
+  const handlePreData = async (data) => {
     await handleAcademicInfoUni(
       formik,
-      previewData.AcademicInformation,
+      data,
       getUniversityOptions,
       getAcdamicDegree,
       getsraRecognizationFirstDropdown
@@ -657,8 +691,9 @@ export default function AcademicInformation({
   };
 
   useEffect(() => {
-    if (previewData?.academicInformation) {
-      handlePreData();
+    const data = previewData?.academicInformation || null;
+    if (data) {
+      handlePreData(data);
     }
   }, [previewData]);
 
@@ -758,6 +793,7 @@ export default function AcademicInformation({
 
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="isSRA"
               fieldLabel="Does the university offer any programmes recognized by any
                   other Statutory Regulatory Authority (SRA)"
@@ -779,11 +815,13 @@ export default function AcademicInformation({
                   onBlur={handleBlur}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
@@ -810,12 +848,14 @@ export default function AcademicInformation({
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
                           <ClarifiableField
+                            viewOnly={viewOnly}
                             fieldName={`sraRecognitions[${index}].sraRecognition`}
                             fieldLabel="Select"
                             values={values}
                             openClarificationDialog={openClarificationDialog}
                           >
                             <SelectDropdown
+                              disabled={clarificationId}
                               fullWidth
                               label={"Select"}
                               name={`sraRecognitions[${index}].sraRecognition`}
@@ -890,12 +930,14 @@ export default function AcademicInformation({
                             mt={5}
                           >
                             <ClarifiableField
+                              viewOnly={viewOnly}
                               fieldName={`sraRecognitions[${index}].isSRAFile`}
                               fieldLabel="Choose a file"
                               values={values}
                               openClarificationDialog={openClarificationDialog}
                             >
                               <MuiFileUploadComponent
+                                disabled={clarificationId}
                                 name={`sraRecognitions[${index}].isSRAFile`}
                                 value={sra?.isSRAFile}
                                 onClear={() => {
@@ -949,58 +991,6 @@ export default function AcademicInformation({
                             </ClarifiableField>
                           </Box>
                         </Grid>
-                        {index === values?.sraRecognitions.length - 1 && (
-                          <Grid
-                            size={12}
-                            display="flex"
-                            justifyContent="center"
-                            alignItems="center"
-                          >
-                            <Button
-                              variant="outlined"
-                              onClick={() => {
-                                const newSra = {
-                                  sraRecognition: "",
-                                  isSRAFile: "",
-                                  isSRAFileId: null,
-                                  isSRAFileUrl: null,
-                                };
-                                setFieldValue("sraRecognitions", [
-                                  ...values.sraRecognitions,
-                                  newSra,
-                                ]);
-                              }}
-                              sx={{
-                                color: "primary",
-                                px: 4,
-                                py: 1,
-                              }}
-                            >
-                              <AddIcon />
-                            </Button>
-                            {index !== 0 && (
-                              <IconButton
-                                aria-label="remove"
-                                sx={{ ml: 1 }}
-                                onClick={() => {
-                                  const removedSrs =
-                                    values.sraRecognitions[index]
-                                      .sraRecognition;
-                                  const updated = [...values.sraRecognitions];
-                                  updated.splice(index, 1);
-                                  setFieldValue("sraRecognitions", updated);
-                                  setSelectedSrs((prev) =>
-                                    prev.filter((val) => val !== removedSrs)
-                                  );
-                                }}
-                                size="large"
-                                color="error"
-                              >
-                                <DeleteIcon />
-                              </IconButton>
-                            )}
-                          </Grid>
-                        )}
                       </Grid>
                     </Box>
                   </React.Fragment>
@@ -1017,6 +1007,7 @@ export default function AcademicInformation({
                 {requireSpan()}
               </Typography>
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="hasRegionalCentre"
                 fieldLabel="Does the university have a duly recognized Regional
                 Centre/Offshore/off campus/multiple campus/PG Center"
@@ -1032,11 +1023,13 @@ export default function AcademicInformation({
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
@@ -1061,12 +1054,14 @@ export default function AcademicInformation({
                         Name of the Campus/Centre
                       </Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].nameofcampus`}
                         fieldLabel="Name of the University"
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
                         <TextField
+                          disabled={clarificationId}
                           autoComplete="off"
                           fullWidth
                           label="Name of the University"
@@ -1099,6 +1094,7 @@ export default function AcademicInformation({
                         mt={1}
                       >
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`campuses[${index}].uploadUGC`}
                           fieldLabel="Upload UGC/MoE approval letter/provision in the
                         university act"
@@ -1106,6 +1102,7 @@ export default function AcademicInformation({
                           openClarificationDialog={openClarificationDialog}
                         >
                           <MuiFileUploadComponent
+                            disabled={clarificationId}
                             name={`campuses[${index}].uploadUGC`}
                             // value={values?.[`campuses[${index}].uploadUGC`]}
                             value={campus.uploadUGC || null}
@@ -1163,6 +1160,7 @@ export default function AcademicInformation({
 
                     <Grid size={{ xs: 12, md: 6 }}>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].country`}
                         fieldLabel="country"
                         values={values}
@@ -1186,11 +1184,13 @@ export default function AcademicInformation({
                               Country
                             </Typography>
                             <FormControlLabel
+                              disabled={clarificationId}
                               value="yes"
                               control={<Radio sx={{ color: "grey" }} />}
                               label="India"
                             />
                             <FormControlLabel
+                              disabled={clarificationId}
                               value="no"
                               control={<Radio sx={{ color: "grey" }} />}
                               label="Other"
@@ -1199,6 +1199,7 @@ export default function AcademicInformation({
                         </FormControl>
                       </ClarifiableField>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].state`}
                         fieldLabel="Select"
                         values={values}
@@ -1206,6 +1207,7 @@ export default function AcademicInformation({
                       >
                         {campus.country === "yes" ? (
                           <SelectDropdown
+                            disabled={clarificationId}
                             fullWidth
                             label="Select"
                             name={`campuses[${index}].state`}
@@ -1237,6 +1239,7 @@ export default function AcademicInformation({
                           />
                         ) : (
                           <TextField
+                            disabled={clarificationId}
                             fullWidth
                             label="Enter Country Name"
                             name={`campuses[${index}].state`}
@@ -1259,12 +1262,14 @@ export default function AcademicInformation({
                     <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
                       <Typography variant="h6">Address</Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`campuses[${index}].address`}
                         fieldLabel="Address"
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
                         <TextField
+                          disabled={clarificationId}
                           autoComplete="off"
                           fullWidth
                           label="Address"
@@ -1284,37 +1289,6 @@ export default function AcademicInformation({
                         />
                       </ClarifiableField>
                     </Grid>
-                    {index === values?.campuses.length - 1 && (
-                      <Grid
-                        size={12}
-                        display="flex"
-                        justifyContent="center"
-                        alignItems="center"
-                        gap={2}
-                      >
-                        <Button
-                          variant="outlined"
-                          onClick={() => handleAddCampus(setFieldValue, values)}
-                          sx={{
-                            color: "primary",
-                            px: 4,
-                            py: 1,
-                          }}
-                        >
-                          <AddIcon />
-                        </Button>
-                        {index !== 0 && (
-                          <IconButton
-                            aria-label="remove"
-                            sx={{ ml: 1 }}
-                            onClick={() => handleRemoveCampus(index)}
-                            size="large"
-                          >
-                            <DeleteIcon />
-                          </IconButton>
-                        )}
-                      </Grid>
-                    )}
                   </Grid>
                 </Box>
               </React.Fragment>
@@ -1332,6 +1306,7 @@ export default function AcademicInformation({
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName={section.name}
                   fieldLabel={section.label}
                   values={values}
@@ -1349,8 +1324,9 @@ export default function AcademicInformation({
                       onChange={handleChange}
                       sx={{ color: "grey" }}
                     >
-                      {["yes", "no", "notapplicable"].map((option) => (
+                      {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
+                          disabled={clarificationId}
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
@@ -1371,17 +1347,19 @@ export default function AcademicInformation({
                   </FormControl>
                 </ClarifiableField>
 
-                {section.showFileAndDate && values[section.name] === "yes" && (
+                {section.showFileAndDate && values[section.name] === "Yes" && (
                   <>
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.label}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
                         <MuiFileUploadComponent
+                          disabled={clarificationId}
                           name={`${section.name}File`}
                           value={values?.[`${section.name}File`]}
                           onClear={() => {
@@ -1444,30 +1422,38 @@ export default function AcademicInformation({
                         </Box>
                       </LocalizationProvider> */}
                       <ClarifiableField
-                        fieldName="doeotuDate"
-                        fieldLabel="Select date (DD-MM-YYYY)"
+                        viewOnly={viewOnly}
+                        fieldName={dateKey}
+                        fieldLabel={`Select date for ${section.label}`}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
                         <DatePicker
+                          disabled={clarificationId}
                           fullWidth
                           views={["year", "month", "day"]}
                           label="Select date (DD-MM-YYYY)"
-                          name="doeotuDate"
-                          value={values?.[dateKey] || null}
+                          name={dateKey}
+                          value={
+                            values?.[dateKey] ? dayjs(values?.[dateKey]) : null
+                          }
                           onChange={(value) => {
-                            formik.setFieldValue("dateKey", value);
+                            formik.setFieldValue(
+                              dateKey,
+                              value ? dayjs(value).format("YYYY-MM-DD") : null
+                            );
                           }}
-                          onBlur={() => formik.setFieldTouched("dateKey", true)}
+                          onBlur={() => formik.setFieldTouched(dateKey, true)}
                           minDate={dayjs(minYear)}
                           maxDate={dayjs(maxDate)}
                           slotProps={{
                             textField: {
                               required: true,
+                              // CORRECT: Use dateKey to access touched and errors state
                               helperText:
                                 formik.touched?.[dateKey] &&
                                 formik.errors?.[dateKey]
-                                  ? formik.errors?.[dateKey]
+                                  ? formik.errors[dateKey]
                                   : " ",
                               error: Boolean(
                                 formik.touched?.[dateKey] &&
@@ -1479,30 +1465,6 @@ export default function AcademicInformation({
                           }}
                         />
                       </ClarifiableField>
-                      {/* <TextField
-                        autoComplete="off"
-                        required
-                        label="Select date (DD-MM-YYYY)"
-                        name={dateKey}
-                        type="date"
-                        value={values?.[dateKey] || null}
-                        onChange={handleChange}
-                        slotProps={{
-                          inputLabel: {
-                            shrink: true,
-                          },
-                          htmlInput: {
-                            max: maxYear,
-                            min: values?.[dateKey],
-                            placeholder: 'DD-MM-YYYY',
-                          },
-                        }}
-                        placeholder="DD-MM-YYYY"
-                        helperText={touched?.[dateKey] && errors?.[dateKey]}
-                        error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                        sx={textField}
-                        fullWidth
-                      /> */}
                     </Box>
                   </>
                 )}
@@ -1517,6 +1479,7 @@ export default function AcademicInformation({
               {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="isUniversityministry"
               fieldLabel="Is the university direct under the purview of the parent
               Ministry/Authority?"
@@ -1542,11 +1505,13 @@ export default function AcademicInformation({
                   }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
@@ -1565,6 +1530,7 @@ export default function AcademicInformation({
           {values.isUniversityministry === "yes" && (
             <Grid size={12}>
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="isUniversitystatecentral"
                 fieldLabel="is university state central"
                 values={values}
@@ -1580,11 +1546,13 @@ export default function AcademicInformation({
                     onBlur={handleBlur}
                   >
                     <FormControlLabel
+                      disabled={clarificationId}
                       value="State"
                       control={<Radio sx={{ color: "grey" }} />}
                       label="State"
                     />
                     <FormControlLabel
+                      disabled={clarificationId}
                       value="Central"
                       control={<Radio sx={{ color: "grey" }} />}
                       label="Central"
@@ -1605,12 +1573,14 @@ export default function AcademicInformation({
             <>
               <Grid size={{ xs: 12, md: 6 }}>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="nameofministry"
                   fieldLabel="Select"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
                 >
                   <SelectDropdown
+                    disabled={clarificationId}
                     fullWidth
                     label="Select"
                     name="nameofministry"
@@ -1649,12 +1619,14 @@ export default function AcademicInformation({
                   mt={1}
                 >
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="isministryFile"
                     fieldLabel="Upload proof of establishment"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <MuiFileUploadComponent
+                      disabled={clarificationId}
                       name="isministryFile"
                       value={values?.isministryFile}
                       onClear={() => {
@@ -1711,12 +1683,14 @@ export default function AcademicInformation({
                     <Grid size={5}>
                       <Typography variant="subtitle1">Level</Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`programmes[${pIndex}].level`}
                         fieldLabel="Level"
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
                         <SelectDropdown
+                          disabled={clarificationId}
                           autoComplete="off"
                           fullWidth
                           // label="Level"
@@ -1754,12 +1728,14 @@ export default function AcademicInformation({
                         No. of Programmes
                       </Typography>
                       <ClarifiableField
+                        viewOnly={viewOnly}
                         fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                         fieldLabel="No. of Programmes"
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
                         <TextField
+                          disabled={clarificationId}
                           autoComplete="off"
                           fullWidth
                           // label="No. of Programmes"
@@ -1788,36 +1764,6 @@ export default function AcademicInformation({
                           sx={textField}
                         />
                       </ClarifiableField>
-                    </Grid>
-
-                    <Grid size={2} mt={4}>
-                      {pIndex === values.programmes.length - 1 &&
-                        values.programmes?.[pIndex]?.level && (
-                          <>
-                            {levelOption.length > selectedLevels.length && (
-                              <IconButton
-                                onClick={handleAddProgramme}
-                                sx={{
-                                  backgroundColor: (theme) =>
-                                    theme.palette.primary.light,
-                                  color: "#fff",
-                                  borderRadius: "5px",
-                                  px: "10px",
-                                }}
-                              >
-                                <AddIcon />
-                              </IconButton>
-                            )}
-                            {pIndex !== 0 && (
-                              <IconButton
-                                onClick={() => handleRemoveProgramme(pIndex)}
-                                sx={{ ml: 1 }}
-                              >
-                                <DeleteIcon />
-                              </IconButton>
-                            )}
-                          </>
-                        )}
                     </Grid>
 
                     {/* Discipline Section */}
@@ -1850,6 +1796,7 @@ export default function AcademicInformation({
                                   Degree
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                   fieldLabel="Degree"
                                   values={values}
@@ -1859,6 +1806,7 @@ export default function AcademicInformation({
                                 >
                                   {" "}
                                   <SelectDropdown
+                                    disabled={clarificationId}
                                     autoComplete="off"
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
@@ -1913,6 +1861,7 @@ export default function AcademicInformation({
                                   Specialization
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                   fieldLabel="Specialization"
                                   values={values}
@@ -1921,6 +1870,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <TextField
+                                    disabled={clarificationId}
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                     value={d.specialization}
@@ -1965,6 +1915,7 @@ export default function AcademicInformation({
                                   Department
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                   fieldLabel="Department"
                                   values={values}
@@ -1973,6 +1924,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <TextField
+                                    disabled={clarificationId}
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                     value={d.department}
@@ -2012,6 +1964,7 @@ export default function AcademicInformation({
                                   SRA Recognition
                                 </Typography>
                                 <ClarifiableField
+                                  viewOnly={viewOnly}
                                   fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                   fieldLabel=" SRA Recognition"
                                   values={values}
@@ -2020,6 +1973,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <SelectDropdown
+                                    disabled={clarificationId}
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                     value={d.sRARecognition}

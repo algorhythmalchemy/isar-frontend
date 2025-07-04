@@ -42,13 +42,14 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 export default function BasicEligibilityCollege({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const [openPopup, setOpenPopup] = useState(false);
   const [payload, setPayload] = useState(null);
@@ -190,12 +191,34 @@ export default function BasicEligibilityCollege({
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
-      await clarificationStep1(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep1(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
   // file releted functions
@@ -358,6 +381,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="doeotuDate"
               fieldLabel="Date of Establishment"
               values={values}
@@ -385,11 +409,13 @@ export default function BasicEligibilityCollege({
                 error={touched.doeotuDate && Boolean(errors.doeotuDate)}
                 sx={textField}
                 fullWidth
+                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="doeotu"
               fieldLabel="Document Establishment"
               values={values}
@@ -477,6 +503,7 @@ export default function BasicEligibilityCollege({
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear1"
                   fieldLabel="Academic Year1"
                   values={values}
@@ -505,6 +532,7 @@ export default function BasicEligibilityCollege({
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear2"
                   fieldLabel="Academic Year2"
                   values={values}

@@ -1,7 +1,7 @@
 import LayoutRegistration from "@/components/MainLayout/LayoutRegistration";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import BasicEligibility from "./BasicEligibility";
 import { useFormik } from "formik";
 import initialValues from "./initialValues";
@@ -586,7 +586,10 @@ export default function RegistrationsUniversity() {
             studentEnrollment: {
               male: formik.values?.maleStudents || "",
               female: formik.values?.femaleStudents || "",
-              transgender: formik.values?.transgenderStudents || "",
+              transgender:
+                formik.values?.transgenderStudents === 0
+                  ? ""
+                  : formik.values?.transgenderStudents,
               total: formik.values?.totalStudents || "",
             },
             previousAccreditation: {
@@ -685,7 +688,8 @@ export default function RegistrationsUniversity() {
             parentMinistryJurisdiction: {
               isUnderJurisdiction: formik.values.isUniversityministry === "yes",
               ...(formik.values.isUniversityministry === "yes" && {
-                jurisdictionType: formik.values.isUniversitystatecentral || "",
+                jurisdictionType:
+                  formik.values.isUniversitystatecentral || "State",
                 nameOfTheMinistry: formik.values.nameofministry || "",
                 jurisdictionDocument: {
                   fileId: formik.values.isministryFileId || "",
@@ -694,10 +698,17 @@ export default function RegistrationsUniversity() {
               }),
             },
             academicProgramDetails: {
-              totalProgramsByLevel: formik.values.programmes.map((prog) => ({
-                level: prog.level,
-                numberOfPrograms: prog.numberOfProgrammes,
-              })),
+              totalProgramsByLevel:
+                formik.values.programmes.length > 0
+                  ? formik.values.programmes.every(
+                      (prog) => prog.level && prog.numberOfProgrammes
+                    )
+                    ? formik.values.programmes.map((prog) => ({
+                        level: prog.level,
+                        numberOfPrograms: prog.numberOfProgrammes,
+                      }))
+                    : []
+                  : [],
               programDisciplinesByLevel: formik.values.programmes.reduce(
                 (acc, prog) => {
                   if (prog.level) {
@@ -736,7 +747,64 @@ export default function RegistrationsUniversity() {
         break;
     }
   };
+  const handleRadioChange = (event, fieldName, sectionName, dateKey) => {
+    const value = event.target.value;
+    formik.setFieldValue(sectionName, value);
 
+    if (value !== "yes") {
+      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
+      formik.setFieldValue(`${fieldName}`, null);
+      formik.setFieldValue(`${fieldName}File`, null);
+      formik.setFieldValue(`${fieldName}FileId`, null);
+      formik.setFieldValue(`${sectionName}File`, null);
+      formik.setFieldValue(`${sectionName}FileId`, "");
+      formik.setFieldValue(dateKey, null);
+      formik.setFieldTouched(fieldName, false);
+      formik.setFieldError(fieldName, undefined);
+      if (sectionName === "isSRA") {
+        // 3.2 Clear sraRecognitions
+        formik.setFieldValue("sraRecognitions", [
+          {
+            sraRecognition: "",
+            isSRAFile: "",
+            isSRAFileId: null,
+            isSRAFileUrl: null,
+          },
+        ]);
+        //3.6 Clear programmes
+        formik.setFieldValue("programmelevel", null);
+        formik.setFieldValue("programmes", [
+          {
+            level: "",
+            numberOfProgrammes: "",
+            disciplines: [
+              {
+                degree: "",
+                specialization: "",
+                department: "",
+                sRARecognition: "",
+              },
+            ],
+          },
+        ]);
+      }
+
+      if (sectionName === "hasRegionalCentre") {
+        formik.setFieldValue("campuses", [
+          {
+            nameofcampus: "",
+            uploadUGC: null,
+            uploadUGCFileId: null,
+            uploadUGCFileUrl: null,
+            country: "",
+            state: "",
+            address: "",
+            isUploadPending: false,
+          },
+        ]);
+      }
+    }
+  };
   const getStepContent = (step) => {
     switch (step) {
       case 0:
@@ -762,6 +830,7 @@ export default function RegistrationsUniversity() {
             handleFileClear={handleFileClear}
             getDistrictOptions={getDistrictOptions}
             districtOp={districtOp}
+            handleRadioChange={handleRadioChange}
           />
         );
       case 2:
@@ -774,6 +843,7 @@ export default function RegistrationsUniversity() {
             requireSpan={requireSpan}
             handleFileClear={handleFileClear}
             sateOp={sateOp}
+            handleRadioChange={handleRadioChange}
           />
         );
 
@@ -800,14 +870,40 @@ export default function RegistrationsUniversity() {
     }
     getSateOptions();
   }, [authenticated]);
+  const hasFetchedInstituteData = useRef(false);
 
-  const handleOpenPreview = () => setIsPreviewOpen(true);
+  useEffect(() => {
+    if (
+      activeStep === 3 &&
+      formik.values?.step3 !== null &&
+      !hasFetchedInstituteData.current
+    ) {
+      getinstitutedData();
+      hasFetchedInstituteData.current = true;
+    }
+  }, [activeStep, formik.values?.step3]);
+
+  const handleOpenPreview = () => {
+    if (!hasFetchedInstituteData.current) {
+      getinstitutedData();
+      hasFetchedInstituteData.current = true;
+    }
+    setIsPreviewOpen(true);
+  };
+  const isPaymentDisabled = activeStep !== 3 || formik.values?.step3 === null;
+
   const handleClosePreview = () => setIsPreviewOpen(false);
   const handleEditStep = (stepIndex) => {
     setActiveStep(stepIndex);
     handleClosePreview();
   };
 
+  useEffect(() => {
+    if (authenticated && activeStep === 3 && formik.values?.step3 !== null) {
+      console.log("activeStep", activeStep);
+      getinstitutedData();
+    }
+  }, [authenticated]);
   return (
     <LayoutRegistration title="Institutional Registration for Basic Accreditation (IRBA) UNIVERSITIES">
       <Box>
@@ -821,7 +917,6 @@ export default function RegistrationsUniversity() {
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={2}>
             <Grid size={12}>{getStepContent(activeStep)}</Grid>
-            {JSON.stringify(formik.errors)}
             <Grid size={12}>
               <Box
                 mx={2}
@@ -848,6 +943,9 @@ export default function RegistrationsUniversity() {
                       : "primary"
                   }
                   // disabled={!formik.isValid}
+                  disabled={
+                    formik.values?.bostugrad === "no" && activeStep === 0
+                  }
                   sx={{ ...buttonStyle, mx: 2 }}
                 >
                   {formik.values[`step${activeStep}`] === null
@@ -872,7 +970,7 @@ export default function RegistrationsUniversity() {
             </Grid>
           </Grid>
         </form>
-        {formik.values?.step3 !== null && (
+        {activeStep === 3 && formik.values?.step3 !== null && (
           <Container sx={{ my: 2 }}>
             <Grid container spacing={2}>
               <Grid size={12}>
@@ -899,7 +997,7 @@ export default function RegistrationsUniversity() {
                   >
                     Preview Form
                   </Button>
-                  <PaymentForIRBA />
+                  <PaymentForIRBA disabledForThePayment={isPaymentDisabled} />
                 </Box>
               </Grid>
             </Grid>

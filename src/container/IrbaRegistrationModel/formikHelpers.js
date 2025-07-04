@@ -323,7 +323,7 @@ export const handleGeneralInfoUni = async (
     studentEnrollment = {},
     previousAccreditation = {},
   } = data;
-
+  formik.setFieldValue("universityName", institutionDetails.name || "");
   formik.setFieldValue(
     "aisheCertificateFileId",
     institutionDetails.aisheCertificateDocument?.fileId || ""
@@ -397,27 +397,30 @@ export const handleGeneralInfoUni = async (
 
   formik.setFieldValue(
     "genderSpecific",
-    classification.genderClassification?.universityByGenderId || ""
+    classification?.genderClassification?.universityByGenderId || ""
   );
   formik.setFieldValue(
     "natureByManagement",
-    classification.natureByManagement?.managementId || ""
+    classification?.natureByManagement?.managementId || ""
   );
   formik.setFieldValue(
     "natureOfFunding",
-    classification.natureByManagement?.privateCategory || ""
+    classification?.natureByManagement?.privateCategory || ""
   );
 
   formik.setFieldValue(
     "natureOfUniversityAct",
-    classification.natureByAct?.establishId
+    classification?.natureByAct?.establishId
   );
   formik.setFieldValue(
     "specialStatus",
-    classification.specialStatus?.specialStatusId
+    classification?.specialStatus?.specialStatusId
   );
-  formik.setFieldValue("typeOfUniversity", classification.type);
-  formik.setFieldValue("specificType", classification.discipline?.disciplineId);
+  formik.setFieldValue("typeOfUniversity", classification?.type);
+  formik.setFieldValue(
+    "specificType",
+    classification?.discipline?.disciplineId
+  );
 
   formik.setFieldValue("maleStudents", studentEnrollment.male || "");
   formik.setFieldValue("femaleStudents", studentEnrollment.female || "");
@@ -439,7 +442,7 @@ export const handleGeneralInfoUni = async (
         grade: record?.grade?.gradeId || "",
         cgpa: record?.cgpa || "",
         declarationDate: record?.declarationDate
-          ? dayjs(record.declarationDate)
+          ? dayjs(record.declarationDate, "DD-MM-YYYY")
           : null,
       })
     );

@@ -13,15 +13,16 @@ import {
 } from "@mui/material";
 import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
-import { setClarificationData } from "@/store/irbaClarificationSlice";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
 const ClarificationTable = ({
   data = [],
   onClarify = () => {},
   onView = () => {},
   onReopen = () => {},
+  onSubmitted = () => {},
   getInitData = () => {},
 }) => {
   const [isCreatedRequired, setIsCreatedRequired] = useState(false);
@@ -30,19 +31,26 @@ const ClarificationTable = ({
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
+
   useEffect(() => {
-    filterClarificationStatus(data);
-  }, [data]);
+    if (!Array.isArray(data)) return;
 
-  const filterClarificationStatus = (clarifications) => {
-    const found = clarifications.some(
-      (item) => item.status === "clarification_created"
+    const hasCreated = data.some(
+      (item) => item.status === STATUS_CLARIFICATIONS?.CREATE
     );
-
-    if (!found) {
-      setIsCreatedRequired(true);
-    }
-  };
+    const hasRequired = data.some(
+      (item) => item.status === STATUS_CLARIFICATIONS?.REQUIRED
+    );
+    const hasSubmitted = data.some(
+      (item) => item.status === STATUS_CLARIFICATIONS?.SUBMITTED
+    );
+    const hasClosed = data.some(
+      (item) => item.status === STATUS_CLARIFICATIONS?.CLOSED
+    );
+    setIsCreatedRequired(
+      !hasCreated && !hasRequired && !hasSubmitted && hasClosed
+    );
+  }, [data]);
 
   const handleCreateClarification = () => {
     if (institutionData) {
@@ -62,17 +70,8 @@ const ClarificationTable = ({
                 horizontal: "center",
               },
             });
-            notify({
-              message: ` ${res?.detailedMessage}`,
-              variant: "success",
-              anchorOrigin: {
-                vertical: "top",
-                horizontal: "center",
-              },
-            });
 
             if (res?.data) {
-              dispatch(setClarificationData(res?.data));
               getInitData();
             }
           }
@@ -110,7 +109,7 @@ const ClarificationTable = ({
 
   const renderActionButton = (row) => {
     switch (row.status) {
-      case "clarification_created":
+      case STATUS_CLARIFICATIONS?.CREATE:
         return (
           <Button
             variant="contained"
@@ -121,7 +120,7 @@ const ClarificationTable = ({
             Clarify
           </Button>
         );
-      case "clarification_closed":
+      case STATUS_CLARIFICATIONS?.CLOSED:
         return (
           <Button
             variant="outlined"
@@ -132,7 +131,7 @@ const ClarificationTable = ({
             View
           </Button>
         );
-      case "clarification_resolved":
+      case STATUS_CLARIFICATIONS?.SUBMITTED:
         return (
           <Button
             variant="contained"
@@ -141,6 +140,17 @@ const ClarificationTable = ({
             onClick={() => onReopen(row)}
           >
             Reopen
+          </Button>
+        );
+      case STATUS_CLARIFICATIONS?.REQUIRED:
+        return (
+          <Button
+            variant="contained"
+            color="success"
+            size="small"
+            onClick={() => onSubmitted(row)}
+          >
+            Submited
           </Button>
         );
       default:

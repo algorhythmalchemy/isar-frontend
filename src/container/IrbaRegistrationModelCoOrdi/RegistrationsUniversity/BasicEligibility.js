@@ -34,15 +34,22 @@ import {
 } from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { setBasicEligibility } from "../formikHelpers";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
-export default function BasicEligibility({ previewData, clarificationData }) {
+export default function BasicEligibility({
+  previewData,
+  clarificationData,
+  handlePreClarificationAll,
+}) {
   const theme = useTheme();
   const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const [openPopup, setOpenPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState("");
@@ -107,13 +114,36 @@ export default function BasicEligibility({ previewData, clarificationData }) {
     // 3. Close dialog
     closeClarificationDialog();
   };
+
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
-      await clarificationStep1(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep1(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
@@ -345,6 +375,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="doeotuDate"
               fieldLabel="Date of Establishment"
               values={values}
@@ -375,6 +406,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                     style: textField,
                   },
                 }}
+                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>
@@ -385,6 +417,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
               justifyContent={"flex-start"}
             >
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="doeotu"
                 fieldLabel="Choose a file"
                 values={values}
@@ -422,12 +455,14 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                   title={"Choose a file"}
                   mediaId={values.doeotuFileId || ""}
                   formik={formik}
+                  disabled={clarificationId}
                 />
               </ClarifiableField>
             </Box>
           </Grid>
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="bostugrad"
               fieldLabel="Whether the University has record of atleast two batches
                   of students graduated?"
@@ -447,16 +482,19 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                   onChange={handleChangeForNo}
                   onBlur={handleBlur}
                   sx={{ mt: 2, color: "grey" }}
+                  disabled={clarificationId}
                 >
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
+                    disabled={clarificationId}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
+                    disabled={clarificationId}
                   />
                 </RadioGroup>
                 {touched?.bostugrad && errors?.bostugrad && (
@@ -472,6 +510,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear1"
                   fieldLabel="Academic Year1"
                   values={values}
@@ -491,6 +530,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                     helperText={touched.startYear1 && errors.startYear1}
                     sx={textField}
                     required
+                    disabled={clarificationId}
                   />
                 </ClarifiableField>
               </Grid>
@@ -500,6 +540,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
                 <ClarifiableField
+                  viewOnly={viewOnly}
                   fieldName="startYear2"
                   fieldLabel="Academic Year2"
                   values={values}
@@ -519,6 +560,7 @@ export default function BasicEligibility({ previewData, clarificationData }) {
                     helperText={touched.startYear2 && errors.startYear2}
                     sx={textField}
                     required
+                    disabled={clarificationId}
                   />
                 </ClarifiableField>
               </Grid>

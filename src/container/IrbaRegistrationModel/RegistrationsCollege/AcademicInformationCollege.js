@@ -43,7 +43,10 @@ import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 
-export default function AcademicInformationCollege({previewData}) {
+export default function AcademicInformationCollege({
+  previewData,
+  clarificationId,
+}) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
   const { authenticated, userInfo } = useAuth();
@@ -489,14 +492,14 @@ export default function AcademicInformationCollege({previewData}) {
     getSateOptions();
   }, []);
 
-    const handlePreData = async () => {
-     await handleAcademicInfo(
-          formik,
-          previewData.academicInformationForClg,
-          getUniversityOptions,
-          getAcdamicDegree,
-          getsraRecognizationFirstDropdown,
-        );
+  const handlePreData = async () => {
+    await handleAcademicInfo(
+      formik,
+      previewData.academicInformationForClg,
+      getUniversityOptions,
+      getAcdamicDegree,
+      getsraRecognizationFirstDropdown
+    );
   };
 
   useEffect(() => {
@@ -633,6 +636,7 @@ export default function AcademicInformationCollege({previewData}) {
                 mt={5}
               >
                 <MuiFileUploadComponent
+                  disabled={clarificationId}
                   name={"typeOfCollegeFile"}
                   value={values?.typeOfCollegeFile}
                   onClear={() => {
@@ -718,6 +722,7 @@ export default function AcademicInformationCollege({previewData}) {
                           <SelectDropdown
                             fullWidth
                             label={"Select"}
+                            disabled={clarificationId}
                             name={`sraRecognitions[${index}].sraRecognition`}
                             value={sra?.["sraRecognition"]}
                             onChange={(e) => {
@@ -788,6 +793,7 @@ export default function AcademicInformationCollege({previewData}) {
                           >
                             <MuiFileUploadComponent
                               name={`sraRecognitions[${index}].isSRAFile`}
+                              disabled={clarificationId}
                               value={sra?.isSRAFile}
                               onClear={() => {
                                 handleFileClear(
@@ -930,6 +936,7 @@ export default function AcademicInformationCollege({previewData}) {
                       <SelectDropdown
                         fullWidth
                         label="Select"
+                        disabled={clarificationId}
                         name={`affiliations[${index}].state`}
                         value={item?.state}
                         onChange={(e) => handleChangeState(e, index)}
@@ -952,6 +959,7 @@ export default function AcademicInformationCollege({previewData}) {
                       <SelectDropdown
                         fullWidth
                         label="Select"
+                        disabled={clarificationId}
                         name={`affiliations[${index}].university`}
                         value={item.university}
                         onChange={handleChange}
@@ -975,6 +983,7 @@ export default function AcademicInformationCollege({previewData}) {
                       </Typography>
                       <MuiFileUploadComponent
                         name={`affiliations[${index}].file`}
+                        disabled={clarificationId}
                         value={item.file}
                         onClear={() =>
                           handleFileClear(`affiliations[${index}].file`)
@@ -1045,6 +1054,7 @@ export default function AcademicInformationCollege({previewData}) {
             <SelectDropdown
               fullWidth
               label={"Select"}
+              disabled={clarificationId}
               name={"specTypeOfCollege"}
               value={values["specTypeOfCollege"]}
               onChange={handleChange}
@@ -1122,6 +1132,7 @@ export default function AcademicInformationCollege({previewData}) {
                       <MuiFileUploadComponent
                         name={`${section.name}File`}
                         value={values?.[`${section.name}File`]}
+                        disabled={clarificationId}
                         onClear={() => {
                           handleFileClear(`${section.name}File`);
                         }}
@@ -1157,6 +1168,7 @@ export default function AcademicInformationCollege({previewData}) {
                       <TextField
                         autoComplete="off"
                         required
+                        disabled={clarificationId}
                         label="Select date (DD-MM-YYYY)"
                         name={dateKey}
                         type="date"
@@ -1212,6 +1224,7 @@ export default function AcademicInformationCollege({previewData}) {
                         <SelectDropdown
                           autoComplete="off"
                           fullWidth
+                          disabled={clarificationId}
                           // label="Level"
                           name={`programmes[${pIndex}].level`}
                           value={prog.level}
@@ -1249,6 +1262,7 @@ export default function AcademicInformationCollege({previewData}) {
                         <TextField
                           autoComplete="off"
                           fullWidth
+                          disabled={clarificationId}
                           // label="No. of Programmes"
                           name={`programmes[${pIndex}].numberOfProgrammes`}
                           value={prog.numberOfProgrammes}
@@ -1357,6 +1371,7 @@ export default function AcademicInformationCollege({previewData}) {
                                     </Typography>
                                     <SelectDropdown
                                       autoComplete="off"
+                                      disabled={clarificationId}
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                       value={d.degree}
@@ -1415,6 +1430,7 @@ export default function AcademicInformationCollege({previewData}) {
                                     </Typography>
                                     <TextField
                                       fullWidth
+                                      disabled={clarificationId}
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                       value={d.specialization}
                                       onChange={(e) =>
@@ -1465,6 +1481,7 @@ export default function AcademicInformationCollege({previewData}) {
                                     </Typography>
                                     <TextField
                                       fullWidth
+                                      disabled={clarificationId}
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                       value={d.department}
                                       onChange={(e) =>
@@ -1511,6 +1528,7 @@ export default function AcademicInformationCollege({previewData}) {
                                     </Typography>
                                     <SelectDropdown
                                       autoComplete="off"
+                                      disabled={clarificationId}
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
                                       value={d["universityAffiliated"]}
@@ -1567,6 +1585,7 @@ export default function AcademicInformationCollege({previewData}) {
                                     </Typography>
                                     <SelectDropdown
                                       autoComplete="off"
+                                      disabled={clarificationId}
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                       value={d["sRARecognition"]}
@@ -1633,6 +1652,7 @@ export default function AcademicInformationCollege({previewData}) {
                                       Status of Affiliation
                                     </Typography>
                                     <SelectDropdown
+                                      disabled={clarificationId}
                                       autoComplete="off"
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}

@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FeildShower from "../FeildShower";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
@@ -22,14 +22,31 @@ import Radio from "@mui/material/Radio";
 import dayjs from "dayjs";
 import { useDispatch, useSelector } from "react-redux";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
+import { useFormik } from "formik";
 import { textField } from "../TextFieldStyle";
 import YearDropdown from "@/components/CustomInput/YearDropdown";
 import PopupDialog from "@/container/Auth/PoppupDialog";
-import { useFormik } from "formik";
+import { setBasicEligibility } from "../formikHelpers";
+import { useSnackbarContext } from "@/context/SnackBarContext";
+import {
+  submitCollegeStep1,
+  UpdateNewFile,
+  UploadFile,
+} from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
-export default function BasicEligibility() {
+export default function BasicEligibilityCollege({
+  previewData,
+  clarificationId,
+  requireToUpadte,
+}) {
+  const { userInfo } = useAuth();
+
+  const userRegId = userInfo?.family_name;
+
   const theme = useTheme();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
@@ -37,25 +54,65 @@ export default function BasicEligibility() {
   const [popupMessage, setPopupMessage] = useState("");
   const [popupTitle, setPopupTitle] = useState("Notice");
   const requiredFields = ["doeotuDate", "doeotu", "bostugrad"];
+  const { showSnackbar } = useSnackbarContext();
+  const [fieldEstablishmentInfoDate, setFieldEstablishmentInfoDate] = useState(
+    {}
+  );
+  const [fieldEstablishmentInfoDocument, setFieldEstablishmentInfoDocument] =
+    useState({});
+  const [fieldEstablishmentInfoYear1, setFieldEstablishmentInfoYear1] =
+    useState({});
+  const [fieldEstablishmentInfoYear2, setfieldEstablishmentInfoYear2] =
+    useState({});
+  const { notify } = useNotifier();
 
   const formik = useFormik({
     initialValues: {
-      doeotu: "",
+      doeotu: null,
       doeotuFileSize: 2, // size in the MB
       doeotuFileId: null,
       doeotuFileUrl: null,
       doeotuDate: null,
       bostugrad: "",
-      startYear1: "",
-      startYear2: "",
+      startYear1: null,
+      startYear2: null,
     },
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
+
+  const saveBasicEligibilityData = async (payload, userRegId) => {
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+      const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const {
     values,
@@ -66,16 +123,40 @@ export default function BasicEligibility() {
     setFieldValue,
     setFieldTouched,
   } = formik;
+
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setFieldEstablishmentInfoDate(
+        requireToUpadte?.establishmentInfo?.establishmentDate
+      );
+
+      setFieldEstablishmentInfoDocument(
+        requireToUpadte?.establishmentInfo?.establishmentDocument
+      );
+
+      setFieldEstablishmentInfoYear1(
+        requireToUpadte?.graduationRecord?.latestGraduationYear
+      );
+
+      setfieldEstablishmentInfoYear2(
+        requireToUpadte?.graduationRecord?.secondLatestGraduationYear
+      );
+    }
+
+    console.log(requireToUpadte, "update data");
+  }, [requireToUpadte]);
+
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
+
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
     (count, field) =>
       count + (values[field] !== null && values[field] !== "" ? 1 : 0),
     0
   );
-
+  const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
   const minStartYear1 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
     : dayjs(minYear); // if minYear is already a Day.js object; if not, convert
@@ -108,6 +189,17 @@ export default function BasicEligibility() {
       showMobileConflictPopup(); // Show popup only if 'no' is selected
     }
   };
+  useEffect(() => {
+    if (!formik.values.bostugrad) {
+      formik.setFieldValue("bostugrad", "yes");
+    }
+
+    console.log(previewData, "previewData");
+    if (previewData) {
+      if (previewData?.basicEligibility)
+        setBasicEligibility(formik, previewData.basicEligibility);
+    }
+  }, [previewData]);
 
   // file releted functions
 
@@ -136,6 +228,7 @@ export default function BasicEligibility() {
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
+      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -159,7 +252,6 @@ export default function BasicEligibility() {
       const res = existingMediaId
         ? await UpdateNewFile(UpdatedFormData) // update existing file
         : await UploadFile(formData);
-      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -170,6 +262,15 @@ export default function BasicEligibility() {
       }
     } catch (error) {
       console.error("Upload error:", error);
+
+      showSnackbar(
+        error?.response?.data?.message ||
+          (error?.response?.status === 401
+            ? "Unauthorized. Please log in again."
+            : error?.message || "File upload failed."),
+        "error"
+      );
+
       return {
         success: false,
         error:
@@ -243,41 +344,53 @@ export default function BasicEligibility() {
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>
           </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <DatePicker
-              views={["year", "month"]} // 👈 Allows only Month-Year selection
+          <Grid size={{ xs: 12, md: 4 }}>
+            <TextField
+              disabled={
+                clarificationId ||
+                !fieldEstablishmentInfoDate?.isClarificationRequired
+              }
+              autoComplete="off"
+              required
               label="Select date (MM-YYYY)"
               name="doeotuDate"
-              value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
-              onChange={(value) => {
-                formik.setFieldValue("doeotuDate", value);
-              }}
-              onBlur={() => formik.setFieldTouched("doeotuDate", true)}
-              minDate={dayjs(minYear)}
-              maxDate={dayjs(maxDate)}
+              type="month"
+              value={values?.doeotuDate}
+              onChange={handleChange}
+              onBlur={handleBlur}
               slotProps={{
-                textField: {
-                  required: true,
-                  helperText:
-                    formik.touched.doeotuDate && formik.errors.doeotuDate
-                      ? formik.errors.doeotuDate
-                      : " ",
-                  error: Boolean(
-                    formik.touched.doeotuDate && formik.errors.doeotuDate
-                  ),
-                  size: "small",
-                  style: textField,
+                inputLabel: {
+                  shrink: true,
+                },
+                htmlInput: {
+                  max: maxYear,
                 },
               }}
+              placeholder="MM-YYYY"
+              helperText={touched?.doeotuDate && errors?.doeotuDate}
+              error={touched.doeotuDate && Boolean(errors.doeotuDate)}
+              sx={textField}
+              fullWidth
             />
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDate?.clarificationMessage}
+            </Typography>
           </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Box
               display={"flex"}
               alignItems="center"
               justifyContent={"flex-start"}
             >
               <MuiFileUploadComponent
+                disabled={
+                  clarificationId ||
+                  !fieldEstablishmentInfoDocument?.isClarificationRequired
+                }
                 name={"doeotu"}
                 value={values?.doeotu}
                 onClear={() => {
@@ -311,11 +424,19 @@ export default function BasicEligibility() {
                 formik={formik}
               />
             </Box>
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDocument?.clarificationMessage}
+            </Typography>
           </Grid>
+
           <Grid size={12}>
             <FormControl>
               <Typography id="demo-bostugrad" variant="h6">
-                1.3 Whether the University has record of atleast two batches of
+                1.3 Whether the College has record of atleast two batches of
                 students graduated?
                 {requireSpan()}
               </Typography>
@@ -328,20 +449,22 @@ export default function BasicEligibility() {
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
+                  disabled={clarificationId}
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
+                  disabled={clarificationId}
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
                 />
               </RadioGroup>
-              {touched?.bostugrad && errors?.bostugrad && (
-                <Typography color="error">{errors?.bostugrad}</Typography>
-              )}
             </FormControl>
+            {touched?.bostugrad && errors?.bostugrad && (
+              <Typography color="error">{errors?.bostugrad}</Typography>
+            )}
           </Grid>
           {values?.bostugrad === "yes" && (
             <>
@@ -350,6 +473,10 @@ export default function BasicEligibility() {
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
                 <YearDropdown
+                  disabled={
+                    clarificationId ||
+                    !fieldEstablishmentInfoYear1?.isClarificationRequired
+                  }
                   name="startYear1"
                   label="Academic Year1"
                   value={values?.startYear1}
@@ -364,6 +491,13 @@ export default function BasicEligibility() {
                   sx={textField}
                   required
                 />
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear1?.clarificationMessage}
+                </Typography>
               </Grid>
 
               <Grid>
@@ -371,6 +505,10 @@ export default function BasicEligibility() {
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
                 <YearDropdown
+                  disabled={
+                    clarificationId ||
+                    !fieldEstablishmentInfoYear2?.isClarificationRequired
+                  }
                   name="startYear2"
                   label="Academic Year2"
                   value={values?.startYear2}
@@ -385,9 +523,58 @@ export default function BasicEligibility() {
                   sx={textField}
                   required
                 />
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear2?.clarificationMessage}
+                </Typography>
               </Grid>
             </>
           )}
+
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId}
+                variant="contained"
+                color="warning"
+                onClick={() => {
+                  const basicEligibility = {
+                    establishmentInfo: {
+                      establishmentDocument: {
+                        fileId: formik.values?.doeotuFileId || "",
+                        purpose: "establishmentDocument",
+                      },
+                      establishmentDate: formik.values.doeotuDate
+                        ? dayjs(formik.values.doeotuDate).format("MM-YYYY")
+                        : "",
+                    },
+                    graduationRecord: {
+                      isRecordsAvailable: formik.values.bostugrad === "yes",
+                      latestGraduationYear:
+                        formik.values.bostugrad === "yes" &&
+                        formik.values.startYear1,
+
+                      secondLatestGraduationYear:
+                        formik.values.bostugrad === "yes" &&
+                        formik.values.startYear2,
+                    },
+                  };
+                  // console.log(basicEligibility);
+                  saveBasicEligibilityData(basicEligibility, userRegId);
+                }}
+              >
+                Update
+              </Button>
+            </Grid>
+          </Grid>
         </Grid>
       </Container>
     </Box>

@@ -53,14 +53,20 @@ import {
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
+import { useClarificationMapperForUniGeneralInfo } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
+import { setLoader } from "@/store/uiHelperSlice";
 
-export default function GeneralInformation({ previewData, clarificationData }) {
+export default function GeneralInformation({
+  previewData,
+  clarificationData,
+  handlePreClarificationAll,
+}) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
@@ -96,22 +102,70 @@ export default function GeneralInformation({ previewData, clarificationData }) {
   };
 
   const clarificationFieldPathMap = {
-    collegeName: "institutionDetails.name",
+    // 2.1 - 2.5: Institution Details
+    universityName: "institutionDetails.name",
     aisheCertificate: "institutionDetails.aisheCertificateDocument",
     addressLine1: "institutionDetails.addressLine1",
     addressLine2: "institutionDetails.addressLine2",
     state: "institutionDetails.state",
     district: "institutionDetails.district",
-    city: "institutionDetails.latestGraduationYear",
+    city: "institutionDetails.townOrCity",
     pincode: "institutionDetails.pincode",
     location: "institutionDetails.locationType",
     website: "institutionDetails.websiteUrl",
+
+    // 2.6: Communication Details (Head of Institution)
+    instiHeadName: "communicationDetails.headOfInstitution",
+    instiDesignation: "communicationDetails.headDesignation",
+    instiAlternateMobile: "communicationDetails.alternateMobileNumber",
+    instiAlternateEmail: "communicationDetails.alternateEmailId",
+
+    // 2.7: Quality Assurance Details (IQAC)
+    iqacName: "qualityAssuranceDetails.iqacDirectorName",
+    iqacDesignation: "qualityAssuranceDetails.directorDesignation",
+    iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
+    iqacAlternateMobile: "qualityAssuranceDetails.alternateMobileNumber",
+    iqacEmail: "qualityAssuranceDetails.officialEmailId",
+    iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
+
+    // 2.8 - 2.14: Classification & Type
+    natureOfUniversityAct: "classification.natureByAct",
+    specialStatus: "classification.specialStatus",
+    natureByManagement: "classification.natureByManagement",
+    genderSpecific: "classification.genderClassification",
+    typeOfUniversity: "classification.type",
+    specificType: "classification.discipline",
+
+    // 2.12: Minority Status
+    // Note: The clarification is on the uploaded document, not the radio button itself.
+    minorityStatusYes: "minorityStatus.minorityCertificateDocument",
+
+    // 2.15: Student Enrollment
+    maleStudents: "studentEnrollment.male",
+    femaleStudents: "studentEnrollment.female",
+    transgenderStudents: "studentEnrollment.transgender",
+    totalStudents: "studentEnrollment.total",
+
+    // 2.16: Previous Accreditation
+    // These keys are dynamic. The mapper function should handle the index replacement.
+    // e.g., 'previouslyAccreditedYes[0].cycle' maps to 'previousAccreditation.accreditationRecords[0].cycle'
+    "previouslyAccreditedYes[].cycle":
+      "previousAccreditation.accreditationRecords[].cycle",
+    "previouslyAccreditedYes[].grade":
+      "previousAccreditation.accreditationRecords[].grade",
+    "previouslyAccreditedYes[].cgpa":
+      "previousAccreditation.accreditationRecords[].cgpa",
+    "previouslyAccreditedYes[].declarationDate":
+      "previousAccreditation.accreditationRecords[].declarationDate",
+
+    // The logic in your `useClarificationMapper` and `buildClarificationData` hooks
+    // will use these mappings to correctly structure the payload for the API.
   };
 
   const closeClarificationDialog = () =>
     setClarificationDialog((prev) => ({ ...prev, open: false }));
 
-  const getClarificationPayload = useClarificationMapper(
+  const getClarificationPayload = useClarificationMapperForUniGeneralInfo(
     clarificationFieldPathMap
   );
 
@@ -122,10 +176,10 @@ export default function GeneralInformation({ previewData, clarificationData }) {
     if (!field || !message?.trim()) return;
 
     // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+    // await formik.setFieldValue(`clarificationData.${field}`, {
+    //   isClarificationRequired: true,
+    //   clarificationMessage: message,
+    // });
 
     // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
@@ -135,7 +189,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
         clarificationMessage: message,
       },
     };
-
+    await formik.setFieldValue("clarificationData", newClarificationData);
     const savePayload = getClarificationPayload(newClarificationData);
     setPayload(savePayload);
     // 3. Close dialog
@@ -143,12 +197,34 @@ export default function GeneralInformation({ previewData, clarificationData }) {
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
-      await clarificationStep2University(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep2University(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
@@ -619,12 +695,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="universityName"
               fieldLabel="Enter Name of the University"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 // required
                 fullWidth
@@ -643,17 +721,18 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 AISHE ID</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="aisheId"
               fieldLabel="AISHE ID"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 // required
                 fullWidth
                 value={values?.aisheId}
-                disabled
                 error={touched.aisheId && Boolean(errors.aisheId)}
                 helperText={touched.aisheId && errors.aisheId}
                 size="small"
@@ -664,6 +743,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="aisheCertificate"
               fieldLabel="Upload AISHE certificate"
               values={values}
@@ -704,18 +784,21 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                 // required
                 mediaId={values?.aisheCertificateFileId || ""}
                 formik={formik}
+                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="addressLine1"
               fieldLabel="Address Line 1"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 // required
                 fullWidth
@@ -737,12 +820,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="addressLine2"
               fieldLabel="Address Line 2"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 fullWidth
                 placeholder="Enter Address Line 2"
@@ -761,12 +846,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">State/UT</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="state"
-              fieldLabel={`${!values?.state ? "Select" : ""}`}
+              fieldLabel="State/UT"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 // required
                 fullWidth
                 label={`${!values?.state ? "Select" : ""}`}
@@ -786,12 +873,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">District</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="district"
-              fieldLabel={`${!values?.district ? "Select" : ""}`}
+              fieldLabel="District"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 // required
                 fullWidth
                 label={`${!values?.district ? "Select" : ""}`}
@@ -803,7 +892,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                 helperText={touched.district && errors.district}
                 options={districtOp}
                 sx={styeleTextDropdwon}
-                disabled={!values?.state}
+                // disabled={!values?.state}
               />
             </ClarifiableField>
           </Grid>
@@ -812,12 +901,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Town/City</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="city"
               fieldLabel="Enter Town/City Name"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 // required
                 fullWidth
@@ -837,12 +928,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Pincode</Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="pincode"
               fieldLabel="Enter Pincode"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 // required
                 fullWidth
@@ -870,6 +963,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           </Grid>
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="location"
               fieldLabel="Enter location"
               values={values}
@@ -880,6 +974,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   2.4 Location (Type) {requireSpan()}
                 </Typography>
                 <RadioGroup
+                  disabled={clarificationId}
                   row
                   name="location"
                   value={values?.location}
@@ -889,6 +984,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                 >
                   {["Urban", "Semi-Urban", "Rural", "Tribal"].map((loc) => (
                     <FormControlLabel
+                      disabled={clarificationId}
                       key={loc}
                       value={loc}
                       control={<Radio sx={{ color: "grey" }} />}
@@ -910,12 +1006,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               2.5 Website URL {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="website"
               fieldLabel="e.g https://example.com | http://example.com | www.example.com |example.com"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
+                disabled={clarificationId}
                 autoComplete="off"
                 // required
                 fullWidth
@@ -945,12 +1043,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Name of the Head of the Institution
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiHeadName"
                     fieldLabel="Institution Head Name"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       fullWidth
@@ -976,12 +1076,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Designation
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiDesignation"
                     fieldLabel="Enter the Designation"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       fullWidth
@@ -1008,15 +1110,16 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Registered Mobile Number
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiRegisteredMobile"
                     fieldLabel=" Registered Mobile Number"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       name="instiRegisteredMobile"
-                      disabled
                       autoComplete="off"
                       value={formik.values?.instiRegisteredMobile}
                       onChange={formik.handleChange}
@@ -1068,12 +1171,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate Number (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiAlternateMobile"
                     fieldLabel="Alternate Number (Optional)"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       name="instiAlternateMobile"
                       autoComplete="off"
@@ -1137,16 +1242,17 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Registered Official e-mail
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiRegisteredEmail"
                     fieldLabel="Registered Official e-mail"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       // required
                       name="instiRegisteredEmail"
-                      disabled
                       autoComplete="off"
                       value={formik.values?.instiRegisteredEmail}
                       onChange={formik.handleChange}
@@ -1170,12 +1276,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate e-mail (Optional)
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="instiAlternateEmail"
                     fieldLabel=" Alternate e-mail (Optional)"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       fullWidth
                       name="instiAlternateEmail"
                       autoComplete="off"
@@ -1208,12 +1316,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     2.7 Name of the IQAC Director {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacName"
                     fieldLabel="Name of the IQAC Director"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       fullWidth
@@ -1238,12 +1348,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Designation {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacDesignation"
                     fieldLabel="Enter Designation"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       fullWidth
@@ -1270,12 +1382,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Mobile Number {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacMobile"
                     fieldLabel=" Mobile Number"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       fullWidth
@@ -1336,12 +1450,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate Number
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacAlternateMobile"
                     fieldLabel="Alternate Number"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       fullWidth
                       placeholder="Enter your mobile number"
@@ -1402,12 +1518,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Official e-mail {requireSpan()}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacEmail"
                     fieldLabel="Official e-mail"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       fullWidth
@@ -1432,12 +1550,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     Alternate e-mail
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName="iqacAlternateEmail"
                     fieldLabel=" Alternate e-mail"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       fullWidth
                       placeholder="Enter Email-id"
@@ -1465,12 +1585,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="natureOfUniversityAct"
               fieldLabel="Select"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 // required
                 label={"Select"}
@@ -1508,12 +1630,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.9 Special Status (If any) </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="specialStatus"
               fieldLabel="Select"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 label={"Select"}
                 name={"specialStatus"}
@@ -1534,12 +1658,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               2.10 Nature of the University (by Management) {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="natureByManagement"
               fieldLabel="Select"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 // required
                 label={"Select"}
@@ -1564,12 +1690,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               2.11 Specify the University by Gender {requireSpan()}
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="genderSpecific"
               fieldLabel="Select"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 // required
                 label={"Select"}
@@ -1592,6 +1720,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {/* Minority Status */}
           <Grid size={12}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="minorityStatus"
               fieldLabel="Minority Status of the University"
               values={values}
@@ -1602,6 +1731,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   2.12 Minority Status of the University {requireSpan()}
                 </Typography>
                 <RadioGroup
+                  disabled={clarificationId}
                   row
                   name="minorityStatus"
                   value={values?.minorityStatus}
@@ -1610,11 +1740,13 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="no"
@@ -1631,6 +1763,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {values?.minorityStatus === "yes" && (
             <Grid size={12}>
               <ClarifiableField
+                viewOnly={viewOnly}
                 fieldName="minorityStatusYes"
                 fieldLabel="Upload file"
                 values={values}
@@ -1673,6 +1806,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   placeholder="Upload file"
                   mediaId={values.minorityStatusYesFileId || ""}
                   formik={formik}
+                  disabled={clarificationId}
                 />
               </ClarifiableField>
             </Grid>
@@ -1681,6 +1815,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
           {/* Type of University */}
           <Grid size={{ xs: 12, sm: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="typeOfUniversity"
               fieldLabel="Type of University"
               values={values}
@@ -1691,6 +1826,7 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   2.13 Type of University {requireSpan()}
                 </Typography>
                 <RadioGroup
+                  disabled={clarificationId}
                   row
                   name="typeOfUniversity"
                   value={values?.typeOfUniversity}
@@ -1698,11 +1834,13 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="Affiliating"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Affiliating"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="Unitary"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Unitary"
@@ -1725,12 +1863,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
               <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
             </Typography>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="specificType"
               fieldLabel="Select"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
+                disabled={clarificationId}
                 fullWidth
                 // required
                 label="Select"
@@ -1780,12 +1920,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     {label}
                   </Typography>
                   <ClarifiableField
+                    viewOnly={viewOnly}
                     fieldName={name}
                     fieldLabel={placeholder}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
+                      disabled={clarificationId}
                       autoComplete="off"
                       // required
                       type="number"
@@ -1805,7 +1947,6 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                       }}
                       // inputProps={{ min: 0 }}
                       onBlur={handleBlur}
-                      disabled={disabled}
                       error={touched[name] && Boolean(errors[name])}
                       helperText={touched[name] && errors[name]}
                       sx={textField}
@@ -1818,18 +1959,21 @@ export default function GeneralInformation({ previewData, clarificationData }) {
 
           {/* Previously Accredited */}
           <Grid size={12}>
-            <FormControl>
-              <Typography variant="h6">
-                2.16 Are you previously accredited or not ? &nbsp;
-                <HelpTooltip title="NAAC Accreditation Status" />
-              </Typography>
-              <ClarifiableField
-                fieldName="previouslyAccredited"
-                fieldLabel="Are you previously accredited or not"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              >
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="previouslyAccredited"
+              fieldLabel="Are you previously accredited or not"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <FormControl>
+                <Typography variant="h6">
+                  2.16 Are you previously accredited or not ? &nbsp;
+                  <HelpTooltip title="NAAC Accreditation Status" />
+                </Typography>
+
                 <RadioGroup
+                  disabled={clarificationId}
                   row
                   name="previouslyAccredited"
                   value={values?.previouslyAccredited}
@@ -1837,19 +1981,21 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Yes"
                   />
                   <FormControlLabel
+                    disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
-                    disabled={isPreviouslyAccreditedToggle}
+                    // disabled={isPreviouslyAccreditedToggle}
                   />
                 </RadioGroup>
-              </ClarifiableField>
-            </FormControl>
+              </FormControl>
+            </ClarifiableField>
 
             {formik.values?.previouslyAccredited === "yes" && (
               <Box>
@@ -1858,12 +2004,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cycle`}
                           fieldLabel="Enter Cycle details"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
+                            disabled={clarificationId}
                             autoComplete="off"
                             // required
                             placeholder="Enter Cycle details"
@@ -1889,25 +2037,15 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                         </ClarifiableField>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        {/* <TextField
-                          autoComplete="off"
-                          // required
-                          placeholder="Enter Grade"
-                          fullWidth
-                          name={`previouslyAccreditedYes[${index}].grade`}
-                          value={item.grade}
-                          onChange={formik.handleChange}
-                          error={!!formik.errors.previouslyAccreditedYes?.[index]?.grade}
-                          helperText={formik.errors.previouslyAccreditedYes?.[index]?.grade}
-                          sx={textField}
-                        /> */}
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].grade`}
                           fieldLabel="Select Grade"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <SelectDropdown
+                            disabled={clarificationId}
                             fullWidth
                             // required
                             label="Select Grade"
@@ -1946,12 +2084,14 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
+                          viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                           fieldLabel="Enter CGPA"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
+                            disabled={clarificationId}
                             autoComplete="off"
                             // required
                             placeholder="Enter CGPA"
@@ -1981,14 +2121,15 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <ClarifiableField
-                          fieldName="declarationDate"
+                          viewOnly={viewOnly}
+                          fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                           fieldLabel="Date of Declaration"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <DatePicker
                             label="Date of Declaration"
-                            name="declarationDate"
+                            name={`previouslyAccreditedYes[${index}].declarationDate`}
                             value={item.declarationDate}
                             onChange={(value) => {
                               const field = `previouslyAccreditedYes[${index}].declarationDate`;
@@ -2023,42 +2164,9 @@ export default function GeneralInformation({ previewData, clarificationData }) {
                             }}
                             minDate={minYear}
                             maxDate={maxDate}
+                            disabled={clarificationId}
                           />
                         </ClarifiableField>
-                      </Grid>
-                      <Grid size={12}>
-                        {index ===
-                          values?.previouslyAccreditedYes.length - 1 && (
-                          <Box>
-                            <Grid
-                              container
-                              spacing={4}
-                              justifyContent={"center"}
-                              alignItems={"center"}
-                            >
-                              {values?.previouslyAccreditedYes.length < 10 && (
-                                <Grid>
-                                  <IconButton
-                                    color="primary"
-                                    onClick={handleAdd}
-                                  >
-                                    <AddIcon />
-                                  </IconButton>
-                                </Grid>
-                              )}
-                              {index !== 0 && (
-                                <Grid>
-                                  <IconButton
-                                    onClick={() => handleRemove(index)}
-                                    color="error"
-                                  >
-                                    <DeleteIcon />
-                                  </IconButton>
-                                </Grid>
-                              )}
-                            </Grid>
-                          </Box>
-                        )}
                       </Grid>
                     </Grid>
                   </Box>

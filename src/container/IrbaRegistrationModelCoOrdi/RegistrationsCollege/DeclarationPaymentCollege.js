@@ -18,17 +18,22 @@ import {
   useClarificationMapper,
 } from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { setLoader } from "@/store/uiHelperSlice";
 
 export default function DeclarationPaymentCollege({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const theme = useTheme();
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const [payload, setPayload] = useState(null);
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
+  const { clarificationId, viewOnly } = useSelector(
+    (state) => state.irbaClarification.clarificationData
   );
   const formik = useFormik({
     initialValues: {
@@ -114,12 +119,33 @@ export default function DeclarationPaymentCollege({
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
     try {
-      await clarificationStep4(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep4(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 
@@ -254,6 +280,7 @@ export default function DeclarationPaymentCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="affidavitUgcOthr"
               fieldLabel="Affidavit"
               values={values}
@@ -302,6 +329,7 @@ export default function DeclarationPaymentCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <ClarifiableField
+              viewOnly={viewOnly}
               fieldName="gstNumber"
               fieldLabel="GST number"
               values={values}

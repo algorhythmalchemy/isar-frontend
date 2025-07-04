@@ -16,6 +16,7 @@ import {
   getClarificationStepAll,
   getInstituteDetails,
   PreviewFile,
+  statusClarification,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
@@ -25,7 +26,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import ClarificationTable from "../ClarificationTable";
-import { setClarificationData } from "@/store/irbaClarificationSlice";
+import {
+  clearClarificationData,
+  setClarificationData,
+} from "@/store/irbaClarificationSlice";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -125,9 +130,11 @@ const CollegePreview = ({ onEdit, error }) => {
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
-  const clarificationId = useSelector(
-    (state) => state.irbaClarification.clarificationData.clarificationId
-  );
+  const {
+    clarificationId,
+    status,
+    number: clarificationVer,
+  } = useSelector((state) => state.irbaClarification.clarificationData);
 
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
@@ -138,14 +145,23 @@ const CollegePreview = ({ onEdit, error }) => {
         institutionData?.instituteType
       )
         .then((res) => {
-          dispatch(setClarificationData(res));
+          if (res) {
+            notify({
+              message: `${res?.message || "Success"}`,
+              variant: "success",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+            getInitData();
+          }
         })
         .catch((err) => {
           notify({
             message: ` ${
               err?.response?.data?.message ||
               err?.message ||
-              err ||
               "An unexpected server error occurred."
             }`,
             variant: "error",
@@ -171,27 +187,6 @@ const CollegePreview = ({ onEdit, error }) => {
     }
   };
 
-  const hanndleClarification = (event, step) => {
-    handleEditClick(event, step);
-    /*  switch (step) {
-      case 0:
-        setBasicEligibilityData(clarificationId);
-        break;
-      case 1:
-        setGeneralDetailsData(clarificationId);
-        break;
-      case 2:
-        setAcadamicDetailsData(clarificationId);
-        break;
-      case 3:
-        setDeclarationData(clarificationId);
-        break;
-      default:
-        notify({ message: "Warning: Check your inputs.", variant: "warning" });
-        break;
-    } */
-  };
-
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
 
@@ -208,6 +203,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <BasicEligibilityCollege
             previewData={previewData}
             clarificationData={basicEligibilityData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "General Details":
@@ -215,6 +211,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <GeneralInformationCollege
             previewData={previewData}
             clarificationData={generalDetailsData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "Academic Details":
@@ -222,6 +219,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <AcademicInformationCollege
             previewData={previewData}
             clarificationData={acadamicDetailsData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "Declaration & Payment":
@@ -229,6 +227,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <DeclarationPaymentCollege
             previewData={previewData}
             clarificationData={declarationData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       default:
@@ -282,15 +281,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "date"
         )}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 0);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -571,15 +561,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "boolean"
         )}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 1);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -699,15 +680,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "date"
         )}
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 2);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -900,15 +872,6 @@ const CollegePreview = ({ onEdit, error }) => {
           "N/A"
         }
       />
-      <Box display={"flex"} justifyContent={"center"}>
-        <Button
-          onClick={(e) => {
-            hanndleClarification(e, 3);
-          }}
-        >
-          Start Clarification
-        </Button>
-      </Box>
     </>
   );
 
@@ -945,20 +908,112 @@ const CollegePreview = ({ onEdit, error }) => {
   };
 
   const handleClarify = (row) => {
-    console.log("Clarify", row);
-    const clarificationId = row?.id;
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
     handlePreClarificationAll(clarificationId);
-    dispatch(setClarificationData({ clarificationId }));
+
+    const isViewOnlyStatus = [
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleView = (row) => {
-    const clarificationId = row?.id;
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
     handlePreClarificationAll(clarificationId);
-    dispatch(setClarificationData({ clarificationId }));
+
+    const isViewOnlyStatus = [
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
   };
 
   const handleReopen = (row) => {
-    console.log("Reopen", row);
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
+    handlePreClarificationAll(clarificationId);
+
+    const isViewOnlyStatus = [
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
+  };
+
+  const handleOnSubmitted = (row) => {
+    if (!row?.id) return;
+
+    const { id: clarificationId, status } = row;
+
+    handlePreClarificationAll(clarificationId);
+
+    const isViewOnlyStatus = [
+      STATUS_CLARIFICATIONS?.CLOSED,
+      STATUS_CLARIFICATIONS?.REQUIRED,
+      STATUS_CLARIFICATIONS?.SUBMITTED,
+    ];
+    const viewOnly = isViewOnlyStatus.includes(status);
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
+  };
+
+  const handleSubmitClarification = (status) => {
+    dispatch(setLoader(true));
+    statusClarification(clarificationId, status)
+      .then((res) => {
+        if (res) {
+          notify({
+            message: ` ${res?.message}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+          dispatch(clearClarificationData());
+          getInitData();
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
   };
 
   const getInitData = () => {
@@ -969,19 +1024,20 @@ const CollegePreview = ({ onEdit, error }) => {
         }
       })
       .catch((err) => {
-        notify({
-          message: ` ${
-            err?.response?.data?.message ||
-            err?.message ||
-            err ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
+        if (err?.response?.data?.message !== "Clarifications Not Found") {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        }
       })
       .finally(() => {
         dispatch(setLoader(false));
@@ -1003,12 +1059,11 @@ const CollegePreview = ({ onEdit, error }) => {
             message: ` ${
               err?.response?.data?.message ||
               err?.message ||
-              err ||
               "An unexpected server error occurred."
             }`,
             variant: "error",
             anchorOrigin: {
-              vertical: "bottom",
+              vertical: "top",
               horizontal: "center",
             },
           });
@@ -1047,7 +1102,7 @@ const CollegePreview = ({ onEdit, error }) => {
   return (
     <Box>
       <Typography variant="h4" gutterBottom component="h1">
-        College Form Preview
+        College -{institutionData?.name}
       </Typography>
       {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
         <ClarificationTable
@@ -1056,6 +1111,7 @@ const CollegePreview = ({ onEdit, error }) => {
           onView={handleView}
           onReopen={handleReopen}
           getInitData={getInitData}
+          onSubmitted={handleOnSubmitted}
         />
       ) : (
         <Box display={"flex"} justifyContent={"flex-end"}>
@@ -1086,29 +1142,61 @@ const CollegePreview = ({ onEdit, error }) => {
             expandIcon={<ExpandMoreIcon />}
             // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
           >
-            <Typography variant="h6">{stepName}</Typography>
+            <Box display={"flex"} justifyContent={"space-between"}>
+              <Typography variant="h6">{stepName}</Typography>
+            </Box>
           </AccordionSummary>
-          {clarificationId && (
+          {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
-          )}
-          {/* <AccordionDetails>
-            {editIndex === index ? (
+          ) : (
+            <AccordionDetails>
+              {/* {editIndex === index ? (
               renderEditComponent(stepName)
             ) : (
-              <>
-                {stepRenderers[stepName] ? (
-                  stepRenderers[stepName]()
-                ) : (
-                  <Typography>No content configured for this step.</Typography>
-                )}
-                {stepName === "General Details" && renderAccreditationHistory()}
-                {stepName === "Academic Details" && renderSraRecognitions()}
-                {stepName === "Academic Details" && renderProgrammes()}
-              </>
-            )}
-          </AccordionDetails> */}
+              <> */}
+              {stepRenderers[stepName] ? (
+                stepRenderers[stepName]()
+              ) : (
+                <Typography>No content configured for this step.</Typography>
+              )}
+              {stepName === "General Details" && renderAccreditationHistory()}
+              {stepName === "Academic Details" && renderSraRecognitions()}
+              {stepName === "Academic Details" && renderProgrammes()}
+            </AccordionDetails>
+          )}
         </Accordion>
       ))}
+      {clarificationId && (
+        <Box display={"flex"} justifyContent={"center"} my={2}>
+          {status === "clarification_submitted" ? (
+            <Button
+              variant="contained"
+              color="warning"
+              size="large"
+              sx={{ textTransform: "none" }}
+              onClick={() => {
+                handleSubmitClarification(STATUS_CLARIFICATIONS?.CLOSED);
+              }}
+            >
+              Close Clarification
+            </Button>
+          ) : (
+            status === STATUS_CLARIFICATIONS?.CREATE && (
+              <Button
+                variant="contained"
+                color="success"
+                size="large"
+                sx={{ textTransform: "none" }}
+                onClick={() => {
+                  handleSubmitClarification(STATUS_CLARIFICATIONS?.REQUIRED);
+                }}
+              >
+                Submit Clarification
+              </Button>
+            )
+          )}
+        </Box>
+      )}
     </Box>
   );
 };
