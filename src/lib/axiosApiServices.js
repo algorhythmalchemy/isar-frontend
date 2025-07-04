@@ -418,3 +418,12 @@ export const submitCollegeStep4 = async (id, payload) => {
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
+
+export const getInstituteDetailsForID = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `getinstitutedetailsbyid?instituteId=${instituteId}`;
+  const header = "X-REALM";
+  const headerValue = "naac2";
+  const res = await axiosInstance(AUTH_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};

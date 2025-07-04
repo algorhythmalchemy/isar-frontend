@@ -101,6 +101,7 @@ const MainContent = ({ activeView, clarificationData }) => {
       steps: dynamicPreviewSteps, // Pass the new DYNAMIC array
       // Pass a modified onEdit that includes the dynamic steps
       onEdit: (stepIndex) => handleEdit(stepIndex, dynamicPreviewSteps),
+      setPreviewData: setPreviewData,
     };
 
     if (institutionType === "University") {
