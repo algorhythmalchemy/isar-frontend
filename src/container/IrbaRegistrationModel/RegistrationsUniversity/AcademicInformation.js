@@ -1662,12 +1662,14 @@ export default function AcademicInformation({ previewData }) {
                       <Grid size={12}>
                         <Box>
                           {prog.disciplines.map((d, dIndex) => (
-                            <Box border={1} p={2} borderRadius={2} mt={1}>
-                              <Grid
-                                container
-                                spacing={2}
-                                key={`disc-${pIndex}-${dIndex}`}
-                              >
+                            <Box
+                              border={1}
+                              p={2}
+                              borderRadius={2}
+                              mt={1}
+                              key={`disc-${pIndex}-${dIndex}`}
+                            >
+                              <Grid container spacing={2}>
                                 <Grid size={12}>
                                   <Typography variant="subtitle1" mt={2}>
                                     List of programmes {dIndex + 1}
