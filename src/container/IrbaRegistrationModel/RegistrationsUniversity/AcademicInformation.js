@@ -38,8 +38,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { useFormik } from "formik";
+import { handleAcademicInfoUni } from "../formikHelpers";
 
-export default function AcademicInformation() {
+export default function AcademicInformation({ previewData }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
@@ -575,7 +576,115 @@ export default function AcademicInformation() {
       };
     }
   };
+  const handleRadioChange = (event, fieldName, sectionName, dateKey) => {
+    const value = event.target.value;
+    formik.setFieldValue(sectionName, value);
 
+    if (value !== "yes") {
+      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
+      formik.setFieldValue(`${fieldName}`, null);
+      formik.setFieldValue(`${fieldName}File`, null);
+      formik.setFieldValue(`${fieldName}FileId`, null);
+      formik.setFieldValue(`${sectionName}File`, null);
+      formik.setFieldValue(`${sectionName}FileId`, "");
+      formik.setFieldValue(dateKey, null);
+      formik.setFieldTouched(fieldName, false);
+      formik.setFieldError(fieldName, undefined);
+      if (sectionName === "isSRA") {
+        // 3.2 Clear sraRecognitions
+        formik.setFieldValue("sraRecognitions", [
+          {
+            sraRecognition: "",
+            isSRAFile: "",
+            isSRAFileId: null,
+            isSRAFileUrl: null,
+          },
+        ]);
+        //3.6 Clear programmes
+        formik.setFieldValue("programmelevel", null);
+        formik.setFieldValue("programmes", [
+          {
+            level: "",
+            numberOfProgrammes: "",
+            disciplines: [
+              {
+                degree: "",
+                specialization: "",
+                department: "",
+                sRARecognition: "",
+              },
+            ],
+          },
+        ]);
+      }
+
+      if (sectionName === "hasRegionalCentre") {
+        formik.setFieldValue("campuses", [
+          {
+            nameofcampus: "",
+            uploadUGC: null,
+            uploadUGCFileId: null,
+            uploadUGCFileUrl: null,
+            country: "",
+            state: "",
+            address: "",
+            isUploadPending: false,
+          },
+        ]);
+      }
+    }
+  };
+
+  const getUniversityOptions = (stateId, index) => {
+    getUniversityByStateId(stateId)
+      .then((res) => {
+        if (res && res?.data?.length > 0) {
+          const newData = res?.data?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.universityName,
+              value: ele?.universityId,
+            };
+          });
+          formik.setFieldValue(
+            `affiliations[${index}].universityOption`,
+            newData
+          );
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  useEffect(() => {
+    console.log("formik values in acadamic infromation", formik.values);
+    console.log(
+      "previewData?.academicInformation",
+      previewData?.academicInformation
+    );
+    if (previewData) {
+      if (previewData?.academicInformation)
+        handleAcademicInfoUni(
+          formik,
+          previewData?.academicInformation,
+          getUniversityOptions,
+          getAcdamicDegree,
+          getsraRecognizationFirstDropdown
+        );
+    }
+  }, [previewData]);
   return (
     <Box>
       <FeildShower
@@ -599,7 +708,9 @@ export default function AcademicInformation() {
                 row
                 name="isSRA"
                 value={values.isSRA}
-                onChange={handleChange}
+                onChange={(e) =>
+                  handleRadioChange(e, "sraRecognition", "isSRA", "")
+                }
                 onBlur={handleBlur}
               >
                 <FormControlLabel
@@ -826,7 +937,9 @@ export default function AcademicInformation() {
                 row
                 name="hasRegionalCentre"
                 value={values.hasRegionalCentre}
-                onChange={handleChange}
+                onChange={(e) =>
+                  handleRadioChange(e, "nameofcampus", "hasRegionalCentre", "")
+                }
                 onBlur={handleBlur}
                 sx={{ mt: 2, color: "grey" }}
               >
@@ -1089,7 +1202,7 @@ export default function AcademicInformation() {
               {requireSpan()}
             </Typography>
           </Grid>
-          {ugcSections.map((section) => {
+          {ugcSections?.map((section) => {
             const dateKey = `${section.name}Date`;
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
@@ -1097,152 +1210,170 @@ export default function AcademicInformation() {
                   <Typography variant="h6" mb={1}>
                     {section.label}
                   </Typography>
+
                   <RadioGroup
                     row
                     name={section.name}
-                    value={values[section.name]}
-                    onChange={handleChange}
+                    value={values?.[section?.name] || ""}
+                    onChange={(e) =>
+                      handleRadioChange(
+                        e,
+                        `${section.name}File`,
+                        section.name,
+                        `${section.name}Date`
+                      )
+                    }
                     sx={{ color: "grey" }}
                   >
-                    {["yes", "no", "notapplicable"].map((option) => (
-                      <FormControlLabel
-                        key={option}
-                        value={option}
-                        control={<Radio sx={{ color: "grey" }} />}
-                        label={
-                          option === "notapplicable"
-                            ? "Not applicable"
-                            : option.charAt(0).toUpperCase() + option.slice(1)
-                        }
-                      />
-                    ))}
+                    {["Yes", "No", "Not Applicable"].map((option) => {
+                      return (
+                        <FormControlLabel
+                          key={option}
+                          value={option}
+                          control={<Radio sx={{ color: "grey" }} />}
+                          label={
+                            option === "notapplicable"
+                              ? "Not Applicable"
+                              : option?.charAt(0)?.toUpperCase() +
+                                option?.slice(1)
+                          }
+                        />
+                      );
+                    })}
                   </RadioGroup>
 
-                  {touched[section.name] && errors[section.name] && (
+                  {touched?.[section.name] && errors?.[section.name] && (
                     <Typography color="error" variant="caption">
-                      {errors[section.name]}
+                      {errors?.[section.name]}
                     </Typography>
                   )}
                 </FormControl>
 
-                {section.showFileAndDate && values[section.name] === "yes" && (
-                  <>
-                    {/* File Upload */}
-                    <Box display="flex" mt={1}>
-                      <MuiFileUploadComponent
-                        name={`${section.name}File`}
-                        value={values?.[`${section.name}File`]}
-                        onClear={() => {
-                          handleFileClear(`${section.name}File`);
-                        }}
-                        acceptedFileTypes=".pdf"
-                        onFileSelect={(file, error) => {
-                          handleFileSelect(file, error, `${section.name}File`);
-                        }}
-                        onUpload={async (file) => {
-                          const response = await handleUpload(
-                            file,
-                            `${section.name}File`
-                          );
-                          if (response?.success) {
-                            handleUploadSuccess(response, `${section.name}`);
-                            await formik.setFieldValue(
-                              `${section.name}FileId`,
-                              response?.data?.mediaId || ""
+                {section?.showFileAndDate &&
+                  values?.[section.name] === "yes" && (
+                    <>
+                      {/* File Upload */}
+                      <Box display="flex" mt={1}>
+                        <MuiFileUploadComponent
+                          name={`${section.name}File`}
+                          value={values?.[`${section.name}File`]}
+                          onClear={() => {
+                            handleFileClear(`${section.name}File`);
+                          }}
+                          acceptedFileTypes=".pdf"
+                          onFileSelect={(file, error) => {
+                            handleFileSelect(
+                              file,
+                              error,
+                              `${section.name}File`
                             );
-                            return response;
+                          }}
+                          onUpload={async (file) => {
+                            const response = await handleUpload(
+                              file,
+                              `${section.name}File`
+                            );
+                            if (response?.success) {
+                              handleUploadSuccess(response, `${section.name}`);
+                              await formik.setFieldValue(
+                                `${section.name}FileId`,
+                                response?.data?.mediaId || ""
+                              );
+                              return response;
+                            }
+                          }}
+                          maxFileSizeMB={values.uploadUGCFileSize}
+                          fullWidth
+                          fError={
+                            errors?.[`${section.name}FileId`] ||
+                            errors?.[`${section.name}File`] ||
+                            (values?.[`${section.name}File`] &&
+                              !values?.[`${section.name}FileId`] &&
+                              `Click the upload icon to upload the PDF.`)
                           }
-                        }}
-                        maxFileSizeMB={values.uploadUGCFileSize}
-                        fullWidth
-                        fError={
-                          errors?.[`${section.name}FileId`] ||
-                          errors?.[`${section.name}`] ||
-                          (values?.[`${section.name}`] &&
-                            !values?.[`${section.name}FileId`] &&
-                            `Click the upload icon to upload the PDF.`)
-                        }
-                        onBlur={handleBlur}
-                        title={section.label}
-                        mediaId={values?.[`${section.name}FileId`] || ""}
-                        formik={formik}
-                      />
-                    </Box>
+                          onBlur={handleBlur}
+                          title={section.label}
+                          mediaId={values?.[`${section.name}FileId`] || ""}
+                          formik={formik}
+                        />
+                      </Box>
 
-                    {/* Date Picker */}
-                    <Box>
-                      {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <Box mt={2}>
-                          <MonthYearPicker
-                            name={dateKey}
-                            label="Select date (MM-YYYY)"
-                            value={values?.[dateKey] || null}
-                            onChange={(field, newValue) => setFieldValue(field, newValue)}
-                            onBlur={handleBlur}
-                            error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                            helperText={touched?.[dateKey] && errors?.[dateKey]}
-                            minDate={values?.doeotuDate}
-                            maxDate={maxDate}
-                          />
-                        </Box>
-                      </LocalizationProvider> */}
+                      {/* Date Picker */}
+                      <Box>
+                        {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
+                      <Box mt={2}>
+                        <MonthYearPicker
+                          name={dateKey}
+                          label="Select date (MM-YYYY)"
+                          value={values?.[dateKey] || null}
+                          onChange={(field, newValue) => setFieldValue(field, newValue)}
+                          onBlur={handleBlur}
+                          error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
+                          helperText={touched?.[dateKey] && errors?.[dateKey]}
+                          minDate={values?.doeotuDate}
+                          maxDate={maxDate}
+                        />
+                      </Box>
+                    </LocalizationProvider> */}
 
-                      <DatePicker
-                        fullWidth
-                        views={["year", "month", "day"]}
-                        label="Select date (DD-MM-YYYY)"
-                        name="doeotuDate"
-                        value={values?.[dateKey] || null}
-                        onChange={(value) => {
-                          formik.setFieldValue("dateKey", value);
-                        }}
-                        onBlur={() => formik.setFieldTouched("dateKey", true)}
-                        minDate={dayjs(minYear)}
-                        maxDate={dayjs(maxDate)}
-                        slotProps={{
-                          textField: {
-                            required: true,
-                            helperText:
-                              formik.touched?.[dateKey] &&
-                              formik.errors?.[dateKey]
-                                ? formik.errors?.[dateKey]
-                                : " ",
-                            error: Boolean(
-                              formik.touched?.[dateKey] &&
+                        <DatePicker
+                          fullWidth
+                          views={["year", "month", "day"]}
+                          label="Select date (DD-MM-YYYY)"
+                          name={dateKey}
+                          value={
+                            values?.[dateKey] ? dayjs(values?.[dateKey]) : null
+                          }
+                          onChange={(value) => {
+                            formik.setFieldValue(dateKey, value);
+                          }}
+                          onBlur={() => formik.setFieldTouched(dateKey, true)}
+                          minDate={dayjs(minYear)}
+                          maxDate={dayjs(maxDate)}
+                          slotProps={{
+                            textField: {
+                              required: true,
+                              helperText:
+                                formik.touched?.[dateKey] &&
                                 formik.errors?.[dateKey]
-                            ),
-                            size: "small",
-                            style: textField,
-                          },
-                        }}
-                      />
-                      {/* <TextField
-                        autoComplete="off"
-                        required
-                        label="Select date (DD-MM-YYYY)"
-                        name={dateKey}
-                        type="date"
-                        value={values?.[dateKey] || null}
-                        onChange={handleChange}
-                        slotProps={{
-                          inputLabel: {
-                            shrink: true,
-                          },
-                          htmlInput: {
-                            max: maxYear,
-                            min: values?.[dateKey],
-                            placeholder: 'DD-MM-YYYY',
-                          },
-                        }}
-                        placeholder="DD-MM-YYYY"
-                        helperText={touched?.[dateKey] && errors?.[dateKey]}
-                        error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                        sx={textField}
-                        fullWidth
-                      /> */}
-                    </Box>
-                  </>
-                )}
+                                  ? formik.errors?.[dateKey]
+                                  : " ",
+                              error: Boolean(
+                                formik.touched?.[dateKey] &&
+                                  formik.errors?.[dateKey]
+                              ),
+                              size: "small",
+                              style: textField,
+                            },
+                          }}
+                        />
+                        {/* <TextField
+                      autoComplete="off"
+                      required
+                      label="Select date (DD-MM-YYYY)"
+                      name={dateKey}
+                      type="date"
+                      value={values?.[dateKey] || null}
+                      onChange={handleChange}
+                      slotProps={{
+                        inputLabel: {
+                          shrink: true,
+                        },
+                        htmlInput: {
+                          max: maxYear,
+                          min: values?.[dateKey],
+                          placeholder: 'DD-MM-YYYY',
+                        },
+                      }}
+                      placeholder="DD-MM-YYYY"
+                      helperText={touched?.[dateKey] && errors?.[dateKey]}
+                      error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
+                      sx={textField}
+                      fullWidth
+                    /> */}
+                      </Box>
+                    </>
+                  )}
               </Grid>
             );
           })}
@@ -1268,6 +1399,7 @@ export default function AcademicInformation() {
                     setFieldValue("isUniversitystatecentral", "");
                     setFieldValue("nameofministry", "");
                     setFieldValue("isministryFile", null);
+                    setFieldValue("isministryFileId", "");
                   }
                 }}
               >
@@ -1400,335 +1532,346 @@ export default function AcademicInformation() {
             </>
           )}
           {/*   3.5 Programme Details?*/}
-          <Grid size={12}>
-            <Typography variant="h6">
-              3.5 Programme Details?
-              {requireSpan()}
-            </Typography>
-          </Grid>
-          <Grid size={12}>
-            <Box sx={{ p: 1 }}>
-              <Typography variant="subtitle1" pb={2}>
-                Number of programmes (level-wise).
+
+          {values.isSRA === "yes" && (
+            <Grid size={12}>
+              <Typography variant="h6">
+                3.5 Programme Details?
+                {requireSpan()}
               </Typography>
+            </Grid>
+          )}
+          {values.isSRA === "yes" && (
+            <Grid size={12}>
+              <Box sx={{ p: 1 }}>
+                <Typography variant="subtitle1" pb={2}>
+                  Number of programmes (level-wise).
+                </Typography>
 
-              {values.programmes.map((prog, pIndex) => (
-                <Box key={`programme-${pIndex}`}>
-                  <Grid container spacing={2} alignItems="center">
-                    <Grid size={5}>
-                      <Typography variant="subtitle1">Level</Typography>
-                      <SelectDropdown
-                        autoComplete="off"
-                        fullWidth
-                        // label="Level"
-                        name={`programmes[${pIndex}].level`}
-                        value={prog.level}
-                        onChange={(e) => {
-                          handleProgrammeChange(
-                            pIndex,
-                            "level",
-                            e.target.value
-                          );
-                        }}
-                        onBlur={handleBlur}
-                        error={
-                          Boolean(errors?.programmes?.[pIndex]?.level) &&
-                          Boolean(touched?.programmes?.[pIndex]?.level)
-                        }
-                        // options={programmelevel}
-                        helperText={
-                          touched?.programmes?.[pIndex]?.level &&
-                          errors?.programmes?.[pIndex]?.level
-                        }
-                        options={levelOption.filter(
-                          (opt) =>
-                            !selectedLevels.includes(opt.value) ||
-                            opt.value === prog.level
-                        )}
-                        sx={styeleTextDropdwon}
-                      />
-                    </Grid>
+                {values.programmes.map((prog, pIndex) => (
+                  <Box key={`programme-${pIndex}`}>
+                    <Grid container spacing={2} alignItems="center">
+                      <Grid size={5}>
+                        <Typography variant="subtitle1">Level</Typography>
+                        <SelectDropdown
+                          autoComplete="off"
+                          fullWidth
+                          // label="Level"
+                          name={`programmes[${pIndex}].level`}
+                          value={prog.level}
+                          onChange={(e) => {
+                            handleProgrammeChange(
+                              pIndex,
+                              "level",
+                              e.target.value
+                            );
+                          }}
+                          onBlur={handleBlur}
+                          error={
+                            Boolean(errors?.programmes?.[pIndex]?.level) &&
+                            Boolean(touched?.programmes?.[pIndex]?.level)
+                          }
+                          // options={programmelevel}
+                          helperText={
+                            touched?.programmes?.[pIndex]?.level &&
+                            errors?.programmes?.[pIndex]?.level
+                          }
+                          options={levelOption.filter(
+                            (opt) =>
+                              !selectedLevels.includes(opt.value) ||
+                              opt.value === prog.level
+                          )}
+                          sx={styeleTextDropdwon}
+                        />
+                      </Grid>
 
-                    <Grid size={5}>
-                      <Typography variant="subtitle1">
-                        No. of Programmes
-                      </Typography>
-                      <TextField
-                        autoComplete="off"
-                        fullWidth
-                        // label="No. of Programmes"
-                        name={`programmes[${pIndex}].numberOfProgrammes`}
-                        value={prog.numberOfProgrammes}
-                        onChange={(e) =>
-                          handleProgrammeChange(
-                            pIndex,
-                            "numberOfProgrammes",
-                            e.target.value
-                          )
-                        }
-                        onBlur={handleBlur}
-                        error={
-                          Boolean(
+                      <Grid size={5}>
+                        <Typography variant="subtitle1">
+                          No. of Programmes
+                        </Typography>
+                        <TextField
+                          autoComplete="off"
+                          fullWidth
+                          // label="No. of Programmes"
+                          name={`programmes[${pIndex}].numberOfProgrammes`}
+                          value={prog.numberOfProgrammes}
+                          onChange={(e) =>
+                            handleProgrammeChange(
+                              pIndex,
+                              "numberOfProgrammes",
+                              e.target.value
+                            )
+                          }
+                          onInput={(e) => {
+                            const val = e.target.value.replace(/[^0-9]/g, "");
+                            if (parseInt(val, 10) > 10) {
+                              e.target.value = "10";
+                            } else {
+                              e.target.value = val;
+                            }
+                          }}
+                          onBlur={handleBlur}
+                          error={
+                            Boolean(
+                              errors?.programmes?.[pIndex]?.numberOfProgrammes
+                            ) &&
+                            Boolean(
+                              touched?.programmes?.[pIndex]?.numberOfProgrammes
+                            )
+                          }
+                          helperText={
+                            touched?.programmes?.[pIndex]?.numberOfProgrammes &&
                             errors?.programmes?.[pIndex]?.numberOfProgrammes
-                          ) &&
-                          Boolean(
-                            touched?.programmes?.[pIndex]?.numberOfProgrammes
-                          )
-                        }
-                        helperText={
-                          touched?.programmes?.[pIndex]?.numberOfProgrammes &&
-                          errors?.programmes?.[pIndex]?.numberOfProgrammes
-                        }
-                        sx={textField}
-                      />
-                    </Grid>
+                          }
+                          sx={textField}
+                        />
+                      </Grid>
 
-                    <Grid size={2} mt={4}>
-                      {pIndex === values.programmes.length - 1 &&
-                        values.programmes?.[pIndex]?.level && (
-                          <>
-                            {levelOption.length > selectedLevels.length && (
-                              <IconButton
-                                onClick={handleAddProgramme}
-                                sx={{
-                                  backgroundColor: (theme) =>
-                                    theme.palette.primary.light,
-                                  color: "#fff",
-                                  borderRadius: "5px",
-                                  px: "10px",
-                                }}
-                              >
-                                <AddIcon />
-                              </IconButton>
-                            )}
-                            {pIndex !== 0 && (
-                              <IconButton
-                                onClick={() => handleRemoveProgramme(pIndex)}
-                                sx={{ ml: 1 }}
-                              >
-                                <DeleteIcon />
-                              </IconButton>
-                            )}
-                          </>
-                        )}
-                    </Grid>
+                      <Grid size={2} mt={4}>
+                        {pIndex === values.programmes.length - 1 &&
+                          values.programmes?.[pIndex]?.level && (
+                            <>
+                              {levelOption.length > selectedLevels.length && (
+                                <IconButton
+                                  onClick={handleAddProgramme}
+                                  sx={{
+                                    backgroundColor: (theme) =>
+                                      theme.palette.primary.light,
+                                    color: "#fff",
+                                    borderRadius: "5px",
+                                    px: "10px",
+                                  }}
+                                >
+                                  <AddIcon />
+                                </IconButton>
+                              )}
+                              {pIndex !== 0 && (
+                                <IconButton
+                                  onClick={() => handleRemoveProgramme(pIndex)}
+                                  sx={{ ml: 1 }}
+                                >
+                                  <DeleteIcon />
+                                </IconButton>
+                              )}
+                            </>
+                          )}
+                      </Grid>
 
-                    {/* Discipline Section */}
+                      {/* Discipline Section */}
 
-                    <Grid size={12}>
-                      <Box>
-                        {prog.disciplines.map((d, dIndex) => (
-                          <Box
-                            border={1}
-                            p={2}
-                            borderRadius={2}
-                            mt={1}
-                            key={dIndex}
-                          >
-                            <Grid
-                              container
-                              spacing={2}
-                              key={`disc-${pIndex}-${dIndex}`}
-                            >
-                              <Grid size={12}>
-                                <Typography variant="subtitle1" mt={2}>
-                                  List of programmes {dIndex + 1}
-                                </Typography>
-                              </Grid>
-                              {/* Degree (Select) */}
+                      <Grid size={12}>
+                        <Box>
+                          {prog.disciplines.map((d, dIndex) => (
+                            <Box border={1} p={2} borderRadius={2} mt={1}>
                               <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                                container
+                                spacing={2}
+                                key={`disc-${pIndex}-${dIndex}`}
                               >
-                                <Typography variant="subtitle1">
-                                  Degree
-                                </Typography>
-                                <SelectDropdown
-                                  autoComplete="off"
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                  value={d.degree}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "degree",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={handleBlur}
-                                  error={
-                                    Boolean(
+                                <Grid size={12}>
+                                  <Typography variant="subtitle1" mt={2}>
+                                    List of programmes {dIndex + 1}
+                                  </Typography>
+                                </Grid>
+                                {/* Degree (Select) */}
+                                <Grid
+                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                                >
+                                  <Typography variant="subtitle1">
+                                    Degree
+                                  </Typography>
+                                  <SelectDropdown
+                                    autoComplete="off"
+                                    fullWidth
+                                    name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                    value={d.degree}
+                                    onChange={(e) =>
+                                      handleDisciplineChange(
+                                        pIndex,
+                                        dIndex,
+                                        "degree",
+                                        e.target.value
+                                      )
+                                    }
+                                    onBlur={handleBlur}
+                                    error={
+                                      Boolean(
+                                        errors?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree
+                                      ) &&
+                                      Boolean(
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree
+                                      )
+                                    }
+                                    helperText={
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.degree &&
                                       errors?.programmes?.[pIndex]
                                         ?.disciplines?.[dIndex]?.degree
-                                    ) &&
-                                    Boolean(
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree
-                                    )
-                                  }
-                                  helperText={
-                                    touched?.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.degree &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[
-                                      dIndex
-                                    ]?.degree
-                                  }
-                                  // options={values.programmes[pIndex].degreeOptions || []}
+                                    }
+                                    // options={values.programmes[pIndex].degreeOptions || []}
 
-                                  options={(
-                                    values.programmes[pIndex].degreeOptions ||
-                                    []
-                                  ).filter(
-                                    (degOpt) =>
-                                      !getUsedDegrees(pIndex, dIndex).includes(
-                                        degOpt.value
-                                      ) || degOpt.value === d.degree
-                                  )}
-                                  sx={styeleTextDropdwon}
-                                />
-                              </Grid>
-                              {/* Specialization (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  Specialization
-                                </Typography>
-                                <TextField
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                  value={d.specialization}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "specialization",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={handleBlur}
-                                  error={
-                                    Boolean(
+                                    options={(
+                                      values.programmes[pIndex].degreeOptions ||
+                                      []
+                                    ).filter(
+                                      (degOpt) =>
+                                        !getUsedDegrees(
+                                          pIndex,
+                                          dIndex
+                                        ).includes(degOpt.value) ||
+                                        degOpt.value === d.degree
+                                    )}
+                                    sx={styeleTextDropdwon}
+                                  />
+                                </Grid>
+                                {/* Specialization (Text) */}
+                                <Grid
+                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                                >
+                                  <Typography variant="subtitle1">
+                                    Specialization
+                                  </Typography>
+                                  <TextField
+                                    fullWidth
+                                    name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                    value={d.specialization}
+                                    onChange={(e) =>
+                                      handleDisciplineChange(
+                                        pIndex,
+                                        dIndex,
+                                        "specialization",
+                                        e.target.value
+                                      )
+                                    }
+                                    onBlur={handleBlur}
+                                    error={
+                                      Boolean(
+                                        errors?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.specialization
+                                      ) &&
+                                      Boolean(
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.specialization
+                                      )
+                                    }
+                                    helperText={
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]
+                                        ?.specialization &&
                                       errors?.programmes?.[pIndex]
                                         ?.disciplines?.[dIndex]?.specialization
-                                    ) &&
-                                    Boolean(
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.specialization
-                                    )
-                                  }
-                                  helperText={
-                                    touched?.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.specialization &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[
-                                      dIndex
-                                    ]?.specialization
-                                  }
-                                  sx={textField}
-                                />
-                              </Grid>
+                                    }
+                                    sx={textField}
+                                  />
+                                </Grid>
 
-                              {/* Department (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  Department
-                                </Typography>
-                                <TextField
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                  value={d.department}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "department",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={handleBlur}
-                                  error={
-                                    Boolean(
+                                {/* Department (Text) */}
+                                <Grid
+                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                                >
+                                  <Typography variant="subtitle1">
+                                    Department
+                                  </Typography>
+                                  <TextField
+                                    fullWidth
+                                    name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                    value={d.department}
+                                    onChange={(e) =>
+                                      handleDisciplineChange(
+                                        pIndex,
+                                        dIndex,
+                                        "department",
+                                        e.target.value
+                                      )
+                                    }
+                                    onBlur={handleBlur}
+                                    error={
+                                      Boolean(
+                                        errors?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.department
+                                      ) &&
+                                      Boolean(
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.department
+                                      )
+                                    }
+                                    helperText={
+                                      touched?.programmes?.[pIndex]
+                                        ?.disciplines?.[dIndex]?.department &&
                                       errors?.programmes?.[pIndex]
                                         ?.disciplines?.[dIndex]?.department
-                                    ) &&
-                                    Boolean(
+                                    }
+                                    sx={textField}
+                                  />
+                                </Grid>
+                                <Grid
+                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
+                                >
+                                  <Typography variant="subtitle1">
+                                    SRA Recognition
+                                  </Typography>
+                                  <SelectDropdown
+                                    fullWidth
+                                    name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                    value={d.sRARecognition}
+                                    onChange={(e) =>
+                                      handleDisciplineChange(
+                                        pIndex,
+                                        dIndex,
+                                        "sRARecognition",
+                                        e.target.value
+                                      )
+                                    }
+                                    onBlur={handleBlur}
+                                    error={
+                                      Boolean(
+                                        errors?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.sRARecognition
+                                      ) &&
+                                      Boolean(
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.sRARecognition
+                                      )
+                                    }
+                                    helperText={
                                       touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department
-                                    )
-                                  }
-                                  helperText={
-                                    touched?.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.department &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[
-                                      dIndex
-                                    ]?.department
-                                  }
-                                  sx={textField}
-                                />
-                              </Grid>
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
-                                <Typography variant="subtitle1">
-                                  SRA Recognition
-                                </Typography>
-                                <SelectDropdown
-                                  fullWidth
-                                  name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                  value={d.sRARecognition}
-                                  onChange={(e) =>
-                                    handleDisciplineChange(
-                                      pIndex,
-                                      dIndex,
-                                      "sRARecognition",
-                                      e.target.value
-                                    )
-                                  }
-                                  onBlur={handleBlur}
-                                  error={
-                                    Boolean(
+                                        ?.disciplines?.[dIndex]
+                                        ?.sRARecognition &&
                                       errors?.programmes?.[pIndex]
                                         ?.disciplines?.[dIndex]?.sRARecognition
-                                    ) &&
-                                    Boolean(
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.sRARecognition
-                                    )
-                                  }
-                                  helperText={
-                                    touched?.programmes?.[pIndex]
-                                      ?.disciplines?.[dIndex]?.sRARecognition &&
-                                    errors?.programmes?.[pIndex]?.disciplines?.[
-                                      dIndex
-                                    ]?.sRARecognition
-                                  }
-                                  options={
-                                    values.programmes[pIndex]
-                                      .SRARecognitionOptions || []
-                                  }
-                                  // options={(
-                                  //   values.programmes[pIndex].SRARecognitionOptions || []
-                                  // ).filter(
-                                  //   (sraOpt) =>
-                                  //     !getUsedSRARecognitions(pIndex, dIndex).includes(
-                                  //       sraOpt.value,
-                                  //     ) || sraOpt.value === d.sRARecognition,
-                                  // )}
-                                  sx={styeleTextDropdwon}
-                                />
+                                    }
+                                    options={
+                                      values.programmes[pIndex]
+                                        .SRARecognitionOptions || []
+                                    }
+                                    // options={(
+                                    //   values.programmes[pIndex].SRARecognitionOptions || []
+                                    // ).filter(
+                                    //   (sraOpt) =>
+                                    //     !getUsedSRARecognitions(pIndex, dIndex).includes(
+                                    //       sraOpt.value,
+                                    //     ) || sraOpt.value === d.sRARecognition,
+                                    // )}
+                                    sx={styeleTextDropdwon}
+                                  />
+                                </Grid>
                               </Grid>
-                            </Grid>
-                          </Box>
-                        ))}
-                      </Box>
+                            </Box>
+                          ))}
+                        </Box>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                </Box>
-              ))}
-            </Box>
-          </Grid>
+                  </Box>
+                ))}
+              </Box>
+            </Grid>
+          )}
         </Grid>
       </Container>
     </Box>

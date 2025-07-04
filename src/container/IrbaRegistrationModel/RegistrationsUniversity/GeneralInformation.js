@@ -37,8 +37,13 @@ import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
+import { handleGeneralInfo, setBasicDetailsUni } from "../formikHelpers";
 
-export default function GeneralInformation() {
+export default function GeneralInformation({
+  previewData,
+  clarificationId,
+  requireToUpadte,
+}) {
   const theme = useTheme();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
@@ -128,6 +133,7 @@ export default function GeneralInformation() {
 
       previouslyAccredited: true,
       previouslyAccreditedYes: [],
+      declarationDate: null,
     },
     validateOnBlur: true,
     validateOnChange: true,
@@ -450,6 +456,83 @@ export default function GeneralInformation() {
       };
     }
   };
+  const handleRadioChange = (event, fieldName, sectionName, dateKey) => {
+    const value = event.target.value;
+    formik.setFieldValue(sectionName, value);
+
+    if (value !== "yes") {
+      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
+      formik.setFieldValue(`${fieldName}`, null);
+      formik.setFieldValue(`${fieldName}File`, null);
+      formik.setFieldValue(`${fieldName}FileId`, null);
+      formik.setFieldValue(`${sectionName}File`, null);
+      formik.setFieldValue(`${sectionName}FileId`, "");
+      formik.setFieldValue(dateKey, null);
+      formik.setFieldTouched(fieldName, false);
+      formik.setFieldError(fieldName, undefined);
+      if (sectionName === "isSRA") {
+        // 3.2 Clear sraRecognitions
+        formik.setFieldValue("sraRecognitions", [
+          {
+            sraRecognition: "",
+            isSRAFile: "",
+            isSRAFileId: null,
+            isSRAFileUrl: null,
+          },
+        ]);
+        //3.6 Clear programmes
+        formik.setFieldValue("programmelevel", null);
+        formik.setFieldValue("programmes", [
+          {
+            level: "",
+            numberOfProgrammes: "",
+            disciplines: [
+              {
+                degree: "",
+                specialization: "",
+                department: "",
+                sRARecognition: "",
+              },
+            ],
+          },
+        ]);
+      }
+
+      if (sectionName === "hasRegionalCentre") {
+        formik.setFieldValue("campuses", [
+          {
+            nameofcampus: "",
+            uploadUGC: null,
+            uploadUGCFileId: null,
+            uploadUGCFileUrl: null,
+            country: "",
+            state: "",
+            address: "",
+            isUploadPending: false,
+          },
+        ]);
+      }
+    }
+  };
+  useEffect(() => {
+    console.log("Formik values:", formik.values);
+    console.log(
+      "previewData?.generalInformation",
+      previewData?.generalInformation
+    );
+    if (previewData) {
+      if (previewData?.basicDetails)
+        setBasicDetailsUni(formik, previewData.basicDetails);
+    }
+    if (previewData) {
+      if (previewData?.generalInformation)
+        handleGeneralInfo(
+          formik,
+          previewData.generalInformation,
+          getDistrictOptions
+        );
+    }
+  }, [previewData]);
 
   return (
     <Box>
@@ -467,6 +550,7 @@ export default function GeneralInformation() {
             </Typography>
             <TextField
               autoComplete="off"
+              disabled
               // required
               fullWidth
               placeholder="Enter Name of the University"
@@ -676,12 +760,14 @@ export default function GeneralInformation() {
                   />
                 ))}
               </RadioGroup>
+            </FormControl>
+            <Grid size={12}>
               {touched.location && errors.location && (
                 <Typography color="error" variant="caption">
                   {errors.location}
                 </Typography>
               )}
-            </FormControl>
+            </Grid>
           </Grid>
           {/* Website URL */}
           <Grid size={{ xs: 12 }}>
@@ -1247,27 +1333,36 @@ export default function GeneralInformation() {
                 row
                 name="minorityStatus"
                 value={values?.minorityStatus}
-                onChange={handleChange}
+                onChange={(e) =>
+                  handleRadioChange(
+                    e,
+                    "minorityStatusYes",
+                    "minorityStatus",
+                    ""
+                  )
+                }
                 onBlur={handleBlur}
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
-                  label="yes"
+                  label="Yes"
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
-                  label="no"
+                  label="No"
                 />
               </RadioGroup>
+            </FormControl>
+            <Grid>
               {touched.minorityStatus && errors.minorityStatus && (
                 <Typography color="error" variant="caption">
                   {errors.minorityStatus}
                 </Typography>
               )}
-            </FormControl>
+            </Grid>
           </Grid>
           {values?.minorityStatus === "yes" && (
             <Grid size={12}>
@@ -1431,7 +1526,12 @@ export default function GeneralInformation() {
 
           {/* Previously Accredited */}
           <Grid size={12}>
-            <FormControl>
+            <FormControl
+              error={
+                touched.previouslyAccredited &&
+                Boolean(errors.previouslyAccredited)
+              }
+            >
               <Typography variant="h6">
                 2.16 Are you previously accredited or not ? &nbsp;
                 <HelpTooltip title="NAAC Accreditation Status" />
@@ -1455,6 +1555,14 @@ export default function GeneralInformation() {
                   disabled={isPreviouslyAccreditedToggle}
                 />
               </RadioGroup>
+              <Grid size={12}>
+                {touched.previouslyAccredited &&
+                  errors.previouslyAccredited && (
+                    <Typography color="error" variant="caption">
+                      {errors.previouslyAccredited}
+                    </Typography>
+                  )}
+              </Grid>
             </FormControl>
 
             {formik.values?.previouslyAccredited === "yes" && (
@@ -1489,17 +1597,17 @@ export default function GeneralInformation() {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         {/* <TextField
-                          autoComplete="off"
-                          // required
-                          placeholder="Enter Grade"
-                          fullWidth
-                          name={`previouslyAccreditedYes[${index}].grade`}
-                          value={item.grade}
-                          onChange={formik.handleChange}
-                          error={!!formik.errors.previouslyAccreditedYes?.[index]?.grade}
-                          helperText={formik.errors.previouslyAccreditedYes?.[index]?.grade}
-                          sx={textField}
-                        /> */}
+                        autoComplete="off"
+                        // required
+                        placeholder="Enter Grade"
+                        fullWidth
+                        name={`previouslyAccreditedYes[${index}].grade`}
+                        value={item.grade}
+                        onChange={formik.handleChange}
+                        error={!!formik.errors.previouslyAccreditedYes?.[index]?.grade}
+                        helperText={formik.errors.previouslyAccreditedYes?.[index]?.grade}
+                        sx={textField}
+                      /> */}
                         <SelectDropdown
                           fullWidth
                           // required
