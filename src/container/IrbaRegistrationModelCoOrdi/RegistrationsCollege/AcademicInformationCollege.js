@@ -53,6 +53,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 export default function AcademicInformationCollege({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const { authenticated, userInfo } = useAuth();
   const { clarificationId, viewOnly } = useSelector(
@@ -213,9 +214,11 @@ export default function AcademicInformationCollege({
   // };
 
   const handleSubmit = async () => {
+    dispatch(setLoader(true));
     // 4. Submit API
     try {
       const res = await clarificationStep3College(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
@@ -224,16 +227,6 @@ export default function AcademicInformationCollege({
           horizontal: "center",
         },
       });
-      if (res?.detailedMessage) {
-        notify({
-          message: `${res.detailedMessage}`,
-          variant: "info",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
-      }
     } catch (err) {
       notify({
         message: ` ${
@@ -675,10 +668,10 @@ export default function AcademicInformationCollege({
     getSateOptions();
   }, []);
 
-  const handlePreData = async () => {
+  const handlePreData = async (data) => {
     await handleAcademicInfo(
       formik,
-      previewData.academicInformationForClg,
+      data,
       getUniversityOptions,
       getAcdamicDegree,
       getsraRecognizationFirstDropdown
@@ -686,8 +679,9 @@ export default function AcademicInformationCollege({
   };
 
   useEffect(() => {
-    if (previewData?.academicInformationForClg) {
-      handlePreData();
+    const data = previewData?.academicInformationForClg || null;
+    if (data) {
+      handlePreData(data);
     }
   }, [previewData]);
 

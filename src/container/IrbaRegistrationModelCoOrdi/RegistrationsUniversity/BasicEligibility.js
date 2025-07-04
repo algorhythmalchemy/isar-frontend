@@ -39,7 +39,11 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 /* Icon ends */
 
-export default function BasicEligibility({ previewData, clarificationData }) {
+export default function BasicEligibility({
+  previewData,
+  clarificationData,
+  handlePreClarificationAll,
+}) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
@@ -110,11 +114,13 @@ export default function BasicEligibility({ previewData, clarificationData }) {
     // 3. Close dialog
     closeClarificationDialog();
   };
+
   const handleSubmit = async () => {
     dispatch(setLoader(true));
 
     try {
       const res = await clarificationStep1(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
@@ -123,16 +129,6 @@ export default function BasicEligibility({ previewData, clarificationData }) {
           horizontal: "center",
         },
       });
-      if (res?.detailedMessage) {
-        notify({
-          message: `${res.detailedMessage}`,
-          variant: "info",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
-      }
     } catch (err) {
       notify({
         message: ` ${

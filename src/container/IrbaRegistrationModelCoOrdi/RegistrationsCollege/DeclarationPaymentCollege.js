@@ -25,6 +25,7 @@ import { setLoader } from "@/store/uiHelperSlice";
 export default function DeclarationPaymentCollege({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -121,6 +122,7 @@ export default function DeclarationPaymentCollege({
     dispatch(setLoader(true));
     try {
       const res = await clarificationStep4(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
@@ -129,16 +131,6 @@ export default function DeclarationPaymentCollege({
           horizontal: "center",
         },
       });
-      if (res?.detailedMessage) {
-        notify({
-          message: `${res.detailedMessage}`,
-          variant: "info",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
-      }
     } catch (err) {
       notify({
         message: ` ${

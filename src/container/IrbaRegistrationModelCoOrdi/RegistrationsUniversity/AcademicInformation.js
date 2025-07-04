@@ -48,10 +48,12 @@ import {
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
 import { useClarificationMapperForUniAcadanicInfo } from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
+import { setLoader } from "@/store/uiHelperSlice";
 
 export default function AcademicInformation({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -181,12 +183,34 @@ export default function AcademicInformation({
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
-      await clarificationStep3University(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep3University(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 

@@ -157,16 +157,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
                 horizontal: "center",
               },
             });
-            if (res?.detailedMessage) {
-              notify({
-                message: `${res.detailedMessage}`,
-                variant: "info",
-                anchorOrigin: {
-                  vertical: "top",
-                  horizontal: "center",
-                },
-              });
-            }
             getInitData();
           }
         })
@@ -328,14 +318,6 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
               horizontal: "center",
             },
           });
-          notify({
-            message: ` ${res?.detailedMessage}`,
-            variant: "success",
-            anchorOrigin: {
-              vertical: "top",
-              horizontal: "center",
-            },
-          });
           dispatch(clearClarificationData());
           getInitData();
         }
@@ -448,6 +430,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           <BasicEligibility
             previewData={previewData}
             clarificationData={basicEligibilityData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "General Information":
@@ -456,6 +439,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           <GeneralInformation
             previewData={previewData}
             clarificationData={generalDetailsData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "Academic Information":
@@ -464,6 +448,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           <AcademicInformation
             previewData={previewData}
             clarificationData={acadamicDetailsData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "Declaration & Payment":
@@ -471,6 +456,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           <DeclarationPayment
             previewData={previewData}
             clarificationData={declarationData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       default:

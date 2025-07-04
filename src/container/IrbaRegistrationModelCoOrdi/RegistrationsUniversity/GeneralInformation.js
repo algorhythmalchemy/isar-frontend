@@ -54,8 +54,13 @@ import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
 import { useClarificationMapperForUniGeneralInfo } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
+import { setLoader } from "@/store/uiHelperSlice";
 
-export default function GeneralInformation({ previewData, clarificationData }) {
+export default function GeneralInformation({
+  previewData,
+  clarificationData,
+  handlePreClarificationAll,
+}) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const { notify } = useNotifier();
@@ -192,12 +197,34 @@ export default function GeneralInformation({ previewData, clarificationData }) {
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
-      await clarificationStep2University(payload, clarificationId);
-      console.log("✅ Clarification submitted");
+      const res = await clarificationStep2University(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
+      notify({
+        message: `${res?.message || "Success"}`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
     } catch (err) {
-      console.error("❌ API failed", err);
+      notify({
+        message: ` ${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    } finally {
+      dispatch(setLoader(false));
     }
   };
 

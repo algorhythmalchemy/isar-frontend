@@ -60,6 +60,7 @@ import { setLoader } from "@/store/uiHelperSlice";
 export default function GeneralInformationCollege({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const { authenticated, userInfo } = useAuth();
   const { clarificationId, viewOnly } = useSelector(
@@ -192,8 +193,11 @@ export default function GeneralInformationCollege({
 
   const handleSubmit = async () => {
     // 4. Submit API
+    dispatch(setLoader(true));
+
     try {
       const res = await clarificationStep2College(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
@@ -202,16 +206,6 @@ export default function GeneralInformationCollege({
           horizontal: "center",
         },
       });
-      if (res?.detailedMessage) {
-        notify({
-          message: `${res.detailedMessage}`,
-          variant: "info",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
-      }
     } catch (err) {
       notify({
         message: ` ${

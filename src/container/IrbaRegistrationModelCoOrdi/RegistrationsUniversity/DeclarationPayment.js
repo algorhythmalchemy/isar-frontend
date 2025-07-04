@@ -22,7 +22,11 @@ import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
 
-export default function DeclarationPayment({ previewData, clarificationData }) {
+export default function DeclarationPayment({
+  previewData,
+  clarificationData,
+  handlePreClarificationAll,
+}) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
   const dispatch = useDispatch();
@@ -127,6 +131,7 @@ export default function DeclarationPayment({ previewData, clarificationData }) {
     dispatch(setLoader(true));
     try {
       const res = await clarificationStep4(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
@@ -135,16 +140,6 @@ export default function DeclarationPayment({ previewData, clarificationData }) {
           horizontal: "center",
         },
       });
-      if (res?.detailedMessage) {
-        notify({
-          message: `${res.detailedMessage}`,
-          variant: "info",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
-      }
     } catch (err) {
       notify({
         message: ` ${

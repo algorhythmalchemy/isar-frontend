@@ -70,14 +70,6 @@ const ClarificationTable = ({
                 horizontal: "center",
               },
             });
-            notify({
-              message: ` ${res?.detailedMessage}`,
-              variant: "success",
-              anchorOrigin: {
-                vertical: "top",
-                horizontal: "center",
-              },
-            });
 
             if (res?.data) {
               getInitData();

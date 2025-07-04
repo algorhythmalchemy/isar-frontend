@@ -42,6 +42,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 export default function BasicEligibilityCollege({
   previewData,
   clarificationData,
+  handlePreClarificationAll,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -194,6 +195,7 @@ export default function BasicEligibilityCollege({
 
     try {
       const res = await clarificationStep1(payload, clarificationId);
+      handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
@@ -202,16 +204,6 @@ export default function BasicEligibilityCollege({
           horizontal: "center",
         },
       });
-      if (res?.detailedMessage) {
-        notify({
-          message: `${res.detailedMessage}`,
-          variant: "info",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
-      }
     } catch (err) {
       notify({
         message: ` ${

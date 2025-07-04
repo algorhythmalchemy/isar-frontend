@@ -154,16 +154,6 @@ const CollegePreview = ({ onEdit, error }) => {
                 horizontal: "center",
               },
             });
-            if (res?.detailedMessage) {
-              notify({
-                message: `${res.detailedMessage}`,
-                variant: "info",
-                anchorOrigin: {
-                  vertical: "top",
-                  horizontal: "center",
-                },
-              });
-            }
             getInitData();
           }
         })
@@ -213,6 +203,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <BasicEligibilityCollege
             previewData={previewData}
             clarificationData={basicEligibilityData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "General Details":
@@ -220,6 +211,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <GeneralInformationCollege
             previewData={previewData}
             clarificationData={generalDetailsData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "Academic Details":
@@ -227,6 +219,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <AcademicInformationCollege
             previewData={previewData}
             clarificationData={acadamicDetailsData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       case "Declaration & Payment":
@@ -234,6 +227,7 @@ const CollegePreview = ({ onEdit, error }) => {
           <DeclarationPaymentCollege
             previewData={previewData}
             clarificationData={declarationData}
+            handlePreClarificationAll={handlePreClarificationAll}
           />
         );
       default:
@@ -993,14 +987,6 @@ const CollegePreview = ({ onEdit, error }) => {
         if (res) {
           notify({
             message: ` ${res?.message}`,
-            variant: "success",
-            anchorOrigin: {
-              vertical: "top",
-              horizontal: "center",
-            },
-          });
-          notify({
-            message: ` ${res?.detailedMessage}`,
             variant: "success",
             anchorOrigin: {
               vertical: "top",
