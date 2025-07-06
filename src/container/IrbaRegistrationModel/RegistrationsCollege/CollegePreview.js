@@ -10,7 +10,11 @@ import Box from "@mui/material/Box";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { getInstituteDetailsForID, PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import {
+  getClarificationStepAll,
+  getInstituteDetailsForID,
+  PreviewFile,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
@@ -116,6 +120,21 @@ const CollegePreview = ({
   const router = useRouter();
   const { clarificationId } = router?.query;
   const [requireFieldData, setRequireFieldData] = useState({});
+
+  const getClarificationStepAllData = async (clarificationId) => {
+    try {
+      const res = await getClarificationStepAll(clarificationId);
+      setRequireFieldData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (clarificationId !== undefined) {
+      getClarificationStepAllData(clarificationId);
+    }
+  }, [clarificationId]);
 
   // useEffect(() => {
   //   if (!userRegId) {
@@ -978,7 +997,7 @@ const CollegePreview = ({
 
           <Grid
             container
-            justifyContent="center"
+            justifyContent="right"
             sx={{ mt: 2 }}
             size={{ xs: 12 }}
           >
@@ -986,14 +1005,14 @@ const CollegePreview = ({
               <Button
                 disabled={clarificationId === undefined ? true : false}
                 variant="contained"
-                color="warning"
+                color="success"
                 onClick={() => {
                   if (clarificationId !== undefined) {
                     statusClarificationUpdate();
                   }
                 }}
               >
-                Update
+                save
               </Button>
             </Grid>
           </Grid>

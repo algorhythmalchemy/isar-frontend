@@ -46,10 +46,12 @@ import { setInstituteDetails } from "@/store/instituteSlice";
 import { fallbackSchema } from "./validationSchemas";
 import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo } from "../formikHelpers";
+import Button from "@mui/material/Button";
 
 export default function GeneralInformationCollege({
   previewData,
   clarificationId,
+  requireToUpadte,
 }) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
@@ -70,6 +72,18 @@ export default function GeneralInformationCollege({
   const instituteDetails = useSelector(
     (state) => state.institute.instituteDetails
   );
+
+  const [isState, setIsState] = useState({});
+  const [isPincode, setIsPincode] = useState({});
+
+  console.log(previewData?.generalInformationForClg, "previewData ");
+
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setIsState(requireToUpadte?.institutionDetails?.state);
+      setIsPincode(requireToUpadte?.institutionDetails?.pincode);
+    }
+  }, [requireToUpadte]);
 
   const requiredFields = [
     "collegeName",
@@ -592,8 +606,12 @@ export default function GeneralInformationCollege({
               helperText={touched.state && errors.state}
               options={sateOp}
               sx={styeleTextDropdwon}
-              disabled={clarificationId}
+              disabled={!isPincode?.isClarificationRequired}
             />
+
+            <Typography color="error">
+              {isState?.clarificationMessage}
+            </Typography>
           </Grid>
 
           {/* District */}
@@ -655,8 +673,12 @@ export default function GeneralInformationCollege({
               helperText={touched.pincode && errors.pincode}
               placeholder="Enter Pincode"
               sx={textField}
-              disabled={clarificationId}
+              disabled={!isPincode?.isClarificationRequired}
             />
+
+            <Typography color="error">
+              {isPincode?.clarificationMessage}
+            </Typography>
           </Grid>
           <Grid size={12}>
             <FormControl error={touched.location && Boolean(errors.location)}>
@@ -1587,6 +1609,27 @@ export default function GeneralInformationCollege({
                 ))}
               </Box>
             )}
+          </Grid>
+
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId}
+                variant="contained"
+                color="warning"
+                onClick={() => {
+                  // console.log(basicEligibility);
+                  saveAcademicInformation();
+                }}
+              >
+                Update
+              </Button>
+            </Grid>
           </Grid>
         </Grid>
       </Container>
