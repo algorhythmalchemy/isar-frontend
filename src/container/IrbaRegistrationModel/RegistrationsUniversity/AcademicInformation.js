@@ -31,6 +31,7 @@ import {
   getsraRecognizationFirstDropdown,
   getsraRecognizationLevels,
   getStateMinistry,
+  submitCollegeStep3,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
@@ -39,8 +40,22 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { useFormik } from "formik";
 import { handleAcademicInfoUni } from "../formikHelpers";
+import { useAuth } from "@/context/AuthContext";
 
-export default function AcademicInformation({ previewData }) {
+export default function AcademicInformation({
+  previewData,
+  clarificationId,
+  requireToUpadte,
+}) {
+  console.log(previewData?.academicInformation, requireToUpadte, "previewData");
+
+  const [isJurisdictionType, setIsJurisdictionType] = useState({});
+  const [nameOfTheMinistry, setNameOfTheMinistry] = useState({});
+  const [isSection, setisSection] = useState({});
+  const { userInfo } = useAuth();
+
+  const userRegId = userInfo?.family_name;
+
   const theme = useTheme();
   const dispatch = useDispatch();
   const { notify } = useNotifier();
@@ -59,6 +74,20 @@ export default function AcademicInformation({ previewData }) {
     "isUniversityministry",
     "level",
   ];
+
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setIsJurisdictionType(
+        requireToUpadte?.parentMinistryJurisdiction?.jurisdictionType
+      ),
+        setNameOfTheMinistry(
+          requireToUpadte?.parentMinistryJurisdiction?.nameOfTheMinistry
+        );
+      setisSection(requireToUpadte?.ugcRecognitionDetails);
+      // setisSection3(requireToUpadte?.ugcRecognitionDetails?.section3);
+      // setisSection12b(requireToUpadte?.ugcRecognitionDetails?.section12b);
+    }
+  }, [requireToUpadte]);
 
   const formik = useFormik({
     initialValues: {
@@ -168,18 +197,180 @@ export default function AcademicInformation({ previewData }) {
       label: "Section 2(f) of the UGC Act",
       name: "section2f",
       showFileAndDate: true,
+      label: "section2f",
     },
     {
       label: "Section 12B of the UGC Act",
       name: "section12B",
       showFileAndDate: true,
+      label: "section12b",
     },
     {
       label: "Section 3 of the UGC Act",
       name: "section3",
       showFileAndDate: true,
+      label: "section3",
     },
   ];
+
+  const getStatusLabel = (status) => {
+    if (!status) return "";
+    switch (status.toLowerCase()) {
+      case "yes":
+        return "Yes";
+      case "no":
+        return "No";
+      case "notapplicable":
+        return "Not Applicable";
+      default:
+        return "";
+    }
+  };
+
+  const saveAcademicInformationData = async () => {
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+
+      const academicInformationForUniversity = {
+        sraCompliance: {
+          isOffersRecognizedPrograms: formik.values.isSRA === "yes",
+          recognizedPrograms:
+            formik.values.isSRA === "yes"
+              ? formik.values.sraRecognitions.map((item) => ({
+                  selectedSra: item.sraRecognition,
+                  recognitionDocument: {
+                    fileId: item.isSRAFileId || "", // uploaded file fileId
+                    purpose: "recognizedProgram-recognitionDocument",
+                  },
+                }))
+              : [],
+        },
+
+        recognizedRegionalUnits: {
+          isRecognized: formik.values.hasRegionalCentre === "yes",
+          recognizedRegionalUnitsList:
+            formik.values.hasRegionalCentre === "yes"
+              ? formik.values.campuses.map((campus) => ({
+                  campusName: campus.nameofcampus || "",
+                  approvalDocument: {
+                    fileId: campus.uploadUGCFileId || "",
+                    purpose: "approvalDocument-1",
+                  },
+                  country: campus.country === "yes" ? "India" : "Others",
+                  state: campus.state || "",
+                  address: campus.address || "",
+                }))
+              : [],
+        },
+
+        ugcRecognitionDetails: {
+          section2f: {
+            recognitionStatus: getStatusLabel(formik.values.section2f),
+
+            ...(formik.values.section2f === "yes" && {
+              recognitionDocument: {
+                fileId: formik.values.section2fFileId,
+                purpose: "section2f-recognitionDocument",
+              },
+              dateOfRecognition: formik.values.section2fDate
+                ? dayjs(formik.values.section2fDate).format("DD-MM-YYYY")
+                : "",
+            }),
+          },
+          section12b: {
+            recognitionStatus: getStatusLabel(formik.values.section12B),
+            ...(formik.values.section12B === "yes" && {
+              recognitionDocument: {
+                fileId: formik.values.section12BFileId,
+                purpose: "section12b-recognitionDocument",
+              },
+              dateOfRecognition: formik.values.section12BDate
+                ? dayjs(formik.values.section12BDate).format("DD-MM-YYYY")
+                : "",
+            }),
+          },
+          section3: {
+            recognitionStatus: getStatusLabel(formik.values.section3),
+            ...(formik.values.section3 === "yes" && {
+              recognitionDocument: {
+                fileId: formik.values.section3FileId,
+                purpose: "section3-recognitionDocument",
+              },
+              dateOfRecognition: formik.values.section3Date
+                ? dayjs(formik.values.section3Date).format("DD-MM-YYYY")
+                : "",
+            }),
+          },
+        },
+        parentMinistryJurisdiction: {
+          isUnderJurisdiction: formik.values.isUniversityministry === "yes",
+          ...(formik.values.isUniversityministry === "yes" && {
+            jurisdictionType: formik.values.isUniversitystatecentral || "State",
+            nameOfTheMinistry: formik.values.nameofministry || "",
+            jurisdictionDocument: {
+              fileId: formik.values.isministryFileId || "",
+              purpose: "jurisdictionDocument",
+            },
+          }),
+        },
+        academicProgramDetails: {
+          totalProgramsByLevel:
+            formik.values.programmes.length > 0
+              ? formik.values.programmes.every(
+                  (prog) => prog.level && prog.numberOfProgrammes
+                )
+                ? formik.values.programmes.map((prog) => ({
+                    level: prog.level,
+                    numberOfPrograms: prog.numberOfProgrammes,
+                  }))
+                : []
+              : [],
+          programDisciplinesByLevel: formik.values.programmes.reduce(
+            (acc, prog) => {
+              if (prog.level) {
+                acc[prog.level] = prog.disciplines.map((disc) => ({
+                  degreeName: disc.degree || "",
+                  departmentName: disc.department || "",
+                  specializationName: disc.specialization || "",
+                  sraRecognitionStatus: disc.sRARecognition || "",
+                }));
+              }
+              return acc;
+            },
+            {}
+          ),
+        },
+      };
+      const saveDataStep1 = await submitCollegeStep3(
+        userRegId,
+        academicInformationForUniversity
+      );
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const handleProgrammeChange = async (index, field, value) => {
     const updated = [...formik.values.programmes];
@@ -1228,6 +1419,10 @@ export default function AcademicInformation({ previewData }) {
                     {["Yes", "No", "Not Applicable"].map((option) => {
                       return (
                         <FormControlLabel
+                          disabled={
+                            !isSection[section?.label]?.recognitionDocument
+                              ?.isClarificationRequired
+                          }
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
@@ -1255,6 +1450,10 @@ export default function AcademicInformation({ previewData }) {
                       {/* File Upload */}
                       <Box display="flex" mt={1}>
                         <MuiFileUploadComponent
+                          disabled={
+                            !isSection[section?.label]?.recognitionDocument
+                              ?.isClarificationRequired
+                          }
                           name={`${section.name}File`}
                           value={values?.[`${section.name}File`]}
                           onClear={() => {
@@ -1317,6 +1516,10 @@ export default function AcademicInformation({ previewData }) {
                     </LocalizationProvider> */}
 
                         <DatePicker
+                          disabled={
+                            !isSection[section?.label]?.recognitionDocument
+                              ?.isClarificationRequired
+                          }
                           fullWidth
                           views={["year", "month", "day"]}
                           label="Select date (DD-MM-YYYY)"
@@ -1374,6 +1577,13 @@ export default function AcademicInformation({ previewData }) {
                       </Box>
                     </>
                   )}
+
+                <Typography color="error">
+                  {
+                    isSection[section?.label]?.recognitionDocument
+                      ?.clarificationMessage
+                  }
+                </Typography>
               </Grid>
             );
           })}
@@ -1495,6 +1705,7 @@ export default function AcademicInformation({ previewData }) {
                   mt={1}
                 >
                   <MuiFileUploadComponent
+                    disabled={!isJurisdictionType?.isClarificationRequired}
                     name="isministryFile"
                     value={values?.isministryFile}
                     onClear={() => {
@@ -1528,6 +1739,9 @@ export default function AcademicInformation({ previewData }) {
                     formik={formik}
                   />
                 </Box>
+                <Typography color="error">
+                  {isJurisdictionType?.clarificationMessage}
+                </Typography>
               </Grid>
             </>
           )}
@@ -1874,6 +2088,25 @@ export default function AcademicInformation({ previewData }) {
               </Box>
             </Grid>
           )}
+        </Grid>
+        <Grid
+          container
+          justifyContent="center"
+          sx={{ mt: 2 }}
+          size={{ xs: 12 }}
+        >
+          <Grid item>
+            <Button
+              disabled={clarificationId}
+              variant="contained"
+              color="warning"
+              onClick={() => {
+                saveAcademicInformationData();
+              }}
+            >
+              Update
+            </Button>
+          </Grid>
         </Grid>
       </Container>
     </Box>
