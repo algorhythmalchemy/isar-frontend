@@ -25,8 +25,6 @@ import {
   Alert,
   Snackbar,
   Grid,
-  Card,
-  CardContent,
   Tabs,
   Tab,
   Tooltip,
@@ -35,6 +33,13 @@ import {
   TableSortLabel,
   TablePagination,
   InputAdornment,
+  Avatar,
+  Card,
+  CardHeader,
+  CardContent,
+  Divider,
+  Badge,
+  useTheme,
 } from "@mui/material";
 import {
   Add as AddIcon,
@@ -44,20 +49,20 @@ import {
   Person as PersonIcon,
   Business as BusinessIcon,
   Group as GroupIcon,
+  CheckCircle as CheckCircleIcon,
+  Cancel as CancelIcon,
 } from "@mui/icons-material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import axios from "axios";
 import {
   createUser,
   getAllUsers,
-  getUsersByRole,
   getUsersByOrganisation,
   updateUser,
   getAllOrganisations,
-  getAllRoles,
-  getAllRoleGroups,
+  getOrganisationById,
 } from "@/lib/axiosApiServices";
+import { handleError, ERROR_TYPES, isErrorType } from "@/utils/errorHandler";
 
 // Validation Schema
 const userValidationSchema = Yup.object({
@@ -83,17 +88,18 @@ const userValidationSchema = Yup.object({
   roleId: Yup.number()
     .required("Role is required")
     .min(1, "Please select a role"),
-  roleGroupId: Yup.number()
-    .required("Role Group is required")
-    .min(1, "Please select a role group"),
 });
 
+const statusColors = {
+  registered: "success",
+  pending: "warning",
+  inactive: "error",
+};
+
 const ManageUser = () => {
-  // State management
+  const theme = useTheme();
   const [users, setUsers] = useState([]);
   const [organizations, setOrganizations] = useState([]);
-  const [roles, setRoles] = useState([]);
-  const [roleGroups, setRoleGroups] = useState([]);
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editMode, setEditMode] = useState(false);
@@ -104,20 +110,91 @@ const ManageUser = () => {
     severity: "success",
   });
   const [tabValue, setTabValue] = useState(0);
-  const [filterRole, setFilterRole] = useState("");
   const [filterOrg, setFilterOrg] = useState("");
-
-  const [filteredRoleGroups, setFilteredRoleGroups] = useState([]); // Role groups filtered by selected org
-  const [filteredRoles, setFilteredRoles] = useState([]); // Roles filtered by selected role group
-
-  // Table state
+  const [filteredRoles, setFilteredRoles] = useState([]);
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("firstName");
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isOrgRolesLoading, setIsOrgRolesLoading] = useState(false);
 
-  // Formik setup
+  // Define handleSubmit first
+  const handleSubmit = async (values) => {
+    try {
+      const payload = {
+        ...values,
+        mobile: values.mobile.toString(),
+        updateBy: "3d188576-45de-454b-bc48-6896ee3aff38",
+      };
+
+      if (editMode) {
+        payload.username = selectedUser.username;
+        await updateUser(payload);
+        showSnackbar("User updated successfully!", "success");
+      } else {
+        const emailExists = users.some(
+          (user) => user.email.toLowerCase() === values.email.toLowerCase()
+        );
+
+        if (emailExists) {
+          showSnackbar("This email is already registered", "error");
+          formik.setFieldError("email", "This email is already registered");
+          return;
+        }
+
+        await createUser(payload);
+        showSnackbar("User created successfully!", "success");
+      }
+
+      fetchUsers();
+      handleDialogClose();
+    } catch (error) {
+      const handledError = handleError(error, {
+        context: {
+          action: editMode ? "update" : "create",
+          resource: "user",
+        },
+        includeOriginal: process.env.NODE_ENV === "development",
+      });
+
+      showSnackbar(handledError.message, handledError.severity);
+
+      if (isErrorType(handledError, ERROR_TYPES.VALIDATION)) {
+        if (error.response?.data?.errors) {
+          Object.entries(error.response.data.errors).forEach(
+            ([field, errorMsg]) => {
+              if (field in formik.values) {
+                formik.setFieldError(
+                  field,
+                  Array.isArray(errorMsg) ? errorMsg[0] : errorMsg
+                );
+              }
+            }
+          );
+        } else if (handledError.message.toLowerCase().includes("email")) {
+          formik.setFieldError("email", "This email is already registered");
+        }
+      } else if (isErrorType(handledError, ERROR_TYPES.AUTHENTICATION)) {
+        console.warn("Authentication required - consider redirecting to login");
+      } else if (isErrorType(handledError, ERROR_TYPES.AUTHORIZATION)) {
+        showSnackbar(
+          "You don't have permission to perform this action",
+          "error"
+        );
+      } else if (isErrorType(handledError, ERROR_TYPES.NETWORK)) {
+        console.warn("Network error - consider showing retry option");
+      } else if (isErrorType(handledError, ERROR_TYPES.SERVER)) {
+        console.error("Server error occurred:", handledError);
+      } else if (isErrorType(handledError, ERROR_TYPES.CONFLICT)) {
+        if (handledError.message.toLowerCase().includes("email")) {
+          formik.setFieldError("email", "This email is already registered");
+        }
+      }
+    }
+  };
+
+  // Now initialize formik after handleSubmit is defined
   const formik = useFormik({
     initialValues: {
       firstName: "",
@@ -129,10 +206,57 @@ const ManageUser = () => {
       roleGroupId: "",
     },
     validationSchema: userValidationSchema,
-    onSubmit: handleSubmit,
+    onSubmit: handleSubmit, // Now this reference is valid
   });
 
-  // Fetch all users
+  const handleOrgChange = async (orgId) => {
+    formik.setFieldValue("orgId", orgId);
+    formik.setFieldValue("roleId", "");
+
+    if (!orgId) {
+      formik.setFieldValue("roleGroupId", "");
+      setFilteredRoles([]);
+      return;
+    }
+
+    try {
+      setIsOrgRolesLoading(true);
+      const response = await getOrganisationById(orgId);
+
+      if (response.data) {
+        const orgData = response.data;
+        console.log(orgData);
+        formik.setFieldValue("roleGroupId", orgData.roleGroupId || "");
+
+        if (orgData.roleList?.length > 0) {
+          const roles = orgData.roleList.map((role) => ({
+            roleId: role.roleId,
+            roleName: role.roleName,
+          }));
+          setFilteredRoles(roles);
+
+          // If in edit mode and the user's role exists in the new org's roles, set it
+          if (editMode && selectedUser) {
+            const userRole = roles.find(
+              (role) => role.roleId === selectedUser.roleId
+            );
+            if (userRole) {
+              formik.setFieldValue("roleId", selectedUser.roleId);
+            }
+          }
+        } else {
+          setFilteredRoles([]);
+        }
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      showSnackbar("Failed to load organization roles", "error");
+      setFilteredRoles([]);
+    } finally {
+      setIsOrgRolesLoading(false);
+    }
+  };
+
   const fetchUsers = async () => {
     setLoading(true);
     try {
@@ -146,58 +270,6 @@ const ManageUser = () => {
     }
   };
 
-  // Fetch users by role
-  const fetchUsersByRole = async (roleId) => {
-    if (!roleId) return;
-    setLoading(true);
-    try {
-      const data = await getUsersByRole(roleId);
-      setUsers(data || []);
-    } catch (error) {
-      console.error("Failed to fetch users by role:", error);
-      showSnackbar(error.message || "Failed to fetch users by role", "error");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Fetch role groups by organization ID
-  const fetchRoleGroupsByOrg = async (orgId) => {
-    try {
-      if (!orgId) {
-        setFilteredRoleGroups([]);
-        return;
-      }
-      const data = await getRoleGroupsByOrgId(orgId); // You'll need to implement this API
-      setFilteredRoleGroups(data || []);
-      setFilteredRoles([]); // Reset roles when org changes
-      formik.setFieldValue("roleGroupId", ""); // Reset role group selection
-      formik.setFieldValue("roleId", ""); // Reset role selection
-    } catch (error) {
-      console.error("Failed to fetch role groups:", error);
-      showSnackbar(error.message || "Failed to fetch role groups", "error");
-      setFilteredRoleGroups([]);
-    }
-  };
-
-  // Fetch roles by role group ID
-  const fetchRolesByGroup = async (roleGroupId) => {
-    try {
-      if (!roleGroupId) {
-        setFilteredRoles([]);
-        return;
-      }
-      const data = await getRolesByRoleGroupId(roleGroupId);
-      setFilteredRoles(data || []);
-      formik.setFieldValue("roleId", ""); // Reset role selection when group changes
-    } catch (error) {
-      console.error("Failed to fetch roles by group:", error);
-      showSnackbar(error.message || "Failed to fetch roles by group", "error");
-      setFilteredRoles([]);
-    }
-  };
-
-  // Fetch users by organization
   const fetchUsersByOrg = async (orgId) => {
     if (!orgId) return;
     setLoading(true);
@@ -215,12 +287,9 @@ const ManageUser = () => {
     }
   };
 
-  // Fetch all organizations
   const fetchOrganizations = async () => {
     try {
-      const response = await getAllOrganisations(); // this returns the whole object
-      // console.log(response);
-
+      const response = await getAllOrganisations();
       if (Array.isArray(response.data)) {
         setOrganizations(response.data);
       } else {
@@ -234,81 +303,33 @@ const ManageUser = () => {
     }
   };
 
-  // Fetch all roles groups
-  const fetchRoleGroups = async () => {
-    try {
-      const data = await getAllRoleGroups(); // Use your actual API service
-      setRoleGroups(data || []);
-    } catch (error) {
-      console.error("Failed to fetch role groups:", error);
-      showSnackbar(error.message || "Failed to fetch role groups", "error");
-    }
-  };
-
-  // Fetch all roles
-  const fetchRoles = async () => {
-    try {
-      const data = await getAllRoles();
-      // console.log(data);
-      setRoles(data || []);
-    } catch (error) {
-      console.error("Failed to fetch roles:", error);
-      showSnackbar(error.message || "Failed to fetch roles", "error");
-    }
-  };
-
-  // Handle form submission
-  async function handleSubmit(values) {
-    try {
-      const payload = {
-        ...values,
-        mobile: values.mobile.toString(),
-        updateBy: "3d188576-45de-454b-bc48-6896ee3aff38",
-      };
-
-      if (editMode) {
-        payload.username = selectedUser.username;
-        await updateUser(payload);
-        showSnackbar("User updated successfully!", "success");
-      } else {
-        await createUser(payload);
-        showSnackbar("User created successfully!", "success");
-      }
-      fetchUsers();
-      handleDialogClose();
-    } catch (error) {
-      console.error("Failed to submit user:", error);
-      showSnackbar(error.message || "Failed to submit user", "error");
-    }
-  }
-
-  // Dialog handlers
-  const handleDialogOpen = (user = null) => {
+  const handleDialogOpen = async (user = null) => {
     if (user) {
       setEditMode(true);
       setSelectedUser(user);
+
+      console.log(user);
+
+      // Set basic form values
       formik.setValues({
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
         mobile: user.mobile.toString(),
-        orgId: user.orgId || "",
-        roleId: user.roleId || "",
-        roleGroupId: user.roleGroupId || "",
+        orgId: user.orgMaster.orgId || "",
+        roleGroupId: user.roleMaster.roleGroup.roleGroupId || "",
+        roleId: user.roleMaster.roleId || "",
+        roleName: user.roleMaster.roleName || "",
       });
-      // Fetch role groups for the user's organization
+
+      // If user has an orgId, load the org and roles
       if (user.orgId) {
-        fetchRoleGroupsByOrg(user.orgId);
-        // Fetch roles for the user's role group
-        if (user.roleGroupId) {
-          fetchRolesByGroup(user.roleGroupId);
-        }
+        await handleOrgChange(user.orgId);
       }
     } else {
       setEditMode(false);
       setSelectedUser(null);
       formik.resetForm();
-      setFilteredRoleGroups([]);
       setFilteredRoles([]);
     }
     setDialogOpen(true);
@@ -321,7 +342,6 @@ const ManageUser = () => {
     formik.resetForm();
   };
 
-  // Snackbar handler
   const showSnackbar = (message, severity = "success") => {
     setSnackbar({ open: true, message, severity });
   };
@@ -330,34 +350,11 @@ const ManageUser = () => {
     setSnackbar({ ...snackbar, open: false });
   };
 
-  // Tab change handler
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
-    setFilterRole("");
     setFilterOrg("");
     setSearchTerm("");
-
-    switch (newValue) {
-      case 0:
-        fetchUsers();
-        break;
-      case 1:
-        break;
-      case 2:
-        break;
-      default:
-        break;
-    }
-  };
-
-  // Filter handlers
-  const handleRoleFilter = (roleId) => {
-    setFilterRole(roleId);
-    if (roleId) {
-      fetchUsersByRole(roleId);
-    } else {
-      fetchUsers();
-    }
+    fetchUsers();
   };
 
   const handleOrgFilter = (orgId) => {
@@ -369,14 +366,12 @@ const ManageUser = () => {
     }
   };
 
-  // Sorting handlers
   const handleRequestSort = (property) => {
     const isAsc = orderBy === property && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
   };
 
-  // Pagination handlers
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -386,13 +381,11 @@ const ManageUser = () => {
     setPage(0);
   };
 
-  // Search handler
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
     setPage(0);
   };
 
-  // Filter and sort users
   const filteredUsers = useMemo(() => {
     return users.filter((user) => {
       const searchLower = searchTerm.toLowerCase();
@@ -406,15 +399,10 @@ const ManageUser = () => {
             .find((org) => org.orgId === user.orgId)
             ?.orgName?.toLowerCase()
             .includes(searchLower)) ||
-        (Array.isArray(roles) &&
-          roles
-            .find((role) => role.roleId === user.roleId)
-            ?.roleName?.toLowerCase()
-            .includes(searchLower)) ||
         user.status?.toLowerCase().includes(searchLower)
       );
     });
-  }, [users, searchTerm, organizations, roles]);
+  }, [users, searchTerm, organizations]);
 
   const sortedUsers = useMemo(() => {
     return [...filteredUsers].sort((a, b) => {
@@ -426,11 +414,6 @@ const ManageUser = () => {
         const orgB = organizations.find((org) => org.orgId === b.orgId);
         aValue = orgA?.orgName || "";
         bValue = orgB?.orgName || "";
-      } else if (orderBy === "roleName") {
-        const roleA = roles.find((role) => role.roleId === a.roleId);
-        const roleB = roles.find((role) => role.roleId === b.roleId);
-        aValue = roleA?.roleName || "";
-        bValue = roleB?.roleName || "";
       } else if (orderBy === "status") {
         aValue = a.status || "";
         bValue = b.status || "";
@@ -449,7 +432,7 @@ const ManageUser = () => {
 
       return order === "desc" ? comparison * -1 : comparison;
     });
-  }, [filteredUsers, order, orderBy, organizations, roles]);
+  }, [filteredUsers, order, orderBy, organizations]);
 
   const paginatedUsers = useMemo(() => {
     return sortedUsers.slice(
@@ -458,22 +441,11 @@ const ManageUser = () => {
     );
   }, [sortedUsers, page, rowsPerPage]);
 
-  // Initialize data
-  // useEffect(() => {
-  //   fetchUsers();
-  //   fetchOrganizations();
-  //   fetchRoles();
-  //   fetchRoleGroups();
-  // }, []);
-
-  // Initialize data
   useEffect(() => {
     fetchUsers();
     fetchOrganizations();
-    fetchRoles();
   }, []);
 
-  // Update roles when role group changes
   useEffect(() => {
     if (formik.values.roleGroupId) {
       formik.setFieldValue("roleId", "");
@@ -481,319 +453,291 @@ const ManageUser = () => {
   }, [formik.values.roleGroupId]);
 
   return (
-    <Container maxWidth="xl" sx={{ py: 4 }}>
-      {/* Header */}
+    <Container maxWidth="xl" sx={{ py: 3 }}>
       <Box sx={{ mb: 4 }}>
         <Typography
           variant="h4"
           component="h1"
           gutterBottom
-          sx={{ fontWeight: 600 }}
-        >
-          User Management Dashboard
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Manage users, roles, and organizations efficiently
-        </Typography>
-      </Box>
-
-      {/* Stats Cards */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={4}>
-          <Card sx={{ bgcolor: "primary.main", color: "white" }}>
-            <CardContent>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <PersonIcon sx={{ fontSize: 40, mr: 2 }} />
-                <Box>
-                  <Typography variant="h4" component="div">
-                    {users.length}
-                  </Typography>
-                  <Typography variant="body2">Total Users</Typography>
-                </Box>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid item xs={12} sm={4}>
-          <Card sx={{ bgcolor: "success.main", color: "white" }}>
-            <CardContent>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <BusinessIcon sx={{ fontSize: 40, mr: 2 }} />
-                <Box>
-                  <Typography variant="h4" component="div">
-                    {organizations.length}
-                  </Typography>
-                  <Typography variant="body2">Organizations</Typography>
-                </Box>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid item xs={12} sm={4}>
-          <Card sx={{ bgcolor: "warning.main", color: "white" }}>
-            <CardContent>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <GroupIcon sx={{ fontSize: 40, mr: 2 }} />
-                <Box>
-                  <Typography variant="h4" component="div">
-                    {roles.length}
-                  </Typography>
-                  <Typography variant="body2">Available Roles</Typography>
-                </Box>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
-
-      {/* Main Content */}
-      <Paper sx={{ p: 3 }}>
-        {/* Action Bar */}
-        <Box
           sx={{
+            fontWeight: 700,
+            color: theme.palette.primary.main,
             display: "flex",
-            justifyContent: "space-between",
             alignItems: "center",
-            mb: 3,
-            flexWrap: "wrap",
             gap: 2,
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <PersonIcon fontSize="large" />
+          User Management
+        </Typography>
+        <Typography variant="body1" color="text.secondary">
+          Manage and organize all user accounts within the system
+        </Typography>
+      </Box>
+
+      <Card elevation={3} sx={{ mb: 3 }}>
+        <CardHeader
+          title="User Overview"
+          subheader={`Total ${users.length} users`}
+          action={
             <Button
               variant="contained"
               startIcon={<AddIcon />}
               onClick={() => handleDialogOpen()}
-              sx={{ bgcolor: "primary.main" }}
+              sx={{
+                bgcolor: "primary.main",
+                "&:hover": {
+                  bgcolor: "primary.dark",
+                },
+              }}
             >
-              Add User
+              New User
             </Button>
-            <Tooltip title="Refresh Data">
-              <IconButton onClick={fetchUsers} color="primary">
-                <RefreshIcon />
-              </IconButton>
-            </Tooltip>
+          }
+        />
+        <Divider />
+        <CardContent>
+          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
+            <Tabs
+              value={tabValue}
+              onChange={handleTabChange}
+              sx={{
+                "& .MuiTabs-indicator": {
+                  height: 4,
+                  borderRadius: "4px 4px 0 0",
+                },
+              }}
+            >
+              <Tab
+                label="All Users"
+                icon={<GroupIcon />}
+                iconPosition="start"
+              />
+              <Tab
+                label="By Organization"
+                icon={<BusinessIcon />}
+                iconPosition="start"
+              />
+            </Tabs>
+
+            <TextField
+              variant="outlined"
+              size="small"
+              placeholder="Search users..."
+              value={searchTerm}
+              onChange={handleSearchChange}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon color="action" />
+                  </InputAdornment>
+                ),
+                sx: {
+                  borderRadius: 2,
+                  backgroundColor: theme.palette.background.paper,
+                },
+              }}
+              sx={{ minWidth: 300 }}
+            />
           </Box>
 
-          <TextField
-            variant="outlined"
-            size="small"
-            placeholder="Search users..."
-            value={searchTerm}
-            onChange={handleSearchChange}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
-                </InputAdornment>
-              ),
-            }}
-            sx={{ minWidth: 250 }}
-          />
-        </Box>
+          {tabValue === 1 && (
+            <Box sx={{ mb: 3 }}>
+              <FormControl sx={{ minWidth: 250 }} size="small">
+                <InputLabel>Filter by Organization</InputLabel>
+                <Select
+                  value={filterOrg}
+                  onChange={(e) => handleOrgFilter(e.target.value)}
+                  label="Filter by Organization"
+                  sx={{ borderRadius: 2 }}
+                >
+                  <MenuItem value="">All Organizations</MenuItem>
+                  {organizations.map((org) => (
+                    <MenuItem key={org.orgId} value={org.orgId}>
+                      {org.orgName}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Box>
+          )}
 
-        {/* Tabs for filtering */}
-        <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 3 }}>
-          <Tabs value={tabValue} onChange={handleTabChange}>
-            <Tab label="All Users" />
-            <Tab label="Filter by Role" />
-            <Tab label="Filter by Organization" />
-          </Tabs>
-        </Box>
-
-        {/* Filter Controls */}
-        {tabValue === 1 && (
-          <Box sx={{ mb: 3 }}>
-            <FormControl sx={{ minWidth: 200 }}>
-              <InputLabel>Select Role</InputLabel>
-              <Select
-                value={filterRole}
-                onChange={(e) => handleRoleFilter(e.target.value)}
-                label="Select Role"
-              >
-                <MenuItem value="">All Roles</MenuItem>
-                {roles.map((role) => (
-                  <MenuItem key={role.roleId} value={role.roleId}>
-                    {role.roleName}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Box>
-        )}
-
-        {tabValue === 2 && (
-          <Box sx={{ mb: 3 }}>
-            <FormControl sx={{ minWidth: 200 }}>
-              <InputLabel>Select Organization</InputLabel>
-              <Select
-                value={filterOrg}
-                onChange={(e) => handleOrgFilter(e.target.value)}
-                label="Select Organization"
-              >
-                <MenuItem value="">All Organizations</MenuItem>
-                {organizations.map((org) => (
-                  <MenuItem key={org.orgId} value={org.orgId}>
-                    {org.orgName}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Box>
-        )}
-
-        {/* Users Table */}
-        <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow sx={{ bgcolor: "grey.50" }}>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "firstName"}
-                    direction={orderBy === "firstName" ? order : "asc"}
-                    onClick={() => handleRequestSort("firstName")}
-                  >
-                    Name
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Email</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Mobile</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "orgName"}
-                    direction={orderBy === "orgName" ? order : "asc"}
-                    onClick={() => handleRequestSort("orgName")}
-                  >
-                    Organization
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Role Group</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  <TableSortLabel
-                    active={orderBy === "status"}
-                    direction={orderBy === "status" ? order : "asc"}
-                    onClick={() => handleRequestSort("status")}
-                  >
-                    Status
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Institute ID</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>AISHE ID</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>
-                  Organization Type
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Actions</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {loading ? (
+          <TableContainer
+            component={Paper}
+            elevation={0}
+            sx={{ borderRadius: 2 }}
+          >
+            <Table>
+              <TableHead sx={{ bgcolor: theme.palette.grey[50] }}>
                 <TableRow>
-                  <TableCell colSpan={10} align="center" sx={{ py: 4 }}>
-                    <CircularProgress />
+                  <TableCell sx={{ fontWeight: 600, width: "250px" }}>
+                    <TableSortLabel
+                      active={orderBy === "firstName"}
+                      direction={orderBy === "firstName" ? order : "asc"}
+                      onClick={() => handleRequestSort("firstName")}
+                    >
+                      User
+                    </TableSortLabel>
                   </TableCell>
-                </TableRow>
-              ) : paginatedUsers.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={10} align="center" sx={{ py: 4 }}>
-                    <Typography variant="body2" color="text.secondary">
-                      No users found
-                    </Typography>
+                  <TableCell sx={{ fontWeight: 600 }}>Contact</TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>
+                    <TableSortLabel
+                      active={orderBy === "orgName"}
+                      direction={orderBy === "orgName" ? order : "asc"}
+                      onClick={() => handleRequestSort("orgName")}
+                    >
+                      Organization
+                    </TableSortLabel>
                   </TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>Role</TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>
+                    <TableSortLabel
+                      active={orderBy === "status"}
+                      direction={orderBy === "status" ? order : "asc"}
+                      onClick={() => handleRequestSort("status")}
+                    >
+                      Status
+                    </TableSortLabel>
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>Actions</TableCell>
                 </TableRow>
-              ) : (
-                paginatedUsers.map((user) => (
-                  <TableRow key={user.userName || user.email} hover>
-                    <TableCell>
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                        {user.firstName} {user.lastName}
-                      </Typography>
-                    </TableCell>
-                    <TableCell>{user.email}</TableCell>
-                    <TableCell>{user.mobile}</TableCell>
-                    <TableCell>
-                      <Chip
-                        label={user.orgMaster?.orgName || "N/A"}
-                        size="small"
-                        variant="outlined"
-                        color="primary"
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Chip
-                        label={
-                          user.orgMaster?.roleGroup?.roleGroupName || "N/A"
-                        }
-                        size="small"
-                        color="secondary"
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Chip
-                        label={user.status}
-                        size="small"
-                        color={
-                          user.status === "registered" ? "success" : "default"
-                        }
-                      />
-                    </TableCell>
-                    <TableCell>{user.instituteId || "NA"}</TableCell>
-                    <TableCell>{user.aisheId || "N/A"}</TableCell>
-                    <TableCell>
-                      {user.orgType === 1
-                        ? "University"
-                        : user.orgType === 2
-                        ? "College"
-                        : "N/A"}
-                    </TableCell>
-                    <TableCell>
-                      <Tooltip title="Edit User">
-                        <IconButton
-                          onClick={() => handleDialogOpen(user)}
-                          color="primary"
-                          size="small"
-                        >
-                          <EditIcon />
-                        </IconButton>
-                      </Tooltip>
+              </TableHead>
+              <TableBody>
+                {loading ? (
+                  <TableRow>
+                    <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
+                      <CircularProgress />
                     </TableCell>
                   </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
+                ) : paginatedUsers.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
+                      <Typography variant="body2" color="text.secondary">
+                        No users found
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  paginatedUsers.map((user) => (
+                    <TableRow key={user.userName || user.email} hover>
+                      <TableCell>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 2 }}
+                        >
+                          <Avatar sx={{ bgcolor: theme.palette.primary.main }}>
+                            {user.firstName?.charAt(0)}
+                            {user.lastName?.charAt(0)}
+                          </Avatar>
+                          <Box>
+                            <Typography variant="subtitle2">
+                              {user.firstName} {user.lastName}
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                              {user.email}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      </TableCell>
+                      <TableCell>
+                        <Typography variant="body2">{user.mobile}</Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={user.orgMaster?.orgName || "N/A"}
+                          size="small"
+                          variant="outlined"
+                          color="primary"
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={
+                            user.orgMaster?.roleGroup?.roleGroupName || "N/A"
+                          }
+                          size="small"
+                          color="secondary"
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          color={
+                            statusColors[user.status?.toLowerCase()] ||
+                            "default"
+                          }
+                          badgeContent=" "
+                          variant="dot"
+                          anchorOrigin={{
+                            vertical: "top",
+                            horizontal: "left",
+                          }}
+                          sx={{ mr: 1 }}
+                        />
+                        <Typography variant="body2" component="span">
+                          {user.status}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Tooltip title="Edit User">
+                          <IconButton
+                            onClick={() => handleDialogOpen(user)}
+                            color="primary"
+                            size="small"
+                            sx={{
+                              "&:hover": {
+                                backgroundColor: theme.palette.primary.light,
+                              },
+                            }}
+                          >
+                            <EditIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
 
-        {/* Pagination */}
-        <TablePagination
-          rowsPerPageOptions={[5, 10, 25]}
-          component="div"
-          count={filteredUsers.length}
-          rowsPerPage={rowsPerPage}
-          page={page}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-          sx={{ mt: 2 }}
-        />
-      </Paper>
+          <TablePagination
+            rowsPerPageOptions={[5, 10, 25]}
+            component="div"
+            count={filteredUsers.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+            sx={{ mt: 2 }}
+          />
+        </CardContent>
+      </Card>
 
-      {/* Add/Edit User Dialog */}
       <Dialog
         open={dialogOpen}
         onClose={handleDialogClose}
-        maxWidth="md"
+        maxWidth="sm"
         fullWidth
         PaperProps={{
-          sx: { borderRadius: 2 },
+          sx: {
+            borderRadius: 3,
+            boxShadow: theme.shadows[10],
+          },
         }}
       >
-        <DialogTitle sx={{ pb: 1 }}>
+        <DialogTitle
+          sx={{
+            bgcolor: theme.palette.primary.main,
+            color: theme.palette.common.white,
+            py: 2,
+          }}
+        >
           <Typography variant="h6" component="div">
-            {editMode ? "Edit User" : "Add New User"}
+            {editMode ? "Edit User Details" : "Create New User"}
           </Typography>
         </DialogTitle>
         <form onSubmit={formik.handleSubmit}>
-          <DialogContent>
-            <Grid container spacing={3} sx={{ mt: 1 }}>
+          <DialogContent sx={{ py: 3 }}>
+            <Grid container spacing={3}>
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
@@ -812,9 +756,9 @@ const ManageUser = () => {
                     formik.touched.firstName && formik.errors.firstName
                   }
                   variant="outlined"
-                  inputProps={{
-                    pattern: "[A-Za-z]+",
-                    title: "Only letters are allowed",
+                  size="small"
+                  InputProps={{
+                    sx: { borderRadius: 2 },
                   }}
                 />
               </Grid>
@@ -834,9 +778,9 @@ const ManageUser = () => {
                   }
                   helperText={formik.touched.lastName && formik.errors.lastName}
                   variant="outlined"
-                  inputProps={{
-                    pattern: "[A-Za-z]+",
-                    title: "Only letters are allowed",
+                  size="small"
+                  InputProps={{
+                    sx: { borderRadius: 2 },
                   }}
                 />
               </Grid>
@@ -852,7 +796,11 @@ const ManageUser = () => {
                   error={formik.touched.email && Boolean(formik.errors.email)}
                   helperText={formik.touched.email && formik.errors.email}
                   variant="outlined"
+                  size="small"
                   disabled={editMode}
+                  InputProps={{
+                    sx: { borderRadius: 2 },
+                  }}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -871,30 +819,30 @@ const ManageUser = () => {
                   error={formik.touched.mobile && Boolean(formik.errors.mobile)}
                   helperText={formik.touched.mobile && formik.errors.mobile}
                   variant="outlined"
-                  inputProps={{
-                    maxLength: 10,
-                    pattern: "\\d{10}",
-                    title: "Please enter exactly 10 digits",
+                  size="small"
+                  InputProps={{
+                    sx: { borderRadius: 2 },
+                    startAdornment: (
+                      <InputAdornment position="start">+91</InputAdornment>
+                    ),
                   }}
                 />
               </Grid>
 
-              {/* Organization Field */}
               <Grid item xs={12} sm={6}>
                 <FormControl
                   fullWidth
+                  size="small"
                   error={formik.touched.orgId && Boolean(formik.errors.orgId)}
                 >
                   <InputLabel>Organization</InputLabel>
                   <Select
                     name="orgId"
                     value={formik.values.orgId}
-                    onChange={(e) => {
-                      formik.setFieldValue("orgId", e.target.value);
-                      fetchRoleGroupsByOrg(e.target.value);
-                    }}
+                    onChange={(e) => handleOrgChange(e.target.value)}
                     onBlur={formik.handleBlur}
                     label="Organization"
+                    sx={{ borderRadius: 2 }}
                   >
                     {organizations.map((org) => (
                       <MenuItem key={org.orgId} value={org.orgId}>
@@ -908,47 +856,18 @@ const ManageUser = () => {
                 </FormControl>
               </Grid>
 
-              {/* Role Group Field */}
-              <Grid item xs={12} sm={6}>
-                <FormControl
-                  fullWidth
-                  error={
-                    formik.touched.roleGroupId &&
-                    Boolean(formik.errors.roleGroupId)
-                  }
-                >
-                  <InputLabel>Role Group</InputLabel>
-                  <Select
-                    name="roleGroupId"
-                    value={formik.values.roleGroupId}
-                    onChange={(e) => {
-                      formik.setFieldValue("roleGroupId", e.target.value);
-                      fetchRolesByGroup(e.target.value);
-                    }}
-                    onBlur={formik.handleBlur}
-                    label="Role Group"
-                    disabled={!formik.values.orgId}
-                  >
-                    {filteredRoleGroups.map((group) => (
-                      <MenuItem
-                        key={group.roleGroupId}
-                        value={group.roleGroupId}
-                      >
-                        {group.roleGroupName}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                  {formik.touched.roleGroupId && formik.errors.roleGroupId && (
-                    <FormHelperText>{formik.errors.roleGroupId}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
+              <input
+                type="hidden"
+                name="roleGroupId"
+                value={formik.values.roleGroupId || ""}
+              />
 
-              {/* Role Field */}
               <Grid item xs={12} sm={6}>
                 <FormControl
                   fullWidth
+                  size="small"
                   error={formik.touched.roleId && Boolean(formik.errors.roleId)}
+                  disabled={!formik.values.orgId || isOrgRolesLoading}
                 >
                   <InputLabel>Role</InputLabel>
                   <Select
@@ -957,8 +876,11 @@ const ManageUser = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     label="Role"
-                    disabled={!formik.values.roleGroupId}
+                    sx={{ borderRadius: 2 }}
                   >
+                    <MenuItem value="" disabled>
+                      {isOrgRolesLoading ? "Loading roles..." : "Select Role"}
+                    </MenuItem>
                     {filteredRoles.map((role) => (
                       <MenuItem key={role.roleId} value={role.roleId}>
                         {role.roleName}
@@ -972,38 +894,56 @@ const ManageUser = () => {
               </Grid>
             </Grid>
           </DialogContent>
-          <DialogActions sx={{ p: 3, pt: 2 }}>
-            <Button onClick={handleDialogClose} color="inherit">
+          <DialogActions sx={{ p: 3, pt: 1 }}>
+            <Button
+              onClick={handleDialogClose}
+              color="inherit"
+              sx={{ borderRadius: 2 }}
+            >
               Cancel
             </Button>
             <Button
               type="submit"
               variant="contained"
               disabled={formik.isSubmitting}
+              sx={{
+                borderRadius: 2,
+                px: 3,
+                "&:hover": {
+                  bgcolor: "primary.dark",
+                },
+              }}
             >
               {formik.isSubmitting ? (
-                <CircularProgress size={20} />
+                <CircularProgress size={24} />
               ) : editMode ? (
-                "Update"
+                "Update User"
               ) : (
-                "Create"
+                "Create User"
               )}
             </Button>
           </DialogActions>
         </form>
       </Dialog>
 
-      {/* Snackbar for notifications */}
       <Snackbar
         open={snackbar.open}
-        autoHideDuration={4000}
+        autoHideDuration={6000}
         onClose={handleSnackbarClose}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
         <Alert
           onClose={handleSnackbarClose}
           severity={snackbar.severity}
-          sx={{ width: "100%" }}
+          sx={{
+            width: "100%",
+            boxShadow: theme.shadows[3],
+            borderRadius: 2,
+          }}
+          iconMapping={{
+            success: <CheckCircleIcon fontSize="inherit" />,
+            error: <CancelIcon fontSize="inherit" />,
+          }}
         >
           {snackbar.message}
         </Alert>

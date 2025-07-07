@@ -937,7 +937,8 @@ const RolesTab = () => {
                     </TableCell>
                     <TableCell>
                       <Typography variant="body2">
-                        {role.roleGroupName || getGroupName(role.roleGroupId)}
+                        {role.roleGroupName ||
+                          getGroupName(role.roleGroup.roleGroupId)}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">

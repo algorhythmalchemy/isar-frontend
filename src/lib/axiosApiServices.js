@@ -436,13 +436,6 @@ export const getRolesByRoleGroupId = async (rolegGroupId) => {
   return res?.data?.data ?? [];
 };
 
-export const getRoleGroupsByOrgId = async (orgId) => {
-  const token = getAuthToken();
-  const path = `/um/role/group/get-by-org?orgId=${orgId}`;
-  const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
-  return res?.data?.data ?? [];
-};
-
 // Integrated
 export const deleteRoleGroup = async (roleGroupId) => {
   const token = getAuthToken();
@@ -527,15 +520,13 @@ export const getOrganisationById = async (orgId) => {
 };
 
 // Integrated updateOrganisation
-export const updateOrganisation = async (orgData) => {
+export const updateOrganisation = async (orgDetails) => {
   try {
-    if (!orgData.id) throw new Error("Organisation ID is required for update");
-
     const token = getAuthToken();
     const path = "/um/organisation/update";
     const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
       path,
-      orgData
+      orgDetails
     );
     return res?.data ?? null;
   } catch (error) {

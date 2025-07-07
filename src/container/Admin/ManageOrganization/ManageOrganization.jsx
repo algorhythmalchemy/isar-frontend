@@ -241,7 +241,7 @@ const OrganisationManagement = () => {
     try {
       if (editingOrg) {
         const payload = {
-          id: editingOrg.orgId,
+          id: formData.orgId,
           orgName: formData.orgName.trim(),
           orgAddress: formData.orgAddress.trim(),
           roleGroupId: formData.roleGroupId,
@@ -325,12 +325,14 @@ const OrganisationManagement = () => {
   const handleEditClick = async (org) => {
     try {
       const response = await getOrganisationById(org.orgId);
-      const orgDetails = response?.data || response;
+      const orgDetails = response.data || response;
+
       if (orgDetails) {
         setFormData({
+          id: orgDetails.id || "",
           orgName: orgDetails.orgName || "",
           orgAddress: orgDetails.orgAddress || "",
-          roleGroupId: orgDetails.roleGroup.roleGroupId || "",
+          roleGroupId: orgDetails.roleGroupId || "",
         });
         setEditingOrg(orgDetails);
         setEditDialogOpen(true);
