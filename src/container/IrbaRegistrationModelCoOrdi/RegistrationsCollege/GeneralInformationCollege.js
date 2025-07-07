@@ -24,7 +24,6 @@ import {
   fetchDistrictByStateId,
   getCollegeByGender,
   getCollegeByManagement,
-  getinstitutedetails,
   getSpecialStatus,
   getUniversityDropdown,
   getUniversityGenderType,
@@ -325,33 +324,6 @@ export default function GeneralInformationCollege({
     0
   );
 
-  const getinstitutedData = async () => {
-    try {
-      const response = await getinstitutedetails(userInfo.username);
-      if (response) {
-        dispatch(setInstituteDetails(response));
-        if (response?.completedSteps === 0 || response?.completedSteps < 4) {
-          setActiveStep(response?.completedSteps);
-        }
-        formik.setFieldValue("aisheId", response?.basicDetails?.mhrdAisheId);
-        formik.setFieldValue(
-          "instiRegisteredMobile",
-          response?.basicDetails?.mobileNo
-        );
-        formik.setFieldValue(
-          "instiRegisteredEmail",
-          response?.basicDetails?.institutionEmailId
-        );
-        formik.setFieldValue(
-          "collegeName",
-          response?.basicDetails?.nameOfInstitute
-        );
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   const getDistrictOptions = (stateId) => {
     fetchDistrictByStateId(stateId)
       .then((res) => {
@@ -394,11 +366,8 @@ export default function GeneralInformationCollege({
   };
 
   useEffect(() => {
-    if (authenticated) {
-      getinstitutedData();
-    }
     getSateOptions();
-  }, [authenticated]);
+  }, []);
 
   const handleChangeState = (e) => {
     const { name, value } = e.target;
