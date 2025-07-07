@@ -40,10 +40,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import {
-  buildClarificationData,
-  useClarificationMapper,
-} from "@/components/Clarification/clarificationMapper";
+
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import {
   handleGeneralInfo,
@@ -53,7 +50,10 @@ import {
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
-import { useClarificationMapperForUniGeneralInfo } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
+import {
+  buildClarificationData,
+  useClarificationMapperForUniGeneralInfo,
+} from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
 import { setLoader } from "@/store/uiHelperSlice";
 
 export default function GeneralInformation({
@@ -676,6 +676,7 @@ export default function GeneralInformation({
         clarificationData,
         clarificationFieldPathMap
       );
+
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);

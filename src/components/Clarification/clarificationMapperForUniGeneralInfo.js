@@ -104,57 +104,102 @@ export const useClarificationMapperForUniGeneralInfo = (fieldPathMap) => {
 // NOTE: Your original buildClarificationData has a bug for dynamic arrays.
 // It can't map incoming API data back to a Formik field like 'previouslyAccreditedYes[0].cycle'
 // Here is the corrected version.
-export const buildClarificationData = (apiResponseData, fieldPathMap) => {
+// export const buildClarificationData = (apiResponseData, fieldPathMap) => {
+//   const clarificationData = {};
+//   const reversedMap = Object.fromEntries(
+//     Object.entries(fieldPathMap).map(([k, v]) => [v, k])
+//   );
+
+//   const traverse = (obj, path = []) => {
+//     if (!obj || typeof obj !== "object") return;
+
+//     Object.entries(obj).forEach(([key, value]) => {
+//       const currentPath = [...path, key];
+
+//       if (value?.isClarificationRequired) {
+//         // Construct the API path string, e.g., "previousAccreditation.accreditationRecords[0].cycle"
+//         const apiPathString = currentPath.join(".").replace(/\.(\d+)/g, "[$1]");
+
+//         // Now, find the corresponding Formik field name
+//         // For dynamic paths, we create a template and look it up
+//         const apiPathTemplate = apiPathString.replace(/\[\d+\]/g, "[]");
+//         const formikPathTemplate = reversedMap[apiPathTemplate];
+
+//         if (formikPathTemplate) {
+//           const formikFieldName = apiPathString.replace(
+//             apiPathTemplate.replace("[]", ""),
+//             formikPathTemplate.replace("[]", "")
+//           );
+
+//           const finalFormikField = formikPathTemplate.replace(
+//             "[]",
+//             apiPathString.match(/\[(\d+)\]/)[0]
+//           );
+
+//           clarificationData[finalFormikField] = {
+//             isClarificationRequired: true,
+//             clarificationMessage: value.clarificationMessage || "",
+//           };
+//         } else if (reversedMap[apiPathString]) {
+//           // Handle static paths
+//           const formikFieldName = reversedMap[apiPathString];
+//           clarificationData[formikFieldName] = {
+//             isClarificationRequired: true,
+//             clarificationMessage: value.clarificationMessage || "",
+//           };
+//         }
+//       } else {
+//         // Recurse deeper into the object/array
+//         traverse(value, currentPath);
+//       }
+//     });
+//   };
+
+//   traverse(apiResponseData);
+//   return clarificationData;
+// };
+
+export const buildClarificationData = (data, fieldPathMap) => {
   const clarificationData = {};
-  const reversedMap = Object.fromEntries(
-    Object.entries(fieldPathMap).map(([k, v]) => [v, k])
-  );
+  console.log("data::", data);
 
-  const traverse = (obj, path = []) => {
-    if (!obj || typeof obj !== "object") return;
+  Object.entries(fieldPathMap).forEach(([fieldName, pathTemplate]) => {
+    if (pathTemplate.includes("[]")) {
+      // Handle dynamic array field (e.g., accreditationRecords[].cycle)
+      const [beforeArray, afterArray] = pathTemplate.split("[].");
+      const arrayRef = beforeArray
+        .split(".")
+        .reduce((acc, key) => acc?.[key], data);
 
-    Object.entries(obj).forEach(([key, value]) => {
-      const currentPath = [...path, key];
-
-      if (value?.isClarificationRequired) {
-        // Construct the API path string, e.g., "previousAccreditation.accreditationRecords[0].cycle"
-        const apiPathString = currentPath.join(".").replace(/\.(\d+)/g, "[$1]");
-
-        // Now, find the corresponding Formik field name
-        // For dynamic paths, we create a template and look it up
-        const apiPathTemplate = apiPathString.replace(/\[\d+\]/g, "[]");
-        const formikPathTemplate = reversedMap[apiPathTemplate];
-
-        if (formikPathTemplate) {
-          const formikFieldName = apiPathString.replace(
-            apiPathTemplate.replace("[]", ""),
-            formikPathTemplate.replace("[]", "")
-          );
-
-          const finalFormikField = formikPathTemplate.replace(
-            "[]",
-            apiPathString.match(/\[(\d+)\]/)[0]
-          );
-
-          clarificationData[finalFormikField] = {
-            isClarificationRequired: true,
-            clarificationMessage: value.clarificationMessage || "",
-          };
-        } else if (reversedMap[apiPathString]) {
-          // Handle static paths
-          const formikFieldName = reversedMap[apiPathString];
-          clarificationData[formikFieldName] = {
-            isClarificationRequired: true,
-            clarificationMessage: value.clarificationMessage || "",
-          };
-        }
-      } else {
-        // Recurse deeper into the object/array
-        traverse(value, currentPath);
+      if (Array.isArray(arrayRef)) {
+        arrayRef.forEach((item, index) => {
+          const value = item?.[afterArray];
+          if (value?.isClarificationRequired) {
+            const resolvedFieldKey = fieldName.replace("[]", `[${index}]`);
+            clarificationData[resolvedFieldKey] = {
+              isClarificationRequired: true,
+              clarificationMessage: value.clarificationMessage || "",
+            };
+          }
+        });
       }
-    });
-  };
+    } else {
+      // Handle normal path
+      const keys = pathTemplate.split(".");
+      let current = data;
+      for (let key of keys) {
+        if (!isNaN(key)) key = parseInt(key, 10); // numeric key = array index
+        current = current?.[key];
+        if (!current) break;
+      }
+      if (current?.isClarificationRequired) {
+        clarificationData[fieldName] = {
+          isClarificationRequired: true,
+          clarificationMessage: current.clarificationMessage || "",
+        };
+      }
+    }
+  });
 
-  traverse(apiResponseData);
   return clarificationData;
 };
