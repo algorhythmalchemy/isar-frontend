@@ -242,6 +242,7 @@ const CollegePreview = ({ onEdit, error }) => {
     }
   };
   // --- RENDER FUNCTIONS UPDATED TO USE `previewData` WITH CORRECT PATHS ---
+  console.log("previewData112", previewData);
 
   const renderBasicEligibility = () => (
     <>
@@ -275,8 +276,7 @@ const CollegePreview = ({ onEdit, error }) => {
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
-              ?.latestGraduationYear,
-          "date"
+              ?.latestGraduationYear
         )}
       />
       <DataRow
@@ -284,8 +284,7 @@ const CollegePreview = ({ onEdit, error }) => {
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
-              ?.secondLatestGraduationYear,
-          "date"
+              ?.secondLatestGraduationYear
         )}
       />
     </>
