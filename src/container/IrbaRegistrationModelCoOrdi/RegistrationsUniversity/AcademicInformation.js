@@ -42,7 +42,10 @@ import {
 } from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
-import { useClarificationMapperForUniAcadanicInfo } from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
+import {
+  buildClarificationDataForAcadamicInfoUni,
+  useClarificationMapperForUniAcadanicInfo,
+} from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
 import { setLoader } from "@/store/uiHelperSlice";
 
 export default function AcademicInformation({
@@ -697,15 +700,28 @@ export default function AcademicInformation({
     }
   }, [previewData]);
 
+  // useEffect(() => {
+  //   console.log("clarificationData", clarificationData);
+
+  //   if (clarificationData) {
+  //     const newClarificationData = buildClarificationData(
+  //       clarificationData,
+  //       clarificationFieldPathMap
+  //     );
+  //     formik.setFieldValue(`clarificationData`, newClarificationData);
+  //   }
+  // }, [clarificationData]);
+
   useEffect(() => {
-    if (clarificationData) {
-      const newClarificationData = buildClarificationData(
+    if (clarificationData && formik.values.programmes.length > 0) {
+      const newClarificationData = buildClarificationDataForAcadamicInfoUni(
         clarificationData,
-        clarificationFieldPathMap
+        clarificationFieldPathMap,
+        formik.values
       );
-      formik.setFieldValue(`clarificationData`, newClarificationData);
+      formik.setFieldValue("clarificationData", newClarificationData);
     }
-  }, [clarificationData]);
+  }, [clarificationData, formik.values.programmes]);
 
   // file releted functions
 

@@ -39,8 +39,10 @@ import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import { useClarificationMapperForAcadamicClg } from "@/components/Clarification/clarificationMapperForAcadamicCollege";
-import { buildClarificationData } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapperForAcadamicClg,
+} from "@/components/Clarification/clarificationMapperForAcadamicCollege";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -578,15 +580,25 @@ export default function AcademicInformationCollege({
     }
   }, [previewData]);
 
+  // useEffect(() => {
+  //   if (clarificationData) {
+  //     const newClarificationData = buildClarificationData(
+  //       clarificationData,
+  //       clarificationFieldPathMap
+  //     );
+  //     formik.setFieldValue(`clarificationData`, newClarificationData);
+  //   }
+  // }, [clarificationData]);
+
   useEffect(() => {
     if (clarificationData) {
       const newClarificationData = buildClarificationData(
         clarificationData,
-        clarificationFieldPathMap
+        formik.values.programmes
       );
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
-  }, [clarificationData]);
+  }, [clarificationData, formik.values.programmes]);
 
   // file releted functions
 
