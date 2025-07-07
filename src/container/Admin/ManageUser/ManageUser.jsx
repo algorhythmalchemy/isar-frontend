@@ -211,7 +211,11 @@ const ManageUser = () => {
 
   const handleOrgChange = async (orgId) => {
     formik.setFieldValue("orgId", orgId);
-    formik.setFieldValue("roleId", "");
+
+    // Only reset roleId if not in edit mode
+    if (!editMode) {
+      formik.setFieldValue("roleId", "");
+    }
 
     if (!orgId) {
       formik.setFieldValue("roleGroupId", "");
@@ -225,7 +229,6 @@ const ManageUser = () => {
 
       if (response.data) {
         const orgData = response.data;
-        console.log(orgData);
         formik.setFieldValue("roleGroupId", orgData.roleGroupId || "");
 
         if (orgData.roleList?.length > 0) {
@@ -235,13 +238,13 @@ const ManageUser = () => {
           }));
           setFilteredRoles(roles);
 
-          // If in edit mode and the user's role exists in the new org's roles, set it
+          // If in edit mode and the user's role exists in the new org's roles, keep it
           if (editMode && selectedUser) {
             const userRole = roles.find(
-              (role) => role.roleId === selectedUser.roleId
+              (role) => role.roleId === selectedUser.roleMaster?.roleId
             );
             if (userRole) {
-              formik.setFieldValue("roleId", selectedUser.roleId);
+              formik.setFieldValue("roleId", selectedUser.roleMaster?.roleId);
             }
           }
         } else {
@@ -324,8 +327,35 @@ const ManageUser = () => {
       });
 
       // If user has an orgId, load the org and roles
-      if (user.orgId) {
-        await handleOrgChange(user.orgId);
+      if (user.orgMaster?.orgId) {
+        try {
+          setIsOrgRolesLoading(true);
+          const response = await getOrganisationById(user.orgMaster.orgId);
+
+          if (response.data) {
+            const orgData = response.data;
+            formik.setFieldValue("roleGroupId", orgData.roleGroupId || "");
+
+            if (orgData.roleList?.length > 0) {
+              const roles = orgData.roleList.map((role) => ({
+                roleId: role.roleId,
+                roleName: role.roleName,
+              }));
+              setFilteredRoles(roles);
+
+              // Set the roleId after roles are loaded
+              formik.setFieldValue("roleId", user.roleMaster?.roleId || "");
+            } else {
+              setFilteredRoles([]);
+            }
+          }
+        } catch (error) {
+          console.error("Error loading organization roles:", error);
+          showSnackbar("Failed to load organization roles", "error");
+          setFilteredRoles([]);
+        } finally {
+          setIsOrgRolesLoading(false);
+        }
       }
     } else {
       setEditMode(false);
