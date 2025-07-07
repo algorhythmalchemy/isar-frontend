@@ -23,6 +23,7 @@ const ClarificationTable = ({
   onView = () => {},
   onReopen = () => {},
   onSubmitted = () => {},
+  onReview = () => {},
   getInitData = () => {},
 }) => {
   const [isCreatedRequired, setIsCreatedRequired] = useState(false);
@@ -124,7 +125,7 @@ const ClarificationTable = ({
         return (
           <Button
             variant="outlined"
-            color="secondary"
+            color="info"
             size="small"
             onClick={() => onView(row)}
           >
@@ -135,11 +136,22 @@ const ClarificationTable = ({
         return (
           <Button
             variant="contained"
+            color="info"
+            size="small"
+            onClick={() => onReview(row)}
+          >
+            Review
+          </Button>
+        );
+      case STATUS_CLARIFICATIONS?.REVIEW:
+        return (
+          <Button
+            variant="contained"
             color="success"
             size="small"
             onClick={() => onReopen(row)}
           >
-            Reopen
+            RE-CHECK
           </Button>
         );
       case STATUS_CLARIFICATIONS?.REQUIRED:
@@ -154,7 +166,7 @@ const ClarificationTable = ({
           </Button>
         );
       default:
-        return <Typography variant="body2">—</Typography>;
+        return <Typography variant="body2">-NA—</Typography>;
     }
   };
 

@@ -65,9 +65,7 @@ const ManageIrbaTable = () => {
       }
     }
 
-    if (institution?.status === STATUS_INSTITUTE?.IN_PROGRESS) {
-      routingCheck();
-    } else {
+    if (institution?.status === STATUS_INSTITUTE?.ASSIGNED) {
       statusForAssignedInstitutes(
         institution?.instituteId,
         STATUS_INSTITUTE?.REVIEW,
@@ -104,6 +102,8 @@ const ManageIrbaTable = () => {
         .finally(() => {
           dispatch(setLoader(false));
         });
+    } else {
+      routingCheck();
     }
   };
 
@@ -189,21 +189,37 @@ const ManageIrbaTable = () => {
                   <Grid container spacing={1}>
                     <Grid size={12}>
                       <Button
-                        variant="outlined"
+                        variant={
+                          institution.status !== STATUS_INSTITUTE?.ASSIGNED
+                            ? "contained"
+                            : "outlined"
+                        }
                         size="small"
-                        color="info"
-                        fullWidth
+                        color={
+                          institution.status === STATUS_INSTITUTE?.ASSIGNED
+                            ? "info"
+                            : institution.status ===
+                              STATUS_INSTITUTE?.INPROGRESS
+                            ? "warning"
+                            : "success"
+                        }
                         onClick={() => {
                           handleView(institution);
                         }}
                       >
-                        Review
+                        {institution.status === STATUS_INSTITUTE?.ASSIGNED
+                          ? "Review"
+                          : institution.status === STATUS_INSTITUTE?.INPROGRESS
+                          ? "Check"
+                          : "View"}
                       </Button>
                     </Grid>
-                    <InstitutionActionButtons
-                      institution={institution}
-                      handleAction={handleAction}
-                    />
+                    <Grid size={12}>
+                      <InstitutionActionButtons
+                        institution={institution}
+                        handleAction={handleAction}
+                      />
+                    </Grid>
                   </Grid>
                 </TableCell>
               </TableRow>

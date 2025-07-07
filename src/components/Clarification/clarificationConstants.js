@@ -9,7 +9,7 @@ export const STATUS_CLARIFICATIONS = {
 export const STATUS_INSTITUTE = {
   // PENDING: "PENDING",
   ASSIGNED: "ASSIGNED",
-  IN_PROGRESS: "IN_PROGRESS",
+  INPROGRESS: "IN_PROGRESS",
   ACCEPT: "accepted",
   REJECT: "rejected",
   REVIEW: "under_review",

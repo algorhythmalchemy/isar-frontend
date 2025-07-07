@@ -8,6 +8,7 @@ import {
   DialogActions,
   TextField,
   Typography,
+  Box,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -44,10 +45,10 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
   };
 
   return (
-    <>
-      {institution.status === STATUS_INSTITUTE?.REVIEW && (
-        <>
-          <Grid item>
+    <Box>
+      {institution.status === STATUS_INSTITUTE?.INPROGRESS && (
+        <Grid container spacing={1}>
+          <Grid size="auto">
             <Button
               variant="contained"
               size="small"
@@ -57,7 +58,7 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
               Accept
             </Button>
           </Grid>
-          <Grid item>
+          <Grid size="auto">
             <Button
               variant="contained"
               size="small"
@@ -67,7 +68,7 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
               Reject
             </Button>
           </Grid>
-        </>
+        </Grid>
       )}
 
       {/* Reject Dialog (Formik) */}
@@ -129,7 +130,7 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
           </Button>
         </DialogActions>
       </Dialog>
-    </>
+    </Box>
   );
 };
 

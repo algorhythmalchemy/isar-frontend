@@ -300,11 +300,43 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   const handleReview = (row) => {
     if (!row?.id) return;
     const { id: clarificationId, status } = row;
-    handlePreClarificationAll(clarificationId);
-    const viewOnly = isViewOnlyStatus.includes(status);
-    dispatch(
-      setClarificationData({ clarificationId, viewOnly, status, ...row })
-    );
+    dispatch(setLoader(true));
+    statusClarification(clarificationId, STATUS_CLARIFICATIONS?.REVIEW)
+      .then((res) => {
+        if (res) {
+          notify({
+            message: ` ${res?.message}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+          getInitData();
+          // handlePreClarificationAll(clarificationId);
+          const viewOnly = isViewOnlyStatus.includes(status);
+          dispatch(
+            setClarificationData({ clarificationId, viewOnly, status, ...row })
+          );
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
   };
 
   const handleOnSubmitted = (row) => {
@@ -963,7 +995,7 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
           onReopen={handleReopen}
           getInitData={getInitData}
           onSubmitted={handleOnSubmitted}
-          handleReview={handleReview}
+          onReview={handleReview}
         />
       ) : (
         <Box display={"flex"} justifyContent={"flex-end"}>
