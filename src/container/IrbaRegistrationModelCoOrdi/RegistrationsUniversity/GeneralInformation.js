@@ -55,6 +55,7 @@ import {
   useClarificationMapperForUniGeneralInfo,
 } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
 import { setLoader } from "@/store/uiHelperSlice";
+import dayjs from "dayjs";
 
 export default function GeneralInformation({
   previewData,
@@ -2131,7 +2132,11 @@ export default function GeneralInformation({
                           <DatePicker
                             label="Date of Declaration"
                             name={`previouslyAccreditedYes[${index}].declarationDate`}
-                            value={item.declarationDate}
+                            value={
+                              item.declarationDate
+                                ? dayjs(item.declarationDate)
+                                : null
+                            }
                             onChange={(value) => {
                               const field = `previouslyAccreditedYes[${index}].declarationDate`;
                               setFieldValue(field, value);
@@ -2150,14 +2155,14 @@ export default function GeneralInformation({
                                         index
                                       ].declarationDate
                                     : " ",
-                                error: Boolean(
-                                  formik.touched.previouslyAccreditedYes?.[
-                                    index
-                                  ]?.declarationDate &&
-                                    formik.errors.previouslyAccreditedYes?.[
-                                      index
-                                    ]?.declarationDate
-                                ),
+                                // error: Boolean(
+                                //   formik.touched.previouslyAccreditedYes?.[
+                                //     index
+                                //   ]?.declarationDate &&
+                                //     formik.errors.previouslyAccreditedYes?.[
+                                //       index
+                                //     ]?.declarationDate
+                                // ),
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,

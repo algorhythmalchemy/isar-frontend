@@ -55,6 +55,7 @@ import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
+import dayjs from "dayjs";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -1912,7 +1913,11 @@ export default function GeneralInformationCollege({
                             disabled={clarificationId}
                             label="Date of Declaration"
                             name="declarationDate"
-                            value={item.declarationDate}
+                            value={
+                              item.declarationDate
+                                ? dayjs(item.declarationDate)
+                                : null
+                            }
                             onChange={(value) => {
                               const field = `previouslyAccreditedYes[${index}].declarationDate`;
                               setFieldValue(field, value);
@@ -1925,7 +1930,7 @@ export default function GeneralInformationCollege({
                                   errors.previouslyAccreditedYes?.[index]
                                     ?.declarationDate || " "
                                 }`,
-                                error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
+                                // error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,

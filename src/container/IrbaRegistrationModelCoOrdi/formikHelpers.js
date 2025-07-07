@@ -161,7 +161,7 @@ export const handleGeneralInfo = async (
         grade: record?.grade?.gradeId || "",
         cgpa: record?.cgpa || "",
         declarationDate: record?.declarationDate
-          ? dayjs(record.declarationDate)
+          ? dayjs(record.declarationDate, "DD-MM-YYYY").format("YYYY-MM-DD")
           : null,
       })
     );
@@ -434,7 +434,7 @@ export const handleGeneralInfoUni = async (
         grade: record?.grade?.gradeId || "",
         cgpa: record?.cgpa || "",
         declarationDate: record?.declarationDate
-          ? dayjs(record.declarationDate)
+          ? dayjs(record.declarationDate, "DD-MM-YYYY").format("YYYY-MM-DD")
           : null,
       })
     );
