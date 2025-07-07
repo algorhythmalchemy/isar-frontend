@@ -609,8 +609,6 @@ export const getUsersByOrganisation = async (orgId) => {
 
 export const updateUser = async (payload) => {
   try {
-    if (!payload.username) throw new Error("Username is required for update");
-
     const token = getAuthToken();
     const path = "/um/user/update";
     const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).post(
@@ -620,20 +618,6 @@ export const updateUser = async (payload) => {
     return res?.data ?? null;
   } catch (error) {
     console.error("Error updating user:", error);
-    throw error;
-  }
-};
-
-export const getUserById = async (username) => {
-  try {
-    if (!username) throw new Error("Username is required");
-
-    const token = getAuthToken();
-    const path = `/um/user/get-by-id?username=${username}`;
-    const res = await axiosInstance(USER_MANAGEMENT_BASE_URL, token).get(path);
-    return res?.data ?? null;
-  } catch (error) {
-    console.error(`Error fetching user ${username}:`, error);
     throw error;
   }
 };

@@ -312,6 +312,7 @@ const ManageUser = () => {
 
       // Set basic form values
       formik.setValues({
+        userName: user.userName,
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
