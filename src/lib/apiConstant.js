@@ -1,5 +1,6 @@
 // Staging
-export const BASE_URL = "http://10.244.3.37:8000";
+// export const BASE_URL = "http://10.244.3.37:8000";
+export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in";
 export const BASE_URL_INSTITUTE =
   "https://naacweb-dcstaging.hyderabad.cdac.in/public/";
 export const PAYMENT_URL = "http://10.244.3.79:80/payment/api/";
