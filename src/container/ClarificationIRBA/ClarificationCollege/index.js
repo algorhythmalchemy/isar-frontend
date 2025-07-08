@@ -608,6 +608,23 @@ const ClarificationCollege = ({ onEdit, error }) => {
 
   const renderAcademicDetails = () => (
     <>
+      <DataRow
+        label="Type of College"
+        value={
+          (previewData &&
+            previewData?.academicInformationForClg?.collegeAffiliationDetails
+              ?.collegeType) ||
+          "N/A"
+        }
+      />
+      <DataRow
+        label="University Affiliation Document"
+        value={formatDisplayValue(
+          previewData?.academicInformationForClg?.collegeAffiliationDetails
+            ?.universityAffiliationDocumentId?.fileId,
+          "file"
+        )}
+      />
       <>
         <DataRow
           label="Offers programs recognized by SRA?"
@@ -667,24 +684,8 @@ const ClarificationCollege = ({ onEdit, error }) => {
               )}
             </Box>
           )}
+        {renderAffiliatingUniversities()}
       </>
-      <DataRow
-        label="Type of College"
-        value={
-          (previewData &&
-            previewData?.academicInformationForClg?.collegeAffiliationDetails
-              ?.collegeType) ||
-          "N/A"
-        }
-      />
-      <DataRow
-        label="University Affiliation Document"
-        value={formatDisplayValue(
-          previewData?.academicInformationForClg?.collegeAffiliationDetails
-            ?.universityAffiliationDocumentId?.fileId,
-          "file"
-        )}
-      />
       <DataRow
         label="College Discipline"
         value={
@@ -1338,8 +1339,8 @@ const ClarificationCollege = ({ onEdit, error }) => {
               {stepName === "General Details" && renderAccreditationHistory()}
               {/* {stepName === "Academic Details" && renderSraRecognitions()} */}
               {stepName === "Academic Details" && renderProgrammes()}
-              {stepName === "Academic Details" &&
-                renderAffiliatingUniversities()}
+              {/* {stepName === "Academic Details" &&
+                renderAffiliatingUniversities()} */}
             </AccordionDetails>
           )}
         </Accordion>
