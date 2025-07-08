@@ -93,9 +93,14 @@ export default function GeneralInformation({
   const [isAisheCertificateDocument, setIsAisheCertificateDocument] = useState(
     {}
   );
-  const [isdistrict, setIsdistrict] = useState({});
-  const [isLocationType, setIsLocationType] = useState({});
+
   const [isAccreditationRecords, setIsAccreditationRecords] = useState([]);
+  const [isMinorityStatus, setIsMinorityStatus] = useState({});
+  const [isInstitutionDetails, setIsInstitutionDetails] = useState({});
+  const [isCommunicationDetails, setIsCommunicationDetails] = useState({});
+  const [isStudentEnrollment, setIsStudentEnrollment] = useState({});
+  const [isPreviousAccreditation, setIsPreviousAccreditation] = useState([]);
+  const [isClassification, setIsClassification] = useState({});
 
   const formik = useFormik({
     initialValues: {
@@ -155,7 +160,7 @@ export default function GeneralInformation({
     validateOnChange: true,
     validationSchema: fallbackSchema,
     onSubmit: (values) => {
-      console.log(values);
+      // console.log(values);
     },
   });
 
@@ -341,11 +346,16 @@ export default function GeneralInformation({
       setIsAisheCertificateDocument(
         requireToUpadte?.institutionDetails?.aisheCertificateDocument
       );
-      setIsdistrict(requireToUpadte?.institutionDetails?.district);
-      setIsLocationType(requireToUpadte?.institutionDetails?.locationType);
       setIsAccreditationRecords(
         requireToUpadte?.previousAccreditation?.accreditationRecords
       );
+      setIsInstitutionDetails(requireToUpadte?.institutionDetails);
+      setIsCommunicationDetails(requireToUpadte?.communicationDetails);
+      setIsStudentEnrollment(requireToUpadte?.studentEnrollment);
+      setIsPreviousAccreditation(
+        requireToUpadte?.previousAccreditation?.accreditationRecords
+      );
+      setIsClassification(requireToUpadte?.classification);
     }
   }, [requireToUpadte]);
 
@@ -597,7 +607,6 @@ export default function GeneralInformation({
     formik.setFieldValue(sectionName, value);
 
     if (value !== "yes") {
-      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
       formik.setFieldValue(`${fieldName}`, null);
       formik.setFieldValue(`${fieldName}File`, null);
       formik.setFieldValue(`${fieldName}FileId`, null);
@@ -651,11 +660,6 @@ export default function GeneralInformation({
     }
   };
   useEffect(() => {
-    console.log("Formik values:", formik.values);
-    console.log(
-      "previewData?.generalInformation",
-      previewData?.generalInformation
-    );
     if (previewData) {
       if (previewData?.basicDetails)
         setBasicDetailsUni(formik, previewData.basicDetails);
@@ -699,6 +703,11 @@ export default function GeneralInformation({
               size="medium"
               sx={textField}
             />
+            {isInstitutionDetails.name?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.name.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 AISHE ID</Typography>
@@ -717,7 +726,11 @@ export default function GeneralInformation({
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
             <MuiFileUploadComponent
-              disabled={true}
+              // disabled={true}
+              disabled={
+                !isInstitutionDetails.aisheCertificateDocument
+                  ?.isClarificationRequired
+              }
               name={"aisheCertificate"}
               value={values?.aisheCertificate}
               onClear={() => {
@@ -753,11 +766,24 @@ export default function GeneralInformation({
               mediaId={values?.aisheCertificateFileId || ""}
               formik={formik}
             />
+
+            {isInstitutionDetails.aisheCertificateDocument
+              ?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {
+                  isInstitutionDetails.aisheCertificateDocument
+                    .clarificationMessage
+                }
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
             <TextField
-              disabled={true}
+              // disabled={true}
+              disabled={
+                !isInstitutionDetails.addressLine1?.isClarificationRequired
+              }
               autoComplete="off"
               // required
               fullWidth
@@ -770,6 +796,11 @@ export default function GeneralInformation({
               helperText={touched.addressLine1 && errors.addressLine1}
               sx={textField}
             />
+            {isInstitutionDetails.addressLine1?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.addressLine1.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Address Line 2 */}
@@ -778,7 +809,10 @@ export default function GeneralInformation({
               Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
             <TextField
-              disabled={true}
+              // disabled={true}
+              disabled={
+                !isInstitutionDetails.addressLine2?.isClarificationRequired
+              }
               autoComplete="off"
               fullWidth
               placeholder="Enter Address Line 2"
@@ -790,6 +824,11 @@ export default function GeneralInformation({
               helperText={touched.addressLine2 && errors.addressLine2}
               sx={textField}
             />
+            {isInstitutionDetails.addressLine2?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.addressLine2.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* State/UT */}
@@ -797,7 +836,8 @@ export default function GeneralInformation({
             <Typography variant="h6">State/UT</Typography>
 
             <SelectDropdown
-              disabled={true}
+              // disabled={true}
+              disabled={!isInstitutionDetails.state?.isClarificationRequired}
               // required
               fullWidth
               label={`${!values?.state ? "Select" : ""}`}
@@ -810,6 +850,11 @@ export default function GeneralInformation({
               options={sateOp}
               sx={styeleTextDropdwon}
             />
+            {isInstitutionDetails.state?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.state.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* District */}
@@ -817,7 +862,7 @@ export default function GeneralInformation({
             <Typography variant="h6">District</Typography>
 
             <SelectDropdown
-              disabled={!isdistrict?.isClarificationRequired}
+              disabled={!isInstitutionDetails.district?.isClarificationRequired}
               // required
               fullWidth
               label={`${!values?.district ? "Select" : ""}`}
@@ -830,9 +875,11 @@ export default function GeneralInformation({
               options={districtOp}
               sx={styeleTextDropdwon}
             />
-            <Typography color="error">
-              {isdistrict?.clarificationMessage}
-            </Typography>
+            {isInstitutionDetails.district?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.district.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Town/City */}
@@ -840,6 +887,9 @@ export default function GeneralInformation({
             <Typography variant="h6">Town/City</Typography>
             <TextField
               autoComplete="off"
+              disabled={
+                !isInstitutionDetails.townOrCity?.isClarificationRequired
+              }
               // required
               fullWidth
               name="city"
@@ -851,12 +901,18 @@ export default function GeneralInformation({
               placeholder="Enter Town/City Name"
               sx={textField}
             />
+            {isInstitutionDetails.townOrCity?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.townOrCity.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Pincode */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Pincode</Typography>
             <TextField
+              disabled={!isInstitutionDetails.pincode?.isClarificationRequired}
               autoComplete="off"
               // required
               fullWidth
@@ -880,7 +936,13 @@ export default function GeneralInformation({
                 },
               }}
             />
+            {isInstitutionDetails.pincode?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.pincode.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
+
           <Grid size={12}>
             <FormControl>
               <Typography variant="h6">
@@ -900,7 +962,10 @@ export default function GeneralInformation({
                     value={loc}
                     control={
                       <Radio
-                        disabled={!isLocationType?.isClarificationRequired}
+                        disabled={
+                          !isInstitutionDetails.locationType
+                            ?.isClarificationRequired
+                        }
                         sx={{ color: "grey" }}
                       />
                     }
@@ -909,9 +974,11 @@ export default function GeneralInformation({
                 ))}
               </RadioGroup>
 
-              <Typography color="error">
-                {isLocationType?.clarificationMessage}
-              </Typography>
+              {isInstitutionDetails.locationType?.isClarificationRequired && (
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.locationType.clarificationMessage}
+                </Typography>
+              )}
             </FormControl>
             <Grid size={12}>
               {touched.location && errors.location && (
@@ -928,6 +995,9 @@ export default function GeneralInformation({
             </Typography>
             <TextField
               autoComplete="off"
+              disabled={
+                !isInstitutionDetails.websiteUrl?.isClarificationRequired
+              }
               // required
               fullWidth
               placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
@@ -939,6 +1009,11 @@ export default function GeneralInformation({
               helperText={touched.website && errors.website}
               sx={textField}
             />
+            {isInstitutionDetails.websiteUrl?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.websiteUrl.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           {/* Communication Details */}
           <Grid size={12}>
@@ -955,6 +1030,10 @@ export default function GeneralInformation({
                     Name of the Head of the Institution
                   </Typography>
                   <TextField
+                    disabled={
+                      !isCommunicationDetails?.headOfInstitution
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     // required
                     fullWidth
@@ -971,6 +1050,16 @@ export default function GeneralInformation({
                     placeholder="Institution Head Name"
                     sx={textField}
                   />
+
+                  {isCommunicationDetails?.headOfInstitution
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails?.headOfInstitution
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* Designation */}
@@ -979,6 +1068,10 @@ export default function GeneralInformation({
                     Designation
                   </Typography>
                   <TextField
+                    disabled={
+                      !isCommunicationDetails?.headDesignation
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     // required
                     fullWidth
@@ -995,6 +1088,15 @@ export default function GeneralInformation({
                     placeholder="Enter the Designation"
                     sx={textField}
                   />
+                  {isCommunicationDetails.headDesignation
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails.headDesignation
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* Registered Mobile Number (with +91 and divider) */}
@@ -1106,7 +1208,20 @@ export default function GeneralInformation({
                         ),
                       },
                     }}
+                    disabled={
+                      !isCommunicationDetails.alternateMobileNumber
+                        ?.isClarificationRequired
+                    }
                   />
+                  {isCommunicationDetails.alternateMobileNumber
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails.alternateMobileNumber
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* Registered Email */}
@@ -1141,6 +1256,10 @@ export default function GeneralInformation({
                     Alternate e-mail (Optional)
                   </Typography>
                   <TextField
+                    disabled={
+                      !isCommunicationDetails?.alternateEmailId
+                        ?.isClarificationRequired
+                    }
                     fullWidth
                     name="instiAlternateEmail"
                     autoComplete="off"
@@ -1156,6 +1275,15 @@ export default function GeneralInformation({
                     placeholder="Enter alternate Email-id"
                     sx={textField}
                   />
+                  {isCommunicationDetails.alternateEmailId
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails.alternateEmailId
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
               </Grid>
             </Box>
@@ -1383,6 +1511,7 @@ export default function GeneralInformation({
             <SelectDropdown
               fullWidth
               // required
+              disabled={!isClassification.natureByAct?.isClarificationRequired}
               label={"Select"}
               name={"natureOfUniversityAct"}
               value={values["natureOfUniversityAct"]}
@@ -1413,10 +1542,18 @@ export default function GeneralInformation({
                 },
               }}
             />
+            {isClassification.natureByAct?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification.natureByAct.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.9 Special Status (If any) </Typography>
             <SelectDropdown
+              disabled={
+                !isClassification.specialStatus?.isClarificationRequired
+              }
               fullWidth
               label={"Select"}
               name={"specialStatus"}
@@ -1430,13 +1567,20 @@ export default function GeneralInformation({
               options={specialStatus}
               sx={styeleTextDropdwon}
             />
+            {isClassification?.specialStatus.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification?.specialStatus.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
               2.10 Nature of the University (by Management) {requireSpan()}
             </Typography>
             <SelectDropdown
-              disabled={!isNatureByManagement?.isClarificationRequired}
+              disabled={
+                !isClassification.natureByManagement?.isClarificationRequired
+              }
               fullWidth
               // required
               label={"Select"}
@@ -1454,16 +1598,20 @@ export default function GeneralInformation({
               options={UniversityManagementoptions}
               sx={styeleTextDropdwon}
             />
-            <Typography color="error">
-              {isNatureByManagement?.clarificationMessage}
-            </Typography>
+            {isClassification.natureByManagement.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification.natureByManagement?.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
               2.11 Specify the University by Gender {requireSpan()}
             </Typography>
             <SelectDropdown
-              disabled={!natureByManagementType?.isClarificationRequired}
+              disabled={
+                !isClassification.genderClassification?.isClarificationRequired
+              }
               fullWidth
               // required
               label={"Select"}
@@ -1478,9 +1626,11 @@ export default function GeneralInformation({
               options={genderTypeforUniversity}
               sx={styeleTextDropdwon}
             />
-            <Typography color="error">
-              {natureByManagementType?.clarificationMessage}
-            </Typography>
+            {isClassification.genderClassification?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification.genderClassification.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Minority Status */}
@@ -1505,18 +1655,23 @@ export default function GeneralInformation({
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
-                  disabled={true}
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
+                  disabled={!isClassification.type?.isClarificationRequired}
                 />
                 <FormControlLabel
-                  disabled={true}
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
+                  disabled={!isClassification.type?.isClarificationRequired}
                 />
               </RadioGroup>
+              {isClassification.type?.isClarificationRequired && (
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.type.clarificationMessage}
+                </Typography>
+              )}
             </FormControl>
             <Grid>
               {touched.minorityStatus && errors.minorityStatus && (
@@ -1529,7 +1684,7 @@ export default function GeneralInformation({
           {values?.minorityStatus === "yes" && (
             <Grid size={12}>
               <MuiFileUploadComponent
-                disabled={!isAisheCertificateDocument?.isClarificationRequired}
+                disabled={!isClassification.discipline?.isClarificationRequired}
                 name={"minorityStatusYes"}
                 value={values?.minorityStatusYes}
                 onClear={() => {
@@ -1567,9 +1722,11 @@ export default function GeneralInformation({
                 mediaId={values.minorityStatusYesFileId || ""}
                 formik={formik}
               />
-              <Typography color="error">
-                {isAisheCertificateDocument?.clarificationMessage}
-              </Typography>
+              {isClassification.discipline?.isClarificationRequired && (
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.discipline.clarificationMessage}
+                </Typography>
+              )}
             </Grid>
           )}
 
@@ -1638,19 +1795,27 @@ export default function GeneralInformation({
                   label: "Male",
                   name: "maleStudents",
                   placeholder: "Enter the male count",
+                  label1: "male",
                 },
                 {
                   label: "Female",
                   name: "femaleStudents",
                   placeholder: "Enter the Female count",
+                  label1: "female",
                 },
                 {
                   label: "Transgender",
                   name: "transgenderStudents",
                   placeholder: "Enter the Transgender count",
+                  label1: "transgender",
                 },
-                { label: "Total", name: "totalStudents", disabled: true },
-              ].map(({ label, name, disabled, placeholder }) => (
+                {
+                  label: "Total",
+                  name: "totalStudents",
+                  label1: "total",
+                  disabled: true,
+                },
+              ].map(({ label, name, label1, disabled, placeholder }) => (
                 <Grid
                   size={{ xs: 6, sm: 3, md: 3 }}
                   key={name}
@@ -1680,11 +1845,19 @@ export default function GeneralInformation({
                     }}
                     // inputProps={{ min: 0 }}
                     onBlur={handleBlur}
-                    disabled={disabled}
                     error={touched[name] && Boolean(errors[name])}
                     helperText={touched[name] && errors[name]}
                     sx={textField}
+                    disabled={
+                      !isStudentEnrollment[label1]?.isClarificationRequired
+                    }
                   />
+
+                  {isStudentEnrollment[label1]?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {isStudentEnrollment[label1]?.clarificationMessage}
+                    </Typography>
+                  )}
                 </Grid>
               ))}
             </Box>
@@ -1703,6 +1876,7 @@ export default function GeneralInformation({
                 <HelpTooltip title="NAAC Accreditation Status" />
               </Typography>
               <RadioGroup
+                disabled={true}
                 row
                 name="previouslyAccredited"
                 value={values?.previouslyAccredited}
@@ -1710,6 +1884,7 @@ export default function GeneralInformation({
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
+                  disabled={true}
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
@@ -1738,6 +1913,10 @@ export default function GeneralInformation({
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
+                          disabled={
+                            !isPreviousAccreditation[index]?.cycle
+                              ?.isClarificationRequired
+                          }
                           autoComplete="off"
                           // required
                           placeholder="Enter Cycle details"
@@ -1760,6 +1939,12 @@ export default function GeneralInformation({
                           }
                           sx={textField}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.cycle
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         {/* <TextField
@@ -1775,6 +1960,10 @@ export default function GeneralInformation({
                         sx={textField}
                       /> */}
                         <SelectDropdown
+                          disabled={
+                            !isPreviousAccreditation[index]?.grade
+                              ?.isClarificationRequired
+                          }
                           fullWidth
                           // required
                           label="Select Grade"
@@ -1809,9 +1998,19 @@ export default function GeneralInformation({
                           ]}
                           sx={styeleTextDropdwon}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.grade
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
+                          disabled={
+                            !isPreviousAccreditation[index]?.cgpa
+                              ?.isClarificationRequired
+                          }
                           autoComplete="off"
                           // required
                           placeholder="Enter CGPA"
@@ -1836,9 +2035,19 @@ export default function GeneralInformation({
                           }
                           sx={textField}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.cgpa
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <DatePicker
+                          disabled={
+                            !isPreviousAccreditation[index]?.declarationDate
+                              ?.isClarificationRequired
+                          }
                           label="Date of Declaration"
                           name="declarationDate"
                           value={item.declarationDate}
@@ -1872,15 +2081,14 @@ export default function GeneralInformation({
                           minDate={minYear}
                           maxDate={maxDate}
                         />
-                      </Grid>
-                      <Grid size={12}>
                         <Typography color="error">
                           {
-                            isAccreditationRecords[index]?.grade
+                            isPreviousAccreditation[index]?.declarationDate
                               ?.clarificationMessage
                           }
                         </Typography>
                       </Grid>
+
                       <Grid size={12}>
                         {index ===
                           values?.previouslyAccreditedYes.length - 1 && (
