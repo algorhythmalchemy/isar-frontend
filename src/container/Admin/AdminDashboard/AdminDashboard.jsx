@@ -33,8 +33,6 @@ import {
   Event as EventIcon,
   School as SchoolIcon,
   CheckCircle as CheckCircleIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  ArrowDownward as ArrowDownwardIcon,
 } from "@mui/icons-material";
 
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
@@ -46,6 +44,7 @@ const AdminDashboard = () => {
   const [error, setError] = useState(null);
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
+  const [showAllActivities, setShowAllActivities] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -199,7 +198,7 @@ const AdminDashboard = () => {
                 <text
                   x={x}
                   y={y}
-                  fill={theme.palette.text.primary}
+                  fill={theme.palette.common.white}
                   textAnchor="middle"
                   dominantBaseline="central"
                   style={{
@@ -494,27 +493,6 @@ const AdminDashboard = () => {
                   </Box>
 
                   <Box sx={{ display: "flex", alignItems: "center" }}>
-                    <Chip
-                      label={
-                        card.trend === "up"
-                          ? `+${card.trendValue}`
-                          : `-${card.trendValue}`
-                      }
-                      color={card.trend === "up" ? "success" : "error"}
-                      size="small"
-                      icon={
-                        card.trend === "up" ? (
-                          <ArrowUpwardIcon fontSize="small" />
-                        ) : (
-                          <ArrowDownwardIcon fontSize="small" />
-                        )
-                      }
-                      sx={{
-                        mr: 1,
-                        fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
-                        backgroundColor: theme.palette.background.paper,
-                      }}
-                    />
                     <LinearProgress
                       variant="determinate"
                       value={(card.college / (card.value || 1)) * 100}
@@ -708,7 +686,7 @@ const AdminDashboard = () => {
             </Card>
           </Grid>
 
-          {/* Recent Activities */}
+          {/* Most Recent Activities (10 activities) */}
           <Grid
             item
             xs={12}
@@ -753,7 +731,7 @@ const AdminDashboard = () => {
                       fontSize: isSmallScreen ? "1rem" : "1.25rem",
                     }}
                   >
-                    Recent Activities
+                    Most Recent Activities
                   </Typography>
                   <Button
                     size="small"
@@ -762,8 +740,10 @@ const AdminDashboard = () => {
                       textTransform: "none",
                       fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
                     }}
+                    onClick={() => setShowAllActivities(!showAllActivities)}
+                    disabled={dashboardData.recentActivities.length <= 5}
                   >
-                    View All
+                    {showAllActivities ? "Show Less" : "View All"}
                   </Button>
                 </Box>
                 <Box
@@ -784,7 +764,10 @@ const AdminDashboard = () => {
                   }}
                 >
                   {dashboardData.recentActivities.length > 0 ? (
-                    dashboardData.recentActivities.map((activity) => (
+                    (showAllActivities
+                      ? dashboardData.recentActivities
+                      : dashboardData.recentActivities.slice(0, 5)
+                    ).map((activity) => (
                       <Box
                         key={activity.id}
                         sx={{

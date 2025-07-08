@@ -625,7 +625,7 @@ export const updateUser = async (payload) => {
 // ***************** START ADMIN DASHBOARD ***************** //
 
 export const getDashboardStatistics = async () => {
-  const path = `/dashboard/stats`;
+  const path = `/dashboard/statistic`;
   const res = await axiosInstance(DASHBOARD_BASE_URL).get(path);
   return res && res.data ? res.data : null;
 };
