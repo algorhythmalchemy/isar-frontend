@@ -45,7 +45,6 @@ import {
   Add as AddIcon,
   Edit as EditIcon,
   Search as SearchIcon,
-  Refresh as RefreshIcon,
   Person as PersonIcon,
   Business as BusinessIcon,
   Group as GroupIcon,
