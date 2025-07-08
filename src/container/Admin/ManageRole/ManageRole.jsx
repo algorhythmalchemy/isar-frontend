@@ -49,8 +49,6 @@ import {
 
 const RoleManagement = () => {
   const [activeTab, setActiveTab] = useState(0);
-  const { enqueueSnackbar } = useSnackbar();
-
   return (
     <Container maxWidth="xl">
       <Box sx={{ mt: 4, mb: 4 }}>
