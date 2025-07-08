@@ -633,17 +633,16 @@ export const getDashboardStatistics = async () => {
 // ***************** END ADMIN DASHBOARD ***************** //
 export const statusClarification = async (clarificationId, status) => {
   const token = getAuthToken();
-  const path = `clarification/update-status?clarificationId=${clarificationId}&status=${status}`;
+  const path = `clarification/update-clarification-status?clarificationId=${clarificationId}&status=${status}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
   return res && res.data ? res.data : null;
 };
 
-export const statusForAssignedInstitutes = async (id, status) => {
-  // const token = getAuthToken();
-  // const path = `clarification/update-status?clarificationId=${clarificationId}&status=${status}`;
-  // const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
-  // return res && res.data ? res.data : null;
-  return true;
+export const statusForAssignedInstitutes = async (id, status, payload) => {
+  const token = getAuthToken();
+  const path = `clarification/update-institution-status?institutionId=${id}&status=${status}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
 };
 
 export const submitCollegeStep1 = async (id, payload) => {
@@ -667,4 +666,18 @@ export const getInstituteDetailsForID = async (instituteId) => {
   const headerValue = "naac2";
   const res = await axiosInstance(AUTH_URL, token).get(path);
   return res && res.data ? res.data : null;
+};
+
+export const submitCollegeStep2 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `college/update-step-2?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const submitCollegeStep3 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `college/update-step-3?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
 };

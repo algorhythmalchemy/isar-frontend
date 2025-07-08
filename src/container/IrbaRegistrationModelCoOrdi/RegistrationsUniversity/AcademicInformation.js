@@ -16,7 +16,7 @@ import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../TextFieldStyle";
 
-import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxDate, minYear } from "../validationSchemas";
 
 import {
   clarificationStep3University,
@@ -25,7 +25,6 @@ import {
   getAcdamicDegree,
   getCentralMinistry,
   getsraRecognizationFirstDropdown,
-  getsraRecognizationLevels,
   getStateMinistry,
   getUniversityByStateId,
 } from "@/lib/axiosApiServices";
@@ -36,13 +35,12 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import {
-  buildClarificationData,
-  useClarificationMapper,
-} from "@/components/Clarification/clarificationMapper";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleAcademicInfoUni } from "../formikHelpers";
-import { useClarificationMapperForUniAcadanicInfo } from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
+import {
+  buildClarificationDataForAcadamicInfoUni,
+  useClarificationMapperForUniAcadanicInfo,
+} from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
 import { setLoader } from "@/store/uiHelperSlice";
 
 export default function AcademicInformation({
@@ -433,27 +431,6 @@ export default function AcademicInformation({
     setFieldValue("programmes", updated);
   };
 
-  const handleAddProgramme = () => {
-    const updated = [...formik.values.programmes];
-    updated.push({
-      level: "",
-      numberOfProgrammes: "",
-      disciplines: [],
-      degreeOptions: [],
-      SRARecognitionOptions: [],
-    });
-    formik.setFieldValue("programmes", updated);
-  };
-
-  const handleRemoveProgramme = (index) => {
-    const removedLevel = values.programmes[index].level;
-    const updated = [...values.programmes];
-    updated.splice(index, 1);
-    setFieldValue("programmes", updated);
-
-    setSelectedLevels((prev) => prev.filter((val) => val !== removedLevel));
-  };
-
   const getUsedDegrees = (currentProgIndex, currentDiscIndex) => {
     const used = [];
     const disciplines = values.programmes[currentProgIndex]?.disciplines || [];
@@ -465,36 +442,6 @@ export default function AcademicInformation({
     });
 
     return used;
-  };
-
-  const getUsedSRARecognitions = (currentProgIndex, currentDiscIndex) => {
-    const used = [];
-    const disciplines = values.programmes[currentProgIndex]?.disciplines || [];
-
-    disciplines.forEach((disc, dIndex) => {
-      if (dIndex !== currentDiscIndex && disc.sRARecognition) {
-        used.push(disc.sRARecognition);
-      }
-    });
-
-    return used;
-  };
-
-  const handleAddCampus = (setFieldValue, values) => {
-    const newCampus = {
-      nameofcampus: "",
-      uploadUGC: null,
-      country: "",
-      state: "",
-      address: "",
-    };
-    setFieldValue("campuses", [...values.campuses, newCampus]);
-  };
-
-  const handleRemoveCampus = (indexToRemove) => {
-    const updated = [...values.campuses];
-    updated.splice(indexToRemove, 1);
-    setFieldValue("campuses", updated);
   };
 
   const fetchDropdowns = async () => {
@@ -697,15 +644,28 @@ export default function AcademicInformation({
     }
   }, [previewData]);
 
+  // useEffect(() => {
+  //   console.log("clarificationData", clarificationData);
+
+  //   if (clarificationData) {
+  //     const newClarificationData = buildClarificationData(
+  //       clarificationData,
+  //       clarificationFieldPathMap
+  //     );
+  //     formik.setFieldValue(`clarificationData`, newClarificationData);
+  //   }
+  // }, [clarificationData]);
+
   useEffect(() => {
-    if (clarificationData) {
-      const newClarificationData = buildClarificationData(
+    if (clarificationData && formik.values.programmes.length > 0) {
+      const newClarificationData = buildClarificationDataForAcadamicInfoUni(
         clarificationData,
-        clarificationFieldPathMap
+        clarificationFieldPathMap,
+        formik.values
       );
-      formik.setFieldValue(`clarificationData`, newClarificationData);
+      formik.setFieldValue("clarificationData", newClarificationData);
     }
-  }, [clarificationData]);
+  }, [clarificationData, formik.values.programmes]);
 
   // file releted functions
 

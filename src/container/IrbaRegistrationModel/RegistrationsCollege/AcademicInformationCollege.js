@@ -33,6 +33,7 @@ import {
   getsraRecognizationLevels,
   getStatusOfAllitation,
   getUniversityByStateId,
+  submitCollegeStep3,
   universityFetchAll,
 } from "@/lib/axiosApiServices";
 // import { useFormik } from "formik";
@@ -46,10 +47,13 @@ import { handleAcademicInfo } from "../formikHelpers";
 export default function AcademicInformationCollege({
   previewData,
   clarificationId,
+  requireToUpadte,
 }) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
   const { authenticated, userInfo } = useAuth();
+
+  const userRegId = userInfo?.family_name;
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
@@ -64,6 +68,23 @@ export default function AcademicInformationCollege({
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
   const dispatch = useDispatch();
+  const [isSection, setisSection] = useState({});
+
+  const [isAffiliatingUniversities, setIsAffiliatingUniversities] = useState(
+    []
+  );
+  const [isTotalProgramsByLevel, setIsTotalProgramsByLevel] = useState([]);
+
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setisSection(requireToUpadte?.ugcRecognitionDetails);
+      setIsAffiliatingUniversities(requireToUpadte?.affiliatingUniversities);
+      setIsTotalProgramsByLevel(
+        requireToUpadte?.academicProgramDetails?.totalProgramsByLevel
+      );
+    }
+  }, [requireToUpadte]);
+
   const LevelOptionsMap = {
     degree: degreeOption,
     SRARecognition: sraLevelOption,
@@ -150,9 +171,139 @@ export default function AcademicInformationCollege({
     validateOnChange: true,
     validationSchema: fallbackSchema,
     onSubmit: (values) => {
-      console.log(values);
+      // console.log(values);
     },
   });
+
+  const saveAcademicInformationData = async () => {
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+
+      const academicInformationForCollege = {
+        sraCompliance: {
+          isOffersRecognizedPrograms: formik.values.isSRA === "yes",
+          recognizedPrograms:
+            formik.values.isSRA === "yes"
+              ? formik.values.sraRecognitions.map((item) => ({
+                  selectedSra: item.sraRecognition,
+                  recognitionDocument: {
+                    fileId: item.isSRAFileId || "", // uploaded file token
+                    purpose: "recognizedProgram-recognitionDocument",
+                  },
+                }))
+              : [],
+        },
+        collegeAffiliationDetails: {
+          collegeType: formik.values.typeOfCollege,
+          universityAffiliationDocument: {
+            fileId: formik.values?.typeOfCollegeFileId || "",
+            purpose: "universityAffiliationDocument",
+          },
+          collegeDiscipline: formik.values.specTypeOfCollege,
+        },
+        affiliatingUniversities: formik.values.affiliations.map((item) => ({
+          state: item.state,
+          universityName: item.university,
+          affiliationLetterDocument: {
+            fileId: item?.fileId || "",
+            purpose: "affiliationLetterDocument",
+          },
+        })),
+        ugcRecognitionDetails: {
+          section2f: {
+            recognitionStatus: getStatusLabel(formik.values.section2f),
+            recognitionDocument: {
+              fileId: formik.values?.section2fFileFileId || "",
+              purpose: ["no", "notapplicable"].includes(
+                formik.values?.section2f?.toLowerCase?.()
+              )
+                ? ""
+                : "affiliationLetterDocument",
+            },
+            dateOfRecognition: ["no", "notapplicable"].includes(
+              formik.values?.section2f?.toLowerCase?.()
+            )
+              ? ""
+              : dayjs(formik.values.section2fDate).format("DD-MM-YYYY"),
+          },
+          section12b: {
+            recognitionStatus: getStatusLabel(formik.values.section12B),
+            recognitionDocument: {
+              fileId: formik.values?.section12BFileFileId || "",
+              purpose: ["no", "notapplicable"].includes(
+                formik.values?.section12B?.toLowerCase?.()
+              )
+                ? ""
+                : "affiliationLetterDocument",
+            },
+            dateOfRecognition: ["no", "notapplicable"].includes(
+              formik.values?.section12B?.toLowerCase?.()
+            )
+              ? ""
+              : dayjs(formik.values.section12BDate).format("DD-MM-YYYY"),
+          },
+        },
+        academicProgramDetails: {
+          totalProgramsByLevel:
+            formik.values.programmes.length > 0
+              ? formik.values.programmes.every(
+                  (prog) => prog.level && prog.numberOfProgrammes
+                )
+                ? formik.values.programmes.map((prog) => ({
+                    level: prog.level,
+                    numberOfPrograms: prog.numberOfProgrammes,
+                  }))
+                : []
+              : [],
+          programDisciplinesByLevel: formik.values.programmes.reduce(
+            (acc, prog) => {
+              if (prog.level) {
+                acc[prog.level] = prog.disciplines.map((disc) => ({
+                  degreeName: disc.degree || "",
+                  specializationName: disc.specialization || "",
+                  departmentName: disc.department || "",
+                  universityAffiliated: disc.universityAffiliated || "",
+                  sraRecognitionStatus: disc.sRARecognition || "",
+                  affiliationStatus: disc.statusOfAffilation || "",
+                }));
+              }
+              return acc;
+            },
+            {}
+          ),
+        },
+      };
+      const saveDataStep1 = await submitCollegeStep3(
+        userRegId,
+        academicInformationForCollege
+      );
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
     formik;
   const requireSpan = () => {
@@ -169,10 +320,12 @@ export default function AcademicInformationCollege({
       label: "Section 2(f) of the UGC Act",
       name: "section2f",
       showFileAndDate: true,
+      label: "section2f",
     },
     {
       label: "Section 12B of the UGC Act",
       name: "section12B",
+      label: "section12b",
       showFileAndDate: true,
     },
   ];
@@ -319,7 +472,6 @@ export default function AcademicInformationCollege({
             setLevelOption(newlvlData);
           }
           if (collegeBydiscRes && collegeBydiscRes?.data?.length > 0) {
-            console.log("collegeBydiscRes", collegeBydiscRes);
             const newCollegeBydiscRes = collegeBydiscRes?.data?.map(
               (ele, idx) => {
                 return {
@@ -383,7 +535,6 @@ export default function AcademicInformationCollege({
     getUniversityByStateId(stateId)
       .then((res) => {
         if (res && res?.data?.length > 0) {
-          console.log("res univeristy name", res);
           const newData = res?.data?.map((ele) => {
             return {
               ...ele,
@@ -395,7 +546,7 @@ export default function AcademicInformationCollege({
         }
       })
       .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
+        // console.log(":Errror fetchAllStates", err);
       })
       .finally(() => {});
   };
@@ -470,7 +621,6 @@ export default function AcademicInformationCollege({
   const getSateOptions = () => {
     fetchAllStates()
       .then((res) => {
-        console.log("res", res);
         if (res?.data && res?.data?.length > 0) {
           const newData = res?.data?.map((ele) => {
             return {
@@ -483,7 +633,7 @@ export default function AcademicInformationCollege({
         }
       })
       .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
+        // console.log(":Errror fetchAllStates", err);
       })
       .finally(() => {});
   };
@@ -535,7 +685,7 @@ export default function AcademicInformationCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
+      // console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -957,9 +1107,12 @@ export default function AcademicInformationCollege({
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                       <Typography variant="h6">University Name</Typography>
                       <SelectDropdown
+                        disabled={
+                          !isAffiliatingUniversities[index]?.universityName
+                            ?.isClarificationRequired
+                        }
                         fullWidth
                         label="Select"
-                        disabled={clarificationId}
                         name={`affiliations[${index}].university`}
                         value={item.university}
                         onChange={handleChange}
@@ -975,6 +1128,13 @@ export default function AcademicInformationCollege({
                         options={values.affiliations[index].universityOption}
                         sx={styeleTextDropdwon}
                       />
+
+                      <Typography color="error">
+                        {
+                          isAffiliatingUniversities[index]?.universityName
+                            ?.clarificationMessage
+                        }
+                      </Typography>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -1107,6 +1267,10 @@ export default function AcademicInformationCollege({
                   >
                     {["yes", "no", "notapplicable"].map((option) => (
                       <FormControlLabel
+                        disabled={
+                          !isSection[section?.label]?.recognitionDocument
+                            ?.isClarificationRequired
+                        }
                         key={option}
                         value={option}
                         control={<Radio sx={{ color: "grey" }} />}
@@ -1130,9 +1294,12 @@ export default function AcademicInformationCollege({
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
                       <MuiFileUploadComponent
+                        disabled={
+                          !isSection[section?.label]?.recognitionDocument
+                            ?.isClarificationRequired
+                        }
                         name={`${section.name}File`}
                         value={values?.[`${section.name}File`]}
-                        disabled={clarificationId}
                         onClear={() => {
                           handleFileClear(`${section.name}File`);
                         }}
@@ -1166,9 +1333,12 @@ export default function AcademicInformationCollege({
                     {/* Date Picker */}
                     <Box>
                       <TextField
+                        disabled={
+                          !isSection[section?.label]?.recognitionDocument
+                            ?.isClarificationRequired
+                        }
                         autoComplete="off"
                         required
-                        disabled={clarificationId}
                         label="Select date (DD-MM-YYYY)"
                         name={dateKey}
                         type="date"
@@ -1193,6 +1363,12 @@ export default function AcademicInformationCollege({
                     </Box>
                   </>
                 )}
+                <Typography color="error">
+                  {
+                    isSection[section?.label]?.recognitionDocument
+                      ?.clarificationMessage
+                  }
+                </Typography>
               </Grid>
             );
           })}
@@ -1300,6 +1476,16 @@ export default function AcademicInformationCollege({
                           }
                           sx={textField}
                         />
+                      </Grid>
+
+                      <Grid>
+                        <Typography color="error">
+                          {
+                            isTotalProgramsByLevel[pIndex]?.level?.[
+                              "clarificationMessage"
+                            ]
+                          }
+                        </Typography>
                       </Grid>
 
                       <Grid size={2}>
@@ -1703,6 +1889,27 @@ export default function AcademicInformationCollege({
                   </Box>
                 ))}
             </Box>
+          </Grid>
+        </Grid>
+
+        <Grid
+          container
+          justifyContent="center"
+          sx={{ mt: 2 }}
+          size={{ xs: 12 }}
+        >
+          <Grid item>
+            <Button
+              disabled={clarificationId}
+              variant="contained"
+              color="warning"
+              onClick={() => {
+                // console.log(basicEligibility);
+                saveAcademicInformation();
+              }}
+            >
+              Update
+            </Button>
           </Grid>
         </Grid>
       </Container>

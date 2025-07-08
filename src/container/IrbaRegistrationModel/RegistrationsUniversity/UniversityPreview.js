@@ -818,7 +818,7 @@ const UniversityPreview = ({
 
           <Grid
             container
-            justifyContent="center"
+            justifyContent="right"
             sx={{ mt: 2 }}
             size={{ xs: 12 }}
           >
@@ -826,14 +826,14 @@ const UniversityPreview = ({
               <Button
                 disabled={clarificationId === undefined ? true : false}
                 variant="contained"
-                color="warning"
+                color="success"
                 onClick={() => {
                   if (clarificationId !== undefined) {
                     statusClarificationUpdate();
                   }
                 }}
               >
-                Update
+                Save
               </Button>
             </Grid>
           </Grid>

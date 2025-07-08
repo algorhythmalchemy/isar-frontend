@@ -136,6 +136,13 @@ const CollegePreview = ({ onEdit, error }) => {
     number: clarificationVer,
   } = useSelector((state) => state.irbaClarification.clarificationData);
 
+  const isViewOnlyStatus = [
+    STATUS_CLARIFICATIONS?.CLOSED,
+    STATUS_CLARIFICATIONS?.REQUIRED,
+    STATUS_CLARIFICATIONS?.SUBMITTED,
+    STATUS_CLARIFICATIONS?.REVIEW,
+  ];
+
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
       dispatch(setLoader(true));
@@ -235,6 +242,7 @@ const CollegePreview = ({ onEdit, error }) => {
     }
   };
   // --- RENDER FUNCTIONS UPDATED TO USE `previewData` WITH CORRECT PATHS ---
+  console.log("previewData112", previewData);
 
   const renderBasicEligibility = () => (
     <>
@@ -268,8 +276,7 @@ const CollegePreview = ({ onEdit, error }) => {
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
-              ?.latestGraduationYear,
-          "date"
+              ?.latestGraduationYear
         )}
       />
       <DataRow
@@ -277,8 +284,7 @@ const CollegePreview = ({ onEdit, error }) => {
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
-              ?.secondLatestGraduationYear,
-          "date"
+              ?.secondLatestGraduationYear
         )}
       />
     </>
@@ -884,8 +890,36 @@ const CollegePreview = ({ onEdit, error }) => {
 
           setBasicEligibilityData(res?.data?.basicEligibility);
           setDeclarationData(res?.data?.declarationAndPayment);
-          setAcadamicDetailsData(res?.data?.academicInformation);
           setGeneralDetailsData(res?.data?.generalInformation);
+          const newData =
+            res?.data?.academicInformation?.academicProgramDetails || null;
+          console.log("New Data", newData);
+
+          if (
+            newData &&
+            newData.totalProgramsByLevel &&
+            newData.programDisciplinesByLevel
+          ) {
+            const data = { ...newData };
+            const filterNewData = [];
+            data.totalProgramsByLevel.forEach((element) => {
+              const levelId = element?.level?.levelId;
+              if (levelId) {
+                filterNewData.push({
+                  ...element,
+                  discipline: data.programDisciplinesByLevel[levelId] || [],
+                });
+              }
+            });
+            setAcadamicDetailsData({
+              ...res?.data?.academicInformation,
+              ...filterNewData,
+            });
+            console.log("{ ...newData, ...filterNewData }", {
+              ...res?.data?.academicInformation,
+              ...filterNewData,
+            });
+          }
         }
       })
       .catch((err) => {
@@ -909,18 +943,9 @@ const CollegePreview = ({ onEdit, error }) => {
 
   const handleClarify = (row) => {
     if (!row?.id) return;
-
     const { id: clarificationId, status } = row;
-
     handlePreClarificationAll(clarificationId);
-
-    const isViewOnlyStatus = [
-      STATUS_CLARIFICATIONS?.CLOSED,
-      STATUS_CLARIFICATIONS?.REQUIRED,
-      STATUS_CLARIFICATIONS?.SUBMITTED,
-    ];
     const viewOnly = isViewOnlyStatus.includes(status);
-
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
@@ -928,15 +953,8 @@ const CollegePreview = ({ onEdit, error }) => {
 
   const handleView = (row) => {
     if (!row?.id) return;
-
     const { id: clarificationId, status } = row;
     handlePreClarificationAll(clarificationId);
-
-    const isViewOnlyStatus = [
-      STATUS_CLARIFICATIONS?.CLOSED,
-      STATUS_CLARIFICATIONS?.REQUIRED,
-      STATUS_CLARIFICATIONS?.SUBMITTED,
-    ];
     const viewOnly = isViewOnlyStatus.includes(status);
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
@@ -945,35 +963,60 @@ const CollegePreview = ({ onEdit, error }) => {
 
   const handleReopen = (row) => {
     if (!row?.id) return;
-
     const { id: clarificationId, status } = row;
-
     handlePreClarificationAll(clarificationId);
-
-    const isViewOnlyStatus = [
-      STATUS_CLARIFICATIONS?.CLOSED,
-      STATUS_CLARIFICATIONS?.REQUIRED,
-      STATUS_CLARIFICATIONS?.SUBMITTED,
-    ];
     const viewOnly = isViewOnlyStatus.includes(status);
-
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
   };
 
+  const handleReview = (row) => {
+    if (!row?.id) return;
+    const { id: clarificationId, status } = row;
+    dispatch(setLoader(true));
+    statusClarification(clarificationId, STATUS_CLARIFICATIONS?.REVIEW)
+      .then((res) => {
+        if (res) {
+          notify({
+            message: ` ${res?.message}`,
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+          getInitData();
+          // handlePreClarificationAll(clarificationId);
+          const viewOnly = isViewOnlyStatus.includes(status);
+          dispatch(
+            setClarificationData({ clarificationId, viewOnly, status, ...row })
+          );
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+      });
+  };
+
   const handleOnSubmitted = (row) => {
     if (!row?.id) return;
-
     const { id: clarificationId, status } = row;
-
     handlePreClarificationAll(clarificationId);
-
-    const isViewOnlyStatus = [
-      STATUS_CLARIFICATIONS?.CLOSED,
-      STATUS_CLARIFICATIONS?.REQUIRED,
-      STATUS_CLARIFICATIONS?.SUBMITTED,
-    ];
     const viewOnly = isViewOnlyStatus.includes(status);
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
@@ -1112,6 +1155,7 @@ const CollegePreview = ({ onEdit, error }) => {
           onReopen={handleReopen}
           getInitData={getInitData}
           onSubmitted={handleOnSubmitted}
+          onReview={handleReview}
         />
       ) : (
         <Box display={"flex"} justifyContent={"flex-end"}>
@@ -1168,7 +1212,7 @@ const CollegePreview = ({ onEdit, error }) => {
       ))}
       {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
-          {status === "clarification_submitted" ? (
+          {status === STATUS_CLARIFICATIONS?.REVIEW ? (
             <Button
               variant="contained"
               color="warning"

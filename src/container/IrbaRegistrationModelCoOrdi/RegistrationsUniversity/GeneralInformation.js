@@ -30,31 +30,28 @@ import {
   getUniversityManagementTypes,
 } from "@/lib/axiosApiServices";
 
-// icon
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
-import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
+import {
+  fallbackSchema,
+  maxDate,
+  maxYear,
+  minYear,
+} from "../validationSchemas";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import {
-  buildClarificationData,
-  useClarificationMapper,
-} from "@/components/Clarification/clarificationMapper";
+
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import {
-  handleGeneralInfo,
-  handleGeneralInfoUni,
-  setBasicDetails,
-} from "../formikHelpers";
+import { handleGeneralInfoUni, setBasicDetails } from "../formikHelpers";
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
-import { useClarificationMapperForUniGeneralInfo } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
+import {
+  buildClarificationData,
+  useClarificationMapperForUniGeneralInfo,
+} from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
 import { setLoader } from "@/store/uiHelperSlice";
+import dayjs from "dayjs";
 
 export default function GeneralInformation({
   previewData,
@@ -338,25 +335,6 @@ export default function GeneralInformation({
     }
   };
 
-  const handleAdd = () => {
-    const updated = [
-      ...formik.values?.previouslyAccreditedYes,
-      {
-        cycle: "",
-        grade: "",
-        cgpa: "",
-        declarationDate: null,
-      },
-    ];
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
-  const handleRemove = (index) => {
-    const updated = [...formik.values?.previouslyAccreditedYes];
-    updated.splice(index, 1);
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
   useEffect(() => {
     if (
       values?.previouslyAccredited === "yes" &&
@@ -480,10 +458,6 @@ export default function GeneralInformation({
     values?.femaleStudents,
     values?.transgenderStudents,
   ]);
-
-  const isPreviouslyAccreditedToggle =
-    instituteDetails?.basicDetails?.isPreviouslyAccredited;
-  const isUpload = useSelector((state) => state.unibasic.isUpload);
 
   const getSateOptions = () => {
     fetchAllStates()
@@ -676,6 +650,7 @@ export default function GeneralInformation({
         clarificationData,
         clarificationFieldPathMap
       );
+
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);
@@ -2130,7 +2105,11 @@ export default function GeneralInformation({
                           <DatePicker
                             label="Date of Declaration"
                             name={`previouslyAccreditedYes[${index}].declarationDate`}
-                            value={item.declarationDate}
+                            value={
+                              item.declarationDate
+                                ? dayjs(item.declarationDate)
+                                : null
+                            }
                             onChange={(value) => {
                               const field = `previouslyAccreditedYes[${index}].declarationDate`;
                               setFieldValue(field, value);
@@ -2149,14 +2128,14 @@ export default function GeneralInformation({
                                         index
                                       ].declarationDate
                                     : " ",
-                                error: Boolean(
-                                  formik.touched.previouslyAccreditedYes?.[
-                                    index
-                                  ]?.declarationDate &&
-                                    formik.errors.previouslyAccreditedYes?.[
-                                      index
-                                    ]?.declarationDate
-                                ),
+                                // error: Boolean(
+                                //   formik.touched.previouslyAccreditedYes?.[
+                                //     index
+                                //   ]?.declarationDate &&
+                                //     formik.errors.previouslyAccreditedYes?.[
+                                //       index
+                                //     ]?.declarationDate
+                                // ),
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,

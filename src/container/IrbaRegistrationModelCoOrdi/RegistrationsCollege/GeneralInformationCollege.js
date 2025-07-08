@@ -24,28 +24,14 @@ import {
   fetchDistrictByStateId,
   getCollegeByGender,
   getCollegeByManagement,
-  getinstitutedetails,
-  getSpecialStatus,
-  getUniversityDropdown,
-  getUniversityGenderType,
-  getUniversityManagementTypes,
-  getUniversityProgramTypes,
 } from "@/lib/axiosApiServices";
 
-// icon
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
 import { useDispatch, useSelector } from "react-redux";
-import { maxYear } from "./validationSchemas";
 import { useFormik } from "formik";
 import {
   setIsAishe,
   setIsMinirity,
 } from "@/store/universityBasicEligibilitySlice";
-import { setInstituteDetails } from "@/store/instituteSlice";
-import { fallbackSchema } from "./validationSchemas";
-import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import {
@@ -56,13 +42,14 @@ import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
+import dayjs from "dayjs";
+import { fallbackSchema } from "../validationSchemas";
 
 export default function GeneralInformationCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
 }) {
-  const { authenticated, userInfo } = useAuth();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
@@ -74,12 +61,6 @@ export default function GeneralInformationCollege({
   const isAishe = useSelector((state) => state.unibasic.isAishe);
   const isMinirity = useSelector((state) => state.unibasic.isMinirity);
   const [payload, setPayload] = useState(null);
-
-  // 1️⃣ Define all dropdown states
-  const [UniversityActoptions, setUniversityActOptions] = useState([]);
-  const [specialStatus, setSpecialStatus] = useState([]);
-  const [UniversityManagementoptions, setUniversityManagementoptions] =
-    useState([]);
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
   const [collegeByManagement, setCollegeByManagement] = useState([]);
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
@@ -325,33 +306,6 @@ export default function GeneralInformationCollege({
     0
   );
 
-  const getinstitutedData = async () => {
-    try {
-      const response = await getinstitutedetails(userInfo.username);
-      if (response) {
-        dispatch(setInstituteDetails(response));
-        if (response?.completedSteps === 0 || response?.completedSteps < 4) {
-          setActiveStep(response?.completedSteps);
-        }
-        formik.setFieldValue("aisheId", response?.basicDetails?.mhrdAisheId);
-        formik.setFieldValue(
-          "instiRegisteredMobile",
-          response?.basicDetails?.mobileNo
-        );
-        formik.setFieldValue(
-          "instiRegisteredEmail",
-          response?.basicDetails?.institutionEmailId
-        );
-        formik.setFieldValue(
-          "collegeName",
-          response?.basicDetails?.nameOfInstitute
-        );
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   const getDistrictOptions = (stateId) => {
     fetchDistrictByStateId(stateId)
       .then((res) => {
@@ -394,11 +348,8 @@ export default function GeneralInformationCollege({
   };
 
   useEffect(() => {
-    if (authenticated) {
-      getinstitutedData();
-    }
     getSateOptions();
-  }, [authenticated]);
+  }, []);
 
   const handleChangeState = (e) => {
     const { name, value } = e.target;
@@ -1943,7 +1894,11 @@ export default function GeneralInformationCollege({
                             disabled={clarificationId}
                             label="Date of Declaration"
                             name="declarationDate"
-                            value={item.declarationDate}
+                            value={
+                              item.declarationDate
+                                ? dayjs(item.declarationDate)
+                                : null
+                            }
                             onChange={(value) => {
                               const field = `previouslyAccreditedYes[${index}].declarationDate`;
                               setFieldValue(field, value);
@@ -1956,7 +1911,7 @@ export default function GeneralInformationCollege({
                                   errors.previouslyAccreditedYes?.[index]
                                     ?.declarationDate || " "
                                 }`,
-                                error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
+                                // error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,

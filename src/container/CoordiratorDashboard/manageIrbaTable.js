@@ -27,6 +27,8 @@ import {
   clearIrbainstitutionData,
   setIrbainstitutionData,
 } from "@/store/irbaClarificationSlice";
+import { STATUS_INSTITUTE } from "@/components/Clarification/clarificationConstants";
+import InstitutionActionButtons from "./InstitutionActionButtons";
 
 const ManageIrbaTable = () => {
   const { userInfo } = useAuth();
@@ -38,37 +40,89 @@ const ManageIrbaTable = () => {
 
   const handleView = (institution) => {
     console.log("institution", institution);
-    switch (institution?.instituteType) {
-      case "College":
-        dispatch(setIrbainstitutionData(institution));
-        router.push(routes?.COORDINATOR_CLARIFICATION_COLLEGE);
+    const payload = {
+      rejectionMessage: "",
+    };
 
-        break;
-      case "University":
-        dispatch(setIrbainstitutionData(institution));
-        router.push(routes?.COORDINATOR_CLARIFICATION_UNIVERSITY);
+    function routingCheck() {
+      switch (institution?.instituteType) {
+        case "College":
+          dispatch(setIrbainstitutionData(institution));
+          router.push(routes?.COORDINATOR_CLARIFICATION_COLLEGE);
 
-        break;
-      default:
-        notify({ message: "Warning: Check your inputs.", variant: "warning" });
-        break;
+          break;
+        case "University":
+          dispatch(setIrbainstitutionData(institution));
+          router.push(routes?.COORDINATOR_CLARIFICATION_UNIVERSITY);
+
+          break;
+        default:
+          notify({
+            message: "Warning: Check your inputs.",
+            variant: "warning",
+          });
+          break;
+      }
+    }
+
+    if (institution?.status === STATUS_INSTITUTE?.ASSIGNED) {
+      statusForAssignedInstitutes(
+        institution?.instituteId,
+        STATUS_INSTITUTE?.REVIEW,
+        payload
+      )
+        .then((res) => {
+          if (res) {
+            routingCheck();
+            notify({
+              message: `${res?.message}`,
+              variant: "success",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+            initFetch();
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    } else {
+      routingCheck();
     }
   };
 
-  const handleAction = (data, type) => {
-    console.log("💵 this is the type", type);
-    dispatch(setLoader(true));
+  const handleAction = (data, type, message) => {
+    // dispatch(setLoader(true));
+    const payload = {
+      rejectionMessage: message || "",
+    };
+    console.log("handleAction", data, "type", type, "payload", payload);
 
-    statusForAssignedInstitutes(data?.instituteId, type)
+    return;
+  };
+
+  const initFetch = () => {
+    getAssignedInstitutes(userInfo?.subId)
       .then((res) => {
-        notify({
-          message: `Success ${type} for ${data?.name}`,
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
+        if (res) {
+          setInstitutesData(res);
+        }
       })
       .catch((err) => {
         notify({
@@ -79,7 +133,7 @@ const ManageIrbaTable = () => {
           }`,
           variant: "error",
           anchorOrigin: {
-            vertical: "top",
+            vertical: "bottom",
             horizontal: "center",
           },
         });
@@ -94,29 +148,7 @@ const ManageIrbaTable = () => {
       dispatch(setLoader(true));
       dispatch(clearClarificationData());
       dispatch(clearIrbainstitutionData());
-      getAssignedInstitutes(userInfo?.subId)
-        .then((res) => {
-          if (res) {
-            setInstitutesData(res);
-          }
-        })
-        .catch((err) => {
-          notify({
-            message: ` ${
-              err?.response?.data?.message ||
-              err?.message ||
-              "An unexpected server error occurred."
-            }`,
-            variant: "error",
-            anchorOrigin: {
-              vertical: "bottom",
-              horizontal: "center",
-            },
-          });
-        })
-        .finally(() => {
-          dispatch(setLoader(false));
-        });
+      initFetch();
     }
   }, [userInfo]);
 
@@ -157,40 +189,36 @@ const ManageIrbaTable = () => {
                   <Grid container spacing={1}>
                     <Grid size={12}>
                       <Button
-                        variant="outlined"
+                        variant={
+                          institution.status !== STATUS_INSTITUTE?.ASSIGNED
+                            ? "contained"
+                            : "outlined"
+                        }
                         size="small"
-                        color="info"
-                        fullWidth
+                        color={
+                          institution.status === STATUS_INSTITUTE?.ASSIGNED
+                            ? "info"
+                            : institution.status ===
+                              STATUS_INSTITUTE?.INPROGRESS
+                            ? "warning"
+                            : "success"
+                        }
                         onClick={() => {
                           handleView(institution);
                         }}
                       >
-                        Review
+                        {institution.status === STATUS_INSTITUTE?.ASSIGNED
+                          ? "Review"
+                          : institution.status === STATUS_INSTITUTE?.INPROGRESS
+                          ? "Check"
+                          : "View"}
                       </Button>
                     </Grid>
-                    <Grid size={"auto"}>
-                      <Button
-                        variant="contained"
-                        size="small"
-                        color="success"
-                        onClick={() => {
-                          handleAction(institution, "Accept");
-                        }}
-                      >
-                        Accept
-                      </Button>
-                    </Grid>
-                    <Grid size="auto">
-                      <Button
-                        variant="contained"
-                        size="small"
-                        color="error"
-                        onClick={() => {
-                          handleAction(institution, "Reject");
-                        }}
-                      >
-                        Reject
-                      </Button>
+                    <Grid size={12}>
+                      <InstitutionActionButtons
+                        institution={institution}
+                        handleAction={handleAction}
+                      />
                     </Grid>
                   </Grid>
                 </TableCell>

@@ -16,7 +16,7 @@ import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../TextFieldStyle";
 
-import { fallbackSchema, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxYear, minYear } from "../validationSchemas";
 
 import {
   clarificationStep3College,
@@ -24,9 +24,7 @@ import {
   getacadamicProgrammeLevel,
   getAcdamicDegree,
   getCollegeByDisciplines,
-  getinstitutedetails,
   getsraRecognizationFirstDropdown,
-  getsraRecognizationLevels,
   getStatusOfAllitation,
   getUniversityByStateId,
   universityFetchAll,
@@ -34,13 +32,14 @@ import {
 
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch, useSelector } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import { useClarificationMapperForAcadamicClg } from "@/components/Clarification/clarificationMapperForAcadamicCollege";
-import { buildClarificationData } from "@/components/Clarification/clarificationMapper";
+import {
+  buildClarificationData,
+  useClarificationMapperForAcadamicClg,
+} from "@/components/Clarification/clarificationMapperForAcadamicCollege";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -49,7 +48,6 @@ export default function AcademicInformationCollege({
   clarificationData,
   handlePreClarificationAll,
 }) {
-  const { authenticated, userInfo } = useAuth();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
@@ -578,15 +576,25 @@ export default function AcademicInformationCollege({
     }
   }, [previewData]);
 
+  // useEffect(() => {
+  //   if (clarificationData) {
+  //     const newClarificationData = buildClarificationData(
+  //       clarificationData,
+  //       clarificationFieldPathMap
+  //     );
+  //     formik.setFieldValue(`clarificationData`, newClarificationData);
+  //   }
+  // }, [clarificationData]);
+
   useEffect(() => {
     if (clarificationData) {
       const newClarificationData = buildClarificationData(
         clarificationData,
-        clarificationFieldPathMap
+        formik.values.programmes
       );
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
-  }, [clarificationData]);
+  }, [clarificationData, formik.values.programmes]);
 
   // file releted functions
 

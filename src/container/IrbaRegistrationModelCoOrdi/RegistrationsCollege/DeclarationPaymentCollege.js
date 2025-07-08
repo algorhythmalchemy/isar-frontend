@@ -9,7 +9,6 @@ import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import { textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
-import { fallbackSchema } from "./validationSchemas";
 import { clarificationStep4 } from "@/lib/axiosApiServices";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
@@ -21,6 +20,7 @@ import Button from "@mui/material/Button";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
+import { fallbackSchema } from "../validationSchemas";
 
 export default function DeclarationPaymentCollege({
   previewData,
