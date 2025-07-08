@@ -42,8 +42,8 @@ import {
   buttonStyle,
   styeleTextDropdwon,
   textField,
-} from "../IrbaRegistrationModelCoOrdi/TextFieldStyle";
-import HelpTooltip from "../IrbaRegistrationModelCoOrdi/HelpToolTip";
+} from "../../styles/TextFieldStyle";
+import HelpTooltip from "../Clarification/HelpToolTip";
 import UniversityNotice from "./UniversityNotice";
 import { useDispatch } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
@@ -53,7 +53,7 @@ import FormLabel from "@mui/material/FormLabel";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
-import EligibiltyCriteriaDialog from "@/container/IrbaRegistrationModelCoOrdi/EligibiltyCriteriaDialog";
+import EligibiltyCriteriaDialog from "@/container/Clarification/EligibiltyCriteriaDialog";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";

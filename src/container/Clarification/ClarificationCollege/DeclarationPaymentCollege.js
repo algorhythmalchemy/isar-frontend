@@ -7,12 +7,11 @@ import Grid from "@mui/material/Grid";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import { textField } from "../TextFieldStyle";
+import { textField } from "../../../styles/TextFieldStyle";
 import { useFormik } from "formik";
-import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import { clarificationStep4 } from "@/lib/axiosApiServices";
+import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import { fallbackSchema } from "../validationSchemas";
 import {
   buildClarificationData,
   useClarificationMapper,
@@ -21,23 +20,24 @@ import Button from "@mui/material/Button";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
+import { fallbackSchema } from "../validationSchemas";
 
-export default function DeclarationPayment({
+export default function DeclarationPaymentCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
 }) {
   const theme = useTheme();
-  const [payload, setPayload] = useState(null);
   const dispatch = useDispatch();
   const { notify } = useNotifier();
+  const [payload, setPayload] = useState(null);
+  const requiredFields = ["affidavitUgcOthr", "gstNumber"];
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-  const requiredFields = ["affidavitUgcOthr", "gstNumber"];
   const formik = useFormik({
     initialValues: {
-      affidavitUgcOthr: null,
+      affidavitUgcOthr: "",
       affidavitUgcOthrFileSize: 2,
       affidavitUgcOthrFileType: ".pdf",
       affidavitUgcOthrFileId: null,
@@ -61,15 +61,6 @@ export default function DeclarationPayment({
     setFieldValue,
     setFieldTouched,
   } = formik;
-  const requireSpan = () => {
-    return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
-  };
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
-  );
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -158,6 +149,16 @@ export default function DeclarationPayment({
     }
   };
 
+  const requireSpan = () => {
+    return <span style={{ color: `${theme.palette?.error.main}` }}>*</span>;
+  };
+  let total = requiredFields.length;
+  let answered = requiredFields.reduce(
+    (count, field) =>
+      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
+    0
+  );
+
   // file releted functions
 
   const handleFileSelect = (file, error, fieldName) => {
@@ -185,6 +186,7 @@ export default function DeclarationPayment({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
+      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -194,10 +196,12 @@ export default function DeclarationPayment({
     return;
   };
 
-  const handleUpload = async (file, fieldName) => {
+  const handleUpload = async (file, fieldName, instituteDetails) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
+    // formData.append('userId', instituteDetails.id);
+    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -208,7 +212,6 @@ export default function DeclarationPayment({
       const res = existingMediaId
         ? await UpdateNewFile(UpdatedFormData) // update existing file
         : await UploadFile(formData);
-      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -219,14 +222,17 @@ export default function DeclarationPayment({
       }
     } catch (error) {
       console.error("Upload error:", error);
+
+      showSnackbar(
+        error?.response?.data?.message ||
+          (error?.response?.status === 401
+            ? "Unauthorized. Please log in again."
+            : error?.message || "File upload failed."),
+        "error"
+      );
+
       return {
         success: false,
-        error:
-          error?.response?.status === 500
-            ? "Server error (500). Please try again later."
-            : error.message === "Network Error"
-            ? "Network error. Check your internet connection."
-            : "Something went wrong while uploading.",
       };
     }
   };
@@ -267,22 +273,23 @@ export default function DeclarationPayment({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              4.1 Upload a filled and signed Affidavit as per the template
-              provided {requireSpan()}{" "}
+              4.1 Upload filled and signed Affidavit as per the template
+              provided
+              {requireSpan()}{" "}
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Box
-              display={"flex"}
-              alignItems="center"
-              justifyContent={"flex-start"}
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="affidavitUgcOthr"
+              fieldLabel="Affidavit"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
             >
-              <ClarifiableField
-                viewOnly={viewOnly}
-                fieldName="affidavitUgcOthr"
-                fieldLabel="Affidavit"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
+              <Box
+                display={"flex"}
+                alignItems="center"
+                justifyContent={"flex-start"}
               >
                 <MuiFileUploadComponent
                   name={"affidavitUgcOthr"}
@@ -291,12 +298,9 @@ export default function DeclarationPayment({
                     handleFileClear(`affidavitUgcOthr`);
                   }}
                   acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                  onFileSelect={(file, error) => {
-                    handleFileSelect(file, error, "affidavitUgcOthr");
-                    if (file != null) {
-                      dispatch(setUploadFileTitle(true));
-                    }
-                  }}
+                  onFileSelect={(file, error) =>
+                    handleFileSelect(file, error, "affidavitUgcOthr")
+                  }
                   onUpload={async (file) => {
                     const response = await handleUpload(
                       file,
@@ -304,7 +308,6 @@ export default function DeclarationPayment({
                     );
                     if (response?.success) {
                       handleUploadSuccess(response, "affidavitUgcOthr");
-                      dispatch(setUploadFileTitle(false));
                       return response;
                     }
                   }}
@@ -317,8 +320,8 @@ export default function DeclarationPayment({
                   formik={formik}
                   disabled={clarificationId}
                 />
-              </ClarifiableField>
-            </Box>
+              </Box>
+            </ClarifiableField>
           </Grid>
 
           <Grid size={12}>
@@ -332,7 +335,6 @@ export default function DeclarationPayment({
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
-              {" "}
               <TextField
                 autoComplete="off"
                 fullWidth

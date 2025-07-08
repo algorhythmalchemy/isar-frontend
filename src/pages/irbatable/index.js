@@ -1,5 +1,6 @@
 "use client";
-import ManageIrbaTable from "@/container/CoordiratorDashboard/manageIrbaTable";
+
+import ManageIrbaTable from "@/container/Clarification/manageIrbaTable";
 import { Box } from "@mui/material";
 import React from "react";
 
