@@ -31,6 +31,9 @@ import {
   setClarificationData,
 } from "@/store/irbaClarificationSlice";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import Tooltip from "@mui/material/Tooltip";
+import Badge from "@mui/material/Badge";
+import Chip from "@mui/material/Chip";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -605,15 +608,66 @@ const ClarificationCollege = ({ onEdit, error }) => {
 
   const renderAcademicDetails = () => (
     <>
-      <DataRow
-        label="Offers programs recognized by SRA?"
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformationForClg?.sraCompliance
-              ?.isOffersRecognizedPrograms,
-          "boolean"
-        )}
-      />
+      <>
+        <DataRow
+          label="Offers programs recognized by SRA?"
+          value={formatDisplayValue(
+            previewData &&
+              previewData?.academicInformationForClg?.sraCompliance
+                ?.isOffersRecognizedPrograms,
+            "boolean"
+          )}
+        />
+        {previewData?.academicInformationForClg?.sraCompliance
+          ?.isOffersRecognizedPrograms &&
+          previewData?.academicInformationForClg?.sraCompliance
+            ?.recognizedPrograms?.length > 0 && (
+            <Box
+              sx={{
+                mt: 2, // Margin-top to create space from the row above
+                mb: 2, // Margin-bottom to create space for the row below
+                p: 2,
+                border: "1px solid #ccc",
+                borderRadius: 2,
+                bgcolor: "#f9f9f9",
+              }}
+            >
+              <Typography variant="h6" gutterBottom>
+                SRA Recognitions
+              </Typography>
+              {previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
+                (recognition, index) => (
+                  <Box
+                    key={index}
+                    sx={{
+                      mb: 2,
+                      p: 2,
+                      border: "1px solid #ddd",
+                      borderRadius: 1,
+                      backgroundColor: "white",
+                      "&:last-child": { mb: 0 },
+                    }}
+                  >
+                    <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+                      Recognition {index + 1}
+                    </Typography>
+                    <DataRow
+                      label="SRA Recognition Body"
+                      value={recognition.selectedSra?.sraName || "N/A"}
+                    />
+                    <DataRow
+                      label="SRA Recognition Document"
+                      value={formatDisplayValue(
+                        recognition.recognitionDocument?.fileId,
+                        "file"
+                      )}
+                    />
+                  </Box>
+                )
+              )}
+            </Box>
+          )}
+      </>
       <DataRow
         label="Type of College"
         value={
@@ -622,6 +676,14 @@ const ClarificationCollege = ({ onEdit, error }) => {
               ?.collegeType) ||
           "N/A"
         }
+      />
+      <DataRow
+        label="University Affiliation Document"
+        value={formatDisplayValue(
+          previewData?.academicInformationForClg?.collegeAffiliationDetails
+            ?.universityAffiliationDocumentId?.fileId,
+          "file"
+        )}
       />
       <DataRow
         label="College Discipline"
@@ -688,6 +750,60 @@ const ClarificationCollege = ({ onEdit, error }) => {
       />
     </>
   );
+
+  const renderAffiliatingUniversities = () => {
+    const universities =
+      previewData?.academicInformationForClg?.affiliatingUniversities;
+
+    if (!universities || universities.length === 0) {
+      return null; // Don't render anything if the array is missing or empty
+    }
+
+    return (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          Affiliating Universities
+        </Typography>
+        {universities.map((uni, index) => (
+          <Box
+            key={index}
+            sx={{
+              mb: 2,
+              p: 2,
+              border: "1px solid #ddd",
+              borderRadius: 1,
+              backgroundColor: "white",
+              "&:last-child": { mb: 0 },
+            }}
+          >
+            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+              Affiliation {index + 1}
+            </Typography>
+            <DataRow label="State" value={uni.state?.stateName || "N/A"} />
+            <DataRow
+              label="University Name"
+              value={uni.universityName?.universityName || "N/A"}
+            />
+            <DataRow
+              label="Affiliation Letter"
+              value={formatDisplayValue(
+                uni.affiliationLetterDocument?.fileId,
+                "file"
+              )}
+            />
+          </Box>
+        ))}
+      </Box>
+    );
+  };
 
   const renderProgrammes = () => {
     const levels =
@@ -809,57 +925,57 @@ const ClarificationCollege = ({ onEdit, error }) => {
     );
   };
 
-  const renderSraRecognitions = () =>
-    previewData &&
-    previewData?.academicInformationForClg?.sraCompliance
-      ?.isOffersRecognizedPrograms &&
-    previewData &&
-    previewData?.academicInformationForClg?.sraCompliance?.recognizedPrograms
-      ?.length > 0 && (
-      <Box
-        sx={{
-          mt: 3,
-          p: 2,
-          border: "1px solid #ccc",
-          borderRadius: 2,
-          bgcolor: "#f9f9f9",
-        }}
-      >
-        <Typography variant="h6" gutterBottom>
-          SRA Recognitions
-        </Typography>
-        {previewData &&
-          previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
-            (recognition, index) => (
-              <Box
-                key={index}
-                sx={{
-                  mb: 2,
-                  p: 2,
-                  border: "1px solid #ddd",
-                  borderRadius: 1,
-                  backgroundColor: "white",
-                }}
-              >
-                <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Recognition {index + 1}
-                </Typography>
-                <DataRow
-                  label="SRA Recognition Body"
-                  value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
-                />
-                <DataRow
-                  label="SRA Recognition Document"
-                  value={formatDisplayValue(
-                    recognition.recognitionDocument?.fileId,
-                    "file"
-                  )}
-                />
-              </Box>
-            )
-          )}
-      </Box>
-    );
+  // const renderSraRecognitions = () =>
+  //   previewData &&
+  //   previewData?.academicInformationForClg?.sraCompliance
+  //     ?.isOffersRecognizedPrograms &&
+  //   previewData &&
+  //   previewData?.academicInformationForClg?.sraCompliance?.recognizedPrograms
+  //     ?.length > 0 && (
+  //     <Box
+  //       sx={{
+  //         mt: 3,
+  //         p: 2,
+  //         border: "1px solid #ccc",
+  //         borderRadius: 2,
+  //         bgcolor: "#f9f9f9",
+  //       }}
+  //     >
+  //       <Typography variant="h6" gutterBottom>
+  //         SRA Recognitions
+  //       </Typography>
+  //       {previewData &&
+  //         previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
+  //           (recognition, index) => (
+  //             <Box
+  //               key={index}
+  //               sx={{
+  //                 mb: 2,
+  //                 p: 2,
+  //                 border: "1px solid #ddd",
+  //                 borderRadius: 1,
+  //                 backgroundColor: "white",
+  //               }}
+  //             >
+  //               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+  //                 Recognition {index + 1}
+  //               </Typography>
+  //               <DataRow
+  //                 label="SRA Recognition Body"
+  //                 value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
+  //               />
+  //               <DataRow
+  //                 label="SRA Recognition Document"
+  //                 value={formatDisplayValue(
+  //                   recognition.recognitionDocument?.fileId,
+  //                   "file"
+  //                 )}
+  //               />
+  //             </Box>
+  //           )
+  //         )}
+  //     </Box>
+  //   );
 
   const renderDeclarationPayment = () => (
     <>
@@ -1186,9 +1302,25 @@ const ClarificationCollege = ({ onEdit, error }) => {
             expandIcon={<ExpandMoreIcon />}
             // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
           >
-            <Box display={"flex"} justifyContent={"space-between"}>
-              <Typography variant="h6">{stepName}</Typography>
-            </Box>
+            <Grid container spacing={2}>
+              <Grid size="auto">
+                <Typography variant="h6">{stepName}</Typography>
+              </Grid>
+              {clarificationVer && (
+                <Grid size="auto">
+                  <Tooltip title={`Clarification Version ${clarificationVer}`}>
+                    <Badge badgeContent={clarificationVer} color="info">
+                      <Chip
+                        label="Clarification"
+                        size="small"
+                        color="warning"
+                        variant="filled"
+                      />
+                    </Badge>
+                  </Tooltip>
+                </Grid>
+              )}
+            </Grid>
           </AccordionSummary>
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
@@ -1204,8 +1336,10 @@ const ClarificationCollege = ({ onEdit, error }) => {
                 <Typography>No content configured for this step.</Typography>
               )}
               {stepName === "General Details" && renderAccreditationHistory()}
-              {stepName === "Academic Details" && renderSraRecognitions()}
+              {/* {stepName === "Academic Details" && renderSraRecognitions()} */}
               {stepName === "Academic Details" && renderProgrammes()}
+              {stepName === "Academic Details" &&
+                renderAffiliatingUniversities()}
             </AccordionDetails>
           )}
         </Accordion>

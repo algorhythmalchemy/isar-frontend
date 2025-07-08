@@ -31,6 +31,9 @@ import {
 } from "@/store/irbaClarificationSlice";
 import ClarificationTable from "../ClarificationTable";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import Badge from "@mui/material/Badge";
+import Tooltip from "@mui/material/Tooltip";
+import Chip from "@mui/material/Chip";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -460,10 +463,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     );
   }
 
-  // const handleEditClick = (event, stepIndex) => {
-  //   onEdit(stepIndex);
-  // };
-
   const generalInfoStepName = useGeneralDetailsLabel
     ? "General Details"
     : "General Information";
@@ -546,6 +545,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     );
   };
 
+  // *** CHANGE 1: Moved renderAccreditationHistory() call inside here ***
   const renderGeneralInformation = () => {
     const generalInfo = previewData?.generalInformation;
     const basicDetails = previewData?.basicDetails;
@@ -664,6 +664,36 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           }
         />
         <DataRow
+          label="Special Status"
+          value={
+            generalInfo?.classification?.specialStatus?.statusName || "N/A"
+          }
+        />
+        <DataRow
+          label="Nature by Management"
+          value={
+            generalInfo?.classification?.natureByManagement?.managementName ||
+            "N/A"
+          }
+        />
+        <DataRow
+          label="Gender Classification"
+          value={
+            generalInfo?.classification?.genderClassification?.genderName ||
+            "N/A"
+          }
+        />
+        <DataRow
+          label="Type"
+          value={generalInfo?.classification?.type || "N/A"}
+        />
+        <DataRow
+          label="Discipline"
+          value={
+            generalInfo?.classification?.discipline?.disciplineName || "N/A"
+          }
+        />
+        <DataRow
           label="Is it a Minority Institution?"
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityInstitution,
@@ -700,6 +730,9 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             "boolean"
           )}
         />
+
+        {/* Render accreditation history section here */}
+        {renderAccreditationHistory()}
       </>
     );
   };
@@ -735,6 +768,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     );
   };
 
+  // *** CHANGE 2: All sub-section render calls are now inside this function ***
   const renderAcademicInformation = () => {
     const academicInfo = previewData?.academicInformation;
     return (
@@ -746,13 +780,21 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             "boolean"
           )}
         />
+
+        {/* Render SRA programs section here */}
+        {renderSraPrograms()}
+
         <DataRow
           label="Has any recognized Off-campus/Regional Centre?"
           value={formatDisplayValue(
-            academicInfo?.recognizedRegionalUnits?.[0]?.isRecognized,
+            academicInfo?.recognizedRegionalUnits?.isRecognized,
             "boolean"
           )}
         />
+
+        {/* Render campuses section here */}
+        {renderCampuses()}
+
         <DataRow
           label="Recognized under Section 2(f) of UGC Act"
           value={formatDisplayValue(
@@ -797,6 +839,27 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         />
         <DataRow
+          label="Recognized under Section 3 of UGC Act"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section3?.recognitionStatus,
+            "selectYesNo"
+          )}
+        />
+        <DataRow
+          label="Section 3 Document"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section3?.recognitionDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Date of Recognition under Section 3"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section3?.dateOfRecognition,
+            "date"
+          )}
+        />
+        <DataRow
           label="Under the purview of a Central/State Ministry?"
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.isUnderJurisdiction,
@@ -813,7 +876,10 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           label="Name of Ministry"
           value={
             academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
-              ?.centralMinistryName || "N/A"
+              ?.stateMinistryName ||
+            academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
+              ?.centralMinistryName ||
+            "N/A"
           }
         />
         <DataRow
@@ -823,16 +889,17 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             "file"
           )}
         />
+
+        {/* Render the full list of offered programmes at the end */}
+        {renderProgrammes()}
       </>
     );
   };
 
   const renderCampuses = () => {
-    // Get the entire regional units info object
     const regionalUnitsInfo =
       previewData?.academicInformation?.recognizedRegionalUnits;
 
-    // Check the top-level flag and if the list exists and has items
     if (
       !regionalUnitsInfo?.isRecognized ||
       !regionalUnitsInfo.recognizedRegionalUnitsList?.length
@@ -840,7 +907,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       return null;
     }
 
-    // Now, we are sure the list exists and we should render it
     const campuses = regionalUnitsInfo.recognizedRegionalUnitsList;
 
     return (
@@ -875,12 +941,62 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
               value={campus.campusName || "N/A"}
             />
             <DataRow label="Country" value={campus.country || "N/A"} />
-            {/* Note: In your sample data, state is missing from the campus object, but this code will handle it if it's there. */}
             <DataRow label="State" value={campus.state?.stateName || "N/A"} />
             <DataRow label="Address" value={campus.address || "N/A"} />
             <DataRow
               label="UGC Approval Document"
               value={formatDisplayValue(campus.approvalDocument, "file")}
+            />
+          </Box>
+        ))}
+      </Box>
+    );
+  };
+
+  const renderSraPrograms = () => {
+    const sraInfo = previewData?.academicInformation?.sraCompliance;
+
+    if (
+      !sraInfo?.isOffersRecognizedPrograms ||
+      !sraInfo.recognizedPrograms?.length
+    ) {
+      return null;
+    }
+
+    return (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          SRA Recognized Programs
+        </Typography>
+        {sraInfo.recognizedPrograms.map((program, index) => (
+          <Box
+            key={index}
+            sx={{
+              mb: 2,
+              p: 2,
+              border: "1px solid #ddd",
+              borderRadius: 1,
+              backgroundColor: "white",
+            }}
+          >
+            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+              SRA Program {index + 1}
+            </Typography>
+            <DataRow
+              label="SRA Name"
+              value={program.selectedSra?.sraName || "N/A"}
+            />
+            <DataRow
+              label="Recognition Document"
+              value={formatDisplayValue(program.recognitionDocument, "file")}
             />
           </Box>
         ))}
@@ -1022,36 +1138,36 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Grid
-              container
-              spacing={2}
-              justifyContent={"space-between"}
-              alignItems={"center"}
-            >
+            <Grid container spacing={2}>
               <Grid size="auto">
                 <Typography variant="h6">{stepName}</Typography>
               </Grid>
               {clarificationVer && (
-                <Grid size="auto">clarificationVer {clarificationVer}</Grid>
+                <Grid size="auto">
+                  <Tooltip title={`Clarification Version ${clarificationVer}`}>
+                    <Badge badgeContent={clarificationVer} color="info">
+                      <Chip
+                        label="Clarification"
+                        size="small"
+                        color="warning"
+                        variant="filled"
+                      />
+                    </Badge>
+                  </Tooltip>
+                </Grid>
               )}
             </Grid>
           </AccordionSummary>
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
           ) : (
+            // *** CHANGE 3: The main JSX is now much cleaner ***
             <AccordionDetails>
-              {/* {editIndex === index ? (
-              renderEditComponent(stepName)
-            ) : (
-              <> */}
               {stepRenderers[stepName] ? (
                 stepRenderers[stepName]()
               ) : (
                 <Typography>No content configured for {stepName}.</Typography>
               )}
-              {stepName === "General Details" && renderAccreditationHistory()}
-              {stepName === "Academic Information" && renderCampuses()}
-              {stepName === "Academic Information" && renderProgrammes()}
             </AccordionDetails>
           )}
         </Accordion>
