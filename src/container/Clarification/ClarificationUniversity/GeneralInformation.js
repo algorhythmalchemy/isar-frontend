@@ -7,7 +7,7 @@ import { useTheme } from "@mui/material/styles";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../HelpToolTip";
-import { styeleTextDropdwon, textField } from "../TextFieldStyle";
+import { styeleTextDropdwon, textField } from "../../../styles/TextFieldStyle";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import SelectDropdown from "@/components/SelectDropdown";
 import InputAdornment from "@mui/material/InputAdornment";

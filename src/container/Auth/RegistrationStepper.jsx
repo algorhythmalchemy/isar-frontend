@@ -11,7 +11,7 @@ import {
 import { alpha } from "@mui/material/styles";
 import routes from "@/utils/routes";
 import { useAuth } from "@/context/AuthContext";
-import { buttonStyle } from "../IrbaRegistrationModelCoOrdi/TextFieldStyle";
+import { buttonStyle } from "../../styles/TextFieldStyle";
 
 const stepsData = [
   {

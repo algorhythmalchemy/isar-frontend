@@ -1,4 +1,4 @@
-import UniversityPreview from "@/container/IrbaRegistrationModelCoOrdi/RegistrationsUniversity/UniversityPreview";
+import UniversityPreview from "@/container/Clarification/ClarificationUniversity/UniversityPreview";
 import Box from "@mui/material/Box";
 import React from "react";
 

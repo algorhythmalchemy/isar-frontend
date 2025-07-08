@@ -14,7 +14,7 @@ import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
-import { styeleTextDropdwon, textField } from "../TextFieldStyle";
+import { styeleTextDropdwon, textField } from "../../../styles/TextFieldStyle";
 
 import { fallbackSchema, maxYear, minYear } from "../validationSchemas";
 
