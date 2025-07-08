@@ -24,27 +24,14 @@ import {
   fetchDistrictByStateId,
   getCollegeByGender,
   getCollegeByManagement,
-  getSpecialStatus,
-  getUniversityDropdown,
-  getUniversityGenderType,
-  getUniversityManagementTypes,
-  getUniversityProgramTypes,
 } from "@/lib/axiosApiServices";
 
-// icon
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
 import { useDispatch, useSelector } from "react-redux";
-import { maxYear } from "./validationSchemas";
 import { useFormik } from "formik";
 import {
   setIsAishe,
   setIsMinirity,
 } from "@/store/universityBasicEligibilitySlice";
-import { setInstituteDetails } from "@/store/instituteSlice";
-import { fallbackSchema } from "./validationSchemas";
-import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import {
@@ -56,13 +43,13 @@ import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
 import dayjs from "dayjs";
+import { fallbackSchema } from "../validationSchemas";
 
 export default function GeneralInformationCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
 }) {
-  const { authenticated, userInfo } = useAuth();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
@@ -74,12 +61,6 @@ export default function GeneralInformationCollege({
   const isAishe = useSelector((state) => state.unibasic.isAishe);
   const isMinirity = useSelector((state) => state.unibasic.isMinirity);
   const [payload, setPayload] = useState(null);
-
-  // 1️⃣ Define all dropdown states
-  const [UniversityActoptions, setUniversityActOptions] = useState([]);
-  const [specialStatus, setSpecialStatus] = useState([]);
-  const [UniversityManagementoptions, setUniversityManagementoptions] =
-    useState([]);
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
   const [collegeByManagement, setCollegeByManagement] = useState([]);
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state

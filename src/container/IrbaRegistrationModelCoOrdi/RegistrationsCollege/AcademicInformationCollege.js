@@ -16,7 +16,7 @@ import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../TextFieldStyle";
 
-import { fallbackSchema, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxYear, minYear } from "../validationSchemas";
 
 import {
   clarificationStep3College,
@@ -24,9 +24,7 @@ import {
   getacadamicProgrammeLevel,
   getAcdamicDegree,
   getCollegeByDisciplines,
-  getinstitutedetails,
   getsraRecognizationFirstDropdown,
-  getsraRecognizationLevels,
   getStatusOfAllitation,
   getUniversityByStateId,
   universityFetchAll,
@@ -34,7 +32,6 @@ import {
 
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch, useSelector } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
@@ -51,7 +48,6 @@ export default function AcademicInformationCollege({
   clarificationData,
   handlePreClarificationAll,
 }) {
-  const { authenticated, userInfo } = useAuth();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );

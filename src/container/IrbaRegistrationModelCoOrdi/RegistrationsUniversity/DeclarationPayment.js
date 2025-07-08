@@ -12,7 +12,7 @@ import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import { clarificationStep4 } from "@/lib/axiosApiServices";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import { fallbackSchema } from "./validationSchemas";
+import { fallbackSchema } from "../validationSchemas";
 import {
   buildClarificationData,
   useClarificationMapper,

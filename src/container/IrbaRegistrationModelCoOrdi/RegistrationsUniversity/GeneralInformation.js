@@ -30,23 +30,19 @@ import {
   getUniversityManagementTypes,
 } from "@/lib/axiosApiServices";
 
-// icon
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
-import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
+import {
+  fallbackSchema,
+  maxDate,
+  maxYear,
+  minYear,
+} from "../validationSchemas";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import {
-  handleGeneralInfo,
-  handleGeneralInfoUni,
-  setBasicDetails,
-} from "../formikHelpers";
+import { handleGeneralInfoUni, setBasicDetails } from "../formikHelpers";
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@mui/material/Button";
@@ -339,25 +335,6 @@ export default function GeneralInformation({
     }
   };
 
-  const handleAdd = () => {
-    const updated = [
-      ...formik.values?.previouslyAccreditedYes,
-      {
-        cycle: "",
-        grade: "",
-        cgpa: "",
-        declarationDate: null,
-      },
-    ];
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
-  const handleRemove = (index) => {
-    const updated = [...formik.values?.previouslyAccreditedYes];
-    updated.splice(index, 1);
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
   useEffect(() => {
     if (
       values?.previouslyAccredited === "yes" &&
@@ -481,10 +458,6 @@ export default function GeneralInformation({
     values?.femaleStudents,
     values?.transgenderStudents,
   ]);
-
-  const isPreviouslyAccreditedToggle =
-    instituteDetails?.basicDetails?.isPreviouslyAccredited;
-  const isUpload = useSelector((state) => state.unibasic.isUpload);
 
   const getSateOptions = () => {
     fetchAllStates()
