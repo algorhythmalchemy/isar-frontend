@@ -114,7 +114,7 @@ const steps = [
   "Declaration & Payment",
 ];
 
-const CollegePreview = ({ onEdit, error }) => {
+const ClarificationCollege = ({ onEdit, error }) => {
   const dispatch = useDispatch();
   const { notify } = useNotifier();
   const [editIndex, setEditIndex] = useState(null);
@@ -1245,4 +1245,4 @@ const CollegePreview = ({ onEdit, error }) => {
   );
 };
 
-export default CollegePreview;
+export default ClarificationCollege;
