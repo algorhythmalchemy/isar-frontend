@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -65,7 +64,6 @@ export default function GeneralInformation({
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-  // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
   const [sateOp, setSateOp] = useState([]);
   const [districtOp, setDistrictOp] = useState([]);
@@ -76,7 +74,7 @@ export default function GeneralInformation({
   const [programTypesforUniversity, setProgramTypesforUniversity] = useState(
     []
   );
-  const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
+  const [dropdownLoading, setDropdownLoading] = useState(false);
   const instituteDetails = useSelector(
     (state) => state.institute.instituteDetails
   );
@@ -134,7 +132,6 @@ export default function GeneralInformation({
     specificType: "classification.discipline",
 
     // 2.12: Minority Status
-    // Note: The clarification is on the uploaded document, not the radio button itself.
     minorityStatusYes: "minorityStatus.minorityCertificateDocument",
 
     // 2.15: Student Enrollment
@@ -144,8 +141,6 @@ export default function GeneralInformation({
     totalStudents: "studentEnrollment.total",
 
     // 2.16: Previous Accreditation
-    // These keys are dynamic. The mapper function should handle the index replacement.
-    // e.g., 'previouslyAccreditedYes[0].cycle' maps to 'previousAccreditation.accreditationRecords[0].cycle'
     "previouslyAccreditedYes[].cycle":
       "previousAccreditation.accreditationRecords[].cycle",
     "previouslyAccreditedYes[].grade":
@@ -154,9 +149,6 @@ export default function GeneralInformation({
       "previousAccreditation.accreditationRecords[].cgpa",
     "previouslyAccreditedYes[].declarationDate":
       "previousAccreditation.accreditationRecords[].declarationDate",
-
-    // The logic in your `useClarificationMapper` and `buildClarificationData` hooks
-    // will use these mappings to correctly structure the payload for the API.
   };
 
   const closeClarificationDialog = () =>
@@ -172,13 +164,6 @@ export default function GeneralInformation({
 
     if (!field || !message?.trim()) return;
 
-    // 1. Update Formik state (optional for UI)
-    // await formik.setFieldValue(`clarificationData.${field}`, {
-    //   isClarificationRequired: true,
-    //   clarificationMessage: message,
-    // });
-
-    // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -366,7 +351,6 @@ export default function GeneralInformation({
     ]);
   };
 
-  // 3️⃣ Call it inside useEffect using then-catch-finally
   useEffect(() => {
     setDropdownLoading(true);
 
@@ -547,9 +531,6 @@ export default function GeneralInformation({
     }
   };
 
-  // useEffect(() => {
-  //   getSateOptions();
-  // }, []);
   useEffect(() => {
     if (authenticated) {
       getinstitutedData();
@@ -605,9 +586,8 @@ export default function GeneralInformation({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
-      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -867,7 +847,6 @@ export default function GeneralInformation({
                 helperText={touched.district && errors.district}
                 options={districtOp}
                 sx={styeleTextDropdwon}
-                // disabled={!values?.state}
               />
             </ClarifiableField>
           </Grid>
@@ -912,12 +891,10 @@ export default function GeneralInformation({
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                // required
                 fullWidth
                 name="pincode"
                 value={values.pincode}
                 onChange={(e) => {
-                  // strip non‑digits & cap at 6
                   const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
                   formik.setFieldValue("pincode", digits);
                 }}
@@ -990,7 +967,6 @@ export default function GeneralInformation({
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                // required
                 fullWidth
                 placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
                 name="website"
@@ -1027,7 +1003,6 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      // required
                       fullWidth
                       name="instiHeadName"
                       value={formik.values?.instiHeadName}
@@ -1060,7 +1035,6 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      // required
                       fullWidth
                       name="instiDesignation"
                       value={formik.values?.instiDesignation}
@@ -1226,7 +1200,6 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       fullWidth
-                      // required
                       name="instiRegisteredEmail"
                       autoComplete="off"
                       value={formik.values?.instiRegisteredEmail}
@@ -1300,7 +1273,6 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      // required
                       fullWidth
                       placeholder="Name of the IQAC Director"
                       name="iqacName"
@@ -1332,7 +1304,6 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      // required
                       fullWidth
                       placeholder="Enter Designation"
                       name="iqacDesignation"
@@ -1366,13 +1337,12 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      // required
                       fullWidth
                       name="iqacMobile"
                       value={formik.values?.iqacMobile}
                       placeholder="Enter your Mobile number"
                       onChange={(e) => {
-                        const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
+                        const onlyNums = e.target.value.replace(/\D/g, "");
                         if (onlyNums.length <= 10) {
                           formik.setFieldValue("iqacMobile", onlyNums);
                         }
@@ -1439,7 +1409,7 @@ export default function GeneralInformation({
                       name="iqacAlternateMobile"
                       value={formik.values?.iqacAlternateMobile}
                       onChange={(e) => {
-                        const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
+                        const onlyNums = e.target.value.replace(/\D/g, "");
                         if (onlyNums.length <= 10) {
                           formik.setFieldValue("iqacAlternateMobile", onlyNums);
                         }
@@ -1502,7 +1472,6 @@ export default function GeneralInformation({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      // required
                       fullWidth
                       placeholder="Enter Email-id"
                       name="iqacEmail"
@@ -1569,7 +1538,6 @@ export default function GeneralInformation({
               <SelectDropdown
                 disabled={clarificationId}
                 fullWidth
-                // required
                 label={"Select"}
                 name={"natureOfUniversityAct"}
                 value={values["natureOfUniversityAct"]}
@@ -1591,12 +1559,12 @@ export default function GeneralInformation({
                       borderRadius: "10px",
                       boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
                       mt: 1,
-                      px: 14, // add horizontal padding
-                      py: 5, // add vertical padding
+                      px: 14,
+                      py: 5,
                     },
                   },
                   MenuListProps: {
-                    disablePadding: true, // remove default list padding
+                    disablePadding: true,
                   },
                 }}
               />
@@ -1917,10 +1885,9 @@ export default function GeneralInformation({
                       }}
                       onKeyDown={(e) => {
                         if (e.key === "-" || e.key === "e" || e.key === "+") {
-                          e.preventDefault(); // block "-", "e", "+"
+                          e.preventDefault();
                         }
                       }}
-                      // inputProps={{ min: 0 }}
                       onBlur={handleBlur}
                       error={touched[name] && Boolean(errors[name])}
                       helperText={touched[name] && errors[name]}
@@ -2022,7 +1989,6 @@ export default function GeneralInformation({
                           <SelectDropdown
                             disabled={clarificationId}
                             fullWidth
-                            // required
                             label="Select Grade"
                             name={`previouslyAccreditedYes[${index}].grade`}
                             value={
@@ -2068,7 +2034,6 @@ export default function GeneralInformation({
                           <TextField
                             disabled={clarificationId}
                             autoComplete="off"
-                            // required
                             placeholder="Enter CGPA"
                             fullWidth
                             name={`previouslyAccreditedYes[${index}].cgpa`}
@@ -2128,14 +2093,7 @@ export default function GeneralInformation({
                                         index
                                       ].declarationDate
                                     : " ",
-                                // error: Boolean(
-                                //   formik.touched.previouslyAccreditedYes?.[
-                                //     index
-                                //   ]?.declarationDate &&
-                                //     formik.errors.previouslyAccreditedYes?.[
-                                //       index
-                                //     ]?.declarationDate
-                                // ),
+
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,

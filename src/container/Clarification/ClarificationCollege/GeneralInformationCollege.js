@@ -99,9 +99,7 @@ export default function GeneralInformationCollege({
 
     instiHeadName: "communicationDetails.headOfInstitution",
     instiDesignation: "communicationDetails.headDesignation",
-    // instiRegisteredMobile: "communicationDetails.latestGraduationYear",
     instiAlternateMobile: "communicationDetails.alternateMobileNumber",
-    // instiRegisteredEmail: "communicationDetails.latestGraduationYear",
     instiAlternateEmail: "communicationDetails.alternateEmailId",
 
     iqacName: "qualityAssuranceDetails.iqacDirectorName",
@@ -115,12 +113,8 @@ export default function GeneralInformationCollege({
     natureOfFunding: "classification.natureByManagement.privateCategory",
     genderSpecific: "classification.genderClassification",
 
-    // natureByManagement: "graduationRecord.latestGraduationYear", //object
-    // genderSpecific: "graduationRecord.secondLatestGraduationYear", //nf
-    // natureOfFunding: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatus: "minorityStatus.minorityCertificateDocument",
     minorityStatusYes: "minorityStatus.minorityCertificateDocument",
-    // minorityStatusYes: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
     minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatusFileUrl: "graduationRecord.latestGraduationYear", //nf
@@ -133,8 +127,6 @@ export default function GeneralInformationCollege({
     transgenderStudents: "studentEnrollment.transgender",
     totalStudents: "studentEnrollment.total",
     previouslyAccredited: "previousAccreditation.isPreviouslyAccredited",
-    // previouslyAccredited: "previousAccreditation.accreditationRecords", //array
-    // previouslyAccreditedYes: "previousAccreditation.accreditationRecords", //array
   };
 
   const closeClarificationDialog = () =>
@@ -150,13 +142,6 @@ export default function GeneralInformationCollege({
 
     if (!field || !message?.trim()) return;
 
-    // // 1. Update Formik state (optional for UI)
-    // await formik.setFieldValue(`clarificationData.${field}`, {
-    //   isClarificationRequired: true,
-    //   clarificationMessage: message,
-    // });
-
-    // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -403,12 +388,10 @@ export default function GeneralInformationCollege({
     }
   }, [formik.values?.previouslyAccredited]);
 
-  // 2️⃣ Separated async function
   const fetchUniversityDropdowns = async () => {
     return Promise.all([getCollegeByGender(), getCollegeByManagement()]);
   };
 
-  // 3️⃣ Call it inside useEffect using then-catch-finally
   useEffect(() => {
     setDropdownLoading(true);
 
@@ -505,8 +488,7 @@ export default function GeneralInformationCollege({
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
+
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -515,7 +497,7 @@ export default function GeneralInformationCollege({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
       if (res?.status === 200 || res?.success) {
         return res;
@@ -558,7 +540,6 @@ export default function GeneralInformationCollege({
 
   useEffect(() => {
     if (clarificationData) {
-      console.log("clarificationData useEffect", clarificationData);
       const newClarificationData = buildClarificationDataForGeneralClg(
         clarificationData,
         clarificationFieldPathMap
@@ -1911,7 +1892,6 @@ export default function GeneralInformationCollege({
                                   errors.previouslyAccreditedYes?.[index]
                                     ?.declarationDate || " "
                                 }`,
-                                // error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,

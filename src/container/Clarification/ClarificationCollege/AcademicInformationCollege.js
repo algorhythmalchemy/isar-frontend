@@ -15,9 +15,12 @@ import Button from "@mui/material/Button";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../../../styles/TextFieldStyle";
-
-import { fallbackSchema, maxYear, minYear } from "../validationSchemas";
-
+import {
+  fallbackSchema,
+  maxDate,
+  maxYear,
+  minYear,
+} from "../validationSchemas";
 import {
   clarificationStep3College,
   fetchAllStates,
@@ -29,7 +32,6 @@ import {
   getUniversityByStateId,
   universityFetchAll,
 } from "@/lib/axiosApiServices";
-
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useFormik } from "formik";
@@ -42,6 +44,8 @@ import {
 } from "@/components/Clarification/clarificationMapperForAcadamicCollege";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import dayjs from "dayjs";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -119,14 +123,12 @@ export default function AcademicInformationCollege({
 
     // --- PROGRAMME DETAILS ---
 
-    // 3.6a Programme Level & Count (One-level dynamic array)
     "programmes.level":
       "academicProgramDetails.totalProgramsByLevel[INDEX_1].level",
     "programmes.numberOfProgrammes":
       "academicProgramDetails.totalProgramsByLevel[INDEX_1].numberOfPrograms",
 
     // 3.6b Programme Disciplines (Two-level dynamic array with dynamic object key)
-    // Maps source key 'programmes.disciplines.degree' to a target path that uses the levelId and a different property name.
     "programmes.disciplines.degree":
       "academicProgramDetails.programDisciplinesByLevel.{{levelId}}.[INDEX_2].degreeName",
     "programmes.disciplines.department":
@@ -153,7 +155,6 @@ export default function AcademicInformationCollege({
 
     if (!field || !message?.trim()) return;
 
-    // Create a snapshot of the clarification data with the new message
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -165,14 +166,11 @@ export default function AcademicInformationCollege({
     // Update formik's state so the UI reflects the change
     await formik.setFieldValue("clarificationData", newClarificationData);
 
-    // CRITICAL: Call the mapper with the updated data AND all form values
-    // The second argument `formik.values` provides the `levelId` needed for the mapping.
     const savePayload = getClarificationPayload(
       newClarificationData,
       formik.values
     );
 
-    console.log("Generated Payload:", JSON.stringify(savePayload, null, 2)); // Add for debugging
     setPayload(savePayload);
 
     closeClarificationDialog();
@@ -180,7 +178,6 @@ export default function AcademicInformationCollege({
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
-    // 4. Submit API
     try {
       const res = await clarificationStep3College(payload, clarificationId);
       handlePreClarificationAll(clarificationId);
@@ -323,13 +320,13 @@ export default function AcademicInformationCollege({
 
     // For level selection - update selectedLevels state
     if (field === "level") {
-      const oldValue = updated[index][field]; // previous level
+      const oldValue = updated[index][field];
       updated[index][field] = value;
 
       // Manage selectedLevels
       setSelectedLevels((prev) => {
-        const filtered = prev.filter((v) => v !== oldValue); // remove old
-        return [...filtered, value]; // add new
+        const filtered = prev.filter((v) => v !== oldValue);
+        return [...filtered, value];
       });
       const filteredSRA = sraFirstOption.filter((opt) =>
         values?.sraRecognitions.some((rec) => rec.sraRecognition === opt.value)
@@ -339,7 +336,6 @@ export default function AcademicInformationCollege({
       try {
         const [degreeRes, sraRes] = await Promise.all([
           getAcdamicDegree(value),
-          // getsraRecognizationLevels(), // 👈 your SRA-recognition API
         ]);
 
         updated[index].degreeOptions =
@@ -356,7 +352,6 @@ export default function AcademicInformationCollege({
       updated[index][field] = value;
     }
 
-    // Retain your original discipline expansion logic
     if (field === "numberOfProgrammes" && /^\d+$/.test(value)) {
       const num = parseInt(value, 10);
       const currentDisciplines = updated[index].disciplines || [];
@@ -379,7 +374,6 @@ export default function AcademicInformationCollege({
 
       updated[index].disciplines = newDisciplines;
     }
-
     formik.setFieldValue("programmes", updated);
   };
 
@@ -576,16 +570,6 @@ export default function AcademicInformationCollege({
     }
   }, [previewData]);
 
-  // useEffect(() => {
-  //   if (clarificationData) {
-  //     const newClarificationData = buildClarificationData(
-  //       clarificationData,
-  //       clarificationFieldPathMap
-  //     );
-  //     formik.setFieldValue(`clarificationData`, newClarificationData);
-  //   }
-  // }, [clarificationData]);
-
   useEffect(() => {
     if (clarificationData) {
       const newClarificationData = buildClarificationData(
@@ -637,8 +621,6 @@ export default function AcademicInformationCollege({
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -647,7 +629,7 @@ export default function AcademicInformationCollege({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
       if (res?.status === 200 || res?.success) {
         return res;
@@ -901,12 +883,12 @@ export default function AcademicInformationCollege({
                                     boxShadow:
                                       "0px 4px 20px rgba(0, 0, 0, 0.1)",
                                     mt: 1,
-                                    px: 14, // add horizontal padding
-                                    py: 5, // add vertical padding
+                                    px: 14,
+                                    py: 5,
                                   },
                                 },
                                 MenuListProps: {
-                                  disablePadding: true, // remove default list padding
+                                  disablePadding: true,
                                 },
                               }}
                             />
@@ -1167,12 +1149,12 @@ export default function AcademicInformationCollege({
                       borderRadius: "10px",
                       boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
                       mt: 1,
-                      px: 14, // add horizontal padding
-                      py: 5, // add vertical padding
+                      px: 14,
+                      py: 5,
                     },
                   },
                   MenuListProps: {
-                    disablePadding: true, // remove default list padding
+                    disablePadding: true,
                   },
                 }}
               />
@@ -1282,32 +1264,34 @@ export default function AcademicInformationCollege({
                         values={values}
                         openClarificationDialog={openClarificationDialog}
                       >
-                        <TextField
+                        <DatePicker
                           disabled={clarificationId}
-                          autoComplete="off"
-                          required
+                          fullWidth
+                          views={["year", "month", "day"]}
                           label="Select date (DD-MM-YYYY)"
                           name={dateKey}
-                          type="date"
-                          value={values?.[dateKey]}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
+                          value={
+                            values?.[dateKey] ? dayjs(values?.[dateKey]) : null
+                          }
+                          onChange={(value) => {
+                            formik.setFieldValue(dateKey, value);
+                          }}
+                          onBlur={() => formik.setFieldTouched(dateKey, true)}
+                          minDate={dayjs(minYear)}
+                          maxDate={dayjs(maxDate)}
                           slotProps={{
-                            inputLabel: {
-                              shrink: true,
-                            },
-                            htmlInput: {
-                              max: maxYear,
-                              min: values?.doeotuDate,
+                            textField: {
+                              required: true,
+                              helperText:
+                                formik.touched?.[dateKey] &&
+                                formik.errors?.[dateKey]
+                                  ? formik.errors?.[dateKey]
+                                  : " ",
+
+                              size: "small",
+                              style: textField,
                             },
                           }}
-                          placeholder="MM-YYYY"
-                          helperText={touched?.[dateKey] && errors?.[dateKey]}
-                          error={
-                            touched?.[dateKey] && Boolean(errors?.[dateKey])
-                          }
-                          sx={textField}
-                          fullWidth
                         />
                       </ClarifiableField>
                     </Box>
@@ -1400,7 +1384,6 @@ export default function AcademicInformationCollege({
                             disabled={clarificationId}
                             autoComplete="off"
                             fullWidth
-                            // label="No. of Programmes"
                             name={`programmes[${pIndex}].numberOfProgrammes`}
                             value={prog.numberOfProgrammes}
                             onChange={(e) =>
@@ -1512,7 +1495,6 @@ export default function AcademicInformationCollege({
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.degree
                                         }
-                                        // options={values.programmes[pIndex].degreeOptions || []}
                                         options={(
                                           values.programmes[pIndex]
                                             .degreeOptions || []
@@ -1777,14 +1759,6 @@ export default function AcademicInformationCollege({
                                             "sRARecognition"
                                           ]
                                         }
-                                        // options={(
-                                        //   values.programmes[pIndex].SRARecognitionOptions || []
-                                        // ).filter(
-                                        //   (sraOpt) =>
-                                        //     !getUsedSRARecognitions(pIndex, dIndex).includes(
-                                        //       sraOpt.value,
-                                        //     ) || sraOpt.value === d.sRARecognition,
-                                        // )}
                                         options={
                                           values.programmes[pIndex]
                                             .SRARecognitionOptions || []

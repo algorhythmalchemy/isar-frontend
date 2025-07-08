@@ -8,9 +8,13 @@ import HelpTooltip from "../HelpToolTip";
 import Container from "@mui/material/Container";
 import { useTheme } from "@mui/material/styles";
 import TextField from "@mui/material/TextField";
-
 import DownloadIcon from "@mui/icons-material/Download";
-import { fallbackSchema, maxYear, minYear } from "../validationSchemas";
+import {
+  fallbackSchema,
+  maxDate,
+  maxYear,
+  minYear,
+} from "../validationSchemas";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import FormControl from "@mui/material/FormControl";
 import RadioGroup from "@mui/material/RadioGroup";
@@ -33,6 +37,7 @@ import {
 import { clarificationStep1 } from "@/lib/axiosApiServices";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 /* Icon ends */
 
@@ -115,7 +120,7 @@ export default function BasicEligibilityCollege({
   const formik = useFormik({
     initialValues: {
       doeotu: null,
-      doeotuFileSize: 2, // size in the MB
+      doeotuFileSize: 2,
       doeotuFileId: null,
       doeotuFileUrl: null,
       doeotuDate: null,
@@ -156,16 +161,16 @@ export default function BasicEligibilityCollege({
   const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
   const minStartYear1 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
-    : dayjs(minYear); // if minYear is already a Day.js object; if not, convert
+    : dayjs(minYear);
 
   const minStartYear2 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
-    : dayjs(minYear); // if minYear is already a Day.js object; if not, convert
+    : dayjs(minYear);
 
   const downloadPDF = () => {
     const link = document.createElement("a");
-    link.href = `https://naacweb-dcstaging.hyderabad.cdac.in/College-Affidavit.doc`; // Replace with your actual PDF URL
-    link.download = "College-Affidavit.doc"; // Rename the downloaded file (optional)
+    link.href = `https://naacweb-dcstaging.hyderabad.cdac.in/College-Affidavit.doc`;
+    link.download = "College-Affidavit.doc";
     link.target = "_blank";
     document.body.appendChild(link);
     link.click();
@@ -181,9 +186,9 @@ export default function BasicEligibilityCollege({
   };
   const handleChangeForNo = (event) => {
     const value = event.target.value;
-    formik.setFieldValue("bostugrad", value); // Update Formik
+    formik.setFieldValue("bostugrad", value);
     if (value === "no") {
-      showMobileConflictPopup(); // Show popup only if 'no' is selected
+      showMobileConflictPopup();
     }
   };
 
@@ -258,7 +263,6 @@ export default function BasicEligibilityCollege({
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -267,7 +271,7 @@ export default function BasicEligibilityCollege({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
       if (res?.status === 200 || res?.success) {
         return res;
@@ -384,29 +388,31 @@ export default function BasicEligibilityCollege({
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
-              <TextField
-                autoComplete="off"
-                required
+              <DatePicker
+                disabled={clarificationId}
+                fullWidth
+                views={["year", "month"]}
                 label="Select date (MM-YYYY)"
                 name="doeotuDate"
-                type="month"
-                value={values?.doeotuDate}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
+                onChange={(value) => {
+                  formik.setFieldValue("doeotuDate", value);
+                }}
+                onBlur={() => formik.setFieldTouched("doeotuDate", true)}
+                minDate={dayjs(minYear)}
+                maxDate={dayjs(maxDate)}
                 slotProps={{
-                  inputLabel: {
-                    shrink: true,
-                  },
-                  htmlInput: {
-                    max: maxYear,
+                  textField: {
+                    required: true,
+                    helperText:
+                      formik.touched.doeotuDate && formik.errors.doeotuDate
+                        ? formik.errors.doeotuDate
+                        : " ",
+
+                    size: "small",
+                    style: textField,
                   },
                 }}
-                placeholder="MM-YYYY"
-                helperText={touched?.doeotuDate && errors?.doeotuDate}
-                error={touched.doeotuDate && Boolean(errors.doeotuDate)}
-                sx={textField}
-                fullWidth
-                disabled={clarificationId}
               />
             </ClarifiableField>
           </Grid>
