@@ -27,6 +27,7 @@ import {
   getUniversityGenderType,
   getUniversityManagementTypes,
   submitCollegeStep2,
+  updateUniversityStep2,
 } from "@/lib/axiosApiServices";
 
 // icon
@@ -38,9 +39,14 @@ import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
-import { handleGeneralInfo, setBasicDetailsUni } from "../formikHelpers";
+import {
+  handleGeneralInfo,
+  setBasicDetailsUni,
+  handleGeneralInfoUni,
+} from "../formikHelpers";
 import Button from "@mui/material/Button";
 import { useAuth } from "@/context/AuthContext";
+import dayjs from "dayjs";
 
 export default function GeneralInformation({
   previewData,
@@ -370,7 +376,7 @@ export default function GeneralInformation({
 
       const generalInformationForCollege = {
         institutionDetails: {
-          name: formik.values.collegeName || "",
+          name: formik.values.universityName || "",
           aisheCertificateDocument: {
             fileId: formik.values?.aisheCertificateFileId || "",
             purpose: "establishmentDocument",
@@ -436,7 +442,7 @@ export default function GeneralInformation({
               : [],
         },
       };
-      const saveDataStep1 = await submitCollegeStep2(
+      const saveDataStep1 = await updateUniversityStep2(
         userRegId,
         generalInformationForCollege
       );
@@ -669,7 +675,7 @@ export default function GeneralInformation({
     }
     if (previewData) {
       if (previewData?.generalInformation)
-        handleGeneralInfo(
+        handleGeneralInfoUni(
           formik,
           previewData.generalInformation,
           getDistrictOptions

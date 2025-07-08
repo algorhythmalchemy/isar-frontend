@@ -32,6 +32,7 @@ import {
   getsraRecognizationLevels,
   getStateMinistry,
   submitCollegeStep3,
+  updateUniversityStep3,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
@@ -355,7 +356,7 @@ export default function AcademicInformation({
           ),
         },
       };
-      const saveDataStep1 = await submitCollegeStep3(
+      const saveDataStep1 = await updateUniversityStep3(
         userRegId,
         academicInformationForUniversity
       );

@@ -681,3 +681,17 @@ export const submitCollegeStep3 = async (id, payload) => {
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
+
+export const updateUniversityStep2 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `university/update-step-2?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const updateUniversityStep3 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `university/update-step-3?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
