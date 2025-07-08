@@ -31,6 +31,7 @@ import {
   getsraRecognizationFirstDropdown,
   getsraRecognizationLevels,
   getStateMinistry,
+  getUniversityByStateId,
   submitCollegeStep3,
   updateUniversityStep3,
 } from "@/lib/axiosApiServices";
@@ -363,7 +364,7 @@ export default function AcademicInformation({
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",

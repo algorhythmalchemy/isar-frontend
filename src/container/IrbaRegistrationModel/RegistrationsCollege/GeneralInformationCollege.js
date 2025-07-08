@@ -50,6 +50,7 @@ import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import dayjs from "dayjs";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -236,12 +237,11 @@ export default function GeneralInformationCollege({
               : {},
         },
         classification: {
-          natureByAct: formik.values?.natureOfUniversityAct || "",
-          specialStatus: formik.values?.specialStatus || "",
-          natureByManagement: formik.values?.natureByManagement || "",
           genderClassification: formik.values?.genderSpecific || "",
-          type: formik.values?.typeOfUniversity || "",
-          discipline: formik.values?.specificType || "",
+          natureByManagement: {
+            ownership: formik.values?.natureByManagement || "",
+            privateCategory: formik.values?.natureOfFunding || "",
+          },
         },
         studentEnrollment: {
           male: formik.values?.maleStudents || 0,
@@ -269,7 +269,7 @@ export default function GeneralInformationCollege({
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",

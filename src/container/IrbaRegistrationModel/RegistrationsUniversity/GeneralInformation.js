@@ -47,6 +47,7 @@ import {
 import Button from "@mui/material/Button";
 import { useAuth } from "@/context/AuthContext";
 import dayjs from "dayjs";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function GeneralInformation({
   previewData,
@@ -448,7 +449,7 @@ export default function GeneralInformation({
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",

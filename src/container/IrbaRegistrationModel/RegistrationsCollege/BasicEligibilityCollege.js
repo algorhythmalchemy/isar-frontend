@@ -91,7 +91,7 @@ export default function BasicEligibilityCollege({
       const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
