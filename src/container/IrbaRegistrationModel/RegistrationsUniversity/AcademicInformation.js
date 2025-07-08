@@ -50,6 +50,7 @@ export default function AcademicInformation({
   console.log(previewData?.academicInformation, requireToUpadte, "previewData");
 
   const [isJurisdictionType, setIsJurisdictionType] = useState({});
+  const [isSraCompliance, setIsSraCompliance] = useState([]);
   const [nameOfTheMinistry, setNameOfTheMinistry] = useState({});
   const [isSection, setisSection] = useState({});
   const { userInfo } = useAuth();
@@ -66,6 +67,9 @@ export default function AcademicInformation({
   const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
+  const [isAcademicProgramDetails, setIsAcademicProgramDetails] = useState({});
+  const [isParentMinistryJurisdiction, setIsParentMinistryJurisdiction] =
+    useState({});
 
   const requiredFields = [
     "isSRA",
@@ -77,6 +81,9 @@ export default function AcademicInformation({
 
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setIsParentMinistryJurisdiction(
+        requireToUpadte?.parentMinistryJurisdiction
+      );
       setIsJurisdictionType(
         requireToUpadte?.parentMinistryJurisdiction?.jurisdictionType
       ),
@@ -86,8 +93,13 @@ export default function AcademicInformation({
       setisSection(requireToUpadte?.ugcRecognitionDetails);
       // setisSection3(requireToUpadte?.ugcRecognitionDetails?.section3);
       // setisSection12b(requireToUpadte?.ugcRecognitionDetails?.section12b);
+
+      setIsSraCompliance(requireToUpadte?.sraCompliance?.recognizedPrograms);
+      setIsAcademicProgramDetails(requireToUpadte?.academicProgramDetails);
     }
   }, [requireToUpadte]);
+
+  console.log(requireToUpadte, "requireToUpadte");
 
   const formik = useFormik({
     initialValues: {
@@ -908,11 +920,13 @@ export default function AcademicInformation({
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
+                  disabled={true}
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
+                  disabled={true}
                 />
               </RadioGroup>
               {touched.isSRA && errors.isSRA && (
@@ -997,6 +1011,16 @@ export default function AcademicInformation({
                               },
                             }}
                           />
+
+                          {isSraCompliance[index]?.selectedSra
+                            ?.isClarificationRequired && (
+                            <Typography color="error" variant="body2" mt={1}>
+                              {
+                                isSraCompliance[index].selectedSra
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                          )}
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
                           <Box
@@ -1055,6 +1079,15 @@ export default function AcademicInformation({
                               }
                               formik={formik}
                             />
+                            {isSraCompliance[index]?.recognitionDocument
+                              ?.isClarificationRequired && (
+                              <Typography color="error" variant="body2" mt={1}>
+                                {
+                                  isSraCompliance[index].recognitionDocument
+                                    ?.clarificationMessage
+                                }
+                              </Typography>
+                            )}
                           </Box>
                         </Grid>
                         {index === values?.sraRecognitions.length - 1 && (
@@ -1668,6 +1701,10 @@ export default function AcademicInformation({
             <>
               <Grid size={{ xs: 12, md: 6 }}>
                 <SelectDropdown
+                  disabled={
+                    !isParentMinistryJurisdiction?.nameOfTheMinistry
+                      ?.isClarificationRequired
+                  }
                   fullWidth
                   label="Select"
                   name="nameofministry"
@@ -1695,6 +1732,12 @@ export default function AcademicInformation({
                   }}
                   placeholder="Name of the Ministry"
                 />
+                <Typography color="error">
+                  {
+                    isParentMinistryJurisdiction?.nameOfTheMinistry
+                      ?.clarificationMessage
+                  }
+                </Typography>
               </Grid>
 
               <Grid size={{ xs: 12, md: 6 }}>
@@ -1705,7 +1748,10 @@ export default function AcademicInformation({
                   mt={1}
                 >
                   <MuiFileUploadComponent
-                    disabled={!isJurisdictionType?.isClarificationRequired}
+                    disabled={
+                      !isParentMinistryJurisdiction?.jurisdictionDocument
+                        ?.isClarificationRequired
+                    }
                     name="isministryFile"
                     value={values?.isministryFile}
                     onClear={() => {
@@ -1740,7 +1786,10 @@ export default function AcademicInformation({
                   />
                 </Box>
                 <Typography color="error">
-                  {isJurisdictionType?.clarificationMessage}
+                  {
+                    isParentMinistryJurisdiction?.jurisdictionDocument
+                      ?.clarificationMessage
+                  }
                 </Typography>
               </Grid>
             </>
@@ -1768,6 +1817,11 @@ export default function AcademicInformation({
                       <Grid size={5}>
                         <Typography variant="subtitle1">Level</Typography>
                         <SelectDropdown
+                          disabled={
+                            !isAcademicProgramDetails?.totalProgramsByLevel?.[
+                              pIndex
+                            ].level?.isClarificationRequired
+                          }
                           autoComplete="off"
                           fullWidth
                           // label="Level"
@@ -1797,6 +1851,17 @@ export default function AcademicInformation({
                           )}
                           sx={styeleTextDropdwon}
                         />
+                        {isAcademicProgramDetails?.totalProgramsByLevel?.[
+                          pIndex
+                        ].level?.isClarificationRequired && (
+                          <Typography color="error" variant="body2" mt={1}>
+                            {
+                              isAcademicProgramDetails?.totalProgramsByLevel?.[
+                                pIndex
+                              ].level?.clarificationMessage
+                            }
+                          </Typography>
+                        )}
                       </Grid>
 
                       <Grid size={5}>
@@ -1804,6 +1869,11 @@ export default function AcademicInformation({
                           No. of Programmes
                         </Typography>
                         <TextField
+                          disabled={
+                            !isAcademicProgramDetails?.totalProgramsByLevel?.[
+                              pIndex
+                            ].numberOfPrograms?.isClarificationRequired
+                          }
                           autoComplete="off"
                           fullWidth
                           // label="No. of Programmes"
@@ -1839,6 +1909,17 @@ export default function AcademicInformation({
                           }
                           sx={textField}
                         />
+                        {isAcademicProgramDetails?.totalProgramsByLevel?.[
+                          pIndex
+                        ].numberOfPrograms?.isClarificationRequired && (
+                          <Typography color="error" variant="body2" mt={1}>
+                            {
+                              isAcademicProgramDetails?.totalProgramsByLevel?.[
+                                pIndex
+                              ].numberOfPrograms?.clarificationMessage
+                            }
+                          </Typography>
+                        )}
                       </Grid>
 
                       <Grid size={2} mt={4}>
@@ -1897,6 +1978,13 @@ export default function AcademicInformation({
                                     Degree
                                   </Typography>
                                   <SelectDropdown
+                                    disabled={
+                                      !isAcademicProgramDetails
+                                        .programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.degreeName
+                                        ?.isClarificationRequired
+                                    }
                                     autoComplete="off"
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
@@ -1941,6 +2029,25 @@ export default function AcademicInformation({
                                     )}
                                     sx={styeleTextDropdwon}
                                   />
+
+                                  {isAcademicProgramDetails
+                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    dIndex
+                                  ]?.degreeName?.isClarificationRequired && (
+                                    <Typography
+                                      color="error"
+                                      variant="body2"
+                                      mt={1}
+                                    >
+                                      {
+                                        isAcademicProgramDetails
+                                          .programDisciplinesByLevel?.[
+                                          prog.level
+                                        ]?.[dIndex]?.degreeName
+                                          ?.clarificationMessage
+                                      }
+                                    </Typography>
+                                  )}
                                 </Grid>
                                 {/* Specialization (Text) */}
                                 <Grid
@@ -1950,6 +2057,13 @@ export default function AcademicInformation({
                                     Specialization
                                   </Typography>
                                   <TextField
+                                    disabled={
+                                      !isAcademicProgramDetails
+                                        .programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.specialization
+                                        ?.isClarificationRequired
+                                    }
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                     value={d.specialization}
@@ -1983,6 +2097,25 @@ export default function AcademicInformation({
                                     }
                                     sx={textField}
                                   />
+                                  {isAcademicProgramDetails
+                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    dIndex
+                                  ]?.specializationName
+                                    ?.isClarificationRequired && (
+                                    <Typography
+                                      color="error"
+                                      variant="body2"
+                                      mt={1}
+                                    >
+                                      {
+                                        isAcademicProgramDetails
+                                          .programDisciplinesByLevel?.[
+                                          prog.level
+                                        ]?.[dIndex]?.specializationName
+                                          ?.clarificationMessage
+                                      }
+                                    </Typography>
+                                  )}
                                 </Grid>
 
                                 {/* Department (Text) */}
@@ -1993,6 +2126,13 @@ export default function AcademicInformation({
                                     Department
                                   </Typography>
                                   <TextField
+                                    disabled={
+                                      !isAcademicProgramDetails
+                                        .programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.departmentName
+                                        ?.isClarificationRequired
+                                    }
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                     value={d.department}
@@ -2023,6 +2163,25 @@ export default function AcademicInformation({
                                     }
                                     sx={textField}
                                   />
+                                  {isAcademicProgramDetails
+                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    dIndex
+                                  ]?.departmentName
+                                    ?.isClarificationRequired && (
+                                    <Typography
+                                      color="error"
+                                      variant="body2"
+                                      mt={1}
+                                    >
+                                      {
+                                        isAcademicProgramDetails
+                                          .programDisciplinesByLevel?.[
+                                          prog.level
+                                        ]?.[dIndex]?.departmentName
+                                          ?.clarificationMessage
+                                      }
+                                    </Typography>
+                                  )}
                                 </Grid>
                                 <Grid
                                   size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
@@ -2031,6 +2190,13 @@ export default function AcademicInformation({
                                     SRA Recognition
                                   </Typography>
                                   <SelectDropdown
+                                    disabled={
+                                      !isAcademicProgramDetails
+                                        .programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.sraRecognitionStatus
+                                        ?.isClarificationRequired
+                                    }
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                     value={d.sRARecognition}
@@ -2076,6 +2242,25 @@ export default function AcademicInformation({
                                     // )}
                                     sx={styeleTextDropdwon}
                                   />
+                                  {isAcademicProgramDetails
+                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    dIndex
+                                  ]?.sraRecognitionStatus
+                                    ?.isClarificationRequired && (
+                                    <Typography
+                                      color="error"
+                                      variant="body2"
+                                      mt={1}
+                                    >
+                                      {
+                                        isAcademicProgramDetails
+                                          .programDisciplinesByLevel?.[
+                                          prog.level
+                                        ]?.[dIndex]?.sraRecognitionStatus
+                                          ?.clarificationMessage
+                                      }
+                                    </Typography>
+                                  )}
                                 </Grid>
                               </Grid>
                             </Box>
