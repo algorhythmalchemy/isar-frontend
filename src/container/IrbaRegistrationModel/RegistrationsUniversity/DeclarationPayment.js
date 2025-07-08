@@ -12,8 +12,13 @@ import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { submitCollegeStep4 } from "@/lib/axiosApiServices";
+import {
+  submitCollegeStep4,
+  UpdateNewFile,
+  UploadFile,
+} from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function DeclarationPayment({
   previewData,
@@ -230,7 +235,12 @@ export default function DeclarationPayment({
                 }}
                 maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                 fullWidth
-                fError={formik.errors.affidavitUgcOthrFileId}
+                fError={
+                  formik.errors.affidavitUgcOthrFileId ||
+                  (formik.values?.affidavitUgcOthr &&
+                    !formik.values?.affidavitUgcOthrFileId &&
+                    `Click the upload icon to upload the PDF.`)
+                }
                 onBlur={formik.handleBlur}
                 title={"Choose a file"}
                 mediaId={values.affidavitUgcOthrFileId || ""}

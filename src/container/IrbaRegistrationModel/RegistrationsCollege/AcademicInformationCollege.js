@@ -35,6 +35,8 @@ import {
   getUniversityByStateId,
   submitCollegeStep3,
   universityFetchAll,
+  UpdateNewFile,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 // import { useFormik } from "formik";
 import { setInstituteDetails } from "@/store/instituteSlice";
@@ -44,6 +46,8 @@ import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import dayjs from "dayjs";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -133,6 +137,8 @@ export default function AcademicInformationCollege({
         {
           state: "",
           university: "",
+          fileId: null,
+          universityOption: [],
           file: null,
         },
       ],
@@ -147,7 +153,7 @@ export default function AcademicInformationCollege({
       section2f: "",
       section2fFile: "",
       section2fFileSize: 2,
-      section2fFileId: null,
+      section2fFileFileId: null,
       section2fFileUrl: null,
       section2fDate: null,
       section2fFileType: ".pdf",
@@ -155,7 +161,7 @@ export default function AcademicInformationCollege({
       section12B: "",
       section12BFile: "",
       section12BFileSize: 2,
-      section12BFileId: null,
+      section12BFileFileId: null,
       section12BFileUrl: null,
       section12BDate: null,
       section12BFileType: ".pdf",
@@ -183,6 +189,19 @@ export default function AcademicInformationCollege({
     },
   });
 
+  const getStatusLabel = (status) => {
+    if (!status) return "";
+    switch (status.toLowerCase()) {
+      case "yes":
+        return "Yes";
+      case "no":
+        return "No";
+      case "notapplicable":
+        return "Not Applicable";
+      default:
+        return "";
+    }
+  };
   const saveAcademicInformationData = async () => {
     try {
       if (userRegId === undefined) {
@@ -289,7 +308,7 @@ export default function AcademicInformationCollege({
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -539,7 +558,7 @@ export default function AcademicInformationCollege({
     setFieldValue("affiliations", updated);
   };
 
-  const getUniversityOptions = (stateId) => {
+  const getUniversityOptions = (stateId, index) => {
     getUniversityByStateId(stateId)
       .then((res) => {
         if (res && res?.data?.length > 0) {
@@ -550,7 +569,11 @@ export default function AcademicInformationCollege({
               value: ele?.universityId,
             };
           });
-          setUniversityOption(newData);
+          // setUniversityOption(newData);
+          formik.setFieldValue(
+            `affiliations[${index}].universityOption`,
+            newData
+          );
         }
       })
       .catch((err) => {
@@ -625,7 +648,64 @@ export default function AcademicInformationCollege({
   //     console.error(error);
   //   }
   // };
+  const handleRadioChange = (event, fieldName, sectionName, dateKey) => {
+    const value = event.target.value;
+    formik.setFieldValue(sectionName, value);
 
+    if (value !== "yes") {
+      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
+      formik.setFieldValue(`${fieldName}`, null);
+      formik.setFieldValue(`${fieldName}File`, null);
+      formik.setFieldValue(`${fieldName}FileId`, null);
+      formik.setFieldValue(`${sectionName}File`, null);
+      formik.setFieldValue(`${sectionName}FileId`, "");
+      formik.setFieldValue(dateKey, null);
+      formik.setFieldTouched(fieldName, false);
+      formik.setFieldError(fieldName, undefined);
+      if (sectionName === "isSRA") {
+        // 3.2 Clear sraRecognitions
+        formik.setFieldValue("sraRecognitions", [
+          {
+            sraRecognition: "",
+            isSRAFile: "",
+            isSRAFileId: null,
+            isSRAFileUrl: null,
+          },
+        ]);
+        //3.6 Clear programmes
+        formik.setFieldValue("programmelevel", null);
+        formik.setFieldValue("programmes", [
+          {
+            level: "",
+            numberOfProgrammes: "",
+            disciplines: [
+              {
+                degree: "",
+                specialization: "",
+                department: "",
+                sRARecognition: "",
+              },
+            ],
+          },
+        ]);
+      }
+
+      if (sectionName === "hasRegionalCentre") {
+        formik.setFieldValue("campuses", [
+          {
+            nameofcampus: "",
+            uploadUGC: null,
+            uploadUGCFileId: null,
+            uploadUGCFileUrl: null,
+            country: "",
+            state: "",
+            address: "",
+            isUploadPending: false,
+          },
+        ]);
+      }
+    }
+  };
   const getSateOptions = () => {
     fetchAllStates()
       .then((res) => {
@@ -876,7 +956,9 @@ export default function AcademicInformationCollege({
                 row
                 name="isSRA"
                 value={values.isSRA}
-                onChange={handleChange}
+                onChange={(e) =>
+                  handleRadioChange(e, "sraRecognition", "isSRA", "")
+                }
               >
                 <FormControlLabel
                   disabled={true}
@@ -1358,7 +1440,14 @@ export default function AcademicInformationCollege({
                     row
                     name={section.name}
                     value={values[section.name]}
-                    onChange={handleChange}
+                    onChange={(e) =>
+                      handleRadioChange(
+                        e,
+                        `${section.name}File`,
+                        section.name,
+                        `${section.name}Date`
+                      )
+                    }
                     sx={{ color: "grey" }}
                   >
                     {["yes", "no", "notapplicable"].map((option) => (

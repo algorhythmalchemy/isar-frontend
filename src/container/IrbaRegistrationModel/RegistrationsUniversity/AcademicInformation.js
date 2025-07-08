@@ -31,8 +31,11 @@ import {
   getsraRecognizationFirstDropdown,
   getsraRecognizationLevels,
   getStateMinistry,
+  getUniversityByStateId,
   submitCollegeStep3,
+  UpdateNewFile,
   updateUniversityStep3,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
@@ -363,7 +366,7 @@ export default function AcademicInformation({
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
