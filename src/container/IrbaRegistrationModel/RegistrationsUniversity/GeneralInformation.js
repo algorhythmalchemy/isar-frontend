@@ -1567,7 +1567,7 @@ export default function GeneralInformation({
               options={specialStatus}
               sx={styeleTextDropdwon}
             />
-            {isClassification?.specialStatus.isClarificationRequired && (
+            {isClassification?.specialStatus?.isClarificationRequired && (
               <Typography color="error" variant="body2" mt={1}>
                 {isClassification?.specialStatus.clarificationMessage}
               </Typography>
