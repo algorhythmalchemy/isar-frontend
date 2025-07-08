@@ -1598,7 +1598,7 @@ export default function GeneralInformation({
               options={UniversityManagementoptions}
               sx={styeleTextDropdwon}
             />
-            {isClassification.natureByManagement.isClarificationRequired && (
+            {isClassification.natureByManagement?.isClarificationRequired && (
               <Typography color="error" variant="body2" mt={1}>
                 {isClassification.natureByManagement?.clarificationMessage}
               </Typography>
