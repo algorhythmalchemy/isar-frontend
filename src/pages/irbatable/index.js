@@ -1,14 +1,14 @@
 "use client";
-import ManageIrbaTable from "@/container/CoordiratorDashboard/manageIrbaTable";
+import Clarification from "@/container/Clarification";
 import { Box } from "@mui/material";
 import React from "react";
 
-const index = () => {
+const IRBAList = () => {
   return (
     <Box>
-      <ManageIrbaTable />
+      <Clarification />
     </Box>
   );
 };
 
-export default index;
+export default IRBAList;

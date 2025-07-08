@@ -114,7 +114,7 @@ const steps = [
   "Declaration & Payment",
 ];
 
-const UniversityPreview = ({ useGeneralDetailsLabel }) => {
+const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const dispatch = useDispatch();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -1091,4 +1091,4 @@ const UniversityPreview = ({ useGeneralDetailsLabel }) => {
   );
 };
 
-export default UniversityPreview;
+export default ClarificationUniversity;
