@@ -1758,7 +1758,7 @@ export default function AcademicInformationCollege({
                                         !isAcademicProgramDetails
                                           .programDisciplinesByLevel?.[
                                           prog.level
-                                        ]?.[dIndex]?.specialization
+                                        ]?.[dIndex]?.specializationName
                                           ?.isClarificationRequired
                                       }
                                       fullWidth
