@@ -30,6 +30,8 @@ import {
   getUniversityManagementTypes,
   getUniversityProgramTypes,
   submitCollegeStep2,
+  UpdateNewFile,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 
 // icon
@@ -87,7 +89,6 @@ export default function GeneralInformationCollege({
   );
   const [isMinorityStatus, setIsMinorityStatus] = useState({});
   const userRegId = userInfo?.family_name;
-  console.log(requireToUpadte, "requireToUpadte ");
 
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
@@ -348,7 +349,7 @@ export default function GeneralInformationCollege({
         }
       })
       .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
+        console.error(":Errror fetchAllStates", err);
       })
       .finally(() => {});
   };
@@ -356,7 +357,6 @@ export default function GeneralInformationCollege({
   const getSateOptions = () => {
     fetchAllStates()
       .then((res) => {
-        console.log("res", res);
         if (res?.data && res?.data?.length > 0) {
           const newData = res?.data?.map((ele) => {
             return {
@@ -369,7 +369,7 @@ export default function GeneralInformationCollege({
         }
       })
       .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
+        console.error(":Errror fetchAllStates", err);
       })
       .finally(() => {});
   };
@@ -521,7 +521,6 @@ export default function GeneralInformationCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -535,8 +534,6 @@ export default function GeneralInformationCollege({
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -2034,7 +2031,6 @@ export default function GeneralInformationCollege({
                 variant="contained"
                 color="warning"
                 onClick={() => {
-                  // console.log(basicEligibility);
                   saveGeneralInformationDataCollege();
                 }}
               >

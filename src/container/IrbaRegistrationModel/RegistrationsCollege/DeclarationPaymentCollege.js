@@ -31,7 +31,7 @@ export default function DeclarationPaymentCollege({
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
-
+  console.log("userInfo", userInfo);
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
       setFileUplodItems(requireToUpadte?.affidavitDocument);

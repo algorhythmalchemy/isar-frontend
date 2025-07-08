@@ -33,7 +33,9 @@ import {
   getStateMinistry,
   getUniversityByStateId,
   submitCollegeStep3,
+  UpdateNewFile,
   updateUniversityStep3,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";

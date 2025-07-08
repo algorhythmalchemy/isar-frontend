@@ -35,6 +35,8 @@ import {
   getUniversityByStateId,
   submitCollegeStep3,
   universityFetchAll,
+  UpdateNewFile,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 // import { useFormik } from "formik";
 import { setInstituteDetails } from "@/store/instituteSlice";

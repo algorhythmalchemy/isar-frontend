@@ -27,7 +27,9 @@ import {
   getUniversityGenderType,
   getUniversityManagementTypes,
   submitCollegeStep2,
+  UpdateNewFile,
   updateUniversityStep2,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 
 // icon
