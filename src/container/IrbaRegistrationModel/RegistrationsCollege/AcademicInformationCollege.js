@@ -43,6 +43,7 @@ import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 import { useFormik } from "formik";
 import { handleAcademicInfo } from "../formikHelpers";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -69,7 +70,7 @@ export default function AcademicInformationCollege({
   const [selectedSrs, setSelectedSrs] = useState([]);
   const dispatch = useDispatch();
   const [isSection, setisSection] = useState({});
-
+  const { notify } = useNotifier();
   const [isAffiliatingUniversities, setIsAffiliatingUniversities] = useState(
     []
   );
@@ -2143,7 +2144,7 @@ export default function AcademicInformationCollege({
               color="warning"
               onClick={() => {
                 // console.log(basicEligibility);
-                saveAcademicInformation();
+                saveAcademicInformationData();
               }}
             >
               Update

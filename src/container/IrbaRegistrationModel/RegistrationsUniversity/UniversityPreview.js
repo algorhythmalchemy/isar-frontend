@@ -28,6 +28,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import { useRouter } from "next/router";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -122,7 +123,7 @@ const UniversityPreview = ({
   const router = useRouter();
   const { clarificationId } = router?.query;
   const [requireFieldData, setRequireFieldData] = useState({});
-
+  const { notify } = useNotifier();
   const statusClarificationUpdate = async () => {
     try {
       const data = statusClarification(

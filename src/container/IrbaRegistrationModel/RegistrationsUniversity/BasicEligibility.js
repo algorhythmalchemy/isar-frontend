@@ -414,9 +414,16 @@ export default function BasicEligibilityCollege({
                 }}
                 maxFileSizeMB={values.doeotuFileSize}
                 fullWidth
+                // fError={
+                //   errors?.doeotuFileId ||
+                //   (isUpload && `Click the upload icon to upload the PDF.`)
+                // }
                 fError={
+                  (formik.values?.doeotu &&
+                    !formik.values?.doeotuFileId &&
+                    `Click the upload icon to upload the PDF.`) ||
                   errors?.doeotuFileId ||
-                  (isUpload && `Click the upload icon to upload the PDF.`)
+                  errors?.doeotu
                 }
                 onBlur={handleBlur}
                 title={"Choose a file"}

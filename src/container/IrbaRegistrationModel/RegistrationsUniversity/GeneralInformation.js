@@ -415,13 +415,13 @@ export default function GeneralInformation({
               : {},
         },
         classification: {
+          natureByAct: formik.values?.natureOfUniversityAct || "",
+          specialStatus: formik.values?.specialStatus || "",
+          natureByManagement: formik.values?.natureByManagement || "",
           genderClassification: formik.values?.genderSpecific || "",
-          natureByManagement: {
-            ownership: formik.values?.natureByManagement || "",
-            privateCategory: formik.values?.natureOfFunding || "",
-          },
+          type: formik.values?.typeOfUniversity || "",
+          discipline: formik.values?.specificType || "",
         },
-
         studentEnrollment: {
           male: formik.values?.maleStudents || 0,
           female: formik.values?.femaleStudents || 0,

@@ -29,6 +29,7 @@ import {
   getUniversityGenderType,
   getUniversityManagementTypes,
   getUniversityProgramTypes,
+  submitCollegeStep2,
 } from "@/lib/axiosApiServices";
 
 // icon
@@ -45,8 +46,10 @@ import {
 import { setInstituteDetails } from "@/store/instituteSlice";
 import { fallbackSchema } from "./validationSchemas";
 import { useAuth } from "@/context/AuthContext";
-import { handleGeneralInfo } from "../formikHelpers";
+import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import Button from "@mui/material/Button";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import dayjs from "dayjs";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -60,7 +63,7 @@ export default function GeneralInformationCollege({
   const dispatch = useDispatch();
   const isAishe = useSelector((state) => state.unibasic.isAishe);
   const isMinirity = useSelector((state) => state.unibasic.isMinirity);
-
+  const { notify } = useNotifier();
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);
   const [specialStatus, setSpecialStatus] = useState([]);
@@ -82,7 +85,7 @@ export default function GeneralInformationCollege({
     {}
   );
   const [isMinorityStatus, setIsMinorityStatus] = useState({});
-
+  const userRegId = userInfo?.family_name;
   console.log(requireToUpadte, "requireToUpadte ");
 
   useEffect(() => {
@@ -185,6 +188,109 @@ export default function GeneralInformationCollege({
     setFieldValue,
     setFieldTouched,
   } = formik;
+
+  const saveGeneralInformationDataCollege = async () => {
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+
+      const generalInformationForCollege = {
+        institutionDetails: {
+          name: formik.values.collegeName || "",
+          aisheCertificateDocument: {
+            fileId: formik.values?.aisheCertificateFileId || "",
+            purpose: "establishmentDocument",
+          },
+          addressLine1: formik.values.addressLine1 || "",
+          addressLine2: formik.values.addressLine2 || "",
+          townOrCity: formik.values.city || "",
+          district: formik.values.district || "",
+          state: formik.values.state || "",
+          pincode: formik.values.pincode || "",
+          locationType: formik.values.location || "",
+          websiteUrl: formik.values.website || "",
+        },
+        communicationDetails: {
+          headOfInstitution: formik.values?.instiHeadName || "",
+          headDesignation: formik.values?.instiDesignation || "",
+          alternateMobileNumber: formik.values?.instiAlternateMobile || "",
+          alternateEmailId: formik.values?.instiAlternateEmail || "",
+        },
+        qualityAssuranceDetails: {
+          iqacDirectorName: formik.values?.iqacName || "",
+          directorDesignation: formik.values?.iqacDesignation || "",
+          primaryMobileNumber: formik.values?.iqacMobile || "",
+          alternateMobileNumber: formik.values?.iqacAlternateMobile || "",
+          officialEmailId: formik.values?.iqacEmail || "",
+          alternateEmailId: formik.values?.iqacAlternateEmail || "",
+        },
+        minorityStatus: {
+          isMinorityInstitution: formik.values?.minorityStatus === "yes",
+          minorityCertificateDocument:
+            formik.values?.minorityStatus === "yes"
+              ? {
+                  fileId: formik.values?.minorityStatusYesFileId,
+                  purpose: "minorityCertificateDocument",
+                }
+              : {},
+        },
+        classification: {
+          natureByAct: formik.values?.natureOfUniversityAct || "",
+          specialStatus: formik.values?.specialStatus || "",
+          natureByManagement: formik.values?.natureByManagement || "",
+          genderClassification: formik.values?.genderSpecific || "",
+          type: formik.values?.typeOfUniversity || "",
+          discipline: formik.values?.specificType || "",
+        },
+        studentEnrollment: {
+          male: formik.values?.maleStudents || 0,
+          female: formik.values?.femaleStudents || 0,
+          transgender: formik.values?.transgenderStudents || 0,
+          total: formik.values?.totalStudents || 0,
+        },
+        previousAccreditation: {
+          isAccreditedBefore: formik.values?.previouslyAccredited === "yes",
+          accreditationRecords:
+            formik.values?.previouslyAccredited === "yes"
+              ? formik.values?.previouslyAccreditedYes.map((item) => ({
+                  cycle: item.cycle || "",
+                  grade: item.grade || "",
+                  cgpa: parseFloat(item.cgpa).toFixed(2) || "",
+                  declarationDate:
+                    dayjs(item.declarationDate).format("DD-MM-YYYY") || "",
+                }))
+              : [],
+        },
+      };
+      const saveDataStep1 = await submitCollegeStep2(
+        userRegId,
+        generalInformationForCollege
+      );
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
@@ -474,6 +580,10 @@ export default function GeneralInformationCollege({
   };
 
   useEffect(() => {
+    if (previewData) {
+      if (previewData?.basicDetails)
+        setBasicDetails(formik, previewData.basicDetails);
+    }
     if (previewData?.generalInformationForClg) {
       handlePreData();
     }
@@ -1925,7 +2035,7 @@ export default function GeneralInformationCollege({
                 color="warning"
                 onClick={() => {
                   // console.log(basicEligibility);
-                  saveAcademicInformation();
+                  saveGeneralInformationDataCollege();
                 }}
               >
                 Update

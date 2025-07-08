@@ -42,6 +42,7 @@ import dayjs from "dayjs";
 import { useFormik } from "formik";
 import { handleAcademicInfoUni } from "../formikHelpers";
 import { useAuth } from "@/context/AuthContext";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function AcademicInformation({
   previewData,
@@ -1450,7 +1451,7 @@ export default function AcademicInformation({
                     }
                     sx={{ color: "grey" }}
                   >
-                    {["Yes", "No", "Not Applicable"].map((option) => {
+                    {["yes", "no", "notapplicable"].map((option) => {
                       return (
                         <FormControlLabel
                           disabled={
