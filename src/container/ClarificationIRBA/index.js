@@ -4,7 +4,7 @@ import React from "react";
 import ManageIrbaTable from "./manageIrbaTable";
 import Typography from "@mui/material/Typography";
 
-export default function Clarification() {
+export default function ClarificationIRBA() {
   return (
     <Box>
       <Grid container spacing={2}>
