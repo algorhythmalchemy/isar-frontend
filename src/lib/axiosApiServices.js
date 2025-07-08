@@ -277,7 +277,7 @@ export const UpdateNewFile = async (payload) => {
 
 export const deleteUploadeFile = async (mediaId) => {
   const token = getAuthToken();
-  const path = `/delete/${mediaId}`;
+  const path = `media/delete/${mediaId}`;
   const res = await axiosInstance(BASE_URL_MEDIA, token).post(path);
   return res?.data ?? null;
 };
