@@ -11,8 +11,7 @@ export const BASE_URL_FEATURES =
 export const BASE_URL_MEDIA =
   "https://naacweb-dcstaging.hyderabad.cdac.in/api/";
 // live
-export const USER_MANAGEMENT_BASE_URL = "http://10.244.2.76:8081";
-export const DASHBOARD_BASE_URL = "http://10.244.2.191:8008";
+
 export const TINYMCE_SCRIPT_URL =
   "https://naacweb-dcstaging.hyderabad.cdac.in/tinymce/tinymce.min.js";
 
@@ -28,6 +27,9 @@ export const REGESTRATION = BASE_URL + "/public/im/";
 export const AUTH_URL = BASE_URL + "/api/im/";
 export const BASE_URL_MASTER = BASE_URL + "/public/masters/";
 export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";
+export const BASE_URL_UM = BASE_URL + "/api/um/";
+// export const BASE_URL_UM = "http://10.244.2.76:8081";
+export const DASHBOARD_BASE_URL = "http://10.244.2.191:8008";
 export const MEDIA_VIEW_URL = BASE_URL;
 
 // **************************** MODULE-WISE ************************ //
