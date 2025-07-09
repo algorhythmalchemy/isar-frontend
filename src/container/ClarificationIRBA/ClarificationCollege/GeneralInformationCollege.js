@@ -262,9 +262,7 @@ export default function GeneralInformationCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -305,16 +303,13 @@ export default function GeneralInformationCollege({
           setDistrictOp(newData);
         }
       })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
+      .catch((err) => {})
       .finally(() => {});
   };
 
   const getSateOptions = () => {
     fetchAllStates()
       .then((res) => {
-        console.log("res", res);
         if (res?.data && res?.data?.length > 0) {
           const newData = res?.data?.map((ele) => {
             return {
@@ -326,9 +321,7 @@ export default function GeneralInformationCollege({
           setSateOp(newData);
         }
       })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
+      .catch((err) => {})
       .finally(() => {});
   };
 
@@ -425,9 +418,7 @@ export default function GeneralInformationCollege({
           }
         }
       )
-      .catch((error) => {
-        console.error("Error fetching university dropdowns:", error);
-      })
+      .catch((error) => {})
       .finally(() => {
         setDropdownLoading(false);
       });
@@ -474,7 +465,6 @@ export default function GeneralInformationCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -508,8 +498,6 @@ export default function GeneralInformationCollege({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
-
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401

@@ -39,7 +39,6 @@ const ManageIrbaTable = () => {
   const router = useRouter();
 
   const handleView = (institution) => {
-    console.log("institution", institution);
     const payload = {
       rejectionMessage: "",
     };
@@ -108,13 +107,43 @@ const ManageIrbaTable = () => {
   };
 
   const handleAction = (data, type, message) => {
-    // dispatch(setLoader(true));
+    dispatch(setLoader(true));
     const payload = {
       rejectionMessage: message || "",
     };
-    console.log("handleAction", data, "type", type, "payload", payload);
-
-    return;
+    if (data?.status === STATUS_INSTITUTE?.INPROGRESS) {
+      statusForAssignedInstitutes(data?.instituteId, type, payload)
+        .then((res) => {
+          if (res) {
+            notify({
+              message: `${res?.message}`,
+              variant: "success",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+            initFetch();
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
   };
 
   const initFetch = () => {

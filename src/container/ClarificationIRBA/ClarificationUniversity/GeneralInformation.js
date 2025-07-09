@@ -23,7 +23,6 @@ import {
   fetchDistrictByStateId,
   getDisciplineUniversity,
   getEstablishUniFetchAll,
-  getinstitutedetails,
   getSpecialStatus,
   getUniversityGenderType,
   getUniversityManagementTypes,
@@ -285,9 +284,7 @@ export default function GeneralInformation({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -504,39 +501,9 @@ export default function GeneralInformation({
       .finally(() => {});
   };
 
-  const getinstitutedData = async () => {
-    try {
-      const response = await getinstitutedetails(userInfo.username);
-      if (response) {
-        dispatch(setInstituteDetails(response));
-        if (response?.completedSteps === 0 || response?.completedSteps < 4) {
-          setActiveStep(response?.completedSteps);
-        }
-        formik.setFieldValue("aisheId", response?.basicDetails?.mhrdAisheId);
-        formik.setFieldValue(
-          "instiRegisteredMobile",
-          response?.basicDetails?.mobileNo
-        );
-        formik.setFieldValue(
-          "instiRegisteredEmail",
-          response?.basicDetails?.institutionEmailId
-        );
-        formik.setFieldValue(
-          "collegeName",
-          response?.basicDetails?.nameOfInstitute
-        );
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
-    if (authenticated) {
-      getinstitutedData();
-    }
     getSateOptions();
-  }, [authenticated]);
+  }, []);
 
   // file releted functions
 
@@ -597,7 +564,6 @@ export default function GeneralInformation({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:

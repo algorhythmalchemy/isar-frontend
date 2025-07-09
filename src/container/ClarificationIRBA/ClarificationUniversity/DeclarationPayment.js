@@ -47,9 +47,7 @@ export default function DeclarationPayment({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -217,7 +215,6 @@ export default function DeclarationPayment({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:

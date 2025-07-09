@@ -277,9 +277,7 @@ export default function AcademicInformation({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -517,7 +515,6 @@ export default function AcademicInformation({
     getUniversityByStateId(stateId)
       .then((res) => {
         if (res && res?.data?.length > 0) {
-          console.log("res univeristy name", res);
           const newData = res?.data?.map((ele) => {
             return {
               ...ele,
@@ -528,9 +525,7 @@ export default function AcademicInformation({
           setUniversityOption(newData);
         }
       })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
+      .catch((err) => {})
       .finally(() => {});
   };
 
@@ -605,18 +600,6 @@ export default function AcademicInformation({
     }
   }, [previewData]);
 
-  // useEffect(() => {
-  //   console.log("clarificationData", clarificationData);
-
-  //   if (clarificationData) {
-  //     const newClarificationData = buildClarificationData(
-  //       clarificationData,
-  //       clarificationFieldPathMap
-  //     );
-  //     formik.setFieldValue(`clarificationData`, newClarificationData);
-  //   }
-  // }, [clarificationData]);
-
   useEffect(() => {
     if (clarificationData && formik.values.programmes.length > 0) {
       const newClarificationData = buildClarificationDataForAcadamicInfoUni(
@@ -687,7 +670,6 @@ export default function AcademicInformation({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:

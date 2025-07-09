@@ -80,7 +80,6 @@ const formatDisplayValue = (value, fieldType) => {
           alert("File not available for preview.");
         }
       } catch (err) {
-        console.error("Error previewing file:", err);
         alert("Failed to preview file.");
       }
     };
@@ -244,8 +243,6 @@ const ClarificationCollege = ({ onEdit, error }) => {
         return null;
     }
   };
-  // --- RENDER FUNCTIONS UPDATED TO USE `previewData` WITH CORRECT PATHS ---
-  console.log("previewData112", previewData);
 
   const renderBasicEligibility = () => (
     <>
@@ -1003,14 +1000,11 @@ const ClarificationCollege = ({ onEdit, error }) => {
     getClarificationStepAll(id)
       .then((res) => {
         if (res) {
-          console.log("getClarificationStep1", res);
-
           setBasicEligibilityData(res?.data?.basicEligibility);
           setDeclarationData(res?.data?.declarationAndPayment);
           setGeneralDetailsData(res?.data?.generalInformation);
           const newData =
             res?.data?.academicInformation?.academicProgramDetails || null;
-          console.log("New Data", newData);
 
           if (
             newData &&
@@ -1029,10 +1023,6 @@ const ClarificationCollege = ({ onEdit, error }) => {
               }
             });
             setAcadamicDetailsData({
-              ...res?.data?.academicInformation,
-              ...filterNewData,
-            });
-            console.log("{ ...newData, ...filterNewData }", {
               ...res?.data?.academicInformation,
               ...filterNewData,
             });

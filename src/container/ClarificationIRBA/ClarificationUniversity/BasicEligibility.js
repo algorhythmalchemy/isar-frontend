@@ -163,9 +163,7 @@ export default function BasicEligibility({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -300,7 +298,6 @@ export default function BasicEligibility({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:
@@ -520,7 +517,6 @@ export default function BasicEligibility({
                     label="Academic Year1"
                     value={values?.startYear1}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear1", val);
                     }}
                     minYear={minStartYear1}
@@ -550,7 +546,6 @@ export default function BasicEligibility({
                     label="Academic Year2"
                     value={values?.startYear2}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear2", val);
                     }}
                     minYear={minStartYear2}

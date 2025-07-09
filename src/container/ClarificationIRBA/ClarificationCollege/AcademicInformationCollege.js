@@ -287,9 +287,7 @@ export default function AcademicInformationCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
   const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
     formik;
@@ -344,7 +342,6 @@ export default function AcademicInformationCollege({
             value: deg.programId,
           })) || [];
       } catch (err) {
-        console.error(`Error fetching level-based dropdowns for ${value}`, err);
         updated[index].degreeOptions = [];
         updated[index].SRARecognitionOptions = [];
       }
@@ -428,7 +425,6 @@ export default function AcademicInformationCollege({
             setLevelOption(newlvlData);
           }
           if (collegeBydiscRes && collegeBydiscRes?.data?.length > 0) {
-            console.log("collegeBydiscRes", collegeBydiscRes);
             const newCollegeBydiscRes = collegeBydiscRes?.data?.map(
               (ele, idx) => {
                 return {
@@ -465,9 +461,7 @@ export default function AcademicInformationCollege({
           }
         }
       )
-      .catch((error) => {
-        console.error("Error fetching university dropdowns:", error);
-      })
+      .catch((error) => {})
       .finally(() => {
         setDropdownLoading(false);
       });
@@ -531,7 +525,6 @@ export default function AcademicInformationCollege({
   const getSateOptions = () => {
     fetchAllStates()
       .then((res) => {
-        console.log("res", res);
         if (res?.data && res?.data?.length > 0) {
           const newData = res?.data?.map((ele) => {
             return {
@@ -543,9 +536,7 @@ export default function AcademicInformationCollege({
           setSateOp(newData);
         }
       })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
+      .catch((err) => {})
       .finally(() => {});
   };
 
@@ -607,7 +598,6 @@ export default function AcademicInformationCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -640,8 +630,6 @@ export default function AcademicInformationCollege({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
-
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401

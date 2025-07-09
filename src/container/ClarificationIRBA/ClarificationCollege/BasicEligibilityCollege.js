@@ -132,9 +132,7 @@ export default function BasicEligibilityCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -282,8 +280,6 @@ export default function BasicEligibilityCollege({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
-
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401

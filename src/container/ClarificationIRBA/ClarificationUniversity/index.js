@@ -79,7 +79,6 @@ const formatDisplayValue = (value, fieldType) => {
           alert("File not available for preview.");
         }
       } catch (err) {
-        console.error("Error previewing file:", err);
         alert("Failed to preview file.");
       }
     };
@@ -215,14 +214,11 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     getClarificationStepAll(id)
       .then((res) => {
         if (res) {
-          console.log("getClarificationStep1", res);
-
           setBasicEligibilityData(res?.data?.basicEligibility);
           setDeclarationData(res?.data?.declarationAndPayment);
           setGeneralDetailsData(res?.data?.generalInformation);
           const newData =
             res?.data?.academicInformation?.academicProgramDetails || null;
-          console.log("New Data", newData);
 
           if (
             newData &&
@@ -241,10 +237,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
               }
             });
             setAcadamicDetailsData({
-              ...res?.data?.academicInformation,
-              ...filterNewData,
-            });
-            console.log("{ ...newData, ...filterNewData }", {
               ...res?.data?.academicInformation,
               ...filterNewData,
             });
