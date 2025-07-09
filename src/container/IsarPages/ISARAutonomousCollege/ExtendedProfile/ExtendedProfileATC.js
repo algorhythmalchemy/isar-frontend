@@ -159,12 +159,12 @@ const ExtendedProfileATC = () => {
 
   return (
     <Box p={2}>
-      <GlobalNotesCard noteHeading="Executive Profile" />
+      <GlobalNotesCard noteHeading="Extended Profile" />
       <form onSubmit={formik.handleSubmit}>
         {/* Section 1 */}
         <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
           <Typography variant="h6" fontWeight="bold" mb={2}>
-            1. Number of students on roll year-wise during the last three years{" "}
+            1. Number of students on roll year-wise during the last three years
             <HelpTooltip
               title={
                 <ul>
@@ -238,7 +238,7 @@ const ExtendedProfileATC = () => {
         <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
           <Typography variant="h6" fontWeight="bold" mb={2}>
             2. Number of full-time teachers on rolls year-wise during the last
-            three years{" "}
+            three years
             <HelpTooltip
               title={
                 <ul>
@@ -314,7 +314,7 @@ const ExtendedProfileATC = () => {
         <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
           <Typography variant="h6" fontWeight="bold" mb={2}>
             3. Number of full-time teachers on rolls (without repeat count)
-            during the last three years{" "}
+            during the last three years
             <HelpTooltip
               title={
                 <ul>
@@ -383,7 +383,7 @@ const ExtendedProfileATC = () => {
         <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
           <Typography variant="h6" fontWeight="bold" mb={2}>
             4. Number of courses (without repeat count) across all the
-            programmes during the last three years.{" "}
+            programmes during the last three years.
             <HelpTooltip
               title={
                 <ul>
@@ -407,7 +407,7 @@ const ExtendedProfileATC = () => {
 
             <Grid size={{ xs: 12 }}>
               <Typography variant="subtitle2" mt={2}>
-                Supporting Document{" "}
+                Supporting Document
                 <HelpTooltip
                   title={
                     <ul>
@@ -443,7 +443,7 @@ const ExtendedProfileATC = () => {
                         hidden
                         onChange={(event) =>
                           formik.setFieldValue(
-                            "boRepeatCourseFile",
+                            "noRepeatCourseFile",
                             event.currentTarget.files[0]
                           )
                         }

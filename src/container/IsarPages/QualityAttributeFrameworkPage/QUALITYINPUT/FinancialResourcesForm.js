@@ -1,5 +1,5 @@
-import React from "react";
-import { useField } from "formik";
+import React, { useEffect } from "react";
+import { useField, useFormikContext } from "formik";
 import {
   Grid,
   Typography,
@@ -20,53 +20,102 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
-import { addDocument, removeDocument } from "@/store/isrQualitySlice";
-import CloseIcon from "@mui/icons-material/Close";
-import FincialYearField from "@/components/InputFields/FincialYearField";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import { getFinancialResourcesManagement } from "../../ISARUniversity/ISARUniversityAPIServices";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-export function FinancialResourcesForm() {
-  const [curriculum1, meta1] = useField("curriculum1");
-  const [curriculum2, meta2] = useField("curriculum2");
-  const [curriculum2Doc, meta2D] = useField("curriculum2Doc");
-
-  const [curriculum3, meta3] = useField("curriculum3");
-  const [curriculum3Doc, meta3D] = useField("curriculum3Doc");
-
-  const [curriculum41, meta41] = useField("curriculum41");
-  const [curriculum42, meta42] = useField("curriculum42");
-  const [curriculum43, meta43] = useField("curriculum43");
-  const [curriculum44, meta44] = useField("curriculum44");
-  const [curriculum4Doc, meta4D] = useField("curriculum4Doc");
-
-  const [curriculum5, meta5] = useField("curriculum5");
-  const [curriculum5Doc, meta5D] = useField("curriculum5Doc");
-
-  const [curriculum6, meta6] = useField("curriculum6");
-  const [curriculum6Doc, meta6D] = useField("curriculum6Doc");
-
-  const [curriculum7, meta7] = useField("curriculum7");
-  const [curriculum71, meta71] = useField("curriculum71");
-  const [curriculum7Doc, meta7D] = useField("curriculum7Doc");
-
-  const [curriculum8, meta8] = useField("curriculum8");
-  const [curriculum81, meta81] = useField("curriculum81");
-  const [curriculum82, meta82] = useField("curriculum82");
-  const [curriculum83, meta83] = useField("curriculum83");
-  const [curriculum84, meta84] = useField("curriculum84");
-
-  const handleAdd = (field) => {
-    dispatch(addDocument({ field: field }));
-  };
-
-  const handleRemove = (field, idx) => {
-    dispatch(removeDocument({ field: field, index: idx }));
-  };
-
+export default function FinancialResourcesForm() {
   const dispatch = useDispatch();
+  const { values, setFieldValue } = useFormikContext();
+
+  const handleAdd = (fieldName) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [...currentData, { purpose: "", fileId: "" }];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  const [form1Financial1, metaF1] = useField("form1Financial1");
+  const [form1Financial12, metaF12] = useField("form1Financial12");
+  const [form1Financial13, metaF13] = useField("form1Financial13");
+  const [form1Financial14, metaF14] = useField("form1Financial14");
+  const [form1Financial12Doc, metaF1D] = useField("form1Financial12Doc");
+  const [form1Financial14Doc, meta14D] = useField("form1Financial14Doc");
+
+  const [form1Financial2, metaF2] = useField("form1Financial2");
+  const [form1Financial22, metaF22] = useField("form1Financial22");
+  const [form1Financial23, metaF23] = useField("form1Financial23");
+  const [form1Financial24, metaF24] = useField("form1Financial24");
+  const [form1Financial21Doc, metaF2D] = useField("form1Financial21Doc");
+  const [form1Financial22Doc, metaF22D] = useField("form1Financial22Doc");
+
+  const [form1Financial3, metaF3] = useField("form1Financial3");
+
+  const fetchData = async () => {
+    try {
+      const res = await getFinancialResourcesManagement();
+      setFieldValue("form1Financial12", [
+        res?.capitalData?.capitalIncome?.data,
+      ]);
+
+      setFieldValue(
+        "form1Financial12Doc",
+        res?.capitalData?.capitalIncome?.supportingDocuments
+      );
+
+      setFieldValue("form1Financial14", [
+        res?.capitalData?.capitalExpenditure?.data,
+      ]);
+
+      setFieldValue(
+        "form1Financial14Doc",
+        res?.capitalData?.capitalExpenditure?.supportingDocuments
+      );
+
+      setFieldValue("form1Financial22", [
+        res?.revenueData?.revenueIncome?.data,
+      ]);
+
+      setFieldValue(
+        "form1Financial21Doc",
+        res?.revenueData?.revenueIncome?.supportingDocuments
+      );
+
+      setFieldValue("form1Financial24", [
+        res?.revenueData?.revenueExpenditure?.data,
+      ]);
+
+      setFieldValue(
+        "form1Financial22Doc",
+        res?.revenueData?.revenueExpenditure?.supportingDocuments
+      );
+
+      setFieldValue(
+        "form1Financial3",
+        res?.financialSustainabilityControls?.supportingDocuments
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   return (
     <Grid container direction="column" spacing={3}>
-      <Grid item xs={12}>
+      {/* 4.1 Capital Income vs Expenditure */}
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -74,48 +123,62 @@ export function FinancialResourcesForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {" "}
                 4.1 Ratio of Capital Income Vs Capital Expenditure
               </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+              {/* 4.1.1 Income */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
                   4.1.1 The amount received towards Capital- Government grants,
                   management contributions, loans, endowments, etc. (INR in
                   lakhs)
                 </Typography>
-                <FormControl
+                {/* <FormControl
                   component="fieldset"
-                  error={Boolean(meta1.touched && meta1.error)}
+                  error={Boolean(metaF1.touched && metaF1.error)}
                 >
                   <InputTextField
-                    name={curriculum1.name}
-                    value={curriculum1.value}
-                    label={""}
+                    name={form1Financial1.name}
+                    value={form1Financial1.value}
+                    label=""
                   />
-                  {meta1.touched && meta1.error && (
-                    <FormHelperText>{meta1.error}</FormHelperText>
+                  {metaF1.touched && metaF1.error && (
+                    <FormHelperText>{metaF1.error}</FormHelperText>
                   )}
-                </FormControl>
+                </FormControl> */}
               </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  4.1.2 The expenditure on various infrastructure like academic
-                  infrastructure, library, hostels, laboratory, equipments,
-                  residence, amenities, payment of rentals (INR in lakhs).
-                </Typography>
-                <FincialYearField />
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form1Financial12.name}
+                  value={form1Financial12.value}
+                  option={[
+                    "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
+                  ]}
+                />
               </Grid>
-              <Grid item xs={12}>
+
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
-                {curriculum4Doc.value.map((item, idx) => (
+                {form1Financial12Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -126,44 +189,152 @@ export function FinancialResourcesForm() {
                     }}
                   >
                     <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
+                      nameFile={`form1Financial12Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Financial12Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Financial12Doc[${idx}].purpose`}
+                      value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
+                        const updated = form1Financial12Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Financial12Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
+                        const updated = form1Financial12Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Financial12Doc: updated }));
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
+                    {form1Financial12Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
+                        onClick={() => handleRemove("form1Financial12Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
-                        <CloseIcon fontSize="small" />
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
+                    {idx === form1Financial12Doc.value.length - 1 &&
+                      form1Financial12Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
+                          onClick={() => handleAdd("form1Financial12Doc")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
+              {/* 4.1.2 Expenditure */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  4.1.2 The expenditure on various infrastructure like academic
+                  infrastructure, library, hostels, laboratory, equipments,
+                  residence, amenities, payment of rentals (INR in lakhs)
+                </Typography>
+                {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(metaF13.touched && metaF13.error)}
+                >
+                  <InputTextField
+                    name={form1Financial13.name}
+                    value={form1Financial13.value}
+                    label=""
+                  />
+                  {metaF13.touched && metaF13.error && (
+                    <FormHelperText>{metaF13.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form1Financial14.name}
+                  value={form1Financial14.value}
+                  option={[
+                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                  ]}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form1Financial14Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SuportingDocument
+                      nameFile={`form1Financial14Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Financial14Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Financial14Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form1Financial14Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form1Financial14Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Financial14Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form1Financial14Doc: updated }));
+                      }}
+                    />
+
+                    {form1Financial14Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Financial14Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form1Financial14Doc.value.length - 1 &&
+                      form1Financial14Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form1Financial14Doc")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -177,7 +348,9 @@ export function FinancialResourcesForm() {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item xs={12}>
+
+      {/* 4.2 Revenue Income vs Expenditure */}
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -185,51 +358,62 @@ export function FinancialResourcesForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {" "}
                 4.2 Ratio of Revenue Income Vs Revenue Expenditure
               </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+              {/* 4.2.1 Revenue Income */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
                   4.2.1 The revenue income from multiple sources like fees, R&D
                   grants, salary grants, alumni contribution, consultancy,
-                  endowments, donations, scholarships, etc., (INR in lakhs) (It
-                  cannot be more than five digits)
+                  endowments, donations, scholarships, etc., (INR in lakhs)
                 </Typography>
-                <FormControl
+                {/* <FormControl
                   component="fieldset"
-                  error={Boolean(meta1.touched && meta1.error)}
+                  error={Boolean(metaF2.touched && metaF2.error)}
                 >
                   <InputTextField
-                    name={curriculum1.name}
-                    value={curriculum1.value}
-                    label={""}
+                    name={form1Financial2.name}
+                    value={form1Financial2.value}
+                    label=""
                   />
-                  {meta1.touched && meta1.error && (
-                    <FormHelperText>{meta1.error}</FormHelperText>
+                  {metaF2.touched && metaF2.error && (
+                    <FormHelperText>{metaF2.error}</FormHelperText>
                   )}
-                </FormControl>
+                </FormControl> */}
               </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  4.2.2 The revenue expenditure on various heads like salaries,
-                  maintenance, administration, scholarships and assistance,
-                  electricity, transport, career guidance and skilling, employee
-                  benefits, extracurricular and co-curricular activities, etc.,
-                  (INR in lakhs) (It cannot be more than five digits)
-                </Typography>
-                <FincialYearField />
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form1Financial22.name}
+                  value={form1Financial22.value}
+                  option={[
+                    "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
+                  ]}
+                />
               </Grid>
-              <Grid item xs={12}>
+
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
-                {curriculum4Doc.value.map((item, idx) => (
+                {form1Financial21Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -240,44 +424,154 @@ export function FinancialResourcesForm() {
                     }}
                   >
                     <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
+                      nameFile={`form1Financial21Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Financial21Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Financial21Doc[${idx}].purpose`}
+                      value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
+                        const updated = form1Financial21Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Financial21Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
+                        const updated = form1Financial21Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Financial21Doc: updated }));
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
+                    {form1Financial21Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
+                        onClick={() => handleRemove("form1Financial21Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
-                        <CloseIcon fontSize="small" />
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
+                    {idx === form1Financial21Doc.value.length - 1 &&
+                      form1Financial21Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
+                          onClick={() => handleAdd("form1Financial21Doc")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
+              {/* 4.2.2 Revenue Income */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  4.2.2 The revenue expenditure on various heads like salaries,
+                  maintenance, administration, scholarships and assistance,
+                  electricity, transport, career guidance and skilling, employee
+                  benefits, extracurricular and cocurricular activities, etc.,
+                  (INR in lakhs)
+                </Typography>
+                {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(metaF2.touched && metaF2.error)}
+                >
+                  <InputTextField
+                    name={form1Financial2.name}
+                    value={form1Financial2.value}
+                    label=""
+                  />
+                  {metaF2.touched && metaF2.error && (
+                    <FormHelperText>{metaF2.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form1Financial24.name}
+                  value={form1Financial24.value}
+                  option={[
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
+                  ]}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form1Financial22Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SuportingDocument
+                      nameFile={`form1Financial22Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Financial22Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Financial22Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form1Financial22Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form1Financial22Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Financial22Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form1Financial22Doc: updated }));
+                      }}
+                    />
+
+                    {form1Financial22Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Financial22Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form1Financial22Doc.value.length - 1 &&
+                      form1Financial22Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form1Financial22Doc")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -292,7 +586,8 @@ export function FinancialResourcesForm() {
         </Card>
       </Grid>
 
-      <Grid item xs={12}>
+      {/* 4.3 Financial Sustainability & Controls */}
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -302,96 +597,33 @@ export function FinancialResourcesForm() {
               <Typography variant="h6">
                 4.3 Financial Sustainability and Controls
               </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
                   Strategies for financial sustainability and Controls include:
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(metaF3.touched && metaF3.error)}
                 >
                   <MultiSelectCheckboxField
-                    name={curriculum2.name}
-                    value={curriculum2.value}
+                    name={form1Financial3.name}
+                    value={form1Financial3.value}
                     options={[
                       "Funds kept for exigencies",
                       "Internal audits",
                       "External/statutory audit",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {metaF3.touched && metaF3.error && (
+                    <FormHelperText>{metaF3.error}</FormHelperText>
                   )}
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum4Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
+              {/* you can reuse the supporting‐doc block if 4.3 needs docs, mapping form1Financial3Doc */}
             </Grid>
           </CardContent>
         </Card>

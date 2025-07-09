@@ -6,6 +6,7 @@ function InputTextField({ name, value, label }) {
   const { setFieldValue } = useFormikContext();
   return (
     <TextField
+      type="number"
       name={name}
       value={value}
       label={label}
@@ -15,6 +16,9 @@ function InputTextField({ name, value, label }) {
       slotProps={{
         input: {
           readOnly: false,
+          inputMode: "numeric",
+          pattern: "[0-9]*",
+          maxLength: 5,
         },
       }}
       sx={{
@@ -22,7 +26,7 @@ function InputTextField({ name, value, label }) {
           borderRadius: "10px",
         },
       }}
-      onChange={(e) => setFieldValue(name, e.target.value)}
+      onChange={(e) => setFieldValue(name, Number(e.target.value))}
     />
   );
 }

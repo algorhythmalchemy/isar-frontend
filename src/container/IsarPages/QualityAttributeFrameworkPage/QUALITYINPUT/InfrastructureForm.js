@@ -1,69 +1,186 @@
-import React from "react";
-import { useField } from "formik";
+import React, { useEffect } from "react";
+import { useField, useFormikContext } from "formik";
 import {
   Grid,
   Typography,
-  FormControl,
   FormHelperText,
   Card,
   CardContent,
   Paper,
   Box,
-  TextField,
   IconButton,
+  Button,
+  FormControl,
 } from "@mui/material";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import YesNoField from "@/components/InputFields/YesNoField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
-import { addDocument, removeDocument } from "@/store/isrQualitySlice";
-import CloseIcon from "@mui/icons-material/Close";
 import YearField from "@/components/InputFields/YearField";
-import FincialYearField from "@/components/InputFields/FincialYearField";
+import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
+import { getInfrastructure } from "../../ISARUniversity/ISARUniversityAPIServices";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-export function InfrastructureForm() {
-  const [curriculum1, meta1] = useField("curriculum1");
-  const [curriculum2, meta2] = useField("curriculum2");
-  const [curriculum2Doc, meta2D] = useField("curriculum2Doc");
-
-  const [curriculum3, meta3] = useField("curriculum3");
-  const [curriculum3Doc, meta3D] = useField("curriculum3Doc");
-
-  const [curriculum41, meta41] = useField("curriculum41");
-  const [curriculum42, meta42] = useField("curriculum42");
-  const [curriculum43, meta43] = useField("curriculum43");
-  const [curriculum44, meta44] = useField("curriculum44");
-  const [curriculum4Doc, meta4D] = useField("curriculum4Doc");
-
-  const [curriculum5, meta5] = useField("curriculum5");
-  const [curriculum5Doc, meta5D] = useField("curriculum5Doc");
-
-  const [curriculum6, meta6] = useField("curriculum6");
-  const [curriculum6Doc, meta6D] = useField("curriculum6Doc");
-
-  const [curriculum7, meta7] = useField("curriculum7");
-  const [curriculum71, meta71] = useField("curriculum71");
-  const [curriculum7Doc, meta7D] = useField("curriculum7Doc");
-
-  const [curriculum8, meta8] = useField("curriculum8");
-  const [curriculum81, meta81] = useField("curriculum81");
-  const [curriculum82, meta82] = useField("curriculum82");
-  const [curriculum83, meta83] = useField("curriculum83");
-  const [curriculum84, meta84] = useField("curriculum84");
-
-  const handleAdd = (field) => {
-    dispatch(addDocument({ field: field }));
-  };
-
-  const handleRemove = (field, idx) => {
-    dispatch(removeDocument({ field: field, index: idx }));
-  };
-
+export default function InfrastructureForm() {
   const dispatch = useDispatch();
+
+  const { values, setFieldValue } = useFormikContext();
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  const [form1InfrastructureType, errorInfrastructureType] = useField(
+    "form1InfrastructureType"
+  );
+
+  const [infra1, meta1] = useField("form1Infrastructure1");
+  const [form1InfrastructureAuxilliary, errorform1InfrastructureAuxilliary] =
+    useField("form1InfrastructureAuxilliary");
+  const [infra1Doc, meta1Doc] = useField("form1Infrastructure1Doc");
+
+  const [infra2, meta2] = useField("form1Infrastructure2");
+  const [infra2Y1, meta2Y1] = useField("form1Infrastructure2Year1");
+  const [infra2Y2, meta2Y2] = useField("form1Infrastructure2Year2");
+  const [infra2Y3, meta2Y3] = useField("form1Infrastructure2Year3");
+  const [infra21, meta21] = useField("form1Infrastructure21");
+  const [infra2Doc, meta2Doc] = useField("form1Infrastructure2Doc");
+
+  const [infra3, meta3] = useField("form1Infrastructure3");
+
+  const [infra4, meta4] = useField("form1Infrastructure4");
+  const [infra41, meta41] = useField("form1Infrastructure41");
+  const [infra42, meta42] = useField("form1Infrastructure42");
+  const [infra4Doc, meta4Doc] = useField("form1Infrastructure4Doc");
+
+  const [infra5, meta5] = useField("form1Infrastructure5");
+
+  const [infra6, meta6] = useField("form1Infrastructure6");
+
+  const fethDetailsOfData = async () => {
+    try {
+      const res = await getInfrastructure();
+
+      const essentials = physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "ESSENTIAL")
+        .map((item, idx) => {
+          // now `idx` is the index *within* the filtered list
+          if (idx === 3 || idx === 4) {
+            return {
+              number: item.details?.capacity,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          } else if (idx === 8) {
+            return {
+              number: item.booleanValue?.capacity,
+              details: item.booleanValue?.details,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          } else {
+            return {
+              number: item.details?.text,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          }
+        });
+
+      const auxiliaries = physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "AUXILIARY")
+        .map((item, idx) => {
+          // you can consolidate the multiple `index === ...` checks here too
+          const useCapacity = idx >= 3 && idx <= 8;
+          return {
+            number: useCapacity ? item.details?.capacity : item.details?.text,
+            details: item.details?.facilitiesDescription,
+            supportingDocuments: item.supportingDocuments[0],
+          };
+        });
+
+      setFieldValue("form1Infrastructure1", essentials);
+      setFieldValue("form1InfrastructureAuxilliary", auxiliaries);
+
+      setFieldValue(
+        "form1Infrastructure2Year1",
+        res?.learningResources?.expenditureOnBooks?.year1
+      );
+      setFieldValue(
+        "form1Infrastructure2Year2",
+        res?.learningResources?.expenditureOnBooks?.year2
+      );
+      setFieldValue(
+        "form1Infrastructure2Year3",
+        res?.learningResources?.expenditureOnBooks?.year3
+      );
+      setFieldValue("form1Infrastructure21", [
+        res?.learningResources?.totalExpenditureExcludingSalary,
+      ]);
+      setFieldValue(
+        "form1Infrastructure2Doc",
+        res?.learningResources?.supportingDocuments
+      );
+      setFieldValue(
+        "form1Infrastructure3",
+        res?.researchResources?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form1Infrastructure4",
+        res?.itInfrastructure?.totalBandwidthMbps
+      );
+      setFieldValue(
+        "form1Infrastructure42",
+        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+      );
+      setFieldValue(
+        "form1Infrastructure4Doc",
+        res?.itInfrastructure?.supportingDocuments
+      );
+      setFieldValue(
+        "form1Infrastructure5",
+        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form1Infrastructure6",
+        res?.innovationResources?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fethDetailsOfData();
+  }, []);
 
   return (
     <Grid container direction="column" spacing={3}>
@@ -76,129 +193,116 @@ export function InfrastructureForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.1 Physical Infrastructure</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Physical infrastructure facilities" />
             </Box>
-            <Typography variant="h6">
+            <Typography variant="body1" sx={{ mb: 2 }}>
               The physical infrastructure facilities available in the
-              institution includes (as per the requirements stipulated by the
-              statutory authorities)
+              institution include:
             </Typography>
 
-            <FormControl
-              component="fieldset"
-              error={Boolean(meta1.touched && meta1.error)}
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: 1, // optional spacing between buttons
+                mt: 2, // optional margin‑top
+              }}
             >
-              <AutoFieldText
-                name={curriculum1.name}
-                value={curriculum1.value}
-                label={""}
+              <Button
+                variant={
+                  values?.form1InfrastructureType === "Essential"
+                    ? "contained"
+                    : "outlined"
+                }
+                onClick={() => {
+                  setFieldValue("form1InfrastructureType", "Essential");
+                }}
+              >
+                Essential
+              </Button>
+              <Button
+                variant={
+                  values?.form1InfrastructureType === "Auxilliary"
+                    ? "contained"
+                    : "outlined"
+                }
+                onClick={() => {
+                  setFieldValue("form1InfrastructureType", "Auxilliary");
+                }}
+              >
+                Auxilliary
+              </Button>
+            </Box>
+
+            {values?.form1InfrastructureType === "Essential" ? (
+              <FacilitiesTable name={infra1.name} value={infra1.value} />
+            ) : (
+              <FacilitiesTable2
+                name={form1InfrastructureAuxilliary.name}
+                value={form1InfrastructureAuxilliary.value}
               />
-              {meta1.touched && meta1.error && (
-                <FormHelperText>{meta1.error}</FormHelperText>
-              )}
-            </FormControl>
+            )}
           </CardContent>
         </Card>
       </Grid>
+
       {/* 3.2 Learning Resources */}
       <Grid item xs={12}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.2 Learning Resources</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Resources expenditure" />
+            </Box>
+            <Typography sx={{ mt: 1 }}>
+              Percentage of expenditure on books, e-books and digital resources
+              (INR in lakhs)
+            </Typography>
+            <AutoFieldText name={infra2.name} value={infra2.value} />
+            {meta2.touched && meta2.error && (
+              <FormHelperText error>{meta2.error}</FormHelperText>
+            )}
+
+            <Typography sx={{ mt: 2 }}>
+              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            </Typography>
+            <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+              <YearField
+                name={infra2Y1.name}
+                value={infra2Y1.value}
+                label="Year 1"
+              />
+              <YearField
+                name={infra2Y2.name}
+                value={infra2Y2.value}
+                label="Year 2"
+              />
+              <YearField
+                name={infra2Y3.name}
+                value={infra2Y3.value}
+                label="Year 3"
+              />
             </Box>
 
-            <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  Percentage of expenditure on purchase/subscription of books,
-                  e-books and digital resources during last three years (INR in
-                  lakhs)
-                </Typography>
+            <Typography>
+              3.2.2 Total revenue expenditure excluding salary year-wise
+            </Typography>
+            <FinancialYearField
+              name={infra21.name}
+              value={infra21.value}
+              option={[
+                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+              ]}
+            />
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta41.touched && meta41.error)}
-                >
-                  <AutoFieldText
-                    name={curriculum41.name}
-                    value={curriculum41.value}
-                  />
-                  {meta41.touched && meta41.error && (
-                    <FormHelperText>{meta41.error}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  3.2.1 Expenditure on purchase/subscription of books, e-books
-                  and digital resources year-wise during last three years (INR
-                  in Lakhs)
-                </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta42.touched && meta42.error)}
-                  sx={{
-                    marginRight: "10px",
-                  }}
-                >
-                  <YearField
-                    name={curriculum42.name}
-                    value={curriculum42.value}
-                    label={"Year1"}
-                  />
-                  {meta42.touched && meta42.error && (
-                    <FormHelperText>{meta42.error}</FormHelperText>
-                  )}
-                </FormControl>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta42.touched && meta42.error)}
-                  sx={{
-                    marginRight: "10px",
-                  }}
-                >
-                  <YearField
-                    name={curriculum42.name}
-                    value={curriculum42.value}
-                    label={"Year1"}
-                  />
-                  {meta42.touched && meta42.error && (
-                    <FormHelperText>{meta42.error}</FormHelperText>
-                  )}
-                </FormControl>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta42.touched && meta42.error)}
-                >
-                  <YearField
-                    name={curriculum42.name}
-                    value={curriculum42.value}
-                    label={"Year1"}
-                  />
-                  {meta42.touched && meta42.error && (
-                    <FormHelperText>{meta42.error}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  3.2.2 Total Revenue Expenditure excluding salary year-wise
-                  during the last three years (INR in Lakhs)
-                </Typography>
-                <FincialYearField />
-              </Grid>
+            <Grid container>
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
+                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {curriculum4Doc.value.map((item, idx) => (
+                {infra2Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -209,44 +313,44 @@ export function InfrastructureForm() {
                     }}
                   >
                     <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
+                      nameFile={`form1Infrastructure2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Infrastructure2Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Infrastructure2Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
+                        const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
+                        const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
+                    {infra2Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
+                        onClick={() => handleRemove("infra2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
-                        <CloseIcon fontSize="small" />
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
+                    {idx === infra2Doc.value.length - 1 &&
+                      infra2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
+                          onClick={() => handleAdd("infra2Doc")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -260,247 +364,93 @@ export function InfrastructureForm() {
           </CardContent>
         </Card>
       </Grid>
+
       {/* 3.3 Research Resources */}
       <Grid item xs={12}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.3 Research Resources</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Research resources" />
             </Box>
 
-            <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  Research resources available at the institution during the
-                  last three years
-                </Typography>
-
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={curriculum2.name}
-                    value={curriculum2.value}
-                    options={[
-                      "e – journals / consortia membership/subscription",
-                      "Membership/subscription of e – Shodh Sindhu",
-                      "Discipline-specific Databases",
-                      "Plagiarism Check software",
-                      "Licensed statistical software",
-                      "Discipline-specific simulation software",
-                      "Any 	other to be specified",
-                    ]}
-                  />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
-                </FormControl>
-                <br />
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <InputTextField
-                    name={curriculum42.name}
-                    value={curriculum42.value}
-                  />
-                  {meta42.touched && meta42.error && (
-                    <FormHelperText>{meta42.error}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum4Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
-            </Grid>
+            <MultiSelectCheckboxField
+              name={infra3.name}
+              value={infra3.value}
+              options={[
+                "e – journals / consortia membership/subscription",
+                "Membership/subscription of e – Shodh Sindhu",
+                "Discipline-specific Databases",
+                "Plagiarism Check software",
+                "Licensed statistical software",
+                "Discipline-specific simulation software",
+                "Any other to be specified",
+              ]}
+            />
+            {meta3.touched && meta3.error && (
+              <FormHelperText error>{meta3.error}</FormHelperText>
+            )}
           </CardContent>
         </Card>
       </Grid>
+
       {/* 3.4 IT Infrastructure */}
       <Grid item xs={12}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.4 IT Infrastructure</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="IT infrastructure facilities" />
             </Box>
-            <Typography>
+
+            <Typography sx={{ mt: 1 }}>
               The IT infrastructure facilities available in the institution viz:
             </Typography>
-            <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+
+            <Grid container direction={"column"} spacing={2}>
+              <Grid>
+                <Typography>
                   3.4.1 Total available bandwidth of internet connection in the
                   Institution (in MBPS) for the latest completed academic year
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta7.touched && meta7.error)}
+                  error={Boolean(meta4.touched && meta4.error)}
                 >
-                  <AutoFieldText
-                    name={curriculum7.name}
-                    value={curriculum7.value}
-                  />
-                  {meta7.touched && meta7.error && (
-                    <FormHelperText>{meta7.error}</FormHelperText>
-                  )}
+                  <InputTextField name={infra4.name} value={infra4.value} />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  3.4.2 Student-Computer ratio for the latest completed academic
-                  year
+              <Grid>
+                <Typography sx={{ mt: 2 }}>
+                  3.4.2.1 Number of desktops/laptops available for student usage
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta71.touched && meta71.error)}
+                  error={Boolean(meta41.touched && meta41.error)}
                 >
-                  <InputTextField
-                    name={curriculum71.name}
-                    value={curriculum71.value}
-                  />
-                  {meta71.touched && meta71.error && (
-                    <FormHelperText>{meta71.error}</FormHelperText>
-                  )}
+                  <AutoFieldText name={infra41.name} value={infra41.value} />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+              <Grid>
+                <Typography>
                   3.4.2.1 Number of desktops/laptops available for student’s
                   usage
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta71.touched && meta71.error)}
+                  error={Boolean(meta42.touched && meta42.error)}
                 >
-                  <InputTextField
-                    name={curriculum71.name}
-                    value={curriculum71.value}
-                  />
-                  {meta71.touched && meta71.error && (
-                    <FormHelperText>{meta71.error}</FormHelperText>
-                  )}
+                  <InputTextField name={infra42.name} value={infra42.value} />
                 </FormControl>
               </Grid>
-            </Grid>
-            <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  Research resources available at the institution during the
-                  last three years
-                </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={curriculum2.name}
-                    value={curriculum2.value}
-                    options={[
-                      "e – journals / consortia membership/subscription",
-                      "Membership/subscription of e – Shodh Sindhu",
-                      "Discipline-specific Databases",
-                      "Plagiarism Check software",
-                      "Licensed statistical software",
-                      "Discipline-specific simulation software",
-                      "Any 	other to be specified",
-                    ]}
-                  />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
-                </FormControl>
-                <br />
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <InputTextField
-                    name={curriculum42.name}
-                    value={curriculum42.value}
-                  />
-                  {meta42.touched && meta42.error && (
-                    <FormHelperText>{meta42.error}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
+                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {curriculum4Doc.value.map((item, idx) => (
+                {infra4Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -511,44 +461,44 @@ export function InfrastructureForm() {
                     }}
                   >
                     <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
+                      nameFile={`form1Infrastructure4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Infrastructure4Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Infrastructure4Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
+                        const updated = infra4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ infra4Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
+                        const updated = infra4Doc.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ infra4Doc: updated }));
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
+                    {infra4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
+                        onClick={() => handleRemove("infra4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
-                        <CloseIcon fontSize="small" />
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
+                    {idx === infra4Doc.value.length - 1 &&
+                      infra4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
+                          onClick={() => handleAdd("infra4Doc", "3.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -562,225 +512,56 @@ export function InfrastructureForm() {
           </CardContent>
         </Card>
       </Grid>
+
       {/* 3.5 Divyangjan-friendly Facilities */}
       <Grid item xs={12}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 3.5 Divyangjan-friendly Facilities
               </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Accessibility facilities" />
             </Box>
 
-            <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  The institution has Divyangjan-friendly, barrier-free
-                  environment facilities like:
-                </Typography>
-
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={curriculum2.name}
-                    value={curriculum2.value}
-                    options={[
-                      "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                      "Divyangjan-friendly washrooms",
-                      "Signage including tactile path, lights, display boards and sign posts",
-                      "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                      "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
-                    ]}
-                  />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum4Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
-            </Grid>
+            <MultiSelectCheckboxField
+              name={infra5.name}
+              value={infra5.value}
+              options={[
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+              ]}
+            />
+            {meta5.touched && meta5.error && (
+              <FormHelperText error>{meta5.error}</FormHelperText>
+            )}
           </CardContent>
         </Card>
       </Grid>
-        {/* 3.5 Divyangjan-friendly Facilities */}
+
+      {/* 3.6 Innovation Resources */}
       <Grid item xs={12}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                3.6 Innovation Resources
-              </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <Typography variant="h6">3.6 Innovation Resources</Typography>
+              <HelpTooltip title="Innovation resources" />
             </Box>
 
-            <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                 Availability of
-                </Typography>
-
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={curriculum2.name}
-                    value={curriculum2.value}
-                    options={[
-                      "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                      "Divyangjan-friendly washrooms",
-                      "Signage including tactile path, lights, display boards and sign posts",
-                      "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                      "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
-                    ]}
-                  />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum4Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
-            </Grid>
+            <MultiSelectCheckboxField
+              name={infra6.name}
+              value={infra6.value}
+              options={["Innovation/tinkering labs", "Any other"]}
+            />
+            {meta6.touched && meta6.error && (
+              <FormHelperText error>{meta6.error}</FormHelperText>
+            )}
           </CardContent>
         </Card>
       </Grid>
-
-
     </Grid>
   );
 }

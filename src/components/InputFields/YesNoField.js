@@ -15,8 +15,8 @@ function YesNoField({ name, value }) {
           color: "#7A7A7A",
         }}
       >
-        <FormControlLabel value="yes" control={<Radio />} label="Yes" />
-        <FormControlLabel value="no" control={<Radio />} label="No" />
+        <FormControlLabel value={true} control={<Radio />} label="Yes" />
+        <FormControlLabel value={false} control={<Radio />} label="No" />
       </RadioGroup>
     </>
   );

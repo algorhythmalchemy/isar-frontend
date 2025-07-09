@@ -1,5 +1,4 @@
 import { Box, Typography } from "@mui/material";
-import { useState } from "react";
 import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
 function QualityAttributeFrameworkPage() {
@@ -14,8 +13,7 @@ function QualityAttributeFrameworkPage() {
         Attributes of Quality (AoQ)
       </Typography>
       <Box>
-        <Typography  variant="h5"> A. Input Attribute </Typography>
-         <QualityInput />
+        <QualityInput />
       </Box>
     </Box>
   );

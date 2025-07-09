@@ -1,5 +1,5 @@
-import React from "react";
-import { useField } from "formik";
+import React, { useEffect } from "react";
+import { useField, useFormikContext } from "formik";
 import {
   Grid,
   Typography,
@@ -20,47 +20,160 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
-import { addDocument, removeDocument } from "@/store/isrQualitySlice";
 import CloseIcon from "@mui/icons-material/Close";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { getCurriculum } from "../../ISARUniversity/ISARUniversityAPIServices";
 
-export function CurriculumForm() {
-  const [curriculum1, meta1] = useField("curriculum1");
-  const [curriculum2, meta2] = useField("curriculum2");
-  const [curriculum2Doc, meta2D] = useField("curriculum2Doc");
+export default function CurriculumForm() {
+  const { values, setFieldValue } = useFormikContext();
+  const [form1Curriculum1, meta1] = useField("form1Curriculum1");
+  const [form1Curriculum1Doc, meta1Doc] = useField("form1Curriculum1Doc");
+  const [form1Curriculum2, meta2] = useField("form1Curriculum2");
+  const [form1Curriculum3, meta3] = useField("form1Curriculum3");
 
-  const [curriculum3, meta3] = useField("curriculum3");
-  const [curriculum3Doc, meta3D] = useField("curriculum3Doc");
+  const [form1Curriculum41, meta41] = useField("form1Curriculum41");
+  const [form1Curriculum42, meta42] = useField("form1Curriculum42");
+  const [form1Curriculum43, meta43] = useField("form1Curriculum43");
+  const [form1Curriculum44, meta44] = useField("form1Curriculum44");
+  const [form1Curriculum45, meta45] = useField("form1Curriculum45");
 
-  const [curriculum41, meta41] = useField("curriculum41");
-  const [curriculum42, meta42] = useField("curriculum42");
-  const [curriculum43, meta43] = useField("curriculum43");
-  const [curriculum44, meta44] = useField("curriculum44");
-  const [curriculum4Doc, meta4D] = useField("curriculum4Doc");
+  const [form1Curriculum4Doc, meta4D] = useField("form1Curriculum4Doc");
 
-  const [curriculum5, meta5] = useField("curriculum5");
-  const [curriculum5Doc, meta5D] = useField("curriculum5Doc");
+  const [form1Curriculum5, meta5] = useField("form1Curriculum5");
+  const [form1Curriculum6, meta6] = useField("form1Curriculum6");
 
-  const [curriculum6, meta6] = useField("curriculum6");
-  const [curriculum6Doc, meta6D] = useField("curriculum6Doc");
+  const [form1Curriculum7, meta7] = useField("form1Curriculum7");
+  const [form1Curriculum71, meta71] = useField("form1Curriculum71");
+  const [form1Curriculum7Doc, meta7Doc] = useField("form1Curriculum7Doc");
 
-  const [curriculum7, meta7] = useField("curriculum7");
-  const [curriculum71, meta71] = useField("curriculum71");
-  const [curriculum7Doc, meta7D] = useField("curriculum7Doc");
+  const [form1Curriculum8, meta8] = useField("form1Curriculum8");
+  const [form1Curriculum81, meta81] = useField("form1Curriculum81");
+  const [form1Curriculum84, meta84] = useField("form1Curriculum84");
 
-  const [curriculum8, meta8] = useField("curriculum8");
-  const [curriculum81, meta81] = useField("curriculum81");
-  const [curriculum82, meta82] = useField("curriculum82");
-  const [curriculum83, meta83] = useField("curriculum83");
-  const [curriculum84, meta84] = useField("curriculum84");
+  const fetchCurriculum = async () => {
+    try {
+      const data = await getCurriculum();
 
-  const handleAdd = (field) => {
-    dispatch(addDocument({ field: field }));
+      if (data) {
+        // 1.1 Outcome-based curriculum
+        setFieldValue(
+          "form1Curriculum1",
+          data?.outcomeBasedCurriculum?.isObeAligned
+        );
+        setFieldValue(
+          "form1Curriculum1Doc",
+          data?.outcomeBasedCurriculum?.supportingDocuments[0]
+        );
+
+        // 1.2 Stakeholder Participation
+        setFieldValue(
+          "form1Curriculum2",
+          data?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        // 1.3 Curriculum Flexibility
+        setFieldValue(
+          "form1Curriculum3",
+          data.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+            (item, index) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        // 1.4 Practical and Industry Focus
+        setFieldValue(
+          "form1Curriculum42",
+          data.practicalAndIndustryFocus?.skillBasedCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum44",
+          data.practicalAndIndustryFocus?.programsWithProjectsCount
+        );
+        setFieldValue(
+          "form1Curriculum45",
+          data.practicalAndIndustryFocus?.totalProgramsCount
+        );
+        setFieldValue(
+          "form1Curriculum4Doc",
+          data.practicalAndIndustryFocus?.supportingDocuments
+        );
+
+        // 1.5 Skill Orientation
+        setFieldValue(
+          "form1Curriculum5",
+          data.skillOrientation?.frameworkDocuments[0]?.documents.map(
+            (item, index) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        // 1.6 Indian Knowledge System
+        setFieldValue(
+          "form1Curriculum6",
+          data.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+            (item, index) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        // 1.7 Online and Blended Learning
+        setFieldValue(
+          "form1Curriculum71",
+          data?.onlineAndBlendedLearning?.onlineCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum7Doc",
+          data?.onlineAndBlendedLearning?.supportingDocuments
+        );
+
+        // 1.8 Curriculum Revision
+        setFieldValue(
+          "form1Curriculum81",
+          data?.curriculumRevision?.revisedCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum84",
+          data?.curriculumRevision?.supportingDocuments
+        );
+      } else {
+        console.error("No data received from the API.");
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
-  const handleRemove = (field, idx) => {
-    dispatch(removeDocument({ field: field, index: idx }));
+  useEffect(() => {
+    fetchCurriculum();
+  }, []);
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
   };
 
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
   const dispatch = useDispatch();
 
   return (
@@ -74,7 +187,7 @@ export function CurriculumForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.1 Outcome-based curriculum</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
             </Box>
             <Typography sx={{ mb: 1 }}>
               Is the Curriculum framework in alignment with Outcome Based
@@ -84,11 +197,41 @@ export function CurriculumForm() {
               component="fieldset"
               error={Boolean(meta1.touched && meta1.error)}
             >
-              <YesNoField name={curriculum1.name} value={curriculum1.value} />
+              <YesNoField
+                name={form1Curriculum1.name}
+                value={form1Curriculum1.value}
+              />
               {meta1.touched && meta1.error && (
                 <FormHelperText>{meta1.error}</FormHelperText>
               )}
             </FormControl>
+            {form1Curriculum1?.value.toString() == "true" && (
+              <Box>
+                <Box sx={{ display: "flex", mt: 2 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
+                </Box>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(meta1Doc.touched && meta1Doc.error)}
+                >
+                  <SuportingDocument
+                    QuestionId={"1.1"}
+                    namePurpose={`${form1Curriculum1Doc.name}.purpose`}
+                    nameFile={`${form1Curriculum1Doc.name}.fileId`}
+                    namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
+                    acceptedFileTypes=".pdf"
+                    maxFileSizeMB={10}
+                    fullWidth
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  />
+                  {meta1Doc.touched && meta1Doc.error && (
+                    <FormHelperText>{meta1Doc.error}</FormHelperText>
+                  )}
+                </FormControl>
+              </Box>
+            )}
           </CardContent>
         </Card>
       </Grid>
@@ -102,28 +245,37 @@ export function CurriculumForm() {
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid item>
-                <Box
-                  sx={{
-                    display: "flex",
-                  }}
-                >
+                <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     1.2 Stakeholder Participation
-                  </Typography>{" "}
-                  <HelpTooltip title="Year of graduation of latest Batch" />
+                  </Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Only feedback concerned with curriculum design will be considered",
+                          "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
-
                 <Typography sx={{ mb: 1 }}>
                   Inputs on curriculum design received from the following
-                  stakeholders...
+                  stakeholders were analyzed and incorporated into the
+                  curriculum during the last three years
                 </Typography>
                 <FormControl
                   component="fieldset"
                   error={Boolean(meta2.touched && meta2.error)}
                 >
+                  {/* Pass only the string name (not value) */}
                   <MultiSelectCheckboxField
-                    name={curriculum2.name}
-                    value={curriculum2.value}
+                    QuestionId={"1.2"}
+                    name={form1Curriculum2.name}
+                    value={form1Curriculum2.value}
                     options={[
                       "Students",
                       "Teachers",
@@ -136,74 +288,6 @@ export function CurriculumForm() {
                     <FormHelperText>{meta2.error}</FormHelperText>
                   )}
                 </FormControl>
-              </Grid>
-
-              <Grid item>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum2Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum2Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum2Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum2Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum2Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum2Doc.value.length - 1 &&
-                      curriculum2Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum2Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-                  {meta2D.touched && meta2D.error && (
-                    <FormHelperText>{meta2D.error}</FormHelperText>
-                  )}
               </Grid>
             </Grid>
           </CardContent>
@@ -219,7 +303,7 @@ export function CurriculumForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.3 Curriculum Flexibility</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
               Curriculum flexibility is reflected through the following:
@@ -230,41 +314,20 @@ export function CurriculumForm() {
               error={Boolean(meta3.touched && meta3.error)}
             >
               <MultiSelectCheckboxField
-                name={curriculum3.name}
-                value={curriculum3.value}
+                QuestionId={"1.3"}
+                name={form1Curriculum3.name}
+                value={form1Curriculum3.value}
                 options={[
                   "Choice Based Credit System (CBCS)",
                   "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
                   "Major / Minor Options",
                   "Use of Bharatiya Bhashas in Learning and Teaching",
-                  "Feedback from Affiliated Colleges",
                   "Open Electives",
                 ]}
               />
               {meta3.touched && meta3.error && (
                 <FormHelperText>{meta3.error}</FormHelperText>
-              )}
-            </FormControl>
-
-            <Box sx={{ display: "flex" }}>
-              <Typography>Supporting Document</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
-            </Box>
-            <FormControl
-              component="fieldset"
-              error={Boolean(meta3D.touched && meta3D.error)}
-            >
-              <SuportingDocument
-                nameDesc={`${curriculum3Doc.name}.discription`}
-                nameFile={`${curriculum3Doc.name}.fileItem`}
-                acceptedFileTypes=".pdf"
-                maxFileSizeMB={10}
-                fullWidth
-                title="Choose a file"
-                placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-              />
-              {meta3D.touched && meta3D.error && (
-                <FormHelperText>{meta3D.error}</FormHelperText>
               )}
             </FormControl>
           </CardContent>
@@ -282,9 +345,8 @@ export function CurriculumForm() {
               <Typography variant="h6">
                 1.4 Practical and Industry Focus
               </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Industry focus metrics" />
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography sx={{ mb: 1 }}>
@@ -296,8 +358,8 @@ export function CurriculumForm() {
                   error={Boolean(meta41.touched && meta41.error)}
                 >
                   <AutoFieldText
-                    name={curriculum41.name}
-                    value={curriculum41.value}
+                    name={form1Curriculum41.name}
+                    value={form1Curriculum41.value}
                   />
                   {meta41.touched && meta41.error && (
                     <FormHelperText>{meta41.error}</FormHelperText>
@@ -314,8 +376,8 @@ export function CurriculumForm() {
                   error={Boolean(meta42.touched && meta42.error)}
                 >
                   <InputTextField
-                    name={curriculum42.name}
-                    value={curriculum42.value}
+                    name={form1Curriculum42.name}
+                    value={form1Curriculum42.value}
                   />
                   {meta42.touched && meta42.error && (
                     <FormHelperText>{meta42.error}</FormHelperText>
@@ -325,16 +387,16 @@ export function CurriculumForm() {
               <Grid item xs={12}>
                 <Typography sx={{ mb: 1 }}>
                   1.4.2 Percentage of programmes with projects / internships,
-                  credited into the curriculum during the latest completed
-                  academic year.
+                  (semester-long, summer, winter, etc.) credited into the
+                  curriculum during the latest completed academic year
                 </Typography>
                 <FormControl
                   component="fieldset"
                   error={Boolean(meta43.touched && meta43.error)}
                 >
                   <AutoFieldText
-                    name={curriculum43.name}
-                    value={curriculum43.value}
+                    name={form1Curriculum43.name}
+                    value={form1Curriculum43.value}
                   />
                   {meta43.touched && meta43.error && (
                     <FormHelperText>{meta43.error}</FormHelperText>
@@ -344,16 +406,16 @@ export function CurriculumForm() {
               <Grid item xs={12}>
                 <Typography sx={{ mb: 1 }}>
                   1.4.2.1 Number of programmes with projects / internships,
-                  credited into the curriculum during the latest completed
-                  academic year.
+                  (semester-long, summer, winter, etc.) credited into the
+                  curriculum during the latest completed academic year.
                 </Typography>
                 <FormControl
                   component="fieldset"
                   error={Boolean(meta44.touched && meta44.error)}
                 >
                   <InputTextField
-                    name={curriculum44.name}
-                    value={curriculum44.value}
+                    name={form1Curriculum44.name}
+                    value={form1Curriculum44.value}
                   />
                   {meta44.touched && meta44.error && (
                     <FormHelperText>{meta44.error}</FormHelperText>
@@ -361,12 +423,31 @@ export function CurriculumForm() {
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
+                <Typography sx={{ mb: 1 }}>
+                  1.4.2.2 Total number of programmes during the latest completed
+                  academic year.
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(meta45.touched && meta45.error)}
+                >
+                  <InputTextField
+                    name={form1Curriculum45.name}
+                    value={form1Curriculum45.value}
+                  />
+                  {meta45.touched && meta45.error && (
+                    <FormHelperText>{meta45.error}</FormHelperText>
+                  )}
+                </FormControl>
+              </Grid>
+
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
+                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {curriculum4Doc.value.map((item, idx) => (
+                {form1Curriculum4Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -377,44 +458,47 @@ export function CurriculumForm() {
                     }}
                   >
                     <SuportingDocument
-                      name={`curriculum4Doc[${idx}].fileItem`}
-                      value={item.fileItem}
+                      QuestionId={"1.4"}
+                      nameFile={`form1Curriculum4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
+                      value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
+                        const updated = form1Curriculum4Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
+                        const updated = form1Curriculum4Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ curriculum4Doc: updated }));
+                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum4Doc.value.length > 1 && (
+                    {form1Curriculum4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("curriculum4Doc", idx)}
+                        onClick={() => handleRemove("form1Curriculum4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
-                        <CloseIcon fontSize="small" />
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum4Doc.value.length - 1 &&
-                      curriculum4Doc.value.length < 5 && (
+                    {idx === form1Curriculum4Doc.value.length - 1 &&
+                      form1Curriculum4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("curriculum4Doc")}
+                          onClick={() =>
+                            handleAdd("form1Curriculum4Doc", "1.4.2.2")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -438,7 +522,7 @@ export function CurriculumForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.5 Skill Orientation</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Skill-oriented courses alignment" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item>
@@ -451,78 +535,15 @@ export function CurriculumForm() {
                   error={Boolean(meta5.touched && meta5.error)}
                 >
                   <MultiSelectCheckboxField
-                    name={curriculum5.name}
-                    value={curriculum5.value}
+                    QuestionId={"1.5"}
+                    name={form1Curriculum5.name}
+                    value={form1Curriculum5.value}
                     options={["NSQF only", "NHEQF only", "NSQF & NHEQF"]}
                   />
                   {meta5.touched && meta5.error && (
                     <FormHelperText>{meta5.error}</FormHelperText>
                   )}
                 </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum5Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum5Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum5Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum5Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum5Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum5Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum5Doc.value.length - 1 &&
-                      curriculum5Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum5Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
               </Grid>
             </Grid>
           </CardContent>
@@ -538,7 +559,18 @@ export function CurriculumForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.6 Indian Knowledge System</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Only activities related to IKS to be claimed",
+                      "Report should consists photographs, circulars, notifications, correspondence",
+                    ].map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                }
+              />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item>
@@ -550,8 +582,9 @@ export function CurriculumForm() {
                   error={Boolean(meta6.touched && meta6.error)}
                 >
                   <MultiSelectCheckboxField
-                    name={curriculum6.name}
-                    value={curriculum6.value}
+                    QuestionId={"1.6"}
+                    name={form1Curriculum6.name}
+                    value={form1Curriculum6.value}
                     options={[
                       "Guest lectures on IKS",
                       "Workshops/seminars on IKS",
@@ -562,71 +595,6 @@ export function CurriculumForm() {
                     <FormHelperText>{meta6.error}</FormHelperText>
                   )}
                 </FormControl>
-              </Grid>
-
-              <Grid item xs={12}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐2 supporting docs here" />
-                </Box>
-
-                {curriculum6Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SuportingDocument
-                      name={`curriculum6Doc[${idx}].fileItem`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = curriculum6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ curriculum6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = curriculum6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ curriculum6Doc: updated }));
-                      }}
-                    />
-
-                    {/* 2. Always show a remove button for every item */}
-                    {curriculum6Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("curriculum6Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === curriculum6Doc.value.length - 1 &&
-                      curriculum6Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("curriculum6Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
               </Grid>
             </Grid>
           </CardContent>
@@ -644,13 +612,13 @@ export function CurriculumForm() {
               <Typography variant="h6">
                 1.7 Online and Blended Learning
               </Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography sx={{ mb: 1 }}>
                   Percentage of online courses offered through SWAYAM / SWAYAM
-                  Plus and other platforms recognized by the University,
+                  Plus and other platforms recognized by the University, and
                   credited into the curriculum during the last three years
                 </Typography>
                 <FormControl
@@ -658,8 +626,8 @@ export function CurriculumForm() {
                   error={Boolean(meta7.touched && meta7.error)}
                 >
                   <AutoFieldText
-                    name={curriculum7.name}
-                    value={curriculum7.value}
+                    name={form1Curriculum7.name}
+                    value={form1Curriculum7.value}
                   />
                   {meta7.touched && meta7.error && (
                     <FormHelperText>{meta7.error}</FormHelperText>
@@ -677,13 +645,92 @@ export function CurriculumForm() {
                   error={Boolean(meta71.touched && meta71.error)}
                 >
                   <InputTextField
-                    name={curriculum71.name}
-                    value={curriculum71.value}
+                    name={form1Curriculum71.name}
+                    value={form1Curriculum71.value}
                   />
                   {meta71.touched && meta71.error && (
                     <FormHelperText>{meta71.error}</FormHelperText>
                   )}
                 </FormControl>
+              </Grid>
+
+              <Grid item xs={12}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
+                          "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form1Curriculum7Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SuportingDocument
+                      QuestionId={"1.7"}
+                      nameFile={`form1Curriculum4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form1Curriculum7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileItem: file } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Curriculum7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                      }}
+                    />
+
+                    {form1Curriculum7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Curriculum7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form1Curriculum7Doc.value.length - 1 &&
+                      form1Curriculum7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form1Curriculum7Doc", "1.7.1")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
               </Grid>
             </Grid>
           </CardContent>
@@ -699,7 +746,18 @@ export function CurriculumForm() {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.8 Curriculum Revision</Typography>
-              <HelpTooltip title="Year of graduation of latest Batch" />
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Random 5% sample (system generated) will be asked",
+                      "Renaming/minor changes in the course content not to be claimed",
+                    ].map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                }
+              />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
@@ -712,8 +770,8 @@ export function CurriculumForm() {
                   error={Boolean(meta8.touched && meta8.error)}
                 >
                   <AutoFieldText
-                    name={curriculum8.name}
-                    value={curriculum8.value}
+                    name={form1Curriculum8.name}
+                    value={form1Curriculum8.value}
                   />
                   {meta8.touched && meta8.error && (
                     <FormHelperText>{meta8.error}</FormHelperText>
@@ -730,31 +788,92 @@ export function CurriculumForm() {
                   error={Boolean(meta81.touched && meta81.error)}
                 >
                   <InputTextField
-                    name={curriculum81.name}
-                    value={curriculum81.value}
+                    name={form1Curriculum81.name}
+                    value={form1Curriculum81.value}
                   />
                   {meta81.touched && meta81.error && (
                     <FormHelperText>{meta81.error}</FormHelperText>
                   )}
                 </FormControl>
               </Grid>
+
               <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  1.8.1.1 Number of courses introduced or revised across all
-                  programmes during the last three years
-                </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta82.touched && meta82.error)}
-                >
-                  <InputTextField
-                    name={curriculum82.name}
-                    value={curriculum82.value}
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
+                          "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
                   />
-                  {meta82.touched && meta82.error && (
-                    <FormHelperText>{meta82.error}</FormHelperText>
-                  )}
-                </FormControl>
+                </Box>
+
+                {form1Curriculum84.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SuportingDocument
+                      QuestionId={"1.8"}
+                      nameFile={`form1Curriculum84[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum84[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum84[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form1Curriculum84.value.map((d, i) =>
+                          i === idx ? { ...d, fileItem: file } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum84: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Curriculum84.value.map((d, i) =>
+                          i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum84: updated }));
+                      }}
+                    />
+
+                    {form1Curriculum84.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Curriculum84", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form1Curriculum84.value.length - 1 &&
+                      form1Curriculum84.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form1Curriculum84", "1.8.1")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
               </Grid>
             </Grid>
           </CardContent>

@@ -13,12 +13,14 @@ const routes = {
   CLARIFICATION: "/clarification",
   IRBADASHBOARD: "/irba",
   IRBATABLE: "/irbatable",
-  ISAREXTENDEDPROFILE: "/isar/extendedprofile",
+
+  ISARISARDASHBOARD: "/isar/university/isardashboard",
+  ISARPROFILEUNIVERSITY: "/isar/university/profileofuniversity",
+  ISAREXTENDEDSUMMARY: "/isar/university/executivesummary",
+  ISAREXTENDEDPROFILE: "/isar/university/extendedprofile",
   ISARQAF: "/isar/qaf",
-  ISAREXTENDEDSUMMARY: "/isar/executivesummary",
-  ISARPROFILEUNIVERSITY: "/isar/profileuniversity",
-  ISARSTUDENTDETAILS: "/isar/studentdetails",
-  ISARISARDASHBOARD: "/isar/isardashboard",
+  ISARSTUDENTDETAILS: "/isar/university/studentdetails",
+
   // COORDINATOR_CLARIFICATION: "/coordinator",
   COORDINATOR_CLARIFICATION_COLLEGE: "/irbatable/college",
   COORDINATOR_CLARIFICATION_UNIVERSITY: "/irbatable/university",
@@ -26,6 +28,32 @@ const routes = {
   MANAGEUSER: "/admin/manageuser",
   MANAGEROLE: "/admin/managerole",
   MANAGEORGANIZATION: "/admin/manageorganization",
+
+  // ISAR - University (need to be used)
+  isarUniversityDashboard: "/isar/university/isardashboard",
+  isarUniversityProfileOfUniversity: "/isar/university/profileofuniversity",
+  isarUniversityExtendedSummary: "/isar/university/executivesummary",
+  isarUniversityExtendedProfile: "/isar/university/extendedprofile",
+  isarUniversityQaf: "/isar/university/qaf",
+  isarUniversityStudentDetails: "/isar/university/studentdetails",
+
+  // ISAR - AffiliateCollege
+  isarCollegeDashboard: "/isar/affiliatecollege/isardashboard",
+  isarCollegeProfileOfCollege:
+    "/isar/affiliatecollege/profileofaffiliatecollege",
+  isarCollegeExecutiveSummary: "/isar/affiliatecollege/executivesummary",
+  isarCollegeExtendedProfile: "/isar/affiliatecollege/extendedprofile",
+  isarCollegeQaf: "/isar/affiliatecollege/qaf",
+  isarCollegeStudentDetails: "/isar/affiliatecollege/studentdetails",
+
+  // ISAR - AutonomousCollege
+  isarAutoCollegeDashboard: "/isar/autonomouscollege/isardashboard",
+  isarAutoCollegeProfileOfCollege:
+    "/isar/autonomouscollege/profileofautonomouscollege",
+  isarAutoCollegeExecutiveSummary: "/isar/autonomouscollege/executivesummary",
+  isarAutoCollegeExtendedProfile: "/isar/autonomouscollege/extendedprofile",
+  isarAutoCollegeQaf: "/isar/autonomouscollege/qaf",
+  isarAutoCollegeStudentDetails: "/isar/autonomouscollege/studentdetails",
 };
 
 export default routes;
