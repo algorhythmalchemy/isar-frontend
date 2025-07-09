@@ -50,10 +50,10 @@ const AdminDashboard = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const response = await getDashboardStatistics();
-
+        const responseData = await getDashboardStatistics();
+        const response = responseData.data.dashboard;
+        // console.log(response);
         if (response && response.success) {
-          // Transform the API data to match our component's expected structure
           const transformedData = {
             cards: response.data.cards.map((card) => ({
               ...card,
