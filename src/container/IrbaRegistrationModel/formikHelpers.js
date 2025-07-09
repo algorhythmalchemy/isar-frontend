@@ -12,6 +12,7 @@ export const setBasicDetails = (formik, details = {}) => {
     details.institutionEmailId || ""
   );
   formik.setFieldValue("collegeName", details.nameOfInstitute || "");
+  formik.setFieldValue("universityName", details.nameOfInstitute || "");
 };
 
 export const setBasicEligibility = (formik, eligibility = {}) => {
@@ -160,7 +161,7 @@ export const handleGeneralInfo = async (
         grade: record?.grade?.gradeId || "",
         cgpa: record?.cgpa || "",
         declarationDate: record?.declarationDate
-          ? dayjs(record.declarationDate)
+          ? dayjs(record.declarationDate, "DD-MM-YYYY").format("YYYY-MM-DD")
           : null,
       })
     );
@@ -219,10 +220,7 @@ export const handleAcademicInfo = async (
     data.collegeAffiliationDetails?.collegeDiscipline?.disciplineId || ""
   );
   const ugc = data.ugcRecognitionDetails || {};
-  formik.setFieldValue(
-    "section2f",
-    ugc.section2f?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section2f", ugc.section2f?.recognitionStatus || "");
   formik.setFieldValue(
     "section2fFileFileId",
     ugc.section2f?.recognitionDocument?.fileId || ""
@@ -232,10 +230,7 @@ export const handleAcademicInfo = async (
     dayjs(ugc.section2f?.dateOfRecognition, "DD-MM-YYYY").format("YYYY-MM-DD")
   );
 
-  formik.setFieldValue(
-    "section12B",
-    ugc.section12b?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section12B", ugc.section12b?.recognitionStatus || "");
   formik.setFieldValue(
     "section12BFileFileId",
     ugc.section12b?.recognitionDocument?.fileId || ""
@@ -267,9 +262,7 @@ export const handleAcademicInfo = async (
           label: deg.programName,
           value: deg.programId,
         })) || [];
-    } catch (err) {
-      console.error("Error fetching degrees:", err);
-    }
+    } catch (err) {}
 
     let SRARecognitionOptions = [];
     try {
@@ -282,9 +275,7 @@ export const handleAcademicInfo = async (
       SRARecognitionOptions = allSRA.filter((opt) =>
         sraPrograms.some((prog) => prog?.selectedSra?.sraId === opt.value)
       );
-    } catch (err) {
-      console.error("Error fetching SRA:", err);
-    }
+    } catch (err) {}
 
     return {
       level: levelId,
@@ -323,7 +314,7 @@ export const handleGeneralInfoUni = async (
     studentEnrollment = {},
     previousAccreditation = {},
   } = data;
-  formik.setFieldValue("universityName", institutionDetails.name || "");
+
   formik.setFieldValue(
     "aisheCertificateFileId",
     institutionDetails.aisheCertificateDocument?.fileId || ""
@@ -397,30 +388,27 @@ export const handleGeneralInfoUni = async (
 
   formik.setFieldValue(
     "genderSpecific",
-    classification?.genderClassification?.universityByGenderId || ""
+    classification.genderClassification?.universityByGenderId || ""
   );
   formik.setFieldValue(
     "natureByManagement",
-    classification?.natureByManagement?.managementId || ""
+    classification.natureByManagement?.managementId || ""
   );
   formik.setFieldValue(
     "natureOfFunding",
-    classification?.natureByManagement?.privateCategory || ""
+    classification.natureByManagement?.privateCategory || ""
   );
 
   formik.setFieldValue(
     "natureOfUniversityAct",
-    classification?.natureByAct?.establishId
+    classification.natureByAct?.establishId
   );
   formik.setFieldValue(
     "specialStatus",
-    classification?.specialStatus?.specialStatusId
+    classification.specialStatus?.specialStatusId
   );
-  formik.setFieldValue("typeOfUniversity", classification?.type);
-  formik.setFieldValue(
-    "specificType",
-    classification?.discipline?.disciplineId
-  );
+  formik.setFieldValue("typeOfUniversity", classification.type);
+  formik.setFieldValue("specificType", classification.discipline?.disciplineId);
 
   formik.setFieldValue("maleStudents", studentEnrollment.male || "");
   formik.setFieldValue("femaleStudents", studentEnrollment.female || "");
@@ -442,7 +430,7 @@ export const handleGeneralInfoUni = async (
         grade: record?.grade?.gradeId || "",
         cgpa: record?.cgpa || "",
         declarationDate: record?.declarationDate
-          ? dayjs(record.declarationDate, "DD-MM-YYYY")
+          ? dayjs(record.declarationDate, "DD-MM-YYYY").format("YYYY-MM-DD")
           : null,
       })
     );
@@ -544,10 +532,7 @@ export const handleAcademicInfoUni = async (
     data.collegeAffiliationDetails?.discipline || ""
   );
   const ugc = data.ugcRecognitionDetails || {};
-  formik.setFieldValue(
-    "section2f",
-    ugc.section2f?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section2f", ugc.section2f?.recognitionStatus || "");
   formik.setFieldValue(
     "section2fFileId",
     ugc.section2f?.recognitionDocument?.fileId || ""
@@ -558,10 +543,7 @@ export const handleAcademicInfoUni = async (
     dayjs(ugc.section2f?.dateOfRecognition, "DD-MM-YYYY").format("YYYY-MM-DD")
   );
 
-  formik.setFieldValue(
-    "section12B",
-    ugc.section12b?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section12B", ugc.section12b?.recognitionStatus || "");
   formik.setFieldValue(
     "section12BFileId",
     ugc.section12b?.recognitionDocument?.fileId || ""
@@ -571,10 +553,7 @@ export const handleAcademicInfoUni = async (
     dayjs(ugc.section12b?.dateOfRecognition, "DD-MM-YYYY").format("YYYY-MM-DD")
   );
 
-  formik.setFieldValue(
-    "section3",
-    ugc.section3?.recognitionStatus.toLowerCase() || ""
-  );
+  formik.setFieldValue("section3", ugc.section3?.recognitionStatus || "");
   formik.setFieldValue(
     "section3FileId",
     ugc.section3?.recognitionDocument?.fileId || ""
@@ -606,9 +585,7 @@ export const handleAcademicInfoUni = async (
           label: deg.programName,
           value: deg.programId,
         })) || [];
-    } catch (err) {
-      console.error("Error fetching degrees:", err);
-    }
+    } catch (err) {}
 
     let SRARecognitionOptions = [];
     try {
@@ -621,9 +598,7 @@ export const handleAcademicInfoUni = async (
       SRARecognitionOptions = allSRA.filter((opt) =>
         sraPrograms.some((prog) => prog?.selectedSra?.sraId === opt.value)
       );
-    } catch (err) {
-      console.error("Error fetching SRA:", err);
-    }
+    } catch (err) {}
 
     return {
       level: levelId,
