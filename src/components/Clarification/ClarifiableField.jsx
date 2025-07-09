@@ -1,0 +1,105 @@
+import React from "react";
+import {
+  Box,
+  Grid,
+  IconButton,
+  Tooltip,
+  Typography,
+  useTheme,
+} from "@mui/material";
+import AddCommentIcon from "@mui/icons-material/AddComment";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import EditNoteIcon from "@mui/icons-material/EditNote";
+
+/**
+ * Wraps any field and adds a clarification icon (+ or ✅) with tooltip.
+ */
+const ClarifiableField = ({
+  children,
+  fieldName,
+  fieldLabel,
+  values,
+  openClarificationDialog,
+  viewOnly,
+}) => {
+  const clarification = values?.clarificationData?.[fieldName];
+  const hasClarification =
+    clarification?.isClarificationRequired &&
+    clarification?.clarificationMessage;
+  const theme = useTheme();
+  return (
+    <Box>
+      {viewOnly === false ? (
+        <Box display="flex" alignItems="center" gap={1}>
+          {children}
+
+          <Tooltip
+            title={
+              hasClarification
+                ? `Clarification: ${clarification.clarificationMessage}`
+                : "Add clarification"
+            }
+            arrow
+            placement="top"
+          >
+            {hasClarification ? (
+              <Box display="flex" alignItems="center">
+                <CheckCircleIcon color="success" fontSize="medium" />
+              </Box>
+            ) : (
+              <IconButton
+                color="primary"
+                size="medium"
+                onClick={() => openClarificationDialog(fieldName, fieldLabel)}
+                sx={{ p: 0.5 }}
+              >
+                <AddCommentIcon fontSize="medium" />
+              </IconButton>
+            )}
+          </Tooltip>
+        </Box>
+      ) : (
+        <Box display="flex" alignItems="center" gap={1}>
+          {children}
+          {hasClarification && (
+            <Box display="flex" alignItems="center">
+              <CheckCircleIcon color="success" fontSize="medium" />
+            </Box>
+          )}
+        </Box>
+      )}
+
+      {clarification?.clarificationMessage && (
+        <Box
+          display="flex"
+          alignItems="center"
+          flexWrap="wrap"
+          my={1}
+          gap={1}
+          sx={{ wordBreak: "break-word" }}
+        >
+          <Typography
+            variant="body2"
+            color={theme?.palette.success.light}
+            sx={{ wordBreak: "break-word", whiteSpace: "pre-line", flex: 1 }}
+          >
+            {clarification?.clarificationMessage}
+          </Typography>
+
+          {viewOnly === false && (
+            <IconButton
+              color="warning"
+              size="medium"
+              onClick={() => openClarificationDialog(fieldName, fieldLabel)}
+              sx={{ p: 0.5 }}
+            >
+              <EditNoteIcon fontSize="inherit" />
+            </IconButton>
+          )}
+        </Box>
+      )}
+    </Box>
+  );
+};
+
+export default ClarifiableField;

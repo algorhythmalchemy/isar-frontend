@@ -1,8 +1,13 @@
 // routesConfig.js
-import routes from './routes';
+import routes from "./routes";
 
 const routesConfig = {
   [routes.HOME]: {
+    protected: false,
+    guestOnly: false,
+  },
+
+  [routes.ISARQAF]: {
     protected: false,
     guestOnly: false,
   },

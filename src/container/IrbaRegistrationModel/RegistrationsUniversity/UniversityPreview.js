@@ -1,8 +1,4 @@
-import React, { useEffect, useState } from "react";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
+import React, { useEffect, useMemo, useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,23 +7,39 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress"; // Import for loading spinner
+import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { getInstituteDetails, PreviewFile } from "@/lib/axiosApiServices";
-import { useAuth } from "@/context/AuthContext";
+import InfoIcon from "@mui/icons-material/Info";
+import {
+  getClarificationStepAll,
+  getInstituteDetailsForID,
+  PreviewFile,
+  statusClarification,
+} from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
+import { useAuth } from "@/context/AuthContext";
+import DialogActions from "@mui/material/DialogActions";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import { useRouter } from "next/router";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-// Helper to display a key-value pair neatly
+// Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
   <Grid
     container
     spacing={2}
-    sx={{ mb: 1.5, borderBottom: "1px solid #eee", pb: 1 }}
+    sx={{
+      mb: 1.5,
+      borderBottom: "1px solid #eee",
+      pb: 1,
+    }}
   >
     <Grid item xs={12} md={5}>
       <Typography variant="body1" sx={{ fontWeight: "bold" }}>
@@ -42,20 +54,19 @@ const DataRow = ({ label, value }) => (
   </Grid>
 );
 
-// Helper to format values for display
+// Helper to format values for display (with file preview and type handling)
 const formatDisplayValue = (value, fieldType) => {
   if (value === null || value === undefined || value === "") return "N/A";
 
-  // CHANGED: Handle file objects from API which might have a fileId
   if (fieldType === "file") {
-    // API might return a fileId directly or an object with a fileId
-    const fileId = typeof value === "object" ? value.fileId : value;
+    const fileId =
+      typeof value === "object" && value !== null ? value.fileId : value;
     if (!fileId) return "N/A";
 
     const handlePreview = async (e) => {
       e.preventDefault();
       try {
-        const result = await PreviewFile(fileId);
+        const result = await PreviewFile(String(fileId));
         if (result instanceof Blob) {
           const blobUrl = URL.createObjectURL(result);
           window.open(blobUrl, "_blank", "noopener,noreferrer");
@@ -64,7 +75,7 @@ const formatDisplayValue = (value, fieldType) => {
         }
       } catch (err) {
         console.error("Error previewing file:", err);
-        alert("Failed to preview file");
+        alert("Failed to preview file.");
       }
     };
 
@@ -82,383 +93,355 @@ const formatDisplayValue = (value, fieldType) => {
   if (fieldType === "date" && dayjs(value).isValid())
     return dayjs(value).format("DD-MM-YYYY");
   if (fieldType === "boolean") return value ? "Yes" : "No";
-  if (fieldType === "radioYesNo" || fieldType === "selectYesNo") {
-    // Adjust for different API return values if necessary
+  if (fieldType === "selectYesNo") {
     const lowerValue = String(value).toLowerCase();
     if (lowerValue === "yes" || lowerValue === "true") return "Yes";
     if (lowerValue === "no" || lowerValue === "false") return "No";
+    return "N/A";
   }
-  if (typeof value === "object" && value.name) return value.name;
-  return String(value);
-};
+  if (typeof value === "object" && value !== null && value.name)
+    return value.name;
 
-// CHANGED: New helper function to get nested values from the API response
-const getNestedValue = (obj, path) => {
-  if (!path || !obj) return undefined;
-  return path.split(".").reduce((acc, part) => acc && acc[part], obj);
+  return String(value);
 };
 
 const UniversityPreview = ({
   steps,
-  onEdit,
   previewData,
-  loading,
-  setLoading,
-  error,
   useGeneralDetailsLabel,
-  setError,
+  setPreviewData,
+  open,
+  onClose,
+  onEdit,
 }) => {
-  const { userInfo } = useAuth();
-  const userRegId = userInfo?.family_name;
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { userInfo } = useAuth();
+  const userRegId = userInfo?.family_name;
+  const router = useRouter();
+  const { clarificationId } = router?.query;
+  const [requireFieldData, setRequireFieldData] = useState({});
+  const { notify } = useNotifier();
+  const statusClarificationUpdate = async () => {
+    try {
+      const data = statusClarification(
+        clarificationId,
+        "clarification_submitted"
+      );
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+      router.push(`/clarification`);
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
-  // const [previewData, setPreviewData] = useState(null);
-  // const [loading, setLoading] = useState(true); // Start with loading true
-  // const [error, setError] = useState(null);
+  useEffect(() => {
+    if (previewData && Object.keys(previewData).length > 0) {
+      setLoading(false);
+    }
+  }, [previewData]);
 
-  // useEffect(() => {
-  //   const fetchInstituteData = async () => {
-  //     if (!userRegId) {
-  //       setLoading(false);
-  //       setError("User registration ID not found.");
-  //       return;
-  //     }
+  const getClarificationStepAllData = async (clarificationId) => {
+    try {
+      const res = await getClarificationStepAll(clarificationId);
+      console.log(res?.data, "update data");
+      setRequireFieldData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-  //     setLoading(true);
-  //     setError(null);
-  //     try {
-  //       const data = await getInstituteDetails(userRegId);
-  //       if (data) {
-  //         setPreviewData(data);
-  //       } else {
-  //         setError("No details found for this institute.");
-  //       }
-  //     } catch (err) {
-  //       console.error("Error fetching institute details:", err);
-  //       setError("Failed to fetch institute details. Please try again later.");
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
+  useEffect(() => {
+    if (clarificationId !== undefined) {
+      getClarificationStepAllData(clarificationId);
+    }
+  }, [clarificationId]);
 
-  //   fetchInstituteData();
-  // }, [userRegId]);
+  console.log(requireFieldData, "requireFieldData");
 
   const handleEditClick = (event, stepIndex) => {
-    event.stopPropagation();
-    setEditingStepIndex((prev) => (prev === stepIndex ? null : stepIndex));
-    setExpandedIndex(stepIndex);
+    onEdit(stepIndex);
   };
+
+  const generalInfoStepName = useGeneralDetailsLabel
+    ? "General Details"
+    : "General Information";
 
   const renderEditComponent = (stepName) => {
     switch (stepName) {
       case "Basic Eligibility":
-        return <BasicEligibility />;
+        return (
+          <BasicEligibility
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.basicEligibility}
+          />
+        );
       case "General Information":
-      case "General Details": // Support for alternate name
-        return <GeneralInformation />;
+      case "General Details":
+        return (
+          <GeneralInformation
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.generalInformation}
+          />
+        );
       case "Academic Information":
       case "Academic Details":
-        return <AcademicInformation />;
+        return (
+          <AcademicInformation
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.academicInformation}
+          />
+        );
       case "Declaration & Payment":
-        return <DeclarationPayment />;
+        return (
+          <DeclarationPayment
+            previewData={previewData}
+            clarificationId={clarificationId === undefined ? true : false}
+            requireToUpadte={requireFieldData?.declarationAndPayment}
+          />
+        );
       default:
         return null;
     }
   };
 
-  // CHANGED: The configuration now uses dot-notation keys to match the API response structure.
-  const previewConfig = {
-    "Basic Eligibility": [
-      {
-        key: "basicEligibility.establishmentInfo.establishmentDocument",
-        label: "Document for Establishment of University",
-        type: "file",
-      },
-      {
-        key: "basicEligibility.establishmentInfo.establishmentDate",
-        label: "Date of Establishment",
-        type: "date",
-      },
-      {
-        key: "basicEligibility.graduationRecord.recordsAvailable",
-        label: "Two Batches of Students Graduated",
-        type: "boolean",
-      },
-      {
-        key: "basicEligibility.graduationRecord.latestGraduationYear",
-        label: "Year of Graduation (Latest Batch)",
-      },
-      {
-        key: "basicEligibility.graduationRecord.secondLatestGraduationYear",
-        label: "Year of Graduation (Second Latest Batch)",
-      },
-    ],
-    "General Information": [
-      {
-        key: "generalInformation.institutionDetails.name",
-        label: "Name of the University",
-      },
-      { key: "basicDetails.mhrdAisheId", label: "AISHE ID" },
-      {
-        key: "generalInformation.institutionDetails.aisheCertificateDocument",
-        label: "AISHE Certificate",
-        type: "file",
-      },
-      {
-        key: "generalInformation.institutionDetails.addressLine1",
-        label: "Address Line 1",
-      },
-      {
-        key: "generalInformation.institutionDetails.addressLine2",
-        label: "Address Line 2",
-      },
-      { key: "generalInformation.institutionDetails.state", label: "State" },
-      {
-        key: "generalInformation.institutionDetails.district",
-        label: "District",
-      },
-      {
-        key: "generalInformation.institutionDetails.townOrCity",
-        label: "City",
-      },
-      {
-        key: "generalInformation.institutionDetails.pincode",
-        label: "Pincode",
-      },
-      {
-        key: "generalInformation.institutionDetails.locationType",
-        label: "Location",
-      },
-      {
-        key: "generalInformation.institutionDetails.websiteUrl",
-        label: "Website",
-      },
-      {
-        key: "generalInformation.communicationDetails.headOfInstitution",
-        label: "Head of Institution Name",
-      },
-      {
-        key: "generalInformation.communicationDetails.headDesignation",
-        label: "Designation",
-      },
-      { key: "basicDetails.mobileNo", label: "Registered Mobile Number" },
-      {
-        key: "generalInformation.communicationDetails.alternateMobileNumber",
-        label: "Alternate Number",
-      },
-      { key: "basicDetails.institutionEmailId", label: "Registered Email" },
-      {
-        key: "generalInformation.communicationDetails.alternateEmailId",
-        label: "Alternate e-mail",
-      },
-
-      {
-        key: "generalInformation.qualityAssuranceDetails.iqacDirectorName",
-        label: "Name of the IQAC Director",
-      },
-      {
-        key: "generalInformation.qualityAssuranceDetails.directorDesignation",
-        label: "Designation",
-      },
-      {
-        key: "generalInformation.qualityAssuranceDetails.primaryMobileNumber",
-        label: "Mobile Number",
-      },
-      {
-        key: "generalInformation.qualityAssuranceDetails.alternateMobileNumber",
-        label: "Alternate Number",
-      },
-      {
-        key: "generalInformation.qualityAssuranceDetails.officialEmailId",
-        label: "Official e-mail",
-      },
-      {
-        key: "generalInformation.qualityAssuranceDetails.alternateEmailId",
-        label: "Alternate e-mail",
-      },
-      {
-        key: "generalInformation.classification.natureByAct",
-        label: "Nature of the University",
-      },
-      {
-        key: "generalInformation.classification.specialStatus",
-        label: "Special Status",
-      },
-      {
-        key: "generalInformation.classification.natureByManagement",
-        label: "Nature of the University",
-      },
-      {
-        key: "generalInformation.classification.genderClassification",
-        label: "Specify the University by Gender",
-      },
-      {
-        key: "generalInformation.minorityStatus.minorityInstitution",
-        label: "Is it a Minority Institution?",
-        type: "boolean",
-      },
-      {
-        key: "generalInformation.minorityStatus.minorityCertificateDocument",
-        label: "Minority Status Certificate",
-        type: "file",
-      },
-      {
-        key: "generalInformation.classification.type",
-        label: "Type of University ",
-      },
-      {
-        key: "generalInformation.classification.discipline",
-        label: "Specify Specific Type",
-      },
-
-      {
-        key: "generalInformation.studentEnrollment.male",
-        label: "Male Students",
-      },
-      {
-        key: "generalInformation.studentEnrollment.female",
-        label: "Female Students",
-      },
-      {
-        key: "generalInformation.studentEnrollment.transgender",
-        label: "Transgender Students",
-      },
-      {
-        key: "generalInformation.studentEnrollment.total",
-        label: "Total Students",
-      },
-      {
-        key: "generalInformation.previousAccreditation.accreditedBefore",
-        label: "Previously Accredited by NAAC?",
-        type: "boolean",
-      },
-    ],
-    "Academic Information": [
-      {
-        key: "academicInformation.sraCompliance.isOffersRecognizedPrograms",
-        label: "Offers programs recognized by SRA?",
-        type: "boolean",
-      },
-      {
-        key: "academicInformation.recognizedRegionalUnits[0].isRecognized", // Assuming we check the first one or logic needs adjustment
-        label: "Has any recognized Off-campus/Regional Centre?",
-        type: "boolean",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section2f.recognitionStatus",
-        label: "Recognized under Section 2(f) of UGC Act",
-        type: "selectYesNo",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section2f.recognitionDocument",
-        label: "Section 2(f) Document",
-        type: "file",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section2f.dateOfRecognition",
-        label: "Date of Recognition under Section 2(f)",
-        type: "date",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section12b.recognitionStatus",
-        label: "Recognized under Section 12(B) of UGC Act",
-        type: "selectYesNo",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section12b.recognitionDocument",
-        label: "Section 12(B) Document",
-        type: "file",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section12b.dateOfRecognition",
-        label: "Date of Recognition under Section 12(B)",
-        type: "date",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section3.recognitionStatus",
-        label: "Recognized under Section 3 of UGC Act",
-        type: "selectYesNo",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section3.recognitionDocument",
-        label: "Section 3 Document",
-        type: "file",
-      },
-      {
-        key: "academicInformation.ugcRecognitionDetails.section3.dateOfRecognition",
-        label: "Date of Recognition under Section 3",
-        type: "date",
-      },
-      {
-        key: "academicInformation.parentMinistryJurisdiction.isUnderJurisdiction",
-        label: "Under the purview of a Central/State Ministry?",
-        type: "boolean",
-      },
-      {
-        key: "academicInformation.parentMinistryJurisdiction.jurisdictionType",
-        label: "Specify Ministry (Central/State)",
-      },
-      {
-        key: "academicInformation.parentMinistryJurisdiction.nameOfTheMinistry",
-        label: "Name of Ministry",
-      },
-      {
-        key: "academicInformation.parentMinistryJurisdiction.jurisdictionDocument",
-        label: "Ministry Jurisdiction Document",
-        type: "file",
-      },
-    ],
-    "Declaration & Payment": [
-      {
-        key: "declarationAndPayment.affidavitDocument",
-        label: "Affidavit Document",
-        type: "file",
-      },
-      { key: "declarationAndPayment.gstNumber", label: "GST Number" },
-    ],
-  };
-
-  // CHANGED: renderStepContent now uses the getNestedValue helper and reads from previewData.
-  const renderStepContent = (stepName) => {
-    const fields = previewConfig[stepName] || [];
-    return fields?.map((field) => (
-      <DataRow
-        key={field.key}
-        label={field.label}
-        value={formatDisplayValue(
-          getNestedValue(previewData, field.key),
-          field.type
-        )}
-      />
-    ));
-  };
-
-  // CHANGED: This function is updated to read from the nested previewData structure.
-  const renderAccreditationHistory = () => {
-    const isAccredited = getNestedValue(
-      previewData,
-      "generalInformation.previousAccreditation.accreditedBefore"
+  const renderBasicEligibility = () => {
+    const data = previewData?.basicEligibility;
+    return (
+      <>
+        <DataRow
+          label="Document for Establishment of University"
+          value={formatDisplayValue(
+            data?.establishmentInfo?.establishmentDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Date of Establishment"
+          value={formatDisplayValue(
+            data?.establishmentInfo?.establishmentDate,
+            "date"
+          )}
+        />
+        <DataRow
+          label="Two Batches of Students Graduated"
+          value={formatDisplayValue(
+            data?.graduationRecord?.recordsAvailable,
+            "boolean"
+          )}
+        />
+        <DataRow
+          label="Year of Graduation (Latest Batch)"
+          value={data?.graduationRecord?.latestGraduationYear || "N/A"}
+        />
+        <DataRow
+          label="Year of Graduation (Second Latest Batch)"
+          value={data?.graduationRecord?.secondLatestGraduationYear || "N/A"}
+        />
+      </>
     );
-    const records =
-      getNestedValue(
-        previewData,
-        "generalInformation.previousAccreditation.accreditationRecords"
-      ) || [];
+  };
 
-    if (!isAccredited || records.length === 0) return null;
+  const renderGeneralInformation = () => {
+    const generalInfo = previewData?.generalInformation;
+    const basicDetails = previewData?.basicDetails;
+    return (
+      <>
+        <DataRow
+          label="Name of the University"
+          value={generalInfo?.institutionDetails?.name || "N/A"}
+        />
+        <DataRow label="AISHE ID" value={basicDetails?.mhrdAisheId || "N/A"} />
+        <DataRow
+          label="AISHE Certificate"
+          value={formatDisplayValue(
+            generalInfo?.institutionDetails?.aisheCertificateDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Address Line 1"
+          value={generalInfo?.institutionDetails?.addressLine1 || "N/A"}
+        />
+        <DataRow
+          label="Address Line 2"
+          value={generalInfo?.institutionDetails?.addressLine2 || "N/A"}
+        />
+        <DataRow
+          label="State"
+          value={generalInfo?.institutionDetails?.state?.stateName || "N/A"}
+        />
+        <DataRow
+          label="District"
+          value={
+            generalInfo?.institutionDetails?.district?.districtName || "N/A"
+          }
+        />
+        <DataRow
+          label="City"
+          value={generalInfo?.institutionDetails?.townOrCity || "N/A"}
+        />
+        <DataRow
+          label="Pincode"
+          value={generalInfo?.institutionDetails?.pincode || "N/A"}
+        />
+        <DataRow
+          label="Location"
+          value={generalInfo?.institutionDetails?.locationType || "N/A"}
+        />
+        <DataRow
+          label="Website"
+          value={generalInfo?.institutionDetails?.websiteUrl || "N/A"}
+        />
+        <DataRow
+          label="Head of Institution Name"
+          value={generalInfo?.communicationDetails?.headOfInstitution || "N/A"}
+        />
+        <DataRow
+          label="Designation"
+          value={generalInfo?.communicationDetails?.headDesignation || "N/A"}
+        />
+        <DataRow
+          label="Registered Mobile Number"
+          value={basicDetails?.mobileNo || "N/A"}
+        />
+        <DataRow
+          label="Alternate Number"
+          value={
+            generalInfo?.communicationDetails?.alternateMobileNumber || "N/A"
+          }
+        />
+        <DataRow
+          label="Registered Email"
+          value={basicDetails?.institutionEmailId || "N/A"}
+        />
+        <DataRow
+          label="Alternate e-mail"
+          value={generalInfo?.communicationDetails?.alternateEmailId || "N/A"}
+        />
+        <DataRow
+          label="Name of the IQAC Director"
+          value={
+            generalInfo?.qualityAssuranceDetails?.iqacDirectorName || "N/A"
+          }
+        />
+        <DataRow
+          label="Designation"
+          value={
+            generalInfo?.qualityAssuranceDetails?.directorDesignation || "N/A"
+          }
+        />
+        <DataRow
+          label="Mobile Number"
+          value={
+            generalInfo?.qualityAssuranceDetails?.primaryMobileNumber || "N/A"
+          }
+        />
+        <DataRow
+          label="Alternate Number"
+          value={
+            generalInfo?.qualityAssuranceDetails?.alternateMobileNumber || "N/A"
+          }
+        />
+        <DataRow
+          label="Official e-mail"
+          value={generalInfo?.qualityAssuranceDetails?.officialEmailId || "N/A"}
+        />
+        <DataRow
+          label="Alternate e-mail"
+          value={
+            generalInfo?.qualityAssuranceDetails?.alternateEmailId || "N/A"
+          }
+        />
+        <DataRow
+          label="Nature of the University"
+          value={
+            generalInfo?.classification?.natureByAct?.establishName || "N/A"
+          }
+        />
+        <DataRow
+          label="Is it a Minority Institution?"
+          value={formatDisplayValue(
+            generalInfo?.minorityStatus?.minorityInstitution,
+            "boolean"
+          )}
+        />
+        <DataRow
+          label="Minority Status Certificate"
+          value={formatDisplayValue(
+            generalInfo?.minorityStatus?.minorityCertificateDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Male Students"
+          value={generalInfo?.studentEnrollment?.male ?? "N/A"}
+        />
+        <DataRow
+          label="Female Students"
+          value={generalInfo?.studentEnrollment?.female ?? "N/A"}
+        />
+        <DataRow
+          label="Transgender Students"
+          value={generalInfo?.studentEnrollment?.transgender ?? "N/A"}
+        />
+        <DataRow
+          label="Total Students"
+          value={generalInfo?.studentEnrollment?.total ?? "N/A"}
+        />
+        <DataRow
+          label="Previously Accredited by NAAC?"
+          value={formatDisplayValue(
+            generalInfo?.previousAccreditation?.accreditedBefore,
+            "boolean"
+          )}
+        />
+      </>
+    );
+  };
+
+  const renderAccreditationHistory = () => {
+    const accreditation =
+      previewData?.generalInformation?.previousAccreditation;
+    if (
+      !accreditation?.accreditedBefore ||
+      !accreditation.accreditationRecords?.length
+    )
+      return null;
 
     return (
       <Box sx={{ mt: 2, p: 2, border: "1px solid #ccc", borderRadius: 1 }}>
         <Typography variant="h6" gutterBottom>
           Accreditation History
         </Typography>
-        {records.map((item, index) => (
+        {accreditation.accreditationRecords.map((item, index) => (
           <Box key={index} sx={{ mb: 2, p: 1, borderBottom: "1px solid #ddd" }}>
             <DataRow
               label={`Cycle ${item.cycle || index + 1} Grade`}
-              value={item.grade || "N/A"}
+              value={item.grade?.gradeName || "N/A"}
             />
             <DataRow label="CGPA" value={item.cgpa || "N/A"} />
             <DataRow
@@ -471,15 +454,113 @@ const UniversityPreview = ({
     );
   };
 
-  // CHANGED: This function is updated to read from the nested previewData structure.
+  const renderAcademicInformation = () => {
+    const academicInfo = previewData?.academicInformation;
+    return (
+      <>
+        <DataRow
+          label="Offers programs recognized by SRA?"
+          value={formatDisplayValue(
+            academicInfo?.sraCompliance?.isOffersRecognizedPrograms,
+            "boolean"
+          )}
+        />
+        <DataRow
+          label="Has any recognized Off-campus/Regional Centre?"
+          value={formatDisplayValue(
+            academicInfo?.recognizedRegionalUnits?.[0]?.isRecognized,
+            "boolean"
+          )}
+        />
+        <DataRow
+          label="Recognized under Section 2(f) of UGC Act"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section2f?.recognitionStatus,
+            "selectYesNo"
+          )}
+        />
+        <DataRow
+          label="Section 2(f) Document"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Date of Recognition under Section 2(f)"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section2f?.dateOfRecognition,
+            "date"
+          )}
+        />
+        <DataRow
+          label="Recognized under Section 12(B) of UGC Act"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section12b?.recognitionStatus,
+            "selectYesNo"
+          )}
+        />
+        <DataRow
+          label="Section 12(B) Document"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section12b
+              ?.recognitionDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Date of Recognition under Section 12(B)"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.section12b?.dateOfRecognition,
+            "date"
+          )}
+        />
+        <DataRow
+          label="Under the purview of a Central/State Ministry?"
+          value={formatDisplayValue(
+            academicInfo?.parentMinistryJurisdiction?.isUnderJurisdiction,
+            "boolean"
+          )}
+        />
+        <DataRow
+          label="Specify Ministry (Central/State)"
+          value={
+            academicInfo?.parentMinistryJurisdiction?.jurisdictionType || "N/A"
+          }
+        />
+        <DataRow
+          label="Name of Ministry"
+          value={
+            academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
+              ?.centralMinistryName || "N/A"
+          }
+        />
+        <DataRow
+          label="Ministry Jurisdiction Document"
+          value={formatDisplayValue(
+            academicInfo?.parentMinistryJurisdiction?.jurisdictionDocument,
+            "file"
+          )}
+        />
+      </>
+    );
+  };
+
   const renderCampuses = () => {
-    const campuses =
-      getNestedValue(
-        previewData,
-        "academicInformation.recognizedRegionalUnits"
-      ) || [];
-    if (campuses.length === 0 || !campuses.some((c) => c.isRecognized))
+    // Get the entire regional units info object
+    const regionalUnitsInfo =
+      previewData?.academicInformation?.recognizedRegionalUnits;
+
+    // Check the top-level flag and if the list exists and has items
+    if (
+      !regionalUnitsInfo?.isRecognized ||
+      !regionalUnitsInfo.recognizedRegionalUnitsList?.length
+    ) {
       return null;
+    }
+
+    // Now, we are sure the list exists and we should render it
+    const campuses = regionalUnitsInfo.recognizedRegionalUnitsList;
 
     return (
       <Box
@@ -494,49 +575,52 @@ const UniversityPreview = ({
         <Typography variant="h6" gutterBottom>
           Off-Campus / Regional Centres
         </Typography>
-        {campuses
-          .filter((c) => c.isRecognized)
-          .map((campus, index) => (
-            <Box
-              key={index}
-              sx={{
-                mb: 2,
-                p: 2,
-                border: "1px solid #ddd",
-                borderRadius: 1,
-                backgroundColor: "white",
-              }}
-            >
-              <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                Campus {index + 1}
-              </Typography>
-              <DataRow
-                label="Name of Campus"
-                value={campus.campusName || "N/A"}
-              />
-              <DataRow label="Country" value={campus.country || "N/A"} />
-              <DataRow label="State" value={campus.state || "N/A"} />
-              <DataRow label="Address" value={campus.address || "N/A"} />
-              <DataRow
-                label="UGC Approval Document"
-                value={formatDisplayValue(campus.approvalDocument, "file")}
-              />
-            </Box>
-          ))}
+        {campuses.map((campus, index) => (
+          <Box
+            key={index}
+            sx={{
+              mb: 2,
+              p: 2,
+              border: "1px solid #ddd",
+              borderRadius: 1,
+              backgroundColor: "white",
+            }}
+          >
+            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+              Campus {index + 1}
+            </Typography>
+            <DataRow
+              label="Name of Campus"
+              value={campus.campusName || "N/A"}
+            />
+            <DataRow label="Country" value={campus.country || "N/A"} />
+            {/* Note: In your sample data, state is missing from the campus object, but this code will handle it if it's there. */}
+            <DataRow label="State" value={campus.state?.stateName || "N/A"} />
+            <DataRow label="Address" value={campus.address || "N/A"} />
+            <DataRow
+              label="UGC Approval Document"
+              value={formatDisplayValue(campus.approvalDocument, "file")}
+            />
+          </Box>
+        ))}
       </Box>
     );
   };
 
-  // CHANGED: This function is completely rewritten to match the complex API structure for programmes.
   const renderProgrammes = () => {
-    const academicDetails = getNestedValue(
-      previewData,
-      "academicInformation.academicProgramDetails"
-    );
-    if (!academicDetails) return null;
+    const academicDetails =
+      previewData?.academicInformation?.academicProgramDetails;
+    if (!academicDetails || !academicDetails.programDisciplinesByLevel)
+      return null;
 
     const { totalProgramsByLevel, programDisciplinesByLevel } = academicDetails;
-    if (!totalProgramsByLevel || !programDisciplinesByLevel) return null;
+    const levelIdToNameMap =
+      totalProgramsByLevel?.reduce((acc, item) => {
+        if (item?.level?.levelId && item?.level?.levelName) {
+          acc[item.level.levelId] = item.level.levelName;
+        }
+        return acc;
+      }, {}) || {};
 
     return (
       <Box
@@ -551,12 +635,12 @@ const UniversityPreview = ({
         <Typography variant="h6" gutterBottom>
           Programmes Offered
         </Typography>
-        {Object.keys(programDisciplinesByLevel).map((level) => (
-          <Box key={level} sx={{ mb: 3 }}>
+        {Object.keys(programDisciplinesByLevel).map((levelId) => (
+          <Box key={levelId} sx={{ mb: 3 }}>
             <Typography variant="h6" sx={{ fontStyle: "italic", mb: 2 }}>
-              {level} Programmes
+              {levelIdToNameMap[levelId] || `Level ${levelId}`} Programmes
             </Typography>
-            {programDisciplinesByLevel[level].map((prog, index) => (
+            {programDisciplinesByLevel[levelId].map((prog, index) => (
               <Box
                 key={index}
                 sx={{
@@ -568,13 +652,16 @@ const UniversityPreview = ({
                 }}
               >
                 <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Programme Entry {index + 1} ({level})
+                  Programme Entry {index + 1}
                 </Typography>
                 <DataRow
                   label="Department"
                   value={prog.departmentName || "N/A"}
                 />
-                <DataRow label="Degree" value={prog.degreeName || "N/A"} />
+                <DataRow
+                  label="Degree"
+                  value={prog.degreeName?.programName || "N/A"}
+                />
                 <DataRow
                   label="Specialization"
                   value={prog.specializationName || "N/A"}
@@ -591,7 +678,22 @@ const UniversityPreview = ({
     );
   };
 
-  // --- Loading and Error States ---
+  const renderDeclarationPayment = () => (
+    <>
+      <DataRow
+        label="Affidavit Document"
+        value={formatDisplayValue(
+          previewData?.declarationAndPayment?.affidavitDocument,
+          "file"
+        )}
+      />
+      <DataRow
+        label="GST Number"
+        value={previewData?.declarationAndPayment?.gstNumber || "N/A"}
+      />
+    </>
+  );
+
   if (loading) {
     return (
       <Box p={3} display="flex" justifyContent="center" alignItems="center">
@@ -623,66 +725,121 @@ const UniversityPreview = ({
     );
   }
 
+  const stepRenderers = {
+    "Basic Eligibility": renderBasicEligibility,
+    [generalInfoStepName]: renderGeneralInformation,
+    "Academic Information": renderAcademicInformation,
+    "Declaration & Payment": renderDeclarationPayment,
+  };
+
   return (
     <Box>
       <Typography variant="h4" gutterBottom component="h1">
-        University Registration Form Preview
+        University Form Preview
       </Typography>
-      {steps?.map((stepName, index) => (
-        <Accordion
-          key={index}
-          expanded={expandedIndex === index}
-          onChange={(event, isExpanded) => {
-            setExpandedIndex(isExpanded ? index : false);
-            if (!isExpanded) setEditingStepIndex(null); // optional auto-cancel
-          }}
-        >
-          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Box display="flex" alignItems="center" width="100%">
-              <Typography variant="h6">{stepName}</Typography>
-              {editingStepIndex === index ? (
-                <Button
-                  variant="outlined"
-                  size="small"
-                  color="error"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setEditingStepIndex(null); // cancel edit
-                  }}
-                  sx={{ ml: "auto" }}
-                >
-                  Cancel
-                </Button>
-              ) : (
-                <Button
-                  variant="text"
-                  size="small"
-                  startIcon={<EditIcon />}
-                  onClick={(event) => handleEditClick(event, index)}
-                  sx={{ ml: "auto" }}
-                >
-                  Edit
-                </Button>
-              )}
-            </Box>
-          </AccordionSummary>
 
-          <AccordionDetails>
+      {clarificationId === undefined ? (
+        <>
+          {steps?.map((stepName, index) => (
+            <Accordion
+              key={stepName}
+              expanded={expandedIndex === index}
+              onChange={() =>
+                setExpandedIndex((prev) => (prev === index ? null : index))
+              }
+              sx={{
+                "&:before": { display: "none" },
+                mb: 1,
+              }}
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography variant="h6">{stepName}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                {editingStepIndex === index ? (
+                  renderEditComponent(stepName)
+                ) : (
+                  <>
+                    {stepRenderers[stepName] ? (
+                      stepRenderers[stepName]()
+                    ) : (
+                      <Typography>
+                        No content configured for {stepName}.
+                      </Typography>
+                    )}
+                    {stepName === generalInfoStepName &&
+                      renderAccreditationHistory()}
+                    {stepName === "Academic Information" && renderCampuses()}
+                    {stepName === "Academic Information" && renderProgrammes()}
+                  </>
+                )}
+              </AccordionDetails>
+            </Accordion>
+          ))}
+        </>
+      ) : (
+        <Box>
+          {steps?.map((stepName, index) => (
+            <Accordion
+              key={stepName}
+              expanded={expandedIndex === index}
+              onChange={() =>
+                setExpandedIndex((prev) => (prev === index ? null : index))
+              }
+              sx={{
+                "&:before": { display: "none" },
+                mb: 1,
+              }}
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography variant="h6">{stepName}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                {renderEditComponent(stepName)}
+              </AccordionDetails>
+              {/* <AccordionDetails>
             {editingStepIndex === index ? (
-              <Box mt={1}>{renderEditComponent(stepName)}</Box>
+              renderEditComponent(stepName)
             ) : (
               <>
-                {renderStepContent(stepName)}
-
-                {stepName === "General Information" &&
+                {stepRenderers[stepName] ? (
+                  stepRenderers[stepName]()
+                ) : (
+                  <Typography>No content configured for {stepName}.</Typography>
+                )}
+                {stepName === generalInfoStepName &&
                   renderAccreditationHistory()}
                 {stepName === "Academic Information" && renderCampuses()}
                 {stepName === "Academic Information" && renderProgrammes()}
               </>
             )}
-          </AccordionDetails>
-        </Accordion>
-      ))}
+          </AccordionDetails> */}
+            </Accordion>
+          ))}
+
+          <Grid
+            container
+            justifyContent="right"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId === undefined ? true : false}
+                variant="contained"
+                color="success"
+                onClick={() => {
+                  if (clarificationId !== undefined) {
+                    statusClarificationUpdate();
+                  }
+                }}
+              >
+                Save
+              </Button>
+            </Grid>
+          </Grid>
+        </Box>
+      )}
     </Box>
   );
 };

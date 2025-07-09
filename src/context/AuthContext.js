@@ -22,6 +22,7 @@ export const AuthProvider = ({ children }) => {
     sessionId: null,
     instRole: null,
     learnerRole: null,
+    subId: null,
   });
 
   const initialized = useRef(false);
@@ -55,6 +56,7 @@ export const AuthProvider = ({ children }) => {
 
           // setRoles([...realmRoles, ...clientRoles]);
           setRoles([...clientRoles]);
+          console.log("token", keycloak.token);
 
           setUserInfo({
             ...token,
@@ -66,6 +68,7 @@ export const AuthProvider = ({ children }) => {
             sessionId: token?.session_state || null,
             instRole: clientRoles?.[0] || null,
             learnerRole: realmRoles?.[3] || null,
+            subId: token?.sub,
           });
         }
       } catch (error) {

@@ -1,67 +1,67 @@
-import React, { useEffect, useState } from "react";
-import { Box, Breadcrumbs, Link, Typography, CircularProgress } from "@mui/material";
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  Box,
+  Breadcrumbs,
+  Link,
+  Typography,
+  CircularProgress,
+} from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import RegistrationStepsView from "./RegistrationStepsView";
 import ClarificationTableView from "./ClarificationTable";
 import DashboardView from "../DashboardView";
 
-import { useInstituteDetails } from "@/context/InstituteDetailsContext";
 import CollegePreview from "../IrbaRegistrationModel/RegistrationsCollege/CollegePreview";
 import UniversityPreview from "../IrbaRegistrationModel/RegistrationsUniversity/UniversityPreview";
-// import { useAuth } from "@/context/AuthContext";
+import { setLoader } from "@/store/uiHelperSlice";
+import { getInstituteDetails } from "@/lib/axiosApiServices";
+import { useDispatch } from "react-redux";
+import { useAuth } from "@/context/AuthContext";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 // import { getInstituteDetails } from "@/lib/axiosApiServices";
 
-
 const MainContent = ({ activeView, clarificationData }) => {
-    const { previewData, loading, error } = useInstituteDetails();
-  // const { userInfo } = useAuth();
-  // const userRegId = userInfo?.family_name;
+  const { userInfo } = useAuth();
+  console.log("userrrrrrr", userInfo?.instituteId);
 
-  // const [previewData, setPreviewData] = useState(null);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
+  const [previewData, setPreviewData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
+  const [error, setError] = useState(false);
+  const institutionData = userInfo?.instituteId;
 
-  // useEffect(() => {
-  //   const controller = new AbortController();
+  // console.log("previewData1235468", previewData);
 
-  //   const fetchInstituteData = async () => {
-  //     if (!userRegId) {
-  //       setLoading(false);
-  //       setError("User Registration ID not found.");
-  //       return;
-  //     }
-
-  //     setLoading(true);
-  //     setError(null);
-  //     setPreviewData(null);
-
-  //     try {
-  //       const data = await getInstituteDetails(userRegId, { signal: controller.signal });
-  //       if (data) {
-  //         setPreviewData(data);
-  //       } else {
-  //         setError("No details found for this institute.");
-  //       }
-  //     } catch (err) {
-  //       if (err.name !== 'CanceledError') {
-  //         console.error("Error fetching institute details:", err);
-  //         setError("Failed to fetch institute details. Please try again later.");
-  //       }
-  //     } finally {
-  //       if (!controller.signal.aborted) {
-  //         setLoading(false);
-  //       }
-  //     }
-  //   };
-
-  //   fetchInstituteData();
-
-  //   return () => {
-  //     controller.abort();
-  //   };
-  // }, [userRegId]);
-
-
+  useEffect(() => {
+    if (institutionData) {
+      dispatch(setLoader(true));
+      getInstituteDetails(institutionData)
+        .then((res) => {
+          if (res) {
+            setPreviewData(res);
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              err ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  }, [institutionData]);
 
   const handleEdit = (stepIndex, steps) => {
     alert(`Edit button clicked for step: ${steps[stepIndex]}`);
@@ -71,7 +71,7 @@ const MainContent = ({ activeView, clarificationData }) => {
   const renderPreviewComponent = () => {
     if (loading) {
       return (
-        <Box sx={{ display: 'flex', justifyContent: 'center', p: 5 }}>
+        <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
           <CircularProgress />
         </Box>
       );
@@ -87,8 +87,8 @@ const MainContent = ({ activeView, clarificationData }) => {
 
     // --- DYNAMIC STEP GENERATION ---
     // Here we create the steps array based on the fetched institutionType.
-    const isCollege = institutionType === 'College';
-    
+    const isCollege = institutionType === "College";
+
     const dynamicPreviewSteps = [
       "Basic Eligibility",
       isCollege ? "General Details" : "General Information",
@@ -101,13 +101,14 @@ const MainContent = ({ activeView, clarificationData }) => {
       previewData: previewData,
       steps: dynamicPreviewSteps, // Pass the new DYNAMIC array
       // Pass a modified onEdit that includes the dynamic steps
-      onEdit: (stepIndex) => handleEdit(stepIndex, dynamicPreviewSteps), 
+      onEdit: (stepIndex) => handleEdit(stepIndex, dynamicPreviewSteps),
+      setPreviewData: setPreviewData,
     };
 
     if (institutionType === "University") {
       return <UniversityPreview {...commonProps} />;
     }
-    
+
     if (institutionType === "College") {
       return <CollegePreview {...commonProps} />;
     }
@@ -139,7 +140,7 @@ const MainContent = ({ activeView, clarificationData }) => {
           {activeView}
         </Typography>
       </Breadcrumbs>
-      
+
       {/* Simplified main content rendering */}
       {activeView === "Dashboard" && <DashboardView />}
       {activeView === "Form" && renderPreviewComponent()}

@@ -26,7 +26,9 @@ import {
   getSpecialStatus,
   getUniversityGenderType,
   getUniversityManagementTypes,
+  submitCollegeStep2,
   UpdateNewFile,
+  updateUniversityStep2,
   UploadFile,
 } from "@/lib/axiosApiServices";
 
@@ -34,19 +36,37 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
+import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
+import { useDispatch, useSelector } from "react-redux";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
-import { maxDate, maxYear, minYear, fallbackSchema } from "./validationSchemas";
-import { useSelector } from "react-redux";
+import {
+  handleGeneralInfo,
+  setBasicDetailsUni,
+  handleGeneralInfoUni,
+} from "../formikHelpers";
+import Button from "@mui/material/Button";
+import { useAuth } from "@/context/AuthContext";
+import dayjs from "dayjs";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
-export default function GeneralInformation() {
+export default function GeneralInformation({
+  previewData,
+  clarificationId,
+  requireToUpadte,
+}) {
   const theme = useTheme();
+  const { notify } = useNotifier();
+  const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+
+  const userRegId = userInfo?.family_name;
+
+  // 1️⃣ Define all dropdown states
+  const [UniversityActoptions, setUniversityActOptions] = useState([]);
   const [sateOp, setSateOp] = useState([]);
   const [districtOp, setDistrictOp] = useState([]);
-  // 1️⃣ Define all dropdown states
-  const instituteDetails = useSelector(
-    (state) => state.institute.instituteDetails
-  );
-  const [UniversityActoptions, setUniversityActOptions] = useState([]);
   const [specialStatus, setSpecialStatus] = useState([]);
   const [UniversityManagementoptions, setUniversityManagementoptions] =
     useState([]);
@@ -55,7 +75,9 @@ export default function GeneralInformation() {
     []
   );
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
-
+  const instituteDetails = useSelector(
+    (state) => state.institute.instituteDetails
+  );
   const requiredFields = [
     "universityName",
     "aisheCertificate",
@@ -74,9 +96,26 @@ export default function GeneralInformation() {
     "totalStudents",
     "previouslyAccredited",
   ];
+
+  const [isNatureByManagement, setIsNatureByManagement] = useState({});
+  const [natureByManagementType, setNatureByManagementType] = useState({});
+  const [isAisheCertificateDocument, setIsAisheCertificateDocument] = useState(
+    {}
+  );
+  const [isAccreditationRecords, setIsAccreditationRecords] = useState([]);
+  const [isMinorityStatus, setIsMinorityStatus] = useState({});
+  const [isInstitutionDetails, setIsInstitutionDetails] = useState({});
+  const [isCommunicationDetails, setIsCommunicationDetails] = useState({});
+  const [isStudentEnrollment, setIsStudentEnrollment] = useState({});
+  const [isPreviousAccreditation, setIsPreviousAccreditation] = useState([]);
+  const [isClassification, setIsClassification] = useState({});
+  const [isQualityAssuranceDetails, setIsQualityAssuranceDetails] = useState(
+    {}
+  );
+
   const formik = useFormik({
     initialValues: {
-      collegeName: "",
+      universityName: "",
       aisheId: "", // disabled field
       aisheCertificate: null,
       aisheCertificateFileSize: 2,
@@ -90,7 +129,6 @@ export default function GeneralInformation() {
       city: "",
       pincode: "",
       location: "",
-      website: "",
       // 2.6
       instiHeadName: "",
       instiDesignation: "",
@@ -105,16 +143,17 @@ export default function GeneralInformation() {
       iqacAlternateMobile: "",
       iqacEmail: "",
       iqacAlternateEmail: "",
-
+      website: "",
+      natureOfUniversityAct: "",
+      specialStatus: "",
       natureByManagement: "",
       genderSpecific: "",
-      natureOfFunding: "",
+
       minorityStatus: "",
       minorityStatusYes: null,
       minorityStatusFileSize: 2,
-      minorityStatusFileId: null,
-      minorityStatusFileUrl: null,
-      minorityStatusFileType: ".pdf",
+      minorityStatusYesFileId: null,
+      minorityStatusYesFileUrl: null,
 
       typeOfUniversity: "",
       specificType: "",
@@ -124,14 +163,15 @@ export default function GeneralInformation() {
       transgenderStudents: "",
       totalStudents: "", // calculated
 
-      previouslyAccredited: "",
+      previouslyAccredited: true,
       previouslyAccreditedYes: [],
+      declarationDate: null,
     },
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
     onSubmit: (values) => {
-      console.log(values);
+      // console.log(values);
     },
   });
 
@@ -144,7 +184,6 @@ export default function GeneralInformation() {
     setFieldValue,
     setFieldTouched,
   } = formik;
-
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
@@ -278,8 +317,19 @@ export default function GeneralInformation() {
           }
         }
       )
-      .catch((error) => {
-        console.error("Error fetching university dropdowns:", error);
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err.response.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
       })
       .finally(() => {
         setDropdownLoading(false);
@@ -298,24 +348,199 @@ export default function GeneralInformation() {
     values?.transgenderStudents,
   ]);
 
-  const getinstitutedData = () => {
-    formik.setFieldValue(
-      "aisheId",
-      instituteDetails?.basicDetails?.mhrdAisheId
-    );
-    formik.setFieldValue(
-      "instiRegisteredMobile",
-      instituteDetails?.basicDetails?.mobileNo
-    );
-    formik.setFieldValue(
-      "instiRegisteredEmail",
-      instituteDetails?.basicDetails?.institutionEmailId
-    );
-    formik.setFieldValue(
-      "universityName",
-      instituteDetails?.basicDetails?.nameOfInstitute
-    );
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setIsNatureByManagement(
+        requireToUpadte?.classification?.natureByManagement
+      );
+      setNatureByManagementType(requireToUpadte?.classification?.type);
+      setIsAisheCertificateDocument(
+        requireToUpadte?.institutionDetails?.aisheCertificateDocument
+      );
+      setIsAccreditationRecords(
+        requireToUpadte?.previousAccreditation?.accreditationRecords
+      );
+      setIsInstitutionDetails(requireToUpadte?.institutionDetails);
+      setIsCommunicationDetails(requireToUpadte?.communicationDetails);
+      setIsStudentEnrollment(requireToUpadte?.studentEnrollment);
+      setIsPreviousAccreditation(
+        requireToUpadte?.previousAccreditation?.accreditationRecords
+      );
+      setIsClassification(requireToUpadte?.classification);
+      setIsQualityAssuranceDetails(requireToUpadte?.qualityAssuranceDetails);
+    }
+  }, [requireToUpadte]);
+
+  const saveBasicEligibilityData = async () => {
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+
+      const generalInformationForCollege = {
+        institutionDetails: {
+          name: formik.values.universityName || "",
+          aisheCertificateDocument: {
+            fileId: formik.values?.aisheCertificateFileId || "",
+            purpose: "establishmentDocument",
+          },
+          addressLine1: formik.values.addressLine1 || "",
+          addressLine2: formik.values.addressLine2 || "",
+          townOrCity: formik.values.city || "",
+          district: formik.values.district || "",
+          state: formik.values.state || "",
+          pincode: formik.values.pincode || "",
+          locationType: formik.values.location || "",
+          websiteUrl: formik.values.website || "",
+        },
+        communicationDetails: {
+          headOfInstitution: formik.values?.instiHeadName || "",
+          headDesignation: formik.values?.instiDesignation || "",
+          alternateMobileNumber: formik.values?.instiAlternateMobile || "",
+          alternateEmailId: formik.values?.instiAlternateEmail || "",
+        },
+        qualityAssuranceDetails: {
+          iqacDirectorName: formik.values?.iqacName || "",
+          directorDesignation: formik.values?.iqacDesignation || "",
+          primaryMobileNumber: formik.values?.iqacMobile || "",
+          alternateMobileNumber: formik.values?.iqacAlternateMobile || "",
+          officialEmailId: formik.values?.iqacEmail || "",
+          alternateEmailId: formik.values?.iqacAlternateEmail || "",
+        },
+        minorityStatus: {
+          isMinorityInstitution: formik.values?.minorityStatus === "yes",
+          minorityCertificateDocument:
+            formik.values?.minorityStatus === "yes"
+              ? {
+                  fileId: formik.values?.minorityStatusYesFileId,
+                  purpose: "minorityCertificateDocument",
+                }
+              : {},
+        },
+        classification: {
+          natureByAct: formik.values?.natureOfUniversityAct || "",
+          specialStatus: formik.values?.specialStatus || "",
+          natureByManagement: formik.values?.natureByManagement || "",
+          genderClassification: formik.values?.genderSpecific || "",
+          type: formik.values?.typeOfUniversity || "",
+          discipline: formik.values?.specificType || "",
+        },
+        studentEnrollment: {
+          male: formik.values?.maleStudents || 0,
+          female: formik.values?.femaleStudents || 0,
+          transgender: formik.values?.transgenderStudents || 0,
+          total: formik.values?.totalStudents || 0,
+        },
+        previousAccreditation: {
+          isAccreditedBefore: formik.values?.previouslyAccredited === "yes",
+          accreditationRecords:
+            formik.values?.previouslyAccredited === "yes"
+              ? formik.values?.previouslyAccreditedYes.map((item) => ({
+                  cycle: item.cycle || "",
+                  grade: item.grade || "",
+                  cgpa: parseFloat(item.cgpa).toFixed(2) || "",
+                  declarationDate:
+                    dayjs(item.declarationDate).format("DD-MM-YYYY") || "",
+                }))
+              : [],
+        },
+      };
+      const saveDataStep1 = await updateUniversityStep2(
+        userRegId,
+        generalInformationForCollege
+      );
+
+      notify({
+        message: saveDataStep1.message || `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
+
+  const isPreviouslyAccreditedToggle =
+    instituteDetails?.basicDetails?.isPreviouslyAccredited;
+  const isUpload = useSelector((state) => state.unibasic.isUpload);
+
+  const getSateOptions = () => {
+    fetchAllStates()
+      .then((res) => {
+        if (res?.data && res?.data?.length > 0) {
+          const newData = res?.data?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.stateName,
+              value: ele?.stateId,
+            };
+          });
+          setSateOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  const getDistrictOptions = (stateId) => {
+    fetchDistrictByStateId(stateId)
+      .then((res) => {
+        if (res && res?.length > 0) {
+          const newData = res?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.districtName,
+              value: ele?.districtId,
+            };
+          });
+          setDistrictOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  useEffect(() => {
+    getSateOptions();
+  }, []);
 
   // file releted functions
 
@@ -344,7 +569,6 @@ export default function GeneralInformation() {
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -354,12 +578,10 @@ export default function GeneralInformation() {
     return;
   };
 
-  const handleUpload = async (file, fieldName, instituteDetails) => {
+  const handleUpload = async (file, fieldName) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -370,6 +592,7 @@ export default function GeneralInformation() {
       const res = existingMediaId
         ? await UpdateNewFile(UpdatedFormData) // update existing file
         : await UploadFile(formData);
+      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -380,67 +603,88 @@ export default function GeneralInformation() {
       }
     } catch (error) {
       console.error("Upload error:", error);
-
-      showSnackbar(
-        error?.response?.data?.message ||
-          (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
-        "error"
-      );
-
       return {
         success: false,
+        error:
+          error?.response?.status === 500
+            ? "Server error (500). Please try again later."
+            : error.message === "Network Error"
+            ? "Network error. Check your internet connection."
+            : "Something went wrong while uploading.",
       };
     }
   };
-  const getSateOptions = () => {
-    fetchAllStates()
-      .then((res) => {
-        console.log("res", res);
-        if (res?.data && res?.data?.length > 0) {
-          const newData = res?.data?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.stateName,
-              value: ele?.stateId,
-            };
-          });
-          setSateOp(newData);
-        }
-      })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
-      .finally(() => {});
-  };
+  const handleRadioChange = (event, fieldName, sectionName, dateKey) => {
+    const value = event.target.value;
+    formik.setFieldValue(sectionName, value);
 
-  useEffect(() => {
-    if (instituteDetails) {
-      getinstitutedData();
+    if (value !== "yes") {
+      formik.setFieldValue(`${fieldName}`, null);
+      formik.setFieldValue(`${fieldName}File`, null);
+      formik.setFieldValue(`${fieldName}FileId`, null);
+      formik.setFieldValue(`${sectionName}File`, null);
+      formik.setFieldValue(`${sectionName}FileId`, "");
+      formik.setFieldValue(dateKey, null);
+      formik.setFieldTouched(fieldName, false);
+      formik.setFieldError(fieldName, undefined);
+      if (sectionName === "isSRA") {
+        // 3.2 Clear sraRecognitions
+        formik.setFieldValue("sraRecognitions", [
+          {
+            sraRecognition: "",
+            isSRAFile: "",
+            isSRAFileId: null,
+            isSRAFileUrl: null,
+          },
+        ]);
+        //3.6 Clear programmes
+        formik.setFieldValue("programmelevel", null);
+        formik.setFieldValue("programmes", [
+          {
+            level: "",
+            numberOfProgrammes: "",
+            disciplines: [
+              {
+                degree: "",
+                specialization: "",
+                department: "",
+                sRARecognition: "",
+              },
+            ],
+          },
+        ]);
+      }
+
+      if (sectionName === "hasRegionalCentre") {
+        formik.setFieldValue("campuses", [
+          {
+            nameofcampus: "",
+            uploadUGC: null,
+            uploadUGCFileId: null,
+            uploadUGCFileUrl: null,
+            country: "",
+            state: "",
+            address: "",
+            isUploadPending: false,
+          },
+        ]);
+      }
     }
-    getSateOptions();
-  }, [instituteDetails]);
-
-    const getDistrictOptions = (stateId) => {
-    fetchDistrictByStateId(stateId)
-      .then((res) => {
-        if (res && res?.length > 0) {
-          const newData = res?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.districtName,
-              value: ele?.districtId,
-            };
-          });
-          setDistrictOp(newData);
-        }
-      })
-      .catch((err) => {
-        console.log(':Errror fetchAllStates', err);
-      })
-      .finally(() => {});
   };
+  useEffect(() => {
+    if (previewData) {
+      if (previewData?.basicDetails)
+        setBasicDetailsUni(formik, previewData.basicDetails);
+    }
+    if (previewData) {
+      if (previewData?.generalInformation)
+        handleGeneralInfoUni(
+          formik,
+          previewData.generalInformation,
+          getDistrictOptions
+        );
+    }
+  }, [previewData]);
 
   return (
     <Box>
@@ -458,7 +702,8 @@ export default function GeneralInformation() {
             </Typography>
             <TextField
               autoComplete="off"
-              required
+              disabled={true}
+              // required
               fullWidth
               placeholder="Enter Name of the University"
               name="universityName"
@@ -470,51 +715,89 @@ export default function GeneralInformation() {
               size="medium"
               sx={textField}
             />
+            {isInstitutionDetails.name?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.name.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 AISHE ID</Typography>
             <TextField
               autoComplete="off"
-              required
+              // required
               fullWidth
               value={values?.aisheId}
-              disabled
               error={touched.aisheId && Boolean(errors.aisheId)}
               helperText={touched.aisheId && errors.aisheId}
               size="small"
               sx={textField}
+              disabled={true}
             />
           </Grid>
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
             <MuiFileUploadComponent
+              // disabled={true}
+              disabled={
+                !isInstitutionDetails.aisheCertificateDocument
+                  ?.isClarificationRequired
+              }
               name={"aisheCertificate"}
               value={values?.aisheCertificate}
               onClear={() => {
                 handleFileClear(`aisheCertificate`);
               }}
-              onFileSelect={handleFileSelect}
+              onFileSelect={async (file, error) => {
+                await handleFileSelect(file, error, "aisheCertificate");
+              }}
               onUpload={async (file) => {
                 const response = await handleUpload(file, "aisheCertificate");
                 if (response?.success) {
                   handleUploadSuccess(response, "aisheCertificate");
+                  await formik.setFieldValue(
+                    "aisheCertificateFileId",
+                    response?.data?.mediaId || ""
+                  );
                   return response;
                 }
               }}
               acceptedFileTypes=".pdf"
               maxFileSizeMB={values?.aisheCertificateFileSize}
               fullWidth
-              fError={errors?.aisheCertificate}
+              fError={
+                (formik.values?.aisheCertificate &&
+                  !formik.values?.aisheCertificateFileId &&
+                  `Click the upload icon to upload the PDF.`) ||
+                errors?.aisheCertificateFileId ||
+                errors?.aisheCertificate
+              }
               onBlur={formik.handleBlur}
               placeholder={"Upload AISHE certificate"}
-              required
+              // required
+              mediaId={values?.aisheCertificateFileId || ""}
+              formik={formik}
             />
+
+            {isInstitutionDetails.aisheCertificateDocument
+              ?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {
+                  isInstitutionDetails.aisheCertificateDocument
+                    .clarificationMessage
+                }
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
             <TextField
+              // disabled={true}
+              disabled={
+                !isInstitutionDetails.addressLine1?.isClarificationRequired
+              }
               autoComplete="off"
-              required
+              // required
               fullWidth
               placeholder="Enter Address Line 1"
               name="addressLine1"
@@ -525,6 +808,11 @@ export default function GeneralInformation() {
               helperText={touched.addressLine1 && errors.addressLine1}
               sx={textField}
             />
+            {isInstitutionDetails.addressLine1?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.addressLine1.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Address Line 2 */}
@@ -533,6 +821,10 @@ export default function GeneralInformation() {
               Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
             <TextField
+              // disabled={true}
+              disabled={
+                !isInstitutionDetails.addressLine2?.isClarificationRequired
+              }
               autoComplete="off"
               fullWidth
               placeholder="Enter Address Line 2"
@@ -544,6 +836,11 @@ export default function GeneralInformation() {
               helperText={touched.addressLine2 && errors.addressLine2}
               sx={textField}
             />
+            {isInstitutionDetails.addressLine2?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.addressLine2.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* State/UT */}
@@ -551,7 +848,9 @@ export default function GeneralInformation() {
             <Typography variant="h6">State/UT</Typography>
 
             <SelectDropdown
-              required
+              // disabled={true}
+              disabled={!isInstitutionDetails.state?.isClarificationRequired}
+              // required
               fullWidth
               label={`${!values?.state ? "Select" : ""}`}
               name="state"
@@ -563,6 +862,11 @@ export default function GeneralInformation() {
               options={sateOp}
               sx={styeleTextDropdwon}
             />
+            {isInstitutionDetails.state?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.state.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* District */}
@@ -570,7 +874,8 @@ export default function GeneralInformation() {
             <Typography variant="h6">District</Typography>
 
             <SelectDropdown
-              required
+              disabled={!isInstitutionDetails.district?.isClarificationRequired}
+              // required
               fullWidth
               label={`${!values?.district ? "Select" : ""}`}
               name="district"
@@ -581,8 +886,12 @@ export default function GeneralInformation() {
               helperText={touched.district && errors.district}
               options={districtOp}
               sx={styeleTextDropdwon}
-              disabled={!values?.state}
             />
+            {isInstitutionDetails.district?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.district.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Town/City */}
@@ -590,7 +899,10 @@ export default function GeneralInformation() {
             <Typography variant="h6">Town/City</Typography>
             <TextField
               autoComplete="off"
-              required
+              disabled={
+                !isInstitutionDetails.townOrCity?.isClarificationRequired
+              }
+              // required
               fullWidth
               name="city"
               value={values?.city}
@@ -601,14 +913,20 @@ export default function GeneralInformation() {
               placeholder="Enter Town/City Name"
               sx={textField}
             />
+            {isInstitutionDetails.townOrCity?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.townOrCity.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Pincode */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Pincode</Typography>
             <TextField
+              disabled={!isInstitutionDetails.pincode?.isClarificationRequired}
               autoComplete="off"
-              required
+              // required
               fullWidth
               name="pincode"
               value={values.pincode}
@@ -630,7 +948,13 @@ export default function GeneralInformation() {
                 },
               }}
             />
+            {isInstitutionDetails.pincode?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.pincode.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
+
           <Grid size={12}>
             <FormControl>
               <Typography variant="h6">
@@ -648,17 +972,33 @@ export default function GeneralInformation() {
                   <FormControlLabel
                     key={loc}
                     value={loc}
-                    control={<Radio sx={{ color: "grey" }} />}
+                    control={
+                      <Radio
+                        disabled={
+                          !isInstitutionDetails.locationType
+                            ?.isClarificationRequired
+                        }
+                        sx={{ color: "grey" }}
+                      />
+                    }
                     label={loc}
                   />
                 ))}
               </RadioGroup>
+
+              {isInstitutionDetails.locationType?.isClarificationRequired && (
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.locationType.clarificationMessage}
+                </Typography>
+              )}
+            </FormControl>
+            <Grid size={12}>
               {touched.location && errors.location && (
                 <Typography color="error" variant="caption">
                   {errors.location}
                 </Typography>
               )}
-            </FormControl>
+            </Grid>
           </Grid>
           {/* Website URL */}
           <Grid size={{ xs: 12 }}>
@@ -667,7 +1007,10 @@ export default function GeneralInformation() {
             </Typography>
             <TextField
               autoComplete="off"
-              required
+              disabled={
+                !isInstitutionDetails.websiteUrl?.isClarificationRequired
+              }
+              // required
               fullWidth
               placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
               name="website"
@@ -678,6 +1021,11 @@ export default function GeneralInformation() {
               helperText={touched.website && errors.website}
               sx={textField}
             />
+            {isInstitutionDetails.websiteUrl?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isInstitutionDetails.websiteUrl.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           {/* Communication Details */}
           <Grid size={12}>
@@ -694,8 +1042,12 @@ export default function GeneralInformation() {
                     Name of the Head of the Institution
                   </Typography>
                   <TextField
+                    disabled={
+                      !isCommunicationDetails?.headOfInstitution
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     name="instiHeadName"
                     value={formik.values?.instiHeadName}
@@ -710,6 +1062,16 @@ export default function GeneralInformation() {
                     placeholder="Institution Head Name"
                     sx={textField}
                   />
+
+                  {isCommunicationDetails?.headOfInstitution
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails?.headOfInstitution
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* Designation */}
@@ -718,8 +1080,12 @@ export default function GeneralInformation() {
                     Designation
                   </Typography>
                   <TextField
+                    disabled={
+                      !isCommunicationDetails?.headDesignation
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     name="instiDesignation"
                     value={formik.values?.instiDesignation}
@@ -734,6 +1100,15 @@ export default function GeneralInformation() {
                     placeholder="Enter the Designation"
                     sx={textField}
                   />
+                  {isCommunicationDetails.headDesignation
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails.headDesignation
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* Registered Mobile Number (with +91 and divider) */}
@@ -845,7 +1220,20 @@ export default function GeneralInformation() {
                         ),
                       },
                     }}
+                    disabled={
+                      !isCommunicationDetails.alternateMobileNumber
+                        ?.isClarificationRequired
+                    }
                   />
+                  {isCommunicationDetails.alternateMobileNumber
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails.alternateMobileNumber
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* Registered Email */}
@@ -855,7 +1243,7 @@ export default function GeneralInformation() {
                   </Typography>
                   <TextField
                     fullWidth
-                    required
+                    // required
                     name="instiRegisteredEmail"
                     disabled
                     autoComplete="off"
@@ -880,6 +1268,10 @@ export default function GeneralInformation() {
                     Alternate e-mail (Optional)
                   </Typography>
                   <TextField
+                    disabled={
+                      !isCommunicationDetails?.alternateEmailId
+                        ?.isClarificationRequired
+                    }
                     fullWidth
                     name="instiAlternateEmail"
                     autoComplete="off"
@@ -895,6 +1287,15 @@ export default function GeneralInformation() {
                     placeholder="Enter alternate Email-id"
                     sx={textField}
                   />
+                  {isCommunicationDetails.alternateEmailId
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isCommunicationDetails.alternateEmailId
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
               </Grid>
             </Box>
@@ -910,7 +1311,11 @@ export default function GeneralInformation() {
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    disabled={
+                      !isQualityAssuranceDetails.iqacDirectorName
+                        ?.isClarificationRequired
+                    }
+                    // required
                     fullWidth
                     placeholder="Name of the IQAC Director"
                     name="iqacName"
@@ -923,6 +1328,15 @@ export default function GeneralInformation() {
                     helperText={formik.touched.iqacName && errors.iqacName}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.iqacDirectorName
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.iqacDirectorName
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 2. Designation */}
@@ -931,8 +1345,12 @@ export default function GeneralInformation() {
                     Designation {requireSpan()}
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.directorDesignation
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     placeholder="Enter Designation"
                     name="iqacDesignation"
@@ -948,6 +1366,15 @@ export default function GeneralInformation() {
                     }
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.directorDesignation
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.directorDesignation
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 3. Mobile Number */}
@@ -956,8 +1383,12 @@ export default function GeneralInformation() {
                     Mobile Number {requireSpan()}
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.primaryMobileNumber
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     name="iqacMobile"
                     value={formik.values?.iqacMobile}
@@ -1005,6 +1436,15 @@ export default function GeneralInformation() {
                     }}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.primaryMobileNumber
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.primaryMobileNumber
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 4. Alternate Mobile */}
@@ -1013,6 +1453,10 @@ export default function GeneralInformation() {
                     Alternate Number
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.alternateMobileNumber
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     fullWidth
                     placeholder="Enter your mobile number"
@@ -1063,6 +1507,15 @@ export default function GeneralInformation() {
                     }}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.alternateMobileNumber
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.alternateMobileNumber
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 5. Official Email */}
@@ -1071,8 +1524,12 @@ export default function GeneralInformation() {
                     Official e-mail {requireSpan()}
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.officialEmailId
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
-                    required
+                    // required
                     fullWidth
                     placeholder="Enter Email-id"
                     name="iqacEmail"
@@ -1086,6 +1543,15 @@ export default function GeneralInformation() {
                     helperText={formik.touched.iqacEmail && errors.iqacEmail}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.officialEmailId
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.officialEmailId
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 6. Alternate Email */}
@@ -1094,6 +1560,10 @@ export default function GeneralInformation() {
                     Alternate e-mail
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.alternateEmailId
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     fullWidth
                     placeholder="Enter Email-id"
@@ -1110,6 +1580,15 @@ export default function GeneralInformation() {
                     }
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.alternateEmailId
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.alternateEmailId
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
               </Grid>
             </Box>
@@ -1121,7 +1600,8 @@ export default function GeneralInformation() {
             </Typography>
             <SelectDropdown
               fullWidth
-              required
+              // required
+              disabled={!isClassification.natureByAct?.isClarificationRequired}
               label={"Select"}
               name={"natureOfUniversityAct"}
               value={values["natureOfUniversityAct"]}
@@ -1152,10 +1632,18 @@ export default function GeneralInformation() {
                 },
               }}
             />
+            {isClassification.natureByAct?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification.natureByAct.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.9 Special Status (If any) </Typography>
             <SelectDropdown
+              disabled={
+                !isClassification.specialStatus?.isClarificationRequired
+              }
               fullWidth
               label={"Select"}
               name={"specialStatus"}
@@ -1169,14 +1657,22 @@ export default function GeneralInformation() {
               options={specialStatus}
               sx={styeleTextDropdwon}
             />
+            {isClassification?.specialStatus?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification?.specialStatus.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
               2.10 Nature of the University (by Management) {requireSpan()}
             </Typography>
             <SelectDropdown
+              disabled={
+                !isClassification.natureByManagement?.isClarificationRequired
+              }
               fullWidth
-              required
+              // required
               label={"Select"}
               name={"natureByManagement"}
               value={values["natureByManagement"]}
@@ -1192,14 +1688,22 @@ export default function GeneralInformation() {
               options={UniversityManagementoptions}
               sx={styeleTextDropdwon}
             />
+            {isClassification.natureByManagement?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification.natureByManagement?.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
               2.11 Specify the University by Gender {requireSpan()}
             </Typography>
             <SelectDropdown
+              disabled={
+                !isClassification.genderClassification?.isClarificationRequired
+              }
               fullWidth
-              required
+              // required
               label={"Select"}
               name={"genderSpecific"}
               value={values["genderSpecific"]}
@@ -1212,6 +1716,11 @@ export default function GeneralInformation() {
               options={genderTypeforUniversity}
               sx={styeleTextDropdwon}
             />
+            {isClassification.genderClassification?.isClarificationRequired && (
+              <Typography color="error" variant="body2" mt={1}>
+                {isClassification.genderClassification.clarificationMessage}
+              </Typography>
+            )}
           </Grid>
 
           {/* Minority Status */}
@@ -1224,37 +1733,56 @@ export default function GeneralInformation() {
                 row
                 name="minorityStatus"
                 value={values?.minorityStatus}
-                onChange={handleChange}
+                onChange={(e) =>
+                  handleRadioChange(
+                    e,
+                    "minorityStatusYes",
+                    "minorityStatus",
+                    ""
+                  )
+                }
                 onBlur={handleBlur}
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
-                  label="yes"
+                  label="Yes"
+                  disabled={!isClassification.type?.isClarificationRequired}
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
-                  label="no"
+                  label="No"
+                  disabled={!isClassification.type?.isClarificationRequired}
                 />
               </RadioGroup>
+              {isClassification.type?.isClarificationRequired && (
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.type.clarificationMessage}
+                </Typography>
+              )}
+            </FormControl>
+            <Grid>
               {touched.minorityStatus && errors.minorityStatus && (
                 <Typography color="error" variant="caption">
                   {errors.minorityStatus}
                 </Typography>
               )}
-            </FormControl>
+            </Grid>
           </Grid>
           {values?.minorityStatus === "yes" && (
             <Grid size={12}>
               <MuiFileUploadComponent
+                disabled={!isClassification.discipline?.isClarificationRequired}
                 name={"minorityStatusYes"}
                 value={values?.minorityStatusYes}
                 onClear={() => {
                   handleFileClear(`minorityStatusYes`);
                 }}
-                onFileSelect={handleFileSelect}
+                onFileSelect={async (file, error) => {
+                  await handleFileSelect(file, error, "minorityStatusYes");
+                }}
                 onUpload={async (file) => {
                   const response = await handleUpload(
                     file,
@@ -1262,16 +1790,33 @@ export default function GeneralInformation() {
                   );
                   if (response?.success) {
                     handleUploadSuccess(response, "minorityStatusYes");
+                    await formik.setFieldValue(
+                      "minorityStatusYesFileId",
+                      response?.data?.mediaId || ""
+                    );
                     return response;
                   }
                 }}
                 acceptedFileTypes=".pdf"
                 maxFileSizeMB={values?.minorityStatusFileSize}
                 fullWidth
-                fError={errors?.minorityStatusYes}
+                fError={
+                  errors?.minorityStatusYes ||
+                  errors?.minorityStatusYesFileId ||
+                  (values?.minorityStatusYes &&
+                    !values?.minorityStatusYesFileId &&
+                    `Click the upload icon to upload the PDF.`)
+                }
                 onBlur={formik.handleBlur}
                 placeholder="Upload file"
+                mediaId={values.minorityStatusYesFileId || ""}
+                formik={formik}
               />
+              {isClassification.discipline?.isClarificationRequired && (
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.discipline.clarificationMessage}
+                </Typography>
+              )}
             </Grid>
           )}
 
@@ -1316,7 +1861,7 @@ export default function GeneralInformation() {
             </Typography>
             <SelectDropdown
               fullWidth
-              required
+              // required
               label="Select"
               name="specificType"
               value={values?.specificType}
@@ -1340,19 +1885,27 @@ export default function GeneralInformation() {
                   label: "Male",
                   name: "maleStudents",
                   placeholder: "Enter the male count",
+                  label1: "male",
                 },
                 {
                   label: "Female",
                   name: "femaleStudents",
                   placeholder: "Enter the Female count",
+                  label1: "female",
                 },
                 {
                   label: "Transgender",
                   name: "transgenderStudents",
                   placeholder: "Enter the Transgender count",
+                  label1: "transgender",
                 },
-                { label: "Total", name: "totalStudents", disabled: true },
-              ].map(({ label, name, disabled, placeholder }) => (
+                {
+                  label: "Total",
+                  name: "totalStudents",
+                  label1: "total",
+                  disabled: true,
+                },
+              ].map(({ label, name, label1, disabled, placeholder }) => (
                 <Grid
                   size={{ xs: 6, sm: 3, md: 3 }}
                   key={name}
@@ -1364,19 +1917,37 @@ export default function GeneralInformation() {
                   </Typography>
                   <TextField
                     autoComplete="off"
-                    required
+                    // required
                     type="number"
                     fullWidth
                     name={name}
                     placeholder={placeholder}
                     value={values[name]}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      if (Number(value) < 0) return;
+                      handleChange(e);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "-" || e.key === "e" || e.key === "+") {
+                        e.preventDefault(); // block "-", "e", "+"
+                      }
+                    }}
+                    // inputProps={{ min: 0 }}
                     onBlur={handleBlur}
-                    disabled={disabled}
                     error={touched[name] && Boolean(errors[name])}
                     helperText={touched[name] && errors[name]}
                     sx={textField}
+                    disabled={
+                      !isStudentEnrollment[label1]?.isClarificationRequired
+                    }
                   />
+
+                  {isStudentEnrollment[label1]?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {isStudentEnrollment[label1]?.clarificationMessage}
+                    </Typography>
+                  )}
                 </Grid>
               ))}
             </Box>
@@ -1384,12 +1955,18 @@ export default function GeneralInformation() {
 
           {/* Previously Accredited */}
           <Grid size={12}>
-            <FormControl>
+            <FormControl
+              error={
+                touched.previouslyAccredited &&
+                Boolean(errors.previouslyAccredited)
+              }
+            >
               <Typography variant="h6">
                 2.16 Are you previously accredited or not ? &nbsp;
                 <HelpTooltip title="NAAC Accreditation Status" />
               </Typography>
               <RadioGroup
+                disabled={true}
                 row
                 name="previouslyAccredited"
                 value={values?.previouslyAccredited}
@@ -1397,16 +1974,26 @@ export default function GeneralInformation() {
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
+                  disabled={true}
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
-                  label="yes"
+                  label="Yes"
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
-                  label="no"
+                  label="No"
+                  disabled={isPreviouslyAccreditedToggle}
                 />
               </RadioGroup>
+              <Grid size={12}>
+                {touched.previouslyAccredited &&
+                  errors.previouslyAccredited && (
+                    <Typography color="error" variant="caption">
+                      {errors.previouslyAccredited}
+                    </Typography>
+                  )}
+              </Grid>
             </FormControl>
 
             {formik.values?.previouslyAccredited === "yes" && (
@@ -1416,12 +2003,21 @@ export default function GeneralInformation() {
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
+                          disabled={
+                            !isPreviousAccreditation[index]?.cycle
+                              ?.isClarificationRequired
+                          }
                           autoComplete="off"
-                          required
+                          // required
                           placeholder="Enter Cycle details"
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].cycle`}
                           value={item.cycle}
+                          onInput={(e) => {
+                            e.target.value = e.target.value
+                              .replace(/[^0-9]/g, "")
+                              .slice(0, 5);
+                          }}
                           onChange={formik.handleChange}
                           error={
                             !!formik.errors.previouslyAccreditedYes?.[index]
@@ -1433,36 +2029,93 @@ export default function GeneralInformation() {
                           }
                           sx={textField}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.cycle
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <TextField
-                          autoComplete="off"
-                          required
-                          placeholder="Enter Grade"
+                        {/* <TextField
+                        autoComplete="off"
+                        // required
+                        placeholder="Enter Grade"
+                        fullWidth
+                        name={`previouslyAccreditedYes[${index}].grade`}
+                        value={item.grade}
+                        onChange={formik.handleChange}
+                        error={!!formik.errors.previouslyAccreditedYes?.[index]?.grade}
+                        helperText={formik.errors.previouslyAccreditedYes?.[index]?.grade}
+                        sx={textField}
+                      /> */}
+                        <SelectDropdown
+                          disabled={
+                            !isPreviousAccreditation[index]?.grade
+                              ?.isClarificationRequired
+                          }
                           fullWidth
+                          // required
+                          label="Select Grade"
                           name={`previouslyAccreditedYes[${index}].grade`}
-                          value={item.grade}
-                          onChange={formik.handleChange}
-                          error={
-                            !!formik.errors.previouslyAccreditedYes?.[index]
-                              ?.grade
+                          value={
+                            formik.values.previouslyAccreditedYes?.[index]
+                              ?.grade || ""
                           }
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={Boolean(
+                            formik.touched.previouslyAccreditedYes?.[index]
+                              ?.grade &&
+                              formik.errors.previouslyAccreditedYes?.[index]
+                                ?.grade
+                          )}
                           helperText={
+                            formik.touched.previouslyAccreditedYes?.[index]
+                              ?.grade &&
                             formik.errors.previouslyAccreditedYes?.[index]
                               ?.grade
                           }
-                          sx={textField}
+                          options={[
+                            { label: "A++", value: "1" },
+                            { label: "A+", value: "2" },
+                            { label: "A", value: "3" },
+                            { label: "B++", value: "4" },
+                            { label: "B+", value: "5" },
+                            { label: "B", value: "6" },
+                            { label: "C", value: "7" },
+                            { label: "D", value: "8" },
+                          ]}
+                          sx={styeleTextDropdwon}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.grade
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
+                          disabled={
+                            !isPreviousAccreditation[index]?.cgpa
+                              ?.isClarificationRequired
+                          }
                           autoComplete="off"
-                          required
+                          // required
                           placeholder="Enter CGPA"
                           fullWidth
                           name={`previouslyAccreditedYes[${index}].cgpa`}
                           value={item.cgpa}
-                          onChange={formik.handleChange}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
+                              formik.setFieldValue(
+                                `previouslyAccreditedYes[${index}].cgpa`,
+                                val
+                              );
+                            }
+                          }}
                           error={
                             !!formik.errors.previouslyAccreditedYes?.[index]
                               ?.cgpa
@@ -1472,9 +2125,19 @@ export default function GeneralInformation() {
                           }
                           sx={textField}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.cgpa
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                      <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <DatePicker
+                          disabled={
+                            !isPreviousAccreditation[index]?.declarationDate
+                              ?.isClarificationRequired
+                          }
                           label="Date of Declaration"
                           name="declarationDate"
                           value={item.declarationDate}
@@ -1486,11 +2149,20 @@ export default function GeneralInformation() {
                           slotProps={{
                             textField: {
                               require: true,
-                              helperText: `${
-                                errors.previouslyAccreditedYes?.[index]
-                                  ?.declarationDate || " "
-                              }`,
-                              error: `${formik.touched.previouslyAccreditedYes?.[index]?.declarationDate}`,
+                              helperText:
+                                formik.touched.previouslyAccreditedYes?.[index]
+                                  ?.declarationDate &&
+                                formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.declarationDate
+                                  ? formik.errors.previouslyAccreditedYes[index]
+                                      .declarationDate
+                                  : " ",
+                              error: Boolean(
+                                formik.touched.previouslyAccreditedYes?.[index]
+                                  ?.declarationDate &&
+                                  formik.errors.previouslyAccreditedYes?.[index]
+                                    ?.declarationDate
+                              ),
                               onblur: handleBlur,
                               size: "small",
                               style: textField,
@@ -1499,7 +2171,14 @@ export default function GeneralInformation() {
                           minDate={minYear}
                           maxDate={maxDate}
                         />
+                        <Typography color="error">
+                          {
+                            isPreviousAccreditation[index]?.declarationDate
+                              ?.clarificationMessage
+                          }
+                        </Typography>
                       </Grid>
+
                       <Grid size={12}>
                         {index ===
                           values?.previouslyAccreditedYes.length - 1 && (
@@ -1539,6 +2218,25 @@ export default function GeneralInformation() {
                 ))}
               </Box>
             )}
+          </Grid>
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId}
+                variant="contained"
+                color="warning"
+                onClick={() => {
+                  saveBasicEligibilityData();
+                }}
+              >
+                Update
+              </Button>
+            </Grid>
           </Grid>
         </Grid>
       </Container>

@@ -1,0 +1,29 @@
+import React from "react";
+import { Box } from "@mui/material";
+import Head from "next/head";
+import StudentDetailsATC from "@/container/IsarPages/ISARAutonomousCollege/StudentDetails/StudentDetailsAC";
+
+export default function StudentDetailsAutonomousCollege() {
+  return (
+    <Box>
+      <Head>
+        <title>
+          Student Details for Satisfaction Survey Autonomous College| NAAC
+        </title>
+        <meta
+          name="description"
+          content="NAAC Student Details for Satisfaction Survey Autonomous College"
+        />
+        <meta
+          property="og:title"
+          content="Student Details for Satisfaction Survey Autonomous College"
+        />
+        <meta
+          property="og:description"
+          content="NAAC Student Details for Satisfaction Survey Autonomous College"
+        />
+      </Head>
+      <StudentDetailsATC />
+    </Box>
+  );
+}

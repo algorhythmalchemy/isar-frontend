@@ -8,47 +8,41 @@ const InstituteDetailsContext = createContext(null);
 // 2. Create the Provider component
 export const InstituteDetailsProvider = ({ children }) => {
   const { userInfo } = useAuth();
-  const userRegId = userInfo?.family_name;
+  console.log("userInfo123333", userInfo?.given_name);
 
-  // State for the fetched data, loading status, and errors
+  const userRegId = userInfo?.family_name;
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // The useEffect logic is moved here from MainContent
   useEffect(() => {
-    // This controller is used to cancel the request if the component unmounts
-    // or if userRegId changes before the request is complete.
     const controller = new AbortController();
-
     const fetchInstituteData = async () => {
-      // Don't fetch if we don't have the ID
       if (!userRegId) {
         setLoading(false);
         setError("User Registration ID not found.");
         return;
       }
-
-      // Reset state for the new fetch
       setLoading(true);
       setError(null);
       setPreviewData(null);
-
       try {
-        const data = await getInstituteDetails(userRegId, { signal: controller.signal });
+        const data = await getInstituteDetails(userRegId, {
+          signal: controller.signal,
+        });
         if (data) {
           setPreviewData(data);
         } else {
           setError("No details found for this institute.");
         }
       } catch (err) {
-        // Ignore the error if it's a cancellation error
-        if (err.name !== 'CanceledError') {
+        if (err.name !== "CanceledError") {
           console.error("Error fetching institute details:", err);
-          setError("Failed to fetch institute details. Please try again later.");
+          setError(
+            "Failed to fetch institute details. Please try again later."
+          );
         }
       } finally {
-        // Ensure loading is set to false only if the request wasn't aborted
         if (!controller.signal.aborted) {
           setLoading(false);
         }
@@ -61,7 +55,7 @@ export const InstituteDetailsProvider = ({ children }) => {
     return () => {
       controller.abort();
     };
-  }, [userRegId]); // Re-run the effect whenever userRegId changes
+  }, [userRegId]);
 
   // The value that will be available to all consuming components
   const value = {
@@ -81,7 +75,9 @@ export const InstituteDetailsProvider = ({ children }) => {
 export const useInstituteDetails = () => {
   const context = useContext(InstituteDetailsContext);
   if (context === undefined) {
-    throw new Error("useInstituteDetails must be used within an InstituteDetailsProvider");
+    throw new Error(
+      "useInstituteDetails must be used within an InstituteDetailsProvider"
+    );
   }
   return context;
 };

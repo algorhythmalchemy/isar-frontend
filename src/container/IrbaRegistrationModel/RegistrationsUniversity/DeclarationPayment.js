@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -9,17 +9,41 @@ import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import { textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
-import { UpdateNewFile, UploadFile } from "@/lib/axiosApiServices";
-import { useDispatch, useSelector } from "react-redux";
 import { fallbackSchema } from "./validationSchemas";
-export default function DeclarationPayment() {
+import Button from "@mui/material/Button";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import {
+  submitCollegeStep4,
+  UpdateNewFile,
+  UploadFile,
+} from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+
+export default function DeclarationPayment({
+  previewData,
+  clarificationId,
+  requireToUpadte,
+}) {
   const theme = useTheme();
+  const [fileUplodItems, setFileUplodItems] = useState({});
+  const [gstNumber, setgstNumber] = useState({});
+  const { notify } = useNotifier();
+  const { userInfo } = useAuth();
+  const userRegId = userInfo?.family_name;
+
+  useEffect(() => {
+    if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
+      setFileUplodItems(requireToUpadte?.affidavitDocument);
+      setgstNumber(requireToUpadte?.gstNumber);
+    }
+  }, [requireToUpadte]);
 
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
 
   const formik = useFormik({
     initialValues: {
-      affidavitUgcOthr: null,
+      affidavitUgcOthr: "",
       affidavitUgcOthrFileSize: 2,
       affidavitUgcOthrFileType: ".pdf",
       affidavitUgcOthrFileId: null,
@@ -54,83 +78,119 @@ export default function DeclarationPayment() {
     0
   );
 
-    // file releted functions
-  
-    const handleFileSelect = (file, error, fieldName) => {
-      if (error) {
-        formik.setFieldError(fieldName, error);
+  // file releted functions
+
+  const handleFileSelect = (file, error, fieldName) => {
+    if (error) {
+      formik.setFieldError(fieldName, error);
+      formik.setFieldValue(fieldName, null);
+    } else if (file) {
+      const isPdf =
+        file.type === "application/pdf" &&
+        file.name.toLowerCase().endsWith(".pdf");
+      if (!isPdf) {
+        formik.setFieldError(fieldName, "Only PDF files are allowed");
         formik.setFieldValue(fieldName, null);
-      } else if (file) {
-        const isPdf =
-          file.type === "application/pdf" &&
-          file.name.toLowerCase().endsWith(".pdf");
-        if (!isPdf) {
-          formik.setFieldError(fieldName, "Only PDF files are allowed");
-          formik.setFieldValue(fieldName, null);
-        } else {
-          formik.setFieldValue(fieldName, file);
-        }
+      } else {
+        formik.setFieldValue(fieldName, file);
       }
-    };
-  
-    const handleFileClear = (fieldName) => {
-      formik.setFieldValue(`${fieldName}`, null);
-      formik.setFieldValue(`${fieldName}FileId`, null);
-      formik.setFieldValue(`${fieldName}FileUrl`, null);
-    };
-  
-    const handleUploadSuccess = (response, fieldName) => {
-      if (response?.data?.mediaId) {
-        console.log("mediaid", response?.data?.mediaId);
-        formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-        formik.setFieldValue(
-          `${fieldName}FileUrl`,
-          MEDIA_VIEW_URL + response?.data?.previewUrl
-        );
-      }
-      return;
-    };
-  
-    const handleUpload = async (file, fieldName, instituteDetails) => {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("mediaPurpose", "testing");
-      // formData.append('userId', instituteDetails.id);
-      // console.log('fomrData', formData);
-      const existingMediaId = formik.values?.[`${fieldName}FileId`];
-      const UpdatedFormData = new FormData();
-      if (existingMediaId) {
-        UpdatedFormData.append("file", file);
-        UpdatedFormData.append("mediaVersionId", existingMediaId);
-      }
-      try {
-        const res = existingMediaId
-          ? await UpdateNewFile(UpdatedFormData) // update existing file
-          : await UploadFile(formData);
-        if (res?.status === 200 || res?.success) {
-          return res;
-        } else {
-          return {
-            success: false,
-            error: res?.message || "Unexpected server error.",
-          };
-        }
-      } catch (error) {
-        console.error("Upload error:", error);
-  
-        showSnackbar(
-          error?.response?.data?.message ||
-            (error?.response?.status === 401
-              ? "Unauthorized. Please log in again."
-              : error?.message || "File upload failed."),
-          "error"
-        );
-  
+    }
+  };
+
+  const handleFileClear = (fieldName) => {
+    formik.setFieldValue(`${fieldName}`, null);
+    formik.setFieldValue(`${fieldName}FileId`, null);
+    formik.setFieldValue(`${fieldName}FileUrl`, null);
+  };
+
+  const handleUploadSuccess = (response, fieldName) => {
+    if (response?.data?.mediaId) {
+      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
+      formik.setFieldValue(
+        `${fieldName}FileUrl`,
+        MEDIA_VIEW_URL + response?.data?.previewUrl
+      );
+    }
+    return;
+  };
+
+  const handleUpload = async (file, fieldName) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("mediaPurpose", "testing");
+    const existingMediaId = formik.values?.[`${fieldName}FileId`];
+    const UpdatedFormData = new FormData();
+    if (existingMediaId) {
+      UpdatedFormData.append("file", file);
+      UpdatedFormData.append("mediaVersionId", existingMediaId);
+    }
+    try {
+      const res = existingMediaId
+        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        : await UploadFile(formData);
+      // const res = await UploadFile(formData); // <- actual API call
+      if (res?.status === 200 || res?.success) {
+        return res;
+      } else {
         return {
           success: false,
+          error: res?.message || "Unexpected server error.",
         };
       }
-    };
+    } catch (error) {
+      console.error("Upload error:", error);
+
+      showSnackbar(
+        error?.response?.data?.message ||
+          (error?.response?.status === 401
+            ? "Unauthorized. Please log in again."
+            : error?.message || "File upload failed."),
+        "error"
+      );
+
+      return {
+        success: false,
+      };
+    }
+  };
+
+  const saveDeclationPaymentData = async (payload) => {
+    try {
+      if (userRegId == undefined) {
+        throw new Error("Institute ID is required");
+      }
+      const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
+      notify({ message: saveDataStep4?.message, variant: "success" });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (previewData?.declarationAndPayment) {
+      formik.setFieldValue("step3", previewData?.declarationAndPayment);
+
+      formik.setFieldValue(
+        "affidavitUgcOthrFileId",
+        previewData?.declarationAndPayment?.affidavitDocument?.fileId || ""
+      );
+      formik.setFieldValue(
+        "gstNumber",
+        previewData?.declarationAndPayment?.gstNumber || ""
+      );
+    }
+  }, [previewData]);
 
   return (
     <Box>
@@ -154,6 +214,9 @@ export default function DeclarationPayment() {
               justifyContent={"flex-start"}
             >
               <MuiFileUploadComponent
+                disabled={
+                  clarificationId || !fileUplodItems?.isClarificationRequired
+                }
                 name={"affidavitUgcOthr"}
                 value={values?.affidavitUgcOthr}
                 onClear={() => {
@@ -172,11 +235,25 @@ export default function DeclarationPayment() {
                 }}
                 maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                 fullWidth
-                fError={formik.errors.affidavitUgcOthr}
+                fError={
+                  formik.errors.affidavitUgcOthrFileId ||
+                  (formik.values?.affidavitUgcOthr &&
+                    !formik.values?.affidavitUgcOthrFileId &&
+                    `Click the upload icon to upload the PDF.`)
+                }
                 onBlur={formik.handleBlur}
                 title={"Choose a file"}
+                mediaId={values.affidavitUgcOthrFileId || ""}
+                formik={formik}
               />
             </Box>
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fileUplodItems?.clarificationMessage}
+            </Typography>
           </Grid>
 
           <Grid size={12}>
@@ -184,6 +261,7 @@ export default function DeclarationPayment() {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <TextField
+              disabled={clarificationId || gstNumber?.isClarificationRequired}
               autoComplete="off"
               fullWidth
               placeholder="Enter GST number"
@@ -196,6 +274,42 @@ export default function DeclarationPayment() {
               size="medium"
               sx={textField}
             />
+          </Grid>
+          <Grid>
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {gstNumber?.clarificationMessage}
+            </Typography>
+          </Grid>
+
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId}
+                variant="contained"
+                color="warning"
+                onClick={() => {
+                  const declarationAndPayment = {
+                    affidavitDocument: {
+                      fileId: formik.values.affidavitUgcOthrFileId,
+                      purpose: "affidavitDocument",
+                    },
+                    gstNumber: formik.values.gstNumber || "",
+                  };
+                  saveDeclationPaymentData(declarationAndPayment);
+                }}
+              >
+                Update
+              </Button>
+            </Grid>
           </Grid>
         </Grid>
       </Container>

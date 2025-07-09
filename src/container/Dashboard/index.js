@@ -36,6 +36,7 @@ const theme = createTheme({
 // MAIN DASHBOARD COMPONENT
 const Dashboard = () => {
   const [activeView, setActiveView] = useState("Form");
+  
 
   return (
     <DummyAuthProvider>

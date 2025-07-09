@@ -1,24 +1,128 @@
+import { ROLES } from "@/utils/roles";
+import routes from "@/utils/routes";
+
 export const sidebarItems = [
-    { text: 'Dashboard', type: 'link' },
-    { text: 'Registration', type: 'accordion', children: [{ text: 'Form' }, { text: 'Clarification' }] },
-    { text: 'Manage ISAR', type: 'accordion', children: [] },
-    { text: 'Manage DVV', type: 'accordion', children: [] },
-    { text: 'Manage Assessment', type: 'accordion', children: [] },
-    { text: 'Manage Appeal', type: 'accordion', children: [] },
-    { text: 'Manage AQAR', type: 'accordion', children: [] },
-    { text: 'Reports', type: 'accordion', children: [] },
-    { text: 'Visit Feedback', type: 'link' },
-    { text: 'Manage Profile Details', type: 'link' },
-    { text: 'Mock Test', type: 'link' },
-    { text: 'Support/ Helpdesk', type: 'link' },
-    { text: 'Guidelines', type: 'link' },
+  {
+    text: "Dashboard",
+    type: "text",
+    path: routes?.HOME,
+    roles: [ROLES?.ALL],
+  },
+  {
+    text: "Admin Dashboard",
+    type: "text",
+    path: routes?.ADMINDASHBOARD,
+    roles: [ROLES?.ADMIN],
+  },
+  {
+    text: "Registration",
+    type: "accordion",
+    roles: [ROLES?.HEI],
+    children: [
+      { text: "Form", path: routes?.MAINCONTENT },
+      { text: "Clarification", path: routes?.CLARIFICATION },
+    ],
+  },
+
+  {
+    text: "Manage IRBA",
+    type: "accordion",
+    roles: [ROLES?.COORDINATOR],
+    children: [
+      // { text: "IRBA Dashboard", path: routes?.IRBADASHBOARD },
+      { text: "IRBA Table", path: routes?.IRBATABLE },
+    ],
+  },
+
+  {
+    text: "Admin Settings",
+    roles: [ROLES?.ADMIN],
+    type: "accordion",
+    path: routes?.MANAGEROLE,
+    children: [
+      {
+        text: "Manage Role",
+        path: routes?.MANAGEROLE,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Manage Organization",
+        path: routes?.MANAGEORGANIZATION,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Manage Users",
+        path: routes?.MANAGEUSER,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
+  },
+
+  {
+    text: "Manage ISAR",
+    type: "accordion",
+    roles: [ROLES?.HEI, ROLES?.COORDINATOR],
+    children: [
+      {
+        text: "ISAR Daashboard",
+        path: routes?.ISARISARDASHBOARD,
+      },
+      { text: "Profile of University", path: routes?.ISARPROFILEUNIVERSITY },
+      { text: "Executive Summary", path: routes?.ISAREXTENDEDSUMMARY },
+      { text: "Extended Profile", path: routes?.ISAREXTENDEDPROFILE },
+      { text: "Quality Attribute Framework (QAF)", path: routes?.ISARQAF },
+      {
+        text: "Student details for satisfaction survey",
+        path: routes?.ISARSTUDENTDETAILS,
+      },
+    ],
+  },
+  {
+    text: "Manage DVV",
+    type: "accordion",
+    children: [],
+    roles: [ROLES?.ADMIN],
+  },
+  {
+    text: "Manage Assessment",
+    type: "accordion",
+    children: [],
+    roles: [ROLES?.ADMIN],
+  },
+  {
+    text: "Manage Appeal",
+    type: "accordion",
+    children: [],
+    roles: [ROLES?.ADMIN],
+  },
+  {
+    text: "Manage AQAR",
+    type: "accordion",
+    children: [],
+    roles: [ROLES?.ADMIN],
+  },
+  {
+    text: "Reports",
+    type: "accordion",
+    children: [],
+    roles: [ROLES?.ALL],
+  },
+  { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
+  {
+    text: "Manage Profile Details",
+    type: "link",
+    roles: [ROLES?.ALL],
+  },
+  { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
+  { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
+  { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
 ];
 
 export const registrationSteps = [
-    { id: 1, title: 'Basic Eligibility', answered: 1, total: 1 },
-    { id: 2, title: 'General Details', answered: 2, total: 2 },
-    { id: 3, title: 'Academic Details', answered: 8, total: 8 },
-    { id: 4, title: 'Declaration & Payment', answered: 8, total: 8 },
+  { id: 1, title: "Basic Eligibility", answered: 1, total: 1 },
+  { id: 2, title: "General Details", answered: 2, total: 2 },
+  { id: 3, title: "Academic Details", answered: 8, total: 8 },
+  { id: 4, title: "Declaration & Payment", answered: 8, total: 8 },
 ];
 
 export const clarificationData = {
@@ -29,22 +133,23 @@ export const clarificationData = {
       status: "open",
       comments: [
         {
-          section: "section1",
-          itemId: "date_of_establishment_doc",
+          section: "Basic Eligibility",
+          itemId: "doeotu",
+          label: "Document for Establishment of Institution",
           clarification: "Please upload the correct file",
         },
         {
           section: "section2",
-          itemId: "AISHE_ID_DOC",
+          itemId: "abcf",
           clarification: "AISHE ID is not matching with the uploaded document",
         },
         {
           section: "section2",
-          itemId: "website",
+          itemId: "asdasd",
           clarification: "Provided website url is not working",
         },
         {
-          section: "section2",
+          section: "General Details",
           itemId: "minority_status_doc",
           clarification: "Document is not valid",
         },
@@ -78,4 +183,1200 @@ export const clarificationData = {
       ],
     },
   },
+};
+
+export const heiDashboard = {
+  cards: [
+    {
+      title: "Total Assigned IRBA",
+      value: 0,
+      college: 0,
+      university: 0,
+      bgColor: "#f5a623",
+    },
+    {
+      title: "Total Approved",
+      value: 0,
+      college: 0,
+      university: 0,
+      bgColor: "#27ae60",
+    },
+    {
+      title: "Total Pending",
+      value: 0,
+      college: 0,
+      university: 0,
+      bgColor: "#c0392b",
+    },
+    // {
+    //   title: "SSR FILLING STAGE",
+    //   value: 16,
+    //   college: 9,
+    //   university: 7,
+    //   bgColor: "#2980b9",
+    // },
+  ],
+  barChart: {
+    labels: ["College", "University", "Total"],
+    newRegistration: [10554, 970, 11524],
+    // oldRegistration: [185, 14, 199],
+    total: [10739, 984, 11723],
+  },
+};
+
+export const irbatabledata = [
+  {
+    id: 1,
+    name: "ABC College",
+    type: "College",
+    address: "123 Main Street, City A",
+  },
+  {
+    id: 2,
+    name: "XYZ University",
+    type: "University",
+    address: "456 University Rd, City B",
+  },
+  {
+    id: 3,
+    name: "DEF College",
+    type: "College",
+    address: "789 College Ave, City C",
+  },
+];
+
+export const universityClarificationData = {
+  id: "4815e6c8-58f1-4827-80d0-eba8030afbe3",
+  basicDetails: {
+    registrationId: "U01250600006",
+    nameOfInstitute:
+      "Indian Agricultural Research Institute (KRISHI PUSHA) New Delhi",
+    institutionType: "University",
+    mhrdAisheId: "U-0101",
+    institutionEmailId: "naacuniversity@yopmail.com",
+    mobileNo: "8421045354",
+    isPreviouslyAccredited: false,
+  },
+  basicEligibility: {
+    establishmentInfo: {
+      establishmentDocument: {
+        fileId: "sdf678sd78fs8d76ftsd",
+        purpose: "establishmentDocument",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      establishmentDate: {
+        date: 12 - 2004,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+
+    graduationRecord: {
+      recordsAvailable: true,
+      latestGraduationYear: {
+        latestGraduationYear: 2021,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      secondLatestGraduationYear: {
+        secondLatestGraduationYear: 2019,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+  },
+  generalInformationForUniversity: {
+    institutionDetails: {
+      name: {
+        name: "institutionDetails_name_University",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      aisheCertificateDocument: {
+        fileId: "soidufy98sdfy7sd6f7",
+        purpose: "aisheCertificateDocument",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+
+      addressLine1: {
+        address: "institutionDetails_addressLine1_University",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      addressLine2: {
+        address: "institutionDetails_addressLine2_University",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      townOrCity: {
+        name: "institutionDetails_townOrCity_University",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      district: {
+        districtId: 1,
+        districtName: "North and Middle Andaman",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      pincode: {
+        pincode: "416216",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      locationType: {
+        type: "Urban",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      websiteUrl: {
+        url: "https://google.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      state: {
+        stateId: 1,
+        stateName: "Andaman and Nicobar",
+        stateCode: "AN",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    communicationDetails: {
+      headOfInstitution: {
+        name: "Director",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      headDesignation: {
+        designationName: "Director of Super",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateMobileNumber: {
+        altNumber: "8898999998",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateEmailId: {
+        email: "samnayakawadi@gmail.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    qualityAssuranceDetails: {
+      iqacDirectorName: {
+        name: "Iqac Director",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      directorDesignation: {
+        designation: "Director Designation",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      primaryMobileNumber: {
+        primaryNumber: "9999998887",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateMobileNumber: {
+        altNumber: "9998889998",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      officialEmailId: {
+        officialEmail: "samnayakawadi@gmail.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateEmailId: {
+        alternateEmail: "samnayakawadi@outlook.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    classification: {
+      natureByAct: {
+        establishId: 1,
+        establishName: "Central University",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      specialStatus: {
+        specialStatusId: 1,
+        statusName: "Institutions of Eminence (IoE)",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      natureByManagement: {
+        managementId: 1,
+        managementName: "Government",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      genderClassification: {
+        universityByGenderId: 1,
+        genderName: "Women's University",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      type: {
+        typeName: "Affiliating",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      discipline: {
+        disciplineId: 1,
+        disciplineName: "General",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    minorityStatus: {
+      minorityCertificateDocument: {
+        fileId: "DSFADFSF3543FDV",
+        purpose: "purpose",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      minorityInstitution: true,
+    },
+    studentEnrollment: {
+      male: {
+        count: 1,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      female: {
+        count: 2,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      transgender: {
+        count: 3,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      total: {
+        count: 4,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    previousAccreditation: {
+      accreditationRecords: [
+        {
+          cycle: {
+            cycleCount: 1,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          grade: {
+            gradeId: 1,
+            gradeName: "A++",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          cgpa: {
+            count: 3,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          declarationDate: {
+            date: 12 - 2002,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+        {
+          cycle: {
+            cycleCount: 1,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          grade: {
+            gradeId: 2,
+            gradeName: "A+",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          cgpa: {
+            count: 4,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          declarationDate: {
+            date: 12 - 2002,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+      ],
+      accreditedBefore: true,
+    },
+  },
+  generalInformationForClg: null,
+  academicInformation: {
+    sraCompliance: {
+      isOffersRecognizedPrograms: true,
+      recognizedPrograms: [
+        {
+          selectedSra: {
+            sraId: 1,
+            sraName: "NMC",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          recognitionDocument: {
+            fileId: "dfasd34odflasdf",
+            purpose: "purpose",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+        {
+          selectedSra: {
+            sraId: 2,
+            sraName: "OT PT",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          recognitionDocument: {
+            fileId: "dfasd34odflasdf",
+            purpose: "purpose",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+      ],
+    },
+    recognizedRegionalUnits: [
+      {
+        isRecognized: false,
+        campusName: {
+          name: "Campus one",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        approvalDocument: {
+          fileId: "dfasd34odflasdf",
+          purpose: "purpose",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        country: {
+          countryName: "Others",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        state: {
+          stateName: "maharashtra",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        address: {
+          addressName: "Mumbai Mumbai",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+      {
+        isRecognized: true,
+        campusName: {
+          name: "Campus Two",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        approvalDocument: {
+          fileId: "dfasd34odflasdf",
+          purpose: "purpose",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        country: {
+          countryName: "Others",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        state: {
+          stateName: "maharashtra",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        address: {
+          addressName: "country",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+    ],
+    ugcRecognitionDetails: {
+      section2f: {
+        recognitionStatus: "Yes",
+        recognitionDocument: {
+          fileId: "dfasd34odflasdf",
+          purpose: "purpose",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        dateOfRecognition: {
+          date: "12-2000",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+      section12b: {
+        recognitionStatus: "Yes",
+        recognitionDocument: {
+          fileId: "dfasd34odflasdf",
+          purpose: "purpose",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        dateOfRecognition: {
+          date: "12-2002",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+      section3: {
+        recognitionStatus: {
+          status: "Yes",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        recognitionDocument: {
+          fileId: "dfasd34odflasdf",
+          purpose: "purpose",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        dateOfRecognition: {
+          date: "12-2002",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+    },
+    parentMinistryJurisdiction: {
+      isUnderJurisdiction: true,
+      jurisdictionType: {
+        type: "Central",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      jurisdictionDocument: {
+        fileId: "dfasd34odflasdf",
+        purpose: "purpose",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      nameOfTheMinistry: {
+        centralMinistryId: 2,
+        centralMinistryName:
+          "Ministry of Animal Husbandry, Dairying and Fisheries",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    academicProgramDetails: {
+      totalProgramsByLevel: [
+        {
+          level: {
+            levelId: 1,
+            levelName: "UG",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          numberOfPrograms: {
+            count: 3,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+        {
+          level: {
+            levelId: 3,
+            levelName:
+              "PG Diploma recognised by statutory authority including university",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          numberOfPrograms: {
+            count: 1,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+      ],
+      programDisciplinesByLevel: {
+        1: [
+          {
+            degreeName: {
+              programId: 1,
+              programName: "Acharya",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            departmentName: {
+              departmentName: "Department one",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            specializationName: {
+              name: "Spel. one",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            sraRecognitionStatus: {
+              sraId: 1,
+              sraName: "NMC",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+          },
+          {
+            degreeName: {
+              programId: 6,
+              programName: "BA",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            departmentName: {
+              departmentName: "Department Two",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            specializationName: {
+              name: "Spel. Two",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            sraRecognitionStatus: {
+              sraId: 1,
+              sraName: "NMC",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+          },
+          {
+            degreeName: {
+              programId: 6,
+              programName: "BA",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            departmentName: {
+              departmentName: "Department Three",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            specializationName: {
+              name: "Spel. three",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            sraRecognitionStatus: {
+              sraId: 1,
+              sraName: "NMC",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+          },
+        ],
+        3: [
+          {
+            degreeName: {
+              programId: 6,
+              programName: "BA",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            departmentName: {
+              departmentName: "Department four",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            specializationName: {
+              name: "Spel. Four",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            sraRecognitionStatus: {
+              sraId: 2,
+              sraName: "OT PT",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+          },
+        ],
+      },
+    },
+  },
+  academicInformationForClg: null,
+  declarationAndPayment: {
+    affidavitDocument: {
+      fileId: "3afa388f-067b-4486-9cdf-4240e911a7c7",
+      purpose: "affidavitDocument",
+      isClarificationRequired: true,
+      clarificationMessage:
+        "This is a clarification message provided by institution",
+    },
+    gstNumber: {
+      number: "",
+      isClarificationRequired: true,
+      clarificationMessage:
+        "This is a clarification message provided by institution",
+    },
+    paymentCompleted: false,
+  },
+  completedSteps: 4,
+  databaseVersion: "3.2.0",
+  clarificationVersion: "1",
+};
+
+export const collegeClarificationData = {
+  id: "e7adb16d-f8c6-4313-8e7b-a187b1f32ef4",
+  basicDetails: {
+    registrationId: "C45250600010",
+    nameOfInstitute: "KVSR SIDDHARTHA COLLEGE OF PHARMACEUTICAL SCIENCES",
+    institutionType: "College",
+    mhrdAisheId: "C-25345",
+    institutionEmailId: "yopmail2@yopmail.com",
+    mobileNo: "9440741790",
+    isPreviouslyAccredited: false,
+  },
+  basicEligibility: {
+    establishmentInfo: {
+      establishmentDocument: {
+        fileId: "f4f9ff59-7a34-4194-88fb-07db534625b2",
+        purpose: "establishmentDocument",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      establishmentDate: {
+        date: "02-2003",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    graduationRecord: {
+      latestGraduationYear: {
+        latestGraduationYear: 2006,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      secondLatestGraduationYear: {
+        secondLatestGraduationYear: 2005,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      recordsAvailable: true,
+    },
+  },
+  generalInformation: null,
+  generalInformationForCollege: {
+    institutionDetails: {
+      name: {
+        name: "KVSR SIDDHARTHA COLLEGE OF PHARMACEUTICAL SCIENCES",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      aisheCertificateDocument: {
+        fileId: "2ab35fd1-9113-4a04-8769-726c038dbbe7",
+        purpose: "establishmentDocument",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      addressLine1: {
+        address: "asddasd asdfdsf",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      addressLine2: {
+        address: "",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      district: {
+        districtId: 82,
+        districtName: "Bhojpur",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      townOrCity: {
+        name: "asdsd",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      pincode: {
+        pincode: 555555,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      locationType: {
+        type: "Semi-Urban",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      websiteUrl: {
+        url: "www.cdac.in",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      state: {
+        stateId: 5,
+        stateName: "Bihar",
+        stateCode: "BR",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    communicationDetails: {
+      headOfInstitution: {
+        name: "asdasd",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      headDesignation: {
+        designationName: "qweqwe",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateMobileNumber: {
+        altNumber: "0928347823",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateEmailId: {
+        email: "testing34567@yopmail.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    qualityAssuranceDetails: {
+      iqacDirectorName: {
+        name: "tesing test",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      directorDesignation: {
+        designation: "wwer werwe",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      primaryMobileNumber: {
+        primaryNumber: "7326507744",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateMobileNumber: {
+        altNumber: "",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      officialEmailId: {
+        officialEmail: "yopmail1@yopmail.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      alternateEmailId: {
+        alternateEmail: "yopmail1@yopmail.com",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    classification: {
+      genderClassification: {
+        genderId: 2,
+        genderCategory: "Men's College",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      natureByManagement: {
+        ownership: {
+          status: "Private",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        privateCategory: {
+          managementTypeId: 1,
+          managementTypeName: "Grant-in-aid",
+          managementType: 1,
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+    },
+    minorityStatus: {
+      minorityCertificateDocument: {
+        fileId: "725e7f1f-3cc1-4aea-acee-c027518f7d19",
+        purpose: "minorityCertificateDocument",
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      minorityInstitution: true,
+    },
+    studentEnrollment: {
+      male: {
+        count: 3,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      female: {
+        count: 4,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      transgender: {
+        count: 5,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+      total: {
+        count: 12,
+        isClarificationRequired: true,
+        clarificationMessage:
+          "This is a clarification message provided by institution",
+      },
+    },
+    previousAccreditation: {
+      accreditationRecords: [
+        {
+          cycle: {
+            cycleCount: "1",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          grade: {
+            gradeId: 2,
+            gradeName: "A+",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          cgpa: {
+            count: 1.5,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          declarationDate: {
+            date: "2025-06-24T18:30:00.000Z",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+      ],
+      accreditedBefore: true,
+    },
+  },
+  academicInformation: {
+    sraCompliance: {
+      isOffersRecognizedPrograms: true,
+      recognizedPrograms: [
+        {
+          selectedSra: {
+            sraId: 6,
+            sraName: "COA",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          recognitionDocument: {
+            fileId: "8a35fda4-37f4-4765-8522-e9762262ec90",
+            purpose: "recognizedProgram-recognitionDocument",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+        {
+          selectedSra: {
+            sraId: 10,
+            sraName: "BCI",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          recognitionDocument: {
+            fileId: "8aed1ef8-4696-4873-9ee4-cdc00afaa4ed",
+            purpose: "recognizedProgram-recognitionDocument",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+      ],
+    },
+    collegeAffiliationDetails: {
+      collegeType: "affiliated",
+      universityAffiliationDocumentId: {
+        fileId: "146fd128-a1df-4a43-9d02-49f49658faea",
+        purpose: "universityAffiliationDocument",
+      },
+      collegeDiscipline: {
+        disciplineId: 2,
+        disciplineName: "Health Science",
+      },
+    },
+    ugcRecognitionDetails: {
+      section2f: {
+        recognitionStatus: "Yes",
+        recognitionDocument: {
+          fileId: "",
+          purpose: "affiliationLetterDocument",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        dateOfRecognition: {
+          date: "2011-01",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+      section12b: {
+        recognitionStatus: "No",
+        recognitionDocument: {
+          fileId: "",
+          purpose: "affiliationLetterDocument",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+        dateOfRecognition: {
+          date: "2024-02",
+          isClarificationRequired: true,
+          clarificationMessage:
+            "This is a clarification message provided by institution",
+        },
+      },
+    },
+    academicProgramDetails: {
+      totalProgramsByLevel: [
+        {
+          level: {
+            levelId: 4,
+            levelName: "Pre Doctoral (M.Phil)",
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+          numberOfPrograms: {
+            count: 1,
+            isClarificationRequired: true,
+            clarificationMessage:
+              "This is a clarification message provided by institution",
+          },
+        },
+      ],
+      programDisciplinesByLevel: {
+        4: [
+          {
+            degreeName: {
+              programId: 156,
+              programName: "PGDM",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            specializationName: {
+              name: "qasdad",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            departmentName: {
+              departmentName: "qweqwe",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            universityAffiliated: {
+              universityId: 6,
+              universityName: "Adi Kavi Nannaya University",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            sraRecognitionStatus: {
+              sraId: 6,
+              sraName: "COA",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+            affiliationStatus: {
+              affiliationStatusId: 1,
+              affiliationStatusName: "Permanent",
+              isClarificationRequired: true,
+              clarificationMessage:
+                "This is a clarification message provided by institution",
+            },
+          },
+        ],
+      },
+    },
+    affiliatingUniversities: [
+      {
+        state: {
+          stateId: 2,
+          stateName: "Andhra Pradesh",
+          stateCode: "AP",
+        },
+        universityName: {
+          universityId: 5,
+          universityName: "Adikavi Nannaya University",
+        },
+        affiliationLetterDocument: {
+          fileId: "42349ad9-88ce-48b2-99a0-c6696b6f0ba9",
+          purpose: "affiliationLetterDocument",
+        },
+      },
+    ],
+  },
+  declarationAndPayment: {
+    affidavitDocument: {
+      fileId: "e19d37a0-80bf-463b-b45d-0f99df796ae4",
+      purpose: "affidavitDocument",
+      isClarificationRequired: true,
+      clarificationMessage:
+        "This is a clarification message provided by institution",
+    },
+    gstNumber: {
+      number: "29AAECA9058R1ZR",
+      isClarificationRequired: true,
+      clarificationMessage:
+        "This is a clarification message provided by institution",
+    },
+    paymentCompleted: false,
+  },
+  completedSteps: 4,
+  clarificationVersion: "1",
+  databaseVersion: "3.2.0",
 };

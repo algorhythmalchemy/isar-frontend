@@ -1,0 +1,107 @@
+import React from "react";
+import { useFormikContext } from "formik";
+import {
+  Table,
+  TableHead,
+  TableRow,
+  TableContainer,
+  TableCell,
+  TableBody,
+  TextField,
+  Paper,
+  Typography,
+} from "@mui/material";
+
+/**
+ * FinancialYearField
+ *
+ * Props:
+ *   name: string - base path in Formik (e.g. "form2Student21")
+ *   value: array of objects
+ *   option: array of labels for each row
+ */
+export default function FinancialYearField({ name, value, option }) {
+  const { setFieldValue, errors, touched } = useFormikContext();
+
+  // Determine which keys to use for the 3 columns
+  const getKeys = () => {
+    if (!value || value.length === 0) return ["year1", "year2", "year3"];
+    const keys = Object.keys(value[0]);
+    if (
+      keys.includes("higherEducation") &&
+      keys.includes("placed") &&
+      keys.includes("entrepreneur")
+    ) {
+      return ["higherEducation", "placed", "entrepreneur"];
+    }
+    return ["year1", "year2", "year3"];
+  };
+
+  const fieldKeys = getKeys();
+
+  return (
+    <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
+      <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
+        <TableHead>
+          <TableRow>
+            <TableCell>Financial Year</TableCell>
+            <TableCell>Year-1</TableCell>
+            <TableCell>Year-2</TableCell>
+            <TableCell>Year-3</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {value.map((row, rowIndex) => {
+            const label =
+              option?.[rowIndex] || option?.[0] || `Row ${rowIndex + 1}`;
+
+            return (
+              <TableRow key={rowIndex}>
+                <TableCell>
+                  <Typography variant="body2">{label}</Typography>
+                </TableCell>
+
+                {fieldKeys.map((fieldKey, colIndex) => {
+                  const fieldName = `${name}[${rowIndex}].${fieldKey}`;
+                  const fieldError =
+                    touched?.[name]?.[rowIndex]?.[fieldKey] &&
+                    errors?.[name]?.[rowIndex]?.[fieldKey];
+
+                  return (
+                    <TableCell key={colIndex}>
+                      <TextField
+                        name={fieldName}
+                        type="text"
+                        variant="outlined"
+                        value={row?.[fieldKey] || ""}
+                        onChange={(e) =>
+                          setFieldValue(fieldName, Number(e.target.value))
+                        }
+                        error={Boolean(fieldError)}
+                        helperText={fieldError}
+                        fullWidth
+                        slotProps={{
+                          input: {
+                            readOnly: false,
+                            inputMode: "numeric",
+                            pattern: "[0-9]*",
+                            maxLength: 5,
+                          },
+                        }}
+                        sx={{
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: "10px",
+                          },
+                        }}
+                      />
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+}

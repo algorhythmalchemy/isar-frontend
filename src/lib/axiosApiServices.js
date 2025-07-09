@@ -3,25 +3,20 @@ import axios from "axios";
 import {
   AUTH_URL,
   BASE_URL,
+  BASE_URL_FEATURES,
+  BASE_URL_INSTITUTE,
   BASE_URL_MASTER,
   BASE_URL_MEDIA,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
-  KeyCloakBase,
   PAYMENT_URL,
   REGESTRATION,
+  BASE_URL_UM,
+  DASHBOARD_BASE_URL,
 } from "./apiConstant";
-import {
-  specialStatus,
-  universityTypes,
-  universityManagementTypes,
-  universityGenderType,
-  universityProgramTypes,
-  sraRecognizationFirstDropdown,
-  acadamicProgrammeLevel,
-  acadamicDegree,
-  sraRecognizationLevel,
-} from "@/container/IRBARegistrations/Data";
+
 import { getAuthToken } from "@/utils/authTokenManager";
+
+// ==================== IMPORTS & SETUP ==================== //
 
 const token = getAuthToken();
 console.log("token fron api services", token);
@@ -37,24 +32,26 @@ const axiosInstance = (
     headers: {
       "Content-Type": contentType,
       "Access-Control-Allow-Origin": "*",
-      "X-REALM": "naac2"
+      "X-REALM": "naac2",
     },
   });
-  
+
   instance.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   });
-  
+
   instance.interceptors.response.use(
     (response) => response,
     (error) => Promise.reject(error)
   );
-  
+
   return instance;
 };
+
+// ==================== IMPORTS & SETUP ==================== //
 
 export const addAccountCreadtionForm = async (payload) => {
   const path = `create`;
@@ -72,13 +69,6 @@ export const VerifyOtp = async (payload) => {
   const path = `validateotp`;
   const res = await axiosInstance(REGESTRATION).post(path, payload);
   return res && res.data ? res.data : null;
-};
-
-export const getUniversityDropdown = async (payload) => {
-  // const path = `universityTypes`;
-  // const res = await axiosInstance(AUTH_URL).get(path, payload);
-  // return res && res.data ? res.data : null;
-  return universityTypes;
 };
 
 // establish
@@ -114,13 +104,6 @@ export const getDisciplineUniversity = async (state) => {
   const path = `university-discipline/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
-};
-
-export const getUniversityProgramTypes = async () => {
-  // const path = `universityTypes`;
-  // const res = await axiosInstance(AUTH_URL).get(path, payload);
-  // return res && res.data ? res.data : null;
-  return universityProgramTypes;
 };
 
 export const getsraRecognizationFirstDropdown = async () => {
@@ -172,6 +155,8 @@ export const fetchDistrictByStateId = async (stateId) => {
 };
 
 export const UploadFile = async (payload) => {
+  const token = getAuthToken();
+
   const path = `/media/upload`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
@@ -208,6 +193,8 @@ export const universityFetchAll = async (state) => {
 };
 
 export const PreviewFile = async (mediaId) => {
+  const token = getAuthToken();
+
   const path = `media/preview-file/${mediaId}`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
@@ -265,7 +252,7 @@ export const getInstituteDetails = async (instituteId) => {
   const path = `im/getinstitutedetailsbyid?instituteId=${instituteId}`;
   const header = "X-REALM";
   const headerValue = "naac2";
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_INSTITUTE, token).get(path);
   return res && res.data ? res.data : null;
 };
 
@@ -278,10 +265,410 @@ export const getInstituteDetails = async (instituteId) => {
 export const UpdateNewFile = async (payload) => {
   const token = getAuthToken();
   const path = `/update`;
-  const res = await axiosInstance(BASE_URL_MEDIA, token, CONTENT_TYPE_MULTIPART_FORM_DATA).post(
-    path,
-    payload,
-  );
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
+export const deleteUploadeFile = async (mediaId) => {
+  const token = getAuthToken();
+  const path = `media/delete/${mediaId}`;
+  const res = await axiosInstance(BASE_URL_MEDIA, token).post(path);
+  return res?.data ?? null;
+};
+
+export const clarificationStep1 = async (payload, clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-1?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const clarificationStep4 = async (payload, clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-4?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const clarificationStep2College = async (payload, clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-2?clarificationId=${clarificationId}&institutionType=College`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const clarificationStep3College = async (payload, clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-3?clarificationId=${clarificationId}&institutionType=College`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const clarificationStep2University = async (
+  payload,
+  clarificationId
+) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-2?clarificationId=${clarificationId}&institutionType=University`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const clarificationStep3University = async (
+  payload,
+  clarificationId
+) => {
+  const token = getAuthToken();
+  const path = `clarification/update-step-3?clarificationId=${clarificationId}&institutionType=University`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getClarificationStepAll = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-all-steps?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getClarificationStep1 = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-1?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getClarificationStep4 = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-4?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep2College = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-2?clarificationId=${clarificationId}&institutionType=College`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep2University = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-2?clarificationId=${clarificationId}&institutionType=University`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep3College = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-3?clarificationId=${clarificationId}&institutionType=College`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getClarificationStep3University = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-step-3?clarificationId=${clarificationId}&institutionType=University`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getAssignedInstitutes = async (username) => {
+  const token = getAuthToken();
+  const path = `irba/getAssignedInstitutes?username=${username}`;
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const createClarification = async (tempId, institution_type) => {
+  const token = getAuthToken();
+  const path = `clarification/create-clarification?institutionId=${tempId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getAllClarification = async (tempId) => {
+  const token = getAuthToken();
+  const path = `clarification/get-all-clarifications-minified?institutionId=${tempId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// ==================== ROLE GROUP APIs ==================== //
+
+// Integrated addRoleGroup
+export const addRoleGroup = async (payload) => {
+  const token = getAuthToken();
+  const path = "role/group/create";
+  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+// Integrated getAllRoleGroups
+export const getAllRoleGroups = async () => {
+  const token = getAuthToken();
+  const path = "role/group/get-all";
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Integrated updateRoleGroup
+export const updateRoleGroup = async (payload) => {
+  const token = getAuthToken();
+  const path = "role/group/update";
+  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+// Integrated fetch Roles By RoleGroupId
+export const getRolesByRoleGroupId = async (rolegGroupId) => {
+  const token = getAuthToken();
+  const path = `role/group/get-all-roles?groupId=${rolegGroupId}`;
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Integrated
+export const deleteRoleGroup = async (roleGroupId) => {
+  const token = getAuthToken();
+  const path = `role/group/delete?roleGroupId=${roleGroupId}`;
+  const res = await axiosInstance(BASE_URL_UM, token).post(path);
+  return res?.data ?? null;
+};
+
+// ==================== ROLE APIs ==================== //
+
+// Integrated addRole
+export const addRole = async (payload) => {
+  const token = getAuthToken();
+  const path = "role/create-new";
+  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+// Integrated getAllRoles
+export const getAllRoles = async () => {
+  const token = getAuthToken();
+  const path = "role/get-all";
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+// Integrated deleteRole
+export const deleteRole = async (roleId) => {
+  const token = getAuthToken();
+  const path = `role/delete?roleId=${roleId}`;
+  const res = await axiosInstance(BASE_URL_UM, token).post(path);
+  return res?.data ?? null;
+};
+
+// ==================== ORGANISATION APIs ==================== //
+
+// Integrated createOrganisation
+export const createOrganisation = async (orgData) => {
+  try {
+    const token = getAuthToken();
+    const path = "organisation/create";
+    const res = await axiosInstance(BASE_URL_UM, token).post(path, orgData);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error creating organisation:", error);
+    throw error;
+  }
+};
+
+// Integrated getAllOrganisations
+export const getAllOrganisations = async () => {
+  try {
+    const token = getAuthToken();
+    const path = "organisation/get-all-list";
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    return res?.data ?? [];
+  } catch (error) {
+    console.error("Error fetching organisations:", error);
+    throw error;
+  }
+};
+
+// Integrated getOrganisationById
+export const getOrganisationById = async (orgId) => {
+  try {
+    if (!orgId) throw new Error("Organisation ID is required");
+
+    const token = getAuthToken();
+    const path = `organisation/get-by-id?orgId=${orgId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error(`Error fetching organisation ${orgId}:`, error);
+    throw error;
+  }
+};
+
+// Integrated updateOrganisation
+export const updateOrganisation = async (orgDetails) => {
+  try {
+    const token = getAuthToken();
+    const path = "organisation/update";
+    const res = await axiosInstance(BASE_URL_UM, token).post(path, orgDetails);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error updating organisation:", error);
+    throw error;
+  }
+};
+
+// Integrated deleteOrganisation
+export const deleteOrganisation = async (orgId) => {
+  try {
+    if (!orgId) throw new Error("Organisation ID is required");
+    const token = getAuthToken();
+    const path = `organisation/delete?orgId=${orgId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).post(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error(`Error deleting organisation ${orgId}:`, error);
+    throw error;
+  }
+};
+
+// ==================== USER APIs ==================== //
+
+export const createUser = async (payload) => {
+  try {
+    const token = getAuthToken();
+    const path = "user/create";
+    const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getAllUsers = async () => {
+  try {
+    const token = getAuthToken();
+    const path = "user/getall";
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
+};
+
+export const getUsersByRole = async (roleId) => {
+  try {
+    if (!roleId) throw new Error("Role ID is required");
+
+    const token = getAuthToken();
+    const path = `user/get-by-role?roleId=${roleId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error(`Error fetching users by role ${roleId}:`, error);
+    throw error;
+  }
+};
+
+export const getUsersByOrganisation = async (orgId) => {
+  try {
+    if (!orgId) throw new Error("Organization ID is required");
+
+    const token = getAuthToken();
+    const path = `user/get-by-org?orgId=${orgId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error(`Error fetching users by organization ${orgId}:`, error);
+    throw error;
+  }
+};
+
+export const updateUser = async (payload) => {
+  try {
+    const token = getAuthToken();
+    const path = "user/update";
+    const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error updating user:", error);
+    throw error;
+  }
+};
+
+// ***************** START ADMIN DASHBOARD ***************** //
+
+export const getDashboardStatistics = async () => {
+  const token = getAuthToken();
+  const path = `/dashboard/statistic`;
+  const res = await axiosInstance(DASHBOARD_BASE_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// ***************** END ADMIN DASHBOARD ***************** //
+export const statusClarification = async (clarificationId, status) => {
+  const token = getAuthToken();
+  const path = `clarification/update-clarification-status?clarificationId=${clarificationId}&status=${status}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
+  return res && res.data ? res.data : null;
+};
+
+export const statusForAssignedInstitutes = async (id, status, payload) => {
+  const token = getAuthToken();
+  const path = `clarification/update-institution-status?institutionId=${id}&status=${status}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const submitCollegeStep1 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `common/update-step-1?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const submitCollegeStep4 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `common/update-step-4?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const getInstituteDetailsForID = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `getinstitutedetailsbyid?instituteId=${instituteId}`;
+  const header = "X-REALM";
+  const headerValue = "naac2";
+  const res = await axiosInstance(AUTH_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const submitCollegeStep2 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `college/update-step-2?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const submitCollegeStep3 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `college/update-step-3?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const updateUniversityStep2 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `university/update-step-2?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const updateUniversityStep3 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `university/update-step-3?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};

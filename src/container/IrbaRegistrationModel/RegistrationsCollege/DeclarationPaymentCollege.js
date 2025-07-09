@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -10,9 +10,35 @@ import TextField from "@mui/material/TextField";
 import { textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
+import Button from "@mui/material/Button";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import {
+  submitCollegeStep4,
+  UpdateNewFile,
+  UploadFile,
+} from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
-export default function DeclarationPaymentCollege() {
+export default function DeclarationPaymentCollege({
+  previewData,
+  clarificationId,
+  requireToUpadte,
+}) {
   const theme = useTheme();
+  const [fileUplodItems, setFileUplodItems] = useState({});
+  const [gstNumber, setgstNumber] = useState({});
+  const { notify } = useNotifier();
+  const { userInfo } = useAuth();
+  const userRegId = userInfo?.family_name;
+  console.log("userInfo", userInfo);
+  useEffect(() => {
+    if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
+      setFileUplodItems(requireToUpadte?.affidavitDocument);
+      setgstNumber(requireToUpadte?.gstNumber);
+      console.log(requireToUpadte?.affidavitDocument, "affidavitDocument");
+    }
+  }, [requireToUpadte]);
 
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
 
@@ -130,6 +156,45 @@ export default function DeclarationPaymentCollege() {
       };
     }
   };
+
+  const saveDeclationPaymentData = async (payload) => {
+    try {
+      if (userRegId == undefined) {
+        throw new Error("Institute ID is required");
+      }
+      const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
+      notify({ message: saveDataStep4?.message, variant: "success" });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (previewData?.declarationAndPayment) {
+      formik.setFieldValue("step3", previewData?.declarationAndPayment);
+
+      formik.setFieldValue(
+        "affidavitUgcOthrFileId",
+        previewData?.declarationAndPayment?.affidavitDocument?.fileId || ""
+      );
+      formik.setFieldValue(
+        "gstNumber",
+        previewData?.declarationAndPayment?.gstNumber || ""
+      );
+    }
+  }, [previewData]);
+
   return (
     <Box>
       <FeildShower
@@ -153,6 +218,9 @@ export default function DeclarationPaymentCollege() {
               justifyContent={"flex-start"}
             >
               <MuiFileUploadComponent
+                disabled={
+                  clarificationId || !fileUplodItems?.isClarificationRequired
+                }
                 name={"affidavitUgcOthr"}
                 value={values?.affidavitUgcOthr}
                 onClear={() => {
@@ -171,11 +239,20 @@ export default function DeclarationPaymentCollege() {
                 }}
                 maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                 fullWidth
-                fError={formik.errors.affidavitUgcOthr}
+                fError={formik.errors.affidavitUgcOthrFileId}
                 onBlur={formik.handleBlur}
                 title={"Choose a file"}
+                mediaId={values.affidavitUgcOthrFileId || ""}
+                formik={formik}
               />
             </Box>
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fileUplodItems?.clarificationMessage}
+            </Typography>
           </Grid>
 
           <Grid size={12}>
@@ -183,6 +260,7 @@ export default function DeclarationPaymentCollege() {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <TextField
+              disabled={clarificationId || gstNumber?.isClarificationRequired}
               autoComplete="off"
               fullWidth
               placeholder="Enter GST number"
@@ -195,6 +273,42 @@ export default function DeclarationPaymentCollege() {
               size="medium"
               sx={textField}
             />
+          </Grid>
+          <Grid>
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {gstNumber?.clarificationMessage}
+            </Typography>
+          </Grid>
+
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button
+                disabled={clarificationId}
+                variant="contained"
+                color="warning"
+                onClick={() => {
+                  const declarationAndPayment = {
+                    affidavitDocument: {
+                      fileId: formik.values.affidavitUgcOthrFileId,
+                      purpose: "affidavitDocument",
+                    },
+                    gstNumber: formik.values.gstNumber || "",
+                  };
+                  saveDeclationPaymentData(declarationAndPayment);
+                }}
+              >
+                Update
+              </Button>
+            </Grid>
           </Grid>
         </Grid>
       </Container>
