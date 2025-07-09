@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -19,61 +18,72 @@ import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
 import FeildShower from "../FeildShower";
 import {
-  clarificationStep2College,
+  clarificationStep2University,
   fetchAllStates,
   fetchDistrictByStateId,
-  getCollegeByGender,
-  getCollegeByManagement,
+  getDisciplineUniversity,
+  getEstablishUniFetchAll,
+  getSpecialStatus,
+  getUniversityGenderType,
+  getUniversityManagementTypes,
 } from "@/lib/axiosApiServices";
 
+import {
+  fallbackSchema,
+  maxDate,
+  maxYear,
+  minYear,
+} from "../validationSchemas";
 import { useDispatch, useSelector } from "react-redux";
-import { useFormik } from "formik";
-import {
-  setIsAishe,
-  setIsMinirity,
-} from "@/store/universityBasicEligibilitySlice";
-import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
-import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
-import {
-  buildClarificationDataForGeneralClg,
-  useClarificationMapper,
-} from "@/components/Clarification/clarificationMapper";
-import ClarifiableField from "@/components/Clarification/ClarifiableField";
-import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useFormik } from "formik";
+import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
+
+import ClarifiableField from "@/components/Clarification/ClarifiableField";
+import { handleGeneralInfoUni, setBasicDetails } from "../formikHelpers";
+import { setInstituteDetails } from "@/store/instituteSlice";
+import { useAuth } from "@/context/AuthContext";
+import Button from "@mui/material/Button";
+import {
+  buildClarificationData,
+  useClarificationMapperForUniGeneralInfo,
+} from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
 import { setLoader } from "@/store/uiHelperSlice";
 import dayjs from "dayjs";
-import { fallbackSchema } from "../validationSchemas";
 
-export default function GeneralInformationCollege({
+export default function GeneralInformation({
   previewData,
   clarificationData,
   handlePreClarificationAll,
 }) {
+  const { authenticated, userInfo } = useAuth();
+  const theme = useTheme();
+  const { notify } = useNotifier();
+  const dispatch = useDispatch();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-  const theme = useTheme();
-  const dispatch = useDispatch();
-  const { notify } = useNotifier();
-  const [districtOp, setDistrictOp] = useState([]);
+  const [UniversityActoptions, setUniversityActOptions] = useState([]);
   const [sateOp, setSateOp] = useState([]);
-  const isAishe = useSelector((state) => state.unibasic.isAishe);
-  const isMinirity = useSelector((state) => state.unibasic.isMinirity);
-  const [payload, setPayload] = useState(null);
+  const [districtOp, setDistrictOp] = useState([]);
+  const [specialStatus, setSpecialStatus] = useState([]);
+  const [UniversityManagementoptions, setUniversityManagementoptions] =
+    useState([]);
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
-  const [collegeByManagement, setCollegeByManagement] = useState([]);
-  const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
+  const [programTypesforUniversity, setProgramTypesforUniversity] = useState(
+    []
+  );
+  const [dropdownLoading, setDropdownLoading] = useState(false);
   const instituteDetails = useSelector(
     (state) => state.institute.instituteDetails
   );
-
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
     fieldName: "",
     label: "",
     message: "",
   });
+  const [payload, setPayload] = useState(null);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
@@ -86,24 +96,25 @@ export default function GeneralInformationCollege({
   };
 
   const clarificationFieldPathMap = {
-    collegeName: "institutionDetails.name",
+    // 2.1 - 2.5: Institution Details
+    universityName: "institutionDetails.name",
     aisheCertificate: "institutionDetails.aisheCertificateDocument",
     addressLine1: "institutionDetails.addressLine1",
     addressLine2: "institutionDetails.addressLine2",
     state: "institutionDetails.state",
     district: "institutionDetails.district",
-    city: "institutionDetails.latestGraduationYear",
+    city: "institutionDetails.townOrCity",
     pincode: "institutionDetails.pincode",
     location: "institutionDetails.locationType",
     website: "institutionDetails.websiteUrl",
 
+    // 2.6: Communication Details (Head of Institution)
     instiHeadName: "communicationDetails.headOfInstitution",
     instiDesignation: "communicationDetails.headDesignation",
-    // instiRegisteredMobile: "communicationDetails.latestGraduationYear",
     instiAlternateMobile: "communicationDetails.alternateMobileNumber",
-    // instiRegisteredEmail: "communicationDetails.latestGraduationYear",
     instiAlternateEmail: "communicationDetails.alternateEmailId",
 
+    // 2.7: Quality Assurance Details (IQAC)
     iqacName: "qualityAssuranceDetails.iqacDirectorName",
     iqacDesignation: "qualityAssuranceDetails.directorDesignation",
     iqacMobile: "qualityAssuranceDetails.primaryMobileNumber",
@@ -111,36 +122,38 @@ export default function GeneralInformationCollege({
     iqacEmail: "qualityAssuranceDetails.officialEmailId",
     iqacAlternateEmail: "qualityAssuranceDetails.alternateEmailId",
 
-    natureByManagement: "classification.natureByManagement.ownership",
-    natureOfFunding: "classification.natureByManagement.privateCategory",
+    // 2.8 - 2.14: Classification & Type
+    natureOfUniversityAct: "classification.natureByAct",
+    specialStatus: "classification.specialStatus",
+    natureByManagement: "classification.natureByManagement",
     genderSpecific: "classification.genderClassification",
+    typeOfUniversity: "classification.type",
+    specificType: "classification.discipline",
 
-    // natureByManagement: "graduationRecord.latestGraduationYear", //object
-    // genderSpecific: "graduationRecord.secondLatestGraduationYear", //nf
-    // natureOfFunding: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatus: "minorityStatus.minorityCertificateDocument",
+    // 2.12: Minority Status
     minorityStatusYes: "minorityStatus.minorityCertificateDocument",
-    // minorityStatusYes: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
-    minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatusFileUrl: "graduationRecord.latestGraduationYear", //nf
-    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear", //nf
-    minorityStatusFileType: "graduationRecord.latestGraduationYear", //nf
-    typeOfUniversity: "graduationRecord.secondLatestGraduationYear", //nf
-    specificType: "graduationRecord.secondLatestGraduationYear", //nf
+
+    // 2.15: Student Enrollment
     maleStudents: "studentEnrollment.male",
     femaleStudents: "studentEnrollment.female",
     transgenderStudents: "studentEnrollment.transgender",
     totalStudents: "studentEnrollment.total",
-    previouslyAccredited: "previousAccreditation.isPreviouslyAccredited",
-    // previouslyAccredited: "previousAccreditation.accreditationRecords", //array
-    // previouslyAccreditedYes: "previousAccreditation.accreditationRecords", //array
+
+    // 2.16: Previous Accreditation
+    "previouslyAccreditedYes[].cycle":
+      "previousAccreditation.accreditationRecords[].cycle",
+    "previouslyAccreditedYes[].grade":
+      "previousAccreditation.accreditationRecords[].grade",
+    "previouslyAccreditedYes[].cgpa":
+      "previousAccreditation.accreditationRecords[].cgpa",
+    "previouslyAccreditedYes[].declarationDate":
+      "previousAccreditation.accreditationRecords[].declarationDate",
   };
 
   const closeClarificationDialog = () =>
     setClarificationDialog((prev) => ({ ...prev, open: false }));
 
-  const getClarificationPayload = useClarificationMapper(
+  const getClarificationPayload = useClarificationMapperForUniGeneralInfo(
     clarificationFieldPathMap
   );
 
@@ -150,13 +163,6 @@ export default function GeneralInformationCollege({
 
     if (!field || !message?.trim()) return;
 
-    // // 1. Update Formik state (optional for UI)
-    // await formik.setFieldValue(`clarificationData.${field}`, {
-    //   isClarificationRequired: true,
-    //   clarificationMessage: message,
-    // });
-
-    // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -165,7 +171,6 @@ export default function GeneralInformationCollege({
       },
     };
     await formik.setFieldValue("clarificationData", newClarificationData);
-
     const savePayload = getClarificationPayload(newClarificationData);
     setPayload(savePayload);
     // 3. Close dialog
@@ -173,11 +178,10 @@ export default function GeneralInformationCollege({
   };
 
   const handleSubmit = async () => {
-    // 4. Submit API
     dispatch(setLoader(true));
 
     try {
-      const res = await clarificationStep2College(payload, clarificationId);
+      const res = await clarificationStep2University(payload, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
@@ -206,24 +210,27 @@ export default function GeneralInformationCollege({
   };
 
   const requiredFields = [
-    "collegeName",
+    "universityName",
     "aisheCertificate",
     "addressLine1",
     "location",
     "website",
     "instiHeadName",
     "iqacName",
+    "natureOfUniversityAct",
     "natureByManagement",
     "genderSpecific",
     "previouslyAccredited",
     "minorityStatus",
+    "typeOfUniversity",
+    "specificType",
     "totalStudents",
     "previouslyAccredited",
   ];
 
   const formik = useFormik({
     initialValues: {
-      collegeName: "",
+      universityName: "",
       aisheId: "", // disabled field
       aisheCertificate: null,
       aisheCertificateFileSize: 2,
@@ -237,7 +244,6 @@ export default function GeneralInformationCollege({
       city: "",
       pincode: "",
       location: "",
-      website: "",
       // 2.6
       instiHeadName: "",
       instiDesignation: "",
@@ -252,16 +258,17 @@ export default function GeneralInformationCollege({
       iqacAlternateMobile: "",
       iqacEmail: "",
       iqacAlternateEmail: "",
-
+      website: "",
+      natureOfUniversityAct: "",
+      specialStatus: "",
       natureByManagement: "",
       genderSpecific: "",
-      natureOfFunding: "",
+
       minorityStatus: "",
       minorityStatusYes: null,
       minorityStatusFileSize: 2,
-      minorityStatusFileId: null,
-      minorityStatusFileUrl: null,
-      minorityStatusFileType: ".pdf",
+      minorityStatusYesFileId: null,
+      minorityStatusYesFileUrl: null,
 
       typeOfUniversity: "",
       specificType: "",
@@ -271,15 +278,13 @@ export default function GeneralInformationCollege({
       transgenderStudents: "",
       totalStudents: "", // calculated
 
-      previouslyAccredited: "",
+      previouslyAccredited: true,
       previouslyAccreditedYes: [],
     },
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -291,11 +296,9 @@ export default function GeneralInformationCollege({
     setFieldValue,
     setFieldTouched,
   } = formik;
-
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
-
   let total = requiredFields.length;
   let answered = requiredFields.reduce(
     (count, field) =>
@@ -306,81 +309,12 @@ export default function GeneralInformationCollege({
     0
   );
 
-  const getDistrictOptions = (stateId) => {
-    fetchDistrictByStateId(stateId)
-      .then((res) => {
-        if (res && res?.length > 0) {
-          const newData = res?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.districtName,
-              value: ele?.districtId,
-            };
-          });
-          setDistrictOp(newData);
-        }
-      })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
-      .finally(() => {});
-  };
-
-  const getSateOptions = () => {
-    fetchAllStates()
-      .then((res) => {
-        console.log("res", res);
-        if (res?.data && res?.data?.length > 0) {
-          const newData = res?.data?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.stateName,
-              value: ele?.stateId,
-            };
-          });
-          setSateOp(newData);
-        }
-      })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
-      .finally(() => {});
-  };
-
-  useEffect(() => {
-    getSateOptions();
-  }, []);
-
   const handleChangeState = (e) => {
     const { name, value } = e.target;
     if (value) {
       setFieldValue("state", value);
       getDistrictOptions(value);
     }
-  };
-
-  const handleAdd = () => {
-    if (formik.values.previouslyAccreditedYes.length >= 10) {
-      alert("You can only add up to 10 records.");
-      return;
-    }
-
-    const updated = [
-      ...formik.values.previouslyAccreditedYes,
-      {
-        cycle: "",
-        grade: "",
-        cgpa: "",
-        declarationDate: null,
-      },
-    ];
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
-  const handleRemove = (index) => {
-    const updated = [...formik.values?.previouslyAccreditedYes];
-    updated.splice(index, 1);
-    setFieldValue("previouslyAccreditedYes", updated);
   };
 
   useEffect(() => {
@@ -405,45 +339,89 @@ export default function GeneralInformationCollege({
 
   // 2️⃣ Separated async function
   const fetchUniversityDropdowns = async () => {
-    return Promise.all([getCollegeByGender(), getCollegeByManagement()]);
+    return Promise.all([
+      getEstablishUniFetchAll(),
+      getSpecialStatus(),
+      getUniversityManagementTypes(),
+      getUniversityGenderType(),
+      getDisciplineUniversity(),
+    ]);
   };
 
-  // 3️⃣ Call it inside useEffect using then-catch-finally
   useEffect(() => {
     setDropdownLoading(true);
 
     fetchUniversityDropdowns()
       .then(
         ([
-          genderTypeRes,
-          managementTypesRes,
+          universityActRes,
           specialStatusRes,
+          managementTypesRes,
+          genderTypeRes,
           programTypesRes,
         ]) => {
+          if (universityActRes && universityActRes?.data?.length > 0) {
+            const newEsta = universityActRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.establishName,
+                value: ele?.establishId,
+              };
+            });
+
+            setUniversityActOptions(newEsta);
+          }
+          if (specialStatusRes && specialStatusRes?.data?.length > 0) {
+            const newSpeSta = specialStatusRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.statusName,
+                value: ele?.specialStatusId,
+              };
+            });
+
+            setSpecialStatus(newSpeSta);
+          }
+          if (managementTypesRes && managementTypesRes?.data?.length > 0) {
+            const newManTres = managementTypesRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.managementName,
+                value: ele?.managementId,
+              };
+            });
+            setUniversityManagementoptions(newManTres);
+          }
           if (genderTypeRes && genderTypeRes?.data?.length > 0) {
             const newGenTyres = genderTypeRes?.data?.map((ele, idx) => {
               return {
-                label: ele?.genderCategory,
-                value: ele?.genderId,
+                label: ele?.genderName,
+                value: ele?.universityByGenderId,
               };
             });
             setGenderTypeforUniversity(newGenTyres);
           }
-          if (managementTypesRes && managementTypesRes?.data?.length > 0) {
-            const newClbymanagementTyres = managementTypesRes?.data?.map(
-              (ele, idx) => {
-                return {
-                  label: ele?.managementTypeName,
-                  value: ele?.managementTypeId,
-                };
-              }
-            );
-            setCollegeByManagement(newClbymanagementTyres);
+          if (programTypesRes && programTypesRes?.data?.length > 0) {
+            const newDeciTyres = programTypesRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.disciplineName,
+                value: ele?.disciplineId,
+              };
+            });
+            setProgramTypesforUniversity(newDeciTyres);
           }
         }
       )
-      .catch((error) => {
-        console.error("Error fetching university dropdowns:", error);
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err.response.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
       })
       .finally(() => {
         setDropdownLoading(false);
@@ -461,8 +439,71 @@ export default function GeneralInformationCollege({
     values?.femaleStudents,
     values?.transgenderStudents,
   ]);
-  const isPreviouslyAccreditedToggle =
-    instituteDetails?.basicDetails?.isPreviouslyAccredited;
+
+  const getSateOptions = () => {
+    fetchAllStates()
+      .then((res) => {
+        if (res?.data && res?.data?.length > 0) {
+          const newData = res?.data?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.stateName,
+              value: ele?.stateId,
+            };
+          });
+          setSateOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+  const getDistrictOptions = (stateId) => {
+    fetchDistrictByStateId(stateId)
+      .then((res) => {
+        if (res && res?.length > 0) {
+          const newData = res?.map((ele) => {
+            return {
+              ...ele,
+              label: ele?.districtName,
+              value: ele?.districtId,
+            };
+          });
+          setDistrictOp(newData);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+
+  useEffect(() => {
+    getSateOptions();
+  }, []);
 
   // file releted functions
 
@@ -491,7 +532,6 @@ export default function GeneralInformationCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -501,12 +541,10 @@ export default function GeneralInformationCollege({
     return;
   };
 
-  const handleUpload = async (file, fieldName, instituteDetails) => {
+  const handleUpload = async (file, fieldName) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -515,7 +553,7 @@ export default function GeneralInformationCollege({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
       if (res?.status === 200 || res?.success) {
         return res;
@@ -526,31 +564,27 @@ export default function GeneralInformationCollege({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
-
-      showSnackbar(
-        error?.response?.data?.message ||
-          (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
-        "error"
-      );
-
       return {
         success: false,
+        error:
+          error?.response?.status === 500
+            ? "Server error (500). Please try again later."
+            : error.message === "Network Error"
+            ? "Network error. Check your internet connection."
+            : "Something went wrong while uploading.",
       };
     }
   };
   const handlePreData = async () => {
-    await handleGeneralInfo(
+    await handleGeneralInfoUni(
       formik,
-      previewData.generalInformationForClg,
+      previewData.generalInformation,
       getDistrictOptions
     );
   };
 
   useEffect(() => {
-    if (previewData?.generalInformationForClg) {
+    if (previewData?.generalInformation) {
       setBasicDetails(formik, previewData?.basicDetails);
       handlePreData();
     }
@@ -558,11 +592,11 @@ export default function GeneralInformationCollege({
 
   useEffect(() => {
     if (clarificationData) {
-      console.log("clarificationData useEffect", clarificationData);
-      const newClarificationData = buildClarificationDataForGeneralClg(
+      const newClarificationData = buildClarificationData(
         clarificationData,
         clarificationFieldPathMap
       );
+
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);
@@ -578,12 +612,12 @@ export default function GeneralInformationCollege({
         <Grid container spacing={2} rowGap={3}>
           <Grid size={12}>
             <Typography variant="h6">
-              2.1 Name of the College {requireSpan()}
+              2.1 Name of the University {requireSpan()}
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
             <ClarifiableField
               viewOnly={viewOnly}
-              fieldName="collegeName"
+              fieldName="universityName"
               fieldLabel="Enter Name of the University"
               values={values}
               openClarificationDialog={openClarificationDialog}
@@ -591,21 +625,22 @@ export default function GeneralInformationCollege({
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
+                // required
                 fullWidth
                 placeholder="Enter Name of the University"
-                name="collegeName"
-                value={values?.collegeName}
+                name="universityName"
+                value={values?.universityName}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                error={touched.collegeName && Boolean(errors.collegeName)}
-                helperText={touched.collegeName && errors.collegeName}
+                error={touched.universityName && Boolean(errors.universityName)}
+                helperText={touched.universityName && errors.universityName}
                 size="medium"
                 sx={textField}
               />
             </ClarifiableField>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Typography variant="h6">2.2 AISHE ID{requireSpan()}</Typography>
+            <Typography variant="h6">2.2 AISHE ID</Typography>
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="aisheId"
@@ -616,7 +651,7 @@ export default function GeneralInformationCollege({
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                required
+                // required
                 fullWidth
                 value={values?.aisheId}
                 error={touched.aisheId && Boolean(errors.aisheId)}
@@ -631,52 +666,48 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="aisheCertificate"
-              fieldLabel="AISHE Certificate"
+              fieldLabel="Upload AISHE certificate"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <MuiFileUploadComponent
-                disabled={clarificationId}
                 name={"aisheCertificate"}
                 value={values?.aisheCertificate}
                 onClear={() => {
                   handleFileClear(`aisheCertificate`);
-                  dispatch(setIsAishe(false));
                 }}
-                onFileSelect={(file, error) => {
-                  handleFileSelect(file, error, "aisheCertificate");
-                  if (file != null) {
-                    dispatch(setIsAishe(true));
-                  }
+                onFileSelect={async (file, error) => {
+                  await handleFileSelect(file, error, "aisheCertificate");
                 }}
                 onUpload={async (file) => {
                   const response = await handleUpload(file, "aisheCertificate");
                   if (response?.success) {
                     handleUploadSuccess(response, "aisheCertificate");
-                    dispatch(setIsAishe(false));
+                    await formik.setFieldValue(
+                      "aisheCertificateFileId",
+                      response?.data?.mediaId || ""
+                    );
                     return response;
                   }
                 }}
                 acceptedFileTypes=".pdf"
                 maxFileSizeMB={values?.aisheCertificateFileSize}
                 fullWidth
-                fError={errors?.aisheCertificateFileId}
+                fError={
+                  (formik.values?.aisheCertificate &&
+                    !formik.values?.aisheCertificateFileId &&
+                    `Click the upload icon to upload the PDF.`) ||
+                  errors?.aisheCertificateFileId ||
+                  errors?.aisheCertificate
+                }
                 onBlur={formik.handleBlur}
                 placeholder={"Upload AISHE certificate"}
-                required
-                mediaId={values.aisheCertificateFileId || ""}
+                // required
+                mediaId={values?.aisheCertificateFileId || ""}
                 formik={formik}
+                disabled={clarificationId}
               />
             </ClarifiableField>
-            {isAishe && (
-              <Box
-                sx={{
-                  color: "red",
-                }}
-              >
-                Click the upload icon to upload the PDF.
-              </Box>
-            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
@@ -690,9 +721,9 @@ export default function GeneralInformationCollege({
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                required
+                // required
                 fullWidth
-                placeholder="Address Line 1"
+                placeholder="Enter Address Line 1"
                 name="addressLine1"
                 value={values?.addressLine1}
                 onChange={handleChange}
@@ -738,13 +769,13 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="state"
-              fieldLabel="State"
+              fieldLabel="State/UT"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
                 disabled={clarificationId}
-                required
+                // required
                 fullWidth
                 label={`${!values?.state ? "Select" : ""}`}
                 name="state"
@@ -771,7 +802,7 @@ export default function GeneralInformationCollege({
             >
               <SelectDropdown
                 disabled={clarificationId}
-                required
+                // required
                 fullWidth
                 label={`${!values?.district ? "Select" : ""}`}
                 name="district"
@@ -792,14 +823,14 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="city"
-              fieldLabel="Town/City "
+              fieldLabel="Enter Town/City Name"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                required
+                // required
                 fullWidth
                 name="city"
                 value={values?.city}
@@ -819,28 +850,32 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="pincode"
-              fieldLabel="Pincode"
+              fieldLabel="Enter Pincode"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                required
                 fullWidth
                 name="pincode"
-                value={values?.pincode}
-                onInput={(e) => {
-                  e.target.value = e.target.value
-                    .replace(/[^0-9]/g, "")
-                    .slice(0, 6);
+                value={values.pincode}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+                  formik.setFieldValue("pincode", digits);
                 }}
-                onChange={handleChange}
                 onBlur={handleBlur}
                 error={touched.pincode && Boolean(errors.pincode)}
                 helperText={touched.pincode && errors.pincode}
                 placeholder="Enter Pincode"
                 sx={textField}
+                slotProps={{
+                  input: {
+                    maxLength: 6,
+                    inputMode: "numeric",
+                    pattern: "[0-9]*",
+                  },
+                }}
               />
             </ClarifiableField>
           </Grid>
@@ -848,16 +883,16 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="location"
-              fieldLabel="Location(Type)"
+              fieldLabel="Enter location"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
-              <FormControl error={touched.location && Boolean(errors.location)}>
+              <FormControl>
                 <Typography variant="h6">
-                  2.4 Location(Type){requireSpan()}
+                  2.4 Location (Type) {requireSpan()}
                 </Typography>
-
                 <RadioGroup
+                  disabled={clarificationId}
                   row
                   name="location"
                   value={values?.location}
@@ -865,25 +900,23 @@ export default function GeneralInformationCollege({
                   onBlur={handleBlur}
                   sx={{ mt: 1, color: "grey" }}
                 >
-                  {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
-                    (loc) => (
-                      <FormControlLabel
-                        disabled={clarificationId}
-                        key={loc}
-                        value={loc}
-                        control={<Radio sx={{ color: "grey" }} />}
-                        label={loc}
-                      />
-                    )
-                  )}
+                  {["Urban", "Semi-Urban", "Rural", "Tribal"].map((loc) => (
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      key={loc}
+                      value={loc}
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={loc}
+                    />
+                  ))}
                 </RadioGroup>
+                {touched.location && errors.location && (
+                  <Typography color="error" variant="caption">
+                    {errors.location}
+                  </Typography>
+                )}
               </FormControl>
             </ClarifiableField>
-            {touched.location && errors.location && (
-              <Typography color="error" variant="caption">
-                {errors.location}
-              </Typography>
-            )}
           </Grid>
           {/* Website URL */}
           <Grid size={{ xs: 12 }}>
@@ -893,14 +926,13 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="website"
-              fieldLabel="Website URL"
+              fieldLabel="e.g https://example.com | http://example.com | www.example.com |example.com"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <TextField
                 disabled={clarificationId}
                 autoComplete="off"
-                required
                 fullWidth
                 placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
                 name="website"
@@ -919,7 +951,7 @@ export default function GeneralInformationCollege({
               <Grid container spacing={2} rowGap={4}>
                 <Grid size={12}>
                   <Typography variant="h6">
-                    2.6 Communication Details{requireSpan()}
+                    2.6 Communication Details
                   </Typography>
                 </Grid>
                 {/* Head Name */}
@@ -930,14 +962,13 @@ export default function GeneralInformationCollege({
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="instiHeadName"
-                    fieldLabel="Name of the Head of the Institution"
+                    fieldLabel="Institution Head Name"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
                       fullWidth
                       name="instiHeadName"
                       value={formik.values?.instiHeadName}
@@ -949,7 +980,7 @@ export default function GeneralInformationCollege({
                       helperText={
                         formik.touched.instiHeadName && errors.instiHeadName
                       }
-                      placeholder="Enter Name of the Institution"
+                      placeholder="Institution Head Name"
                       sx={textField}
                     />
                   </ClarifiableField>
@@ -958,19 +989,18 @@ export default function GeneralInformationCollege({
                 {/* Designation */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Designation {requireSpan()}
+                    Designation
                   </Typography>
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="instiDesignation"
-                    fieldLabel="Designation"
+                    fieldLabel="Enter the Designation"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
                       fullWidth
                       name="instiDesignation"
                       value={formik.values?.instiDesignation}
@@ -1058,7 +1088,7 @@ export default function GeneralInformationCollege({
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="instiAlternateMobile"
-                    fieldLabel=" Alternate Number (Optional)"
+                    fieldLabel="Alternate Number (Optional)"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
@@ -1067,13 +1097,16 @@ export default function GeneralInformationCollege({
                       fullWidth
                       name="instiAlternateMobile"
                       autoComplete="off"
-                      onInput={(e) => {
-                        e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
-                          .slice(0, 10);
-                      }}
                       value={formik.values?.instiAlternateMobile}
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
+                        if (onlyNums.length <= 10) {
+                          formik.setFieldValue(
+                            "instiAlternateMobile",
+                            onlyNums
+                          );
+                        }
+                      }}
                       onBlur={formik.handleBlur}
                       error={Boolean(
                         touched.instiAlternateMobile &&
@@ -1083,12 +1116,13 @@ export default function GeneralInformationCollege({
                         touched.instiAlternateMobile &&
                         errors.instiAlternateMobile
                       }
-                      placeholder="Enter alternate mobile number"
+                      placeholder="Enter alternate mobile Number"
                       sx={textField}
                       slotProps={{
                         maxLength: 10,
                         input: {
                           inputMode: "numeric",
+                          pattern: "[0-9]*",
                           startAdornment: (
                             <InputAdornment position="start">
                               <span
@@ -1125,14 +1159,13 @@ export default function GeneralInformationCollege({
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="instiRegisteredEmail"
-                    fieldLabel=" Registered Official e-mail"
+                    fieldLabel="Registered Official e-mail"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
                       disabled={clarificationId}
                       fullWidth
-                      required
                       name="instiRegisteredEmail"
                       autoComplete="off"
                       value={formik.values?.instiRegisteredEmail}
@@ -1206,7 +1239,6 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
                       fullWidth
                       placeholder="Name of the IQAC Director"
                       name="iqacName"
@@ -1231,14 +1263,13 @@ export default function GeneralInformationCollege({
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="iqacDesignation"
-                    fieldLabel="Designation"
+                    fieldLabel="Enter Designation"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
                       fullWidth
                       placeholder="Enter Designation"
                       name="iqacDesignation"
@@ -1265,25 +1296,24 @@ export default function GeneralInformationCollege({
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="iqacMobile"
-                    fieldLabel="Mobile Number"
+                    fieldLabel=" Mobile Number"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
                       fullWidth
                       name="iqacMobile"
                       value={formik.values?.iqacMobile}
-                      placeholder="Enter your mobile number"
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      onInput={(e) => {
-                        e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
-                          .slice(0, 10);
+                      placeholder="Enter your Mobile number"
+                      onChange={(e) => {
+                        const onlyNums = e.target.value.replace(/\D/g, "");
+                        if (onlyNums.length <= 10) {
+                          formik.setFieldValue("iqacMobile", onlyNums);
+                        }
                       }}
+                      onBlur={formik.handleBlur}
                       error={
                         formik.touched.iqacMobile &&
                         Boolean(formik.errors.iqacMobile)
@@ -1295,6 +1325,7 @@ export default function GeneralInformationCollege({
                         maxLength: 10,
                         input: {
                           inputMode: "numeric",
+                          pattern: "[0-9]*",
                           startAdornment: (
                             <InputAdornment position="start">
                               <span
@@ -1327,12 +1358,12 @@ export default function GeneralInformationCollege({
                 {/* 4. Alternate Mobile */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Alternate Number (Optional)
+                    Alternate Number
                   </Typography>
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="iqacAlternateMobile"
-                    fieldLabel=" Alternate Number (Optional)"
+                    fieldLabel="Alternate Number"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
@@ -1343,13 +1374,13 @@ export default function GeneralInformationCollege({
                       placeholder="Enter your mobile number"
                       name="iqacAlternateMobile"
                       value={formik.values?.iqacAlternateMobile}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      onInput={(e) => {
-                        e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
-                          .slice(0, 10);
+                      onChange={(e) => {
+                        const onlyNums = e.target.value.replace(/\D/g, "");
+                        if (onlyNums.length <= 10) {
+                          formik.setFieldValue("iqacAlternateMobile", onlyNums);
+                        }
                       }}
+                      onBlur={formik.handleBlur}
                       error={
                         touched.iqacAlternateMobile &&
                         Boolean(formik.errors.iqacAlternateMobile)
@@ -1362,6 +1393,7 @@ export default function GeneralInformationCollege({
                         maxLength: 10,
                         input: {
                           inputMode: "numeric",
+                          pattern: "[0-9]*",
                           startAdornment: (
                             <InputAdornment position="start">
                               <span
@@ -1406,7 +1438,6 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
                       fullWidth
                       placeholder="Enter Email-id"
                       name="iqacEmail"
@@ -1426,12 +1457,12 @@ export default function GeneralInformationCollege({
                 {/* 6. Alternate Email */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Alternate e-mail (Optional)
+                    Alternate e-mail
                   </Typography>
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="iqacAlternateEmail"
-                    fieldLabel="Alternate e-mail (Optional)"
+                    fieldLabel=" Alternate e-mail"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
@@ -1458,186 +1489,126 @@ export default function GeneralInformationCollege({
               </Grid>
             </Box>
           </Grid>
-          {/* Minority Status of the College */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="minorityStatus"
-              fieldLabel="Minority Status of the College"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl>
-                <Typography variant="h6">
-                  2.8 Minority Status of the College {requireSpan()}
-                </Typography>
-
-                <RadioGroup
-                  row
-                  name="minorityStatus"
-                  value={values?.minorityStatus}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  sx={{ mt: 2, color: "grey" }}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
-                  />
-                </RadioGroup>
-              </FormControl>
-            </ClarifiableField>
-            <Box>
-              <Grid container spacing={2}>
-                {values?.minorityStatus === "yes" && (
-                  <Grid size={12}>
-                    <ClarifiableField
-                      viewOnly={viewOnly}
-                      fieldName="minorityStatusYes"
-                      fieldLabel="Minority status"
-                      values={values}
-                      openClarificationDialog={openClarificationDialog}
-                    >
-                      <MuiFileUploadComponent
-                        disabled={clarificationId}
-                        name={"minorityStatusYes"}
-                        value={values?.minorityStatusYes}
-                        onClear={() => {
-                          handleFileClear(`minorityStatusYes`);
-                          dispatch(setIsMinirity(false));
-                        }}
-                        onFileSelect={(file, error) => {
-                          handleFileSelect(file, error, "minorityStatusYes");
-                          if (file != null) {
-                            dispatch(setIsMinirity(true));
-                          }
-                        }}
-                        onUpload={async (file) => {
-                          const response = await handleUpload(
-                            file,
-                            "minorityStatusYes"
-                          );
-                          if (response?.success) {
-                            handleUploadSuccess(response, "minorityStatusYes");
-                            dispatch(setIsMinirity(false));
-                            return response;
-                          }
-                        }}
-                        acceptedFileTypes=".pdf"
-                        maxFileSizeMB={values?.minorityStatusFileSize}
-                        fullWidth
-                        fError={errors?.minorityStatusYesFileId}
-                        onBlur={formik.handleBlur}
-                        placeholder="Upload file"
-                        mediaId={values.minorityStatusYesFileId || ""}
-                        formik={formik}
-                      />
-                    </ClarifiableField>
-                    {isMinirity && (
-                      <Box
-                        sx={{
-                          color: "red",
-                        }}
-                      >
-                        Click the upload icon to upload the PDF.
-                      </Box>
-                    )}
-                  </Grid>
-                )}
-              </Grid>
-            </Box>
-          </Grid>
-          {/* Nature of the College (by Management) */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" gutterBottom>
-              2.9 Nature of the College by Management{requireSpan()}
+            <Typography variant="h6">
+              2.8 Nature of the University (Established as per Act){" "}
+              {requireSpan()}
             </Typography>
             <ClarifiableField
               viewOnly={viewOnly}
-              fieldName="natureByManagement"
-              fieldLabel="Nature of the College by Management"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl component="fieldset">
-                <RadioGroup
-                  sx={{ mt: 1, color: "grey" }}
-                  row
-                  name="natureByManagement"
-                  value={values.natureByManagement}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="Private"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Private"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="Government"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Government"
-                  />
-                </RadioGroup>
-              </FormControl>
-            </ClarifiableField>
-
-            {values?.natureByManagement === "Private" && (
-              <ClarifiableField
-                viewOnly={viewOnly}
-                fieldName="natureOfFunding"
-                fieldLabel="nature by management"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              >
-                <SelectDropdown
-                  disabled={clarificationId}
-                  fullWidth
-                  required
-                  label={"Select"}
-                  name={"natureOfFunding"}
-                  value={values["natureOfFunding"]}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    touched["natureOfFunding"] &&
-                    Boolean(errors["natureOfFunding"])
-                  }
-                  helperText={
-                    touched["natureOfFunding"] && errors["natureOfFunding"]
-                  }
-                  options={collegeByManagement}
-                  sx={styeleTextDropdwon}
-                />
-              </ClarifiableField>
-            )}
-          </Grid>
-          {/*  Specify the College by Gender */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" gutterBottom>
-              2.10 Specify the College by Gender {requireSpan()}
-            </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="genderSpecific"
-              fieldLabel="Specify the College by Gender"
+              fieldName="natureOfUniversityAct"
+              fieldLabel="Select"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <SelectDropdown
                 disabled={clarificationId}
                 fullWidth
-                required
+                label={"Select"}
+                name={"natureOfUniversityAct"}
+                value={values["natureOfUniversityAct"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["natureOfUniversityAct"] &&
+                  Boolean(errors["natureOfUniversityAct"])
+                }
+                helperText={
+                  touched["natureOfUniversityAct"] &&
+                  errors["natureOfUniversityAct"]
+                }
+                options={UniversityActoptions}
+                sx={styeleTextDropdwon}
+                MenuProps={{
+                  PaperProps: {
+                    sx: {
+                      borderRadius: "10px",
+                      boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                      mt: 1,
+                      px: 14,
+                      py: 5,
+                    },
+                  },
+                  MenuListProps: {
+                    disablePadding: true,
+                  },
+                }}
+              />
+            </ClarifiableField>
+          </Grid>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Typography variant="h6">2.9 Special Status (If any) </Typography>
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="specialStatus"
+              fieldLabel="Select"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <SelectDropdown
+                disabled={clarificationId}
+                fullWidth
+                label={"Select"}
+                name={"specialStatus"}
+                value={values["specialStatus"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["specialStatus"] && Boolean(errors["specialStatus"])
+                }
+                helperText={touched["specialStatus"] && errors["specialStatus"]}
+                options={specialStatus}
+                sx={styeleTextDropdwon}
+              />
+            </ClarifiableField>
+          </Grid>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Typography variant="h6" gutterBottom>
+              2.10 Nature of the University (by Management) {requireSpan()}
+            </Typography>
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="natureByManagement"
+              fieldLabel="Select"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <SelectDropdown
+                disabled={clarificationId}
+                fullWidth
+                // required
+                label={"Select"}
+                name={"natureByManagement"}
+                value={values["natureByManagement"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["natureByManagement"] &&
+                  Boolean(errors["natureByManagement"])
+                }
+                helperText={
+                  touched["natureByManagement"] && errors["natureByManagement"]
+                }
+                options={UniversityManagementoptions}
+                sx={styeleTextDropdwon}
+              />
+            </ClarifiableField>
+          </Grid>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Typography variant="h6" gutterBottom>
+              2.11 Specify the University by Gender {requireSpan()}
+            </Typography>
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="genderSpecific"
+              fieldLabel="Select"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <SelectDropdown
+                disabled={clarificationId}
+                fullWidth
+                // required
                 label={"Select"}
                 name={"genderSpecific"}
                 value={values["genderSpecific"]}
@@ -1655,11 +1626,178 @@ export default function GeneralInformationCollege({
             </ClarifiableField>
           </Grid>
 
-          {/* Number of  Student counts */}
+          {/* Minority Status */}
+          <Grid size={12}>
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="minorityStatus"
+              fieldLabel="Minority Status of the University"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <FormControl>
+                <Typography variant="h6">
+                  2.12 Minority Status of the University {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  disabled={clarificationId}
+                  row
+                  name="minorityStatus"
+                  value={values?.minorityStatus}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="yes"
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="no"
+                  />
+                </RadioGroup>
+                {touched.minorityStatus && errors.minorityStatus && (
+                  <Typography color="error" variant="caption">
+                    {errors.minorityStatus}
+                  </Typography>
+                )}
+              </FormControl>
+            </ClarifiableField>
+          </Grid>
+          {values?.minorityStatus === "yes" && (
+            <Grid size={12}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="minorityStatusYes"
+                fieldLabel="Upload file"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <MuiFileUploadComponent
+                  name={"minorityStatusYes"}
+                  value={values?.minorityStatusYes}
+                  onClear={() => {
+                    handleFileClear(`minorityStatusYes`);
+                  }}
+                  onFileSelect={async (file, error) => {
+                    await handleFileSelect(file, error, "minorityStatusYes");
+                  }}
+                  onUpload={async (file) => {
+                    const response = await handleUpload(
+                      file,
+                      "minorityStatusYes"
+                    );
+                    if (response?.success) {
+                      handleUploadSuccess(response, "minorityStatusYes");
+                      await formik.setFieldValue(
+                        "minorityStatusYesFileId",
+                        response?.data?.mediaId || ""
+                      );
+                      return response;
+                    }
+                  }}
+                  acceptedFileTypes=".pdf"
+                  maxFileSizeMB={values?.minorityStatusFileSize}
+                  fullWidth
+                  fError={
+                    errors?.minorityStatusYes ||
+                    errors?.minorityStatusYesFileId ||
+                    (values?.minorityStatusYes &&
+                      !values?.minorityStatusYesFileId &&
+                      `Click the upload icon to upload the PDF.`)
+                  }
+                  onBlur={formik.handleBlur}
+                  placeholder="Upload file"
+                  mediaId={values.minorityStatusYesFileId || ""}
+                  formik={formik}
+                  disabled={clarificationId}
+                />
+              </ClarifiableField>
+            </Grid>
+          )}
+
+          {/* Type of University */}
+          <Grid size={{ xs: 12, sm: 6 }}>
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="typeOfUniversity"
+              fieldLabel="Type of University"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <FormControl required>
+                <Typography variant="h6">
+                  2.13 Type of University {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  disabled={clarificationId}
+                  row
+                  name="typeOfUniversity"
+                  value={values?.typeOfUniversity}
+                  onChange={handleChange}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="Affiliating"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Affiliating"
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="Unitary"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Unitary"
+                  />
+                </RadioGroup>
+                {touched.typeOfUniversity && errors.typeOfUniversity && (
+                  <Typography color="error" variant="caption">
+                    {errors.typeOfUniversity}
+                  </Typography>
+                )}
+              </FormControl>
+            </ClarifiableField>
+          </Grid>
+
+          {/* Specify Specific Type (Discipline) */}
+
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Typography variant="h6" gutterBottom>
+              2.14 Specify Specific Type (Discipline) {requireSpan()}
+              <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
+            </Typography>
+            <ClarifiableField
+              viewOnly={viewOnly}
+              fieldName="specificType"
+              fieldLabel="Select"
+              values={values}
+              openClarificationDialog={openClarificationDialog}
+            >
+              <SelectDropdown
+                disabled={clarificationId}
+                fullWidth
+                // required
+                label="Select"
+                name="specificType"
+                value={values?.specificType}
+                onChange={handleChange}
+                error={touched.specificType && Boolean(errors.specificType)}
+                helperText={touched.specificType && errors.specificType}
+                options={programTypesforUniversity}
+                sx={styeleTextDropdwon}
+              />
+            </ClarifiableField>
+          </Grid>
+          {/* 12-15 Student counts */}
 
           <Grid size={12}>
             <Typography variant="h6" gutterBottom>
-              2.11 Number of students on roll by gender {requireSpan()}
+              2.15 Number of students on roll by gender {requireSpan()}
             </Typography>
 
             <Box display="flex" gap={2} flexWrap="wrap">
@@ -1672,18 +1810,14 @@ export default function GeneralInformationCollege({
                 {
                   label: "Female",
                   name: "femaleStudents",
-                  placeholder: "Enter the female count",
+                  placeholder: "Enter the Female count",
                 },
                 {
                   label: "Transgender",
                   name: "transgenderStudents",
-                  placeholder: "Enter the transgender count",
+                  placeholder: "Enter the Transgender count",
                 },
-                {
-                  label: "Total",
-                  name: "totalStudents",
-                  disabled: true,
-                },
+                { label: "Total", name: "totalStudents", disabled: true },
               ].map(({ label, name, disabled, placeholder }) => (
                 <Grid
                   size={{ xs: 6, sm: 3, md: 3 }}
@@ -1697,20 +1831,29 @@ export default function GeneralInformationCollege({
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName={name}
-                    fieldLabel={label}
+                    fieldLabel={placeholder}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
                   >
                     <TextField
                       disabled={clarificationId}
                       autoComplete="off"
-                      required
+                      // required
                       type="number"
                       fullWidth
                       name={name}
                       placeholder={placeholder}
                       value={values[name]}
-                      onChange={handleChange}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        if (Number(value) < 0) return;
+                        handleChange(e);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "-" || e.key === "e" || e.key === "+") {
+                          e.preventDefault();
+                        }
+                      }}
                       onBlur={handleBlur}
                       error={touched[name] && Boolean(errors[name])}
                       helperText={touched[name] && errors[name]}
@@ -1727,16 +1870,18 @@ export default function GeneralInformationCollege({
             <ClarifiableField
               viewOnly={viewOnly}
               fieldName="previouslyAccredited"
-              fieldLabel="Are you previously accredited?"
+              fieldLabel="Are you previously accredited or not"
               values={values}
               openClarificationDialog={openClarificationDialog}
             >
               <FormControl>
                 <Typography variant="h6">
-                  2.12 Are you previously accredited? {requireSpan()}
+                  2.16 Are you previously accredited or not ? &nbsp;
                   <HelpTooltip title="NAAC Accreditation Status" />
                 </Typography>
+
                 <RadioGroup
+                  disabled={clarificationId}
                   row
                   name="previouslyAccredited"
                   value={values?.previouslyAccredited}
@@ -1754,6 +1899,7 @@ export default function GeneralInformationCollege({
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="No"
+                    // disabled={isPreviouslyAccreditedToggle}
                   />
                 </RadioGroup>
               </FormControl>
@@ -1768,14 +1914,14 @@ export default function GeneralInformationCollege({
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cycle`}
-                          fieldLabel={`Cycle ${index + 1} - Number`}
+                          fieldLabel="Enter Cycle details"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
                             disabled={clarificationId}
                             autoComplete="off"
-                            required
+                            // required
                             placeholder="Enter Cycle details"
                             fullWidth
                             name={`previouslyAccreditedYes[${index}].cycle`}
@@ -1802,14 +1948,13 @@ export default function GeneralInformationCollege({
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].grade`}
-                          fieldLabel={`Cycle ${index + 1} - Grade`}
+                          fieldLabel="Select Grade"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <SelectDropdown
                             disabled={clarificationId}
                             fullWidth
-                            required
                             label="Select Grade"
                             name={`previouslyAccreditedYes[${index}].grade`}
                             value={
@@ -1844,19 +1989,17 @@ export default function GeneralInformationCollege({
                           />
                         </ClarifiableField>
                       </Grid>
-
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].cgpa`}
-                          fieldLabel={`Cycle ${index + 1} - CGPA`}
+                          fieldLabel="Enter CGPA"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <TextField
                             disabled={clarificationId}
                             autoComplete="off"
-                            required
                             placeholder="Enter CGPA"
                             fullWidth
                             name={`previouslyAccreditedYes[${index}].cgpa`}
@@ -1882,18 +2025,17 @@ export default function GeneralInformationCollege({
                           />
                         </ClarifiableField>
                       </Grid>
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                      <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
-                          fieldLabel={`Cycle ${index + 1} - Date`}
+                          fieldLabel="Date of Declaration"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
                         >
                           <DatePicker
-                            disabled={clarificationId}
                             label="Date of Declaration"
-                            name="declarationDate"
+                            name={`previouslyAccreditedYes[${index}].declarationDate`}
                             value={
                               item.declarationDate
                                 ? dayjs(item.declarationDate)
@@ -1907,16 +2049,25 @@ export default function GeneralInformationCollege({
                             slotProps={{
                               textField: {
                                 require: true,
-                                helperText: `${
-                                  errors.previouslyAccreditedYes?.[index]
-                                    ?.declarationDate || " "
-                                }`,
-                                // error: `${errors.previouslyAccreditedYes?.[index]?.declarationDate}`,
+                                helperText:
+                                  formik.touched.previouslyAccreditedYes?.[
+                                    index
+                                  ]?.declarationDate &&
+                                  formik.errors.previouslyAccreditedYes?.[index]
+                                    ?.declarationDate
+                                    ? formik.errors.previouslyAccreditedYes[
+                                        index
+                                      ].declarationDate
+                                    : " ",
+
                                 onblur: handleBlur,
                                 size: "small",
                                 style: textField,
                               },
                             }}
+                            minDate={minYear}
+                            maxDate={maxDate}
+                            disabled={clarificationId}
                           />
                         </ClarifiableField>
                       </Grid>

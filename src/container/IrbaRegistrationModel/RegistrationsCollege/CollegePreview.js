@@ -14,6 +14,7 @@ import {
   getClarificationStepAll,
   getInstituteDetailsForID,
   PreviewFile,
+  statusClarification,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
@@ -25,6 +26,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import { useRouter } from "next/router";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -120,13 +122,44 @@ const CollegePreview = ({
   const router = useRouter();
   const { clarificationId } = router?.query;
   const [requireFieldData, setRequireFieldData] = useState({});
-
+  const { notify } = useNotifier();
   const getClarificationStepAllData = async (clarificationId) => {
     try {
       const res = await getClarificationStepAll(clarificationId);
       setRequireFieldData(res?.data);
     } catch (error) {
       console.error(error);
+    }
+  };
+  console.log("userInfo", userInfo);
+  const statusClarificationUpdate = async () => {
+    try {
+      const data = statusClarification(
+        clarificationId,
+        "clarification_submitted"
+      );
+      notify({
+        message: data?.message || `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+      router.push(`/clarification`);
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 

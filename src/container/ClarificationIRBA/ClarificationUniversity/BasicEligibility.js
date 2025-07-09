@@ -152,7 +152,7 @@ export default function BasicEligibility({
   const formik = useFormik({
     initialValues: {
       doeotu: "",
-      doeotuFileSize: 2, // size in the MB
+      doeotuFileSize: 2,
       doeotuFileId: null,
       doeotuFileUrl: null,
       doeotuDate: null,
@@ -163,9 +163,7 @@ export default function BasicEligibility({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -190,16 +188,16 @@ export default function BasicEligibility({
 
   const minStartYear1 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
-    : dayjs(minYear); // if minYear is already a Day.js object; if not, convert
+    : dayjs(minYear);
 
   const minStartYear2 = values?.doeotuDate
     ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
-    : dayjs(minYear); // if minYear is already a Day.js object; if not, convert
+    : dayjs(minYear);
 
   const downloadPDF = () => {
     const link = document.createElement("a");
-    link.href = `https://naacweb-dcstaging.hyderabad.cdac.in/University-Affidavit.doc`; // Replace with your actual PDF URL
-    link.download = "University-Affidavit.doc"; // Rename the downloaded file (optional)
+    link.href = `https://naacweb-dcstaging.hyderabad.cdac.in/University-Affidavit.doc`;
+    link.download = "University-Affidavit.doc";
     link.target = "_blank";
     document.body.appendChild(link);
     link.click();
@@ -215,9 +213,9 @@ export default function BasicEligibility({
   };
   const handleChangeForNo = (event) => {
     const value = event.target.value;
-    formik.setFieldValue("bostugrad", value); // Update Formik
+    formik.setFieldValue("bostugrad", value);
     if (value === "no") {
-      showMobileConflictPopup(); // Show popup only if 'no' is selected
+      showMobileConflictPopup();
     }
   };
 
@@ -289,9 +287,8 @@ export default function BasicEligibility({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
-      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -301,7 +298,6 @@ export default function BasicEligibility({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:
@@ -384,7 +380,7 @@ export default function BasicEligibility({
               openClarificationDialog={openClarificationDialog}
             >
               <DatePicker
-                views={["year", "month"]} // 👈 Allows only Month-Year selection
+                views={["year", "month"]}
                 label="Select date (MM-YYYY)"
                 name="doeotuDate"
                 value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
@@ -401,9 +397,7 @@ export default function BasicEligibility({
                       formik.touched.doeotuDate && formik.errors.doeotuDate
                         ? formik.errors.doeotuDate
                         : " ",
-                    error: Boolean(
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
-                    ),
+
                     size: "small",
                     style: textField,
                   },
@@ -523,7 +517,6 @@ export default function BasicEligibility({
                     label="Academic Year1"
                     value={values?.startYear1}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear1", val);
                     }}
                     minYear={minStartYear1}
@@ -553,7 +546,6 @@ export default function BasicEligibility({
                     label="Academic Year2"
                     value={values?.startYear2}
                     onChange={(val) => {
-                      console.log("values of the date", val);
                       setFieldValue("startYear2", val);
                     }}
                     minYear={minStartYear2}

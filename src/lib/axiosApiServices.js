@@ -277,7 +277,7 @@ export const UpdateNewFile = async (payload) => {
 
 export const deleteUploadeFile = async (mediaId) => {
   const token = getAuthToken();
-  const path = `/delete/${mediaId}`;
+  const path = `media/delete/${mediaId}`;
   const res = await axiosInstance(BASE_URL_MEDIA, token).post(path);
   return res?.data ?? null;
 };
@@ -678,6 +678,20 @@ export const submitCollegeStep2 = async (id, payload) => {
 export const submitCollegeStep3 = async (id, payload) => {
   const token = getAuthToken();
   const path = `college/update-step-3?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const updateUniversityStep2 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `university/update-step-2?instituteId=${id}`;
+  const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const updateUniversityStep3 = async (id, payload) => {
+  const token = getAuthToken();
+  const path = `university/update-step-3?instituteId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };

@@ -71,8 +71,6 @@ const ClarificationTableHei = ({
     }
   }, []);
 
-  console.log(clarificationHistData, "clarificationHistData");
-
   return (
     <Grid container direction={"column"}>
       <Grid item>

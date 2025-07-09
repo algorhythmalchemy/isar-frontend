@@ -25,8 +25,6 @@ const digitsOnlyRegex = /^[0-9]+$/;
 const nonIndiaStateRegex = /^[A-Za-z.\-(),\/ ]+$/;
 
 export function getExpectedYear(minYear, yearsToAdd) {
-  console.log("minYear", minYear);
-
   return dayjs(minYear).add(yearsToAdd, "year").format("YYYY-MM-DD");
 }
 

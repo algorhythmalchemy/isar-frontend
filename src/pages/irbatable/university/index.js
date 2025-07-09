@@ -1,4 +1,4 @@
-import UniversityPreview from "@/container/Clarification/ClarificationUniversity";
+import UniversityPreview from "@/container/ClarificationIRBA/ClarificationUniversity";
 import Box from "@mui/material/Box";
 import React from "react";
 

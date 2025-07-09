@@ -262,9 +262,7 @@ export const handleAcademicInfo = async (
           label: deg.programName,
           value: deg.programId,
         })) || [];
-    } catch (err) {
-      console.error("Error fetching degrees:", err);
-    }
+    } catch (err) {}
 
     let SRARecognitionOptions = [];
     try {
@@ -277,9 +275,7 @@ export const handleAcademicInfo = async (
       SRARecognitionOptions = allSRA.filter((opt) =>
         sraPrograms.some((prog) => prog?.selectedSra?.sraId === opt.value)
       );
-    } catch (err) {
-      console.error("Error fetching SRA:", err);
-    }
+    } catch (err) {}
 
     return {
       level: levelId,
@@ -589,9 +585,7 @@ export const handleAcademicInfoUni = async (
           label: deg.programName,
           value: deg.programId,
         })) || [];
-    } catch (err) {
-      console.error("Error fetching degrees:", err);
-    }
+    } catch (err) {}
 
     let SRARecognitionOptions = [];
     try {
@@ -604,9 +598,7 @@ export const handleAcademicInfoUni = async (
       SRARecognitionOptions = allSRA.filter((opt) =>
         sraPrograms.some((prog) => prog?.selectedSra?.sraId === opt.value)
       );
-    } catch (err) {
-      console.error("Error fetching SRA:", err);
-    }
+    } catch (err) {}
 
     return {
       level: levelId,

@@ -15,9 +15,7 @@ import Button from "@mui/material/Button";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { styeleTextDropdwon, textField } from "../../../styles/TextFieldStyle";
-
 import { fallbackSchema, maxDate, minYear } from "../validationSchemas";
-
 import {
   clarificationStep3University,
   fetchAllStates,
@@ -82,14 +80,12 @@ export default function AcademicInformation({
 
   const clarificationFieldPathMap = {
     // 3.1 SRA Compliance
-    // The mapper must dynamically replace '[${index}]' with the actual index (0, 1, 2...).
     "sraRecognitions[${index}].sraRecognition":
       "sraCompliance.recognizedPrograms[${index}].selectedSra",
     "sraRecognitions[${index}].isSRAFile":
       "sraCompliance.recognizedPrograms[${index}].recognitionDocument",
 
     // 3.2 Regional Centres / Campuses
-    // The mapper must dynamically replace '[${index}]' with the actual index.
     "campuses[${index}].nameofcampus":
       "recognizedRegionalUnits[${index}].campusName",
     "campuses[${index}].uploadUGC":
@@ -103,7 +99,7 @@ export default function AcademicInformation({
     section2fDate: "ugcRecognitionDetails.section2f.dateOfRecognition",
     section12BFile: "ugcRecognitionDetails.section12b.recognitionDocument",
     section12BDate: "ugcRecognitionDetails.section12b.dateOfRecognition",
-    section3: "ugcRecognitionDetails.section3.recognitionStatus", // Note: This maps the radio button value
+    section3: "ugcRecognitionDetails.section3.recognitionStatus",
     section3File: "ugcRecognitionDetails.section3.recognitionDocument",
     section3Date: "ugcRecognitionDetails.section3.dateOfRecognition",
 
@@ -115,17 +111,12 @@ export default function AcademicInformation({
     // 3.5 Academic Programme Details
 
     // Part 1: Level-wise program counts
-    // The mapper must dynamically replace '[${index}]' with the actual index.
     "programmes[${index}].level":
       "academicProgramDetails.totalProgramsByLevel[${index}].level",
     "programmes[${index}].numberOfProgrammes":
       "academicProgramDetails.totalProgramsByLevel[${index}].numberOfPrograms",
 
     // Part 2: Discipline details by level
-    // SPECIAL HANDLING REQUIRED: The mapper needs to be more advanced for this part.
-    // It must parse pIndex and dIndex from the Formik field name,
-    // then look up the actual `levelId` from `formik.values.programmes[pIndex].level`,
-    // and finally, use that `levelId` to construct the backend path.
     "programmes[${pIndex}].disciplines[${dIndex}].degree":
       "academicProgramDetails.programDisciplinesByLevel.[LEVEL_ID][${dIndex}].degreeName",
     "programmes[${pIndex}].disciplines[${dIndex}].department":
@@ -149,13 +140,6 @@ export default function AcademicInformation({
 
     if (!field || !message?.trim()) return;
 
-    // 1. Update Formik state (optional for UI)
-    // await formik.setFieldValue(`clarificationData.${field}`, {
-    //   isClarificationRequired: true,
-    //   clarificationMessage: message,
-    // });
-
-    // 2. Build payload using combined data (old + new message)
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -163,7 +147,6 @@ export default function AcademicInformation({
         clarificationMessage: message,
       },
     };
-    // await formik.setFieldValue("clarificationData", newClarificationData);
     const updatedFormikValues = {
       ...formik.values,
       clarificationData: newClarificationData,
@@ -294,9 +277,7 @@ export default function AcademicInformation({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -341,13 +322,13 @@ export default function AcademicInformation({
 
     // For level selection - update selectedLevels state
     if (field === "level") {
-      const oldValue = updated[index][field]; // previous level
+      const oldValue = updated[index][field];
       updated[index][field] = value;
 
       // Manage selectedLevels
       setSelectedLevels((prev) => {
-        const filtered = prev.filter((v) => v !== oldValue); // remove old
-        return [...filtered, value]; // add new
+        const filtered = prev.filter((v) => v !== oldValue);
+        return [...filtered, value];
       });
 
       const filteredSRA = sraFirstOption.filter((opt) =>
@@ -356,25 +337,13 @@ export default function AcademicInformation({
       updated[index].SRARecognitionOptions = filteredSRA || [];
 
       try {
-        const [
-          degreeRes,
-          // sraRes
-        ] = await Promise.all([
-          getAcdamicDegree(value),
-          // getsraRecognizationLevels(), // 👈 your SRA-recognition API
-        ]);
+        const [degreeRes] = await Promise.all([getAcdamicDegree(value)]);
 
         updated[index].degreeOptions =
           degreeRes?.data?.map((deg) => ({
             label: deg.programName,
             value: deg.programId,
           })) || [];
-
-        // updated[index].SRARecognitionOptions =
-        //   sraRes?.data?.map((sra) => ({
-        //     label: sra.sraName,
-        //     value: sra.sraId,
-        //   })) || [];
       } catch (err) {
         notify({
           message: ` ${
@@ -448,8 +417,6 @@ export default function AcademicInformation({
     return Promise.all([
       getsraRecognizationFirstDropdown(),
       getacadamicProgrammeLevel(),
-      // getAcdamicDegree(),
-      // getsraRecognizationLevels(),
     ]);
   };
 
@@ -548,7 +515,6 @@ export default function AcademicInformation({
     getUniversityByStateId(stateId)
       .then((res) => {
         if (res && res?.data?.length > 0) {
-          console.log("res univeristy name", res);
           const newData = res?.data?.map((ele) => {
             return {
               ...ele,
@@ -559,9 +525,7 @@ export default function AcademicInformation({
           setUniversityOption(newData);
         }
       })
-      .catch((err) => {
-        console.log(":Errror fetchAllStates", err);
-      })
+      .catch((err) => {})
       .finally(() => {});
   };
 
@@ -571,34 +535,26 @@ export default function AcademicInformation({
     setDropdownLoading(true);
 
     fetchDropdowns()
-      .then(
-        ([
-          sraFirstOptionRes,
-          levelOptionRes,
-          // degreeLevelres, sraLevelOption
-        ]) => {
-          if (sraFirstOptionRes && sraFirstOptionRes?.data?.length > 0) {
-            const newSrsData = sraFirstOptionRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.sraName,
-                value: ele?.sraId,
-              };
-            });
-            setSraFirstOption(newSrsData);
-          }
-          if (levelOptionRes && levelOptionRes?.data?.length > 0) {
-            const newlvlData = levelOptionRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.levelName,
-                value: ele?.levelId,
-              };
-            });
-            setLevelOption(newlvlData);
-          }
-          // setDegreOption(degreeLevelres);
-          // setSraLevelOption(sraLevelOption);
+      .then(([sraFirstOptionRes, levelOptionRes]) => {
+        if (sraFirstOptionRes && sraFirstOptionRes?.data?.length > 0) {
+          const newSrsData = sraFirstOptionRes?.data?.map((ele, idx) => {
+            return {
+              label: ele?.sraName,
+              value: ele?.sraId,
+            };
+          });
+          setSraFirstOption(newSrsData);
         }
-      )
+        if (levelOptionRes && levelOptionRes?.data?.length > 0) {
+          const newlvlData = levelOptionRes?.data?.map((ele, idx) => {
+            return {
+              label: ele?.levelName,
+              value: ele?.levelId,
+            };
+          });
+          setLevelOption(newlvlData);
+        }
+      })
       .catch((err) => {
         notify({
           message: ` ${
@@ -643,18 +599,6 @@ export default function AcademicInformation({
       handlePreData(data);
     }
   }, [previewData]);
-
-  // useEffect(() => {
-  //   console.log("clarificationData", clarificationData);
-
-  //   if (clarificationData) {
-  //     const newClarificationData = buildClarificationData(
-  //       clarificationData,
-  //       clarificationFieldPathMap
-  //     );
-  //     formik.setFieldValue(`clarificationData`, newClarificationData);
-  //   }
-  // }, [clarificationData]);
 
   useEffect(() => {
     if (clarificationData && formik.values.programmes.length > 0) {
@@ -715,9 +659,8 @@ export default function AcademicInformation({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
-      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -727,7 +670,6 @@ export default function AcademicInformation({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:
@@ -830,14 +772,14 @@ export default function AcademicInformation({
                                   ...formik.values.sraRecognitions,
                                 ];
                                 const oldValue =
-                                  updated[index]["sraRecognition"]; // previous srs vale
+                                  updated[index]["sraRecognition"];
                                 updated[index]["sraRecognition"] = value;
 
                                 setSelectedSrs((prev) => {
                                   const filtered = prev.filter(
                                     (v) => v !== oldValue
                                   ); // remove old
-                                  return [...filtered, value]; // add new
+                                  return [...filtered, value];
                                 });
                               }}
                               error={
@@ -871,12 +813,12 @@ export default function AcademicInformation({
                                     boxShadow:
                                       "0px 4px 20px rgba(0, 0, 0, 0.1)",
                                     mt: 1,
-                                    px: 14, // add horizontal padding
-                                    py: 5, // add vertical padding
+                                    px: 14,
+                                    py: 5,
                                   },
                                 },
                                 MenuListProps: {
-                                  disablePadding: true, // remove default list padding
+                                  disablePadding: true,
                                 },
                               }}
                             />
@@ -1366,21 +1308,6 @@ export default function AcademicInformation({
 
                     {/* Date Picker */}
                     <Box>
-                      {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <Box mt={2}>
-                          <MonthYearPicker
-                            name={dateKey}
-                            label="Select date (MM-YYYY)"
-                            value={values?.[dateKey] || null}
-                            onChange={(field, newValue) => setFieldValue(field, newValue)}
-                            onBlur={handleBlur}
-                            error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                            helperText={touched?.[dateKey] && errors?.[dateKey]}
-                            minDate={values?.doeotuDate}
-                            maxDate={maxDate}
-                          />
-                        </Box>
-                      </LocalizationProvider> */}
                       <ClarifiableField
                         viewOnly={viewOnly}
                         fieldName={dateKey}
@@ -1409,16 +1336,13 @@ export default function AcademicInformation({
                           slotProps={{
                             textField: {
                               required: true,
-                              // CORRECT: Use dateKey to access touched and errors state
+
                               helperText:
                                 formik.touched?.[dateKey] &&
                                 formik.errors?.[dateKey]
                                   ? formik.errors[dateKey]
                                   : " ",
-                              error: Boolean(
-                                formik.touched?.[dateKey] &&
-                                  formik.errors?.[dateKey]
-                              ),
+
                               size: "small",
                               style: textField,
                             },
@@ -1653,7 +1577,6 @@ export default function AcademicInformation({
                           disabled={clarificationId}
                           autoComplete="off"
                           fullWidth
-                          // label="Level"
                           name={`programmes[${pIndex}].level`}
                           value={prog.level}
                           onChange={(e) => {
@@ -1668,7 +1591,6 @@ export default function AcademicInformation({
                             Boolean(errors?.programmes?.[pIndex]?.level) &&
                             Boolean(touched?.programmes?.[pIndex]?.level)
                           }
-                          // options={programmelevel}
                           helperText={
                             touched?.programmes?.[pIndex]?.level &&
                             errors?.programmes?.[pIndex]?.level
@@ -1698,7 +1620,6 @@ export default function AcademicInformation({
                           disabled={clarificationId}
                           autoComplete="off"
                           fullWidth
-                          // label="No. of Programmes"
                           name={`programmes[${pIndex}].numberOfProgrammes`}
                           value={prog.numberOfProgrammes}
                           onChange={(e) =>
@@ -1749,9 +1670,7 @@ export default function AcademicInformation({
                                 </Typography>
                               </Grid>
                               {/* Degree (Select) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Degree
                                 </Typography>
@@ -1796,8 +1715,6 @@ export default function AcademicInformation({
                                       errors?.programmes?.[pIndex]
                                         ?.disciplines?.[dIndex]?.degree
                                     }
-                                    // options={values.programmes[pIndex].degreeOptions || []}
-
                                     options={(
                                       values.programmes[pIndex].degreeOptions ||
                                       []
@@ -1813,10 +1730,7 @@ export default function AcademicInformation({
                                   />
                                 </ClarifiableField>
                               </Grid>
-                              {/* Specialization (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Specialization
                                 </Typography>
@@ -1868,9 +1782,7 @@ export default function AcademicInformation({
                               </Grid>
 
                               {/* Department (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Department
                                 </Typography>
@@ -1917,9 +1829,7 @@ export default function AcademicInformation({
                                   />
                                 </ClarifiableField>
                               </Grid>
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   SRA Recognition
                                 </Typography>
@@ -1969,14 +1879,6 @@ export default function AcademicInformation({
                                       values.programmes[pIndex]
                                         .SRARecognitionOptions || []
                                     }
-                                    // options={(
-                                    //   values.programmes[pIndex].SRARecognitionOptions || []
-                                    // ).filter(
-                                    //   (sraOpt) =>
-                                    //     !getUsedSRARecognitions(pIndex, dIndex).includes(
-                                    //       sraOpt.value,
-                                    //     ) || sraOpt.value === d.sRARecognition,
-                                    // )}
                                     sx={styeleTextDropdwon}
                                   />
                                 </ClarifiableField>

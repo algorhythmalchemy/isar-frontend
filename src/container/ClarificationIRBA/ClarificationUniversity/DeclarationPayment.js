@@ -47,9 +47,7 @@ export default function DeclarationPayment({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -206,9 +204,8 @@ export default function DeclarationPayment({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
-      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -218,7 +215,6 @@ export default function DeclarationPayment({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
       return {
         success: false,
         error:

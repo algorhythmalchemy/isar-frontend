@@ -91,7 +91,7 @@ export default function BasicEligibilityCollege({
       const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -193,8 +193,6 @@ export default function BasicEligibilityCollege({
     if (!formik.values.bostugrad) {
       formik.setFieldValue("bostugrad", "yes");
     }
-
-    console.log(previewData, "previewData");
     if (previewData) {
       if (previewData?.basicEligibility)
         setBasicEligibility(formik, previewData.basicEligibility);
@@ -414,9 +412,16 @@ export default function BasicEligibilityCollege({
                 }}
                 maxFileSizeMB={values.doeotuFileSize}
                 fullWidth
+                // fError={
+                //   errors?.doeotuFileId ||
+                //   (isUpload && `Click the upload icon to upload the PDF.`)
+                // }
                 fError={
+                  (formik.values?.doeotu &&
+                    !formik.values?.doeotuFileId &&
+                    `Click the upload icon to upload the PDF.`) ||
                   errors?.doeotuFileId ||
-                  (isUpload && `Click the upload icon to upload the PDF.`)
+                  errors?.doeotu
                 }
                 onBlur={handleBlur}
                 title={"Choose a file"}

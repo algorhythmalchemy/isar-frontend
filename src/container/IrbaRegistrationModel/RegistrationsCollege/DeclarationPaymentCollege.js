@@ -12,8 +12,13 @@ import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { submitCollegeStep4 } from "@/lib/axiosApiServices";
+import {
+  submitCollegeStep4,
+  UpdateNewFile,
+  UploadFile,
+} from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function DeclarationPaymentCollege({
   previewData,
@@ -26,7 +31,7 @@ export default function DeclarationPaymentCollege({
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
-
+  console.log("userInfo", userInfo);
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
       setFileUplodItems(requireToUpadte?.affidavitDocument);

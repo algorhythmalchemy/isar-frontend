@@ -27,6 +27,9 @@ import {
   getUniversityGenderType,
   getUniversityManagementTypes,
   submitCollegeStep2,
+  UpdateNewFile,
+  updateUniversityStep2,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 
 // icon
@@ -38,9 +41,15 @@ import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
-import { handleGeneralInfo, setBasicDetailsUni } from "../formikHelpers";
+import {
+  handleGeneralInfo,
+  setBasicDetailsUni,
+  handleGeneralInfoUni,
+} from "../formikHelpers";
 import Button from "@mui/material/Button";
 import { useAuth } from "@/context/AuthContext";
+import dayjs from "dayjs";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function GeneralInformation({
   previewData,
@@ -93,7 +102,6 @@ export default function GeneralInformation({
   const [isAisheCertificateDocument, setIsAisheCertificateDocument] = useState(
     {}
   );
-
   const [isAccreditationRecords, setIsAccreditationRecords] = useState([]);
   const [isMinorityStatus, setIsMinorityStatus] = useState({});
   const [isInstitutionDetails, setIsInstitutionDetails] = useState({});
@@ -101,6 +109,9 @@ export default function GeneralInformation({
   const [isStudentEnrollment, setIsStudentEnrollment] = useState({});
   const [isPreviousAccreditation, setIsPreviousAccreditation] = useState([]);
   const [isClassification, setIsClassification] = useState({});
+  const [isQualityAssuranceDetails, setIsQualityAssuranceDetails] = useState(
+    {}
+  );
 
   const formik = useFormik({
     initialValues: {
@@ -356,6 +367,7 @@ export default function GeneralInformation({
         requireToUpadte?.previousAccreditation?.accreditationRecords
       );
       setIsClassification(requireToUpadte?.classification);
+      setIsQualityAssuranceDetails(requireToUpadte?.qualityAssuranceDetails);
     }
   }, [requireToUpadte]);
 
@@ -367,7 +379,7 @@ export default function GeneralInformation({
 
       const generalInformationForCollege = {
         institutionDetails: {
-          name: formik.values.collegeName || "",
+          name: formik.values.universityName || "",
           aisheCertificateDocument: {
             fileId: formik.values?.aisheCertificateFileId || "",
             purpose: "establishmentDocument",
@@ -406,13 +418,13 @@ export default function GeneralInformation({
               : {},
         },
         classification: {
+          natureByAct: formik.values?.natureOfUniversityAct || "",
+          specialStatus: formik.values?.specialStatus || "",
+          natureByManagement: formik.values?.natureByManagement || "",
           genderClassification: formik.values?.genderSpecific || "",
-          natureByManagement: {
-            ownership: formik.values?.natureByManagement || "",
-            privateCategory: formik.values?.natureOfFunding || "",
-          },
+          type: formik.values?.typeOfUniversity || "",
+          discipline: formik.values?.specificType || "",
         },
-
         studentEnrollment: {
           male: formik.values?.maleStudents || 0,
           female: formik.values?.femaleStudents || 0,
@@ -433,13 +445,13 @@ export default function GeneralInformation({
               : [],
         },
       };
-      const saveDataStep1 = await submitCollegeStep2(
+      const saveDataStep1 = await updateUniversityStep2(
         userRegId,
         generalInformationForCollege
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -666,7 +678,7 @@ export default function GeneralInformation({
     }
     if (previewData) {
       if (previewData?.generalInformation)
-        handleGeneralInfo(
+        handleGeneralInfoUni(
           formik,
           previewData.generalInformation,
           getDistrictOptions
@@ -1299,6 +1311,10 @@ export default function GeneralInformation({
                   </Typography>
                   <TextField
                     autoComplete="off"
+                    disabled={
+                      !isQualityAssuranceDetails.iqacDirectorName
+                        ?.isClarificationRequired
+                    }
                     // required
                     fullWidth
                     placeholder="Name of the IQAC Director"
@@ -1312,6 +1328,15 @@ export default function GeneralInformation({
                     helperText={formik.touched.iqacName && errors.iqacName}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.iqacDirectorName
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.iqacDirectorName
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 2. Designation */}
@@ -1320,6 +1345,10 @@ export default function GeneralInformation({
                     Designation {requireSpan()}
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.directorDesignation
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     // required
                     fullWidth
@@ -1337,6 +1366,15 @@ export default function GeneralInformation({
                     }
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.directorDesignation
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.directorDesignation
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 3. Mobile Number */}
@@ -1345,6 +1383,10 @@ export default function GeneralInformation({
                     Mobile Number {requireSpan()}
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.primaryMobileNumber
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     // required
                     fullWidth
@@ -1394,6 +1436,15 @@ export default function GeneralInformation({
                     }}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.primaryMobileNumber
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.primaryMobileNumber
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 4. Alternate Mobile */}
@@ -1402,6 +1453,10 @@ export default function GeneralInformation({
                     Alternate Number
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.alternateMobileNumber
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     fullWidth
                     placeholder="Enter your mobile number"
@@ -1452,6 +1507,15 @@ export default function GeneralInformation({
                     }}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.alternateMobileNumber
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.alternateMobileNumber
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 5. Official Email */}
@@ -1460,6 +1524,10 @@ export default function GeneralInformation({
                     Official e-mail {requireSpan()}
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.officialEmailId
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     // required
                     fullWidth
@@ -1475,6 +1543,15 @@ export default function GeneralInformation({
                     helperText={formik.touched.iqacEmail && errors.iqacEmail}
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.officialEmailId
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.officialEmailId
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
 
                 {/* 6. Alternate Email */}
@@ -1483,6 +1560,10 @@ export default function GeneralInformation({
                     Alternate e-mail
                   </Typography>
                   <TextField
+                    disabled={
+                      !isQualityAssuranceDetails.alternateEmailId
+                        ?.isClarificationRequired
+                    }
                     autoComplete="off"
                     fullWidth
                     placeholder="Enter Email-id"
@@ -1499,6 +1580,15 @@ export default function GeneralInformation({
                     }
                     sx={textField}
                   />
+                  {isQualityAssuranceDetails.alternateEmailId
+                    ?.isClarificationRequired && (
+                    <Typography color="error" variant="body2" mt={1}>
+                      {
+                        isQualityAssuranceDetails.alternateEmailId
+                          .clarificationMessage
+                      }
+                    </Typography>
+                  )}
                 </Grid>
               </Grid>
             </Box>

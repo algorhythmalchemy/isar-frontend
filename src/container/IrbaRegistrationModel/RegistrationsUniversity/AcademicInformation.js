@@ -31,7 +31,11 @@ import {
   getsraRecognizationFirstDropdown,
   getsraRecognizationLevels,
   getStateMinistry,
+  getUniversityByStateId,
   submitCollegeStep3,
+  UpdateNewFile,
+  updateUniversityStep3,
+  UploadFile,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
@@ -41,6 +45,7 @@ import dayjs from "dayjs";
 import { useFormik } from "formik";
 import { handleAcademicInfoUni } from "../formikHelpers";
 import { useAuth } from "@/context/AuthContext";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 export default function AcademicInformation({
   previewData,
@@ -355,13 +360,13 @@ export default function AcademicInformation({
           ),
         },
       };
-      const saveDataStep1 = await submitCollegeStep3(
+      const saveDataStep1 = await updateUniversityStep3(
         userRegId,
         academicInformationForUniversity
       );
 
       notify({
-        message: `Successfully Updated`,
+        message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -1449,7 +1454,7 @@ export default function AcademicInformation({
                     }
                     sx={{ color: "grey" }}
                   >
-                    {["Yes", "No", "Not Applicable"].map((option) => {
+                    {["yes", "no", "notapplicable"].map((option) => {
                       return (
                         <FormControlLabel
                           disabled={

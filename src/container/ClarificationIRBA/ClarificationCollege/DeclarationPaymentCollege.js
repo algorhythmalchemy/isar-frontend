@@ -47,9 +47,7 @@ export default function DeclarationPaymentCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -186,7 +184,6 @@ export default function DeclarationPaymentCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -200,8 +197,6 @@ export default function DeclarationPaymentCollege({
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -210,7 +205,7 @@ export default function DeclarationPaymentCollege({
     }
     try {
       const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData) // update existing file
+        ? await UpdateNewFile(UpdatedFormData)
         : await UploadFile(formData);
       if (res?.status === 200 || res?.success) {
         return res;
@@ -221,8 +216,6 @@ export default function DeclarationPaymentCollege({
         };
       }
     } catch (error) {
-      console.error("Upload error:", error);
-
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401

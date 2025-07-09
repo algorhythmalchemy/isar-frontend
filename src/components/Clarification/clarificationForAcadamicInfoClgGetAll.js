@@ -7,7 +7,6 @@ export const buildClarificationData = (data, fieldPathMap) => {
     if (!obj || typeof obj !== "object") return;
 
     if (obj.isClarificationRequired) {
-      // Reverse lookup path using RegExp match
       const matchedKey = Object.entries(fieldPathMap).find(
         ([mapKey, mapPath]) => {
           const escapedPath = escapeRegExp(mapPath)

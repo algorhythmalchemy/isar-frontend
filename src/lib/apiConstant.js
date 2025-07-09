@@ -25,7 +25,7 @@ export const TINYMCE_SCRIPT_URL =
 // **************************** MODULE-WISE ************************ //
 
 export const REGESTRATION = BASE_URL + "/public/im/";
-export const AUTH_URL = BASE_URL + "/im/";
+export const AUTH_URL = BASE_URL + "/api/im/";
 export const BASE_URL_MASTER = BASE_URL + "/public/masters/";
 export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";
 export const MEDIA_VIEW_URL = BASE_URL;
