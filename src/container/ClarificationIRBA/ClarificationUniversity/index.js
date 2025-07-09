@@ -16,7 +16,7 @@ import {
   getInstituteDetails,
   PreviewFile,
   statusClarification,
-} from "@/lib/axiosApiServices"; // Assuming this is your API service
+} from "@/lib/axiosApiServices";
 import BasicEligibility from "./BasicEligibility";
 import GeneralInformation from "./GeneralInformation";
 import AcademicInformation from "./AcademicInformation";
@@ -35,7 +35,6 @@ import Badge from "@mui/material/Badge";
 import Tooltip from "@mui/material/Tooltip";
 import Chip from "@mui/material/Chip";
 
-// Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
   <Grid
     container
@@ -59,7 +58,6 @@ const DataRow = ({ label, value }) => (
   </Grid>
 );
 
-// Helper to format values for display (with file preview and type handling)
 const formatDisplayValue = (value, fieldType) => {
   if (value === null || value === undefined || value === "") return "N/A";
 
@@ -308,7 +306,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             },
           });
           getInitData();
-          // handlePreClarificationAll(clarificationId);
           const viewOnly = isViewOnlyStatus.includes(status);
           dispatch(
             setClarificationData({ clarificationId, viewOnly, status, ...row })
@@ -760,7 +757,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     );
   };
 
-  // *** CHANGE 2: All sub-section render calls are now inside this function ***
   const renderAcademicInformation = () => {
     const academicInfo = previewData?.academicInformation;
     return (
@@ -882,7 +878,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         />
 
-        {/* Render the full list of offered programmes at the end */}
         {renderProgrammes()}
       </>
     );
@@ -1153,7 +1148,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
           ) : (
-            // *** CHANGE 3: The main JSX is now much cleaner ***
             <AccordionDetails>
               {stepRenderers[stepName] ? (
                 stepRenderers[stepName]()
