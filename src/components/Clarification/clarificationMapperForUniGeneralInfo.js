@@ -161,7 +161,6 @@ export const useClarificationMapperForUniGeneralInfo = (fieldPathMap) => {
 
 export const buildClarificationData = (data, fieldPathMap) => {
   const clarificationData = {};
-  console.log("data::", data);
 
   Object.entries(fieldPathMap).forEach(([fieldName, pathTemplate]) => {
     if (pathTemplate.includes("[]")) {
