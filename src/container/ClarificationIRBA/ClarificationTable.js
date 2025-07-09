@@ -15,7 +15,10 @@ import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import {
+  STATUS_CLARIFICATIONS,
+  STATUS_INSTITUTE,
+} from "@/components/Clarification/clarificationConstants";
 
 const ClarificationTable = ({
   data = [],
@@ -205,20 +208,28 @@ const ClarificationTable = ({
             ))}
         </TableBody>
       </Table>
-      {data?.length < 3 && (
-        <Box>
-          {isCreatedRequired && (
-            <Box display={"flex"} justifyContent={"center"} my={2}>
-              <Button
-                variant="contained"
-                onClick={handleCreateClarification}
-                color="warning"
-                sx={{ textTransform: "capitalize" }}
-              >
-                Start Clarification
-              </Button>
-            </Box>
-          )}
+      {data?.length < 3 &&
+        institutionData?.status !== STATUS_INSTITUTE?.COMPLETED && (
+          <Box>
+            {isCreatedRequired && (
+              <Box display={"flex"} justifyContent={"center"} my={2}>
+                <Button
+                  variant="contained"
+                  onClick={handleCreateClarification}
+                  color="warning"
+                  sx={{ textTransform: "capitalize" }}
+                >
+                  Start Clarification
+                </Button>
+              </Box>
+            )}
+          </Box>
+        )}
+      {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
+        <Box display={"flex"} justifyContent={"center"} my={2}>
+          <Typography color="success">
+            Clarification is &quot;{institutionData?.status}&quot;
+          </Typography>
         </Box>
       )}
     </TableContainer>

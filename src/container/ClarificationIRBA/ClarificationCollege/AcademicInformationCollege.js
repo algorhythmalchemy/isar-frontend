@@ -1434,10 +1434,8 @@ export default function AcademicInformationCollege({
                                   <Grid
                                     size={{
                                       xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
+                                      md: 6,
+                                      xl: 4,
                                     }}
                                   >
                                     <Typography variant="subtitle1">
@@ -1502,10 +1500,8 @@ export default function AcademicInformationCollege({
                                   <Grid
                                     size={{
                                       xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
+                                      md: 6,
+                                      xl: 4,
                                     }}
                                   >
                                     <Typography variant="subtitle1">
@@ -1563,10 +1559,8 @@ export default function AcademicInformationCollege({
                                   <Grid
                                     size={{
                                       xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
+                                      md: 6,
+                                      xl: 4,
                                     }}
                                   >
                                     <Typography variant="subtitle1">
@@ -1623,10 +1617,8 @@ export default function AcademicInformationCollege({
                                   <Grid
                                     size={{
                                       xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
+                                      md: 6,
+                                      xl: 4,
                                     }}
                                   >
                                     <Typography variant="subtitle1">
@@ -1690,10 +1682,8 @@ export default function AcademicInformationCollege({
                                   <Grid
                                     size={{
                                       xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
+                                      md: 6,
+                                      xl: 4,
                                     }}
                                   >
                                     <Typography variant="subtitle1">
@@ -1760,10 +1750,8 @@ export default function AcademicInformationCollege({
                                   <Grid
                                     size={{
                                       xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
+                                      md: 6,
+                                      xl: 4,
                                     }}
                                   >
                                     <Typography variant="subtitle1">

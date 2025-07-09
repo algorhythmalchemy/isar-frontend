@@ -70,20 +70,33 @@ const ClarifiableField = ({
       )}
 
       {clarification?.clarificationMessage && (
-        <Typography variant="body2" color={theme?.palette.success.light} my={1}>
-          {clarification?.clarificationMessage}{" "}
+        <Box
+          display="flex"
+          alignItems="center"
+          flexWrap="wrap"
+          my={1}
+          gap={1}
+          sx={{ wordBreak: "break-word" }}
+        >
+          <Typography
+            variant="body2"
+            color={theme?.palette.success.light}
+            sx={{ wordBreak: "break-word", whiteSpace: "pre-line", flex: 1 }}
+          >
+            {clarification?.clarificationMessage}
+          </Typography>
+
           {viewOnly === false && (
             <IconButton
               color="warning"
               size="medium"
               onClick={() => openClarificationDialog(fieldName, fieldLabel)}
               sx={{ p: 0.5 }}
-              disabled={viewOnly}
             >
               <EditNoteIcon fontSize="inherit" />
             </IconButton>
           )}
-        </Typography>
+        </Box>
       )}
     </Box>
   );

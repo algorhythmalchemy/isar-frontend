@@ -1670,9 +1670,7 @@ export default function AcademicInformation({
                                 </Typography>
                               </Grid>
                               {/* Degree (Select) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Degree
                                 </Typography>
@@ -1732,9 +1730,7 @@ export default function AcademicInformation({
                                   />
                                 </ClarifiableField>
                               </Grid>
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Specialization
                                 </Typography>
@@ -1786,9 +1782,7 @@ export default function AcademicInformation({
                               </Grid>
 
                               {/* Department (Text) */}
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Department
                                 </Typography>
@@ -1835,9 +1829,7 @@ export default function AcademicInformation({
                                   />
                                 </ClarifiableField>
                               </Grid>
-                              <Grid
-                                size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                              >
+                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   SRA Recognition
                                 </Typography>
