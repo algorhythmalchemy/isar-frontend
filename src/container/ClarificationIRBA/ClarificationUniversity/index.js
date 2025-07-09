@@ -34,6 +34,7 @@ import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationC
 import Badge from "@mui/material/Badge";
 import Tooltip from "@mui/material/Tooltip";
 import Chip from "@mui/material/Chip";
+import ClarificationActions from "../ClarificationActions";
 
 const DataRow = ({ label, value }) => (
   <Grid
@@ -1158,7 +1159,12 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         </Accordion>
       ))}
-      {clarificationId && (
+      <ClarificationActions
+        clarificationId={clarificationId}
+        status={status}
+        handleSubmitClarification={handleSubmitClarification}
+      />
+      {/* {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           {status === STATUS_CLARIFICATIONS?.REVIEW ? (
             <Button
@@ -1188,7 +1194,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             )
           )}
         </Box>
-      )}
+      )} */}
     </Box>
   );
 };

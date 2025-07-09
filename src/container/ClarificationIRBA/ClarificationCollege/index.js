@@ -33,6 +33,7 @@ import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationC
 import Tooltip from "@mui/material/Tooltip";
 import Badge from "@mui/material/Badge";
 import Chip from "@mui/material/Chip";
+import ClarificationActions from "../ClarificationActions";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -1263,7 +1264,7 @@ const ClarificationCollege = ({ onEdit, error }) => {
           )}
         </Accordion>
       ))}
-      {clarificationId && (
+      {/* {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           {status === STATUS_CLARIFICATIONS?.REVIEW ? (
             <Button
@@ -1293,7 +1294,12 @@ const ClarificationCollege = ({ onEdit, error }) => {
             )
           )}
         </Box>
-      )}
+      )} */}
+      <ClarificationActions
+        clarificationId={clarificationId}
+        status={status}
+        handleSubmitClarification={handleSubmitClarification}
+      />
     </Box>
   );
 };
