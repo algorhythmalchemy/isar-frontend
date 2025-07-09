@@ -1,7 +1,10 @@
 "use client";
 import axios from "axios";
 
-import { CONTENT_TYPE_MULTIPART_FORM_DATA } from "@/lib/apiConstant";
+import {
+  CONTENT_TYPE_MULTIPART_FORM_DATA,
+  ISAR_BASE_URL,
+} from "@/lib/apiConstant";
 import { getAuthToken } from "@/utils/authTokenManager";
 
 const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar";
@@ -47,14 +50,14 @@ const axiosInstance = (
 export const submitExecutiveSummary = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitExecutiveSummary/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExecutiveSummary = async (payload) => {
   const instID = "ISD789";
   const path = `university/getExecutiveSummary/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -62,14 +65,14 @@ export const getExecutiveSummary = async (payload) => {
 export const submitExtendedProfile = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitExtendedProfile/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExtendedProfile = async (payload) => {
   const instID = "ISD789";
   const path = `university/getExtendedProfile/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -124,7 +127,7 @@ export const getInfrastructure = async (payload) => {
 export const submitFinancialResourcesManagement = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitFinancialResources/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -147,7 +150,7 @@ export const submitLearningTeaching = async (payload) => {
 export const getLearningTeaching = async (payload) => {
   const instID = "ISD789";
   const path = `university/getLearningAndTeaching/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -162,7 +165,7 @@ export const submitExtendedCurricularEngagements = async (payload) => {
 export const getExtendedCurricularEngagements = async (payload) => {
   const instID = "ISD789";
   const path = `university/getExtendedCurricularAndCommunityEngagements/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -193,7 +196,7 @@ export const submitStudentOutcomes = async (payload) => {
 export const getStudentOutcomes = async (payload) => {
   const instID = "ISD789";
   const path = `university/getStudentOutcome/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -201,14 +204,14 @@ export const getStudentOutcomes = async (payload) => {
 export const submitResearchInnovationOutcomes = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitResearchAndInnovationOutcome/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getResearchInnovationOutcomes = async (payload) => {
   const instID = "ISD789";
   const path = `university/getResearchAndInnovationOutcome/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -216,13 +219,13 @@ export const getResearchInnovationOutcomes = async (payload) => {
 export const submitSustainabilityOutcomes = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitSustainabilityAndGreenInitiatives/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
 export const getSustainabilityOutcomes = async (payload) => {
   const instID = "ISD789";
   const path = `university/getSustainabilityAndGreenInitiatives/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
@@ -231,14 +234,14 @@ export const getSustainabilityOutcomes = async (payload) => {
 export const submitUniquenessImpact = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitUniqueness/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getUniquenessImpact = async (payload) => {
   const instID = "ISD789";
   const path = `university/getUniqueness/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(ISAR_BASE_URL).get(path, payload);
   return res && res.data ? res.data : null;
 };
 
