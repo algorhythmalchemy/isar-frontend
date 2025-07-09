@@ -109,14 +109,14 @@ export const getFacultyResources = async (payload) => {
 export const submitInfrastructure = async (payload) => {
   const instID = "ISD789";
   const path = `/university/submitInfrastructureDetails/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).post(path, payload);
+  const res = await axiosInstance(BASE_URL_ISAR_ANEESH).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getInfrastructure = async (payload) => {
   const instID = "ISD789";
   const path = `university/getInfrastructureDetails/${instID}`;
-  const res = await axiosInstance(BASE_URL_ISAR_SANDIP).get(path, payload);
+  const res = await axiosInstance(BASE_URL_ISAR_ANEESH).get(path, payload);
   return res && res.data ? res.data : null;
 };
 

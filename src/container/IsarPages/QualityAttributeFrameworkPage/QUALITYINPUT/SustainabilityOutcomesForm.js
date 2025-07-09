@@ -325,7 +325,7 @@ function SustainabilityOutcomesForm() {
                       form10Field10Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form10Field10Doc")}
+                          onClick={() => handleAdd("form10Field10Doc","10.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another documents"
                         >

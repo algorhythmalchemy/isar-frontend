@@ -28,9 +28,12 @@ export default function FinancialResourcesForm() {
   const dispatch = useDispatch();
   const { values, setFieldValue } = useFormikContext();
 
-  const handleAdd = (fieldName) => {
+  const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
-    const updatedData = [...currentData, { purpose: "", fileId: "" }];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
     setFieldValue(fieldName, updatedData);
   };
 
@@ -226,7 +229,9 @@ export default function FinancialResourcesForm() {
                       form1Financial12Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form1Financial12Doc")}
+                          onClick={() =>
+                            handleAdd("form1Financial12Doc", "4.1")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -334,7 +339,9 @@ export default function FinancialResourcesForm() {
                       form1Financial14Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form1Financial14Doc")}
+                          onClick={() =>
+                            handleAdd("form1Financial14Doc", "4.1.2")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -461,7 +468,9 @@ export default function FinancialResourcesForm() {
                       form1Financial21Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form1Financial21Doc")}
+                          onClick={() =>
+                            handleAdd("form1Financial21Doc", "4.2.1")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -571,7 +580,9 @@ export default function FinancialResourcesForm() {
                       form1Financial22Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form1Financial22Doc")}
+                          onClick={() =>
+                            handleAdd("form1Financial22Doc", "4.2.2")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

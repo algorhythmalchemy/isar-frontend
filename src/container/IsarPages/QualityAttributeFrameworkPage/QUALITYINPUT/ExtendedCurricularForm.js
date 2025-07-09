@@ -18,8 +18,7 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "./LevelTableField";
 import { getExtendedCurricularEngagements } from "../../ISARUniversity/ISARUniversityAPIServices";
-import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
-
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 function ExtendedCurricularForm() {
   const { values, setFieldValue } = useFormikContext();
@@ -154,9 +153,12 @@ function ExtendedCurricularForm() {
   const [form6Field11, meta11] = useField("form6Field11");
   const [form6Field12, meta12] = useField("form6Field12");
 
-  const handleAdd = (fieldName) => {
+  const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
-    const updatedData = [...currentData, { purpose: "", fileId: "" }];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
     setFieldValue(fieldName, updatedData);
   };
 
@@ -424,7 +426,7 @@ function ExtendedCurricularForm() {
                       form6Field6Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form6Field6Doc")}
+                          onClick={() => handleAdd("form6Field6Doc", "6.4")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
