@@ -599,15 +599,87 @@ export const updateUser = async (payload) => {
 };
 
 // ***************** START ADMIN DASHBOARD ***************** //
-
 export const getDashboardStatistics = async () => {
-  const token = getAuthToken();
-  const path = `/dashboard/statistic`;
-  const res = await axiosInstance(DASHBOARD_BASE_URL, token).get(path);
-  return res && res.data ? res.data : null;
+  try {
+    const token = getAuthToken();
+    const path = `/dashboard/statistic`;
+
+    // The GraphQL query
+    const graphqlQuery = `query {
+      dashboard {
+        success
+        message
+        status
+        timestamp
+        data {
+          cards {
+            title
+            value
+            college
+            university
+          }
+          registrationData {
+            all {
+              labels
+              newRegistration
+              total
+            }
+            today {
+              labels
+              newRegistration
+              total
+            }
+            lastWeek {
+              labels
+              newRegistration
+              total
+            }
+            lastMonth {
+              labels
+              newRegistration
+              total
+            }
+          }
+          recentActivities {
+            id
+            title
+            time
+            type
+            unread
+          }
+          institutionDistribution {
+            name
+            value
+          }
+        }
+      }
+    }`;
+
+    const res = await axiosInstance(DASHBOARD_BASE_URL, token).post(
+      path,
+      graphqlQuery, // Send as raw text
+      {
+        headers: {
+          "Content-Type": "text/plain", // Matches Postman's "Text" selection
+          Authorization: `Bearer ${token}`, // Include auth token
+        },
+      }
+    );
+
+    if (res.data.errors) {
+      console.error("GraphQL Errors:", res.data.errors);
+      return null;
+    }
+
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching dashboard statistics:", error);
+    throw error;
+  }
 };
 
 // ***************** END ADMIN DASHBOARD ***************** //
+
 export const statusClarification = async (clarificationId, status) => {
   const token = getAuthToken();
   const path = `clarification/update-clarification-status?clarificationId=${clarificationId}&status=${status}`;
