@@ -95,10 +95,14 @@ export default function AcademicInformation({
     "campuses[${index}].address": "recognizedRegionalUnits[${index}].address",
 
     // 3.3 UGC Recognition Details
+    section2f: "ugcRecognitionDetails.section2f.recognitionStatus",
     section2fFile: "ugcRecognitionDetails.section2f.recognitionDocument",
     section2fDate: "ugcRecognitionDetails.section2f.dateOfRecognition",
+
+    section12B: "ugcRecognitionDetails.section12b.recognitionStatus",
     section12BFile: "ugcRecognitionDetails.section12b.recognitionDocument",
     section12BDate: "ugcRecognitionDetails.section12b.dateOfRecognition",
+
     section3: "ugcRecognitionDetails.section3.recognitionStatus",
     section3File: "ugcRecognitionDetails.section3.recognitionDocument",
     section3Date: "ugcRecognitionDetails.section3.dateOfRecognition",

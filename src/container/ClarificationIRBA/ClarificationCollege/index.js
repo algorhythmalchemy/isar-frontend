@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -8,7 +8,6 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import dayjs from "dayjs";
-import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import {
   createClarification,
@@ -17,7 +16,7 @@ import {
   getInstituteDetails,
   PreviewFile,
   statusClarification,
-} from "@/lib/axiosApiServices"; // Assuming this is your API service
+} from "@/lib/axiosApiServices";
 import BasicEligibilityCollege from "./BasicEligibilityCollege";
 import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
@@ -97,7 +96,6 @@ const formatDisplayValue = (value, fieldType) => {
   }
   if (fieldType === "date") {
     if (!value) return "N/A";
-    // Handles various date-like strings from your API
     if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true).isValid()) {
       return value;
     }
@@ -105,7 +103,6 @@ const formatDisplayValue = (value, fieldType) => {
     return String(value);
   }
   if (fieldType === "boolean") return value ? "Yes" : "No";
-
   return String(value);
 };
 
@@ -127,7 +124,6 @@ const ClarificationCollege = ({ onEdit, error }) => {
   const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
   const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
-
   const loader = useSelector((state) => state?.ui?.loader);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
@@ -534,7 +530,7 @@ const ClarificationCollege = ({ onEdit, error }) => {
       <DataRow
         label="Male Students"
         value={
-          previewData.generalInformationForClg?.studentEnrollment?.male ?? "N/A" // Use ?? for 0 values
+          previewData.generalInformationForClg?.studentEnrollment?.male ?? "N/A"
         }
       />
       <DataRow
@@ -590,7 +586,7 @@ const ClarificationCollege = ({ onEdit, error }) => {
               >
                 <DataRow
                   label={`Cycle ${item.cycle || index + 1} Grade`}
-                  value={item.grade?.gradeName || "N/A"} // <-- FIX: Access the gradeName property
+                  value={item.grade?.gradeName || "N/A"}
                 />
                 <DataRow label="CGPA" value={item.cgpa || "N/A"} />
                 <DataRow
@@ -638,8 +634,8 @@ const ClarificationCollege = ({ onEdit, error }) => {
             ?.recognizedPrograms?.length > 0 && (
             <Box
               sx={{
-                mt: 2, // Margin-top to create space from the row above
-                mb: 2, // Margin-bottom to create space for the row below
+                mt: 2,
+                mb: 2,
                 p: 2,
                 border: "1px solid #ccc",
                 borderRadius: 2,
@@ -754,7 +750,7 @@ const ClarificationCollege = ({ onEdit, error }) => {
       previewData?.academicInformationForClg?.affiliatingUniversities;
 
     if (!universities || universities.length === 0) {
-      return null; // Don't render anything if the array is missing or empty
+      return null;
     }
 
     return (
@@ -813,7 +809,6 @@ const ClarificationCollege = ({ onEdit, error }) => {
       previewData?.academicInformationForClg?.academicProgramDetails
         ?.programDisciplinesByLevel;
 
-    // Use optional chaining for safer access
     const levelKeys = disciplines ? Object.keys(disciplines) : [];
 
     return (
@@ -844,136 +839,80 @@ const ClarificationCollege = ({ onEdit, error }) => {
               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
                 Programme Entry {index + 1}
               </Typography>
-              <DataRow
-                label="Level"
-                value={prog.level?.levelName || "N/A"} // <-- FIX: Access levelName
-              />
+              <DataRow label="Level" value={prog.level?.levelName || "N/A"} />
               <DataRow
                 label="Number of Programmes"
-                value={prog.numberOfPrograms ?? "N/A"} // Use ?? to allow 0
+                value={prog.numberOfPrograms ?? "N/A"}
               />
-              {disciplines &&
-                disciplines[prog.level.levelId] && ( // <-- FIX: Use levelId for key
-                  <Box sx={{ mt: 2, pl: 2, borderLeft: "3px solid #1976d2" }}>
-                    <Typography
-                      variant="subtitle1"
-                      sx={{ fontWeight: "bold", mb: 1.5 }}
-                    >
-                      Discipline Details:
-                    </Typography>
-                    {disciplines[prog.level.levelId]?.map(
-                      (discipline, discIndex) => (
-                        <Box
-                          key={discIndex}
-                          sx={{
-                            mb: 2,
-                            p: 2,
-                            border: "1px solid #e0e0e0",
-                            borderRadius: 1,
-                            backgroundColor: "#fafafa",
-                          }}
+              {disciplines && disciplines[prog.level.levelId] && (
+                <Box sx={{ mt: 2, pl: 2, borderLeft: "3px solid #1976d2" }}>
+                  <Typography
+                    variant="subtitle1"
+                    sx={{ fontWeight: "bold", mb: 1.5 }}
+                  >
+                    Discipline Details:
+                  </Typography>
+                  {disciplines[prog.level.levelId]?.map(
+                    (discipline, discIndex) => (
+                      <Box
+                        key={discIndex}
+                        sx={{
+                          mb: 2,
+                          p: 2,
+                          border: "1px solid #e0e0e0",
+                          borderRadius: 1,
+                          backgroundColor: "#fafafa",
+                        }}
+                      >
+                        <Typography
+                          variant="body1"
+                          sx={{ fontWeight: "bold", mb: 1 }}
                         >
-                          <Typography
-                            variant="body1"
-                            sx={{ fontWeight: "bold", mb: 1 }}
-                          >
-                            Discipline {discIndex + 1}
-                          </Typography>
-                          <DataRow
-                            label="Degree"
-                            value={discipline.degreeName?.programName || "N/A"} // <-- FIX
-                          />
-                          <DataRow
-                            label="Specialization"
-                            value={discipline.specializationName || "N/A"}
-                          />
-                          <DataRow
-                            label="Department"
-                            value={discipline.departmentName || "N/A"}
-                          />
-                          <DataRow
-                            label="Affiliated University"
-                            value={
-                              discipline.universityAffiliated?.universityName ||
-                              "N/A"
-                            } // <-- FIX
-                          />
-                          <DataRow
-                            label="SRA Recognized"
-                            value={
-                              discipline.sraRecognitionStatus?.sraName || "N/A"
-                            } // <-- FIX: Corrected key from JSON
-                          />
-                          <DataRow
-                            label="Affiliation Status"
-                            value={
-                              discipline.affiliationStatus
-                                ?.affiliationStatusName || "N/A"
-                            } // <-- FIX
-                          />
-                        </Box>
-                      )
-                    )}
-                  </Box>
-                )}
+                          Discipline {discIndex + 1}
+                        </Typography>
+                        <DataRow
+                          label="Degree"
+                          value={discipline.degreeName?.programName || "N/A"}
+                        />
+                        <DataRow
+                          label="Specialization"
+                          value={discipline.specializationName || "N/A"}
+                        />
+                        <DataRow
+                          label="Department"
+                          value={discipline.departmentName || "N/A"}
+                        />
+                        <DataRow
+                          label="Affiliated University"
+                          value={
+                            discipline.universityAffiliated?.universityName ||
+                            "N/A"
+                          }
+                        />
+                        <DataRow
+                          label="SRA Recognized"
+                          value={
+                            discipline.sraRecognitionStatus?.sraName || "N/A"
+                          }
+                        />
+                        <DataRow
+                          label="Affiliation Status"
+                          value={
+                            discipline.affiliationStatus
+                              ?.affiliationStatusName || "N/A"
+                          }
+                        />
+                      </Box>
+                    )
+                  )}
+                </Box>
+              )}
             </Box>
           ))}
         </Box>
       )
     );
   };
-
-  // const renderSraRecognitions = () =>
-  //   previewData &&
-  //   previewData?.academicInformationForClg?.sraCompliance
-  //     ?.isOffersRecognizedPrograms &&
-  //   previewData &&
-  //   previewData?.academicInformationForClg?.sraCompliance?.recognizedPrograms
-  //     ?.length > 0 && (
-  //     <Box
-  //       sx={{
-  //         mt: 3,
-  //         p: 2,
-  //         border: "1px solid #ccc",
-  //         borderRadius: 2,
-  //         bgcolor: "#f9f9f9",
-  //       }}
-  //     >
-  //       <Typography variant="h6" gutterBottom>
-  //         SRA Recognitions
-  //       </Typography>
-  //       {previewData &&
-  //         previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
-  //           (recognition, index) => (
-  //             <Box
-  //               key={index}
-  //               sx={{
-  //                 mb: 2,
-  //                 p: 2,
-  //                 border: "1px solid #ddd",
-  //                 borderRadius: 1,
-  //                 backgroundColor: "white",
-  //               }}
-  //             >
-  //               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-  //                 Recognition {index + 1}
-  //               </Typography>
-  //               <DataRow
-  //                 label="SRA Recognition Body"
-  //                 value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
-  //               />
-  //               <DataRow
-  //                 label="SRA Recognition Document"
-  //                 value={formatDisplayValue(
-  //                   recognition.recognitionDocument?.fileId,
-  //                   "file"
-  //                 )}
-  //               />
-  //             </Box>
-  //           )
-  //         )}
-  //     </Box>
-  //   );
 
   const renderDeclarationPayment = () => (
     <>
@@ -1094,7 +1033,6 @@ const ClarificationCollege = ({ onEdit, error }) => {
             },
           });
           getInitData();
-          // handlePreClarificationAll(clarificationId);
           const viewOnly = isViewOnlyStatus.includes(status);
           dispatch(
             setClarificationData({ clarificationId, viewOnly, status, ...row })
@@ -1289,10 +1227,7 @@ const ClarificationCollege = ({ onEdit, error }) => {
             my: 1,
           }}
         >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
-          >
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Grid container spacing={2}>
               <Grid size="auto">
                 <Typography variant="h6">{stepName}</Typography>
@@ -1317,20 +1252,13 @@ const ClarificationCollege = ({ onEdit, error }) => {
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
           ) : (
             <AccordionDetails>
-              {/* {editIndex === index ? (
-              renderEditComponent(stepName)
-            ) : (
-              <> */}
               {stepRenderers[stepName] ? (
                 stepRenderers[stepName]()
               ) : (
                 <Typography>No content configured for this step.</Typography>
               )}
               {stepName === "General Details" && renderAccreditationHistory()}
-              {/* {stepName === "Academic Details" && renderSraRecognitions()} */}
               {stepName === "Academic Details" && renderProgrammes()}
-              {/* {stepName === "Academic Details" &&
-                renderAffiliatingUniversities()} */}
             </AccordionDetails>
           )}
         </Accordion>
