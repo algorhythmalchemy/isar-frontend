@@ -420,7 +420,7 @@ export const updateRoleGroup = async (payload) => {
   return res?.data ?? null;
 };
 
-// Integrated fetch Roles By RoleGroupId --
+// Integrated fetch Roles By RoleGroupId
 export const getRolesByRoleGroupId = async (rolegGroupId) => {
   const token = getAuthToken();
   const path = `role/group/get-all-roles?groupId=${rolegGroupId}`;
@@ -522,7 +522,6 @@ export const updateOrganisation = async (orgDetails) => {
 export const deleteOrganisation = async (orgId) => {
   try {
     if (!orgId) throw new Error("Organisation ID is required");
-
     const token = getAuthToken();
     const path = `organisation/delete?orgId=${orgId}`;
     const res = await axiosInstance(BASE_URL_UM, token).post(path);
