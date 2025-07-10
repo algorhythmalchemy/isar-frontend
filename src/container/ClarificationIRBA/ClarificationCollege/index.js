@@ -1229,25 +1229,26 @@ const ClarificationCollege = ({ onEdit, error }) => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Grid container spacing={2}>
-              <Grid size="auto">
-                <Typography variant="h6">{stepName}</Typography>
-              </Grid>
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="space-between"
+              width="98%"
+            >
+              <Typography variant="h6">{stepName}</Typography>
               {clarificationVer && (
-                <Grid size="auto">
-                  <Tooltip title={`Clarification Version ${clarificationVer}`}>
-                    <Badge badgeContent={clarificationVer} color="info">
-                      <Chip
-                        label="Clarification"
-                        size="small"
-                        color="warning"
-                        variant="filled"
-                      />
-                    </Badge>
-                  </Tooltip>
-                </Grid>
+                <Tooltip title={`Clarification Version ${clarificationVer}`}>
+                  <Badge badgeContent={clarificationVer} color="info">
+                    <Chip
+                      label="Clarification"
+                      size="small"
+                      color="warning"
+                      variant="filled"
+                    />
+                  </Badge>
+                </Tooltip>
               )}
-            </Grid>
+            </Box>
           </AccordionSummary>
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
