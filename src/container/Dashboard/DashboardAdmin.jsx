@@ -35,10 +35,9 @@ import {
   CheckCircle as CheckCircleIcon,
 } from "@mui/icons-material";
 
-import { useAuth } from "@/context/AuthContext";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
-const AdminDashboard = () => {
+const AdminDashboard = ({ role }) => {
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,15 +45,14 @@ const AdminDashboard = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
-  const { roles, userInfo } = useAuth();
-  const userRole = userInfo?.instRole?.toLowerCase();
-  console.log("AdminDashboard Role", userRole);
+
+  console.log("AdminDashboard Role", role);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const responseData = await getDashboardStatistics(userRole);
+        const responseData = await getDashboardStatistics(role);
         const response = responseData.data.dashboard;
         // console.log(response);
         if (response && response.success) {

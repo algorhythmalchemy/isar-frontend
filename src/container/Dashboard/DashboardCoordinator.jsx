@@ -33,12 +33,12 @@ import {
   Event as EventIcon,
   School as SchoolIcon,
   CheckCircle as CheckCircleIcon,
+  ApprovalRounded,
 } from "@mui/icons-material";
 
-import { useAuth } from "@/context/AuthContext";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
-const CoordinatorDashboard = () => {
+const CoordinatorDashboard = ({ role }) => {
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,15 +46,14 @@ const CoordinatorDashboard = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
-  const { roles, userInfo } = useAuth();
-  const userRole = userInfo?.instRole?.toLowerCase();
-  console.log("CoordinatorDashboard Role", userRole);
+
+  console.log("CoordinatorDashboard Role", role);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const responseData = await getDashboardStatistics(userRole);
+        const responseData = await getDashboardStatistics(role);
         const response = responseData.data.dashboard;
         // console.log(response);
         if (response && response.success) {
@@ -62,14 +61,18 @@ const CoordinatorDashboard = () => {
             cards: response.data.cards.map((card) => ({
               ...card,
               bgColor:
-                card.title === "Total IRBA"
+                card.title === "Total Assigned IRBA"
                   ? theme.palette.warning.main
-                  : theme.palette.success.main,
+                  : card.title === "Total Approved"
+                  ? theme.palette.success.main
+                  : theme.palette.error.main,
               icon:
-                card.title === "Total IRBA" ? (
-                  <SchoolIcon />
-                ) : (
+                card.title === "Total Approved" ? (
                   <CheckCircleIcon />
+                ) : card.title === "Total Pending" ? (
+                  <ApprovalRounded />
+                ) : (
+                  <SchoolIcon />
                 ),
             })),
             registrationData: response.data.registrationData,
@@ -344,12 +347,12 @@ const CoordinatorDashboard = () => {
             <Grid
               item
               xs={12}
-              sm={6}
+              sm={4} // Changed from sm={6} to sm={4} to make 3 equal columns
               key={index}
               sx={{
                 display: "flex",
                 flexDirection: "column",
-                minWidth: isSmallScreen ? "100%" : "48%",
+                minWidth: isSmallScreen ? "100%" : "32%", // Adjusted from 48% to 32%
               }}
             >
               <Card
