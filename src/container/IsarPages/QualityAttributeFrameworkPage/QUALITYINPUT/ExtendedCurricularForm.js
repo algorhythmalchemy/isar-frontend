@@ -136,26 +136,26 @@ function ExtendedCurricularForm() {
     fetchData();
   }, []);
 
-  const [form6Field1, meta1] = useField("form6Field1");
-  const [form6Field2, meta2] = useField("form6Field2");
-  const [form6Field3, meta3] = useField("form6Field3");
-  const [form6Field4, meta4] = useField("form6Field4");
-  const [form6Field5, meta5] = useField("form6Field5");
+  const [form6Field1, errorform6Field1] = useField("form6Field1");
+  const [form6Field2, errorform6Field2] = useField("form6Field2");
+  const [form6Field3, errorform6Field3] = useField("form6Field3");
+  const [form6Field4, errorform6Field4] = useField("form6Field4");
+  const [form6Field5, errorform6Field5] = useField("form6Field5");
 
   // Document arrays
-  const [form6Field6Doc, meta6D] = useField("form6Field6Doc");
+  const [form6Field6Doc, errorform6Field6Doc] = useField("form6Field6Doc");
 
   // Nested object arrays
-  const [form6Field7, meta7] = useField("form6Field7");
-  const [form6Field8, meta8] = useField("form6Field8");
+  const [form6Field7, errorform6Field7] = useField("form6Field7");
+  const [form6Field8, errorform6Field8] = useField("form6Field8");
 
   // Another document array
-  const [form6Field9Doc, meta9D] = useField("form6Field9Doc");
+  const [form6Field9Doc, errorform6Field9Doc] = useField("form6Field9Doc");
 
   // More arrays
-  const [form6Field10, meta10] = useField("form6Field10");
-  const [form6Field11, meta11] = useField("form6Field11");
-  const [form6Field12, meta12] = useField("form6Field12");
+  const [form6Field10, errorform6Field10] = useField("form6Field10");
+  const [form6Field11, errorform6Field11] = useField("form6Field11");
+  const [form6Field12, errorform6Field12] = useField("form6Field12");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -199,7 +199,9 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta1.touched && meta1.error)}
+                  error={Boolean(
+                    errorform6Field1.touched && errorform6Field1.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form6Field1.name}
@@ -211,8 +213,10 @@ function ExtendedCurricularForm() {
                       "Involvement of Industry/Professional bodies in the activities of the clubs",
                     ]}
                   />
-                  {meta1.touched && meta1.error && (
-                    <FormHelperText>{meta1.error}</FormHelperText>
+                  {errorform6Field1.touched && errorform6Field1.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field1.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -241,7 +245,9 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field2.touched && errorform6Field2.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form6Field2.name}
@@ -253,8 +259,10 @@ function ExtendedCurricularForm() {
                       "Involvement of Cultural/Professional organizations in the activities of the clubs",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field2.touched && errorform6Field2.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field2.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -284,7 +292,9 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field3.touched && errorform6Field3.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form6Field3.name}
@@ -297,8 +307,10 @@ function ExtendedCurricularForm() {
                       "Availability of trained counsellors",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field3.touched && errorform6Field3.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field3.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -332,15 +344,19 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field4.touched && errorform6Field4.error
+                  )}
                 >
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
                     label=""
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field4.touched && errorform6Field4.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field4.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -352,15 +368,19 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field5.touched && errorform6Field5.error
+                  )}
                 >
                   <InputTextField
                     name={form6Field5.name}
                     value={form6Field5.value}
                     label=""
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field5.touched && errorform6Field5.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field5.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -467,14 +487,18 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta7.touched && meta7.error)}
+                  error={Boolean(
+                    errorform6Field7.touched && errorform6Field7.error
+                  )}
                 >
                   <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
                   />
-                  {meta7.touched && meta7.error && (
-                    <FormHelperText>{meta7.error}</FormHelperText>
+                  {errorform6Field7.touched && errorform6Field7.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field7.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -599,7 +623,9 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field10.touched && errorform6Field10.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form6Field10.name}
@@ -621,8 +647,10 @@ function ExtendedCurricularForm() {
                       "Any other, please specify",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field10.touched && errorform6Field10.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field10.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -633,7 +661,9 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field11.touched && errorform6Field11.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form6Field11.name}
@@ -645,8 +675,10 @@ function ExtendedCurricularForm() {
                       "Educating rural students",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field11.touched && errorform6Field11.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field11.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -657,15 +689,19 @@ function ExtendedCurricularForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform6Field12.touched && errorform6Field12.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form6Field12.name}
                     value={form6Field12.value}
                     options={["Adoption of villages (such as UBA"]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorform6Field12.touched && errorform6Field12.error && (
+                    <FormHelperText>
+                      <Typography>{errorform6Field12.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>

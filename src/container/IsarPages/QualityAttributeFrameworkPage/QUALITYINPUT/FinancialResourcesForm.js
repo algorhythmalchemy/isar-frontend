@@ -65,7 +65,7 @@ export default function FinancialResourcesForm() {
   const [form1Financial21Doc, metaF2D] = useField("form1Financial21Doc");
   const [form1Financial22Doc, metaF22D] = useField("form1Financial22Doc");
 
-  const [form1Financial3, metaF3] = useField("form1Financial3");
+  const [form1Financial3, erorform1Financial3] = useField("form1Financial3");
 
   const fetchData = async () => {
     try {
@@ -622,7 +622,9 @@ export default function FinancialResourcesForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(metaF3.touched && metaF3.error)}
+                  error={Boolean(
+                    erorform1Financial3.touched && erorform1Financial3.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form1Financial3.name}
@@ -633,8 +635,10 @@ export default function FinancialResourcesForm() {
                       "External/statutory audit",
                     ]}
                   />
-                  {metaF3.touched && metaF3.error && (
-                    <FormHelperText>{metaF3.error}</FormHelperText>
+                  {erorform1Financial3.touched && erorform1Financial3.error && (
+                    <FormHelperText>
+                      <Typography>{erorform1Financial3.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>

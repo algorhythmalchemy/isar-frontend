@@ -113,7 +113,7 @@ export default function LearningSectionForm() {
   }, []);
 
   // useField hooks
-  const [form5Strategy, meta1] = useField("form5Strategy");
+  const [form5Strategy, eerorform5Strategy] = useField("form5Strategy");
   const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
     "OtherStrategyDetails"
   );
@@ -135,26 +135,32 @@ export default function LearningSectionForm() {
   const [form5otherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
     useField("form5otherComponentDetailsOptions");
 
-  const [form5effectiveUses, meta2] = useField("form5effectiveUses");
-  const [form5IndustryAcademiaLinkage, meta3] = useField(
-    "form5IndustryAcademiaLinkage"
-  );
-  const [form5AssessmentComponents, meta4] = useField(
+  const [form5effectiveUses, errorform5effectiveUses] =
+    useField("form5effectiveUses");
+  const [form5IndustryAcademiaLinkage, errorform5IndustryAcademiaLinkage] =
+    useField("form5IndustryAcademiaLinkage");
+  const [form5AssessmentComponents, errorform5AssessmentComponents] = useField(
     "form5AssessmentComponents"
   );
-  const [form5LearningDiversitySupport, meta5] = useField(
-    "form5LearningDiversitySupport"
+  const [form5LearningDiversitySupport, errorform5LearningDiversitySupport] =
+    useField("form5LearningDiversitySupport");
+  const [
+    form5AcademicGrievanceRedressal,
+    errorform5AcademicGrievanceRedressal,
+  ] = useField("form5AcademicGrievanceRedressal");
+  const [form2Learning7, errorForm2Learning7] = useField("form2Learning7");
+  const [form5TeachingDays, errorform5TeachingDays] =
+    useField("form5TeachingDays");
+  const [form2Learning72, errorform2Learning72] = useField("form2Learning72");
+  const [form5ExamToResultDays, errorform5ExamToResultDays] = useField(
+    "form5ExamToResultDays"
   );
-  const [form5AcademicGrievanceRedressal, meta6] = useField(
-    "form5AcademicGrievanceRedressal"
+  const [form2Learning74, errorform2Learning74] = useField("form2Learning74");
+  const [form5ResultToDegreeDays, errorform5ResultToDegreeDays] = useField(
+    "form5ResultToDegreeDays"
   );
-  const [form2Learning7, meta7] = useField("form2Learning7");
-  const [form5TeachingDays, meta71] = useField("form5TeachingDays");
-  const [form2Learning72, meta72] = useField("form2Learning72");
-  const [form5ExamToResultDays, meta73] = useField("form5ExamToResultDays");
-  const [form2Learning74, meta74] = useField("form2Learning74");
-  const [form5ResultToDegreeDays, meta75] = useField("form5ResultToDegreeDays");
-  const [form5Learning7Doc, meta7Doc] = useField("form5Learning7Doc");
+  const [form5Learning7Doc, errorform5Learning7Doc] =
+    useField("form5Learning7Doc");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -195,7 +201,9 @@ export default function LearningSectionForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta1.touched && meta1.error)}
+                  error={Boolean(
+                    eerorform5Strategy.touched && eerorform5Strategy.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form5Strategy.name}
@@ -210,8 +218,10 @@ export default function LearningSectionForm() {
                       "Any other, please specify",
                     ]}
                   />
-                  {meta1.touched && meta1.error && (
-                    <FormHelperText>{meta1.error}</FormHelperText>
+                  {eerorform5Strategy.touched && eerorform5Strategy.error && (
+                    <FormHelperText>
+                      <Typography>{eerorform5Strategy.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -252,7 +262,10 @@ export default function LearningSectionForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorform5effectiveUses.touched &&
+                      errorform5effectiveUses.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form5effectiveUses.name}
@@ -265,9 +278,15 @@ export default function LearningSectionForm() {
                       "Blended learning support",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
+                  {errorform5effectiveUses.touched &&
+                    errorform5effectiveUses.error && (
+                      <FormHelperText>
+                        <Typography>
+                          {" "}
+                          {errorform5effectiveUses.error}
+                        </Typography>
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -296,7 +315,10 @@ export default function LearningSectionForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta3.touched && meta3.error)}
+                  error={Boolean(
+                    errorform5IndustryAcademiaLinkage.touched &&
+                      errorform5IndustryAcademiaLinkage.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form5IndustryAcademiaLinkage.name}
@@ -307,9 +329,15 @@ export default function LearningSectionForm() {
                       "Field/Industry visit",
                     ]}
                   />
-                  {meta3.touched && meta3.error && (
-                    <FormHelperText>{meta3.error}</FormHelperText>
-                  )}
+                  {errorform5IndustryAcademiaLinkage.touched &&
+                    errorform5IndustryAcademiaLinkage.error && (
+                      <FormHelperText>
+                        <Typography>
+                          {" "}
+                          {errorform5IndustryAcademiaLinkage.error}
+                        </Typography>
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -335,7 +363,10 @@ export default function LearningSectionForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta4.touched && meta4.error)}
+                  error={Boolean(
+                    errorform5AssessmentComponents.touched &&
+                      errorform5AssessmentComponents.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form5AssessmentComponents.name}
@@ -350,9 +381,14 @@ export default function LearningSectionForm() {
                       "Any other, please specify",
                     ]}
                   />
-                  {meta4.touched && meta4.error && (
-                    <FormHelperText>{meta4.error}</FormHelperText>
-                  )}
+                  {errorform5AssessmentComponents.touched &&
+                    errorform5AssessmentComponents.error && (
+                      <FormHelperText>
+                        <Typography>
+                          {errorform5AssessmentComponents.error}
+                        </Typography>
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -380,7 +416,10 @@ export default function LearningSectionForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta5.touched && meta5.error)}
+                  error={Boolean(
+                    errorform5LearningDiversitySupport.touched &&
+                      errorform5LearningDiversitySupport.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form5LearningDiversitySupport.name}
@@ -394,9 +433,14 @@ export default function LearningSectionForm() {
                       "Providing textbooks in Bharatiya Bhashas",
                     ]}
                   />
-                  {meta5.touched && meta5.error && (
-                    <FormHelperText>{meta5.error}</FormHelperText>
-                  )}
+                  {errorform5LearningDiversitySupport.touched &&
+                    errorform5LearningDiversitySupport.error && (
+                      <FormHelperText>
+                        <Typography>
+                          {errorform5LearningDiversitySupport.error}
+                        </Typography>
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -424,7 +468,10 @@ export default function LearningSectionForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta6.touched && meta6.error)}
+                  error={Boolean(
+                    errorform5AcademicGrievanceRedressal.touched &&
+                      errorform5AcademicGrievanceRedressal.error
+                  )}
                 >
                   <MultiSelectCheckboxField
                     name={form5AcademicGrievanceRedressal.name}
@@ -436,9 +483,14 @@ export default function LearningSectionForm() {
                       "Condonation of Shortage of attendance",
                     ]}
                   />
-                  {meta6.touched && meta6.error && (
-                    <FormHelperText>{meta6.error}</FormHelperText>
-                  )}
+                  {errorform5AcademicGrievanceRedressal.touched &&
+                    errorform5AcademicGrievanceRedressal.error && (
+                      <FormHelperText>
+                        <Typography>
+                          {errorform5AcademicGrievanceRedressal.error}
+                        </Typography>
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -466,13 +518,20 @@ export default function LearningSectionForm() {
                   5.7.1 Average number of teaching days during the last three
                   years
                 </Typography>
-                <FormControl error={Boolean(meta7.touched && meta7.error)}>
+                <FormControl
+                  error={Boolean(
+                    errorForm2Learning7.touched && errorForm2Learning7.error
+                  )}
+                >
                   <AutoFieldText
                     name={form2Learning7.name}
                     value={form2Learning7.value}
                   />
-                  {meta7.touched && meta7.error && (
-                    <FormHelperText>{meta7.error}</FormHelperText>
+                  {errorForm2Learning7.touched && errorForm2Learning7.error && (
+                    <FormHelperText>
+                      {" "}
+                      <Typography>{errorForm2Learning7.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -497,14 +556,21 @@ export default function LearningSectionForm() {
                   semester-end/ year-end examination till the last date of
                   declaration of results during the last three years
                 </Typography>
-                <FormControl error={Boolean(meta72.touched && meta72.error)}>
+                <FormControl
+                  error={Boolean(
+                    errorform2Learning72.touched && errorform2Learning72.error
+                  )}
+                >
                   <AutoFieldText
                     name={form2Learning72.name}
                     value={form2Learning72.value}
                   />
-                  {meta72.touched && meta72.error && (
-                    <FormHelperText>{meta72.error}</FormHelperText>
-                  )}
+                  {errorform2Learning72.touched &&
+                    errorform2Learning72.error && (
+                      <FormHelperText>
+                        {errorform2Learning72.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
 
@@ -529,14 +595,21 @@ export default function LearningSectionForm() {
                   to handing over the degree certificate to the student during
                   the last three years
                 </Typography>
-                <FormControl error={Boolean(meta74.touched && meta74.error)}>
+                <FormControl
+                  error={Boolean(
+                    errorform2Learning74.touched && errorform2Learning74.error
+                  )}
+                >
                   <AutoFieldText
                     name={form2Learning74.name}
                     value={form2Learning74.value}
                   />
-                  {meta74.touched && meta74.error && (
-                    <FormHelperText>{meta74.error}</FormHelperText>
-                  )}
+                  {errorform2Learning74.touched &&
+                    errorform2Learning74.error && (
+                      <FormHelperText>
+                        {errorform2Learning74.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
 

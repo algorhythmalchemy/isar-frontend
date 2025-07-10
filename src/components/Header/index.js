@@ -138,6 +138,16 @@ const Header = () => {
     <Box sx={{ width: drawerWidth }} role="presentation">
       <Toolbar />
       <Sidebar items={sidebarItemsData} />
+      <Box sx={{ p: 2, borderTop: "1px solid #e0e0e0" }}>
+        <Button
+          variant="contained"
+          color="error"
+          fullWidth
+          onClick={handleLogout}
+        >
+          Logout
+        </Button>
+      </Box>
     </Box>
   );
 
