@@ -23,7 +23,7 @@ const StatusCard = ({ title, status, date, progress }) => {
   const isPending = status === "Pending";
 
   return (
-    <Grid item xs={12} sm={6} md={4}>
+    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
       <Paper
         variant="outlined"
         sx={{
@@ -103,7 +103,6 @@ const StatusCard = ({ title, status, date, progress }) => {
 
 // --- Main Dashboard Component ---
 const DashboardView = () => {
-  // Try changing this to just one object to see that the layout no longer breaks!
   const cardData = [
     { title: "Registration", status: "Submitted", date: "09 June 2025" },
     { title: "Manage ISAR", status: "Pending", progress: 50 },
@@ -134,27 +133,23 @@ const DashboardView = () => {
         Dashboard
       </Typography>
 
-      <Grid container spacing={3} justifyContent={"space-around"}>
-        {/* Left Side: Accreditation Status Grid */}
-        <Grid item xs={12} lg={6} sx={{ p: 2 }}>
-          {/* THIS IS THE CORRECTED PART */}
+      <Grid container spacing={3}>
+        <Grid size={{ xs: 12, md: 8 }}>
           <Box
             display="flex"
-            alignItems="center" // Align items vertically
+            alignItems="center"
+            flexWrap="wrap"
             mb={2}
-            gap={2} // Add a gap for safety on small screens
+            gap={2}
           >
             <Typography
               variant="h6"
               fontWeight={500}
-              sx={{ whiteSpace: "nowrap" }}
+              // sx={{ whiteSpace: "nowrap" }}
             >
               Accreditation Status: Current Application Status
             </Typography>
-
-            {/* This spacer box grows to push the buttons to the right */}
             <Box sx={{ flexGrow: 1 }} />
-
             <Box sx={{ display: "flex" }}>
               <IconButton
                 size="small"
@@ -195,7 +190,7 @@ const DashboardView = () => {
         </Grid>
 
         {/* Right Side: Details Panels */}
-        <Grid item xs={12} lg={6}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Box display="flex" flexDirection="column" gap={3}>
             {/* Institution Details Card */}
             <Card

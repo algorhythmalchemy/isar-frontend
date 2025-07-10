@@ -218,14 +218,14 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           setGeneralDetailsData(res?.data?.generalInformation);
           const newData =
             res?.data?.academicInformation?.academicProgramDetails || null;
-
+          const filterNewData = [];
           if (
             newData &&
             newData.totalProgramsByLevel &&
             newData.programDisciplinesByLevel
           ) {
             const data = { ...newData };
-            const filterNewData = [];
+
             data.totalProgramsByLevel.forEach((element) => {
               const levelId = element?.level?.levelId;
               if (levelId) {
@@ -235,11 +235,11 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                 });
               }
             });
-            setAcadamicDetailsData({
-              ...res?.data?.academicInformation,
-              ...filterNewData,
-            });
           }
+          setAcadamicDetailsData({
+            ...res?.data?.academicInformation,
+            ...filterNewData,
+          });
         }
       })
       .catch((err) => {
