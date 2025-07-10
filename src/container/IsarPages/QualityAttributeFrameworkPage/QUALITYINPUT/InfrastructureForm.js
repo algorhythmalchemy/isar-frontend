@@ -25,8 +25,12 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import { getInfrastructure } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 export default function InfrastructureForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const dispatch = useDispatch();
 
   const { values, setFieldValue } = useFormikContext();
@@ -83,7 +87,7 @@ export default function InfrastructureForm() {
 
   const fethDetailsOfData = async () => {
     try {
-      const res = await getInfrastructure();
+      const res = await getInfrastructure(InstId);
 
       const essentials = res?.physicalInfrastructure?.facilities
         .filter((item) => item.facilityType === "ESSENTIAL")
@@ -182,9 +186,9 @@ export default function InfrastructureForm() {
     }
   };
 
-  // useEffect(() => {
-  //   fethDetailsOfData();
-  // }, []);
+  useEffect(() => {
+    fethDetailsOfData();
+  }, []);
 
   return (
     <Grid container direction="column" spacing={3}>

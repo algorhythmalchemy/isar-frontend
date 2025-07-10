@@ -18,13 +18,17 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getResearchInnovationOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 function ResearchInnovationOutcomesForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
 
   const fetchData = async () => {
     try {
-      const res = await getResearchInnovationOutcomes();
+      const res = await getResearchInnovationOutcomes(InstId);
       setFieldValue("form2External12", [
         res?.externalResearchGrants?.projectsCount,
       ]);

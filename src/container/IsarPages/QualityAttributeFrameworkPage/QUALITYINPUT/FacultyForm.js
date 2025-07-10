@@ -23,8 +23,12 @@ import { useDispatch } from "react-redux";
 import { FastField } from "formik";
 import { getFacultyResources } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 export default function FacultyForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { setFieldValue, values } = useFormikContext();
 
   const [form2faculty1, meta1] = useField("form2faculty1");
@@ -46,7 +50,7 @@ export default function FacultyForm() {
 
   const fetchFacultyResources = async () => {
     try {
-      const data = await getFacultyResources();
+      const data = await getFacultyResources(InstId);
       if (data) {
         // Faculty-Student Ratio
         setFieldValue("form2faculty1", data?.facultyStudentRatio || "");

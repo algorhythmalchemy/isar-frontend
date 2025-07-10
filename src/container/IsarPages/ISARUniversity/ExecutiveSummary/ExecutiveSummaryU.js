@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import * as Yup from "yup";
 import { useFormik } from "formik";
@@ -12,6 +11,7 @@ import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useAuth } from "@/context/AuthContext";
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
@@ -27,12 +27,12 @@ const countWords = (str) => {
 };
 
 const ExecutiveSummaryU = () => {
-  // const [submittedData, setSubmittedData] = useState(null);
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
-
   const maxWords = 250;
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
     initialValues: {
@@ -91,13 +91,12 @@ const ExecutiveSummaryU = () => {
           values.strengthWeaknessOpportunitiesChallenges,
         futureStrategicInititives: values.futureStrategicInititives,
       };
-      // setSubmittedData(payload);
       handleSubmit(payload);
     },
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload)
+    submitExecutiveSummary(payload, InstId)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -130,7 +129,7 @@ const ExecutiveSummaryU = () => {
   }, []);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary()
+    getExecutiveSummary(InstId)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -285,25 +284,6 @@ const ExecutiveSummaryU = () => {
           </Button>
         </Box>
       </form>
-
-      {/* 🔽 JSON Preview Output */}
-      {/* {submittedData && (
-        <Box mt={4}>
-          <Typography variant="h6">Submitted JSON:</Typography>
-          <pre
-            style={{
-              background: "#1e1e1e",
-              color: "#f1f1f1",
-              padding: "16px",
-              borderRadius: "8px",
-              overflow: "auto",
-              maxHeight: "400px",
-            }}
-          >
-            {JSON.stringify(submittedData, null, 2)}
-          </pre>
-        </Box>
-      )} */}
     </Box>
   );
 };

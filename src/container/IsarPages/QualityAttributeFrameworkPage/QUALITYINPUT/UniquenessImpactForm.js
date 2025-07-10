@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  Typography,
-  TextField,
-  Grid,
-  FormControl,
-  FormHelperText,
-} from "@mui/material";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
+import Grid from "@mui/material/Grid";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { useField, useFormikContext } from "formik";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import { getUniquenessImpact } from "../../ISARUniversity/ISARUniversityAPIServices";
+import { useAuth } from "@/context/AuthContext";
 
 const UniquenessImpactForm = () => {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const [currentPageInstitutional, setCurrentPageInstitutional] = useState(1); // 1 = A, 2 = B, 3 = C
   const [currentPageSituatedness, setCurrentPageSituatedness] = useState(1); // 1 = A, 2 = B, 3 = C
 
@@ -95,7 +97,7 @@ const UniquenessImpactForm = () => {
   }, []);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact()
+    getUniquenessImpact(InstId)
       .then((res) => {
         if (res) {
           setFieldValue("form11AttributeType", res?.reportAttributeType);

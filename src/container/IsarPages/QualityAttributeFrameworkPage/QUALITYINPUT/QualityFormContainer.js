@@ -26,6 +26,7 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "../../ISARUniversity/ISARUniversityAPIServices";
+import { useAuth } from "@/context/AuthContext";
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
 const FacultyForm = lazy(() => import("./FacultyForm"));
 const InfrastructureForm = lazy(() => import("./InfrastructureForm"));
@@ -50,11 +51,14 @@ const stepSchemas = [
 ];
 
 export default function QualityFormContainer() {
-  const [submittedData, setSubmittedData] = useState(null);
+  // const [submittedData, setSubmittedData] = useState(null);
   const dispatch = useDispatch();
   const { currentStep, valuesA, valuesB } = useSelector(
     (s) => s.isarqualityform
   );
+
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   // Group sections under headings
   const sectionGroups = [
@@ -152,7 +156,7 @@ export default function QualityFormContainer() {
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const data = submitCurriculum(payload);
+      const data = await submitCurriculum(payload, InstId);
       console.log("Curriculum Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -161,7 +165,7 @@ export default function QualityFormContainer() {
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const data = submitFacultyResources(payload);
+      const data = await submitFacultyResources(payload, InstId);
       console.log("Faculty Resources Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -170,7 +174,7 @@ export default function QualityFormContainer() {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const data = submitInfrastructure(payload);
+      const data = await submitInfrastructure(payload, InstId);
       console.log("Infrastructure Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -179,7 +183,7 @@ export default function QualityFormContainer() {
 
   const submitFinancialResourcesManagementForm4 = async (payload) => {
     try {
-      const data = submitFinancialResourcesManagement(payload);
+      const data = await submitFinancialResourcesManagement(payload, InstId);
       console.log("Financial Resources Management Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -187,7 +191,7 @@ export default function QualityFormContainer() {
   };
   const submitSubmitLearningTeachingForm5 = async (payload) => {
     try {
-      const data = submitLearningTeaching(payload);
+      const data = await submitLearningTeaching(payload, InstId);
       console.log("Learning Teaching Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -196,7 +200,7 @@ export default function QualityFormContainer() {
 
   const submitExtendedCurricularEngagementsForm6 = async (payload) => {
     try {
-      const data = submitExtendedCurricularEngagements(payload);
+      const data = await submitExtendedCurricularEngagements(payload, InstId);
       console.log("Extended Curricular Engagements Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -205,7 +209,7 @@ export default function QualityFormContainer() {
 
   const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
-      const data = submitGovernanceAdministration(payload);
+      const data = await submitGovernanceAdministration(payload, InstId);
       console.log("Governance Administration Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -214,7 +218,7 @@ export default function QualityFormContainer() {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const data = submitStudentOutcomes(payload);
+      const data = await submitStudentOutcomes(payload, InstId);
       console.log("Student Outcomes Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -223,7 +227,7 @@ export default function QualityFormContainer() {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const data = submitResearchInnovationOutcomes(payload);
+      const data = await submitResearchInnovationOutcomes(payload, InstId);
       console.log("Research Innovation Outcomes Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -232,7 +236,7 @@ export default function QualityFormContainer() {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const data = submitSustainabilityOutcomes(payload);
+      const data = await submitSustainabilityOutcomes(payload, InstId);
       console.log("Sustainability Outcomes Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -241,7 +245,7 @@ export default function QualityFormContainer() {
 
   const submitUniquenessImpactForm11 = async (payload) => {
     try {
-      const data = submitUniquenessImpact(payload);
+      const data = await submitUniquenessImpact(payload, InstId);
       console.log("Uniqueness Impact Response ---> ", data);
     } catch (error) {
       console.error(error);
@@ -1088,7 +1092,7 @@ export default function QualityFormContainer() {
           ))}
 
           {/* 🔽 JSON Preview Output */}
-          {submittedData && (
+          {/* {submittedData && (
             <Box mt={4}>
               <Typography variant="h6">Submitted JSON:</Typography>
               <pre
@@ -1104,7 +1108,7 @@ export default function QualityFormContainer() {
                 {JSON.stringify(submittedData, null, 2)}
               </pre>
             </Box>
-          )}
+          )} */}
         </Form>
       )}
     </Formik>

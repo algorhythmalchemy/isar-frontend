@@ -21,7 +21,7 @@ import { getAuthToken } from "@/utils/authTokenManager";
 const token = getAuthToken();
 console.log("token fron api services", token);
 
-const axiosInstance = (
+export const axiosInstance = (
   baseURL,
   token,
   contentType = "application/json;charset=utf-8"

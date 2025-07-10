@@ -19,13 +19,17 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "./LevelTableField";
 import { getExtendedCurricularEngagements } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 function ExtendedCurricularForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
 
   const fetchData = async () => {
     try {
-      const res = await getExtendedCurricularEngagements();
+      const res = await getExtendedCurricularEngagements(InstId);
       console.log(res);
 
       setFieldValue(

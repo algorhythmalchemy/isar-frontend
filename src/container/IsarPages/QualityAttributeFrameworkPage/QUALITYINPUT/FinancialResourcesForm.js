@@ -23,8 +23,12 @@ import { useDispatch } from "react-redux";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getFinancialResourcesManagement } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 export default function FinancialResourcesForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const dispatch = useDispatch();
   const { values, setFieldValue } = useFormikContext();
 
@@ -65,7 +69,7 @@ export default function FinancialResourcesForm() {
 
   const fetchData = async () => {
     try {
-      const res = await getFinancialResourcesManagement();
+      const res = await getFinancialResourcesManagement(InstId);
       setFieldValue("form1Financial12", [
         res?.capitalData?.capitalIncome?.data,
       ]);

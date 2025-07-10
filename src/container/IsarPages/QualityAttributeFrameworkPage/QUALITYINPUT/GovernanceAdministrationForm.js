@@ -16,8 +16,12 @@ import { useField, useFormikContext } from "formik";
 import React, { useEffect } from "react";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import { getGovernanceAdministration } from "../../ISARUniversity/ISARUniversityAPIServices";
+import { useAuth } from "@/context/AuthContext";
 
 function GovernanceAdministrationForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const collaborationOptions = [
     { collaborationId: "collab_student_exchange", label: "Student exchange" },
     { collaborationId: "collab_faculty_exchange", label: "Faculty exchange" },
@@ -36,7 +40,7 @@ function GovernanceAdministrationForm() {
 
   const fetchData = async () => {
     try {
-      const res = await getGovernanceAdministration();
+      const res = await getGovernanceAdministration(InstId);
 
       setFieldValue(
         "form7Field1",
