@@ -133,6 +133,7 @@ const initialState = {
     form5Learning7Doc: [
       { purpose: "", fileId: "", questionId: "5.7", previewUrl: "" },
     ],
+    form5effectiveUses: [],
 
     // Form 6 - Extended Curricular Engagements
     form6Field1: [],
@@ -240,8 +241,8 @@ const initialState = {
     ],
     form2External6: "",
     form2External61: [
-      { year1: "", year2: "", year2: "" },
-      { year1: "", year2: "", year2: "" },
+      { year1: "", year2: "", year3: "" },
+      { year1: "", year2: "", year3: "" },
     ],
     form2External63: "",
     form2External64: [{ year1: "", year2: "", year2: "" }],

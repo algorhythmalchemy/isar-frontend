@@ -31,22 +31,23 @@ export default function FacultyForm() {
 
   const { setFieldValue, values } = useFormikContext();
 
-  const [form2faculty1, meta1] = useField("form2faculty1");
-  const [form2faculty2, meta2] = useField("form2faculty2");
-  const [form2faculty3, meta2a] = useField("form2faculty3");
-
-  const [form2faculty4Doc, meta2b] = useField("form2faculty4Doc");
-  const [form2faculty5, meta2c] = useField("form2faculty5");
-
-  const [form2faculty6, meta2Doc] = useField("form2faculty6");
-  const [form2faculty7Doc, meta3] = useField("form2faculty7Doc");
-  const [form2faculty8, meta3a] = useField("form2faculty8");
-  const [form2faculty9, meta3b] = useField("form2faculty9");
-  const [form2faculty10Doc, meta3c] = useField("form2faculty10Doc");
-  const [form2faculty11, meta34] = useField("form2faculty11");
-
-  const [form2faculty12, meta5] = useField("form2faculty12");
-  const [form2faculty13Doc, meta13] = useField("form2faculty13Doc");
+  const [form2faculty1, errorForm2faculty1] = useField("form2faculty1");
+  const [form2faculty2, errorForm2faculty2] = useField("form2faculty2");
+  const [form2faculty3, errorForm2faculty3] = useField("form2faculty3");
+  const [form2faculty4Doc, errorForm2faculty4Doc] =
+    useField("form2faculty4Doc");
+  const [form2faculty5, errorForm2faculty5] = useField("form2faculty5");
+  const [form2faculty6, errorForm2faculty6] = useField("form2faculty6");
+  const [form2faculty7Doc, errorForm2faculty7Doc] =
+    useField("form2faculty7Doc");
+  const [form2faculty8, errorForm2faculty8] = useField("form2faculty8");
+  const [form2faculty9, errorForm2faculty9] = useField("form2faculty9");
+  const [form2faculty10Doc, errorForm2faculty10Doc] =
+    useField("form2faculty10Doc");
+  const [form2faculty11, errorForm2faculty11] = useField("form2faculty11");
+  const [form2faculty12, errorForm2faculty12] = useField("form2faculty12");
+  const [form2faculty13Doc, errorForm2faculty13Doc] =
+    useField("form2faculty13Doc");
 
   const fetchFacultyResources = async () => {
     try {
@@ -124,9 +125,9 @@ export default function FacultyForm() {
     }
   };
 
-  useEffect(() => {
-    fetchFacultyResources();
-  }, []);
+  // useEffect(() => {
+  //   fetchFacultyResources();
+  // }, []);
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -165,15 +166,19 @@ export default function FacultyForm() {
 
             <FormControl
               component="fieldset"
-              error={Boolean(meta1.touched && meta1.error)}
+              error={Boolean(
+                errorForm2faculty1.touched && errorForm2faculty1.error
+              )}
             >
               <AutoFieldText
                 name={form2faculty1.name}
                 value={form2faculty1.value}
                 label={""}
               />
-              {meta1.touched && meta1.error && (
-                <FormHelperText>{meta1.error}</FormHelperText>
+              {errorForm2faculty1.touched && errorForm2faculty1.error && (
+                <FormHelperText>
+                  <Typography>{errorForm2faculty1.error}</Typography>
+                </FormHelperText>
               )}
             </FormControl>
           </CardContent>
@@ -220,14 +225,18 @@ export default function FacultyForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
+                  error={Boolean(
+                    errorForm2faculty2.touched && errorForm2faculty2.error
+                  )}
                 >
                   <AutoFieldText
                     name={form2faculty2.name}
                     value={form2faculty2.value}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
+                  {errorForm2faculty2.touched && errorForm2faculty2.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty2.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -239,14 +248,18 @@ export default function FacultyForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2a.touched && meta2a.error)}
+                  error={Boolean(
+                    errorForm2faculty3.touched && errorForm2faculty3.error
+                  )}
                 >
                   <InputTextField
                     name={form2faculty3.name}
                     value={form2faculty3.value}
                   />
-                  {meta2a.touched && meta2a.error && (
-                    <FormHelperText>{meta2a.error}</FormHelperText>
+                  {errorForm2faculty3.touched && errorForm2faculty3.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty3.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -336,14 +349,18 @@ export default function FacultyForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2b.touched && meta2b.error)}
+                  error={Boolean(
+                    errorForm2faculty5.touched && errorForm2faculty5.error
+                  )}
                 >
                   <AutoFieldText
                     name={form2faculty5.name}
                     value={form2faculty5.value}
                   />
-                  {meta2b.touched && meta2b.error && (
-                    <FormHelperText>{meta2b.error}</FormHelperText>
+                  {errorForm2faculty5.touched && errorForm2faculty5.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty5.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -355,14 +372,18 @@ export default function FacultyForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta2c.touched && meta2c.error)}
+                  error={Boolean(
+                    errorForm2faculty6.touched && errorForm2faculty6.error
+                  )}
                 >
                   <InputTextField
                     name={form2faculty6.name}
                     value={form2faculty6.value}
                   />
-                  {meta2c.touched && meta2c.error && (
-                    <FormHelperText>{meta2c.error}</FormHelperText>
+                  {errorForm2faculty6.touched && errorForm2faculty6.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty6.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -483,14 +504,18 @@ export default function FacultyForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta3.touched && meta3.error)}
+                  error={Boolean(
+                    errorForm2faculty8.touched && errorForm2faculty8.error
+                  )}
                 >
                   <AutoFieldText
                     name={form2faculty8.name}
                     value={form2faculty8.value}
                   />
-                  {meta3.touched && meta3.error && (
-                    <FormHelperText>{meta3.error}</FormHelperText>
+                  {errorForm2faculty8.touched && errorForm2faculty8.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty8.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -504,14 +529,18 @@ export default function FacultyForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta3a.touched && meta3a.error)}
+                  error={Boolean(
+                    errorForm2faculty9.touched && errorForm2faculty9.error
+                  )}
                 >
                   <InputTextField
                     name={form2faculty9.name}
                     value={form2faculty9.value}
                   />
-                  {meta3a.touched && meta3a.error && (
-                    <FormHelperText>{meta3a.error}</FormHelperText>
+                  {errorForm2faculty9.touched && errorForm2faculty9.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty9.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -602,14 +631,18 @@ export default function FacultyForm() {
 
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta3b.touched && meta3b.error)}
+                  error={Boolean(
+                    errorForm2faculty11.touched && errorForm2faculty11.error
+                  )}
                 >
                   <AutoFieldText
                     name={form2faculty11.name}
                     value={form2faculty11.value}
                   />
-                  {meta3b.touched && meta3b.error && (
-                    <FormHelperText>{meta3b.error}</FormHelperText>
+                  {errorForm2faculty11.touched && errorForm2faculty11.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty11.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>
@@ -621,14 +654,18 @@ export default function FacultyForm() {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta3c.touched && meta3c.error)}
+                  error={Boolean(
+                    errorForm2faculty12.touched && errorForm2faculty12.error
+                  )}
                 >
                   <InputTextField
                     name={form2faculty12.name}
                     value={form2faculty12.value}
                   />
-                  {meta3c.touched && meta3c.error && (
-                    <FormHelperText>{meta3c.error}</FormHelperText>
+                  {errorForm2faculty12.touched && errorForm2faculty12.error && (
+                    <FormHelperText>
+                      <Typography>{errorForm2faculty12.error}</Typography>
+                    </FormHelperText>
                   )}
                 </FormControl>
               </Grid>

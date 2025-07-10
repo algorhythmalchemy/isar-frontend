@@ -344,7 +344,6 @@ function ResearchInnovationOutcomesForm() {
                 <FormControl
                   component="fieldset"
                   error={Boolean(meta2E2.touched && meta2E2.error)}
-                  fullWidth
                 >
                   <InputTextField
                     name={form2External2.name}
@@ -809,19 +808,6 @@ function ResearchInnovationOutcomesForm() {
                   copyrights, trademarks, Geographical Indication (GI) and
                   Design Registrations during the last three years
                 </Typography>
-
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E6.touched && meta2E6.error)}
-                >
-                  <InputTextField
-                    name={form2External6.name}
-                    value={form2External6.value}
-                  />
-                  {meta2E6.touched && meta2E6.error && (
-                    <FormHelperText>{meta2E6.error}</FormHelperText>
-                  )}
-                </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -839,19 +825,6 @@ function ResearchInnovationOutcomesForm() {
                 <Typography variant="body1" gutterBottom>
                   9.6.2 Total number of OER contributed in the last three years
                 </Typography>
-
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E61.touched && meta2E61.error)}
-                >
-                  <InputTextField
-                    name={form2External63.name}
-                    value={form2External63.value}
-                  />
-                  {meta2E61.touched && meta2E61.error && (
-                    <FormHelperText>{meta2E61.error}</FormHelperText>
-                  )}
-                </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -922,18 +895,6 @@ function ResearchInnovationOutcomesForm() {
                   9.7.1.1 Number of consultancy projects year-wise during the
                   last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E7.touched && meta2E7.error)}
-                >
-                  <InputTextField
-                    name={form2External7.name}
-                    value={form2External7.value}
-                  />
-                  {meta2E7.touched && meta2E7.error && (
-                    <FormHelperText>{meta2E7.error}</FormHelperText>
-                  )}
-                </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -949,18 +910,6 @@ function ResearchInnovationOutcomesForm() {
                   9.7.1.2 Revenue generated through consultancy projects
                   year-wise during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E72.touched && meta2E72.error)}
-                >
-                  <InputTextField
-                    name={form2External72.name}
-                    value={form2External72.value}
-                  />
-                  {meta2E72.touched && meta2E72.error && (
-                    <FormHelperText>{meta2E72.error}</FormHelperText>
-                  )}
-                </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -983,18 +932,6 @@ function ResearchInnovationOutcomesForm() {
                   9.7.2.1 Number of training programmes year-wise during the
                   last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E74.touched && meta2E74.error)}
-                >
-                  <InputTextField
-                    name={form2External74.name}
-                    value={form2External74.value}
-                  />
-                  {meta2E74.touched && meta2E74.error && (
-                    <FormHelperText>{meta2E74.error}</FormHelperText>
-                  )}
-                </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -1010,18 +947,6 @@ function ResearchInnovationOutcomesForm() {
                   9.7.2.2 Revenue generated through training programmes
                   year-wise during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E76.touched && meta2E76.error)}
-                >
-                  <InputTextField
-                    name={form2External76.name}
-                    value={form2External76.value}
-                  />
-                  {meta2E76.touched && meta2E76.error && (
-                    <FormHelperText>{meta2E76.error}</FormHelperText>
-                  )}
-                </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField

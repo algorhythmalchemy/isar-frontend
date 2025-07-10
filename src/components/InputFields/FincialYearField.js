@@ -70,6 +70,7 @@ export default function FinancialYearField({ name, value, option }) {
                   return (
                     <TableCell key={colIndex}>
                       <TextField
+                        required
                         name={fieldName}
                         type="text"
                         variant="outlined"

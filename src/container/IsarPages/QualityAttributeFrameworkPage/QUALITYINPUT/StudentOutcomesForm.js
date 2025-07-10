@@ -315,7 +315,7 @@ function StudentOutcomesForm() {
               <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
             </Box>
 
-            <Grid container>
+            <Grid container direction={"column"}>
               <Grid>
                 <Typography>
                   8.3.1 Number of external academic awards and recognitions
