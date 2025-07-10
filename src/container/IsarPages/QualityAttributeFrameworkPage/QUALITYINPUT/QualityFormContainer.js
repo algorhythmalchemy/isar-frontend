@@ -120,25 +120,38 @@ const stepSchemas = [
   }),
 
   Yup.object().shape({
-    form1Curriculum2: Yup.array().min(1, "Please select at least one option"),
-    form1Curriculum3: Yup.array().min(1, "Please select at least one option"),
-    form1Curriculum5: Yup.array().min(1, "Please select at least one option"),
-    form1Curriculum6: Yup.array().min(1, "Please select at least one option"),
-    form2faculty3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty9: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty12: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty6: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Infrastructure1: Yup.array()
+      .of(
+        Yup.object().shape({
+          // “number” must be present (either a 2‑digit number or “Yes”/“No”)
+          number: Yup.mixed()
+            .required("This field is required")
+            .test({
+              name: "two-digit-or-yesno",
+              message: "Enter up to 2 digits or select Yes/No",
+              test: (val) => {
+                // allow string “Yes”/“No”
+                if (val === "Yes" || val === "No") return true;
+                // allow numbers 0–99
+                return /^\d{1,2}$/.test(String(val));
+              },
+            }),
+
+          // “details” is required, max 250 chars
+          details: Yup.string()
+            .required("Details are required")
+            .max(250, "Max 250 characters"),
+
+          // “supportingDocuments.fileId” must be a non‑null string
+          supportingDocuments: Yup.object().shape({
+            fileId: Yup.string()
+              .required("You must upload a PDF")
+              .nullable(false),
+          }),
+        })
+      )
+      .required("At least one facility entry is required"),
+    // ensure the array length matches the FACILITIES list
   }),
 
   Yup.object().shape({
@@ -625,6 +638,35 @@ const stepSchemas = [
     form10Field11: Yup.array().min(1, "Please select at least one option"),
     form10Field12: Yup.array().min(1, "Please select at least one option"),
     form10Field13: Yup.array().min(1, "Please select at least one option"),
+  }),
+
+  Yup.lazy((values) => {
+    // schema when Tab 1 is active
+    const tab1Schema = Yup.object().shape({
+      form11IUPartA1: Yup.string().required("Alpha is required on Tab 1"),
+      form11IUPartA2: Yup.string().required("Alpha is required on Tab 1"),
+      form11IUPartA3: Yup.string().required("Alpha is required on Tab 1"),
+      form11IUPartA4: Yup.string().required("Alpha is required on Tab 1"),
+      form11IUPartA5: Yup.string().required("Alpha is required on Tab 1"),
+    });
+
+    // schema when Tab 2 is active
+    const tab2Schema = Yup.object().shape({});
+
+    // pick the correct one
+    switch (values?.form11AttributeType) {
+      case "institutional":
+        return tab1Schema;
+      case "situatedness":
+        return tab2Schema;
+      default:
+        // fallback if no valid tab yet
+        return Yup.object().shape({
+          form11AttributeType: Yup.string()
+            .oneOf(["institutional", "situatedness"])
+            .required("Please select Tab 1 or Tab 2"),
+        });
+    }
   }),
 ];
 
