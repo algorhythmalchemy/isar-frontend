@@ -672,6 +672,59 @@ const CollegePreview = ({
           )}
       </Box>
     );
+
+  const renderUniversitiesAffilitions = () =>
+    previewData &&
+    previewData?.academicInformationForClg?.affiliatingUniversities?.length >
+      0 && (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          University Affiliations
+        </Typography>
+
+        {previewData.academicInformationForClg.affiliatingUniversities.map(
+          (recognition, index) => (
+            <Box
+              key={index}
+              sx={{
+                mb: 2,
+                p: 2,
+                border: "1px solid #ddd",
+                borderRadius: 1,
+                backgroundColor: "white",
+              }}
+            >
+              <DataRow
+                label="State"
+                value={recognition.state?.stateName || "N/A"}
+              />
+
+              <DataRow
+                label="University Name"
+                value={recognition.universityName?.universityName || "N/A"}
+              />
+
+              <DataRow
+                label="Affiliation Letter Document"
+                value={formatDisplayValue(
+                  recognition.affiliationLetterDocument?.fileId,
+                  "file"
+                )}
+              />
+            </Box>
+          )
+        )}
+      </Box>
+    );
+
   const renderAcademicDetails = () => (
     <>
       <DataRow
@@ -702,6 +755,8 @@ const CollegePreview = ({
         )}
       />
       {renderSraRecognitions()}
+
+      {renderUniversitiesAffilitions()}
       <DataRow
         label="College Discipline"
         value={
