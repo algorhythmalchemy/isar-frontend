@@ -37,6 +37,8 @@ import Dashboard from "@/container/Dashboard";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
+import { sidebarItems } from "@/container/Dashboard/data";
+import Sidebar from "@/container/Dashboard/Sidebar";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -66,6 +68,7 @@ const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
+  const sidebarItemsData = sidebarItems;
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -128,6 +131,13 @@ const Header = () => {
           </ListItem>
         ))}
       </List>
+    </Box>
+  );
+
+  const renderMobileDrawer = (
+    <Box sx={{ width: drawerWidth }} role="presentation">
+      <Toolbar />
+      <Sidebar items={sidebarItemsData} />
     </Box>
   );
 
@@ -341,7 +351,7 @@ const Header = () => {
           "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth },
         }}
       >
-        {drawerList}
+        {renderMobileDrawer}
       </Drawer>
 
       <Box sx={{ flexGrow: 1, p: 3 }}>

@@ -5,6 +5,8 @@ import {
   CssBaseline,
   Grid,
   ThemeProvider,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -33,6 +35,9 @@ export default function MainLayout({ children }) {
     useAuth();
   const [theme, setTheme] = useState(createTheme(themeValue));
   const loader = useSelector((state) => state.ui.loader);
+  const muiTheme = useTheme();
+  const isMobile = useMediaQuery(muiTheme.breakpoints.down("sm"));
+
   useEffect(() => {
     const newTheme = createTheme(themeValue);
     setTheme(newTheme);
@@ -57,14 +62,16 @@ export default function MainLayout({ children }) {
             }}
           >
             <Grid container spacing={2}>
-              <Grid size={{ xs: 2 }}>
-                <Sidebar
-                  items={sidebarItems}
-                  activeView={activeView}
-                  setActiveView={setActiveView}
-                />
-              </Grid>
-              <Grid size={{ xs: 10 }}>
+              {!isMobile && (
+                <Grid size={{ xs: 2, md: 2 }}>
+                  <Sidebar
+                    items={sidebarItems}
+                    activeView={activeView}
+                    setActiveView={setActiveView}
+                  />
+                </Grid>
+              )}
+              <Grid size={{ xs: 12, md: 10 }}>
                 {" "}
                 {authenticated ? <AuthGuard>{children}</AuthGuard> : children}
               </Grid>

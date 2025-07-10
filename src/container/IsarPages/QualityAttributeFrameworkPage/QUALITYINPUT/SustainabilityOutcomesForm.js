@@ -19,8 +19,12 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getSustainabilityOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 function SustainabilityOutcomesForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
 
   const [form10Field1, meta10F1] = useField("form10Field1");
@@ -55,7 +59,7 @@ function SustainabilityOutcomesForm() {
 
   const fetchData = async () => {
     try {
-      const res = await getSustainabilityOutcomes();
+      const res = await getSustainabilityOutcomes(InstId);
 
       setFieldValue("form10Field3", [
         res?.communityActivities?.nssNccActivities?.activitiesConducted,
@@ -325,7 +329,7 @@ function SustainabilityOutcomesForm() {
                       form10Field10Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form10Field10Doc")}
+                          onClick={() => handleAdd("form10Field10Doc", "10.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another documents"
                         >

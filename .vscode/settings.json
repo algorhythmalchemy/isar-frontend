@@ -5,21 +5,21 @@
 
   // Prettier integration
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
+  "editor.formatOnSave": true
 
-  // Also run ESLint fixes (like unused imports, quotes, etc.)
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit"
-  },
+  // // Also run ESLint fixes (like unused imports, quotes, etc.)
+  // "editor.codeActionsOnSave": {
+  //   "source.fixAll": "explicit"
+  // }
 
-  // Optional: make the terminal use project-specific Node version (if using nvm or .nvmrc)
-  "terminal.integrated.env.linux": {
-    "PATH": "${workspaceFolder}/node_modules/.bin:${env:PATH}"
-  },
-  "terminal.integrated.env.osx": {
-    "PATH": "${workspaceFolder}/node_modules/.bin:${env:PATH}"
-  },
-  "terminal.integrated.env.windows": {
-    "PATH": "${workspaceFolder}\\node_modules\\.bin;${env:PATH}"
-  }
+  // // Optional: make the terminal use project-specific Node version (if using nvm or .nvmrc)
+  // "terminal.integrated.env.linux": {
+  //   "PATH": "${workspaceFolder}/node_modules/.bin:${env:PATH}"
+  // },
+  // "terminal.integrated.env.osx": {
+  //   "PATH": "${workspaceFolder}/node_modules/.bin:${env:PATH}"
+  // },
+  // "terminal.integrated.env.windows": {
+  //   "PATH": "${workspaceFolder}\\node_modules\\.bin;${env:PATH}"
+  // }
 }

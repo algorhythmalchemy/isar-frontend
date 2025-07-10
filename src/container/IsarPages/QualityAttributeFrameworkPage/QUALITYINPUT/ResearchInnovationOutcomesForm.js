@@ -18,13 +18,17 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getResearchInnovationOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 function ResearchInnovationOutcomesForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
 
   const fetchData = async () => {
     try {
-      const res = await getResearchInnovationOutcomes();
+      const res = await getResearchInnovationOutcomes(InstId);
       setFieldValue("form2External12", [
         res?.externalResearchGrants?.projectsCount,
       ]);
@@ -157,9 +161,12 @@ function ResearchInnovationOutcomesForm() {
   const [form2External77, meta2E77] = useField("form2External77");
   const [form2External7Doc, meta2E7D] = useField("form2External7Doc");
 
-  const handleAdd = (fieldName) => {
+  const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
-    const updatedData = [...currentData, { purpose: "", fileId: "" }];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
     setFieldValue(fieldName, updatedData);
   };
 
@@ -295,7 +302,7 @@ function ResearchInnovationOutcomesForm() {
                       form2External1Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External1Doc")}
+                          onClick={() => handleAdd("form2External1Doc", "9.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -446,7 +453,7 @@ function ResearchInnovationOutcomesForm() {
                       form2External2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External2Doc")}
+                          onClick={() => handleAdd("form2External2Doc", "9.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -633,7 +640,7 @@ function ResearchInnovationOutcomesForm() {
                       form2External4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External4Doc")}
+                          onClick={() => handleAdd("form2External4Doc", "9.4")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -769,7 +776,7 @@ function ResearchInnovationOutcomesForm() {
                       form2External5Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External5Doc")}
+                          onClick={() => handleAdd("form2External5Doc", "9.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -1094,7 +1101,7 @@ function ResearchInnovationOutcomesForm() {
                       form2External7Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External7Doc")}
+                          onClick={() => handleAdd("form2External7Doc", "9.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

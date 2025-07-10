@@ -18,8 +18,12 @@ import FincialYearField from "@/components/InputFields/FincialYearField";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getStudentOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
+import { useAuth } from "@/context/AuthContext";
 
 function StudentOutcomesForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
 
   const [percEnroll, metaPerc] = useField("form2Student1");
@@ -43,7 +47,7 @@ function StudentOutcomesForm() {
 
   const getDetailsgetStudentOutcomes = async () => {
     try {
-      const res = await getStudentOutcomes();
+      const res = await getStudentOutcomes(InstId);
 
       setFieldValue("form2Student12", [
         res?.studentEnrollment?.studentsAdmitted,

@@ -34,6 +34,7 @@ import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationC
 import Badge from "@mui/material/Badge";
 import Tooltip from "@mui/material/Tooltip";
 import Chip from "@mui/material/Chip";
+import ClarificationActions from "../ClarificationActions";
 
 const DataRow = ({ label, value }) => (
   <Grid
@@ -1125,25 +1126,27 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Grid container spacing={2}>
-              <Grid size="auto">
-                <Typography variant="h6">{stepName}</Typography>
-              </Grid>
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="space-between"
+              width="98%"
+            >
+              <Typography variant="h6">{stepName}</Typography>
+
               {clarificationVer && (
-                <Grid size="auto">
-                  <Tooltip title={`Clarification Version ${clarificationVer}`}>
-                    <Badge badgeContent={clarificationVer} color="info">
-                      <Chip
-                        label="Clarification"
-                        size="small"
-                        color="warning"
-                        variant="filled"
-                      />
-                    </Badge>
-                  </Tooltip>
-                </Grid>
+                <Tooltip title={`Clarification Version ${clarificationVer}`}>
+                  <Badge badgeContent={clarificationVer} color="info">
+                    <Chip
+                      label="Clarification"
+                      size="small"
+                      color="warning"
+                      variant="filled"
+                    />
+                  </Badge>
+                </Tooltip>
               )}
-            </Grid>
+            </Box>
           </AccordionSummary>
           {clarificationId ? (
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
@@ -1158,7 +1161,12 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         </Accordion>
       ))}
-      {clarificationId && (
+      <ClarificationActions
+        clarificationId={clarificationId}
+        status={status}
+        handleSubmitClarification={handleSubmitClarification}
+      />
+      {/* {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           {status === STATUS_CLARIFICATIONS?.REVIEW ? (
             <Button
@@ -1188,7 +1196,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             )
           )}
         </Box>
-      )}
+      )} */}
     </Box>
   );
 };

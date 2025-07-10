@@ -25,8 +25,12 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import { getInfrastructure } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 export default function InfrastructureForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const dispatch = useDispatch();
 
   const { values, setFieldValue } = useFormikContext();
@@ -64,14 +68,18 @@ export default function InfrastructureForm() {
   const [infra2Y2, meta2Y2] = useField("form1Infrastructure2Year2");
   const [infra2Y3, meta2Y3] = useField("form1Infrastructure2Year3");
   const [infra21, meta21] = useField("form1Infrastructure21");
-  const [infra2Doc, meta2Doc] = useField("form1Infrastructure2Doc");
+  const [form1Infrastructure2Doc, meta2Doc] = useField(
+    "form1Infrastructure2Doc"
+  );
 
   const [infra3, meta3] = useField("form1Infrastructure3");
 
   const [infra4, meta4] = useField("form1Infrastructure4");
   const [infra41, meta41] = useField("form1Infrastructure41");
   const [infra42, meta42] = useField("form1Infrastructure42");
-  const [infra4Doc, meta4Doc] = useField("form1Infrastructure4Doc");
+  const [form1Infrastructure4Doc, meta4Doc] = useField(
+    "form1Infrastructure4Doc"
+  );
 
   const [infra5, meta5] = useField("form1Infrastructure5");
 
@@ -79,9 +87,9 @@ export default function InfrastructureForm() {
 
   const fethDetailsOfData = async () => {
     try {
-      const res = await getInfrastructure();
+      const res = await getInfrastructure(InstId);
 
-      const essentials = physicalInfrastructure?.facilities
+      const essentials = res?.physicalInfrastructure?.facilities
         .filter((item) => item.facilityType === "ESSENTIAL")
         .map((item, idx) => {
           // now `idx` is the index *within* the filtered list
@@ -106,7 +114,7 @@ export default function InfrastructureForm() {
           }
         });
 
-      const auxiliaries = physicalInfrastructure?.facilities
+      const auxiliaries = res?.physicalInfrastructure?.facilities
         .filter((item) => item.facilityType === "AUXILIARY")
         .map((item, idx) => {
           // you can consolidate the multiple `index === ...` checks here too
@@ -302,7 +310,7 @@ export default function InfrastructureForm() {
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {infra2Doc.value.map((item, idx) => (
+                {form1Infrastructure2Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -335,10 +343,12 @@ export default function InfrastructureForm() {
                       }}
                     />
 
-                    {infra2Doc.value.length > 1 && (
+                    {form1Infrastructure2Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("infra2Doc", idx)}
+                        onClick={() =>
+                          handleRemove("form1Infrastructure2Doc", idx)
+                        }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -346,11 +356,13 @@ export default function InfrastructureForm() {
                       </IconButton>
                     )}
 
-                    {idx === infra2Doc.value.length - 1 &&
-                      infra2Doc.value.length < 5 && (
+                    {idx === form1Infrastructure2Doc.value.length - 1 &&
+                      form1Infrastructure2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("infra2Doc")}
+                          onClick={() =>
+                            handleAdd("form1Infrastructure2Doc", "3.2")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -450,7 +462,7 @@ export default function InfrastructureForm() {
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {infra4Doc.value.map((item, idx) => (
+                {form1Infrastructure4Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -470,23 +482,30 @@ export default function InfrastructureForm() {
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = infra4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
+                        const updated = form1Infrastructure4Doc.value.map(
+                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
-                        dispatch(saveStep({ infra4Doc: updated }));
+                        dispatch(
+                          saveStep({ form1Infrastructure4Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = infra4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
+                        const updated = form1Infrastructure4Doc.value.map(
+                          (d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ infra4Doc: updated }));
+                        dispatch(
+                          saveStep({ form1Infrastructure4Doc: updated })
+                        );
                       }}
                     />
 
-                    {infra4Doc.value.length > 1 && (
+                    {form1Infrastructure4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("infra4Doc", idx)}
+                        onClick={() =>
+                          handleRemove("form1Infrastructure4Doc", idx)
+                        }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -494,11 +513,13 @@ export default function InfrastructureForm() {
                       </IconButton>
                     )}
 
-                    {idx === infra4Doc.value.length - 1 &&
-                      infra4Doc.value.length < 5 && (
+                    {idx === form1Infrastructure4Doc.value.length - 1 &&
+                      form1Infrastructure4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("infra4Doc", "3.2")}
+                          onClick={() =>
+                            handleAdd("form1Infrastructure4Doc", "3.4")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

@@ -19,14 +19,18 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import { getLearningTeaching } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LearningSectionForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const dispatch = useDispatch();
   const { values, setFieldValue } = useFormikContext();
 
   const fetchData = async () => {
     try {
-      const res = await getLearningTeaching();
+      const res = await getLearningTeaching(InstId);
       console.log(res);
 
       setFieldValue(

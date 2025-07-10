@@ -25,9 +25,7 @@ const initialState = {
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
-    form1Curriculum7Doc: [
-      { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
-    ],
+    form1Curriculum7Doc: [],
     form1Curriculum8: "",
     form1Curriculum81: "",
     form1Curriculum82: "",
@@ -76,14 +74,14 @@ const initialState = {
     form1Infrastructure2Year3: "",
     form1Infrastructure21: [{ year1: "", year2: "", year3: "" }],
     form1Infrastructure2Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "3.2", previewUrl: "" },
     ],
     form1Infrastructure3: [],
     form1Infrastructure4: "",
     form1Infrastructure41: "",
     form1Infrastructure42: "",
     form1Infrastructure4Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "3.4", previewUrl: "" },
     ],
     form1Infrastructure5: [],
     form1Infrastructures6: [],

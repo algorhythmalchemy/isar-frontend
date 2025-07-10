@@ -1,36 +1,250 @@
 "use client";
-import axios from "axios";
 
+import {
+  BASE_URL_MEDIA,
+  CONTENT_TYPE_MULTIPART_FORM_DATA,
+  BASE_URL_ISAR,
+} from "@/lib/apiConstant";
 import { getAuthToken } from "@/utils/authTokenManager";
+import { axiosInstance } from "@/lib/axiosApiServices";
 
-const token = getAuthToken();
+// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
+// const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar";
+// const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar";
 
-const axiosInstance = (
-  baseURL,
-  token,
-  contentType = "application/json;charset=utf-8"
-) => {
-  const instance = axios.create({
-    baseURL,
-    timeout: 120000,
-    headers: {
-      "Content-Type": contentType,
-      "Access-Control-Allow-Origin": "*",
-      "X-REALM": "naac2",
-    },
+// AFFILIATE COLLEGE - Dashboard
+
+// AFFILIATE COLLEGE - Profile Of Affiliate College
+
+// AFFILIATE COLLEGE - Executive Summary
+export const submitExecutiveSummary = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitExecutiveSummary/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getExecutiveSummary = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getExecutiveSummary/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// AFFILIATE COLLEGE - Extended Profile
+export const submitExtendedProfile = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitExtendedProfile/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getExtendedProfile = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getExtendedProfile/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// AFFILIATE COLLEGE - Quality Attributes Framework (OAF)
+// SECTION: A
+// 1. Curriculum
+export const submitCurriculum = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitCurriculum/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getCurriculum = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getCurriculum/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 2. Faculty Resources
+export const submitFacultyResources = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitFacultyResources/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getFacultyResources = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getFacultyResources/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 3. Infrastructure
+export const submitInfrastructure = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitInfrastructureDetails/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getInfrastructure = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getInfrastructureDetails/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 4. Financial Resources & Management
+export const submitFinancialResourcesManagement = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitFinancialResources/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getFinancialResourcesManagement = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getFinancialResources/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// SECTION: B
+// 5. Learning & Teaching
+export const submitLearningTeaching = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitLearningandTeaching/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getLearningTeaching = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getLearningAndTeaching/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 6. Extended Curricular Engagements
+export const submitExtendedCurricularEngagements = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitExtendedCurricularAndCommunityEngagements/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getExtendedCurricularEngagements = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getExtendedCurricularAndCommunityEngagements/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 7. Governance & Administration
+export const submitGovernanceAdministration = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitGovernanceAndAdministration/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getGovernanceAdministration = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getGovernanceAndAdministration/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// SECTION: C
+// 8. Student Outcomes
+export const submitStudentOutcomes = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitStudentOutcome/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getStudentOutcomes = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getStudentOutcome/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 9. Research & Innovation Outcomes
+export const submitResearchInnovationOutcomes = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitResearchAndInnovationOutcome/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getResearchInnovationOutcomes = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getResearchAndInnovationOutcome/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// 10. Sustainability Outcomes
+export const submitSustainabilityOutcomes = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitSustainabilityAndGreenInitiatives/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getSustainabilityOutcomes = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getSustainabilityAndGreenInitiatives/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// SECTION: D
+// 11. Uniqueness & Impact
+export const submitUniquenessImpact = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/submitUniqueness/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getUniquenessImpact = async (id) => {
+  const token = getAuthToken();
+  const path = `college/getUniqueness/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// AFFILIATE COLLEGE - Student Details
+export const submitStudentDetails = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `college/{name}/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+// EXTRA API
+export const uploadFile = async (payload) => {
+  const token = getAuthToken();
+  const path = `/media/upload`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const PreviewFilePdf = async (mediaId) => {
+  const token = getAuthToken();
+  const path = `media/preview-file/${mediaId}`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).get(path, {
+    responseType: "blob", // ← This is key!
   });
-
-  instance.interceptors.request.use((config) => {
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  });
-
-  instance.interceptors.response.use(
-    (response) => response,
-    (error) => Promise.reject(error)
-  );
-
-  return instance;
+  return res?.data ?? null;
 };

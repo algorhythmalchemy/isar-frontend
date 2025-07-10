@@ -23,8 +23,12 @@ import { useDispatch } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { getCurriculum } from "../../ISARUniversity/ISARUniversityAPIServices";
+import { useAuth } from "@/context/AuthContext";
 
 export default function CurriculumForm() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
   const [form1Curriculum1, meta1] = useField("form1Curriculum1");
   const [form1Curriculum1Doc, meta1Doc] = useField("form1Curriculum1Doc");
@@ -52,7 +56,7 @@ export default function CurriculumForm() {
 
   const fetchCurriculum = async () => {
     try {
-      const data = await getCurriculum();
+      const data = await getCurriculum(InstId);
 
       if (data) {
         // 1.1 Outcome-based curriculum
