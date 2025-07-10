@@ -453,6 +453,117 @@ const UniversityPreview = ({
       </Box>
     );
   };
+  const renderSraRecognitions = () =>
+    previewData &&
+    previewData?.academicInformation?.sraCompliance
+      ?.isOffersRecognizedPrograms &&
+    previewData &&
+    previewData?.academicInformation?.sraCompliance?.recognizedPrograms
+      ?.length > 0 && (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          SRA Recognitions
+        </Typography>
+        {previewData &&
+          previewData?.academicInformation.sraCompliance.recognizedPrograms?.map(
+            (recognition, index) => (
+              <Box
+                key={index}
+                sx={{
+                  mb: 2,
+                  p: 2,
+                  border: "1px solid #ddd",
+                  borderRadius: 1,
+                  backgroundColor: "white",
+                }}
+              >
+                <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+                  Recognition {index + 1}
+                </Typography>
+                <DataRow
+                  label="SRA Recognition Body"
+                  value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
+                />
+                <DataRow
+                  label="SRA Recognition Document"
+                  value={formatDisplayValue(
+                    recognition.recognitionDocument?.fileId,
+                    "file"
+                  )}
+                />
+              </Box>
+            )
+          )}
+      </Box>
+    );
+  const renderCampuses = () => {
+    // Get the entire regional units info object
+    const regionalUnitsInfo =
+      previewData?.academicInformation?.recognizedRegionalUnits;
+
+    // Check the top-level flag and if the list exists and has items
+    if (
+      !regionalUnitsInfo?.isRecognized ||
+      !regionalUnitsInfo.recognizedRegionalUnitsList?.length
+    ) {
+      return null;
+    }
+
+    // Now, we are sure the list exists and we should render it
+    const campuses = regionalUnitsInfo.recognizedRegionalUnitsList;
+
+    return (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          Off-Campus / Regional Centres
+        </Typography>
+        {campuses.map((campus, index) => (
+          <Box
+            key={index}
+            sx={{
+              mb: 2,
+              p: 2,
+              border: "1px solid #ddd",
+              borderRadius: 1,
+              backgroundColor: "white",
+            }}
+          >
+            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+              Campus {index + 1}
+            </Typography>
+            <DataRow
+              label="Name of Campus"
+              value={campus.campusName || "N/A"}
+            />
+            <DataRow label="Country" value={campus.country || "N/A"} />
+            {/* Note: In your sample data, state is missing from the campus object, but this code will handle it if it's there. */}
+            <DataRow label="State" value={campus.state?.stateName || "N/A"} />
+            <DataRow label="Address" value={campus.address || "N/A"} />
+            <DataRow
+              label="UGC Approval Document"
+              value={formatDisplayValue(campus.approvalDocument, "file")}
+            />
+          </Box>
+        ))}
+      </Box>
+    );
+  };
 
   const renderAcademicInformation = () => {
     const academicInfo = previewData?.academicInformation;
@@ -465,13 +576,15 @@ const UniversityPreview = ({
             "boolean"
           )}
         />
+        {renderSraRecognitions()}
         <DataRow
           label="Has any recognized Off-campus/Regional Centre?"
           value={formatDisplayValue(
-            academicInfo?.recognizedRegionalUnits?.[0]?.isRecognized,
+            academicInfo?.recognizedRegionalUnits?.isRecognized,
             "boolean"
           )}
         />
+        {renderCampuses()}
         <DataRow
           label="Recognized under Section 2(f) of UGC Act"
           value={formatDisplayValue(
@@ -532,7 +645,10 @@ const UniversityPreview = ({
           label="Name of Ministry"
           value={
             academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
-              ?.centralMinistryName || "N/A"
+              ?.centralMinistryName ||
+            academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
+              ?.stateMinistryName ||
+            "N/A"
           }
         />
         <DataRow
@@ -543,67 +659,6 @@ const UniversityPreview = ({
           )}
         />
       </>
-    );
-  };
-
-  const renderCampuses = () => {
-    // Get the entire regional units info object
-    const regionalUnitsInfo =
-      previewData?.academicInformation?.recognizedRegionalUnits;
-
-    // Check the top-level flag and if the list exists and has items
-    if (
-      !regionalUnitsInfo?.isRecognized ||
-      !regionalUnitsInfo.recognizedRegionalUnitsList?.length
-    ) {
-      return null;
-    }
-
-    // Now, we are sure the list exists and we should render it
-    const campuses = regionalUnitsInfo.recognizedRegionalUnitsList;
-
-    return (
-      <Box
-        sx={{
-          mt: 3,
-          p: 2,
-          border: "1px solid #ccc",
-          borderRadius: 2,
-          bgcolor: "#f9f9f9",
-        }}
-      >
-        <Typography variant="h6" gutterBottom>
-          Off-Campus / Regional Centres
-        </Typography>
-        {campuses.map((campus, index) => (
-          <Box
-            key={index}
-            sx={{
-              mb: 2,
-              p: 2,
-              border: "1px solid #ddd",
-              borderRadius: 1,
-              backgroundColor: "white",
-            }}
-          >
-            <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-              Campus {index + 1}
-            </Typography>
-            <DataRow
-              label="Name of Campus"
-              value={campus.campusName || "N/A"}
-            />
-            <DataRow label="Country" value={campus.country || "N/A"} />
-            {/* Note: In your sample data, state is missing from the campus object, but this code will handle it if it's there. */}
-            <DataRow label="State" value={campus.state?.stateName || "N/A"} />
-            <DataRow label="Address" value={campus.address || "N/A"} />
-            <DataRow
-              label="UGC Approval Document"
-              value={formatDisplayValue(campus.approvalDocument, "file")}
-            />
-          </Box>
-        ))}
-      </Box>
     );
   };
 
@@ -769,7 +824,7 @@ const UniversityPreview = ({
                     )}
                     {stepName === generalInfoStepName &&
                       renderAccreditationHistory()}
-                    {stepName === "Academic Information" && renderCampuses()}
+                    {/* {stepName === "Academic Information" && renderCampuses()} */}
                     {stepName === "Academic Information" && renderProgrammes()}
                   </>
                 )}
