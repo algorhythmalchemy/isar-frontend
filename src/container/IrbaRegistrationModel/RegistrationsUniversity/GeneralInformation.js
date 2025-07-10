@@ -2139,8 +2139,12 @@ export default function GeneralInformation({
                               ?.isClarificationRequired
                           }
                           label="Date of Declaration"
-                          name="declarationDate"
-                          value={item.declarationDate}
+                          name={`previouslyAccreditedYes[${index}].declarationDate`}
+                          value={
+                            item.declarationDate
+                              ? dayjs(item.declarationDate)
+                              : null
+                          }
                           onChange={(value) => {
                             const field = `previouslyAccreditedYes[${index}].declarationDate`;
                             setFieldValue(field, value);

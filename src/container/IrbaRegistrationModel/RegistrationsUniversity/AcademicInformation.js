@@ -99,8 +99,12 @@ export default function AcademicInformation({
       // setisSection3(requireToUpadte?.ugcRecognitionDetails?.section3);
       // setisSection12b(requireToUpadte?.ugcRecognitionDetails?.section12b);
 
-      setIsSraCompliance(requireToUpadte?.sraCompliance?.recognizedPrograms);
-      setIsAcademicProgramDetails(requireToUpadte?.academicProgramDetails);
+      setIsSraCompliance(
+        requireToUpadte?.sraCompliance?.recognizedPrograms || []
+      );
+      setIsAcademicProgramDetails(
+        requireToUpadte?.academicProgramDetails || {}
+      );
     }
   }, [requireToUpadte]);
 

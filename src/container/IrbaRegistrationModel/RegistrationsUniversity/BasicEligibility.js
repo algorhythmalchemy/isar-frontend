@@ -343,7 +343,37 @@ export default function BasicEligibilityCollege({
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
-            <TextField
+            <DatePicker
+              disabled={
+                clarificationId ||
+                !fieldEstablishmentInfoDate?.isClarificationRequired
+              }
+              views={["year", "month"]} // 👈 Allows only Month-Year selection
+              label="Select date (MM-YYYY)"
+              name="doeotuDate"
+              value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
+              onChange={(value) => {
+                formik.setFieldValue("doeotuDate", value);
+              }}
+              onBlur={() => formik.setFieldTouched("doeotuDate", true)}
+              minDate={dayjs(minYear)}
+              maxDate={dayjs(maxDate)}
+              slotProps={{
+                textField: {
+                  required: true,
+                  helperText:
+                    formik.touched.doeotuDate && formik.errors.doeotuDate
+                      ? formik.errors.doeotuDate
+                      : " ",
+                  error: Boolean(
+                    formik.touched.doeotuDate && formik.errors.doeotuDate
+                  ),
+                  size: "small",
+                  style: textField,
+                },
+              }}
+            />
+            {/* <TextField
               disabled={
                 clarificationId ||
                 !fieldEstablishmentInfoDate?.isClarificationRequired
@@ -369,7 +399,7 @@ export default function BasicEligibilityCollege({
               error={touched.doeotuDate && Boolean(errors.doeotuDate)}
               sx={textField}
               fullWidth
-            />
+            />*/}
             <Typography
               sx={{
                 color: "red",

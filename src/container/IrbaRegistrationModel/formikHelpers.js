@@ -23,6 +23,11 @@ export const setBasicEligibility = (formik, eligibility = {}) => {
     "doeotuDate",
     formatToMonthInput(establishmentInfo.establishmentDate)
   );
+  // formik.setFieldValue(
+  //   "doeotuDate",
+  //   dayjs(establishmentInfo.establishmentDate)
+  // );
+
   formik.setFieldValue(
     "startYear1",
     graduationRecord.latestGraduationYear || ""
