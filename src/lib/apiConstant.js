@@ -32,6 +32,6 @@ export const BASE_URL_UM = BASE_URL + "/api/um/";
 export const DASHBOARD_BASE_URL = "http://10.244.2.191:8008"; // "/api/dashboard/"
 export const MEDIA_VIEW_URL = BASE_URL;
 
-export const ISAR_BASE_URL = BASE_URL;
+export const ISAR_BASE_URL = BASE_URL + "/api/auth/isar/";
 
 // **************************** MODULE-WISE ************************ //
