@@ -63,7 +63,7 @@ export default function MainLayout({ children }) {
           >
             <Grid container spacing={2}>
               {!isMobile && (
-                <Grid size={{ xs: 2 }}>
+                <Grid size={{ xs: 2, md: 2 }}>
                   <Sidebar
                     items={sidebarItems}
                     activeView={activeView}
@@ -71,7 +71,7 @@ export default function MainLayout({ children }) {
                   />
                 </Grid>
               )}
-              <Grid size={{ xs: 10 }}>
+              <Grid size={{ xs: 12, md: 10 }}>
                 {" "}
                 {authenticated ? <AuthGuard>{children}</AuthGuard> : children}
               </Grid>
