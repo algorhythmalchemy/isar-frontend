@@ -640,31 +640,66 @@ const stepSchemas = [
     form10Field13: Yup.array().min(1, "Please select at least one option"),
   }),
 
+  // Form 11 Validations
   Yup.lazy((values) => {
-    // schema when Tab 1 is active
-    const tab1Schema = Yup.object().shape({
-      form11IUPartA1: Yup.string().required("Alpha is required on Tab 1"),
-      form11IUPartA2: Yup.string().required("Alpha is required on Tab 1"),
-      form11IUPartA3: Yup.string().required("Alpha is required on Tab 1"),
-      form11IUPartA4: Yup.string().required("Alpha is required on Tab 1"),
-      form11IUPartA5: Yup.string().required("Alpha is required on Tab 1"),
+    const institutionalSchema = Yup.object().shape({
+      form11IUPartA1: Yup.string().required("This field is required"),
+      form11IUPartA2: Yup.string().required("This field is required"),
+      form11IUPartA3: Yup.string().required("This field is required"),
+      form11IUPartA4: Yup.string().required("This field is required"),
+      form11IUPartA5: Yup.string().required("This field is required"),
+      form11IUPartASD: Yup.array().min(1, "Please select at least one"),
+      form11IUPartB1: Yup.string().required("This field is required"),
+      form11IUPartB2: Yup.string().required("This field is required"),
+      form11IUPartB3: Yup.string().required("This field is required"),
+      form11IUPartB4: Yup.string().required("This field is required"),
+      form11IUPartB5: Yup.string().required("This field is required"),
+      form11IUPartB6: Yup.string().required("This field is required"),
+      form11IUPartB7: Yup.string().required("This field is required"),
+      form11IUPartBSD: Yup.array().min(1, "Please select at least one"),
+      form11IUPartC1: Yup.string().required("This field is required"),
+      form11IUPartC2: Yup.string().required("This field is required"),
+      form11IUPartC3: Yup.string().required("This field is required"),
+      form11IUPartC4: Yup.string().required("This field is required"),
+      form11IUPartC5: Yup.string().required("This field is required"),
+      form11IUPartCSD: Yup.array().min(1, "Please select at least one"),
     });
 
     // schema when Tab 2 is active
-    const tab2Schema = Yup.object().shape({});
+    const situatednessSchema = Yup.object().shape({
+      form11SPartA1: Yup.string().required("This field is required"),
+      form11SPartA2: Yup.string().required("This field is required"),
+      form11SPartA3: Yup.string().required("This field is required"),
+      // form11SPartA4: Yup.string().required("This field is required"),
+      // form11SPartA5: Yup.string().required("This field is required"),
+      form11SPartASD: Yup.array().min(1, "Please select at least one"),
+      form11SPartB1: Yup.string().required("This field is required"),
+      form11SPartB2: Yup.string().required("This field is required"),
+      form11SPartB3: Yup.string().required("This field is required"),
+      form11SPartB4: Yup.string().required("This field is required"),
+      form11SPartB5: Yup.string().required("This field is required"),
+      form11SPartB6: Yup.string().required("This field is required"),
+      form11SPartBSD: Yup.array().min(1, "Please select at least one"),
+      form11SPartC1: Yup.string().required("This field is required"),
+      form11SPartC2: Yup.string().required("This field is required"),
+      form11SPartC3: Yup.string().required("This field is required"),
+      form11SPartC4: Yup.string().required("This field is required"),
+      form11SPartC5: Yup.string().required("This field is required"),
+      form11SPartCSD: Yup.array().min(1, "Please select at least one"),
+    });
 
     // pick the correct one
     switch (values?.form11AttributeType) {
       case "institutional":
-        return tab1Schema;
+        return institutionalSchema;
       case "situatedness":
-        return tab2Schema;
+        return situatednessSchema;
       default:
         // fallback if no valid tab yet
         return Yup.object().shape({
           form11AttributeType: Yup.string()
             .oneOf(["institutional", "situatedness"])
-            .required("Please select Tab 1 or Tab 2"),
+            .required("Please select Institutional or Situatedness"),
         });
     }
   }),
