@@ -15,7 +15,6 @@ import {
   PreviewFilePdf,
   uploadFile,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
-import { PreviewFile } from "@/lib/axiosApiServices";
 
 const SupportingDocument = ({
   QuestionId,
@@ -26,20 +25,31 @@ const SupportingDocument = ({
   const fileInputRef = useRef(null);
   const [fileName, setFileName] = useState("");
   const [fileObj, setFileObj] = useState(null);
-  const [message, setMessage] = useState(true);
+  const [message, setMessage] = useState("");
   const { setFieldValue, values, errors, touched } = useFormikContext();
   const [fileUpload, setFileUpload] = useState(false);
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.type !== "application/pdf") {
-        alert("Only PDF files are allowed.");
+      const MAX_SIZE = 2 * 1024 * 1024; // 2 MB in bytes
+      console.log(file.size > MAX_SIZE);
+
+      // Check file size
+      if (file.size > MAX_SIZE) {
+        setMessage("Please upload a file below 2 MB.");
+
+        setFileObj(null);
+        setFileName("");
+
+        setFieldValue(nameFile, "");
         return;
       }
+
+      // All good—set state
       setFileObj(file);
       setFileName(file.name);
-      setMessage(false);
+      setMessage("Please click the upload icon to finalize your upload.");
       setFieldValue(nameFile, file);
     }
   };
@@ -47,7 +57,7 @@ const SupportingDocument = ({
   const handleUploadClick = async (e) => {
     e.stopPropagation(); // prevent TextField click handler
     if (!fileObj) {
-      alert("Please select a PDF first.");
+      setMessage("Please select a file first.");
       return;
     }
 
@@ -57,14 +67,14 @@ const SupportingDocument = ({
 
     try {
       const res = await uploadFile(formData);
-      setMessage(true);
+      setMessage("File uploaded successfully.");
       setFieldValue(nameFile, res?.data?.mediaId);
       setFieldValue(namepreviewUrl, res?.data?.previewUrl);
       setFieldValue(namePurpose, fileObj?.name);
       setFileUpload(true);
     } catch (error) {
       console.error(error);
-      setMessage(true);
+      setMessage("Upload failed. Please try again.");
     }
   };
 
@@ -83,7 +93,6 @@ const SupportingDocument = ({
       const result = await PreviewFilePdf(mediaIdStr);
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
-
         window.open(blobUrl, "_blank", "noopener,noreferrer");
       } else {
         alert("File not available for preview.");
@@ -98,7 +107,7 @@ const SupportingDocument = ({
     setFileObj(null);
     setFileName("");
     setFileUpload(false);
-    setMessage(true);
+    setMessage("");
     setFieldValue(nameFile, "");
     setFieldValue(namepreviewUrl, "");
     setFieldValue(namePurpose, "");
@@ -134,11 +143,12 @@ const SupportingDocument = ({
                 style={{ display: "none" }}
                 accept="application/pdf"
                 onChange={handleFileChange}
+                disabled={fileUpload}
               />
               <TextField
                 disabled={fileUpload}
                 name={nameFile}
-                label="Select PDF"
+                label="Select File"
                 variant="outlined"
                 fullWidth
                 value={fileName}
@@ -168,9 +178,9 @@ const SupportingDocument = ({
           </Box>
 
           {/* Message below inputs */}
-          {!message && (
+          {message && (
             <Typography variant="body2" color="error">
-              Please click the upload icon to finalize your PDF upload.
+              {message}
             </Typography>
           )}
         </>

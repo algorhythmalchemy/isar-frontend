@@ -24,6 +24,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { getCurriculum } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 export default function CurriculumForm() {
   const { userInfo } = useAuth();
@@ -466,13 +467,13 @@ export default function CurriculumForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       QuestionId={"1.4"}
                       nameFile={`form1Curriculum4Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -692,9 +693,9 @@ export default function CurriculumForm() {
                   >
                     <SuportingDocument
                       QuestionId={"1.7"}
-                      nameFile={`form1Curriculum4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
+                      nameFile={`form1Curriculum7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum7Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum7Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}

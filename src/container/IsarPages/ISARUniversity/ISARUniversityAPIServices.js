@@ -248,3 +248,14 @@ export const PreviewFilePdf = async (mediaId) => {
   });
   return res?.data ?? null;
 };
+
+export const uploadExcelFile = async (payload) => {
+  const token = getAuthToken();
+  const path = `/media/survey-upload`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
