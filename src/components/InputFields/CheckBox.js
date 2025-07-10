@@ -188,7 +188,7 @@ function MultiSelectCheckboxField({
         const entry = selected.find((item) => item.optionId == idx);
         const isSelected = Boolean(entry);
         const file = fileObjs[idx];
-        const displayName = file?.name || entry?.documents?.purpose || "";
+        const displayName = file?.name || "";
         const previewUrl = entry?.documents?.previewUrl;
 
         return (
@@ -246,6 +246,9 @@ function MultiSelectCheckboxField({
                             <IconButton
                               onClick={(e) => handleUploadClick(e, idx)}
                               disabled={disabledUpload[idx]}
+                              sx={{
+                                color: "#162F6A",
+                              }}
                             >
                               <CloudUploadIcon />
                             </IconButton>
@@ -258,14 +261,7 @@ function MultiSelectCheckboxField({
                       }}
                     />
                     {messages[idx] && (
-                      <Typography
-                        variant="body2"
-                        color={
-                          messages[idx].includes("successfully")
-                            ? "primary"
-                            : "textSecondary"
-                        }
-                      >
+                      <Typography variant="body2" color="error">
                         {messages[idx]}
                       </Typography>
                     )}

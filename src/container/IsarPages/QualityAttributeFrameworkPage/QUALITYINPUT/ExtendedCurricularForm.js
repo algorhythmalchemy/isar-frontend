@@ -20,6 +20,7 @@ import LevelTableField from "./LevelTableField";
 import { getExtendedCurricularEngagements } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 function ExtendedCurricularForm() {
   const { userInfo } = useAuth();
@@ -537,13 +538,14 @@ function ExtendedCurricularForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
+                      QuestionId={"6.5"}
                       nameFile={`form6Field9Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {

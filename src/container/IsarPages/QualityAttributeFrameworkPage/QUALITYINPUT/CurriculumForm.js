@@ -24,6 +24,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { getCurriculum } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 export default function CurriculumForm() {
   const { userInfo } = useAuth();
@@ -91,6 +92,15 @@ export default function CurriculumForm() {
 
         // 1.4 Practical and Industry Focus
         setFieldValue(
+          "form1Curriculum41",
+          data.practicalAndIndustryFocus?.skillBasedPercentage || 0
+        );
+        setFieldValue(
+          "form1Curriculum43",
+          data.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+        );
+
+        setFieldValue(
           "form1Curriculum42",
           data.practicalAndIndustryFocus?.skillBasedCoursesCount
         );
@@ -135,6 +145,10 @@ export default function CurriculumForm() {
           data?.onlineAndBlendedLearning?.onlineCoursesCount
         );
         setFieldValue(
+          "form1Curriculum7",
+          data?.onlineAndBlendedLearning?.onlineCoursesCount || 0
+        );
+        setFieldValue(
           "form1Curriculum7Doc",
           data?.onlineAndBlendedLearning?.supportingDocuments
         );
@@ -156,9 +170,9 @@ export default function CurriculumForm() {
     }
   };
 
-  useEffect(() => {
-    fetchCurriculum();
-  }, []);
+  // useEffect(() => {
+  //   fetchCurriculum();
+  // }, []);
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -215,25 +229,17 @@ export default function CurriculumForm() {
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                 </Box>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta1Doc.touched && meta1Doc.error)}
-                >
-                  <SuportingDocument
-                    QuestionId={"1.1"}
-                    namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                    nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                    namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                  />
-                  {meta1Doc.touched && meta1Doc.error && (
-                    <FormHelperText>{meta1Doc.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <SuportingDocument
+                  QuestionId={"1.1"}
+                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
+                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
+                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
+                  acceptedFileTypes=".pdf"
+                  maxFileSizeMB={10}
+                  fullWidth
+                  title="Choose a file"
+                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                />
               </Box>
             )}
           </CardContent>
@@ -461,13 +467,13 @@ export default function CurriculumForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       QuestionId={"1.4"}
                       nameFile={`form1Curriculum4Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -687,9 +693,9 @@ export default function CurriculumForm() {
                   >
                     <SuportingDocument
                       QuestionId={"1.7"}
-                      nameFile={`form1Curriculum4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
+                      nameFile={`form1Curriculum7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum7Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum7Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}

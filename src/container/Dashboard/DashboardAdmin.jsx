@@ -35,10 +35,9 @@ import {
   CheckCircle as CheckCircleIcon,
 } from "@mui/icons-material";
 
-import { useAuth } from "@/context/AuthContext";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
-const AdminDashboard = () => {
+const AdminDashboard = ({ role }) => {
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,15 +45,14 @@ const AdminDashboard = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
-  const { roles, userInfo } = useAuth();
-  const userRole = userInfo?.instRole?.toLowerCase();
-  console.log("AdminDashboard Role", userRole);
+
+  console.log("AdminDashboard Role", role);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const responseData = await getDashboardStatistics(userRole);
+        const responseData = await getDashboardStatistics(role);
         const response = responseData.data.dashboard;
         // console.log(response);
         if (response && response.success) {
@@ -528,21 +526,104 @@ const AdminDashboard = () => {
             width: "100%",
           }}
         >
+          <Card
+            sx={{
+              height: "100%",
+              minHeight: "190px",
+              boxShadow: theme.shadows[1],
+              borderRadius: "12px",
+              transition: "box-shadow 0.3s ease",
+              "&:hover": { boxShadow: theme.shadows[3] },
+            }}
+          >
+            <CardContent
+              sx={{
+                p: isSmallScreen ? 2 : 3,
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: isSmallScreen ? 1 : 2,
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  component="h2"
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: isSmallScreen ? "1rem" : "1.25rem",
+                  }}
+                >
+                  Registration Overview
+                </Typography>
+              </Box>
+
+              <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 1 }}>
+                <Tabs
+                  value={activeTab}
+                  onChange={handleTabChange}
+                  aria-label="registration tabs"
+                  variant={isSmallScreen ? "scrollable" : "standard"}
+                  scrollButtons="auto"
+                  allowScrollButtonsMobile
+                  sx={{
+                    minHeight: "36px",
+                    "& .MuiTab-root": {
+                      minWidth: "unset",
+                      px: isSmallScreen ? 1 : 1.5,
+                      fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
+                      textTransform: "capitalize",
+                      fontWeight: 500,
+                      minHeight: "36px",
+                    },
+                    "& .Mui-selected": {
+                      color: theme.palette.primary.main,
+                      fontWeight: 600,
+                    },
+                  }}
+                >
+                  <Tab label="All" value="all" />
+                  <Tab label="Today" value="today" />
+                  <Tab label="Last Week" value="lastWeek" />
+                  <Tab label="Last Month" value="lastMonth" />
+                </Tabs>
+              </Box>
+
+              <Box
+                sx={{
+                  flex: 1,
+                  mt: 1,
+                  minHeight: isSmallScreen ? "180px" : "220px",
+                }}
+              >
+                {renderBarChart(dashboardData.registrationData[activeTab])}
+              </Box>
+            </CardContent>
+          </Card>
           {/* Registration Overview */}
           <Grid
             item
-            xs={12}
-            md={4}
+            xs={4}
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%",
+              minWidth: "30%",
+              "@media (max-width: 600px)": {
+                minWidth: "100%",
+                width: "100%",
+              },
             }}
           >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "250px",
+                minHeight: "190px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -624,18 +705,21 @@ const AdminDashboard = () => {
           {/* Institution Distribution */}
           <Grid
             item
-            xs={12}
-            md={4}
+            xs={4}
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%",
+              minWidth: "30%",
+              "@media (max-width: 600px)": {
+                minWidth: "100%",
+                width: "100%",
+              },
             }}
           >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "250px",
+                minHeight: "190px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -693,18 +777,21 @@ const AdminDashboard = () => {
           {/* Most Recent Activities (10 activities) */}
           <Grid
             item
-            xs={12}
-            md={4}
+            xs={4}
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%",
+              minWidth: "30%",
+              "@media (max-width: 600px)": {
+                minWidth: "100%",
+                width: "100%",
+              },
             }}
           >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "250px",
+                minHeight: "190px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",

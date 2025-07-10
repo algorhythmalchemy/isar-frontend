@@ -34,6 +34,8 @@ import Tooltip from "@mui/material/Tooltip";
 import Badge from "@mui/material/Badge";
 import Chip from "@mui/material/Chip";
 import ClarificationActions from "../ClarificationActions";
+import Paper from "@mui/material/Paper";
+import Divider from "@mui/material/Divider";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -1190,82 +1192,129 @@ const ClarificationCollege = () => {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom component="h1">
-        College -{institutionData?.name}
-      </Typography>
-      {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
-        <ClarificationTable
-          data={clarificationHistData?.data}
-          onClarify={handleClarify}
-          onView={handleView}
-          onReopen={handleReopen}
-          getInitData={getInitData}
-          onSubmitted={handleOnSubmitted}
-          onReview={handleReview}
-        />
-      ) : (
-        <Box display={"flex"} justifyContent={"flex-end"}>
-          <Button
-            variant="contained"
-            onClick={handleCreateClarification}
-            color="warning"
-            sx={{ textTransform: "capitalize" }}
-          >
-            Start Clarification
-          </Button>
-        </Box>
-      )}
-      {steps?.map((stepName, index) => (
-        <Accordion
-          key={index}
-          expanded={expandedIndex === index}
-          onChange={() =>
-            setExpandedIndex((prev) => (prev === index ? null : index))
-          }
-          sx={{
-            borderColor: "warning.main",
-            "&:before": { display: "none" },
-            my: 1,
-          }}
-        >
-          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="space-between"
-              width="98%"
-            >
-              <Typography variant="h6">{stepName}</Typography>
-              {clarificationVer && (
-                <Tooltip title={`Clarification Version ${clarificationVer}`}>
-                  <Badge badgeContent={clarificationVer} color="info">
-                    <Chip
-                      label="Clarification"
-                      size="small"
-                      color="warning"
-                      variant="filled"
-                    />
-                  </Badge>
-                </Tooltip>
-              )}
-            </Box>
-          </AccordionSummary>
-          {clarificationId ? (
-            <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+      <Grid container spacing={2}>
+        <Grid size={12}>
+          <Paper sx={{ p: 1 }} elevation={3}>
+            <Typography variant="h5" color="textPrimary">
+              {institutionData?.name}{" "}
+              <Chip
+                label={institutionData?.instituteType}
+                size="small"
+                color="info"
+                variant="filled"
+                clickable={false}
+                onClick={() => {}}
+              />
+            </Typography>
+          </Paper>
+        </Grid>
+        <Grid size={12}>
+          {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
+            <ClarificationTable
+              data={clarificationHistData?.data}
+              onClarify={handleClarify}
+              onView={handleView}
+              onReopen={handleReopen}
+              getInitData={getInitData}
+              onSubmitted={handleOnSubmitted}
+              onReview={handleReview}
+            />
           ) : (
-            <AccordionDetails>
-              {stepRenderers[stepName] ? (
-                stepRenderers[stepName]()
-              ) : (
-                <Typography>No content configured for this step.</Typography>
-              )}
-              {stepName === "General Details" && renderAccreditationHistory()}
-              {stepName === "Academic Details" && renderProgrammes()}
-            </AccordionDetails>
+            <Paper
+              sx={{ display: "flex", justifyContent: "space-between", p: 1 }}
+              elevation={3}
+            >
+              <Typography variant="h6" color="info">
+                No Clarification Found
+              </Typography>
+              <Button
+                variant="contained"
+                onClick={handleCreateClarification}
+                color="warning"
+                sx={{ textTransform: "capitalize" }}
+              >
+                Start Clarification
+              </Button>
+            </Paper>
           )}
-        </Accordion>
-      ))}
-      {/* {clarificationId && (
+        </Grid>
+        <Grid size={12}>
+          <Divider variant="middle">
+            <Typography variant="h6" color="info">
+              IRBA {clarificationId ? "Submitted Details" : "Preview"}
+            </Typography>
+          </Divider>
+          {steps?.map((stepName, index) => (
+            <Accordion
+              key={index}
+              expanded={expandedIndex === index}
+              onChange={() =>
+                setExpandedIndex((prev) => (prev === index ? null : index))
+              }
+              sx={{
+                backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
+                color: (theme) => ` ${theme.palette.common.black}`,
+                border: 0.2,
+                borderColor: (theme) =>
+                  `${
+                    clarificationVer
+                      ? theme.palette.warning.light
+                      : theme.palette.info.light
+                  }`,
+                "&:before": { display: "none" },
+                borderRadius: "12px",
+                my: 1,
+              }}
+              elevation={4}
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Box
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="space-between"
+                  width="98%"
+                >
+                  <Typography variant="h6">{stepName}</Typography>
+                  {clarificationVer && (
+                    <Tooltip
+                      title={`Clarification Version ${clarificationVer}`}
+                    >
+                      <Badge badgeContent={clarificationVer} color="info">
+                        <Chip
+                          label="Clarification"
+                          size="small"
+                          color="warning"
+                          variant="filled"
+                          clickable={false}
+                          onClick={() => {}}
+                        />
+                      </Badge>
+                    </Tooltip>
+                  )}
+                </Box>
+              </AccordionSummary>
+              {clarificationId ? (
+                <AccordionDetails>
+                  {renderEditComponent(stepName)}
+                </AccordionDetails>
+              ) : (
+                <AccordionDetails>
+                  {stepRenderers[stepName] ? (
+                    stepRenderers[stepName]()
+                  ) : (
+                    <Typography>
+                      No content configured for this step.
+                    </Typography>
+                  )}
+                  {stepName === "General Details" &&
+                    renderAccreditationHistory()}
+                  {stepName === "Academic Details" && renderProgrammes()}
+                </AccordionDetails>
+              )}
+            </Accordion>
+          ))}
+        </Grid>
+        {/* {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           {status === STATUS_CLARIFICATIONS?.REVIEW ? (
             <Button
@@ -1296,11 +1345,14 @@ const ClarificationCollege = () => {
           )}
         </Box>
       )} */}
-      <ClarificationActions
-        clarificationId={clarificationId}
-        status={status}
-        handleSubmitClarification={handleSubmitClarification}
-      />
+        <Grid size={12}>
+          <ClarificationActions
+            clarificationId={clarificationId}
+            status={status}
+            handleSubmitClarification={handleSubmitClarification}
+          />
+        </Grid>
+      </Grid>
     </Box>
   );
 };

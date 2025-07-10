@@ -20,6 +20,7 @@ import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import { getLearningTeaching } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 export default function LearningSectionForm() {
   const { userInfo } = useAuth();
@@ -657,13 +658,14 @@ export default function LearningSectionForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
+                      QuestionId={"5.7"}
                       namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}
                       nameFile={`form5Learning7Doc[${idx}].fileId`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {

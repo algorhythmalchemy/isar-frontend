@@ -3,13 +3,15 @@ import React, { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
-  TableCell,
   TableContainer,
   TableHead,
   TableRow,
   Paper,
   Button,
   Grid,
+  styled,
+  tableCellClasses,
+  TableCell,
 } from "@mui/material";
 import dayjs from "dayjs";
 import { useRouter } from "next/router";
@@ -29,6 +31,26 @@ import {
 } from "@/store/irbaClarificationSlice";
 import { STATUS_INSTITUTE } from "@/components/Clarification/clarificationConstants";
 import InstitutionActionButtons from "./InstitutionActionButtons";
+
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: theme.palette.common.black,
+    color: theme.palette.common.white,
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+  },
+}));
+
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  "&:nth-of-type(odd)": {
+    backgroundColor: theme.palette.action.hover,
+  },
+  // hide last border
+  "&:last-child td, &:last-child th": {
+    border: 0,
+  },
+}));
 
 const ManageIrbaTable = () => {
   const { userInfo } = useAuth();
@@ -183,38 +205,38 @@ const ManageIrbaTable = () => {
 
   return (
     <TableContainer component={Paper} sx={{ mt: 4 }}>
-      <Table>
+      <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
-            <TableCell>Sr No</TableCell>
-            <TableCell>ASHIE ID</TableCell>
-            <TableCell>Institute Name</TableCell>
-            <TableCell>Institute Type</TableCell>
-            <TableCell>Due Date</TableCell>
-            <TableCell>Assign Date</TableCell>
-            <TableCell>Status</TableCell>
-            <TableCell>Action</TableCell>
+            <StyledTableCell>Sr No</StyledTableCell>
+            <StyledTableCell>ASHIE ID</StyledTableCell>
+            <StyledTableCell>Institute Name</StyledTableCell>
+            <StyledTableCell>Institute Type</StyledTableCell>
+            <StyledTableCell>Assign Date</StyledTableCell>
+            <StyledTableCell>Due Date</StyledTableCell>
+            <StyledTableCell>Status</StyledTableCell>
+            <StyledTableCell>Action</StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {institutesData &&
             institutesData?.data?.length > 0 &&
             institutesData?.data.map((institution, index) => (
-              <TableRow key={institution.instituteId}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell>{institution.aisheId}</TableCell>
-                <TableCell>{institution.name}</TableCell>
-                <TableCell>{institution.instituteType}</TableCell>
-                <TableCell>
+              <StyledTableRow key={institution.instituteId}>
+                <StyledTableCell>{index + 1}</StyledTableCell>
+                <StyledTableCell>{institution.aisheId}</StyledTableCell>
+                <StyledTableCell>{institution.name}</StyledTableCell>
+                <StyledTableCell>{institution.instituteType}</StyledTableCell>
+                <StyledTableCell>
                   {dayjs(institution.assigned_date).format(
                     "DD/MM/YYYY, hh:mm A"
                   )}
-                </TableCell>
-                <TableCell>
+                </StyledTableCell>
+                <StyledTableCell>
                   {dayjs(institution.due_date).format("DD/MM/YYYY, hh:mm A")}
-                </TableCell>
-                <TableCell>{institution.status}</TableCell>
-                <TableCell>
+                </StyledTableCell>
+                <StyledTableCell>{institution.status}</StyledTableCell>
+                <StyledTableCell>
                   <Grid container spacing={1}>
                     <Grid size={12}>
                       <Button
@@ -250,8 +272,8 @@ const ManageIrbaTable = () => {
                       />
                     </Grid>
                   </Grid>
-                </TableCell>
-              </TableRow>
+                </StyledTableCell>
+              </StyledTableRow>
             ))}
         </TableBody>
       </Table>

@@ -39,6 +39,7 @@
     "recharts": "^2.15.3",
     "socket.io-client": "^4.8.1",
     "string-replace-loader": "^3.1.0",
+    "xlsx": "^0.18.5",
     "yup": "^1.6.1"
   },
   "devDependencies": {

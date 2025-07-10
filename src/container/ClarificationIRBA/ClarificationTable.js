@@ -10,6 +10,8 @@ import {
   Button,
   Typography,
   Box,
+  tableCellClasses,
+  styled,
 } from "@mui/material";
 import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
@@ -19,6 +21,26 @@ import {
   STATUS_CLARIFICATIONS,
   STATUS_INSTITUTE,
 } from "@/components/Clarification/clarificationConstants";
+
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: theme.palette.common.black,
+    color: theme.palette.common.white,
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+  },
+}));
+
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  "&:nth-of-type(odd)": {
+    backgroundColor: theme.palette.action.hover,
+  },
+  // hide last border
+  "&:last-child td, &:last-child th": {
+    border: 0,
+  },
+}));
 
 const ClarificationTable = ({
   data = [],
@@ -178,33 +200,33 @@ const ClarificationTable = ({
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
-            <TableCell>
+            <StyledTableCell>
               <strong>No.</strong>
-            </TableCell>
-            <TableCell>
+            </StyledTableCell>
+            <StyledTableCell>
               <strong>Status</strong>
-            </TableCell>
-            <TableCell>
+            </StyledTableCell>
+            <StyledTableCell>
               <strong>Created At</strong>
-            </TableCell>
-            <TableCell>
+            </StyledTableCell>
+            <StyledTableCell>
               <strong>Updated At</strong>
-            </TableCell>
-            <TableCell>
+            </StyledTableCell>
+            <StyledTableCell>
               <strong>Actions</strong>
-            </TableCell>
+            </StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {data?.length > 0 &&
             data.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell>{row.number}</TableCell>
-                <TableCell>{row.status}</TableCell>
-                <TableCell>{row.createdAt}</TableCell>
-                <TableCell>{row.updatedAt}</TableCell>
-                <TableCell>{renderActionButton(row)}</TableCell>
-              </TableRow>
+              <StyledTableRow key={row.id}>
+                <StyledTableCell>{row.number}</StyledTableCell>
+                <StyledTableCell>{row.status}</StyledTableCell>
+                <StyledTableCell>{row.createdAt}</StyledTableCell>
+                <StyledTableCell>{row.updatedAt}</StyledTableCell>
+                <StyledTableCell>{renderActionButton(row)}</StyledTableCell>
+              </StyledTableRow>
             ))}
         </TableBody>
       </Table>

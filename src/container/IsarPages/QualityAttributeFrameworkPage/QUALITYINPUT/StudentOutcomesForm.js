@@ -19,6 +19,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getStudentOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 function StudentOutcomesForm() {
   const { userInfo } = useAuth();
@@ -284,12 +285,13 @@ function StudentOutcomesForm() {
                 component="fieldset"
                 error={Boolean(metaDocs2.touched && metaDocs2.error)}
               >
-                <SuportingDocument
+                <SupportingExcelDocument
+                  QuestionId={"8.2"}
                   namePurpose={`${docsGrad.name}.purpose`}
                   namepreviewUrl={`${docsGrad.name}.previewUrl`}
                   nameFile={`${docsGrad.name}.fileId`}
-                  acceptedFileTypes=".pdf"
-                  maxFileSizeMB={10}
+                  acceptedFileTypes=".xlsx,.xls"
+                  maxFileSizeMB={2}
                   fullWidth
                   title="Choose a file"
                   placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -416,12 +418,13 @@ function StudentOutcomesForm() {
                     component="fieldset"
                     error={Boolean(metaDocs4.touched && metaDocs4.error)}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
+                      QuestionId={"8.4"}
                       namePurpose={`${docsDB.name}.purpose`}
                       nameFile={`${docsDB.name}.fileId`}
                       namepreviewUrl={`${docsDB.name}.previewUrl`}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       fullWidth
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

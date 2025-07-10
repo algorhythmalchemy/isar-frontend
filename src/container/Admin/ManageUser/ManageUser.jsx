@@ -62,6 +62,7 @@ import {
   getOrganisationById,
 } from "@/lib/axiosApiServices";
 import { handleError, ERROR_TYPES, isErrorType } from "@/utils/errorHandler";
+import { useAuth } from "@/context/AuthContext";
 
 // Validation Schema
 const userValidationSchema = Yup.object({
@@ -117,6 +118,8 @@ const ManageUser = () => {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState("");
   const [isOrgRolesLoading, setIsOrgRolesLoading] = useState(false);
+  const { roles, userInfo } = useAuth();
+  const userId = userInfo?.userId?.toLowerCase();
 
   // Define handleSubmit first
   const handleSubmit = async (values) => {
@@ -124,7 +127,7 @@ const ManageUser = () => {
       const payload = {
         ...values,
         mobile: values.mobile.toString(),
-        updateBy: "3d188576-45de-454b-bc48-6896ee3aff38",
+        updateBy: userId,
       };
 
       if (editMode) {
