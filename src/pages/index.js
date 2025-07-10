@@ -4,7 +4,8 @@ import React from "react";
 import { useAuth } from "@/context/AuthContext";
 import DashboardView from "@/container/DashboardView";
 import Coordinator from "@/container/CoordiratorDashboard";
-import Admindashboard from "@/pages/admin/dashboard";
+import AdminDashboard from "@/container/Dashboard/DashboardAdmin";
+import CoordinatorDashboard from "@/container/Dashboard/DashboardCoordinator";
 
 export default function Home() {
   const { roles, userInfo } = useAuth();
@@ -12,10 +13,10 @@ export default function Home() {
 
   return (
     <>
-      {userRole === "admin" && <Admindashboard />}
+      {userRole === "admin" && <AdminDashboard />}
       {userRole === "hei" && <DashboardView />}
+      {/* {userRole === "coordinator" && <CoordinatorDashboard />} */}
       {userRole === "coordinator" && <Coordinator />}
-
       {/* Optional fallback for unknown roles */}
       {!["hei", "coordinator", "admin"].includes(userRole) && (
         <div>No dashboard available for this role.</div>
