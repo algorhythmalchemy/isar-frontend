@@ -108,7 +108,12 @@ export default function FinancialResourcesForm() {
 
       setFieldValue(
         "form1Financial3",
-        res?.financialSustainabilityControls?.supportingDocuments
+        res?.financialSustainabilityControls?.supportingDocuments.map(
+          (item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          })
+        ) || []
       );
     } catch (error) {
       console.log(error);
