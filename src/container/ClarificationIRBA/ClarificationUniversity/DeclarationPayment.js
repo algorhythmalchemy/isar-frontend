@@ -21,6 +21,7 @@ import Button from "@mui/material/Button";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
+import { deepMerge } from "@/components/Clarification/clarificationConstants";
 
 export default function DeclarationPayment({
   previewData,
@@ -121,6 +122,10 @@ export default function DeclarationPayment({
 
     const savePayload = getClarificationPayload(newClarificationData);
     setPayload(savePayload);
+    // console.log("clarificationData", clarificationData);
+    // console.log("savedPayload", savePayload);
+    // const merged = deepMerge(clarificationData, savePayload);
+    // console.log("merged Payload", JSON.stringify(merged, null, 2));
     // 3. Close dialog
     closeClarificationDialog();
   };

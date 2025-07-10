@@ -17,3 +17,41 @@ export const STATUS_INSTITUTE = {
   OVERDUE: "OVERDUE",
   REASSIGNED: "REASSIGNED",
 };
+
+export const deepMerge = (target, source) => {
+  // If target is null or undefined, use source entirely
+  if (target === null || target === undefined) {
+    return Array.isArray(source)
+      ? source.map((item) => deepMerge(undefined, item))
+      : typeof source === "object"
+      ? deepMerge({}, source)
+      : source;
+  }
+
+  // If both are arrays, merge index-wise
+  if (Array.isArray(target) && Array.isArray(source)) {
+    const maxLength = Math.max(target.length, source.length);
+    const merged = [];
+    for (let i = 0; i < maxLength; i++) {
+      merged[i] = deepMerge(target[i], source[i]);
+    }
+    return merged;
+  }
+
+  // If both are objects, merge keys recursively
+  if (
+    typeof target === "object" &&
+    typeof source === "object" &&
+    !Array.isArray(target) &&
+    !Array.isArray(source)
+  ) {
+    const result = { ...target };
+    for (const key of Object.keys(source)) {
+      result[key] = deepMerge(target[key], source[key]);
+    }
+    return result;
+  }
+
+  // Primitive or type mismatch: override
+  return source;
+};

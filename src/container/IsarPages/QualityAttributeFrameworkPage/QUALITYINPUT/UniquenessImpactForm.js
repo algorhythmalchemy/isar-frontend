@@ -199,6 +199,10 @@ const UniquenessImpactForm = () => {
           label="1. Title"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA1)}
+          error={Boolean(
+            errorform11IUPartA1.touched && errorform11IUPartA1.error
+          )}
+          helperText={errorform11IUPartA1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -211,6 +215,10 @@ const UniquenessImpactForm = () => {
           label="2. A brief note on the institution’s uniqueness"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA2)}
+          error={Boolean(
+            errorform11IUPartA2.touched && errorform11IUPartA2.error
+          )}
+          helperText={errorform11IUPartA2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -223,6 +231,10 @@ const UniquenessImpactForm = () => {
           label="3. Context of Uniqueness – explain the rationale, institutional opportunities and other related aspects"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA3)}
+          error={Boolean(
+            errorform11IUPartA3.touched && errorform11IUPartA3.error
+          )}
+          helperText={errorform11IUPartA3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -235,6 +247,10 @@ const UniquenessImpactForm = () => {
           label="4. Describe how this uniqueness was conceptualised and integrated with the institutional vision and plan"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA4)}
+          error={Boolean(
+            errorform11IUPartA4.touched && errorform11IUPartA4.error
+          )}
+          helperText={errorform11IUPartA4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -247,6 +263,10 @@ const UniquenessImpactForm = () => {
           label="5. Period of implementation"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA5)}
+          error={Boolean(
+            errorform11IUPartA5.touched && errorform11IUPartA5.error
+          )}
+          helperText={errorform11IUPartA5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -296,6 +316,10 @@ const UniquenessImpactForm = () => {
           label="1. Stakeholders identified/impacted by the initiative taken (indicate the relevance of the stakeholders for the chosen initiative)"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB1)}
+          error={Boolean(
+            errorform11IUPartB1.touched && errorform11IUPartB1.error
+          )}
+          helperText={errorform11IUPartB1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -308,6 +332,10 @@ const UniquenessImpactForm = () => {
           label="2. Identified areas of focus for improving the stakeholder’s taken"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB2)}
+          error={Boolean(
+            errorform11IUPartB2.touched && errorform11IUPartB2.error
+          )}
+          helperText={errorform11IUPartB2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -320,6 +348,10 @@ const UniquenessImpactForm = () => {
           label="3. Specific steps taken to identify and validate the activities taken up under the unique initiatives"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB3)}
+          error={Boolean(
+            errorform11IUPartB3.touched && errorform11IUPartB3.error
+          )}
+          helperText={errorform11IUPartB3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -332,6 +364,10 @@ const UniquenessImpactForm = () => {
           label="4. Resources committed or required including finance, people, etc. for this initiative"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB4)}
+          error={Boolean(
+            errorform11IUPartB4.touched && errorform11IUPartB4.error
+          )}
+          helperText={errorform11IUPartB4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -344,6 +380,10 @@ const UniquenessImpactForm = () => {
           label="5. Communication strategy adopted for involving external and internal stakeholders"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB5)}
+          error={Boolean(
+            errorform11IUPartB5.touched && errorform11IUPartB5.error
+          )}
+          helperText={errorform11IUPartB5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -356,6 +396,10 @@ const UniquenessImpactForm = () => {
           label="6. Collaboration with Govt./industry/community /NGOs, etc. if any"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB6)}
+          error={Boolean(
+            errorform11IUPartB6.touched && errorform11IUPartB6.error
+          )}
+          helperText={errorform11IUPartB6.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -368,6 +412,10 @@ const UniquenessImpactForm = () => {
           label="7. Challenges faced, if any and strategies adopted to overcome them"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB7)}
+          error={Boolean(
+            errorform11IUPartB7.touched && errorform11IUPartB7.error
+          )}
+          helperText={errorform11IUPartB7.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -417,6 +465,10 @@ const UniquenessImpactForm = () => {
           label="1. Sample success stories of individuals who were impacted (provide one-page signed sample testimonials with contact details)"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC1)}
+          error={Boolean(
+            errorform11IUPartC1.touched && errorform11IUPartC1.error
+          )}
+          helperText={errorform11IUPartC1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -429,6 +481,10 @@ const UniquenessImpactForm = () => {
           label="2. Plan for sustaining the initiative"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC2)}
+          error={Boolean(
+            errorform11IUPartC2.touched && errorform11IUPartC2.error
+          )}
+          helperText={errorform11IUPartC2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -441,6 +497,10 @@ const UniquenessImpactForm = () => {
           label="3. Impact of the initiative on the institution in areas such as image and branding, attracting more students, campus placements, getting contributions, financial incentives, etc."
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC3)}
+          error={Boolean(
+            errorform11IUPartC3.touched && errorform11IUPartC3.error
+          )}
+          helperText={errorform11IUPartC3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -453,6 +513,10 @@ const UniquenessImpactForm = () => {
           label="4. Comment on the potential replicability of the initiative"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC4)}
+          error={Boolean(
+            errorform11IUPartC4.touched && errorform11IUPartC4.error
+          )}
+          helperText={errorform11IUPartC4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -465,6 +529,10 @@ const UniquenessImpactForm = () => {
           label="5. Names and contact details of 3 referees (including the collaborators, if any) for validating the claims made during the assessment"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC5)}
+          error={Boolean(
+            errorform11IUPartC5.touched && errorform11IUPartC5.error
+          )}
+          helperText={errorform11IUPartC5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -513,6 +581,10 @@ const UniquenessImpactForm = () => {
           label="1. Title"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA1)}
+          error={Boolean(
+            errorform11SPartA1.touched && errorform11SPartA1.error
+          )}
+          helperText={errorform11SPartA1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -525,6 +597,10 @@ const UniquenessImpactForm = () => {
           label="2. Brief description of the challenges faced for the progress of the institution"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA2)}
+          error={Boolean(
+            errorform11SPartA2.touched && errorform11SPartA2.error
+          )}
+          helperText={errorform11SPartA2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -537,6 +613,10 @@ const UniquenessImpactForm = () => {
           label="3. Limitations posed by Situatedness affecting specific aspects related to the growth of the institution"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA3)}
+          error={Boolean(
+            errorform11SPartA3.touched && errorform11SPartA3.error
+          )}
+          helperText={errorform11SPartA3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -584,6 +664,10 @@ const UniquenessImpactForm = () => {
           label="1. Identified areas of focus for overcoming the challenges faced due to Situatedness"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB1)}
+          error={Boolean(
+            errorform11SPartB1.touched && errorform11SPartB1.error
+          )}
+          helperText={errorform11SPartB1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -596,6 +680,10 @@ const UniquenessImpactForm = () => {
           label="2. Stakeholders identified/impacted by Situatedness (indicate the relevance of the stakeholders impacted by the challenge)"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB2)}
+          error={Boolean(
+            errorform11SPartB2.touched && errorform11SPartB2.error
+          )}
+          helperText={errorform11SPartB2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -608,6 +696,10 @@ const UniquenessImpactForm = () => {
           label="3. Specific steps taken to identify and validate the activities taken /to be taken to address the challenges"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB3)}
+          error={Boolean(
+            errorform11SPartB3.touched && errorform11SPartB3.error
+          )}
+          helperText={errorform11SPartB3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -620,6 +712,10 @@ const UniquenessImpactForm = () => {
           label="4. Potential collaboration with Govt./industry/community /NGOs, etc."
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB4)}
+          error={Boolean(
+            errorform11SPartB4.touched && errorform11SPartB4.error
+          )}
+          helperText={errorform11SPartB4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -632,6 +728,10 @@ const UniquenessImpactForm = () => {
           label="5. Resources committed or required such as finance, people, etc. for overcoming the challenges"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB5)}
+          error={Boolean(
+            errorform11SPartB5.touched && errorform11SPartB5.error
+          )}
+          helperText={errorform11SPartB5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -644,6 +744,10 @@ const UniquenessImpactForm = () => {
           label="6. Communication strategy adopted for involving external and internal stakeholders"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB6)}
+          error={Boolean(
+            errorform11SPartB6.touched && errorform11SPartB6.error
+          )}
+          helperText={errorform11SPartB6.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -654,7 +758,7 @@ const UniquenessImpactForm = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11SPartCSD?.touched && errorform11SPartCSD?.error
+            errorform11SPartBSD?.touched && errorform11SPartBSD?.error
           )}
         >
           <SuportingDocument
@@ -668,8 +772,8 @@ const UniquenessImpactForm = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11SPartCSD?.touched && errorform11SPartCSD?.error && (
-            <FormHelperText>{errorform11SPartCSD?.error}</FormHelperText>
+          {errorform11SPartBSD?.touched && errorform11SPartBSD?.error && (
+            <FormHelperText>{errorform11SPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>
@@ -691,6 +795,10 @@ const UniquenessImpactForm = () => {
           label="1. Improvements achieved/ envisaged through the proposed activity for overcoming the challenges"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC1)}
+          error={Boolean(
+            errorform11SPartC1.touched && errorform11SPartC1.error
+          )}
+          helperText={errorform11SPartC1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -703,6 +811,10 @@ const UniquenessImpactForm = () => {
           label="2. Plan for sustaining the intervention to overcome the challenges in a defined period of time"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC2)}
+          error={Boolean(
+            errorform11SPartC2.touched && errorform11SPartC2.error
+          )}
+          helperText={errorform11SPartC2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -715,6 +827,10 @@ const UniquenessImpactForm = () => {
           label="3. Trajectory of the initiative /intervention which is likely to strengthen the institution"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC3)}
+          error={Boolean(
+            errorform11SPartC3.touched && errorform11SPartC3.error
+          )}
+          helperText={errorform11SPartC3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -727,6 +843,10 @@ const UniquenessImpactForm = () => {
           label="4. Comment on the potential replicability of the initiative, if applicable"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC4)}
+          error={Boolean(
+            errorform11SPartC4.touched && errorform11SPartC4.error
+          )}
+          helperText={errorform11SPartC4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -739,6 +859,10 @@ const UniquenessImpactForm = () => {
           label="5. Names and contact details of 3 referees (including the collaborators, if any) for validating the claims made during the assessment"
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC5)}
+          error={Boolean(
+            errorform11SPartC5.touched && errorform11SPartC5.error
+          )}
+          helperText={errorform11SPartC5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -749,7 +873,7 @@ const UniquenessImpactForm = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11SPartBSD?.touched && errorform11SPartBSD?.error
+            errorform11SPartCSD?.touched && errorform11SPartCSD?.error
           )}
         >
           <SuportingDocument
@@ -763,8 +887,8 @@ const UniquenessImpactForm = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11SPartBSD?.touched && errorform11SPartBSD?.error && (
-            <FormHelperText>{errorform11SPartBSD?.error}</FormHelperText>
+          {errorform11SPartCSD?.touched && errorform11SPartCSD?.error && (
+            <FormHelperText>{errorform11SPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>

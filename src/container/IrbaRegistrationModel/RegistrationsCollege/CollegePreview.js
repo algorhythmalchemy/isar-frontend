@@ -621,18 +621,112 @@ const CollegePreview = ({
           )}
       </Box>
     );
+  const renderSraRecognitions = () =>
+    previewData &&
+    previewData?.academicInformationForClg?.sraCompliance
+      ?.isOffersRecognizedPrograms &&
+    previewData &&
+    previewData?.academicInformationForClg?.sraCompliance?.recognizedPrograms
+      ?.length > 0 && (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          SRA Recognitions
+        </Typography>
+        {previewData &&
+          previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
+            (recognition, index) => (
+              <Box
+                key={index}
+                sx={{
+                  mb: 2,
+                  p: 2,
+                  border: "1px solid #ddd",
+                  borderRadius: 1,
+                  backgroundColor: "white",
+                }}
+              >
+                <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
+                  Recognition {index + 1}
+                </Typography>
+                <DataRow
+                  label="SRA Recognition Body"
+                  value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
+                />
+                <DataRow
+                  label="SRA Recognition Document"
+                  value={formatDisplayValue(
+                    recognition.recognitionDocument?.fileId,
+                    "file"
+                  )}
+                />
+              </Box>
+            )
+          )}
+      </Box>
+    );
+
+  const renderUniversitiesAffilitions = () =>
+    previewData &&
+    previewData?.academicInformationForClg?.affiliatingUniversities?.length >
+      0 && (
+      <Box
+        sx={{
+          mt: 3,
+          p: 2,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          bgcolor: "#f9f9f9",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          University Affiliations
+        </Typography>
+
+        {previewData.academicInformationForClg.affiliatingUniversities.map(
+          (recognition, index) => (
+            <Box
+              key={index}
+              sx={{
+                mb: 2,
+                p: 2,
+                border: "1px solid #ddd",
+                borderRadius: 1,
+                backgroundColor: "white",
+              }}
+            >
+              <DataRow
+                label="State"
+                value={recognition.state?.stateName || "N/A"}
+              />
+
+              <DataRow
+                label="University Name"
+                value={recognition.universityName?.universityName || "N/A"}
+              />
+
+              <DataRow
+                label="Affiliation Letter Document"
+                value={formatDisplayValue(
+                  recognition.affiliationLetterDocument?.fileId,
+                  "file"
+                )}
+              />
+            </Box>
+          )
+        )}
+      </Box>
+    );
 
   const renderAcademicDetails = () => (
     <>
-      <DataRow
-        label="Offers programs recognized by SRA?"
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformationForClg?.sraCompliance
-              ?.isOffersRecognizedPrograms,
-          "boolean"
-        )}
-      />
       <DataRow
         label="Type of College"
         value={
@@ -642,6 +736,27 @@ const CollegePreview = ({
           "N/A"
         }
       />
+      <DataRow
+        label="Type Of College File"
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.academicInformationForClg?.collegeAffiliationDetails
+              ?.universityAffiliationDocumentId?.fileId,
+          "file"
+        )}
+      />
+      <DataRow
+        label="Offers programs recognized by SRA?"
+        value={formatDisplayValue(
+          previewData &&
+            previewData?.academicInformationForClg?.sraCompliance
+              ?.isOffersRecognizedPrograms,
+          "boolean"
+        )}
+      />
+      {renderSraRecognitions()}
+
+      {renderUniversitiesAffilitions()}
       <DataRow
         label="College Discipline"
         value={
@@ -827,58 +942,6 @@ const CollegePreview = ({
       )
     );
   };
-
-  const renderSraRecognitions = () =>
-    previewData &&
-    previewData?.academicInformationForClg?.sraCompliance
-      ?.isOffersRecognizedPrograms &&
-    previewData &&
-    previewData?.academicInformationForClg?.sraCompliance?.recognizedPrograms
-      ?.length > 0 && (
-      <Box
-        sx={{
-          mt: 3,
-          p: 2,
-          border: "1px solid #ccc",
-          borderRadius: 2,
-          bgcolor: "#f9f9f9",
-        }}
-      >
-        <Typography variant="h6" gutterBottom>
-          SRA Recognitions
-        </Typography>
-        {previewData &&
-          previewData?.academicInformationForClg.sraCompliance.recognizedPrograms?.map(
-            (recognition, index) => (
-              <Box
-                key={index}
-                sx={{
-                  mb: 2,
-                  p: 2,
-                  border: "1px solid #ddd",
-                  borderRadius: 1,
-                  backgroundColor: "white",
-                }}
-              >
-                <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Recognition {index + 1}
-                </Typography>
-                <DataRow
-                  label="SRA Recognition Body"
-                  value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
-                />
-                <DataRow
-                  label="SRA Recognition Document"
-                  value={formatDisplayValue(
-                    recognition.recognitionDocument?.fileId,
-                    "file"
-                  )}
-                />
-              </Box>
-            )
-          )}
-      </Box>
-    );
 
   const renderDeclarationPayment = () => (
     <>

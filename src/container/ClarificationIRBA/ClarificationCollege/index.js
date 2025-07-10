@@ -114,7 +114,7 @@ const steps = [
   "Declaration & Payment",
 ];
 
-const ClarificationCollege = ({ onEdit, error }) => {
+const ClarificationCollege = () => {
   const dispatch = useDispatch();
   const { notify } = useNotifier();
   const [editIndex, setEditIndex] = useState(null);
@@ -945,14 +945,14 @@ const ClarificationCollege = ({ onEdit, error }) => {
           setGeneralDetailsData(res?.data?.generalInformation);
           const newData =
             res?.data?.academicInformation?.academicProgramDetails || null;
-
+          const filterNewData = [];
           if (
             newData &&
             newData.totalProgramsByLevel &&
             newData.programDisciplinesByLevel
           ) {
             const data = { ...newData };
-            const filterNewData = [];
+
             data.totalProgramsByLevel.forEach((element) => {
               const levelId = element?.level?.levelId;
               if (levelId) {
@@ -962,11 +962,11 @@ const ClarificationCollege = ({ onEdit, error }) => {
                 });
               }
             });
-            setAcadamicDetailsData({
-              ...res?.data?.academicInformation,
-              ...filterNewData,
-            });
           }
+          setAcadamicDetailsData({
+            ...res?.data?.academicInformation,
+            ...filterNewData,
+          });
         }
       })
       .catch((err) => {
