@@ -25,9 +25,7 @@ const initialState = {
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
-    form1Curriculum7Doc: [
-      { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
-    ],
+    form1Curriculum7Doc: [],
     form1Curriculum8: "",
     form1Curriculum81: "",
     form1Curriculum82: "",

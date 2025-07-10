@@ -47,7 +47,56 @@ const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
 
 // Define per-step validation schemas
 const stepSchemas = [
-  /* ... */
+  Yup.object().shape({
+    form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
+    form1Curriculum1Doc: Yup.object().shape({
+      purpose: Yup.string().when("form1Curriculum1", {
+        is: true,
+        then: (schema) =>
+          schema.required("Purpose is required when curriculum is selected"),
+        otherwise: (schema) => schema.notRequired(),
+      }),
+      fileId: Yup.string().when("form1Curriculum1", {
+        is: true,
+        then: (schema) => schema.required("Please upload a file"),
+        otherwise: (schema) => schema.notRequired(),
+      }),
+      questionId: Yup.string(), // keep as is, since static
+      previewUrl: Yup.string(), // optional preview URL
+    }),
+
+    form1Curriculum2: Yup.array().min(1, "Please select at least one option"),
+    form1Curriculum3: Yup.array().min(1, "Please select at least one option"),
+    form1Curriculum5: Yup.array().min(1, "Please select at least one option"),
+    form1Curriculum6: Yup.array().min(1, "Please select at least one option"),
+    form1Curriculum42: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum44: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum45: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+
+    form1Curriculum71: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+
+    form1Curriculum81: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+
+    form1Curriculum4Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+          questionId: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+  }),
 ];
 
 export default function QualityFormContainer() {
