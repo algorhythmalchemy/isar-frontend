@@ -1,90 +1,228 @@
 import React from "react";
-import { Box, Grid, Typography } from "@mui/material";
-import CurriculamAC from "./CurriculamAC";
-import FacultyResourcesAC from "./FacultyResourcesAC";
-import InfrastructureAC from "./InfrastructureAC";
-import FinancialResourcesAC from "./FinancialResourcesAC";
-import LearningAndTeachingAC from "./LearningAndTeachingAC";
-import ExtendedCurricularAC from "./ExtendedCurricularAC";
-import GovernanceAndAdministrationAC from "./GovernanceAndAdministrationAC";
-import StudentOutcomesAC from "./StudentOutcomesAC";
-import ResearchAndInnovationAC from "./ResearchAndInnovationAC";
-import SustainabilityOutcomesAC from "./SustainabilityOutcomesAC";
-import UniquenessImpactAC from "./UniquenessImpactAC";
+import { useSelector, useDispatch } from "react-redux";
+import { Formik, Form } from "formik";
+import * as Yup from "yup";
+import {
+  Paper,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Button,
+  Typography,
+  Box,
+} from "@mui/material";
+
+import { lazy, Suspense, useState } from "react";
+
+const CurriculumForm = lazy(() => import("./CurriculamAC"));
+
+// Define per-step validation schemas
+const stepSchemas = [
+  /* ... */
+];
 
 const QAFAC = () => {
+  const [submittedData, setSubmittedData] = useState(null);
+  const dispatch = useDispatch();
+  const { CollegAfCurrentStep, valuesA } = useSelector(
+    (s) => s.isarafcform
+  );
+
+  // Group sections under headings
+  const sectionGroups = [
+    {
+      header: "A. Input Attribute",
+      sections: [
+        {
+          key: "curriculum",
+          title: "1. Curriculum",
+          questions: 8,
+          Form: CurriculumForm,
+        },
+      ],
+    },
+  ];
+
+  const isLast =
+    CollegAfCurrentStep ===
+    sectionGroups.reduce((sum, grp) => sum + grp.sections.length, 0) - 1;
+
+  const handleNext = (stepValues, { setSubmitting }) => {
+    // dispatch(saveStep(stepValues));
+    if (false) {
+      // console.log("Final payload:", { ...valuesA, ...stepValues });
+    } else {
+      // console.log("Final payload:", { ...valuesA, ...stepValues });
+      if (CollegAfCurrentStep == 0) {
+        // Curriculum Form
+      } else if (CollegAfCurrentStep == 1) {
+      } else if (CollegAfCurrentStep == 2) {
+        // Infrastructure Form
+      } else if (CollegAfCurrentStep == 3) {
+        // Financial Resource & Management Form
+      } else if (CollegAfCurrentStep == 4) {
+        // Learning & Teaching Form
+      } else if (CollegAfCurrentStep == 5) {
+        // Extended Curricular Engagements Form
+      } else if (CollegAfCurrentStep == 6) {
+        // Governance and Administration Form
+      } else if (CollegAfCurrentStep == 7) {
+        // Student Outcomes Form
+      } else if (CollegAfCurrentStep == 8) {
+        // Research & Innovation Outcomes Form
+      } else if (CollegAfCurrentStep == 9) {
+        // Sustainability Outcomes Form
+      } else if (CollegAfCurrentStep == 10) {
+        // Uniqueness & Impact Form
+      }
+    }
+    setSubmitting(false);
+  };
+
+  // Helper to count answered fields in each section
+  const getAnsweredCount = (sectionKey) => {
+    const sectionData = valuesA[sectionKey] || {};
+    // If it's an object, count non-empty values
+    return Object.values(sectionData).filter((v) => v !== "" && v != null)
+      .length;
+  };
+
   return (
-    <Box p={2}>
-      <Typography variant="h2" fontWeight="bold" gutterBottom>
-        Quality Attribute Framework Affiliate College
-      </Typography>
-      <Grid container spacing={2}>
-        <Grid size={{ xs: 12 }}>
-          <Typography variant="h3" fontWeight="bold" gutterBottom>
-            A. Input Attribute
-          </Typography>
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12 }}>
-              <CurriculamAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <FacultyResourcesAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <InfrastructureAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <FinancialResourcesAC />
-            </Grid>
-          </Grid>
-        </Grid>
+    <Formik
+      initialValues={{
+        ...valuesA,
+      }}
+      validationSchema={stepSchemas[CollegAfCurrentStep]}
+      onSubmit={handleNext}
+      enableReinitialize
+    >
+      {({ isSubmitting, submitForm }) => (
+        <Form>
+          {sectionGroups.map((group, gi) => (
+            <Box key={gi} mb={4} mt={2}>
+              {/* Group header */}
+              <Typography
+                variant="h6"
+                sx={{
+                  px: 2,
+                  py: 1,
+                  backgroundColor: "#f5f5f5",
+                  borderRadius: "8px",
+                }}
+              >
+                {group.header}
+              </Typography>
 
-        <Grid size={{ xs: 12 }}>
-          <Typography variant="h3" fontWeight="bold" gutterBottom>
-            B. Process Attribute
-          </Typography>
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12 }}>
-              <LearningAndTeachingAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <ExtendedCurricularAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <GovernanceAndAdministrationAC />
-            </Grid>
-          </Grid>
-        </Grid>
+              {/* Sections under this group */}
+              {group.sections.map((item, idx) => {
+                const globalIndex =
+                  sectionGroups
+                    .slice(0, gi)
+                    .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
+                const answered = getAnsweredCount(item.key);
+                const FormComponent = item.Form;
 
-        <Grid size={{ xs: 12 }}>
-          <Typography variant="h3" fontWeight="bold" gutterBottom>
-            C. Outcome Attribute
-          </Typography>
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12 }}>
-              <StudentOutcomesAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <ResearchAndInnovationAC />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <SustainabilityOutcomesAC />
-            </Grid>
-          </Grid>
-        </Grid>
+                return (
+                  <Paper
+                    key={item.key}
+                    elevation={1}
+                    sx={{
+                      borderRadius: "20px",
+                      my: 2,
+                      overflow: "hidden",
+                      width: "95%",
+                      mx: "auto",
+                    }}
+                  >
+                    <Accordion
+                      expanded={CollegAfCurrentStep === globalIndex}
+                      onChange={() => dispatch(setCollegeAfStep(globalIndex))}
+                      TransitionProps={{ unmountOnExit: true }}
+                    >
+                      <AccordionSummary
+                        disableGutters
+                        sx={{
+                          backgroundColor: "rgba(22, 47, 106, 0.1)",
+                          color: "#162F6A",
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            width: "100%",
+                          }}
+                        >
+                          <Typography>{item.title}</Typography>
+                          <Typography>
+                            Answered: {answered} / {item.questions}
+                          </Typography>
+                        </Box>
+                      </AccordionSummary>
 
-        <Grid size={{ xs: 12 }}>
-          <Typography variant="h3" fontWeight="bold" gutterBottom>
-            D. Extended Attribute
-          </Typography>
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12 }}>
-              <UniquenessImpactAC />
-            </Grid>
-          </Grid>
-        </Grid>
-      </Grid>
-    </Box>
+                      <AccordionDetails>
+                        <Suspense
+                          fallback={<Typography>Loading form…</Typography>}
+                        >
+                          <FormComponent />
+                        </Suspense>
+
+                        <Box mt={2} display="flex" justifyContent="flex-end">
+                          {globalIndex > 0 && (
+                            <Button
+                              variant="outlined"
+                              onClick={() =>
+                                dispatch(setCollegeAfStep(globalIndex - 1))
+                              }
+                              sx={{ mr: 1 }}
+                            >
+                              Back
+                            </Button>
+                          )}
+                          <Button
+                            variant="contained"
+                            disabled={isSubmitting}
+                            onClick={submitForm}
+                          >
+                            {globalIndex <
+                            sectionGroups.reduce(
+                              (sum, grp) => sum + grp.sections.length,
+                              0
+                            ) -
+                              1
+                              ? "Save & Next"
+                              : "Finish"}
+                          </Button>
+                        </Box>
+                      </AccordionDetails>
+                    </Accordion>
+                  </Paper>
+                );
+              })}
+            </Box>
+          ))}
+
+          {/* 🔽 JSON Preview Output */}
+          {submittedData && (
+            <Box mt={4}>
+              <Typography variant="h6">Submitted JSON:</Typography>
+              <pre
+                style={{
+                  background: "#1e1e1e",
+                  color: "#f1f1f1",
+                  padding: "16px",
+                  borderRadius: "8px",
+                  overflow: "auto",
+                  maxHeight: "400px",
+                }}
+              >
+                {JSON.stringify(submittedData, null, 2)}
+              </pre>
+            </Box>
+          )}
+        </Form>
+      )}
+    </Formik>
   );
 };
 
