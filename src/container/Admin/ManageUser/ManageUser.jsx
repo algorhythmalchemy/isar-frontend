@@ -296,7 +296,7 @@ const ManageUser = () => {
         setOrganizations(response.data);
       } else {
         setOrganizations([]);
-        showSnackbar("Invalid organizations data format", "error");
+        // showSnackbar("Invalid organizations data format", "error");
       }
     } catch (error) {
       console.error("Failed to fetch organizations:", error);

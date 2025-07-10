@@ -9,12 +9,6 @@ export const sidebarItems = [
     roles: [ROLES?.ALL],
   },
   {
-    text: "Admin Dashboard",
-    type: "text",
-    path: routes?.ADMINDASHBOARD,
-    roles: [ROLES?.ADMIN],
-  },
-  {
     text: "Registration",
     type: "accordion",
     roles: [ROLES?.HEI],

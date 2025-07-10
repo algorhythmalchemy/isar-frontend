@@ -599,14 +599,15 @@ export const updateUser = async (payload) => {
 };
 
 // ***************** START ADMIN DASHBOARD ***************** //
-export const getDashboardStatistics = async () => {
+
+export const getDashboardStatistics = async (role) => {
   try {
     const token = getAuthToken();
     const path = `/dashboard/statistic`;
+    console.log("DASHBOARD ROLEWISE >> " + role);
 
-    // The GraphQL query
     const graphqlQuery = `query {
-      dashboard {
+      dashboard(role:"${role}"){
         success
         message
         status
@@ -660,8 +661,8 @@ export const getDashboardStatistics = async () => {
       graphqlQuery, // Send as raw text
       {
         headers: {
-          "Content-Type": "text/plain", // Matches Postman's "Text" selection
-          Authorization: `Bearer ${token}`, // Include auth token
+          "Content-Type": "text/plain",
+          Authorization: `Bearer ${token}`,
         },
       }
     );
@@ -677,7 +678,6 @@ export const getDashboardStatistics = async () => {
     throw error;
   }
 };
-
 // ***************** END ADMIN DASHBOARD ***************** //
 
 export const statusClarification = async (clarificationId, status) => {
