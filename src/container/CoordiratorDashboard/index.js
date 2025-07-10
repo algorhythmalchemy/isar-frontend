@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useRef, useEffect } from "react";
+
 import {
   Box,
   Grid,
@@ -6,6 +8,8 @@ import {
   Paper,
   ToggleButtonGroup,
   ToggleButton,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import {
   Chart as ChartJS,
@@ -29,6 +33,9 @@ ChartJS.register(
 );
 const Coordinator = () => {
   const { cards, barChart } = heiDashboard;
+  const chartRef = useRef(null);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [selectedRange, setSelectedRange] = useState("all");
 
   const handleRangeChange = (event, newValue) => {
@@ -45,11 +52,7 @@ const Coordinator = () => {
         data: barChart.newRegistration,
         backgroundColor: "#e74c3c",
       },
-      //   {
-      //     label: "Old Registration",
-      //     data: barChart.oldRegistration,
-      //     backgroundColor: "#27ae60",
-      //   },
+
       {
         label: "Total",
         data: barChart.total,
@@ -60,6 +63,7 @@ const Coordinator = () => {
 
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: "top",
@@ -72,11 +76,27 @@ const Coordinator = () => {
     },
   };
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (chartRef.current) {
+        chartRef.current.resize();
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <Box sx={{ p: 2 }}>
-      <Grid container spacing={2}>
+      <Grid
+        container
+        spacing={2}
+        justifyContent={"center"}
+        alignItems={"center"}
+      >
         {cards.map((card, index) => (
-          <Grid size={{ xs: 3 }} key={index}>
+          <Grid size={{ xs: 12, md: 3 }} key={index}>
             <Paper
               sx={{
                 backgroundColor: card.bgColor,
@@ -97,7 +117,7 @@ const Coordinator = () => {
             </Paper>
           </Grid>
         ))}
-        <Grid size={{ xs: 6 }}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Box mt={4} bgcolor="#e8f0fe" p={2} borderRadius={2}>
             <Typography variant="h6">REGISTRATION</Typography>
             <ToggleButtonGroup
@@ -110,12 +130,12 @@ const Coordinator = () => {
               <ToggleButton value="today">Today</ToggleButton>
               <ToggleButton value="week">Last Week</ToggleButton>
             </ToggleButtonGroup>
-            <Box mt={2}>
-              <Bar data={chartData} options={chartOptions} />
+            <Box mt={2} sx={{ height: isMobile ? 150 : 300 }}>
+              <Bar ref={chartRef} data={chartData} options={chartOptions} />
             </Box>
           </Box>
         </Grid>
-        <Grid size={{ xs: 6 }}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Box mt={4} p={2} bgcolor="#fff8b3" border="1px solid #f1c40f">
             <Typography
               variant="h6"

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import { Box, CssBaseline, createTheme, ThemeProvider } from "@mui/material";
 
@@ -36,7 +36,6 @@ const theme = createTheme({
 // MAIN DASHBOARD COMPONENT
 const Dashboard = () => {
   const [activeView, setActiveView] = useState("Form");
-  
 
   return (
     <DummyAuthProvider>
