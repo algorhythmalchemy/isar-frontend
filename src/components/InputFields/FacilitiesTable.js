@@ -221,12 +221,12 @@ export default function FacilitiesTable({ name, QuestionId }) {
                       onChange={handleChange(idx, "number")}
                     >
                       <FormControlLabel
-                        value="Yes"
+                        value={true}
                         control={<Radio />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="No"
+                        value={false}
                         control={<Radio />}
                         label="No"
                       />
