@@ -129,7 +129,7 @@ function StudentOutcomesForm() {
 
       setFieldValue(
         "form2Student4Doc",
-        res?.learningExperienceSurvey?.supportingDocuments.length || [
+        res?.learningExperienceSurvey?.supportingDocuments || [
           {
             purpose: "",
             fileId: "",
