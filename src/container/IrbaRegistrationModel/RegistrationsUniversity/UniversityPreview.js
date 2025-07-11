@@ -90,7 +90,7 @@ const formatDisplayValue = (value, fieldType) => {
       </Button>
     );
   }
-  if (fieldType === "date" && dayjs(value).isValid())
+  if (fieldType === "date" && dayjs(value)?.isValid())
     return dayjs(value).format("DD-MM-YYYY");
   if (fieldType === "boolean") return value ? "Yes" : "No";
   if (fieldType === "selectYesNo") {

@@ -164,57 +164,6 @@ const stepSchemas = [
       ),
   }),
   Yup.object().shape({
-    form1Curriculum2: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-            // …other document props
-          }),
-        })
-      ),
-    form1Curriculum3: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-            // …other document props
-          }),
-        })
-      ),
-    form1Curriculum5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-            // …other document props
-          }),
-        })
-      ),
-    form1Curriculum6: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-            // …other document props
-          }),
-        })
-      ),
-    form2faculty3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
     form2faculty3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -233,7 +182,6 @@ const stepSchemas = [
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
           previewUrl: Yup.string().required(),
-          questionId: Yup.string().required(),
         })
       )
       .min(1, "At least one supporting document is required"),
@@ -243,7 +191,6 @@ const stepSchemas = [
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
           previewUrl: Yup.string().required(),
-          questionId: Yup.string().required(),
         })
       )
       .min(1, "At least one supporting document is required"),
@@ -253,7 +200,6 @@ const stepSchemas = [
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
           previewUrl: Yup.string().required(),
-          questionId: Yup.string().required(),
         })
       )
       .min(1, "At least one supporting document is required"),
@@ -263,7 +209,6 @@ const stepSchemas = [
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
           previewUrl: Yup.string().required(),
-          questionId: Yup.string().required(),
         })
       )
       .min(1, "At least one supporting document is required"),

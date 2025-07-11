@@ -522,7 +522,7 @@ export default function RegistrationsCollege() {
   const handleNext = () => {
     switch (activeStep) {
       case 0:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const basicEligibility = {
             establishmentInfo: {
               establishmentDocument: {
@@ -549,7 +549,7 @@ export default function RegistrationsCollege() {
         }
         break;
       case 1:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const generalInformationForCollege = {
             institutionDetails: {
               name: formik.values.collegeName || "",
@@ -624,7 +624,7 @@ export default function RegistrationsCollege() {
         }
         break;
       case 2:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const academicInformationForCollege = {
             sraCompliance: {
               isOffersRecognizedPrograms: formik.values.isSRA === "yes",
@@ -724,7 +724,7 @@ export default function RegistrationsCollege() {
         }
         break;
       case 3:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const declarationAndPayment = {
             affidavitDocument: {
               fileId: formik.values.affidavitUgcOthrFileId,

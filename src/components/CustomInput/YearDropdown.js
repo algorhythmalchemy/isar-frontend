@@ -1,21 +1,21 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { TextField, MenuItem } from '@mui/material';
-import dayjs from 'dayjs';
+import React, { useEffect, useMemo, useState } from "react";
+import { TextField, MenuItem } from "@mui/material";
+import dayjs from "dayjs";
 
 /**
  * Parses any valid year string or date format to extract a year (YYYY)
  */
 const parseYear = (input) => {
-  if (!input) return '';
+  if (!input) return "";
   const parsed = dayjs(input, [
-    'YYYY',
-    'MM-YYYY',
-    'DD-MM-YYYY',
-    'YYYY-MM-DD',
-    'DD/MM/YYYY',
-    'MM/YYYY',
+    "YYYY",
+    "MM-YYYY",
+    "DD-MM-YYYY",
+    "YYYY-MM-DD",
+    "DD/MM/YYYY",
+    "MM/YYYY",
   ]);
-  return parsed.isValid() ? parsed.year() : '';
+  return parsed?.isValid() ? parsed.year() : "";
 };
 
 /**
@@ -26,16 +26,16 @@ const parseYear = (input) => {
  * - integration with Formik
  */
 const YearDropdown = ({
-  label = 'Select Year',
-  name = '',
+  label = "Select Year",
+  name = "",
   value, // controlled mode
   onChange, // callback
-  minYear = '1950',
+  minYear = "1950",
   maxYear, // defaults to current year - 1
   required = false,
   disabled = false,
   fullWidth = true,
-  helperText = '',
+  helperText = "",
   error = false,
   sx = {},
 }) => {
@@ -47,14 +47,18 @@ const YearDropdown = ({
   // Generate year options
   const years = useMemo(() => {
     if (parsedMinYear > parsedMaxYear) return [];
-    return Array.from({ length: parsedMaxYear - parsedMinYear + 1 }, (_, i) => parsedMinYear + i);
+    return Array.from(
+      { length: parsedMaxYear - parsedMinYear + 1 },
+      (_, i) => parsedMinYear + i
+    );
   }, [parsedMinYear, parsedMaxYear]);
 
   // Internal state for uncontrolled usage
-  const [internalValue, setInternalValue] = useState('');
+  const [internalValue, setInternalValue] = useState("");
 
   // Parse external value if passed
-  const parsedSelectedYear = value !== undefined ? parseYear(value) : internalValue;
+  const parsedSelectedYear =
+    value !== undefined ? parseYear(value) : internalValue;
 
   // Sync internal state with external value
   useEffect(() => {
@@ -76,7 +80,7 @@ const YearDropdown = ({
       select
       name={name}
       label={label}
-      value={value || ''}
+      value={value || ""}
       onChange={handleChange}
       disabled={disabled}
       required={required}

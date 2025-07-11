@@ -977,7 +977,7 @@ export default function SignUpFrom() {
                 <Button
                   variant="contained"
                   disabled={
-                    !formik.isValid ||
+                    !formik?.isValid ||
                     !formik.dirty ||
                     !otpEmailVeryfied ||
                     !otpMobileVeryfied ||

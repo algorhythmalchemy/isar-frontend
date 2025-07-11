@@ -504,7 +504,7 @@ export default function RegistrationsUniversity() {
   const handleNext = () => {
     switch (activeStep) {
       case 0:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const basicEligibility = {
             establishmentInfo: {
               establishmentDocument: {
@@ -532,7 +532,7 @@ export default function RegistrationsUniversity() {
         }
         break;
       case 1:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const generalInformationForUniversity = {
             institutionDetails: {
               name: formik.values.universityName || "",
@@ -613,7 +613,7 @@ export default function RegistrationsUniversity() {
         }
         break;
       case 2:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const academicInformationForUniversity = {
             sraCompliance: {
               isOffersRecognizedPrograms: formik.values.isSRA === "yes",
@@ -731,7 +731,7 @@ export default function RegistrationsUniversity() {
         }
         break;
       case 3:
-        if (formik.isValid) {
+        if (formik?.isValid) {
           const declarationAndPayment = {
             affidavitDocument: {
               fileId: formik.values.affidavitUgcOthrFileId,
@@ -942,7 +942,7 @@ export default function RegistrationsUniversity() {
                       ? "warning"
                       : "primary"
                   }
-                  // disabled={!formik.isValid}
+                  // disabled={!formik?.isValid}
                   disabled={
                     formik.values?.bostugrad === "no" && activeStep === 0
                   }

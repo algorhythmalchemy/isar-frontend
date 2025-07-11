@@ -99,10 +99,10 @@ const formatDisplayValue = (value, fieldType) => {
   }
   if (fieldType === "date") {
     if (!value) return "N/A";
-    if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true).isValid()) {
+    if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true)?.isValid()) {
       return value;
     }
-    if (dayjs(value).isValid()) return dayjs(value).format("DD-MM-YYYY");
+    if (dayjs(value)?.isValid()) return dayjs(value).format("DD-MM-YYYY");
     return String(value);
   }
   if (fieldType === "boolean") return value ? "Yes" : "No";
