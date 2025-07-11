@@ -149,7 +149,7 @@ export default function InfrastructureForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "3.2",
             previewUrl: "",
           },
         ]
@@ -175,7 +175,7 @@ export default function InfrastructureForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "3.4",
             previewUrl: "",
           },
         ]
