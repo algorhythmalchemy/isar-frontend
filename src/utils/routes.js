@@ -32,7 +32,7 @@ const routes = {
   // ISAR - University (need to be used)
   isarUniversityDashboard: "/isar/university/isardashboard",
   isarUniversityProfileOfUniversity: "/isar/university/profileofuniversity",
-  isarUniversityExtendedSummary: "/isar/university/executivesummary",
+  isarUniversityExecutiveSummary: "/isar/university/executivesummary",
   isarUniversityExtendedProfile: "/isar/university/extendedprofile",
   isarUniversityQaf: "/isar/university/qaf",
   isarUniversityStudentDetails: "/isar/university/studentdetails",
