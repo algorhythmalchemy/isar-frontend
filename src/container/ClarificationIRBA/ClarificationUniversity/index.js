@@ -395,7 +395,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         }
       })
       .catch((err) => {
-        if (err?.response?.data?.message !== "Clarifications Not Found") {
+        if (err?.response?.data?.message !== "No Clarifications Found") {
           notify({
             message: ` ${
               err?.response?.data?.message ||
