@@ -26,7 +26,7 @@ import {
   section4,
   section4SD,
   validationSchemaEPU,
-} from "./epuConstant";
+} from "./dataU";
 import {
   getExtendedProfile,
   submitExtendedProfile,
@@ -214,7 +214,7 @@ const ExtendedProfileU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes.isarUniversityExtendedSummary);
+    router.push(routes.isarUniversityExecutiveSummary);
   };
 
   return (
