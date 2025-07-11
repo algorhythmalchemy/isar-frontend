@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
@@ -16,15 +16,8 @@ import {
   getExecutiveSummary,
   submitExecutiveSummary,
 } from "../ISARUniversityAPIServices";
+import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
-
-// Helper function to count words in a string
-const countWords = (str) => {
-  if (!str) return 0;
-  // Remove HTML tags if your editors return HTML content
-  const textOnly = str.replace(/<[^>]*>/g, " ");
-  return textOnly.trim().split(/\s+/).filter(Boolean).length;
-};
 
 const ExecutiveSummaryU = () => {
   const { t } = useTranslation();

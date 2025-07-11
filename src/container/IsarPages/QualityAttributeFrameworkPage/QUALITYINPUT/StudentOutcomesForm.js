@@ -129,8 +129,10 @@ function StudentOutcomesForm() {
   };
 
   useEffect(() => {
-    getDetailsgetStudentOutcomes();
-  }, []);
+    if (InstId != undefined) {
+      getDetailsgetStudentOutcomes();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

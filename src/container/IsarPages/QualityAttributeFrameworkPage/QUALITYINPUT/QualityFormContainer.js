@@ -27,6 +27,7 @@ import {
   submitUniquenessImpact,
 } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
 const FacultyForm = lazy(() => import("./FacultyForm"));
 const InfrastructureForm = lazy(() => import("./InfrastructureForm"));
@@ -1378,6 +1379,8 @@ const stepSchemas = [
 
 export default function QualityFormContainer() {
   // const [submittedData, setSubmittedData] = useState(null);
+  const { notify } = useNotifier();
+
   const dispatch = useDispatch();
   const { currentStep, valuesA, valuesB } = useSelector(
     (s) => s.isarqualityform
@@ -1483,98 +1486,307 @@ export default function QualityFormContainer() {
   const submitCurriculumForm1 = async (payload) => {
     try {
       const data = await submitCurriculum(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+
       console.log("Curriculum Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
       const data = await submitFacultyResources(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Faculty Resources Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
       const data = await submitInfrastructure(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Infrastructure Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitFinancialResourcesManagementForm4 = async (payload) => {
     try {
       const data = await submitFinancialResourcesManagement(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Financial Resources Management Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
   const submitSubmitLearningTeachingForm5 = async (payload) => {
     try {
       const data = await submitLearningTeaching(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Learning Teaching Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitExtendedCurricularEngagementsForm6 = async (payload) => {
     try {
       const data = await submitExtendedCurricularEngagements(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Extended Curricular Engagements Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
       const data = await submitGovernanceAdministration(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Governance Administration Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
       const data = await submitStudentOutcomes(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Student Outcomes Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
       const data = await submitResearchInnovationOutcomes(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Research Innovation Outcomes Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
       const data = await submitSustainabilityOutcomes(payload, InstId);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.log("Sustainability Outcomes Response ---> ", data);
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
     try {
       const data = await submitUniquenessImpact(payload, InstId);
-      console.log("Uniqueness Impact Response ---> ", data);
+      notify({
+        message: `Successfully Sumbimtted`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 

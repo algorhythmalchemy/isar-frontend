@@ -59,6 +59,8 @@ const ExtendedProfileU = () => {
             purpose: values?.studentFileDesc,
             fileId: values?.studentMediaId,
             optionId: `opt-${values?.studentMediaId}`,
+            questionId: `opt-${values?.studentMediaId}`,
+            previewUrl: values?.studentPreviewUrl,
           },
         ],
         lastThreeYearTeachersCountYear1: Number(
@@ -75,6 +77,8 @@ const ExtendedProfileU = () => {
             purpose: values?.teacherFileDesc,
             fileId: values?.teacherMediaId,
             optionId: `opt-${values?.teacherMediaId}`,
+            questionId: `opt-${values?.teacherMediaId}`,
+            previewUrl: values?.teacherPreviewUrl,
           },
         ],
         lastThreeYearTeachersWithoutRepeatCount: Number(
@@ -85,6 +89,8 @@ const ExtendedProfileU = () => {
             purpose: values?.noRepeatTeacherFileDesc,
             fileId: values?.noRepeatTeacherMediaId,
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
+            questionId: `opt-${values?.noRepeatTeacherMediaId}`,
+            previewUrl: values?.noRepeatTeacherPreviewUrl,
           },
         ],
         numberOfCoursesWithoutRepeatCount: Number(
@@ -96,11 +102,9 @@ const ExtendedProfileU = () => {
             purpose: file.description,
             fileId: file.mediaId,
             optionId: `opt-${file.mediaId}`,
+            questionId: `opt-${file.mediaId}`,
+            previewUrl: file.previewUrl,
           })),
-        globalSupportingDocument: {
-          purpose: values.globalFileDesc,
-          fileId: values.globalMediaId,
-        },
       };
       handleSubmit(payload);
     },
@@ -150,9 +154,15 @@ const ExtendedProfileU = () => {
             lastThreeYearStudentsCountYear3:
               res?.lastThreeYearStudentsCountYear3,
             studentFileDesc:
-              res?.lastThreeYearStudentCountSupportingDocuments[0]?.purpose,
+              res?.lastThreeYearStudentCountSupportingDocuments?.[0]?.purpose ||
+              "",
             studentMediaId:
-              res?.lastThreeYearStudentCountSupportingDocuments[0]?.fileId,
+              res?.lastThreeYearStudentCountSupportingDocuments?.[0]?.fileId ||
+              "",
+            studentPreviewUrl:
+              res?.lastThreeYearStudentCountSupportingDocuments?.[0]
+                ?.previewUrl ?? "",
+
             lastThreeYearTeachersCountYear1:
               res?.lastThreeYearTeachersCountYear1,
             lastThreeYearTeachersCountYear2:
@@ -160,51 +170,53 @@ const ExtendedProfileU = () => {
             lastThreeYearTeachersCountYear3:
               res?.lastThreeYearTeachersCountYear3,
             teacherFileDesc:
-              res?.lastThreeYearTeachersCountSupportingDocuments[0]?.purpose,
+              res?.lastThreeYearTeachersCountSupportingDocuments?.[0]
+                ?.purpose || "",
             teacherMediaId:
-              res?.lastThreeYearTeachersCountSupportingDocuments[0]?.fileId,
+              res?.lastThreeYearTeachersCountSupportingDocuments?.[0]?.fileId ||
+              "",
+            teacherPreviewUrl:
+              res?.lastThreeYearTeachersCountSupportingDocuments?.[0]
+                ?.previewUrl ?? "",
+
             lastThreeYearTeachersWithoutRepeatCount:
               res?.lastThreeYearTeachersWithoutRepeatCount,
             noRepeatTeacherFileDesc:
-              res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
-                ?.purpose,
+              res
+                ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
+                ?.purpose || "",
             noRepeatTeacherMediaId:
-              res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
-                ?.fileId,
+              res
+                ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
+                ?.fileId || "",
+            noRepeatTeacherPreviewUrl:
+              res
+                ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
+                ?.previewUrl ?? "",
+
             numberOfCoursesWithoutRepeatCount:
               res?.numberOfCoursesWithoutRepeatCount,
             noRepeatCourseFiles:
-              res?.numberOfCoursesWithoutRepeatCountSupportingDocuments.map(
+              res?.numberOfCoursesWithoutRepeatCountSupportingDocuments?.map(
                 (file) => ({
-                  description: file?.purpose,
-                  mediaId: file?.fileId,
+                  description: file?.purpose || "",
+                  mediaId: file?.fileId || "",
+                  previewUrl: file?.previewUrl ?? "",
                   file: null,
                   fileName: file?.fileName || "",
                 })
-              ),
-            globalFileDesc: res.globalSupportingDocument?.purpose || "",
-            globalMediaId: res.globalSupportingDocument?.fileId || "",
+              ) || [
+                {
+                  description: "",
+                  mediaId: "",
+                  file: null,
+                  fileName: "",
+                  previewUrl: "",
+                },
+              ],
           });
         } else {
-          formik.setValues({
-            lastThreeYearStudentsCountYear1: "",
-            lastThreeYearStudentsCountYear2: "",
-            lastThreeYearStudentsCountYear3: "",
-            studentFileDesc: "",
-            studentMediaId: "",
-            lastThreeYearTeachersCountYear1: "",
-            lastThreeYearTeachersCountYear2: "",
-            lastThreeYearTeachersCountYear3: "",
-            teacherFileDesc: "",
-            teacherMediaId: "",
-            lastThreeYearTeachersWithoutRepeatCount: "",
-            noRepeatTeacherFileDesc: "",
-            noRepeatTeacherMediaId: "",
-            numberOfCoursesWithoutRepeatCount: "",
-            noRepeatCourseFiles: [{ description: "", mediaId: "", file: null }],
-            globalFileDesc: "",
-            globalMediaId: "",
-          });
+          formik.setValues(initalValuesEPU);
         }
       })
       .catch((err) => {
@@ -240,7 +252,7 @@ const ExtendedProfileU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label, idx) => (
+              {["Year-1", "Year-2", "Year-3"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -271,10 +283,12 @@ const ExtendedProfileU = () => {
                 </Grid>
               ))}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="subtitle2">
-                  {t("Supporting Document")}
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1">
+                    {t("Supporting Document")}
+                  </Typography>
                   <HelpTooltip title={t(section1SD)} />
-                </Typography>
+                </Box>
               </Grid>
               <Grid size={{ xs: 12, md: 3 }}>
                 <SupportingDocument
@@ -336,18 +350,20 @@ const ExtendedProfileU = () => {
                 </Grid>
               ))}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="subtitle2">
-                  {t("Supporting Document")}
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1">
+                    {t("Supporting Document")}
+                  </Typography>
                   <HelpTooltip title={t(section2SD)} />
-                </Typography>
-                <Grid size={{ xs: 12, md: 3 }}>
-                  <SupportingDocument
-                    QuestionId="teacher"
-                    namePurpose="teacherFileDesc"
-                    namepreviewUrl="teacherPreviewUrl"
-                    nameFile="teacherMediaId"
-                  />
-                </Grid>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, md: 3 }}>
+                <SupportingDocument
+                  QuestionId="teacher"
+                  namePurpose="teacherFileDesc"
+                  namepreviewUrl="teacherPreviewUrl"
+                  nameFile="teacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -391,18 +407,20 @@ const ExtendedProfileU = () => {
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography variant="subtitle2">
-                  {t("Supporting Document")}
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1">
+                    {t("Supporting Document")}
+                  </Typography>
                   <HelpTooltip title={t(section3SD)} />
-                </Typography>
-                <Grid size={{ xs: 12, md: 3 }}>
-                  <SupportingDocument
-                    QuestionId="noRepeatTeacher"
-                    namePurpose="noRepeatTeacherFileDesc"
-                    namepreviewUrl="noRepeatTeacherPreviewUrl"
-                    nameFile="noRepeatTeacherMediaId"
-                  />
-                </Grid>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, md: 3 }}>
+                <SupportingDocument
+                  QuestionId="noRepeatTeacher"
+                  namePurpose="noRepeatTeacherFileDesc"
+                  namepreviewUrl="noRepeatTeacherPreviewUrl"
+                  nameFile="noRepeatTeacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -444,10 +462,12 @@ const ExtendedProfileU = () => {
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography variant="subtitle2">
-                  {t("Supporting Documents")}
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1">
+                    {t("Supporting Document")}
+                  </Typography>
                   <HelpTooltip title={t(section4SD)} />
-                </Typography>
+                </Box>
                 <Grid size={{ xs: 12, md: 3 }}>
                   {formik.values.noRepeatCourseFiles.map((_, idx) => (
                     <SupportingDocument

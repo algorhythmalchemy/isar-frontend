@@ -147,8 +147,10 @@ function GovernanceAdministrationForm() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
   const [form7Field1, meta1] = useField("form7Field1");
   const [form7Field2, meta2] = useField("form7Field2");
   const [form7Field3, meta3] = useField("form7Field3");

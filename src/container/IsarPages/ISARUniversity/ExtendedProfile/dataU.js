@@ -8,6 +8,7 @@ export const initalValuesEPU = {
   selectedStudentFileName: "",
   studentFileDesc: "",
   studentMediaId: "",
+  studentPreviewUrl: "",
 
   lastThreeYearTeachersCountYear1: "",
   lastThreeYearTeachersCountYear2: "",
@@ -15,15 +16,23 @@ export const initalValuesEPU = {
   selectedTeacherFileName: "",
   teacherFileDesc: "",
   teacherMediaId: "",
+  teacherPreviewUrl: "",
 
   lastThreeYearTeachersWithoutRepeatCount: "",
   selectedNoRepeatTeacherFileName: "",
   noRepeatTeacherFileDesc: "",
   noRepeatTeacherMediaId: "",
+  noRepeatTeacherPreviewUrl: "",
 
   numberOfCoursesWithoutRepeatCount: "",
   noRepeatCourseFiles: [
-    { description: "", mediaId: "", file: null, fileName: "" },
+    {
+      description: "",
+      mediaId: "",
+      file: null,
+      fileName: "",
+      previewUrl: "",
+    },
   ],
 };
 
