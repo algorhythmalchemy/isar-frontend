@@ -177,8 +177,10 @@ export default function CurriculumForm() {
   };
 
   useEffect(() => {
-    fetchCurriculum();
-  }, []);
+    if (InstId != undefined) {
+      fetchCurriculum();
+    }
+  }, [InstId]);
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];

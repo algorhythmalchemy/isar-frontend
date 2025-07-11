@@ -200,8 +200,10 @@ export default function InfrastructureForm() {
   };
 
   useEffect(() => {
-    fethDetailsOfData();
-  }, []);
+    if (InstId != undefined) {
+      fethDetailsOfData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

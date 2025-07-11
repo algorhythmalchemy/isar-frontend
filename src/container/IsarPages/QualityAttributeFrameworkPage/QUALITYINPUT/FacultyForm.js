@@ -131,8 +131,10 @@ export default function FacultyForm() {
   };
 
   useEffect(() => {
-    fetchFacultyResources();
-  }, []);
+    if (InstId != undefined) {
+      fetchFacultyResources();
+    }
+  }, [InstId]);
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];

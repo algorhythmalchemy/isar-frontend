@@ -134,8 +134,10 @@ function ExtendedCurricularForm() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    if (InstId !== undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   const [form6Field1, errorform6Field1] = useField("form6Field1");
   const [form6Field2, errorform6Field2] = useField("form6Field2");

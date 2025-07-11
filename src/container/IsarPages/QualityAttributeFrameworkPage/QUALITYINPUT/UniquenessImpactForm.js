@@ -92,10 +92,6 @@ const UniquenessImpactForm = () => {
     setFieldValue(formName?.name, e.target.value);
   };
 
-  useEffect(() => {
-    fetchUniquenessImpact();
-  }, []);
-
   const fetchUniquenessImpact = () => {
     getUniquenessImpact(InstId)
       .then((res) => {
@@ -182,6 +178,12 @@ const UniquenessImpactForm = () => {
         console.error(err);
       });
   };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchUniquenessImpact();
+    }
+  }, [InstId]);
 
   // ----------------- INSTITUTIONAL -----------------
   const renderInstitutionalPartA = () => (

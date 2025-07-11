@@ -122,8 +122,10 @@ function ResearchInnovationOutcomesForm() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   const [form2External1, meta2E1] = useField("form2External1");
   const [form2External12, meta2E12] = useField("form2External12");

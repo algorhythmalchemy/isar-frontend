@@ -149,8 +149,10 @@ export default function FinancialResourcesForm() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

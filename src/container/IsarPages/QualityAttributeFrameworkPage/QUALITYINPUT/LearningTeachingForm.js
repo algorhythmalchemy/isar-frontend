@@ -119,8 +119,10 @@ export default function LearningSectionForm() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   // useField hooks
   const [form5Strategy, eerorform5Strategy] = useField("form5Strategy");
