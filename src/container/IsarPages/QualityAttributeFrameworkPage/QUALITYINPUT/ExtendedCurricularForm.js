@@ -69,9 +69,9 @@ function ExtendedCurricularForm() {
       // if you still want the raw docs array
       setFieldValue(
         "form6Field6Doc",
-        res?.valueEducation?.supportingDocuments == null
-          ? []
-          : res?.valueEducation?.supportingDocuments
+        res?.valueEducation?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+        ]
       );
 
       setFieldValue("form6Field8", [
@@ -82,9 +82,9 @@ function ExtendedCurricularForm() {
 
       setFieldValue(
         "form6Field9Doc",
-        res?.sportsParticipation?.supportingDocuments == null
-          ? []
-          : res?.sportsParticipation?.supportingDocuments
+        res?.sportsParticipation?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+        ]
       );
 
       setFieldValue(
