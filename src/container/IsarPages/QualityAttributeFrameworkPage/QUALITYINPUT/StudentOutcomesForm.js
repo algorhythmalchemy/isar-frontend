@@ -73,7 +73,7 @@ function StudentOutcomesForm() {
 
       setFieldValue(
         "form2Student21",
-        res?.studentEnrollment?.progressionData != null
+        res?.graduateProgression?.progressionData != null
           ? [
               res?.graduateProgression?.progressionData?.year1,
               res?.graduateProgression?.progressionData?.year2,

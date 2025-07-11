@@ -2129,7 +2129,7 @@ export default function QualityFormContainer() {
             id: "8.1",
             studentsAdmitted: stepValues?.form2Student12[0],
             sanctionedSeats: stepValues?.form2Student13[0],
-            supportingDocuments: [stepValues?.form2Student1Doc],
+            supportingDocuments: stepValues?.form2Student1Doc,
           },
           graduateProgression: {
             id: "8.2",

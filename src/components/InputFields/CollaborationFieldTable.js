@@ -12,7 +12,6 @@ import {
   TextField,
   InputAdornment,
   IconButton,
-  Typography,
   Box,
   FormControl,
   FormHelperText,
@@ -41,10 +40,7 @@ export default function CollaborationTable({ name, QuestionId }) {
   const [fileObjs, setFileObjs] = useState({});
   const [messages, setMessages] = useState({});
 
-  // Read or default the array
   const existing = Array.isArray(values[name]) ? values[name] : [];
-
-  // Build our rows
   const rows = ITEMS.map((item, idx) => {
     const entry = existing[idx] || {};
     return {
@@ -57,7 +53,6 @@ export default function CollaborationTable({ name, QuestionId }) {
     };
   });
 
-  // Write back into Formik
   const writeBack = (rowsState) => {
     const payload = rowsState.map((r) => ({
       collaborationId: r.collaborationId,
@@ -68,7 +63,6 @@ export default function CollaborationTable({ name, QuestionId }) {
     setFieldValue(name, payload, true);
   };
 
-  // Toggle checkbox
   const handleToggle = (idx, field) => (e) => {
     const next = [...rows];
     next[idx][field] = e.target.checked;
@@ -81,18 +75,32 @@ export default function CollaborationTable({ name, QuestionId }) {
     writeBack(next);
   };
 
-  // File select
+  // <-- updated -->
   const handleFileChange = (idx) => (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    // 1) Enforce max‑2MB
+    if (file.size > 2 * 1024 * 1024) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "File too large: must be under 2 MB.",
+      }));
+      // clear any previous doc so validation triggers
+      setFieldValue(`${name}[${idx}].supportingDocuments`, [], true);
+      return;
+    }
+
+    // 2) Temporarily persist the filename to Formik so it renders
     setFileObjs((f) => ({ ...f, [idx]: file }));
     setMessages((m) => ({ ...m, [idx]: "Click upload icon to finish upload" }));
     const next = [...rows];
+    next[idx].supportingDocuments = [{ fileName: file.name }];
     next[idx].fileName = file.name;
     writeBack(next);
   };
+  // <-- /updated -->
 
-  // Upload
   const handleUploadClick = async (idx, e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
@@ -124,7 +132,6 @@ export default function CollaborationTable({ name, QuestionId }) {
     }
   };
 
-  // Preview
   const handleViewFile = async (idx) => {
     try {
       const docs = rows[idx].supportingDocuments;
@@ -140,7 +147,6 @@ export default function CollaborationTable({ name, QuestionId }) {
     }
   };
 
-  // Clear
   const handleClear = (idx) => {
     const next = [...rows];
     next[idx].supportingDocuments = [];
@@ -150,7 +156,6 @@ export default function CollaborationTable({ name, QuestionId }) {
     writeBack(next);
   };
 
-  // Trigger file input
   const triggerInput = (idx) => {
     fileInputRefs.current[idx]?.click();
   };
@@ -172,7 +177,6 @@ export default function CollaborationTable({ name, QuestionId }) {
             const needsUpload = row.national || row.international;
             const basePath = `${name}[${idx}]`;
             const docsPath = `${basePath}.supportingDocuments`;
-
             const docsError = getIn(errors, docsPath);
             const docsTouched = getIn(touched, docsPath);
             const objError = getIn(errors, basePath);

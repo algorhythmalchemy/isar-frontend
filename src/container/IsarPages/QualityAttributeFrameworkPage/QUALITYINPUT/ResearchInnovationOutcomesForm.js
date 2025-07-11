@@ -60,7 +60,7 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue("form2External3", [
         res?.researchQuality?.hIndex == null
-          ? { year1: "", year2: "", year3: "" }
+          ? "0"
           : res?.researchQuality?.hIndex,
       ]);
 
