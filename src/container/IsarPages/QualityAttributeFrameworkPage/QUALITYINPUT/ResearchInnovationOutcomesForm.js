@@ -40,7 +40,9 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue(
         "form2External1Doc",
-        res?.externalResearchGrants?.supportingDocuments
+        res?.externalResearchGrants?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+        ]
       );
 
       setFieldValue(
@@ -55,14 +57,12 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue(
         "form2External2Doc",
-        res?.researchPublications?.supportingDocuments
+        res?.researchPublications?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+        ]
       );
 
-      setFieldValue("form2External3", [
-        res?.researchQuality?.hIndex == null
-          ? "0"
-          : res?.researchQuality?.hIndex,
-      ]);
+      setFieldValue("form2External3", [res?.researchQuality?.hIndex || "0"]);
 
       setFieldValue("form2External31", res?.researchQuality?.citationIndex);
 
@@ -70,7 +70,12 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue("form2External41", res?.phdsAwarded?.recognizedGuidesCount);
 
-      setFieldValue("form2External4Doc", res?.phdsAwarded?.supportingDocuments);
+      setFieldValue(
+        "form2External4Doc",
+        res?.phdsAwarded?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+        ]
+      );
 
       setFieldValue("form2External5", res?.researchFellowships?.jrfSrfCount);
 
@@ -81,7 +86,9 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue(
         "form2External5Doc",
-        res?.researchFellowships?.supportingDocuments
+        res?.researchFellowships?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
+        ]
       );
 
       setFieldValue("form2External61", [
@@ -95,7 +102,14 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue(
         "form2External6Doc",
-        res?.researchFellowships?.supportingDocuments
+        res?.researchFellowships?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "9.6",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue("form2External71", [
@@ -116,7 +130,9 @@ function ResearchInnovationOutcomesForm() {
 
       setFieldValue(
         "form2External7Doc",
-        res?.consultancyAndTraining?.supportingDocuments
+        res?.consultancyAndTraining?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
+        ]
       );
     } catch (error) {}
   };

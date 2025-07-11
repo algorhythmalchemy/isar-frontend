@@ -66,9 +66,9 @@ function StudentOutcomesForm() {
 
       setFieldValue(
         "form2Student1Doc",
-        res?.studentEnrollment?.supportingDocuments.length == 0
-          ? []
-          : res?.studentEnrollment?.supportingDocuments
+        res?.studentEnrollment?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+        ]
       );
 
       setFieldValue(
@@ -95,9 +95,14 @@ function StudentOutcomesForm() {
 
       setFieldValue(
         "form2Student2Doc",
-        res?.graduateProgression?.supportingDocuments.length == 0
-          ? []
-          : res?.graduateProgression?.supportingDocuments
+        res?.graduateProgression?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.2",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue(
@@ -112,16 +117,26 @@ function StudentOutcomesForm() {
 
       setFieldValue(
         "form2Student3Doc",
-        res?.awardsAndRecognitions?.supportingDocuments.length == 0
-          ? []
-          : res?.awardsAndRecognitions?.supportingDocuments
+        res?.awardsAndRecognitions?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.3",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue(
         "form2Student4Doc",
-        res?.learningExperienceSurvey?.supportingDocuments.length == 0
-          ? []
-          : res?.learningExperienceSurvey?.supportingDocuments
+        res?.learningExperienceSurvey?.supportingDocuments.length || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.4",
+            previewUrl: "",
+          },
+        ]
       );
     } catch (err) {
       console.error(err);
@@ -223,7 +238,7 @@ function StudentOutcomesForm() {
                   }}
                 >
                   <SuportingDocument
-                    QuestionId={"1.8"}
+                    QuestionId={"8.1"}
                     nameFile={`form2Student1Doc[${idx}].fileId`}
                     namepreviewUrl={`form2Student1Doc[${idx}].previewUrl`}
                     namePurpose={`form2Student1Doc[${idx}].purpose`}

@@ -108,7 +108,7 @@ export default function LearningSectionForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "5.7",
             previewUrl: "",
           },
         ]
