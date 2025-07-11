@@ -41,22 +41,22 @@ const initialState = {
     form2faculty2: "",
     form2faculty3: "",
     form2faculty4Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
     ],
     form2faculty5: "",
     form2faculty6: "",
     form2faculty7Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
     ],
     form2faculty8: "",
     form2faculty9: "",
     form2faculty10Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
     ],
     form2faculty11: "",
     form2faculty12: "",
     form2faculty13Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
     ],
 
     // Form 3 - Infrastructure

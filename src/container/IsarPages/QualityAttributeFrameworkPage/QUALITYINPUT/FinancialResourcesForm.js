@@ -80,7 +80,7 @@ export default function FinancialResourcesForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "4.1.1",
             previewUrl: "",
           },
         ]
@@ -96,7 +96,7 @@ export default function FinancialResourcesForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "4.1.2",
             previewUrl: "",
           },
         ]
@@ -112,7 +112,7 @@ export default function FinancialResourcesForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "4.2.1",
             previewUrl: "",
           },
         ]
@@ -128,7 +128,7 @@ export default function FinancialResourcesForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "4.2.2",
             previewUrl: "",
           },
         ]
@@ -269,7 +269,7 @@ export default function FinancialResourcesForm() {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Financial12Doc", "4.1")
+                            handleAdd("form1Financial12Doc", "4.1.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
