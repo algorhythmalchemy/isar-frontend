@@ -61,7 +61,6 @@ export default function InfrastructureForm() {
   const [infra1, meta1] = useField("form1Infrastructure1");
   const [form1InfrastructureAuxilliary, errorform1InfrastructureAuxilliary] =
     useField("form1InfrastructureAuxilliary");
-  const [infra1Doc, meta1Doc] = useField("form1Infrastructure1Doc");
 
   const [infra2, meta2] = useField("form1Infrastructure2");
   const [infra2Y1, meta2Y1] = useField("form1Infrastructure2Year1");

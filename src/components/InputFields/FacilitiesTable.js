@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { useFormikContext, getIn } from "formik";
+import { useFormikContext } from "formik";
 import {
   Table,
   TableBody,
@@ -49,52 +49,69 @@ export default function FacilitiesTable({ name, QuestionId }) {
   // Ensure we always have an array in formik
   const existing = Array.isArray(values[name]) ? values[name] : [];
 
-  // Build a fixed-length array of row objects
-  const facilitiesArr = FACILITIES.map((_, idx) => {
+  // Build rows for display
+  const facilitiesArr = FACILITIES.map((fac, idx) => {
     const row = existing[idx] || {};
+    const support = row.supportingDocuments || {
+      purpose: fac.label,
+      questionId: QuestionId,
+      fileId: null,
+      document: null,
+      previewUrl: null,
+      optionId: idx + 1,
+    };
     return {
       number: row.number || "",
       details: row.details || "",
-      fileName: row.supportingDocuments?.fileName || "",
-      supportingDocuments: row.supportingDocuments || {
-        purpose: FACILITIES[idx].label,
-        questionId: QuestionId,
-        fileId: null,
-        document: null,
-        previewUrl: null,
-        optionId: idx + 1,
-      },
+      fileName: support.fileName || "",
+      supportingDocuments: support,
     };
   });
 
+  // Handle change for number/details fields
   const handleChange = (idx, field) => (e) => {
-    const next = [...facilitiesArr];
-    next[idx][field] = e.target.value;
-    setFieldValue(name, next);
+    const arr = Array.isArray(values[name]) ? [...values[name]] : [];
+    const item = { ...facilitiesArr[idx] };
+    item[field] = e.target.value;
+    arr[idx] = { ...item, supportingDocuments: item.supportingDocuments };
+    setFieldValue(name, arr);
   };
 
+  // File selection handler with size validation
   const handleFileChange = (idx) => (e) => {
     const file = e.target.files?.[0] || null;
     if (!file) return;
+
+    // size validation (max 2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      setMessages((m) => ({ ...m, [idx]: "File should be less than 2 MB." }));
+      return;
+    }
 
     // store locally
     setFileObjs((f) => ({ ...f, [idx]: file }));
     setMessages((m) => ({
       ...m,
-      [idx]: "Please click the upload icon to finalize your upload.",
+      [idx]: "Click upload icon to finalize upload.",
     }));
 
-    // interim Formik update so filename shows immediately
-    const next = [...facilitiesArr];
-    next[idx].fileName = file.name;
-    setFieldValue(name, next);
+    // interim Formik update for filename
+    const arr = Array.isArray(values[name]) ? [...values[name]] : [];
+    const item = { ...facilitiesArr[idx] };
+    item.fileName = file.name;
+    arr[idx] = {
+      ...item,
+      supportingDocuments: { ...item.supportingDocuments, fileName: file.name },
+    };
+    setFieldValue(name, arr);
   };
 
+  // Upload handler
   const handleUploadClick = async (idx, e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
     if (!file) {
-      setMessages((m) => ({ ...m, [idx]: "Please select a file first." }));
+      setMessages((m) => ({ ...m, [idx]: "Select a file first." }));
       return;
     }
 
@@ -105,55 +122,60 @@ export default function FacilitiesTable({ name, QuestionId }) {
     try {
       const res = await uploadFile(formData);
       const { mediaId, previewUrl } = res.data;
+      setMessages((m) => ({ ...m, [idx]: "Uploaded successfully." }));
 
-      setMessages((m) => ({ ...m, [idx]: "File uploaded successfully." }));
-      // update Formik with the real mediaId & previewUrl
-      const next = [...facilitiesArr];
-      next[idx].supportingDocuments = {
-        ...next[idx].supportingDocuments,
+      const arr = Array.isArray(values[name]) ? [...values[name]] : [];
+      const item = { ...facilitiesArr[idx] };
+      item.supportingDocuments = {
+        ...item.supportingDocuments,
         fileId: mediaId,
         previewUrl,
         fileName: file.name,
         optionId: idx + 1,
       };
-      setFieldValue(name, next);
+      arr[idx] = item;
+      setFieldValue(name, arr);
     } catch (err) {
       console.error(err);
-      setMessages((m) => ({ ...m, [idx]: "Upload failed. Please try again." }));
+      setMessages((m) => ({ ...m, [idx]: "Upload failed. Try again." }));
     }
   };
 
+  // Preview file
   const handleViewFile = async (idx) => {
+    const mediaId = facilitiesArr[idx].supportingDocuments.fileId;
+    if (!mediaId) {
+      alert("Invalid file reference.");
+      return;
+    }
     try {
-      const mediaId = facilitiesArr[idx].supportingDocuments.fileId;
-      if (!mediaId) {
-        alert("Invalid file reference.");
-        return;
-      }
       const result = await PreviewFilePdf(String(mediaId));
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
         window.open(blobUrl, "_blank", "noopener,noreferrer");
       } else {
-        alert("File not available for preview.");
+        alert("File not available.");
       }
     } catch (err) {
-      console.error("Error previewing file:", err);
-      alert("Failed to preview file.");
+      console.error(err);
+      alert("Preview failed.");
     }
   };
 
+  // Clear file selection
   const handleClear = (idx) => {
-    // clear local and formik
     setFileObjs((f) => ({ ...f, [idx]: null }));
-    const next = [...facilitiesArr];
-    next[idx].fileName = "";
-    next[idx].supportingDocuments = {
-      ...next[idx].supportingDocuments,
+    const arr = Array.isArray(values[name]) ? [...values[name]] : [];
+    const item = { ...facilitiesArr[idx] };
+    item.fileName = "";
+    item.supportingDocuments = {
+      ...item.supportingDocuments,
       fileId: null,
       previewUrl: null,
+      fileName: "",
     };
-    setFieldValue(name, next);
+    arr[idx] = item;
+    setFieldValue(name, arr);
     setMessages((m) => ({ ...m, [idx]: "" }));
   };
 
@@ -183,7 +205,6 @@ export default function FacilitiesTable({ name, QuestionId }) {
             <TableCell>Supporting Document</TableCell>
           </TableRow>
         </TableHead>
-
         <TableBody>
           {FACILITIES.map((fac, idx) => {
             const doc = facilitiesArr[idx].supportingDocuments;
@@ -191,7 +212,6 @@ export default function FacilitiesTable({ name, QuestionId }) {
               <TableRow key={fac.id}>
                 <TableCell>{fac.id}</TableCell>
                 <TableCell>{fac.label}</TableCell>
-
                 <TableCell>
                   {fac.type === "radio" ? (
                     <RadioGroup
@@ -223,7 +243,6 @@ export default function FacilitiesTable({ name, QuestionId }) {
                     />
                   )}
                 </TableCell>
-
                 <TableCell>
                   <TextField
                     size="small"
@@ -237,7 +256,6 @@ export default function FacilitiesTable({ name, QuestionId }) {
                     onChange={handleChange(idx, "details")}
                   />
                 </TableCell>
-
                 <TableCell sx={{ position: "relative" }}>
                   {doc.previewUrl ? (
                     <Box display="flex" gap={1} alignItems="center">
@@ -290,11 +308,7 @@ export default function FacilitiesTable({ name, QuestionId }) {
                         <Typography
                           variant="body2"
                           sx={{ mt: 0.5 }}
-                          color={
-                            messages[idx].includes("successfully")
-                              ? "primary"
-                              : "textSecondary"
-                          }
+                          color="error"
                         >
                           {messages[idx]}
                         </Typography>

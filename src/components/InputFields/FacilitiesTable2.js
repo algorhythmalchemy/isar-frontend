@@ -19,19 +19,53 @@ import {
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import ClearIcon from "@mui/icons-material/Clear";
-import { uploadFile, PreviewFilePdf } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import {
+  uploadFile,
+  PreviewFilePdf,
+} from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
 // Your facilities metadata with per‑row rules
 const FACILITIES = [
   { id: 1, label: "Language lab", maxDigits: 2 },
   { id: 2, label: "Auditoriums", maxDigits: 1 },
   { id: 3, label: "Gymnasium", maxDigits: 1 },
-  { id: 4, label: "Seminar halls", maxDigits: 1, detailsHint: "Total area (in sq. m):" },
-  { id: 5, label: "Health and wellness center", maxDigits: 1, detailsHint: "Facilities: (Max.250 characters)" },
-  { id: 6, label: "Guest House", maxDigits: 1, detailsHint: "Number of rooms:" },
-  { id: 7, label: "Transportation facilities", maxDigits: 2, detailsHint: "Max.250 characters" },
-  { id: 8, label: "Museum", maxDigits: 1, detailsHint: "Total area (in sq. m):" },
-  { id: 9, label: "Artifacts (classification in terms of academic/non‑curriculum/Area)", maxDigits: 1, detailsHint: "Max.250 characters" },
+  {
+    id: 4,
+    label: "Seminar halls",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 5,
+    label: "Health and wellness center",
+    maxDigits: 1,
+    detailsHint: "Facilities: (Max.250 characters)",
+  },
+  {
+    id: 6,
+    label: "Guest House",
+    maxDigits: 1,
+    detailsHint: "Number of rooms:",
+  },
+  {
+    id: 7,
+    label: "Transportation facilities",
+    maxDigits: 2,
+    detailsHint: "Max.250 characters",
+  },
+  {
+    id: 8,
+    label: "Museum",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 9,
+    label:
+      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
+    maxDigits: 1,
+    detailsHint: "Max.250 characters",
+  },
   { id: 10, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
@@ -48,7 +82,7 @@ export default function FacilitiesTable2({ name, QuestionId }) {
     return {
       number: row.number ?? "",
       details: row.details ?? "",
-      fileName: row.supportingDocuments?.fileName ?? "",
+      fileName: row.fileName ?? row.supportingDocuments?.fileName ?? "",
       supportingDocuments: {
         purpose: row.supportingDocuments?.purpose ?? meta.label,
         questionId: row.supportingDocuments?.questionId ?? QuestionId,
@@ -70,11 +104,18 @@ export default function FacilitiesTable2({ name, QuestionId }) {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // size validation (max 2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      setMessages((m) => ({ ...m, [idx]: "File must be less than 2 MB." }));
+      return;
+    }
+
     setFileObjs((f) => ({ ...f, [idx]: file }));
-    setMessages((m) => ({ ...m, [idx]: "Please click the upload icon to finalize your upload." }));
+    setMessages((m) => ({ ...m, [idx]: "Click the upload icon to finalize." }));
 
     const next = [...facilitiesArr];
     next[idx].fileName = file.name;
+    next[idx].supportingDocuments.fileName = file.name;
     setFieldValue(name, next);
   };
 
@@ -104,13 +145,11 @@ export default function FacilitiesTable2({ name, QuestionId }) {
       };
       setFieldValue(name, next);
     } catch {
-      setMessages((m) => ({ ...m, [idx]: "Upload failed. Please try again." }));
+      setMessages((m) => ({ ...m, [idx]: "Upload failed. Try again." }));
     }
   };
 
-  const triggerInput = (idx) => {
-    fileInputRefs.current[idx]?.click();
-  };
+  const triggerInput = (idx) => fileInputRefs.current[idx]?.click();
 
   const handleViewFile = async (idx) => {
     try {
@@ -119,10 +158,10 @@ export default function FacilitiesTable2({ name, QuestionId }) {
       const result = await PreviewFilePdf(String(mediaId));
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
-        window.open(blobUrl, "_blank", "noopener,noreferrer");
-      } else alert("File not available for preview.");
+        window.open(blobUrl, "_blank");
+      } else alert("Preview unavailable.");
     } catch {
-      alert("Failed to preview file.");
+      alert("Preview failed.");
     }
   };
 
@@ -148,12 +187,18 @@ export default function FacilitiesTable2({ name, QuestionId }) {
             <TableCell>Facilities</TableCell>
             <TableCell>
               <Typography>
-                Number <Box component="span" color="error.main" fontSize="0.875rem">(Max. digits)</Box>
+                Number{" "}
+                <Box component="span" color="error.main" fontSize="0.875rem">
+                  (Max digits)
+                </Box>
               </Typography>
             </TableCell>
             <TableCell>
               <Typography>
-                Details <Box component="span" color="error.main" fontSize="0.875rem">(Max. 250 characters)</Box>
+                Details{" "}
+                <Box component="span" color="error.main" fontSize="0.875rem">
+                  (Max 250 chars)
+                </Box>
               </Typography>
             </TableCell>
             <TableCell>Supporting Document</TableCell>
@@ -162,6 +207,14 @@ export default function FacilitiesTable2({ name, QuestionId }) {
         <TableBody>
           {FACILITIES.map((fac, idx) => {
             const doc = facilitiesArr[idx].supportingDocuments;
+            const numErr =
+              getIn(touched, `${name}[${idx}].number`) &&
+              getIn(errors, `${name}[${idx}].number`);
+            const detErr =
+              getIn(touched, `${name}[${idx}].details`) &&
+              getIn(errors, `${name}[${idx}].details`);
+            const fileErr = messages[idx] === "File must be less than 2 MB.";
+
             return (
               <TableRow key={fac.id}>
                 <TableCell>{fac.id}</TableCell>
@@ -175,11 +228,13 @@ export default function FacilitiesTable2({ name, QuestionId }) {
                     name={`${name}[${idx}].number`}
                     value={facilitiesArr[idx].number}
                     onChange={handleChange(idx, "number")}
-                    error={Boolean(touched[name]?.[idx]?.number && errors[name]?.[idx]?.number)}
-                    helperText={touched[name]?.[idx]?.number && errors[name]?.[idx]?.number}
+                    error={Boolean(numErr)}
+                    helperText={numErr}
                   />
-                  <FormHelperText sx={{ color: "error.main", fontSize: "0.75rem" }}>
-                    Max. {fac.maxDigits} digit{fac.maxDigits>1?"s":""}
+                  <FormHelperText
+                    sx={{ color: "error.main", fontSize: "0.75rem" }}
+                  >
+                    Max {fac.maxDigits} digit{fac.maxDigits > 1 ? "s" : ""}
                   </FormHelperText>
                 </TableCell>
                 <TableCell>
@@ -193,46 +248,76 @@ export default function FacilitiesTable2({ name, QuestionId }) {
                     name={`${name}[${idx}].details`}
                     value={facilitiesArr[idx].details}
                     onChange={handleChange(idx, "details")}
-                    error={Boolean(touched[name]?.[idx]?.details && errors[name]?.[idx]?.details)}
-                    helperText={touched[name]?.[idx]?.details && errors[name]?.[idx]?.details}
+                    error={Boolean(detErr)}
+                    helperText={detErr}
                   />
-                  {fac.detailsHint && <FormHelperText sx={{ color: "error.main", fontSize: "0.75rem" }}>{fac.detailsHint}</FormHelperText>}
+                  {fac.detailsHint && (
+                    <FormHelperText
+                      sx={{ color: "error.main", fontSize: "0.75rem" }}
+                    >
+                      {fac.detailsHint}
+                    </FormHelperText>
+                  )}
                 </TableCell>
-                <TableCell sx={{ position: "relative" }}>
+                <TableCell>
                   {doc.previewUrl ? (
                     <Box display="flex" gap={1} alignItems="center">
-                      <Button variant="outlined" startIcon={<VisibilityIcon />} onClick={() => handleViewFile(idx)}>View</Button>
-                      <Button variant="text" startIcon={<ClearIcon />} onClick={() => handleClear(idx)}>Clear</Button>
+                      <Button
+                        variant="outlined"
+                        startIcon={<VisibilityIcon />}
+                        onClick={() => handleViewFile(idx)}
+                      >
+                        View
+                      </Button>
+                      <Button
+                        variant="text"
+                        startIcon={<ClearIcon />}
+                        onClick={() => handleClear(idx)}
+                      >
+                        Clear
+                      </Button>
                     </Box>
                   ) : (
                     <>
-                      <input type="file" style={{ display: "none" }} ref={el => fileInputRefs.current[idx]=el} onChange={handleFileChange(idx)} accept="application/pdf" />
+                      <input
+                        type="file"
+                        style={{ display: "none" }}
+                        ref={(el) => (fileInputRefs.current[idx] = el)}
+                        onChange={handleFileChange(idx)}
+                        accept="application/pdf"
+                      />
                       <TextField
                         size="small"
                         fullWidth
                         variant="outlined"
-                        placeholder="Choose a file"
+                        label={facilitiesArr[idx].fileName || "Choose a file"}
                         value={facilitiesArr[idx].fileName}
-                        onClick={()=>triggerInput(idx)}
+                        onClick={() => triggerInput(idx)}
                         InputProps={{
                           readOnly: true,
                           endAdornment: (
                             <InputAdornment position="end">
-                              <IconButton onClick={(e)=>handleUploadClick(idx,e)}>
+                              <IconButton
+                                onClick={(e) => handleUploadClick(idx, e)}
+                              >
                                 <CloudUploadIcon />
                               </IconButton>
                             </InputAdornment>
                           ),
                         }}
-                        error={Boolean(touched[name]?.[idx]?.supportingDocuments?.document && errors[name]?.[idx]?.supportingDocuments?.document)}
-                        helperText={touched[name]?.[idx]?.supportingDocuments?.document && errors[name]?.[idx]?.supportingDocuments?.document}
+                        error={fileErr}
+                        helperText={fileErr ? messages[idx] : ""}
                       />
-                      {messages[idx] && (
-                        <Typography variant="body2" sx={{ mt:0.5 }} color={messages[idx].includes("successfully")?"primary":"textSecondary"}>
-                          {messages[idx]}
-                        </Typography>
-                      )}
                     </>
+                  )}
+                  {messages[idx] && !doc.previewUrl && (
+                    <Typography
+                      variant="body2"
+                      sx={{ mt: 0.5 }}
+                      color="error.main"
+                    >
+                      {messages[idx]}
+                    </Typography>
                   )}
                 </TableCell>
               </TableRow>
