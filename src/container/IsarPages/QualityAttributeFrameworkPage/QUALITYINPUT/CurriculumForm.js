@@ -476,7 +476,7 @@ export default function CurriculumForm() {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Curriculum4Doc", "1.4.2.2")
+                            handleAdd("form1Curriculum4Doc", "1.4")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -677,7 +677,7 @@ export default function CurriculumForm() {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Curriculum7Doc", "1.7.1")
+                            handleAdd("form1Curriculum7Doc", "1.7")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -808,9 +808,7 @@ export default function CurriculumForm() {
                       form1Curriculum84.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() =>
-                            handleAdd("form1Curriculum84", "1.8.1")
-                          }
+                          onClick={() => handleAdd("form1Curriculum84", "1.8")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
