@@ -878,12 +878,13 @@ export default function RegistrationsCollege() {
     }
   }, [activeStep, formik.values?.step3]);
 
-  const handleOpenPreview = () => {
-    if (!hasFetchedInstituteData.current) {
-      getinstitutedData();
-      hasFetchedInstituteData.current = true;
+  const handleOpenPreview = async () => {
+    try {
+      setIsPreviewOpen(true);
+      await getinstitutedData(); // Always fetch fresh data
+    } catch (err) {
+      console.error("Error while opening preview:", err);
     }
-    setIsPreviewOpen(true);
   };
   const isPaymentDisabled = activeStep !== 3 || formik.values?.step3 === null;
 
