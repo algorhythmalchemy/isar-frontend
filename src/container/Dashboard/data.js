@@ -55,7 +55,7 @@ export const sidebarItems = [
   {
     text: "Manage ISAR",
     type: "accordion",
-    roles: [ROLES?.HEI, ROLES?.COORDINATOR],
+    roles: [ROLES?.HEI],
     children: [
       {
         text: "ISAR Daashboard",

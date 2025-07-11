@@ -7,6 +7,7 @@ import {
   DialogContent,
   DialogActions,
   Typography,
+  Tooltip,
 } from "@mui/material";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
@@ -14,6 +15,7 @@ const ClarificationActions = ({
   clarificationId,
   status,
   handleSubmitClarification,
+  hasUnsavedChanges,
 }) => {
   const [open, setOpen] = useState(false);
   const [actionType, setActionType] = useState(null); // 'REQUIRED' | 'CLOSED'
@@ -52,15 +54,26 @@ const ClarificationActions = ({
             </Button>
           )}
           {status === STATUS_CLARIFICATIONS?.CREATE && (
-            <Button
-              variant="contained"
-              color="success"
-              size="large"
-              sx={{ textTransform: "none" }}
-              onClick={() => handleOpenDialog("REQUIRED")}
+            <Tooltip
+              title={
+                hasUnsavedChanges
+                  ? "You have unsaved changes in one of the sections. Please save them before submitting."
+                  : ""
+              }
             >
-              Submit Clarification
-            </Button>
+              <span>
+                <Button
+                  variant="contained"
+                  color="success"
+                  size="large"
+                  sx={{ textTransform: "none" }}
+                  onClick={() => handleOpenDialog("REQUIRED")}
+                  disabled={hasUnsavedChanges}
+                >
+                  Submit Clarification
+                </Button>
+              </span>
+            </Tooltip>
           )}
         </Box>
       )}

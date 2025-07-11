@@ -45,6 +45,7 @@ export default function AcademicInformation({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -176,6 +177,7 @@ export default function AcademicInformation({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${
@@ -596,6 +598,12 @@ export default function AcademicInformation({
       getsraRecognizationFirstDropdown
     );
   };
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   useEffect(() => {
     const data = previewData?.academicInformation || null;

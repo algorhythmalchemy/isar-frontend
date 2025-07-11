@@ -51,6 +51,7 @@ export default function AcademicInformationCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
@@ -90,6 +91,13 @@ export default function AcademicInformationCollege({
       message: existing?.clarificationMessage || "",
     });
   };
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      // Inform the parent if there is a payload ready to be saved.
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   const clarificationFieldPathMap = {
     // 3.1 Type of College
@@ -189,6 +197,7 @@ export default function AcademicInformationCollege({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${

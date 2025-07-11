@@ -127,6 +127,7 @@ const ClarificationCollege = () => {
   const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
   const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
+  const [unsavedChanges, setUnsavedChanges] = useState({});
   const loader = useSelector((state) => state?.ui?.loader);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
@@ -194,6 +195,12 @@ const ClarificationCollege = () => {
         });
     }
   };
+  const handleUnsavedChanges = (stepName, hasChanges) => {
+    setUnsavedChanges((prev) => ({
+      ...prev,
+      [stepName]: hasChanges,
+    }));
+  };
 
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
@@ -212,6 +219,9 @@ const ClarificationCollege = () => {
             previewData={previewData}
             clarificationData={basicEligibilityData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("Basic Eligibility", hasChanges)
+            }
           />
         );
       case "General Details":
@@ -220,6 +230,9 @@ const ClarificationCollege = () => {
             previewData={previewData}
             clarificationData={generalDetailsData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("General Details", hasChanges)
+            }
           />
         );
       case "Academic Details":
@@ -228,6 +241,9 @@ const ClarificationCollege = () => {
             previewData={previewData}
             clarificationData={acadamicDetailsData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("Academic Details", hasChanges)
+            }
           />
         );
       case "Declaration & Payment":
@@ -236,6 +252,9 @@ const ClarificationCollege = () => {
             previewData={previewData}
             clarificationData={declarationData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("Declaration & Payment", hasChanges)
+            }
           />
         );
       default:
@@ -969,6 +988,7 @@ const ClarificationCollege = () => {
             ...res?.data?.academicInformation,
             ...filterNewData,
           });
+          setUnsavedChanges({});
         }
       })
       .catch((err) => {
@@ -1183,6 +1203,10 @@ const ClarificationCollege = () => {
     );
   }
 
+  const hasUnsavedChanges = Object.values(unsavedChanges).some(
+    (hasChange) => hasChange
+  );
+
   const stepRenderers = {
     "Basic Eligibility": renderBasicEligibility,
     "General Details": renderGeneralDetails,
@@ -1350,6 +1374,7 @@ const ClarificationCollege = () => {
             clarificationId={clarificationId}
             status={status}
             handleSubmitClarification={handleSubmitClarification}
+            hasUnsavedChanges={hasUnsavedChanges}
           />
         </Grid>
       </Grid>

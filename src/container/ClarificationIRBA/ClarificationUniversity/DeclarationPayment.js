@@ -27,6 +27,7 @@ export default function DeclarationPayment({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
@@ -143,6 +144,7 @@ export default function DeclarationPayment({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${
@@ -231,6 +233,12 @@ export default function DeclarationPayment({
       };
     }
   };
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      // Inform the parent if there is a payload ready to be saved.
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   useEffect(() => {
     if (previewData?.declarationAndPayment) {

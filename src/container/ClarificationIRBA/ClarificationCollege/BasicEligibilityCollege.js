@@ -45,6 +45,7 @@ export default function BasicEligibilityCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -204,6 +205,7 @@ export default function BasicEligibilityCollege({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${
@@ -293,6 +295,13 @@ export default function BasicEligibilityCollege({
       };
     }
   };
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      // Inform the parent if there is a payload ready to be saved.
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   useEffect(() => {
     if (!formik.values.bostugrad) {

@@ -45,6 +45,7 @@ export default function BasicEligibility({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -131,6 +132,7 @@ export default function BasicEligibility({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${
@@ -218,6 +220,13 @@ export default function BasicEligibility({
       showMobileConflictPopup();
     }
   };
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      // Inform the parent if there is a payload ready to be saved.
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   useEffect(() => {
     if (!formik.values.bostugrad) {

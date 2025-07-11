@@ -55,6 +55,7 @@ export default function GeneralInformation({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
@@ -191,6 +192,7 @@ export default function GeneralInformation({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${
@@ -582,6 +584,13 @@ export default function GeneralInformation({
       getDistrictOptions
     );
   };
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      // Inform the parent if there is a payload ready to be saved.
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   useEffect(() => {
     if (previewData?.generalInformation) {

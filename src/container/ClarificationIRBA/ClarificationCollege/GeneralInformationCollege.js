@@ -49,6 +49,7 @@ export default function GeneralInformationCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
@@ -84,6 +85,12 @@ export default function GeneralInformationCollege({
       message: existing?.clarificationMessage || "",
     });
   };
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   const clarificationFieldPathMap = {
     collegeName: "institutionDetails.name",
@@ -172,6 +179,7 @@ export default function GeneralInformationCollege({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${

@@ -26,6 +26,7 @@ export default function DeclarationPaymentCollege({
   previewData,
   clarificationData,
   handlePreClarificationAll,
+  onUnsavedChanges,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -66,6 +67,13 @@ export default function DeclarationPaymentCollege({
     label: "",
     message: "",
   });
+
+  useEffect(() => {
+    if (onUnsavedChanges) {
+      // Inform the parent if there is a payload ready to be saved.
+      onUnsavedChanges(payload !== null);
+    }
+  }, [payload, onUnsavedChanges]);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
@@ -129,6 +137,7 @@ export default function DeclarationPaymentCollege({
           horizontal: "center",
         },
       });
+      setPayload(null);
     } catch (err) {
       notify({
         message: ` ${

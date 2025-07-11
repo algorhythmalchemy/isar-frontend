@@ -131,7 +131,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
   const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
-
+  const [unsavedChanges, setUnsavedChanges] = useState({});
   const loader = useSelector((state) => state?.ui?.loader);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
@@ -200,7 +200,12 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         });
     }
   };
-
+  const handleUnsavedChanges = (stepName, hasChanges) => {
+    setUnsavedChanges((prev) => ({
+      ...prev,
+      [stepName]: hasChanges,
+    }));
+  };
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
 
@@ -242,6 +247,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             ...res?.data?.academicInformation,
             ...filterNewData,
           });
+          setUnsavedChanges({});
         }
       })
       .catch((err) => {
@@ -455,6 +461,10 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     );
   }
 
+  const hasUnsavedChanges = Object.values(unsavedChanges).some(
+    (hasChange) => hasChange
+  );
+
   const generalInfoStepName = useGeneralDetailsLabel
     ? "General Details"
     : "General Information";
@@ -467,6 +477,9 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             previewData={previewData}
             clarificationData={basicEligibilityData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("Basic Eligibility", hasChanges)
+            }
           />
         );
       case "General Information":
@@ -476,6 +489,9 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             previewData={previewData}
             clarificationData={generalDetailsData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("General Details", hasChanges)
+            }
           />
         );
       case "Academic Information":
@@ -485,6 +501,9 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             previewData={previewData}
             clarificationData={acadamicDetailsData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("Academic Details", hasChanges)
+            }
           />
         );
       case "Declaration & Payment":
@@ -493,6 +512,9 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             previewData={previewData}
             clarificationData={declarationData}
             handlePreClarificationAll={handlePreClarificationAll}
+            onUnsavedChanges={(hasChanges) =>
+              handleUnsavedChanges("Declaration & Payment", hasChanges)
+            }
           />
         );
       default:
@@ -1213,6 +1235,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             clarificationId={clarificationId}
             status={status}
             handleSubmitClarification={handleSubmitClarification}
+            hasUnsavedChanges={hasUnsavedChanges}
           />
           {/* {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
