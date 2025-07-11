@@ -260,7 +260,7 @@ const CollegePreview = ({
     }
   };
   // --- RENDER FUNCTIONS UPDATED TO USE `previewData` WITH CORRECT PATHS ---
-
+  const data = previewData?.basicEligibility;
   const renderBasicEligibility = () => (
     <>
       <DataRow
@@ -290,21 +290,11 @@ const CollegePreview = ({
       />
       <DataRow
         label="Year of Graduation (Latest Batch)"
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.basicEligibility?.graduationRecord
-              ?.latestGraduationYear,
-          "date"
-        )}
+        value={data?.graduationRecord?.latestGraduationYear || "N/A"}
       />
       <DataRow
         label="Year of Graduation (Second Latest Batch)"
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.basicEligibility?.graduationRecord
-              ?.secondLatestGraduationYear,
-          "date"
-        )}
+        value={data?.graduationRecord?.secondLatestGraduationYear || "N/A"}
       />
     </>
   );
@@ -355,7 +345,7 @@ const CollegePreview = ({
         value={
           (previewData &&
             previewData?.generalInformationForClg?.institutionDetails?.state
-              ?.stateCode) ||
+              ?.stateName) ||
           "N/A"
         }
       />
