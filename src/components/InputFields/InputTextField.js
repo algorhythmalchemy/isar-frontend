@@ -1,11 +1,13 @@
 import { TextField } from "@mui/material";
-import { useFormikContext } from "formik";
+import { getIn, useFormikContext } from "formik";
 import React from "react";
 
 function InputTextField({ name, value, label }) {
-  const { setFieldValue } = useFormikContext();
+  const { setFieldValue, errors, touched } = useFormikContext();
   return (
     <TextField
+      error={Boolean(getIn(touched, name) && getIn(errors, name))}
+      helperText={getIn(touched, name) && getIn(errors, name)}
       type="number"
       name={name}
       value={value}
@@ -26,7 +28,7 @@ function InputTextField({ name, value, label }) {
           borderRadius: "10px",
         },
       }}
-      onChange={(e) => setFieldValue(name, Number(e.target.value))}
+      onChange={(e) => setFieldValue(name, e.target.value)}
     />
   );
 }

@@ -153,8 +153,10 @@ const SupportingDocument = ({
                 fullWidth
                 value={fileName}
                 onClick={openFileDialog}
-                error={Boolean(touched[nameFile] && errors[nameFile])}
-                helperText={touched[nameFile] && errors[nameFile]}
+                error={Boolean(
+                  getIn(touched, nameFile) && getIn(errors, nameFile)
+                )}
+                helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
                 InputProps={{
                   readOnly: true,
                   endAdornment: (

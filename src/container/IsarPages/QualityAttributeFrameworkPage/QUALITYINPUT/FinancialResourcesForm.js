@@ -76,7 +76,14 @@ export default function FinancialResourcesForm() {
 
       setFieldValue(
         "form1Financial12Doc",
-        res?.capitalData?.capitalIncome?.supportingDocuments
+        res?.capitalData?.capitalIncome?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue("form1Financial14", [
@@ -85,7 +92,14 @@ export default function FinancialResourcesForm() {
 
       setFieldValue(
         "form1Financial14Doc",
-        res?.capitalData?.capitalExpenditure?.supportingDocuments
+        res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue("form1Financial22", [
@@ -94,7 +108,14 @@ export default function FinancialResourcesForm() {
 
       setFieldValue(
         "form1Financial21Doc",
-        res?.revenueData?.revenueIncome?.supportingDocuments
+        res?.revenueData?.revenueIncome?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue("form1Financial24", [
@@ -103,7 +124,14 @@ export default function FinancialResourcesForm() {
 
       setFieldValue(
         "form1Financial22Doc",
-        res?.revenueData?.revenueExpenditure?.supportingDocuments
+        res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
       );
 
       setFieldValue(
@@ -625,27 +653,15 @@ export default function FinancialResourcesForm() {
                 <Typography variant="body1" gutterBottom>
                   Strategies for financial sustainability and Controls include:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    erorform1Financial3.touched && erorform1Financial3.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form1Financial3.name}
-                    value={form1Financial3.value}
-                    options={[
-                      "Funds kept for exigencies",
-                      "Internal audits",
-                      "External/statutory audit",
-                    ]}
-                  />
-                  {erorform1Financial3.touched && erorform1Financial3.error && (
-                    <FormHelperText>
-                      <Typography>{erorform1Financial3.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form1Financial3"
+                  value={form1Financial3.value}
+                  options={[
+                    "Funds kept for exigencies",
+                    "Internal audits",
+                    "External/statutory audit",
+                  ]}
+                />
               </Grid>
               {/* you can reuse the supporting‐doc block if 4.3 needs docs, mapping form1Financial3Doc */}
             </Grid>

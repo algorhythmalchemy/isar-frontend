@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useField, useFormikContext } from "formik";
+import { getIn, useField, useFormikContext } from "formik";
 import {
   Grid,
   Typography,
@@ -33,7 +33,7 @@ export default function InfrastructureForm() {
 
   const dispatch = useDispatch();
 
-  const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue, touched, errors } = useFormikContext();
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -72,7 +72,7 @@ export default function InfrastructureForm() {
     "form1Infrastructure2Doc"
   );
 
-  const [infra3, meta3] = useField("form1Infrastructure3");
+  const [form1Infrastructure3, meta3] = useField("form1Infrastructure3");
 
   const [infra4, meta4] = useField("form1Infrastructure4");
   const [infra41, meta41] = useField("form1Infrastructure41");
@@ -81,9 +81,9 @@ export default function InfrastructureForm() {
     "form1Infrastructure4Doc"
   );
 
-  const [infra5, meta5] = useField("form1Infrastructure5");
+  const [form1Infrastructure5, meta5] = useField("form1Infrastructure5");
 
-  const [infra6, meta6] = useField("form1Infrastructure6");
+  const [form1Infrastructures6, meta6] = useField("form1Infrastructures6");
 
   const fethDetailsOfData = async () => {
     try {
@@ -146,7 +146,14 @@ export default function InfrastructureForm() {
       ]);
       setFieldValue(
         "form1Infrastructure2Doc",
-        res?.learningResources?.supportingDocuments
+        res?.learningResources?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
       );
       setFieldValue(
         "form1Infrastructure3",
@@ -165,7 +172,14 @@ export default function InfrastructureForm() {
       );
       setFieldValue(
         "form1Infrastructure4Doc",
-        res?.itInfrastructure?.supportingDocuments
+        res?.itInfrastructure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
       );
       setFieldValue(
         "form1Infrastructure5",
@@ -175,7 +189,7 @@ export default function InfrastructureForm() {
         }))
       );
       setFieldValue(
-        "form1Infrastructure6",
+        "form1Infrastructures6",
         res?.innovationResources?.supportingDocuments.map((item) => ({
           optionId: item?.optionId,
           documents: item,
@@ -216,30 +230,48 @@ export default function InfrastructureForm() {
                 mt: 2, // optional margin‑top
               }}
             >
-              <Button
-                variant={
-                  values?.form1InfrastructureType === "Essential"
-                    ? "contained"
-                    : "outlined"
-                }
-                onClick={() => {
-                  setFieldValue("form1InfrastructureType", "Essential");
-                }}
-              >
-                Essential
-              </Button>
-              <Button
-                variant={
-                  values?.form1InfrastructureType === "Auxilliary"
-                    ? "contained"
-                    : "outlined"
-                }
-                onClick={() => {
-                  setFieldValue("form1InfrastructureType", "Auxilliary");
-                }}
-              >
-                Auxilliary
-              </Button>
+              <Box>
+                <Button
+                  variant={
+                    values?.form1InfrastructureType === "Essential"
+                      ? "contained"
+                      : "outlined"
+                  }
+                  onClick={() => {
+                    setFieldValue("form1InfrastructureType", "Essential");
+                  }}
+                >
+                  Essential
+                </Button>
+                {getIn(touched, "form1Infrastructure1") &&
+                  typeof getIn(errors, "form1Infrastructure1") === "string" && (
+                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                      {getIn(errors, "form1Infrastructure1")}
+                    </Typography>
+                  )}
+              </Box>
+
+              <Box>
+                <Button
+                  variant={
+                    values?.form1InfrastructureType === "Auxilliary"
+                      ? "contained"
+                      : "outlined"
+                  }
+                  onClick={() => {
+                    setFieldValue("form1InfrastructureType", "Auxilliary");
+                  }}
+                >
+                  Auxilliary
+                </Button>
+                {getIn(touched, "form1InfrastructureAuxilliary") &&
+                  typeof getIn(errors, "form1InfrastructureAuxilliary") ===
+                    "string" && (
+                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                      {getIn(errors, "form1InfrastructureAuxilliary")}
+                    </Typography>
+                  )}
+              </Box>
             </Box>
 
             {values?.form1InfrastructureType === "Essential" ? (
@@ -321,6 +353,7 @@ export default function InfrastructureForm() {
                     }}
                   >
                     <SuportingDocument
+                      QuestionId={"3.2"}
                       nameFile={`form1Infrastructure2Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Infrastructure2Doc[${idx}].previewUrl`}
                       namePurpose={`form1Infrastructure2Doc[${idx}].purpose`}
@@ -387,8 +420,8 @@ export default function InfrastructureForm() {
             </Box>
 
             <MultiSelectCheckboxField
-              name={infra3.name}
-              value={infra3.value}
+              name="form1Infrastructure3"
+              value={form1Infrastructure3.value}
               options={[
                 "e – journals / consortia membership/subscription",
                 "Membership/subscription of e – Shodh Sindhu",
@@ -399,9 +432,6 @@ export default function InfrastructureForm() {
                 "Any other to be specified",
               ]}
             />
-            {meta3.touched && meta3.error && (
-              <FormHelperText error>{meta3.error}</FormHelperText>
-            )}
           </CardContent>
         </Card>
       </Grid>
@@ -425,11 +455,12 @@ export default function InfrastructureForm() {
                   3.4.1 Total available bandwidth of internet connection in the
                   Institution (in MBPS) for the latest completed academic year
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta4.touched && meta4.error)}
-                >
-                  <InputTextField name={infra4.name} value={infra4.value} />
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={infra4.name}
+                    value={infra4.value}
+                    label={"Please Enter Number"}
+                  />
                 </FormControl>
               </Grid>
               <Grid>
@@ -452,7 +483,11 @@ export default function InfrastructureForm() {
                   component="fieldset"
                   error={Boolean(meta42.touched && meta42.error)}
                 >
-                  <InputTextField name={infra42.name} value={infra42.value} />
+                  <InputTextField
+                    name={infra42.name}
+                    value={infra42.value}
+                    label={"Please Enter Number"}
+                  />
                 </FormControl>
               </Grid>
 
@@ -473,6 +508,7 @@ export default function InfrastructureForm() {
                     }}
                   >
                     <SuportingDocument
+                      QuestionId={"3.4"}
                       nameFile={`form1Infrastructure4Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Infrastructure4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Infrastructure4Doc[${idx}].purpose`}
@@ -546,8 +582,8 @@ export default function InfrastructureForm() {
             </Box>
 
             <MultiSelectCheckboxField
-              name={infra5.name}
-              value={infra5.value}
+              name="form1Infrastructure5"
+              value={form1Infrastructure5.value}
               options={[
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
                 "Divyangjan-friendly washrooms",
@@ -556,9 +592,6 @@ export default function InfrastructureForm() {
                 "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
               ]}
             />
-            {meta5.touched && meta5.error && (
-              <FormHelperText error>{meta5.error}</FormHelperText>
-            )}
           </CardContent>
         </Card>
       </Grid>
@@ -573,13 +606,10 @@ export default function InfrastructureForm() {
             </Box>
 
             <MultiSelectCheckboxField
-              name={infra6.name}
-              value={infra6.value}
+              name="form1Infrastructures6"
+              value={form1Infrastructures6.value}
               options={["Innovation/tinkering labs", "Any other"]}
             />
-            {meta6.touched && meta6.error && (
-              <FormHelperText error>{meta6.error}</FormHelperText>
-            )}
           </CardContent>
         </Card>
       </Grid>

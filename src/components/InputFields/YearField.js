@@ -1,14 +1,16 @@
 import { TextField, Typography } from "@mui/material";
-import { useFormikContext } from "formik";
+import { getIn, useFormikContext } from "formik";
 import React from "react";
 
 function YearField({ name, value, label, placeholder }) {
-  const { setFieldValue } = useFormikContext();
+  const { setFieldValue, errors, touched } = useFormikContext();
 
   return (
     <>
       <Typography>{label}</Typography>
       <TextField
+        error={Boolean(getIn(touched, name) && getIn(errors, name))}
+        helperText={getIn(touched, name) && getIn(errors, name)}
         type="number"
         variant="outlined"
         value={value}

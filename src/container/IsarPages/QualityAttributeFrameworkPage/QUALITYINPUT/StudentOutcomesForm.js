@@ -1,4 +1,3 @@
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import {
@@ -30,56 +29,75 @@ function StudentOutcomesForm() {
   const [percEnroll, metaPerc] = useField("form2Student1");
   const [yearsAdmit, metaYA] = useField("form2Student12");
   const [yearsSeats, metaYS] = useField("form2Student13");
-  const [docsEnroll, metaDocs1] = useField("form2Student1Doc");
+  const [form2Student1Doc, metaDocs1] = useField("form2Student1Doc");
 
   // Section 8.2
   const [percGrad, metaGrad] = useField("form2Student2");
   const [yearsGradCount, metaYG] = useField("form2Student21");
   const [yearsGradSeats, metaYGS] = useField("form2Student23");
-  const [docsGrad, metaDocs2] = useField("form2Student2Doc");
+  const [form2Student2Doc, metaDocs2] = useField("form2Student2Doc");
 
   // Section 8.3 awards/prizes
   const [awardAcad, metaA1] = useField("form2Student3");
   const [form2Student31, metaYA3] = useField("form2Student31");
-  const [docsAward, metaDocs3] = useField("form2Student3Doc");
+  const [form2Student3Doc, metaDocs3] = useField("form2Student3Doc");
 
   // Final database section
-  const [docsDB, metaDocs4] = useField("form2Student4Doc");
+  const [form2Student4Doc, metaDocs4] = useField("form2Student4Doc");
 
   const getDetailsgetStudentOutcomes = async () => {
     try {
       const res = await getStudentOutcomes(InstId);
 
-      setFieldValue("form2Student12", [
-        res?.studentEnrollment?.studentsAdmitted,
-      ]);
+      setFieldValue(
+        "form2Student12",
 
-      setFieldValue("form2Student13", [
-        res?.studentEnrollment?.sanctionedSeats,
-      ]);
+        res?.studentEnrollment?.studentsAdmitted != null
+          ? [res?.studentEnrollment?.studentsAdmitted]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form2Student13",
+        res?.studentEnrollment?.sanctionedSeats != null
+          ? [res?.studentEnrollment?.sanctionedSeats]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
 
       setFieldValue(
         "form2Student1Doc",
         res?.studentEnrollment?.supportingDocuments.length == 0
-          ? {}
-          : res?.studentEnrollment?.supportingDocuments[0]
+          ? []
+          : res?.studentEnrollment?.supportingDocuments
       );
 
-      setFieldValue("form2Student21", [
-        res?.graduateProgression?.progressionData?.year1,
-        res?.graduateProgression?.progressionData?.year2,
-        res?.graduateProgression?.progressionData?.year3,
-      ]);
+      setFieldValue(
+        "form2Student21",
+        res?.studentEnrollment?.progressionData != null
+          ? [
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
+          : [
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
+      );
 
-      setFieldValue("form2Student23", [
-        res?.graduateProgression?.studentsGraduated,
-      ]);
+      setFieldValue(
+        "form2Student23",
+        res?.graduateProgression?.studentsGraduated != null
+          ? [res?.graduateProgression?.studentsGraduated]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
 
       setFieldValue(
         "form2Student2Doc",
         res?.graduateProgression?.supportingDocuments.length == 0
-          ? {}
-          : res?.graduateProgression?.supportingDocuments[0]
+          ? []
+          : res?.graduateProgression?.supportingDocuments
       );
 
       setFieldValue(
@@ -95,15 +113,15 @@ function StudentOutcomesForm() {
       setFieldValue(
         "form2Student3Doc",
         res?.awardsAndRecognitions?.supportingDocuments.length == 0
-          ? {}
-          : res?.awardsAndRecognitions?.supportingDocuments[0]
+          ? []
+          : res?.awardsAndRecognitions?.supportingDocuments
       );
 
       setFieldValue(
         "form2Student4Doc",
         res?.learningExperienceSurvey?.supportingDocuments.length == 0
-          ? {}
-          : res?.learningExperienceSurvey?.supportingDocuments[0]
+          ? []
+          : res?.learningExperienceSurvey?.supportingDocuments
       );
     } catch (err) {
       console.error(err);
@@ -191,24 +209,42 @@ function StudentOutcomesForm() {
                   }
                 />
               </Box>
-              <FormControl
-                component="fieldset"
-                error={Boolean(metaDocs1.touched && metaDocs1.error)}
-              >
-                <SuportingDocument
-                  namePurpose={`${docsEnroll.name}.purpose`}
-                  namepreviewUrl={`${docsEnroll.name}.previewUrl`}
-                  nameFile={`${docsEnroll.name}.fileId`}
-                  acceptedFileTypes=".pdf"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                />
-                {metaDocs1.touched && metaDocs1.error && (
-                  <FormHelperText>{metaDocs1.error}</FormHelperText>
-                )}
-              </FormControl>
+
+              {form2Student1Doc.value.map((item, idx) => (
+                <Box
+                  key={idx}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    mb: 2,
+                    position: "relative",
+                  }}
+                >
+                  <SuportingDocument
+                    QuestionId={"1.8"}
+                    nameFile={`form2Student1Doc[${idx}].fileId`}
+                    namepreviewUrl={`form2Student1Doc[${idx}].previewUrl`}
+                    namePurpose={`form2Student1Doc[${idx}].purpose`}
+                    value={item.fileId}
+                    acceptedFileTypes=".pdf"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    onChange={(file) => {
+                      const updated = form2Student1Doc.value.map((d, i) =>
+                        i === idx ? { ...d, fileItem: file } : d
+                      );
+                      dispatch(saveStep({ form2Student1Doc: updated }));
+                    }}
+                    onDescriptionChange={(desc) => {
+                      const updated = form2Student1Doc.value.map((d, i) =>
+                        i === idx ? { ...d, discription: desc } : d
+                      );
+                      dispatch(saveStep({ form2Student1Doc: updated }));
+                    }}
+                  />
+                </Box>
+              ))}
             </Box>
           </CardContent>
         </Card>
@@ -281,25 +317,42 @@ function StudentOutcomesForm() {
                   }
                 />
               </Box>
-              <FormControl
-                component="fieldset"
-                error={Boolean(metaDocs2.touched && metaDocs2.error)}
-              >
-                <SupportingExcelDocument
-                  QuestionId={"8.2"}
-                  namePurpose={`${docsGrad.name}.purpose`}
-                  namepreviewUrl={`${docsGrad.name}.previewUrl`}
-                  nameFile={`${docsGrad.name}.fileId`}
-                  acceptedFileTypes=".xlsx,.xls"
-                  maxFileSizeMB={2}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                />
-                {metaDocs2.touched && metaDocs2.error && (
-                  <FormHelperText>{metaDocs2.error}</FormHelperText>
-                )}
-              </FormControl>
+
+              {form2Student2Doc.value.map((item, idx) => (
+                <Box
+                  key={idx}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    mb: 2,
+                    position: "relative",
+                  }}
+                >
+                  <SuportingDocument
+                    QuestionId={"1.8"}
+                    nameFile={`form2Student2Doc[${idx}].fileId`}
+                    namepreviewUrl={`form2Student2Doc[${idx}].previewUrl`}
+                    namePurpose={`form2Student2Doc[${idx}].purpose`}
+                    value={item.fileId}
+                    acceptedFileTypes=".pdf"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    onChange={(file) => {
+                      const updated = form2Student2Doc.value.map((d, i) =>
+                        i === idx ? { ...d, fileItem: file } : d
+                      );
+                      dispatch(saveStep({ form2Student2Doc: updated }));
+                    }}
+                    onDescriptionChange={(desc) => {
+                      const updated = form2Student2Doc.value.map((d, i) =>
+                        i === idx ? { ...d, discription: desc } : d
+                      );
+                      dispatch(saveStep({ form2Student2Doc: updated }));
+                    }}
+                  />
+                </Box>
+              ))}
             </Box>
           </CardContent>
         </Card>
@@ -324,17 +377,12 @@ function StudentOutcomesForm() {
                   received by the students during the last three years
                 </Typography>
                 {/* 8.3.1 academic awards */}
-                <FormControl
-                  error={!!(metaA1.touched && metaA1.error)}
-                  sx={{ mb: 3 }}
-                >
+                <FormControl sx={{ mb: 3 }}>
                   <InputTextField
                     name={awardAcad.name}
                     value={awardAcad.value}
+                    label={"Please Enter Number"}
                   />
-                  {metaA1.touched && metaA1.error && (
-                    <FormHelperText>{metaA1.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid>
@@ -346,17 +394,12 @@ function StudentOutcomesForm() {
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
-                <FormControl
-                  error={!!(metaYA3.touched && metaYA3.error)}
-                  sx={{ mb: 3 }}
-                >
+                <FormControl sx={{ mb: 3 }}>
                   <InputTextField
                     name={form2Student31.name}
                     value={form2Student31.value}
+                    label={"Please Enter Number"}
                   />
-                  {metaYA3.touched && metaYA3.error && (
-                    <FormHelperText>{metaYA3.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid>
@@ -365,24 +408,42 @@ function StudentOutcomesForm() {
                     <Typography>Supporting Document</Typography>
                     <HelpTooltip title="Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students" />
                   </Box>
-                  <FormControl
-                    component="fieldset"
-                    error={Boolean(metaDocs3.touched && metaDocs3.error)}
-                  >
-                    <SuportingDocument
-                      namePurpose={`${docsAward.name}.purpose`}
-                      nameFile={`${docsAward.name}.fileId`}
-                      namepreviewUrl={`${docsAward.name}.previewUrl`}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                    />
-                    {metaDocs3.touched && metaDocs3.error && (
-                      <FormHelperText>{metaDocs3.error}</FormHelperText>
-                    )}
-                  </FormControl>
+
+                  {form2Student3Doc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SuportingDocument
+                        QuestionId={"1.8"}
+                        nameFile={`form2Student3Doc[${idx}].fileId`}
+                        namepreviewUrl={`form2Student3Doc[${idx}].previewUrl`}
+                        namePurpose={`form2Student3Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        onChange={(file) => {
+                          const updated = form2Student3Doc.value.map((d, i) =>
+                            i === idx ? { ...d, fileItem: file } : d
+                          );
+                          dispatch(saveStep({ form2Student3Doc: updated }));
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = form2Student3Doc.value.map((d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
+                          );
+                          dispatch(saveStep({ form2Student3Doc: updated }));
+                        }}
+                      />
+                    </Box>
+                  ))}
                 </Box>
               </Grid>
             </Grid>
@@ -398,7 +459,7 @@ function StudentOutcomesForm() {
               <Typography variant="h6">
                 8.4 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
-              <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
+              {/* <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" /> */}
             </Box>
             <Grid container>
               <Grid>
@@ -414,25 +475,42 @@ function StudentOutcomesForm() {
                     <Typography>Supporting Document</Typography>
                     {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
-                  <FormControl
-                    component="fieldset"
-                    error={Boolean(metaDocs4.touched && metaDocs4.error)}
-                  >
-                    <SupportingExcelDocument
-                      QuestionId={"8.4"}
-                      namePurpose={`${docsDB.name}.purpose`}
-                      nameFile={`${docsDB.name}.fileId`}
-                      namepreviewUrl={`${docsDB.name}.previewUrl`}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                    />
-                    {metaDocs4.touched && metaDocs4.error && (
-                      <FormHelperText>{metaDocs4.error}</FormHelperText>
-                    )}
-                  </FormControl>
+
+                  {form2Student4Doc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SuportingDocument
+                        QuestionId={"1.8"}
+                        nameFile={`form2Student4Doc[${idx}].fileId`}
+                        namepreviewUrl={`form2Student4Doc[${idx}].previewUrl`}
+                        namePurpose={`form2Student4Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        onChange={(file) => {
+                          const updated = form2Student4Doc.value.map((d, i) =>
+                            i === idx ? { ...d, fileItem: file } : d
+                          );
+                          dispatch(saveStep({ form2Student4Doc: updated }));
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = form2Student4Doc.value.map((d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
+                          );
+                          dispatch(saveStep({ form2Student4Doc: updated }));
+                        }}
+                      />
+                    </Box>
+                  ))}
                 </Box>
               </Grid>
             </Grid>

@@ -12,15 +12,12 @@ import {
   TextField,
   IconButton,
 } from "@mui/material";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import YesNoField from "@/components/InputFields/YesNoField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
-import { FastField } from "formik";
 import { getFacultyResources } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
@@ -69,7 +66,9 @@ export default function FacultyForm() {
         );
         setFieldValue(
           "form2faculty4Doc",
-          data?.facultyQualityDoctoralDto?.supportingDocuments || []
+          data?.facultyQualityDoctoralDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+          ]
         );
 
         // 2.2.2 Average Experience
@@ -84,7 +83,9 @@ export default function FacultyForm() {
         );
         setFieldValue(
           "form2faculty7Doc",
-          data?.facultyQualityExperienceDto?.supportingDocuments || []
+          data?.facultyQualityExperienceDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+          ]
         );
 
         // 2.3.1 Teachers in development programs
@@ -99,7 +100,9 @@ export default function FacultyForm() {
         );
         setFieldValue(
           "form2faculty10Doc",
-          data?.facultyDevelopmentDto?.supportingDocuments || []
+          data?.facultyDevelopmentDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+          ]
         );
 
         // 2.3.2 Faculty Sponsored for Training
@@ -115,7 +118,9 @@ export default function FacultyForm() {
         );
         setFieldValue(
           "form2faculty13Doc",
-          data?.facultyDevelopmentTrainingDto?.supportingDocuments || []
+          data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+          ]
         );
       } else {
         console.error("No data received from the API");
@@ -125,9 +130,9 @@ export default function FacultyForm() {
     }
   };
 
-  // useEffect(() => {
-  //   fetchFacultyResources();
-  // }, []);
+  useEffect(() => {
+    fetchFacultyResources();
+  }, []);
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -164,22 +169,12 @@ export default function FacultyForm() {
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
-            <FormControl
-              component="fieldset"
-              error={Boolean(
-                errorForm2faculty1.touched && errorForm2faculty1.error
-              )}
-            >
+            <FormControl component="fieldset">
               <AutoFieldText
                 name={form2faculty1.name}
                 value={form2faculty1.value}
                 label={""}
               />
-              {errorForm2faculty1.touched && errorForm2faculty1.error && (
-                <FormHelperText>
-                  <Typography>{errorForm2faculty1.error}</Typography>
-                </FormHelperText>
-              )}
             </FormControl>
           </CardContent>
         </Card>
@@ -223,21 +218,11 @@ export default function FacultyForm() {
                   three years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty2.touched && errorForm2faculty2.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2faculty2.name}
                     value={form2faculty2.value}
                   />
-                  {errorForm2faculty2.touched && errorForm2faculty2.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty2.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -246,21 +231,12 @@ export default function FacultyForm() {
                   Ph.D./D.M/M.Ch./D.N.B Superspeciality
                   /LL.D/D.Sc./D.Litt./NET/SET during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty3.touched && errorForm2faculty3.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2faculty3.name}
                     value={form2faculty3.value}
+                    label={"Please Enter Number"}
                   />
-                  {errorForm2faculty3.touched && errorForm2faculty3.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty3.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -296,7 +272,7 @@ export default function FacultyForm() {
                       namePurpose={`form2faculty4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
@@ -347,21 +323,11 @@ export default function FacultyForm() {
                   including their previous experience (Data to be provided only
                   for the latest completed academic year, in number of years)
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty5.touched && errorForm2faculty5.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2faculty5.name}
                     value={form2faculty5.value}
                   />
-                  {errorForm2faculty5.touched && errorForm2faculty5.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty5.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -370,21 +336,12 @@ export default function FacultyForm() {
                   teachers including their previous experience for the latest
                   completed academic year
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty6.touched && errorForm2faculty6.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2faculty6.name}
                     value={form2faculty6.value}
+                    label={"Please Enter Number"}
                   />
-                  {errorForm2faculty6.touched && errorForm2faculty6.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty6.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -502,21 +459,11 @@ export default function FacultyForm() {
                   years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty8.touched && errorForm2faculty8.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2faculty8.name}
                     value={form2faculty8.value}
                   />
-                  {errorForm2faculty8.touched && errorForm2faculty8.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty8.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -527,21 +474,12 @@ export default function FacultyForm() {
                   UGC, ARPIT and similar organisations), during the last three
                   years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty9.touched && errorForm2faculty9.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2faculty9.name}
                     value={form2faculty9.value}
+                    label={"Please Enter Number"}
                   />
-                  {errorForm2faculty9.touched && errorForm2faculty9.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty9.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -629,21 +567,11 @@ export default function FacultyForm() {
                   three years)
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty11.touched && errorForm2faculty11.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2faculty11.name}
                     value={form2faculty11.value}
                   />
-                  {errorForm2faculty11.touched && errorForm2faculty11.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty11.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -652,21 +580,12 @@ export default function FacultyForm() {
                   training, social sector projects,fellowship, etc. during the
                   last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm2faculty12.touched && errorForm2faculty12.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2faculty12.name}
                     value={form2faculty12.value}
+                    label={"Please Enter Number"}
                   />
-                  {errorForm2faculty12.touched && errorForm2faculty12.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm2faculty12.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 

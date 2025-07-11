@@ -114,7 +114,9 @@ export default function CurriculumForm() {
         );
         setFieldValue(
           "form1Curriculum4Doc",
-          data.practicalAndIndustryFocus?.supportingDocuments
+          data.practicalAndIndustryFocus?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+          ]
         );
 
         // 1.5 Skill Orientation
@@ -150,7 +152,9 @@ export default function CurriculumForm() {
         );
         setFieldValue(
           "form1Curriculum7Doc",
-          data?.onlineAndBlendedLearning?.supportingDocuments
+          data?.onlineAndBlendedLearning?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+          ]
         );
 
         // 1.8 Curriculum Revision
@@ -160,7 +164,9 @@ export default function CurriculumForm() {
         );
         setFieldValue(
           "form1Curriculum84",
-          data?.curriculumRevision?.supportingDocuments
+          data?.curriculumRevision?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+          ]
         );
       } else {
         console.error("No data received from the API.");
@@ -170,9 +176,9 @@ export default function CurriculumForm() {
     }
   };
 
-  // useEffect(() => {
-  //   fetchCurriculum();
-  // }, []);
+  useEffect(() => {
+    fetchCurriculum();
+  }, []);
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -277,14 +283,11 @@ export default function CurriculumForm() {
                   stakeholders were analyzed and incorporated into the
                   curriculum during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
+                <FormControl component="fieldset">
                   {/* Pass only the string name (not value) */}
                   <MultiSelectCheckboxField
                     QuestionId={"1.2"}
-                    name={form1Curriculum2.name}
+                    name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
                       "Students",
@@ -294,9 +297,6 @@ export default function CurriculumForm() {
                       "Feedback from Affiliated Colleges",
                     ]}
                   />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -319,13 +319,10 @@ export default function CurriculumForm() {
               Curriculum flexibility is reflected through the following:
             </Typography>
 
-            <FormControl
-              component="fieldset"
-              error={Boolean(meta3.touched && meta3.error)}
-            >
+            <FormControl component="fieldset">
               <MultiSelectCheckboxField
                 QuestionId={"1.3"}
-                name={form1Curriculum3.name}
+                name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
                   "Choice Based Credit System (CBCS)",
@@ -336,9 +333,6 @@ export default function CurriculumForm() {
                   "Open Electives",
                 ]}
               />
-              {meta3.touched && meta3.error && (
-                <FormHelperText>{meta3.error}</FormHelperText>
-              )}
             </FormControl>
           </CardContent>
         </Card>
@@ -363,17 +357,11 @@ export default function CurriculumForm() {
                   1.4.1 Percentage of courses with emphasis on skill-based
                   training, and/or field work during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta41.touched && meta41.error)}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum41.name}
                     value={form1Curriculum41.value}
                   />
-                  {meta41.touched && meta41.error && (
-                    <FormHelperText>{meta41.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -381,17 +369,12 @@ export default function CurriculumForm() {
                   1.4.1.1 Number of courses with emphasis on skill-based
                   training, and/or field work during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta42.touched && meta42.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum42.name}
                     value={form1Curriculum42.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta42.touched && meta42.error && (
-                    <FormHelperText>{meta42.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -400,17 +383,11 @@ export default function CurriculumForm() {
                   (semester-long, summer, winter, etc.) credited into the
                   curriculum during the latest completed academic year
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta43.touched && meta43.error)}
-                >
+                <FormControl>
                   <AutoFieldText
                     name={form1Curriculum43.name}
                     value={form1Curriculum43.value}
                   />
-                  {meta43.touched && meta43.error && (
-                    <FormHelperText>{meta43.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -419,17 +396,12 @@ export default function CurriculumForm() {
                   (semester-long, summer, winter, etc.) credited into the
                   curriculum during the latest completed academic year.
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta44.touched && meta44.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum44.name}
                     value={form1Curriculum44.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta44.touched && meta44.error && (
-                    <FormHelperText>{meta44.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -437,17 +409,12 @@ export default function CurriculumForm() {
                   1.4.2.2 Total number of programmes during the latest completed
                   academic year.
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta45.touched && meta45.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum45.name}
                     value={form1Curriculum45.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta45.touched && meta45.error && (
-                    <FormHelperText>{meta45.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -540,19 +507,13 @@ export default function CurriculumForm() {
                   Skill-oriented Courses as per NCrF and offered by the
                   institution are aligned with:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta5.touched && meta5.error)}
-                >
+                <FormControl component="fieldset">
                   <MultiSelectCheckboxField
                     QuestionId={"1.5"}
-                    name={form1Curriculum5.name}
+                    name="form1Curriculum5"
                     value={form1Curriculum5.value}
                     options={["NSQF only", "NHEQF only", "NSQF & NHEQF"]}
                   />
-                  {meta5.touched && meta5.error && (
-                    <FormHelperText>{meta5.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -587,13 +548,10 @@ export default function CurriculumForm() {
                 <Typography sx={{ mb: 1 }}>
                   The promotion of Indian Knowledge System (IKS) is done through
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta6.touched && meta6.error)}
-                >
+                <FormControl component="fieldset">
                   <MultiSelectCheckboxField
                     QuestionId={"1.6"}
-                    name={form1Curriculum6.name}
+                    name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
                       "Guest lectures on IKS",
@@ -601,9 +559,6 @@ export default function CurriculumForm() {
                       "Components of IKS in core curriculum",
                     ]}
                   />
-                  {meta6.touched && meta6.error && (
-                    <FormHelperText>{meta6.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -631,17 +586,11 @@ export default function CurriculumForm() {
                   Plus and other platforms recognized by the University, and
                   credited into the curriculum during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta7.touched && meta7.error)}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum7.name}
                     value={form1Curriculum7.value}
                   />
-                  {meta7.touched && meta7.error && (
-                    <FormHelperText>{meta7.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -650,17 +599,12 @@ export default function CurriculumForm() {
                   Plus and other platforms recognized by the University,
                   credited into the curriculum during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta71.touched && meta71.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta71.touched && meta71.error && (
-                    <FormHelperText>{meta71.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -775,17 +719,11 @@ export default function CurriculumForm() {
                   Percentage of courses introduced or revised across all
                   programmes during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta8.touched && meta8.error)}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum8.name}
                     value={form1Curriculum8.value}
                   />
-                  {meta8.touched && meta8.error && (
-                    <FormHelperText>{meta8.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
@@ -793,17 +731,12 @@ export default function CurriculumForm() {
                   1.8.1 Number of courses introduced or revised across all
                   programmes during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta81.touched && meta81.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum81.name}
                     value={form1Curriculum81.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta81.touched && meta81.error && (
-                    <FormHelperText>{meta81.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 

@@ -19,6 +19,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getResearchInnovationOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 function ResearchInnovationOutcomesForm() {
   const { userInfo } = useAuth();
@@ -264,13 +265,13 @@ function ResearchInnovationOutcomesForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       nameFile={`form2External1Doc[${idx}].fileId`}
                       namepreviewUrl={`form2External1Doc[${idx}].previewUrl`}
                       namePurpose={`form2External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
@@ -341,18 +342,12 @@ function ResearchInnovationOutcomesForm() {
                   per UGC guidelines and in indexed conference proceedings
                   (external) during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E2.touched && meta2E2.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External2.name}
                     value={form2External2.value}
                     placeholder="Enter total publications"
                   />
-                  {meta2E2.touched && meta2E2.error && (
-                    <FormHelperText>{meta2E2.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -370,18 +365,12 @@ function ResearchInnovationOutcomesForm() {
                   chapters and/or translated in Bhartiya Bhashas during the last
                   three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E21.touched && meta2E21.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External21.name}
                     value={form2External21.value}
                     placeholder="Enter total books/publications"
                   />
-                  {meta2E21.touched && meta2E21.error && (
-                    <FormHelperText>{meta2E21.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -414,13 +403,13 @@ function ResearchInnovationOutcomesForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       nameFile={`form2External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form2External2Doc[${idx}].previewUrl`}
                       namePurpose={`form2External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
@@ -483,17 +472,12 @@ function ResearchInnovationOutcomesForm() {
                   9.3.1 Institutional h-indices from Scopus and Web of Science
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E3.touched && meta2E3.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External3.name}
                     value={form2External3.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta2E3.touched && meta2E3.error && (
-                    <FormHelperText>{meta2E3.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -502,17 +486,12 @@ function ResearchInnovationOutcomesForm() {
                   Science
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E3.touched && meta2E3.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External31.name}
                     value={form2External31.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta2E3.touched && meta2E3.error && (
-                    <FormHelperText>{meta2E3.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -540,17 +519,12 @@ function ResearchInnovationOutcomesForm() {
                   last three years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E4.touched && meta2E4.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External4.name}
                     value={form2External4.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta2E4.touched && meta2E4.error && (
-                    <FormHelperText>{meta2E4.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -559,17 +533,12 @@ function ResearchInnovationOutcomesForm() {
                   9.4.2 Number of full-time teachers recognized as guides
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E41.touched && meta2E41.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External41.name}
                     value={form2External41.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta2E41.touched && meta2E41.error && (
-                    <FormHelperText>{meta2E41.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -601,13 +570,13 @@ function ResearchInnovationOutcomesForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       nameFile={`form2External4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2External4Doc[${idx}].previewUrl`}
                       namePurpose={`form2External4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
@@ -687,17 +656,12 @@ function ResearchInnovationOutcomesForm() {
                   scholars in the institution during the last three years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E5.touched && meta2E5.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External5.name}
                     value={form2External5.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta2E5.touched && meta2E5.error && (
-                    <FormHelperText>{meta2E5.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -707,17 +671,12 @@ function ResearchInnovationOutcomesForm() {
                   years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2E51.touched && meta2E51.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form2External51.name}
                     value={form2External51.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta2E51.touched && meta2E51.error && (
-                    <FormHelperText>{meta2E51.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -737,13 +696,13 @@ function ResearchInnovationOutcomesForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       nameFile={`form2External5Doc[${idx}].fileId`}
                       namepreviewUrl={`form2External5Doc[${idx}].previewUrl`}
                       namePurpose={`form2External5Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
@@ -841,24 +800,42 @@ function ResearchInnovationOutcomesForm() {
                     <Typography>Supporting Document</Typography>
                     <HelpTooltip title="e-copies of certificate of registration of patents, copyright, trademark, Geographical Indication (GI) and Design Registration" />
                   </Box>
-                  <FormControl
-                    component="fieldset"
-                    error={Boolean(meta2E1D.touched && meta2E1D.error)}
-                  >
-                    <SuportingDocument
-                      namePurpose={`${form2External6Doc.name}.purpose`}
-                      nameFile={`${form2External6Doc.name}.fileId`}
-                      namepreviewUrl={`${form2External6Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                    />
-                    {meta2E1D.touched && meta2E1D.error && (
-                      <FormHelperText>{meta2E1D.error}</FormHelperText>
-                    )}
-                  </FormControl>
+
+                  {form2External6Doc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingExcelDocument
+                        QuestionId={"1.8"}
+                        nameFile={`form2External6Doc[${idx}].fileId`}
+                        namepreviewUrl={`form2External6Doc[${idx}].previewUrl`}
+                        namePurpose={`form2External6Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".xlsx,.xls"
+                        maxFileSizeMB={2}
+                        title="Choose a file"
+                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        onChange={(file) => {
+                          const updated = form2External6Doc.value.map((d, i) =>
+                            i === idx ? { ...d, fileItem: file } : d
+                          );
+                          dispatch(saveStep({ form2External6Doc: updated }));
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = form2External6Doc.value.map((d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
+                          );
+                          dispatch(saveStep({ form2External6Doc: updated }));
+                        }}
+                      />
+                    </Box>
+                  ))}
                 </Box>
               </Grid>
             </Grid>
@@ -988,13 +965,13 @@ function ResearchInnovationOutcomesForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       nameFile={`form2External7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2External7Doc[${idx}].previewUrl`}
                       namePurpose={`form2External7Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {

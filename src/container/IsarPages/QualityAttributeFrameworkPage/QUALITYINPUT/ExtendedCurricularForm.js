@@ -198,28 +198,16 @@ function ExtendedCurricularForm() {
                   Institution has established domain-related clubs
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field1.touched && errorform6Field1.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form6Field1.name}
-                    value={form6Field1.value}
-                    options={[
-                      "Domain Clubs",
-                      "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs",
-                      "Participation of other institutions in the activities of the clubs",
-                      "Involvement of Industry/Professional bodies in the activities of the clubs",
-                    ]}
-                  />
-                  {errorform6Field1.touched && errorform6Field1.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field1.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form6Field1"
+                  value={form6Field1.value}
+                  options={[
+                    "Domain Clubs",
+                    "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -244,28 +232,16 @@ function ExtendedCurricularForm() {
                   Institution has established cultural clubs,
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field2.touched && errorform6Field2.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form6Field2.name}
-                    value={form6Field2.value}
-                    options={[
-                      "Cultural Clubs",
-                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
-                      "Participation of other institutions in the activities of the clubs",
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs",
-                    ]}
-                  />
-                  {errorform6Field2.touched && errorform6Field2.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field2.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form6Field2"
+                  value={form6Field2.value}
+                  options={[
+                    "Cultural Clubs",
+                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -291,29 +267,17 @@ function ExtendedCurricularForm() {
                   students/faculty/staff
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field3.touched && errorform6Field3.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form6Field3.name}
-                    value={form6Field3.value}
-                    options={[
-                      "Yoga",
-                      "Counselling",
-                      "Meditation",
-                      "Mentoring",
-                      "Availability of trained counsellors",
-                    ]}
-                  />
-                  {errorform6Field3.touched && errorform6Field3.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field3.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form6Field3"
+                  value={form6Field3.value}
+                  options={[
+                    "Yoga",
+                    "Counselling",
+                    "Meditation",
+                    "Mentoring",
+                    "Availability of trained counsellors",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -343,22 +307,12 @@ function ExtendedCurricularForm() {
                   during the last three years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field4.touched && errorform6Field4.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
-                    label=""
+                    label="Please Enter Number"
                   />
-                  {errorform6Field4.touched && errorform6Field4.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field4.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -367,22 +321,12 @@ function ExtendedCurricularForm() {
                   the last three years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field5.touched && errorform6Field5.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form6Field5.name}
                     value={form6Field5.value}
-                    label=""
+                    label="Please Enter Number"
                   />
-                  {errorform6Field5.touched && errorform6Field5.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field5.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -623,89 +567,53 @@ function ExtendedCurricularForm() {
                   by the institution can be illustrated through
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field10.touched && errorform6Field10.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form6Field10.name}
-                    value={form6Field10.value}
-                    otherDetailsName={"form6OtherCommunityDetails"}
-                    options={[
-                      "Improved gender ratio",
-                      "Improved GER",
-                      "Clean Village",
-                      "Disease-free village",
-                      "Awareness on finiteness of resources",
-                      "Constitutional awareness",
-                      "Eco-friendly communities/villages",
-                      "Improved literacy levels",
-                      "Empowered women communities",
-                      "School reach-out programmes",
-                      "Energy literacy awareness",
-                      "Electoral literacy",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {errorform6Field10.touched && errorform6Field10.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field10.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form6Field10"
+                  value={form6Field10.value}
+                  otherDetailsName={"form6OtherCommunityDetails"}
+                  options={[
+                    "Improved gender ratio",
+                    "Improved GER",
+                    "Clean Village",
+                    "Disease-free village",
+                    "Awareness on finiteness of resources",
+                    "Constitutional awareness",
+                    "Eco-friendly communities/villages",
+                    "Improved literacy levels",
+                    "Empowered women communities",
+                    "School reach-out programmes",
+                    "Energy literacy awareness",
+                    "Electoral literacy",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.6.2 Health and Hygiene-related activities
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field11.touched && errorform6Field11.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form6Field11.name}
-                    value={form6Field11.value}
-                    options={[
-                      "Medical camps",
-                      "Blood donation camps",
-                      "Promoting village sports",
-                      "Educating rural students",
-                    ]}
-                  />
-                  {errorform6Field11.touched && errorform6Field11.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field11.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form6Field11"
+                  value={form6Field11.value}
+                  options={[
+                    "Medical camps",
+                    "Blood donation camps",
+                    "Promoting village sports",
+                    "Educating rural students",
+                  ]}
+                />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.6.3
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field12.touched && errorform6Field12.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form6Field12.name}
-                    value={form6Field12.value}
-                    options={["Adoption of villages (such as UBA"]}
-                  />
-                  {errorform6Field12.touched && errorform6Field12.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field12.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form6Field12"
+                  value={form6Field12.value}
+                  options={["Adoption of villages (such as UBA"]}
+                />
               </Grid>
             </Grid>
           </CardContent>

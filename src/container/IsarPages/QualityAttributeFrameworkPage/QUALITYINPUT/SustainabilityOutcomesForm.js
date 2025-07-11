@@ -20,6 +20,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getSustainabilityOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 function SustainabilityOutcomesForm() {
   const { userInfo } = useAuth();
@@ -79,7 +80,9 @@ function SustainabilityOutcomesForm() {
 
       setFieldValue(
         "form10Field10Doc",
-        res?.communityActivities?.supportingDocuments
+        res?.communityActivities?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+        ]
       );
 
       setFieldValue(
@@ -291,13 +294,13 @@ function SustainabilityOutcomesForm() {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingExcelDocument
                       nameFile={`form10Field10Doc[${idx}].fileId`}
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
-                      maxFileSizeMB={10}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
@@ -363,27 +366,19 @@ function SustainabilityOutcomesForm() {
                   The institution effectively implements measures to conserve
                   resources and manage waste through:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta10F11.touched && meta10F11.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form10Field11.name}
-                    value={form10Field11.value}
-                    options={[
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
-                      "Waste water recycling and management",
-                      "Segregation of Solid Waste at Source",
-                      "Bio-Waste Management",
-                      "e-Waste Management",
-                      "Bio-Medical Waste management",
-                      "Paper waste recycling",
-                    ]}
-                  />
-                  {meta10F11.touched && meta10F11.error && (
-                    <FormHelperText>{meta10F11.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form10Field11"
+                  value={form10Field11.value}
+                  options={[
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Bio-Medical Waste management",
+                    "Paper waste recycling",
+                  ]}
+                />
               </Grid>
 
               {/* reuse supporting-docs block with form10Field10Doc if needed */}
@@ -422,27 +417,19 @@ function SustainabilityOutcomesForm() {
                   The facilities for alternate sources of energy and energy
                   conservation measures in the institution includes:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta10F12.touched && meta10F12.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form10Field12.name}
-                    value={form10Field12.value}
-                    otherDetailsName={"form10OtherMeasureDetails"}
-                    options={[
-                      "Solar energy",
-                      "Biogas plant",
-                      "Wheeling to the Grid",
-                      "Sensor-based energy conservation",
-                      "Use of LED bulbs/ power efficient equipment",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {meta10F12.touched && meta10F12.error && (
-                    <FormHelperText>{meta10F12.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form10Field12"
+                  value={form10Field12.value}
+                  otherDetailsName={"form10OtherMeasureDetails"}
+                  options={[
+                    "Solar energy",
+                    "Biogas plant",
+                    "Wheeling to the Grid",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -468,24 +455,16 @@ function SustainabilityOutcomesForm() {
                   Environmental Quality of the institution and its surrounding
                   is regularly monitored by:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta10F13.touched && meta10F13.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form10Field13.name}
-                    value={form10Field13.value}
-                    options={[
-                      "Green Audit",
-                      "Energy Audit",
-                      "Maintaining Clean and Green Campus",
-                      "Use of electric vehicles",
-                    ]}
-                  />
-                  {meta10F13.touched && meta10F13.error && (
-                    <FormHelperText>{meta10F13.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form10Field13"
+                  value={form10Field13.value}
+                  options={[
+                    "Green Audit",
+                    "Energy Audit",
+                    "Maintaining Clean and Green Campus",
+                    "Use of electric vehicles",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>

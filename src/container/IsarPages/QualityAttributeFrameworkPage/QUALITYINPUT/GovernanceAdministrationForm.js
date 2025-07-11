@@ -184,24 +184,16 @@ function GovernanceAdministrationForm() {
                   which are aligned with the Institutional Development Plan
                   (IDP) / strategic plan through:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta1.touched && meta1.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field1.name}
-                    value={form7Field1.value}
-                    options={[
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan",
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
-                    ]}
-                  />
-                  {meta1.touched && meta1.error && (
-                    <FormHelperText>{meta1.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field1"
+                  value={form7Field1.value}
+                  options={[
+                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
+                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
+                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -225,25 +217,17 @@ function GovernanceAdministrationForm() {
                   7.2.1 Effective leadership is reflected in various
                   Institutional practices through:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta2.touched && meta2.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field2.name}
-                    value={form7Field2.value}
-                    options={[
-                      "Adequate representation of stakeholders in decision-making",
-                      "Delegation of administrative powers",
-                      "Delegation of financial powers",
-                      "Effective feedback system",
-                      "Inclusion and diversity in leadership (e.g. gender/cadre)",
-                    ]}
-                  />
-                  {meta2.touched && meta2.error && (
-                    <FormHelperText>{meta2.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field2"
+                  value={form7Field2.value}
+                  options={[
+                    "Adequate representation of stakeholders in decision-making",
+                    "Delegation of administrative powers",
+                    "Delegation of financial powers",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -270,17 +254,12 @@ function GovernanceAdministrationForm() {
                   a. Total number of autonomous colleges affiliated to the
                   University
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta3.touched && meta3.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field3.name}
                     value={form7Field3.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta3.touched && meta3.error && (
-                    <FormHelperText>{meta3.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid item>
@@ -294,17 +273,12 @@ function GovernanceAdministrationForm() {
                 <Typography variant="body1" gutterBottom>
                   b. Total number of colleges affiliated to the University
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta4.touched && meta4.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field4.name}
                     value={form7Field4.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta4.touched && meta4.error && (
-                    <FormHelperText>{meta4.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -331,25 +305,17 @@ function GovernanceAdministrationForm() {
                   The institution has a dynamic Internal Quality Assurance Cell
                   /System and its facets are:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta5.touched && meta5.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field5.name}
-                    value={form7Field5.value}
-                    options={[
-                      "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
-                      "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution",
-                      "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
-                      "Practice of Quality Circles",
-                    ]}
-                  />
-                  {meta5.touched && meta5.error && (
-                    <FormHelperText>{meta5.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field5"
+                  value={form7Field5.value}
+                  options={[
+                    "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
+                    "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution",
+                    "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
+                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
+                    "Practice of Quality Circles",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -376,25 +342,17 @@ function GovernanceAdministrationForm() {
                   are framed in accordance with the statutory guidelines and
                   made available on the institutional website.
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta7.touched && meta7.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field6.name}
-                    value={form7Field6.value}
-                    options={[
-                      "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines",
-                      "Details of the members of different statutory committees and their functions",
-                      "Frequency of meetings and Minutes of meetings",
-                      "Annual reports",
-                      "Curriculum, Academic regulation, calendar circulars, etc.",
-                    ]}
-                  />
-                  {meta7.touched && meta7.error && (
-                    <FormHelperText>{meta7.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field6"
+                  value={form7Field6.value}
+                  options={[
+                    "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines",
+                    "Details of the members of different statutory committees and their functions",
+                    "Frequency of meetings and Minutes of meetings",
+                    "Annual reports",
+                    "Curriculum, Academic regulation, calendar circulars, etc.",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -420,30 +378,22 @@ function GovernanceAdministrationForm() {
                   The Institution has effective welfare measures for teaching
                   and nonteaching staff which include the following:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta8.touched && meta8.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field7.name}
-                    value={form7Field7.value}
-                    otherDetailsName={"form7Field7OtherDetails"}
-                    options={[
-                      "Subsidized interest/interest free loans for student and employee welfare",
-                      "Subsidized interest/interest free loans for student and employee welfare",
-                      "Health and life insurance schemes",
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
-                      "CAS and other promotion avenues for faculty and staff",
-                      "Safety audit and resultant maintenance for continuous quality living and ambience",
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {meta8.touched && meta8.error && (
-                    <FormHelperText>{meta8.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field7"
+                  value={form7Field7.value}
+                  otherDetailsName={"form7Field7OtherDetails"}
+                  options={[
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Health and life insurance schemes",
+                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
+                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
+                    "CAS and other promotion avenues for faculty and staff",
+                    "Safety audit and resultant maintenance for continuous quality living and ambience",
+                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -479,29 +429,21 @@ function GovernanceAdministrationForm() {
                   The Institution has effective welfare measures for teaching
                   and non-teaching staff which include the following:
                 </Typography> */}
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta9.touched && meta9.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field8.name}
-                    value={form7Field8.value}
-                    otherDetailsName="form7Field8OtherDetails"
-                    options={[
-                      "Aptitude development",
-                      "Communication development",
-                      "Personality development",
-                      "Life Skills workshops",
-                      "Organizing pooled campus interviews / Job Fair/Placement Drives",
-                      "Mentoring/Career counseling for Employability",
-                      "Job-Ready Courses",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {meta9.touched && meta9.error && (
-                    <FormHelperText>{meta9.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field8"
+                  value={form7Field8.value}
+                  otherDetailsName="form7Field8OtherDetails"
+                  options={[
+                    "Aptitude development",
+                    "Communication development",
+                    "Personality development",
+                    "Life Skills workshops",
+                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
+                    "Mentoring/Career counseling for Employability",
+                    "Job-Ready Courses",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -535,28 +477,20 @@ function GovernanceAdministrationForm() {
                   The Institution has the following redressal cells to resolve
                   grievances
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta9.touched && meta9.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field9.name}
-                    value={form7Field9.value}
-                    otherDetailsName="form7Field9OtherDetails"
-                    options={[
-                      "Complaints committee",
-                      "Anti-Ragging Cell",
-                      "Grievance redressal Cell",
-                      "Ombudsperson",
-                      "Access to e-Samadhan portal",
-                      "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {meta9.touched && meta9.error && (
-                    <FormHelperText>{meta9.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field9"
+                  value={form7Field9.value}
+                  otherDetailsName="form7Field9OtherDetails"
+                  options={[
+                    "Complaints committee",
+                    "Anti-Ragging Cell",
+                    "Grievance redressal Cell",
+                    "Ombudsperson",
+                    "Access to e-Samadhan portal",
+                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -579,30 +513,22 @@ function GovernanceAdministrationForm() {
                   The Institution has implemented the policy on Digital India
                   and its egovernance activities are reflected through:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta9.touched && meta9.error)}
-                >
-                  <MultiSelectCheckboxField
-                    name={form7Field10.name}
-                    value={form7Field10.value}
-                    otherDetailsName="form7Field10OtherDetails"
-                    options={[
-                      "NAD implementation",
-                      "ABC implementation",
-                      "Administration including complaint management and paperless office",
-                      "Finance and Accounts through digital systems",
-                      "Student Admission and Support through e-governance platforms",
-                      "Digital services in augmenting examination section",
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                      "Secured IT System",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {meta9.touched && meta9.error && (
-                    <FormHelperText>{meta9.error}</FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form7Field10"
+                  value={form7Field10.value}
+                  otherDetailsName="form7Field10OtherDetails"
+                  options={[
+                    "NAD implementation",
+                    "ABC implementation",
+                    "Administration including complaint management and paperless office",
+                    "Finance and Accounts through digital systems",
+                    "Student Admission and Support through e-governance platforms",
+                    "Digital services in augmenting examination section",
+                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
+                    "Secured IT System",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -666,17 +592,12 @@ function GovernanceAdministrationForm() {
                   Percentage of full-time teachers retained during the last
                   three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta3.touched && meta3.error)}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field12.name}
                     value={form7Field12.value}
+                    label={"Please Enter Number"}
                   />
-                  {meta3.touched && meta3.error && (
-                    <FormHelperText>{meta3.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
             </Grid>

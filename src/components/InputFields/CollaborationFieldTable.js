@@ -14,14 +14,18 @@ import {
   IconButton,
   Typography,
   Box,
+  FormControl,
+  FormHelperText,
   Button,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import ClearIcon from "@mui/icons-material/Clear";
-import { uploadFile, PreviewFilePdf } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import {
+  uploadFile,
+  PreviewFilePdf,
+} from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
-// Your six collaboration types
 const ITEMS = [
   { id: "a", label: "Student exchange" },
   { id: "b", label: "Faculty exchange" },
@@ -32,15 +36,15 @@ const ITEMS = [
 ];
 
 export default function CollaborationTable({ name, QuestionId }) {
-  const { values, setFieldValue } = useFormikContext();
+  const { values, errors, touched, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef([]);
   const [fileObjs, setFileObjs] = useState({});
   const [messages, setMessages] = useState({});
 
-  // Initialize or read existing data
+  // Read or default the array
   const existing = Array.isArray(values[name]) ? values[name] : [];
 
-  // Build rows for UI
+  // Build our rows
   const rows = ITEMS.map((item, idx) => {
     const entry = existing[idx] || {};
     return {
@@ -53,10 +57,7 @@ export default function CollaborationTable({ name, QuestionId }) {
     };
   });
 
-  // Check if any row needs the upload column
-  const anyNeedsUpload = rows.some((r) => r.national || r.international);
-
-  // Utility to write back into formik shape
+  // Write back into Formik
   const writeBack = (rowsState) => {
     const payload = rowsState.map((r) => ({
       collaborationId: r.collaborationId,
@@ -64,23 +65,23 @@ export default function CollaborationTable({ name, QuestionId }) {
       international: r.international,
       supportingDocuments: r.supportingDocuments,
     }));
-    setFieldValue(name, payload);
+    setFieldValue(name, payload, true);
   };
 
-  // Toggle national/international
+  // Toggle checkbox
   const handleToggle = (idx, field) => (e) => {
     const next = [...rows];
     next[idx][field] = e.target.checked;
-    // Clear docs if none checked
     if (!next[idx].national && !next[idx].international) {
       next[idx].supportingDocuments = [];
       next[idx].fileName = "";
       next[idx].previewUrl = "";
     }
+    setFieldValue(`${name}[${idx}].${field}`, e.target.checked, true);
     writeBack(next);
   };
 
-  // File selected
+  // File select
   const handleFileChange = (idx) => (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -91,7 +92,7 @@ export default function CollaborationTable({ name, QuestionId }) {
     writeBack(next);
   };
 
-  // Upload to server
+  // Upload
   const handleUploadClick = async (idx, e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
@@ -123,7 +124,7 @@ export default function CollaborationTable({ name, QuestionId }) {
     }
   };
 
-  // Preview file
+  // Preview
   const handleViewFile = async (idx) => {
     try {
       const docs = rows[idx].supportingDocuments;
@@ -139,7 +140,7 @@ export default function CollaborationTable({ name, QuestionId }) {
     }
   };
 
-  // Clear file
+  // Clear
   const handleClear = (idx) => {
     const next = [...rows];
     next[idx].supportingDocuments = [];
@@ -149,7 +150,7 @@ export default function CollaborationTable({ name, QuestionId }) {
     writeBack(next);
   };
 
-  // Trigger hidden input
+  // Trigger file input
   const triggerInput = (idx) => {
     fileInputRefs.current[idx]?.click();
   };
@@ -163,15 +164,23 @@ export default function CollaborationTable({ name, QuestionId }) {
             <TableCell>Items</TableCell>
             <TableCell>National</TableCell>
             <TableCell>International</TableCell>
-            {anyNeedsUpload && <TableCell>Supporting Document</TableCell>}
+            <TableCell>Supporting Document</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {rows.map((row, idx) => {
             const needsUpload = row.national || row.international;
+            const basePath = `${name}[${idx}]`;
+            const docsPath = `${basePath}.supportingDocuments`;
+
+            const docsError = getIn(errors, docsPath);
+            const docsTouched = getIn(touched, docsPath);
+            const objError = getIn(errors, basePath);
+            const objTouched = getIn(touched, basePath);
+
             return (
               <TableRow key={row.collaborationId}>
-                <TableCell>{row.collaborationId}</TableCell>
+                <TableCell>{idx + 1}</TableCell>
                 <TableCell>{ITEMS[idx].label}</TableCell>
                 <TableCell>
                   <Checkbox
@@ -187,66 +196,71 @@ export default function CollaborationTable({ name, QuestionId }) {
                 </TableCell>
                 <TableCell>
                   {needsUpload && (
-                    row.previewUrl ? (
-                      <Box display="flex" gap={1} alignItems="center">
-                        <Button
-                          variant="outlined"
-                          startIcon={<VisibilityIcon />}
-                          onClick={() => handleViewFile(idx)}
-                        >
-                          View
-                        </Button>
-                        <Button
-                          variant="text"
-                          startIcon={<ClearIcon />}
-                          onClick={() => handleClear(idx)}
-                        >
-                          Clear
-                        </Button>
-                      </Box>
-                    ) : (
-                      <>
-                        <input
-                          type="file"
-                          style={{ display: "none" }}
-                          ref={(el) => (fileInputRefs.current[idx] = el)}
-                          onChange={handleFileChange(idx)}
-                          accept="application/pdf"
-                        />
-                        <TextField
-                          size="small"
-                          fullWidth
-                          placeholder="Choose a file"
-                          value={row.fileName}
-                          onClick={() => triggerInput(idx)}
-                          InputProps={{
-                            readOnly: true,
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <IconButton
-                                  onClick={(e) => handleUploadClick(idx, e)}
-                                >
-                                  <CloudUploadIcon />
-                                </IconButton>
-                              </InputAdornment>
-                            ),
-                          }}
-                        />
-                        {messages[idx] && (
-                          <Typography
-                            variant="body2"
-                            sx={{ mt: 0.5 }}
-                            color={
-                              messages[idx].includes("successfully")
-                                ? "primary"
-                                : "textSecondary"
-                            }
+                    <FormControl
+                      fullWidth
+                      error={Boolean(docsError && docsTouched)}
+                    >
+                      {row.previewUrl ? (
+                        <Box display="flex" gap={1} alignItems="center">
+                          <Button
+                            variant="outlined"
+                            startIcon={<VisibilityIcon />}
+                            onClick={() => handleViewFile(idx)}
                           >
-                            {messages[idx]}
-                          </Typography>
+                            View
+                          </Button>
+                          <Button
+                            variant="text"
+                            startIcon={<ClearIcon />}
+                            onClick={() => handleClear(idx)}
+                          >
+                            Clear
+                          </Button>
+                        </Box>
+                      ) : (
+                        <>
+                          <input
+                            type="file"
+                            style={{ display: "none" }}
+                            ref={(el) => (fileInputRefs.current[idx] = el)}
+                            onChange={handleFileChange(idx)}
+                            accept="application/pdf"
+                          />
+                          <TextField
+                            size="small"
+                            fullWidth
+                            placeholder="Choose a file"
+                            value={row.fileName}
+                            onClick={() => triggerInput(idx)}
+                            InputProps={{
+                              readOnly: true,
+                              endAdornment: (
+                                <InputAdornment position="end">
+                                  <IconButton
+                                    onClick={(e) => handleUploadClick(idx, e)}
+                                  >
+                                    <CloudUploadIcon />
+                                  </IconButton>
+                                </InputAdornment>
+                              ),
+                            }}
+                            error={Boolean(docsError && docsTouched)}
+                          />
+                          <FormHelperText>
+                            {docsTouched && docsError
+                              ? Array.isArray(docsError)
+                                ? docsError[0]?.fileId || ""
+                                : docsError
+                              : messages[idx]}
+                          </FormHelperText>
+                        </>
+                      )}
+                      {objTouched &&
+                        objError &&
+                        typeof objError === "string" && (
+                          <FormHelperText>{objError}</FormHelperText>
                         )}
-                      </>
-                    )
+                    </FormControl>
                   )}
                 </TableCell>
               </TableRow>

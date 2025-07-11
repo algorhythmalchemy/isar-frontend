@@ -64,12 +64,14 @@ const initialState = {
     form1Infrastructure1: [],
     form1InfrastructureAuxilliary: [],
 
-    form1Infrastructure1Doc: {
-      purpose: "",
-      fileId: "",
-      questionId: "",
-      previewUrl: "",
-    },
+    form1Infrastructure1Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "",
+        previewUrl: "",
+      },
+    ],
     form1Infrastructure2: "",
     form1Infrastructure2Year1: "",
     form1Infrastructure2Year2: "",
@@ -187,7 +189,9 @@ const initialState = {
     form2Student1: "",
     form2Student12: [{ year1: "", year2: "", year3: "" }],
     form2Student13: [{ year1: "", year2: "", year3: "" }],
-    form2Student1Doc: { purpose: "", fileId: "" },
+    form2Student1Doc: [
+      { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+    ],
     form2Student2: "",
     form2Student21: [
       { higherEducation: "", placed: "", entrepreneur: "" },
@@ -195,26 +199,32 @@ const initialState = {
       { higherEducation: "", placed: "", entrepreneur: "" },
     ],
     form2Student23: [{ year1: "", year2: "", year3: "" }],
-    form2Student2Doc: {
-      purpose: "",
-      fileId: "",
-      questionId: "",
-      previewUrl: "",
-    },
+    form2Student2Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "8.2",
+        previewUrl: "",
+      },
+    ],
     form2Student3: "",
     form2Student31: "",
-    form2Student3Doc: {
-      purpose: "",
-      fileId: "",
-      questionId: "",
-      previewUrl: "",
-    },
-    form2Student4Doc: {
-      purpose: "",
-      fileId: "",
-      questionId: "",
-      previewUrl: "",
-    },
+    form2Student3Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "8.3",
+        previewUrl: "",
+      },
+    ],
+    form2Student4Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "8.4",
+        previewUrl: "",
+      },
+    ],
 
     // Form 9 - Research & Innovation Outcomes
     form2External1: "",
@@ -222,24 +232,24 @@ const initialState = {
     form2External13: "",
     form2External14: [{ year1: "", year2: "", year3: "" }],
     form2External1Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
     ],
     form2External2: "",
     form2External21: "",
     form2External2Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
     ],
     form2External3: "",
     form2External31: "",
     form2External4: "",
     form2External41: "",
     form2External4Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
     ],
     form2External5: "",
     form2External51: "",
     form2External5Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
     ],
     form2External6: "",
     form2External61: [
@@ -247,13 +257,15 @@ const initialState = {
       { year1: "", year2: "", year3: "" },
     ],
     form2External63: "",
-    form2External64: [{ year1: "", year2: "", year2: "" }],
-    form2External6Doc: {
-      purpose: "",
-      fileId: "",
-      questionId: "",
-      previewUrl: "",
-    },
+    form2External64: [{ year1: "", year2: "", year3: "" }],
+    form2External6Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "9.6",
+        previewUrl: "",
+      },
+    ],
     form2External7: "",
     form2External71: [{ year1: "", year2: "", year3: "" }],
     form2External72: "",
@@ -263,7 +275,7 @@ const initialState = {
     form2External76: "",
     form2External77: [{ year1: "", year2: "", year3: "" }],
     form2External7Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
     ],
 
     // Form 10 - Sustainability Outcomes
@@ -277,7 +289,7 @@ const initialState = {
     form10Field8: "",
     form10Field9: [{ year1: "", year2: "", year3: "" }],
     form10Field10Doc: [
-      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
     ],
     form10Field11: [],
 

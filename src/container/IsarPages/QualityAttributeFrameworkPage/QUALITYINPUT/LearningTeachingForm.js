@@ -16,7 +16,6 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import { useDispatch } from "react-redux";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import { getLearningTeaching } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
@@ -101,9 +100,19 @@ export default function LearningSectionForm() {
           ? res.academicCalendarAdherence.resultToDegreeDays
           : { year1: "", year2: "", year3: "" },
       ]);
-      setFieldValue("form5Learning7Doc", [
-        res?.academicCalendarAdherence?.supportingDocuments,
-      ]);
+
+      console.log(res?.academicCalendarAdherence?.supportingDocuments);
+      setFieldValue(
+        "form5Learning7Doc",
+        res?.academicCalendarAdherence?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "",
+            previewUrl: "",
+          },
+        ]
+      );
     } catch (error) {
       console.log(error);
     }
@@ -200,31 +209,19 @@ export default function LearningSectionForm() {
                 <Typography variant="body1" gutterBottom>
                   Teaching-learning strategies include
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    eerorform5Strategy.touched && eerorform5Strategy.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form5Strategy.name}
-                    value={form5Strategy.value}
-                    otherDetailsName="form5OtherStrategyDetails"
-                    options={[
-                      "Collaborative and Cooperative Learning",
-                      "Individual learning/self-study",
-                      "Technology-based learning",
-                      "Peer teaching",
-                      "Problem-based Learning",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {eerorform5Strategy.touched && eerorform5Strategy.error && (
-                    <FormHelperText>
-                      <Typography>{eerorform5Strategy.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form5Strategy"
+                  value={form5Strategy.value}
+                  otherDetailsName="form5OtherStrategyDetails"
+                  options={[
+                    "Collaborative and Cooperative Learning",
+                    "Individual learning/self-study",
+                    "Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -261,34 +258,17 @@ export default function LearningSectionForm() {
                   Effective use of the Institution’s LMS is reflected through
                   the following:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform5effectiveUses.touched &&
-                      errorform5effectiveUses.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form5effectiveUses.name}
-                    value={form5effectiveUses.value}
-                    options={[
-                      "Sharing teaching materials",
-                      "Discussion forum and chat rooms",
-                      "Submission of Assignments",
-                      "Assessment of outcomes",
-                      "Blended learning support",
-                    ]}
-                  />
-                  {errorform5effectiveUses.touched &&
-                    errorform5effectiveUses.error && (
-                      <FormHelperText>
-                        <Typography>
-                          {" "}
-                          {errorform5effectiveUses.error}
-                        </Typography>
-                      </FormHelperText>
-                    )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form5effectiveUses"
+                  value={form5effectiveUses.value}
+                  options={[
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "Blended learning support",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -314,32 +294,15 @@ export default function LearningSectionForm() {
                   Nature of industry-academia collaborations and activities
                   including the following:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform5IndustryAcademiaLinkage.touched &&
-                      errorform5IndustryAcademiaLinkage.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form5IndustryAcademiaLinkage.name}
-                    value={form5IndustryAcademiaLinkage.value}
-                    options={[
-                      "Lectures from Industry experts",
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
-                      "Field/Industry visit",
-                    ]}
-                  />
-                  {errorform5IndustryAcademiaLinkage.touched &&
-                    errorform5IndustryAcademiaLinkage.error && (
-                      <FormHelperText>
-                        <Typography>
-                          {" "}
-                          {errorform5IndustryAcademiaLinkage.error}
-                        </Typography>
-                      </FormHelperText>
-                    )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form5IndustryAcademiaLinkage"
+                  value={form5IndustryAcademiaLinkage.value}
+                  options={[
+                    "Lectures from Industry experts",
+                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
+                    "Field/Industry visit",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -362,35 +325,19 @@ export default function LearningSectionForm() {
                 <Typography variant="body1" gutterBottom>
                   The Continuous Evaluation system involves the following:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform5AssessmentComponents.touched &&
-                      errorform5AssessmentComponents.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form5AssessmentComponents.name}
-                    value={form5AssessmentComponents.value}
-                    otherDetailsName="form5AssessmentOtherDetails"
-                    options={[
-                      "Quiz with MCQ",
-                      "Case Study",
-                      "Projects",
-                      "Assignments",
-                      "Seminar Presentations",
-                      "Any other, please specify",
-                    ]}
-                  />
-                  {errorform5AssessmentComponents.touched &&
-                    errorform5AssessmentComponents.error && (
-                      <FormHelperText>
-                        <Typography>
-                          {errorform5AssessmentComponents.error}
-                        </Typography>
-                      </FormHelperText>
-                    )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form5AssessmentComponents"
+                  value={form5AssessmentComponents.value}
+                  otherDetailsName="form5AssessmentOtherDetails"
+                  options={[
+                    "Quiz with MCQ",
+                    "Case Study",
+                    "Projects",
+                    "Assignments",
+                    "Seminar Presentations",
+                    "Any other, please specify",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -415,34 +362,18 @@ export default function LearningSectionForm() {
                 <Typography variant="body1" gutterBottom>
                   Support for Differential Learning includes:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform5LearningDiversitySupport.touched &&
-                      errorform5LearningDiversitySupport.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form5LearningDiversitySupport.name}
-                    value={form5LearningDiversitySupport.value}
-                    options={[
-                      "Remedial Teaching",
-                      "Bridge Courses",
-                      "Advanced Courses",
-                      "Language Proficiency Courses",
-                      "Teaching and writing examinations in Bharatiya Bhashas",
-                      "Providing textbooks in Bharatiya Bhashas",
-                    ]}
-                  />
-                  {errorform5LearningDiversitySupport.touched &&
-                    errorform5LearningDiversitySupport.error && (
-                      <FormHelperText>
-                        <Typography>
-                          {errorform5LearningDiversitySupport.error}
-                        </Typography>
-                      </FormHelperText>
-                    )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Advanced Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -467,32 +398,16 @@ export default function LearningSectionForm() {
                 <Typography variant="body1" gutterBottom>
                   Academic-related grievance redressal includes:
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform5AcademicGrievanceRedressal.touched &&
-                      errorform5AcademicGrievanceRedressal.error
-                  )}
-                >
-                  <MultiSelectCheckboxField
-                    name={form5AcademicGrievanceRedressal.name}
-                    value={form5AcademicGrievanceRedressal.value}
-                    options={[
-                      "Sharing copies of answer-scripts",
-                      "Re-totaling",
-                      "Re-evaluation",
-                      "Condonation of Shortage of attendance",
-                    ]}
-                  />
-                  {errorform5AcademicGrievanceRedressal.touched &&
-                    errorform5AcademicGrievanceRedressal.error && (
-                      <FormHelperText>
-                        <Typography>
-                          {errorform5AcademicGrievanceRedressal.error}
-                        </Typography>
-                      </FormHelperText>
-                    )}
-                </FormControl>
+                <MultiSelectCheckboxField
+                  name="form5AcademicGrievanceRedressal"
+                  value={form5AcademicGrievanceRedressal.value}
+                  options={[
+                    "Sharing copies of answer-scripts",
+                    "Re-totaling",
+                    "Re-evaluation",
+                    "Condonation of Shortage of attendance",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>

@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
 import { getIn, useFormikContext } from "formik";
 import {
-  FormGroup,
+  FormControl,
+  FormHelperText,
   FormControlLabel,
   Checkbox,
   Box,
@@ -25,7 +26,7 @@ import {
  *
  * Props:
  * - QuestionId: number
- * - name: string
+ * - name: string (path to array in Formik values)
  * - options: string[]
  * - otherDetailsName: string  // Formik field to store "Other" text
  */
@@ -35,8 +36,12 @@ function MultiSelectCheckboxField({
   options = [],
   otherDetailsName,
 }) {
-  const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue, touched, errors } = useFormikContext();
   const selected = (getIn(values, name) || []).filter((item) => item != null);
+
+  // array-level validation state
+  const arrayTouched = getIn(touched, name) || [];
+  const arrayErrors = getIn(errors, name) || [];
 
   const inputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
@@ -56,7 +61,7 @@ function MultiSelectCheckboxField({
           documents: {
             purpose,
             fileId: null,
-            previewUrl: null,
+            previewUrl: "",
             uploaded: false,
             questionId: QuestionId,
             optionId: idx,
@@ -128,9 +133,7 @@ function MultiSelectCheckboxField({
     inputRefs.current[idx]?.click();
   };
 
-  // Clear resets only the file state, keeping the option checked
   const handleClear = (idx) => {
-    // clear local file and UI state
     setFileObjs((f) => {
       const copy = { ...f };
       delete copy[idx];
@@ -139,7 +142,6 @@ function MultiSelectCheckboxField({
     setDisabledUpload((d) => ({ ...d, [idx]: false }));
     setMessages((m) => ({ ...m, [idx]: null }));
 
-    // reset Formik documents but keep entry
     setFieldValue(
       name,
       selected.map((item) =>
@@ -149,7 +151,7 @@ function MultiSelectCheckboxField({
               documents: {
                 ...item.documents,
                 fileId: null,
-                previewUrl: null,
+                previewUrl: "",
                 uploaded: false,
               },
             }
@@ -183,13 +185,29 @@ function MultiSelectCheckboxField({
   };
 
   return (
-    <FormGroup sx={{ color: "#7A7A7A" }}>
+    <FormControl
+      component="fieldset"
+      error={Boolean(arrayTouched && typeof arrayErrors === "string")}
+      sx={{ color: "#7A7A7A" }}
+    >
+      {/* Array-level error */}
+      {arrayTouched && typeof arrayErrors === "string" && (
+        <FormHelperText sx={{ mb: 1 }}>{arrayErrors}</FormHelperText>
+      )}
+
       {options.map((purpose, idx) => {
         const entry = selected.find((item) => item.optionId == idx);
         const isSelected = Boolean(entry);
         const file = fileObjs[idx];
         const displayName = file?.name || "";
         const previewUrl = entry?.documents?.previewUrl;
+
+        const selectedIndex = selected.findIndex(
+          (item) => item.optionId == idx
+        );
+        const fieldName = `${name}[${selectedIndex}].documents.fileId`;
+        const touchedField = getIn(touched, fieldName);
+        const errorField = getIn(errors, fieldName);
 
         return (
           <Box key={idx} sx={{ mb: 2 }}>
@@ -233,12 +251,15 @@ function MultiSelectCheckboxField({
                       disabled={disabledUpload[idx]}
                     />
                     <TextField
+                      name={fieldName}
                       label={`Upload document for ${purpose}`}
                       variant="outlined"
                       margin="normal"
                       fullWidth
                       value={displayName}
                       onClick={() => openFileDialog(idx)}
+                      error={Boolean(touchedField && errorField)}
+                      helperText={touchedField && errorField}
                       InputProps={{
                         readOnly: true,
                         endAdornment: (
@@ -246,9 +267,7 @@ function MultiSelectCheckboxField({
                             <IconButton
                               onClick={(e) => handleUploadClick(e, idx)}
                               disabled={disabledUpload[idx]}
-                              sx={{
-                                color: "#162F6A",
-                              }}
+                              sx={{ color: "#162F6A" }}
                             >
                               <CloudUploadIcon />
                             </IconButton>
@@ -290,7 +309,7 @@ function MultiSelectCheckboxField({
           </Box>
         );
       })}
-    </FormGroup>
+    </FormControl>
   );
 }
 
