@@ -92,15 +92,15 @@ export default function InfrastructureForm() {
         .filter((item) => item.facilityType === "ESSENTIAL")
         .map((item, idx) => {
           // now `idx` is the index *within* the filtered list
-          if (idx === 3 || idx === 4) {
+          if (idx == 3 || idx == 4) {
             return {
               number: item.details?.capacity,
               details: item.details?.facilitiesDescription,
               supportingDocuments: item.supportingDocuments[0],
             };
-          } else if (idx === 8) {
+          } else if (idx == 8) {
             return {
-              number: item.booleanValue?.capacity,
+              number: item.booleanValue?.isAvailable.toString(),
               details: item.booleanValue?.details,
               supportingDocuments: item.supportingDocuments[0],
             };
@@ -149,7 +149,7 @@ export default function InfrastructureForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "3.2",
             previewUrl: "",
           },
         ]
@@ -175,7 +175,7 @@ export default function InfrastructureForm() {
           {
             purpose: "",
             fileId: "",
-            questionId: "",
+            questionId: "3.4",
             previewUrl: "",
           },
         ]

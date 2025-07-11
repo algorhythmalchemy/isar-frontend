@@ -67,7 +67,7 @@ export default function FacultyForm() {
         setFieldValue(
           "form2faculty4Doc",
           data?.facultyQualityDoctoralDto?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+            { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
           ]
         );
 
@@ -84,7 +84,7 @@ export default function FacultyForm() {
         setFieldValue(
           "form2faculty7Doc",
           data?.facultyQualityExperienceDto?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+            { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
           ]
         );
 
@@ -101,7 +101,7 @@ export default function FacultyForm() {
         setFieldValue(
           "form2faculty10Doc",
           data?.facultyDevelopmentDto?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+            { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
           ]
         );
 
@@ -119,7 +119,7 @@ export default function FacultyForm() {
         setFieldValue(
           "form2faculty13Doc",
           data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+            { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
           ]
         );
       } else {
@@ -308,7 +308,9 @@ export default function FacultyForm() {
                       form2faculty4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2faculty4Doc", "2.2")}
+                          onClick={() =>
+                            handleAdd("form2faculty4Doc", "2.2.1.1")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -413,7 +415,9 @@ export default function FacultyForm() {
                       form2faculty7Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2faculty7Doc", "2.3")}
+                          onClick={() =>
+                            handleAdd("form2faculty7Doc", "2.2.2.1")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -551,7 +555,9 @@ export default function FacultyForm() {
                       form2faculty10Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2faculty10Doc", "2.4")}
+                          onClick={() =>
+                            handleAdd("form2faculty10Doc", "2.3.1.1")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -658,7 +664,9 @@ export default function FacultyForm() {
                       form2faculty13Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2faculty13Doc", "2.3")}
+                          onClick={() =>
+                            handleAdd("form2faculty13Doc", "2.3.2.1")
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
