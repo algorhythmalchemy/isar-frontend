@@ -382,10 +382,15 @@ const OrganisationManagement = () => {
             Organisation Management
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            Create and manage organisations with role group assignments
+            {organisations.length === 1
+              ? "Total organisation"
+              : "Total organisations"}{" "}
+            count : {organisations.length}
+            {searchTerm &&
+              filteredOrganisations.length !== organisations.length &&
+              ` (${filteredOrganisations.length} matching your search)`}
           </Typography>
         </Box>
-
         {/* Action Bar with Search and Add Button */}
         <Box
           sx={{
@@ -425,7 +430,6 @@ const OrganisationManagement = () => {
             Add Organisation
           </Button>
         </Box>
-
         {/* Organisations List */}
         <Paper elevation={2} sx={{ borderRadius: 2, overflow: "hidden" }}>
           <TableContainer>

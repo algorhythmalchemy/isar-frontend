@@ -690,7 +690,7 @@ const AdminDashboard = ({ role, userId }) => {
             </Card>
           </Grid>
 
-          {/* Most Recent Activities (10 activities) */}
+          {/* Notifications (10 activities) */}
           <Grid
             item
             xs={12}
@@ -735,7 +735,7 @@ const AdminDashboard = ({ role, userId }) => {
                       fontSize: isSmallScreen ? "1rem" : "1.25rem",
                     }}
                   >
-                    Most Recent Activities
+                    Notifications
                   </Typography>
                   <Button
                     size="small"

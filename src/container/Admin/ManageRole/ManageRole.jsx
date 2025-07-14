@@ -296,24 +296,30 @@ const RoleGroupsTab = () => {
           gap: 2,
         }}
       >
-        <TextField
-          variant="outlined"
-          size="small"
-          placeholder="Search role groups..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
-          }}
-          value={searchTerm}
-          onChange={(e) => {
-            setSearchTerm(e.target.value);
-            setPage(0);
-          }}
-          sx={{ minWidth: 250 }}
-        />
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <TextField
+            variant="outlined"
+            size="small"
+            placeholder="Search role groups..."
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            }}
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setPage(0);
+            }}
+            sx={{ minWidth: 250 }}
+          />
+          <Typography variant="body2" color="text.secondary">
+            {filteredGroups.length}{" "}
+            {filteredGroups.length === 1 ? "Total group" : "Total groups"}
+          </Typography>
+        </Box>
         <Button
           variant="contained"
           color="primary"
@@ -815,24 +821,30 @@ const RolesTab = () => {
           gap: 2,
         }}
       >
-        <TextField
-          variant="outlined"
-          size="small"
-          placeholder="Search roles..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
-          }}
-          value={searchTerm}
-          onChange={(e) => {
-            setSearchTerm(e.target.value);
-            setPage(0);
-          }}
-          sx={{ minWidth: 250 }}
-        />
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <TextField
+            variant="outlined"
+            size="small"
+            placeholder="Search roles..."
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            }}
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setPage(0);
+            }}
+            sx={{ minWidth: 250 }}
+          />
+          <Typography variant="body2" color="text.secondary">
+            {filteredRoles.length}{" "}
+            {filteredRoles.length === 1 ? "role" : "roles"} total
+          </Typography>
+        </Box>
         <Button
           variant="contained"
           color="primary"
