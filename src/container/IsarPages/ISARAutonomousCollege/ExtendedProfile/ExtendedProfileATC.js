@@ -125,7 +125,7 @@ const ExtendedProfileATC = () => {
           },
         });
         if (res) {
-          router.push(routes.ISARQAF);
+          router.push(routes.isarAutoCollegeQaf);
         }
       })
       .catch((err) => {

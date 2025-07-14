@@ -103,7 +103,7 @@ const ExecutiveSummaryAC = () => {
           },
         });
         if (res) {
-          router.push(routes.isarAutoCollegeExtendedProfile);
+          router.push(routes.isarCollegeExtendedProfile);
         }
       })
       .catch((err) => {
