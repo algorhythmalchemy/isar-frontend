@@ -200,6 +200,7 @@ export default function FinancialResourcesForm() {
                   option={[
                     "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
                   ]}
+                  label="Financial Year"
                 />
               </Grid>
 
@@ -310,6 +311,7 @@ export default function FinancialResourcesForm() {
                   option={[
                     "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
                   ]}
+                  label="Financial Year"
                 />
               </Grid>
 
@@ -439,6 +441,7 @@ export default function FinancialResourcesForm() {
                   option={[
                     "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
                   ]}
+                  label="Financial Year"
                 />
               </Grid>
 
@@ -551,6 +554,7 @@ export default function FinancialResourcesForm() {
                   option={[
                     "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
+                  label="Financial Year"
                 />
               </Grid>
 

@@ -194,6 +194,7 @@ function StudentOutcomesForm() {
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -208,6 +209,7 @@ function StudentOutcomesForm() {
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
+                label="Academic Year"
               />
             </Box>
 

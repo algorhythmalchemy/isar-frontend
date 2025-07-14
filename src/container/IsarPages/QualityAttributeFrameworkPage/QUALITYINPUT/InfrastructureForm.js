@@ -342,6 +342,7 @@ export default function InfrastructureForm() {
               option={[
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
               ]}
+              label="Financial Year"
             />
 
             <Grid container>

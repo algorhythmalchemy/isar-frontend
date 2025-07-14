@@ -20,7 +20,12 @@ import {
  *   value: array of objects
  *   option: array of labels for each row
  */
-export default function FinancialYearField({ name, value, option }) {
+export default function FinancialYearField({
+  name,
+  value,
+  option,
+  label = "Financial Year",
+}) {
   const { setFieldValue, errors, touched } = useFormikContext();
 
   // Determine which keys to use for the 3 columns
@@ -44,7 +49,7 @@ export default function FinancialYearField({ name, value, option }) {
       <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
         <TableHead>
           <TableRow>
-            <TableCell>Financial Year</TableCell>
+            <TableCell>{label}</TableCell>
             <TableCell>Year-1</TableCell>
             <TableCell>Year-2</TableCell>
             <TableCell>Year-3</TableCell>

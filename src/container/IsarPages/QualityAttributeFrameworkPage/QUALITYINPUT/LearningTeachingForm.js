@@ -465,6 +465,7 @@ export default function LearningSectionForm() {
                   name={form5TeachingDays.name}
                   value={form5TeachingDays.value}
                   option={["Number of teaching days in a academic year"]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -494,6 +495,7 @@ export default function LearningSectionForm() {
                   name={form5ExamToResultDays.name}
                   value={form5ExamToResultDays.value}
                   option={["Number of days"]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -523,6 +525,7 @@ export default function LearningSectionForm() {
                   name={form5ResultToDegreeDays.name}
                   value={form5ResultToDegreeDays.value}
                   option={["Number of days"]}
+                  label="Academic Year"
                 />
               </Grid>
 
