@@ -24,16 +24,16 @@ export const initalValuesEPAC = {
   noRepeatTeacherMediaId: "",
   noRepeatTeacherPreviewUrl: "",
 
-  numberOfCoursesWithoutRepeatCount: "",
-  noRepeatCourseFiles: [
-    {
-      description: "",
-      mediaId: "",
-      file: null,
-      fileName: "",
-      previewUrl: "",
-    },
-  ],
+  // numberOfCoursesWithoutRepeatCount: "",
+  // noRepeatCourseFiles: [
+  //   {
+  //     description: "",
+  //     mediaId: "",
+  //     file: null,
+  //     fileName: "",
+  //     previewUrl: "",
+  //   },
+  // ],
 };
 
 // formik ValidationSchema
@@ -88,19 +88,19 @@ export const validationSchemaEPAC = Yup.object().shape({
   noRepeatTeacherMediaId: Yup.string().required("File is required"),
 
   // Section 4: Max 5 digits - Multiple files support
-  numberOfCoursesWithoutRepeatCount: Yup.number()
-    .typeError("Course count must be a number")
-    .required("Number of courses is required")
-    .positive("Must be positive")
-    .max(99999, "Cannot be more than 5 digits"),
-  noRepeatCourseFiles: Yup.array()
-    .of(
-      Yup.object().shape({
-        description: Yup.string().required("File description is required"),
-        mediaId: Yup.string().required("File is required"),
-      })
-    )
-    .min(1, "At least one File is required"),
+  // numberOfCoursesWithoutRepeatCount: Yup.number()
+  //   .typeError("Course count must be a number")
+  //   .required("Number of courses is required")
+  //   .positive("Must be positive")
+  //   .max(99999, "Cannot be more than 5 digits"),
+  // noRepeatCourseFiles: Yup.array()
+  //   .of(
+  //     Yup.object().shape({
+  //       description: Yup.string().required("File description is required"),
+  //       mediaId: Yup.string().required("File is required"),
+  //     })
+  //   )
+  //   .min(1, "At least one File is required"),
 });
 
 // Section 1 Help Texts

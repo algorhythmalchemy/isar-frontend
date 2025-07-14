@@ -1,20 +1,24 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
 import AddIcon from "@mui/icons-material/Add";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
 import { useFormik, FormikProvider } from "formik";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { useAuth } from "@/context/AuthContext";
+
 import {
   initalValuesEPAC,
   section1,
@@ -23,18 +27,20 @@ import {
   section2SD,
   section3,
   section3SD,
-  section4,
-  section4SD,
+  // section4,
+  // section4SD,
   validationSchemaEPAC,
 } from "./dataAC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
 } from "../ISARAffiliateCollegeAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
 import routes from "@/utils/routes";
 
 const ExtendedProfileAC = () => {
-  const [submittedData, setSubmittedData] = useState(null);
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -88,27 +94,25 @@ const ExtendedProfileAC = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            purpose: values?.noRepeatTeacherFileDesc,
             fileId: values?.noRepeatTeacherMediaId,
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
           },
         ],
-        numberOfCoursesWithoutRepeatCount: Number(
-          values?.numberOfCoursesWithoutRepeatCount
-        ),
-        sd_numberOfCoursesWithoutRepeatCount: values?.noRepeatCourseFiles
-          .filter((file) => file.mediaId && file.description)
-          .map((file) => ({
-            purpose: file.description,
-            fileId: file.mediaId,
-            optionId: `opt-${file.mediaId}`,
-            questionId: `opt-${file.mediaId}`,
-            previewUrl: file.previewUrl,
-          })),
+        // numberOfCoursesWithoutRepeatCount: Number(
+        //   values?.numberOfCoursesWithoutRepeatCount
+        // ),
+        // sd_numberOfCoursesWithoutRepeatCount: values?.noRepeatCourseFiles
+        //   .filter((file) => file.mediaId && file.description)
+        //   .map((file) => ({
+        //     purpose: file.description,
+        //     fileId: file.mediaId,
+        //     optionId: `opt-${file.mediaId}`,
+        //     questionId: `opt-${file.mediaId}`,
+        //     previewUrl: file.previewUrl,
+        //   })),
       };
-      setSubmittedData(values);
       handleSubmit(payload);
     },
   });
@@ -429,7 +433,7 @@ const ExtendedProfileAC = () => {
           </Paper>
 
           {/* Section 4 */}
-          <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
+          {/* <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
                 "4. Number of courses (without repeat count) across all the programmes during the last three years."
@@ -506,7 +510,7 @@ const ExtendedProfileAC = () => {
                 </Grid>
               </Grid>
             </Grid>
-          </Paper>
+          </Paper> */}
 
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
@@ -522,25 +526,6 @@ const ExtendedProfileAC = () => {
             </Button>
           </Box>
         </form>
-
-        {/* 🔽 JSON Preview Output */}
-        {submittedData && (
-          <Box mt={4}>
-            <Typography variant="h6">Submitted JSON:</Typography>
-            <pre
-              style={{
-                background: "#1e1e1e",
-                color: "#f1f1f1",
-                padding: "16px",
-                borderRadius: "8px",
-                overflow: "auto",
-                maxHeight: "400px",
-              }}
-            >
-              {JSON.stringify(submittedData, null, 2)}
-            </pre>
-          </Box>
-        )}
       </Box>
     </FormikProvider>
   );
