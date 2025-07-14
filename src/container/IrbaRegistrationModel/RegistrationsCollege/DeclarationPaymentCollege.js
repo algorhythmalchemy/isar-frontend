@@ -7,7 +7,7 @@ import Grid from "@mui/material/Grid";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import { textField } from "../TextFieldStyle";
+import { textAreaStyle, textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
 import Button from "@mui/material/Button";
@@ -19,6 +19,7 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+import FormControl from "@mui/material/FormControl";
 
 export default function DeclarationPaymentCollege({
   previewData,
@@ -45,11 +46,13 @@ export default function DeclarationPaymentCollege({
   const formik = useFormik({
     initialValues: {
       affidavitUgcOthr: "",
+      affidavitUgcOthrClarificationResponse: "",
       affidavitUgcOthrFileSize: 2,
       affidavitUgcOthrFileType: ".pdf",
       affidavitUgcOthrFileId: null,
       affidavitUgcOthrFileUrl: null,
       gstNumber: "",
+      gstNumberClarificationResponse: "",
     },
     validateOnBlur: true,
     validateOnChange: true,
@@ -246,6 +249,24 @@ export default function DeclarationPaymentCollege({
                 formik={formik}
               />
             </Box>
+            {fileUplodItems?.isClarificationRequired && (
+              <FormControl component="fieldset" fullWidth>
+                <TextField
+                  sx={textAreaStyle}
+                  label="clarification message"
+                  name="affidavitUgcOthrClarificationResponse"
+                  multiline
+                  rows={2} // You can adjust this number based on the desired height
+                  value={formik.values.affidavitUgcOthrClarificationResponse}
+                  onChange={(e) => {
+                    formik.setFieldValue(
+                      "affidavitUgcOthrClarificationResponse",
+                      e.target.value
+                    );
+                  }}
+                />
+              </FormControl>
+            )}
             <Typography
               sx={{
                 color: "red",
@@ -275,6 +296,24 @@ export default function DeclarationPaymentCollege({
             />
           </Grid>
           <Grid>
+            {gstNumber?.isClarificationRequired && (
+              <FormControl component="fieldset" fullWidth>
+                <TextField
+                  sx={textAreaStyle}
+                  label="clarification message"
+                  name="gstNumberClarificationResponse"
+                  multiline
+                  rows={2} // You can adjust this number based on the desired height
+                  value={formik.values.gstNumberClarificationResponse}
+                  onChange={(e) => {
+                    formik.setFieldValue(
+                      "gstNumberClarificationResponse",
+                      e.target.value
+                    );
+                  }}
+                />
+              </FormControl>
+            )}
             <Typography
               sx={{
                 color: "red",
