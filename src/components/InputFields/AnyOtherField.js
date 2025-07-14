@@ -83,7 +83,6 @@ function AnyOtherField({
 
     try {
       const res = await uploadFile(formData);
-      console.log(res?.data?.mediaId);
       setMessage(true);
       setFieldValue(fileFieldName, res?.data?.mediaId);
       setFileUpload(true);

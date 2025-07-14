@@ -16,7 +16,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LevelTableField from "./LevelTableField";
+import LevelTableField from "../../../../components/InputFields/LevelTableField";
 import { getExtendedCurricularEngagements } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
@@ -31,7 +31,11 @@ function ExtendedCurricularForm() {
   const fetchData = async () => {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
-      console.log(res);
+
+      setFieldValue(
+        "form6Field7",
+        res?.sportsParticipation?.percentageOfStudentParticipated
+      );
 
       setFieldValue(
         "form6Field1",
@@ -432,21 +436,11 @@ function ExtendedCurricularForm() {
                   National levels during the last three years
                 </Typography>
 
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorform6Field7.touched && errorform6Field7.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
                   />
-                  {errorform6Field7.touched && errorform6Field7.error && (
-                    <FormHelperText>
-                      <Typography>{errorform6Field7.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>

@@ -129,6 +129,11 @@ export default function InfrastructureForm() {
       setFieldValue("form1InfrastructureAuxilliary", auxiliaries);
 
       setFieldValue(
+        "form1Infrastructure2",
+        res?.learningResources?.percentageOfExpenditure
+      );
+
+      setFieldValue(
         "form1Infrastructure2Year1",
         res?.learningResources?.expenditureOnBooks?.year1
       );
@@ -161,6 +166,12 @@ export default function InfrastructureForm() {
           documents: item,
         }))
       );
+
+      setFieldValue(
+        "form1Infrastructure41",
+        res?.itInfrastructure?.studentComputerRatio
+      );
+
       setFieldValue(
         "form1Infrastructure4",
         res?.itInfrastructure?.totalBandwidthMbps
@@ -195,7 +206,7 @@ export default function InfrastructureForm() {
         }))
       );
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -300,14 +311,11 @@ export default function InfrastructureForm() {
               (INR in lakhs)
             </Typography>
             <AutoFieldText name={infra2.name} value={infra2.value} />
-            {meta2.touched && meta2.error && (
-              <FormHelperText error>{meta2.error}</FormHelperText>
-            )}
 
             <Typography sx={{ mt: 2 }}>
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
             </Typography>
-            <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
               <YearField
                 name={infra2Y1.name}
                 value={infra2Y1.value}
@@ -468,10 +476,7 @@ export default function InfrastructureForm() {
                 <Typography sx={{ mt: 2 }}>
                   3.4.2.1 Number of desktops/laptops available for student usage
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta41.touched && meta41.error)}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText name={infra41.name} value={infra41.value} />
                 </FormControl>
               </Grid>

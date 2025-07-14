@@ -1474,8 +1474,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-
-      console.log("Curriculum Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1503,7 +1501,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Faculty Resources Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1531,7 +1528,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Infrastructure Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1559,7 +1555,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Financial Resources Management Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1586,7 +1581,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Learning Teaching Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1614,7 +1608,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Extended Curricular Engagements Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1642,7 +1635,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Governance Administration Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1670,7 +1662,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Student Outcomes Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1698,7 +1689,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Research Innovation Outcomes Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -1726,7 +1716,6 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
-      console.log("Sustainability Outcomes Response ---> ", data);
     } catch (error) {
       notify({
         message: `${
@@ -2021,7 +2010,6 @@ export default function QualityFormContainer() {
           },
         };
         submitInfrastructureForm3(form3PayLoad);
-        console.log(stepValues?.form1InfrastructureAuxilliary);
       } else if (currentStep == 3) {
         // Financial Resource & Management Form
         const form4PayLoad = {

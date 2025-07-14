@@ -171,7 +171,7 @@ const UniquenessImpactForm = () => {
             setCurrentPageSituatedness(1);
           }
         } else {
-          console.log("Error fetching uniqueness impact");
+          console.error("Error fetching uniqueness impact");
         }
       })
       .catch((err) => {
@@ -911,7 +911,6 @@ const UniquenessImpactForm = () => {
               : "outlined"
           }
           onClick={() => {
-            console.log("institute button clicked");
             setFieldValue("form11AttributeType", "institutional");
             setCurrentPageSituatedness(1);
           }}
@@ -940,7 +939,6 @@ const UniquenessImpactForm = () => {
               : "outlined"
           }
           onClick={() => {
-            console.log("situatedness button clicked");
             setFieldValue("form11AttributeType", "situatedness");
             setCurrentPageInstitutional(1);
           }}

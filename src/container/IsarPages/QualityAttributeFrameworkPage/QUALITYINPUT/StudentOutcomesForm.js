@@ -13,7 +13,6 @@ import {
 import React, { useEffect } from "react";
 import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import FincialYearField from "@/components/InputFields/FincialYearField";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getStudentOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
@@ -48,6 +47,15 @@ function StudentOutcomesForm() {
   const getDetailsgetStudentOutcomes = async () => {
     try {
       const res = await getStudentOutcomes(InstId);
+
+      setFieldValue(
+        "form2Student1",
+        res?.studentEnrollment?.studentsEnrollmentPercentage
+      );
+      setFieldValue(
+        "form2Student2",
+        res?.graduateProgression?.graduateProgressionPercentage
+      );
 
       setFieldValue(
         "form2Student12",
@@ -171,15 +179,8 @@ function StudentOutcomesForm() {
               />
             </Box>
             {/* % admitted */}
-            <FormControl
-              fullWidth
-              error={!!(metaPerc.touched && metaPerc.error)}
-              sx={{ mb: 3 }}
-            >
+            <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText name={percEnroll.name} value={percEnroll.value} />
-              {metaPerc.touched && metaPerc.error && (
-                <FormHelperText>{metaPerc.error}</FormHelperText>
-              )}
             </FormControl>
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
@@ -276,15 +277,8 @@ function StudentOutcomesForm() {
               <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
             </Box>
             {/* % progressing */}
-            <FormControl
-              fullWidth
-              error={!!(metaGrad.touched && metaGrad.error)}
-              sx={{ mb: 3 }}
-            >
+            <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText name={percGrad.name} value={percGrad.value} />
-              {metaGrad.touched && metaGrad.error && (
-                <FormHelperText>{metaGrad.error}</FormHelperText>
-              )}
             </FormControl>
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>

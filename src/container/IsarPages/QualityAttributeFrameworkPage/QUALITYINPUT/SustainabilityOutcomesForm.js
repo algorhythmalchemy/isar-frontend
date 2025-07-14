@@ -62,6 +62,8 @@ function SustainabilityOutcomesForm() {
     try {
       const res = await getSustainabilityOutcomes(InstId);
 
+      // setFieldValue("form10Field1",res?.)
+
       setFieldValue("form10Field3", [
         res?.communityActivities?.nssNccActivities?.activitiesConducted,
       ]);
@@ -127,7 +129,7 @@ function SustainabilityOutcomesForm() {
         },
       };
     } catch (err) {
-      console.log(err);
+      console.error(err);
     }
   };
 
@@ -169,17 +171,11 @@ function SustainabilityOutcomesForm() {
                   10.1.1 Percentage of student’s participation in community
                   activities during the last three years
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(meta10F1.touched && meta10F1.error)}
-                >
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form10Field1.name}
                     value={form10Field1.value}
                   />
-                  {meta10F1.touched && meta10F1.error && (
-                    <FormHelperText>{meta10F1.error}</FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 

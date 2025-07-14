@@ -31,7 +31,6 @@ export default function LearningSectionForm() {
   const fetchData = async () => {
     try {
       const res = await getLearningTeaching(InstId);
-      console.log(res);
 
       setFieldValue(
         "form5OtherStrategyDetails",
@@ -101,7 +100,19 @@ export default function LearningSectionForm() {
           : { year1: "", year2: "", year3: "" },
       ]);
 
-      console.log(res?.academicCalendarAdherence?.supportingDocuments);
+      setFieldValue(
+        "form2Learning7",
+        res?.academicCalendarAdherence?.averageTeachingDays
+      );
+      setFieldValue(
+        "form2Learning72",
+        res?.academicCalendarAdherence?.examToResultAvg
+      );
+      setFieldValue(
+        "form2Learning74",
+        res?.academicCalendarAdherence?.resultToDegreeAvg
+      );
+
       setFieldValue(
         "form5Learning7Doc",
         res?.academicCalendarAdherence?.supportingDocuments || [
@@ -114,7 +125,7 @@ export default function LearningSectionForm() {
         ]
       );
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -436,21 +447,11 @@ export default function LearningSectionForm() {
                   5.7.1 Average number of teaching days during the last three
                   years
                 </Typography>
-                <FormControl
-                  error={Boolean(
-                    errorForm2Learning7.touched && errorForm2Learning7.error
-                  )}
-                >
+                <FormControl>
                   <AutoFieldText
                     name={form2Learning7.name}
                     value={form2Learning7.value}
                   />
-                  {errorForm2Learning7.touched && errorForm2Learning7.error && (
-                    <FormHelperText>
-                      {" "}
-                      <Typography>{errorForm2Learning7.error}</Typography>
-                    </FormHelperText>
-                  )}
                 </FormControl>
               </Grid>
 
@@ -474,21 +475,11 @@ export default function LearningSectionForm() {
                   semester-end/ year-end examination till the last date of
                   declaration of results during the last three years
                 </Typography>
-                <FormControl
-                  error={Boolean(
-                    errorform2Learning72.touched && errorform2Learning72.error
-                  )}
-                >
+                <FormControl>
                   <AutoFieldText
                     name={form2Learning72.name}
                     value={form2Learning72.value}
                   />
-                  {errorform2Learning72.touched &&
-                    errorform2Learning72.error && (
-                      <FormHelperText>
-                        {errorform2Learning72.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
@@ -513,21 +504,11 @@ export default function LearningSectionForm() {
                   to handing over the degree certificate to the student during
                   the last three years
                 </Typography>
-                <FormControl
-                  error={Boolean(
-                    errorform2Learning74.touched && errorform2Learning74.error
-                  )}
-                >
+                <FormControl>
                   <AutoFieldText
                     name={form2Learning74.name}
                     value={form2Learning74.value}
                   />
-                  {errorform2Learning74.touched &&
-                    errorform2Learning74.error && (
-                      <FormHelperText>
-                        {errorform2Learning74.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 

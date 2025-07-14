@@ -33,7 +33,6 @@ const SupportingDocument = ({
     const file = e.target.files?.[0];
     if (file) {
       const MAX_SIZE = 2 * 1024 * 1024; // 2 MB in bytes
-      console.log(file.size > MAX_SIZE);
 
       // Check file size
       if (file.size > MAX_SIZE) {

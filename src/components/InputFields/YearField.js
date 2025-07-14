@@ -7,13 +7,13 @@ function YearField({ name, value, label, placeholder }) {
 
   return (
     <>
-      <Typography>{label}</Typography>
       <TextField
         error={Boolean(getIn(touched, name) && getIn(errors, name))}
         helperText={getIn(touched, name) && getIn(errors, name)}
         type="number"
         variant="outlined"
         value={value}
+        label={label}
         InputLabelProps={{
           shrink: true, // keeps the label always above the input
         }}

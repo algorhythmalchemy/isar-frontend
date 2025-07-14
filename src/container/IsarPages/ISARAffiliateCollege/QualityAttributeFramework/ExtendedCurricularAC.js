@@ -19,7 +19,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
-import LevelTableField from "../../QualityAttributeFrameworkPage/QUALITYINPUT/LevelTableField";
+import LevelTableField from "../../../../components/InputFields/LevelTableField";
 
 const ExtendedCurricularAC = () => {
   const { values, setFieldValue } = useFormikContext();
