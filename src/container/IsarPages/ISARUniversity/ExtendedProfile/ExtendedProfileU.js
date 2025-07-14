@@ -1,20 +1,24 @@
 import React, { useEffect } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
 import AddIcon from "@mui/icons-material/Add";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
 import { useFormik, FormikProvider } from "formik";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { useAuth } from "@/context/AuthContext";
+
 import {
   initalValuesEPU,
   section1,
@@ -31,6 +35,9 @@ import {
   getExtendedProfile,
   submitExtendedProfile,
 } from "../ISARUniversityAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
 import routes from "@/utils/routes";
 
 const ExtendedProfileU = () => {

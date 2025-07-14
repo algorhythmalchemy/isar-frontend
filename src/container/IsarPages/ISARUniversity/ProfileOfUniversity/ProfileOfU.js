@@ -1,12 +1,12 @@
 import React from "react";
-import {
-  Box,
-  Typography,
-  Checkbox,
-  IconButton,
-  Paper,
-  Grid,
-} from "@mui/material";
+
+import Box from "@mui/material/Box";
+import Checkbox from "@mui/material/Checkbox";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
+
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
 const profileSections = [
