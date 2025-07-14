@@ -23,7 +23,7 @@ import dayjs from "dayjs";
 import { useDispatch, useSelector } from "react-redux";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
-import { textField } from "../TextFieldStyle";
+import { textAreaStyle, textField } from "../TextFieldStyle";
 import YearDropdown from "@/components/CustomInput/YearDropdown";
 import PopupDialog from "@/container/Auth/PoppupDialog";
 import { setBasicEligibility } from "../formikHelpers";
@@ -69,13 +69,18 @@ export default function BasicEligibilityCollege({
   const formik = useFormik({
     initialValues: {
       doeotu: null,
+      doeotuClarificationResponse: "",
+
       doeotuFileSize: 2, // size in the MB
       doeotuFileId: null,
       doeotuFileUrl: null,
       doeotuDate: null,
+      doeotuDateClarificationResponse: "",
       bostugrad: "",
       startYear1: null,
+      startYear1ClarificationResponse: "",
       startYear2: null,
+      startYear2ClarificationResponse: "",
     },
     validateOnBlur: true,
     validateOnChange: true,
@@ -373,6 +378,26 @@ export default function BasicEligibilityCollege({
                 },
               }}
             />
+
+            {fieldEstablishmentInfoDate?.isClarificationRequired && (
+              <FormControl fullWidth>
+                <TextField
+                  sx={textAreaStyle}
+                  label="clarification message"
+                  name="doeotuDateClarificationResponse"
+                  multiline
+                  rows={2} // You can adjust this number based on the desired height
+                  value={formik.values.doeotuDateClarificationResponse}
+                  onChange={(e) => {
+                    formik.setFieldValue(
+                      "doeotuDateClarificationResponse",
+                      e.target.value
+                    );
+                  }}
+                />
+              </FormControl>
+            )}
+
             {/* <TextField
               disabled={
                 clarificationId ||
@@ -459,6 +484,26 @@ export default function BasicEligibilityCollege({
                 formik={formik}
               />
             </Box>
+
+            {fieldEstablishmentInfoDocument?.isClarificationRequired && (
+              <FormControl>
+                <TextField
+                  sx={textAreaStyle}
+                  label="clarification message"
+                  name="doeotuClarificationResponse"
+                  multiline
+                  rows={2} // You can adjust this number based on the desired height
+                  value={formik.values.doeotuClarificationResponse}
+                  onChange={(e) => {
+                    formik.setFieldValue(
+                      "doeotuClarificationResponse",
+                      e.target.value
+                    );
+                  }}
+                />
+              </FormControl>
+            )}
+
             <Typography
               sx={{
                 color: "red",
@@ -484,13 +529,13 @@ export default function BasicEligibilityCollege({
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
-                  disabled={clarificationId}
+                  disabled={true}
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
-                  disabled={clarificationId}
+                  disabled={true}
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
@@ -526,6 +571,25 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 />
+                {fieldEstablishmentInfoYear1?.isClarificationRequired && (
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="startYear1ClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.startYear1ClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "startYear1ClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                    />
+                  </FormControl>
+                )}
+
                 <Typography
                   sx={{
                     color: "red",
@@ -558,6 +622,26 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 />
+
+                {fieldEstablishmentInfoYear2?.isClarificationRequired && (
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="startYear2ClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.startYear2ClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "startYear2ClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                    />
+                  </FormControl>
+                )}
+
                 <Typography
                   sx={{
                     color: "red",
