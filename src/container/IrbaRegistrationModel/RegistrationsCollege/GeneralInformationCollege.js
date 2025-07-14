@@ -7,7 +7,11 @@ import { useTheme } from "@mui/material/styles";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../HelpToolTip";
-import { styeleTextDropdwon, textField } from "../TextFieldStyle";
+import {
+  styeleTextDropdwon,
+  textAreaStyle,
+  textField,
+} from "../TextFieldStyle";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import SelectDropdown from "@/components/SelectDropdown";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -123,40 +127,65 @@ export default function GeneralInformationCollege({
   const formik = useFormik({
     initialValues: {
       collegeName: "",
+      collegeNameClarificationResponse: "",
       aisheId: "", // disabled field
       aisheCertificate: null,
+      aisheCertificateClarificationResponse: "",
       aisheCertificateFileSize: 2,
       aisheCertificateFileType: ".pdf",
       aisheCertificateFileId: null,
       aisheCertificateFileUrl: null,
       addressLine1: "",
+      addressLine1ClarificationResponse: "",
       addressLine2: "",
+      addressLine2ClarificationResponse: "",
       state: "",
+      stateClarificationResponse: "",
       district: "",
+      districtClarificationResponse: "",
       city: "",
+      cityClarificationResponse: "",
       pincode: "",
+      pincodeClarificationResponse: "",
       location: "",
+      locationClarificationResponse: "",
       website: "",
+      websiteClarificationResponse: "",
       // 2.6
       instiHeadName: "",
+      instiHeadNameClarificationResponse: "",
       instiDesignation: "",
+      instiDesignationClarificationResponse: "",
       instiRegisteredMobile: "", // disabled field
       instiAlternateMobile: "",
+      instiAlternateMobileClarificationResponse: "",
       instiRegisteredEmail: "", // disabled field
       instiAlternateEmail: "",
+      instiAlternateEmailClarificationResponse: "",
 
       iqacName: "",
+      iqacNameClarificationResponse: "",
       iqacDesignation: "",
+      iqacDesignationClarificationResponse: "",
       iqacMobile: "",
+      iqacMobileClarificationResponse: "",
       iqacAlternateMobile: "",
+      iqacAlternateMobileClarificationResponse: "",
       iqacEmail: "",
+      iqacEmailClarificationResponse: "",
       iqacAlternateEmail: "",
+      iqacAlternateEmailClarificationResponse: "",
 
       natureByManagement: "",
+      natureByManagementClarificationResponse: "",
       genderSpecific: "",
+      genderSpecificClarificationResponse: "",
       natureOfFunding: "",
+      natureOfFundingClarificationResponse: "",
       minorityStatus: "",
+      minorityStatusClarificationResponse: "",
       minorityStatusYes: null,
+      minorityStatusYesClarificationResponse: "",
       minorityStatusFileSize: 2,
       minorityStatusFileId: null,
       minorityStatusFileUrl: null,
@@ -165,6 +194,10 @@ export default function GeneralInformationCollege({
       typeOfUniversity: "",
       specificType: "",
 
+      maleStudentsClarificationResponse: "",
+      femaleStudentsClarificationResponse: "",
+      transgenderStudentsClarificationResponse: "",
+      totalStudentsClarificationResponse: "",
       maleStudents: "",
       femaleStudents: "",
       transgenderStudents: "",
@@ -172,6 +205,7 @@ export default function GeneralInformationCollege({
 
       previouslyAccredited: "",
       previouslyAccreditedYes: [],
+      previouslyAccreditedYesClarificationResponse: [],
     },
     validateOnBlur: true,
     validateOnChange: true,
@@ -616,9 +650,28 @@ export default function GeneralInformationCollege({
               sx={textField}
             />
             {isInstitutionDetails.name?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.name.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="collegeNameClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.collegeNameClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "collegeNameClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.name.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
@@ -676,12 +729,31 @@ export default function GeneralInformationCollege({
 
             {isInstitutionDetails.aisheCertificateDocument
               ?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {
-                  isInstitutionDetails.aisheCertificateDocument
-                    .clarificationMessage
-                }
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="aisheCertificateClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.aisheCertificateClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "aisheCertificateClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {
+                    isInstitutionDetails.aisheCertificateDocument
+                      .clarificationMessage
+                  }
+                </Typography>
+              </>
             )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
@@ -704,9 +776,28 @@ export default function GeneralInformationCollege({
               sx={textField}
             />
             {isInstitutionDetails.addressLine1?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.addressLine1.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="addressLine1ClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.addressLine1ClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "addressLine1ClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.addressLine1.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -732,9 +823,28 @@ export default function GeneralInformationCollege({
               sx={textField}
             />
             {isInstitutionDetails.addressLine2?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.addressLine2.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="addressLine2ClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.addressLine2ClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "addressLine2ClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.addressLine2.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -758,9 +868,28 @@ export default function GeneralInformationCollege({
               sx={styeleTextDropdwon}
             />
             {isInstitutionDetails.state?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.state.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="stateClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.stateClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "stateClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.state.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -783,9 +912,28 @@ export default function GeneralInformationCollege({
               sx={styeleTextDropdwon}
             />
             {isInstitutionDetails.district?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.district.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="districtClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.districtClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "districtClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.district.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -809,9 +957,28 @@ export default function GeneralInformationCollege({
               sx={textField}
             />
             {isInstitutionDetails.townOrCity?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.townOrCity.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="cityClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.cityClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "cityClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.townOrCity.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -845,9 +1012,28 @@ export default function GeneralInformationCollege({
               }}
             />
             {isInstitutionDetails.pincode?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.pincode.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="pincodeClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.pincodeClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "pincodeClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.pincode.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -883,9 +1069,28 @@ export default function GeneralInformationCollege({
               </RadioGroup>
 
               {isInstitutionDetails.locationType?.isClarificationRequired && (
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.locationType.clarificationMessage}
-                </Typography>
+                <>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="locationClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.locationClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "locationClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                    />
+                  </FormControl>
+
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isInstitutionDetails.locationType.clarificationMessage}
+                  </Typography>
+                </>
               )}
             </FormControl>
             <Grid size={12}>
@@ -918,9 +1123,28 @@ export default function GeneralInformationCollege({
               sx={textField}
             />
             {isInstitutionDetails.websiteUrl?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isInstitutionDetails.websiteUrl.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="websiteClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.websiteClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "websiteClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.websiteUrl.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
           {/* Communication Details */}
@@ -961,12 +1185,33 @@ export default function GeneralInformationCollege({
 
                   {isCommunicationDetails?.headOfInstitution
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isCommunicationDetails?.headOfInstitution
-                          ?.clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="instiHeadNameClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values.instiHeadNameClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "instiHeadNameClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails?.headOfInstitution
+                            ?.clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -998,12 +1243,33 @@ export default function GeneralInformationCollege({
                   />
                   {isCommunicationDetails.headDesignation
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isCommunicationDetails.headDesignation
-                          ?.clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="instiDesignationClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values.instiDesignationClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "instiDesignationClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails.headDesignation
+                            ?.clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1123,12 +1389,34 @@ export default function GeneralInformationCollege({
                   />
                   {isCommunicationDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isCommunicationDetails.alternateMobileNumber
-                          ?.clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="instiAlternateMobileClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values
+                              .instiAlternateMobileClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "instiAlternateMobileClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails.alternateMobileNumber
+                            ?.clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1185,12 +1473,33 @@ export default function GeneralInformationCollege({
                   />
                   {isCommunicationDetails.alternateEmailId
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isCommunicationDetails.alternateEmailId
-                          .clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="instiAlternateEmailClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values
+                              .instiAlternateEmailClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "instiAlternateEmailClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails.alternateEmailId
+                            .clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
               </Grid>
@@ -1226,12 +1535,31 @@ export default function GeneralInformationCollege({
                   />
                   {isQualityAssuranceDetails.iqacDirectorName
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isQualityAssuranceDetails.iqacDirectorName
-                          ?.clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="iqacNameClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={formik.values.iqacNameClarificationResponse}
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "iqacNameClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.iqacDirectorName
+                            ?.clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1264,12 +1592,33 @@ export default function GeneralInformationCollege({
                   />
                   {isQualityAssuranceDetails.directorDesignation
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isQualityAssuranceDetails.directorDesignation
-                          .clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="iqacDesignationClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values.iqacDesignationClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "iqacDesignationClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.directorDesignation
+                            .clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1334,12 +1683,31 @@ export default function GeneralInformationCollege({
                   />
                   {isQualityAssuranceDetails.primaryMobileNumber
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isQualityAssuranceDetails.primaryMobileNumber
-                          .clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="iqacMobileClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={formik.values.iqacMobileClarificationResponse}
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "iqacMobileClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.primaryMobileNumber
+                            .clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1405,12 +1773,34 @@ export default function GeneralInformationCollege({
                   />
                   {isQualityAssuranceDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isQualityAssuranceDetails.alternateMobileNumber
-                          .clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="iqacAlternateMobileClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values
+                              .iqacAlternateMobileClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "iqacAlternateMobileClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.alternateMobileNumber
+                            .clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1441,12 +1831,31 @@ export default function GeneralInformationCollege({
                   />
                   {isQualityAssuranceDetails.officialEmailId
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isQualityAssuranceDetails.officialEmailId
-                          .clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="iqacEmailClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={formik.values.iqacEmailClarificationResponse}
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "iqacEmailClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.officialEmailId
+                            .clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
 
@@ -1478,12 +1887,33 @@ export default function GeneralInformationCollege({
                   />
                   {isQualityAssuranceDetails.alternateEmailId
                     ?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {
-                        isQualityAssuranceDetails.alternateEmailId
-                          .clarificationMessage
-                      }
-                    </Typography>
+                    <>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="iqacAlternateEmailClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={
+                            formik.values
+                              .iqacAlternateEmailClarificationResponse
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "iqacAlternateEmailClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.alternateEmailId
+                            .clarificationMessage
+                        }
+                      </Typography>
+                    </>
                   )}
                 </Grid>
               </Grid>
@@ -1508,15 +1938,40 @@ export default function GeneralInformationCollege({
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
-                  disabled={true}
+                  disabled={!isClassification.type?.isClarificationRequired}
                 />
                 <FormControlLabel
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
-                  disabled={true}
+                  disabled={!isClassification.type?.isClarificationRequired}
                 />
               </RadioGroup>
+
+              {isClassification.type?.isClarificationRequired && (
+                <>
+                  {" "}
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="minorityStatusClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.minorityStatusClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "minorityStatusClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                    />
+                  </FormControl>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isClassification.type.clarificationMessage}
+                  </Typography>
+                </>
+              )}
             </FormControl>
             <Box>
               <Grid container spacing={2}>
@@ -1569,14 +2024,32 @@ export default function GeneralInformationCollege({
                       </Box>
                     )}
 
-                    {isMinorityStatus.minorityCertificateDocument
-                      ?.isClarificationRequired && (
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isMinorityStatus.minorityCertificateDocument
-                            .clarificationMessage
-                        }
-                      </Typography>
+                    {isClassification.discipline?.isClarificationRequired && (
+                      <>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="clarification message"
+                            name="minorityStatusYesClarificationResponse"
+                            multiline
+                            rows={2} // You can adjust this number based on the desired height
+                            value={
+                              formik.values
+                                .minorityStatusYesClarificationResponse
+                            }
+                            onChange={(e) => {
+                              formik.setFieldValue(
+                                "minorityStatusYesClarificationResponse",
+                                e.target.value
+                              );
+                            }}
+                          />
+                        </FormControl>
+
+                        <Typography color="error" variant="body2" mt={1}>
+                          {isClassification.discipline.clarificationMessage}
+                        </Typography>
+                      </>
                     )}
                   </Grid>
                 )}
@@ -1608,14 +2081,36 @@ export default function GeneralInformationCollege({
                   label="Government"
                 />
               </RadioGroup>
-              {isClassification.natureByManagement?.ownership
+
+              {isQualityAssuranceDetails.primaryMobileNumber
                 ?.isClarificationRequired && (
-                <Typography color="error" variant="body2" mt={1}>
-                  {
-                    isClassification.natureByManagement?.ownership
-                      ?.clarificationMessage
-                  }
-                </Typography>
+                <>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="natureByManagementClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={
+                        formik.values.natureByManagementClarificationResponse
+                      }
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "natureByManagementClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                    />
+                  </FormControl>
+
+                  <Typography color="error" variant="body2" mt={1}>
+                    {
+                      isClassification.natureByManagement?.ownership
+                        ?.clarificationMessage
+                    }
+                  </Typography>
+                </>
               )}
             </FormControl>
             {values?.natureByManagement === "Private" && (
@@ -1642,14 +2137,34 @@ export default function GeneralInformationCollege({
                 sx={styeleTextDropdwon}
               />
             )}
+
             {isClassification.natureByManagement?.privateCategory
               ?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {
-                  isClassification.natureByManagement?.privateCategory
-                    ?.clarificationMessage
-                }
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="natureOfFundingClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.natureOfFundingClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "natureOfFundingClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {
+                    isClassification.natureByManagement?.privateCategory
+                      ?.clarificationMessage
+                  }
+                </Typography>
+              </>
             )}
           </Grid>
           {/*  Specify the College by Gender */}
@@ -1675,10 +2190,30 @@ export default function GeneralInformationCollege({
               options={genderTypeforUniversity}
               sx={styeleTextDropdwon}
             />
+
             {isClassification.genderClassification?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {isClassification.genderClassification.clarificationMessage}
-              </Typography>
+              <>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="genderSpecificClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.genderSpecificClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "genderSpecificClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.genderClassification.clarificationMessage}
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -1696,70 +2231,102 @@ export default function GeneralInformationCollege({
                   name: "maleStudents",
                   placeholder: "Enter the male count",
                   label1: "male",
+                  calrificationName: "maleStudentsClarificationResponse",
                 },
                 {
                   label: "Female",
                   name: "femaleStudents",
                   placeholder: "Enter the Female count",
                   label1: "female",
+                  calrificationName: "femaleStudentsClarificationResponse",
                 },
                 {
                   label: "Transgender",
                   name: "transgenderStudents",
                   placeholder: "Enter the Transgender count",
                   label1: "transgender",
+                  calrificationName: "transgenderStudentsClarificationResponse",
                 },
                 {
                   label: "Total",
                   name: "totalStudents",
                   label1: "total",
                   disabled: true,
+                  calrificationName: "totalStudentsClarificationResponse",
                 },
-              ].map(({ label, name, label1, disabled, placeholder }) => (
-                <Grid
-                  size={{ xs: 6, sm: 3, md: 3 }}
-                  key={name}
-                  display="flex"
-                  flexDirection="column"
-                >
-                  <Typography variant="body1" fontWeight={500} mb={0.5}>
-                    {label}
-                  </Typography>
-                  <TextField
-                    autoComplete="off"
-                    // required
-                    type="number"
-                    fullWidth
-                    name={name}
-                    placeholder={placeholder}
-                    value={values[name]}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      if (Number(value) < 0) return;
-                      handleChange(e);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "-" || e.key === "e" || e.key === "+") {
-                        e.preventDefault(); // block "-", "e", "+"
-                      }
-                    }}
-                    // inputProps={{ min: 0 }}
-                    onBlur={handleBlur}
-                    error={touched[name] && Boolean(errors[name])}
-                    helperText={touched[name] && errors[name]}
-                    sx={textField}
-                    disabled={
-                      !isStudentEnrollment[label1]?.isClarificationRequired
-                    }
-                  />
-
-                  {isStudentEnrollment[label1]?.isClarificationRequired && (
-                    <Typography color="error" variant="body2" mt={1}>
-                      {isStudentEnrollment[label1]?.clarificationMessage}
+              ].map(
+                ({
+                  label,
+                  name,
+                  label1,
+                  disabled,
+                  placeholder,
+                  calrificationName,
+                }) => (
+                  <Grid
+                    size={{ xs: 6, sm: 3, md: 3 }}
+                    key={name}
+                    display="flex"
+                    flexDirection="column"
+                  >
+                    <Typography variant="body1" fontWeight={500} mb={0.5}>
+                      {label}
                     </Typography>
-                  )}
-                </Grid>
-              ))}
+                    <TextField
+                      autoComplete="off"
+                      // required
+                      type="number"
+                      fullWidth
+                      name={name}
+                      placeholder={placeholder}
+                      value={values[name]}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        if (Number(value) < 0) return;
+                        handleChange(e);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "-" || e.key === "e" || e.key === "+") {
+                          e.preventDefault(); // block "-", "e", "+"
+                        }
+                      }}
+                      // inputProps={{ min: 0 }}
+                      onBlur={handleBlur}
+                      error={touched[name] && Boolean(errors[name])}
+                      helperText={touched[name] && errors[name]}
+                      sx={textField}
+                      disabled={
+                        !isStudentEnrollment[label1]?.isClarificationRequired
+                      }
+                    />
+
+                    {isStudentEnrollment[label1]?.isClarificationRequired && (
+                      <>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="clarification message"
+                            name={calrificationName}
+                            multiline
+                            rows={2} // You can adjust this number based on the desired height
+                            value={values[calrificationName]}
+                            onChange={(e) => {
+                              formik.setFieldValue(
+                                calrificationName,
+                                e.target.value
+                              );
+                            }}
+                          />
+                        </FormControl>
+
+                        <Typography color="error" variant="body2" mt={1}>
+                          {isStudentEnrollment[label1]?.clarificationMessage}
+                        </Typography>
+                      </>
+                    )}
+                  </Grid>
+                )
+              )}
             </Box>
           </Grid>
 
@@ -1839,12 +2406,33 @@ export default function GeneralInformationCollege({
                           }
                           sx={textField}
                         />
-                        <Typography color="error">
-                          {
-                            isPreviousAccreditation[index]?.cycle
-                              ?.clarificationMessage
-                          }
-                        </Typography>
+                        {isPreviousAccreditation[index]?.cycle
+                          ?.isClarificationRequired && (
+                          <>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`previouslyAccreditedYes[${index}].cycleClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `previouslyAccreditedYes[${index}].cycleClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.cycle
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                          </>
+                        )}
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         {/* <TextField
@@ -1898,12 +2486,33 @@ export default function GeneralInformationCollege({
                           ]}
                           sx={styeleTextDropdwon}
                         />
-                        <Typography color="error">
-                          {
-                            isPreviousAccreditation[index]?.grade
-                              ?.clarificationMessage
-                          }
-                        </Typography>
+                        {isPreviousAccreditation[index]?.grade
+                          ?.isClarificationRequired && (
+                          <>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`previouslyAccreditedYes[${index}].gradeClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `previouslyAccreditedYes[${index}].gradeClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.grade
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                          </>
+                        )}
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <TextField
@@ -1935,12 +2544,33 @@ export default function GeneralInformationCollege({
                           }
                           sx={textField}
                         />
-                        <Typography color="error">
-                          {
-                            isPreviousAccreditation[index]?.cgpa
-                              ?.clarificationMessage
-                          }
-                        </Typography>
+                        {isPreviousAccreditation[index]?.cgpa
+                          ?.isClarificationRequired && (
+                          <>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`previouslyAccreditedYes[${index}].cgpaClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `previouslyAccreditedYes[${index}].cgpaClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.cgpa
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                          </>
+                        )}
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <DatePicker
@@ -1970,12 +2600,33 @@ export default function GeneralInformationCollege({
                             },
                           }}
                         />
-                        <Typography color="error">
-                          {
-                            isPreviousAccreditation[index]?.declarationDate
-                              ?.clarificationMessage
-                          }
-                        </Typography>
+                        {isPreviousAccreditation[index]?.declarationDate
+                          ?.isClarificationRequired && (
+                          <>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`previouslyAccreditedYes[${index}].declarationDateClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `previouslyAccreditedYes[${index}].declarationDateClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.declarationDate
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                          </>
+                        )}
                       </Grid>
 
                       <Grid size={12}>
