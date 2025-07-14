@@ -224,6 +224,12 @@ const initialState = {
         questionId: "8.4",
         previewUrl: "",
       },
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "8.5",
+        previewUrl: "",
+      },
     ],
 
     // Form 9 - Research & Innovation Outcomes

@@ -144,6 +144,12 @@ function StudentOutcomesForm() {
             questionId: "8.4",
             previewUrl: "",
           },
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.5",
+            previewUrl: "",
+          },
         ]
       );
     } catch (err) {
