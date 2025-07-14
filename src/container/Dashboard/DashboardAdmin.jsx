@@ -335,8 +335,8 @@ const AdminDashboard = ({ role, userId }) => {
           spacing={isSmallScreen ? 2 : 3}
           sx={{
             mb: isSmallScreen ? 2 : 3,
-            justifyContent: "center",
-            alignItems: "center",
+            // justifyContent: "center",
+            // alignItems: "center",
             width: "100%",
           }}
         >
@@ -344,12 +344,12 @@ const AdminDashboard = ({ role, userId }) => {
             <Grid
               item
               xs={12}
-              sm={6}
+              sm={4} // Changed from sm={6} to sm={4} to make 3 equal columns
               key={index}
               sx={{
                 display: "flex",
                 flexDirection: "column",
-                minWidth: isSmallScreen ? "100%" : "40%",
+                minWidth: isSmallScreen ? "100%" : "32%", // Adjusted from 48% to 32%
               }}
             >
               <Card
@@ -524,18 +524,25 @@ const AdminDashboard = ({ role, userId }) => {
           container
           spacing={isSmallScreen ? 2 : 3}
           sx={{
-            mb: isSmallScreen ? 1 : 3,
-            justifyContent: "center",
-            alignItems: "stretch", // Make cards equal height
+            flex: 1,
             width: "100%",
           }}
         >
           {/* Registration Overview */}
-          <Grid item xs={12} sm={12} md={3} lg={3} xl={3}>
+          <Grid
+            item
+            xs={12}
+            md={4}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "32%",
+            }}
+          >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "190px",
+                minHeight: "250px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -615,11 +622,20 @@ const AdminDashboard = ({ role, userId }) => {
           </Grid>
 
           {/* Institution Distribution */}
-          <Grid item xs={12} sm={12} md={3} lg={3} xl={3}>
+          <Grid
+            item
+            xs={12}
+            md={4}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "32%",
+            }}
+          >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "190px",
+                minHeight: "250px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -646,16 +662,49 @@ const AdminDashboard = ({ role, userId }) => {
                   Institution Distribution
                 </Typography>
                 {renderPieChart()}
+                <Box
+                  sx={{
+                    mt: 1,
+                    display: "flex",
+                    justifyContent: "center",
+                    flexWrap: "wrap",
+                    gap: 1,
+                  }}
+                >
+                  {["College", "University"].map((label, index) => (
+                    <Chip
+                      key={label}
+                      label={label}
+                      size="small"
+                      sx={{
+                        backgroundColor: COLORS[index % COLORS.length],
+                        color: theme.palette.getContrastText(
+                          COLORS[index % COLORS.length]
+                        ),
+                        fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
+                      }}
+                    />
+                  ))}
+                </Box>
               </CardContent>
             </Card>
           </Grid>
 
-          {/* Most Recent Activities */}
-          <Grid item xs={12} sm={12} md={3} lg={3} xl={3}>
+          {/* Most Recent Activities (10 activities) */}
+          <Grid
+            item
+            xs={12}
+            md={4}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "32%",
+            }}
+          >
             <Card
               sx={{
                 height: "100%",
-                minHeight: "190px",
+                minHeight: "250px",
                 boxShadow: theme.shadows[1],
                 borderRadius: "12px",
                 transition: "box-shadow 0.3s ease",
@@ -835,5 +884,4 @@ const AdminDashboard = ({ role, userId }) => {
     </Box>
   );
 };
-
 export default AdminDashboard;
