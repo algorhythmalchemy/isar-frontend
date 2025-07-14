@@ -1,14 +1,400 @@
-import React from "react";
-import { Box, Typography } from "@mui/material";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
+import {
+  Box,
+  Card,
+  CardContent,
+  FormControl,
+  FormHelperText,
+  Grid,
+  IconButton,
+  Typography,
+} from "@mui/material";
+import React, { useEffect } from "react";
+import AddIcon from "@mui/icons-material/Add";
+import { useField, useFormikContext } from "formik";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import { getSustainabilityOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
-const SustainabilityOutcomesAC = () => {
+function SustainabilityOutcomesAC() {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue } = useFormikContext();
+
+  const [form10Field1, meta10F1] = useField("form10Field1");
+  const [form10Field3, meta10F3] = useField("form10Field3"); // [{ year1, year2, year3 }]
+  const [form10Field5, meta10F5] = useField("form10Field5"); // [{ year1, year2, year3 }]
+  const [form10Field7, meta10F7] = useField("form10Field7"); // [{ year1, year2, year3 }]
+  const [form10Field9, meta10F9] = useField("form10Field9"); // [{ year1, year2, year3 }]
+  const [form10Field10Doc, meta10F10D] = useField("form10Field10Doc"); // [{ purpose, fileId }]
+
+  const [form10Field11, meta10F11] = useField("form10Field11"); // []
+  const [form10Field12, meta10F12] = useField("form10Field12"); // []
+  const [form10Field13, meta10F13] = useField("form10Field13"); // []
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
   return (
-    <Box>
-      <Typography variant="h6" gutterBottom>
-        10. Sustainability Outcomes including Green Initiatives
-      </Typography>
-    </Box>
+    <Grid container direction="column" spacing={3}>
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">10.1 Community Activities</Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "May be supplemented with newspaper reports of events",
+                      "Only extension activities for the benefit of the community will be considered",
+                      "Exclude national festivals",
+                    ].map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+
+            <Grid container direction="column" spacing={2}>
+              {/* 10.1.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.1 Percentage of student’s participation in community
+                  activities during the last three years
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(meta10F1.touched && meta10F1.error)}
+                >
+                  <AutoFieldText
+                    name={form10Field1.name}
+                    value={form10Field1.value}
+                  />
+                  {meta10F1.touched && meta10F1.error && (
+                    <FormHelperText>{meta10F1.error}</FormHelperText>
+                  )}
+                </FormControl>
+              </Grid>
+
+              {/* 10.1.1.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.1.1 Number of activities conducted by NSS/NCC and/or
+                  other recognized bodies for community engagement year-wise
+                  during the last three years
+                </Typography>
+              </Grid>
+
+              {/* fiscal-year picker for field3 */}
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form10Field3.name}
+                  value={form10Field3.value}
+                  option={[
+                    "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
+                  ]}
+                />
+              </Grid>
+
+              {/* 10.1.1.2 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.1.2 Number of students who participated in activities
+                  conducted by NSS/NCC and/or other recognized bodies for
+                  community engagement year-wise during the last three years
+                </Typography>
+              </Grid>
+
+              {/* fiscal-year picker for field5 */}
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form10Field5.name}
+                  value={form10Field5.value}
+                  option={[
+                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
+                  ]}
+                />
+              </Grid>
+
+              {/* 10.1.2.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.2 Percentage of community activities conducted in
+                  collaboration with industry/NGOs/ professional bodies during
+                  the last three years
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                  10.1.2.1 Total number of community engagement activities
+                  conducted year-wise during the last three years
+                </Typography>
+              </Grid>
+
+              {/* fiscal-year picker for field7 */}
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form10Field7.name}
+                  value={form10Field7.value}
+                  option={[
+                    "Total number of community engagement activities conducted",
+                  ]}
+                />
+              </Grid>
+
+              {/* 10.1.2.2 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.2.2 Number of activities conducted in collaboration with
+                  industry/NGOs/ professional bodies for community engagement
+                  year-wise during the last three years
+                </Typography>
+              </Grid>
+
+              {/* fiscal-year picker for field9 */}
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form10Field9.name}
+                  value={form10Field9.value}
+                  option={[
+                    "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
+                  ]}
+                />
+              </Grid>
+
+              {/* Supporting Docs */}
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
+                          "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form10Field10Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingExcelDocument
+                      nameFile={`form10Field10Doc[${idx}].fileId`}
+                      namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
+                      namePurpose={`form10Field10Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form10Field10Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form10Field10Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form10Field10Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form10Field10Doc: updated }));
+                      }}
+                    />
+
+                    {form10Field10Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form10Field10Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this documents"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form10Field10Doc.value.length - 1 &&
+                      form10Field10Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form10Field10Doc", "10.1")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another documents"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 10.2 Water Conservation */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                10.2 Water Conservation and Waste Management
+              </Typography>
+              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  The institution effectively implements measures to conserve
+                  resources and manage waste through:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form10Field11"
+                  value={form10Field11.value}
+                  options={[
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Bio-Medical Waste management",
+                    "Paper waste recycling",
+                  ]}
+                />
+              </Grid>
+
+              {/* reuse supporting-docs block with form10Field10Doc if needed */}
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 10.3 Progressing towards Net Zero */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                10.3 Progressing towards Net Zero
+              </Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Diesel generator set as backup cannot be considered in this metric",
+                      "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
+                    ].map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  The facilities for alternate sources of energy and energy
+                  conservation measures in the institution includes:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form10Field12"
+                  value={form10Field12.value}
+                  otherDetailsName={"form10OtherMeasureDetails"}
+                  options={[
+                    "Solar energy",
+                    "Biogas plant",
+                    "Wheeling to the Grid",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 10.4 Green Audits and Initiatives */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                10.4 Green Audits and Initiatives
+              </Typography>
+              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  Environmental Quality of the institution and its surrounding
+                  is regularly monitored by:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form10Field13"
+                  value={form10Field13.value}
+                  options={[
+                    "Green Audit",
+                    "Energy Audit",
+                    "Maintaining Clean and Green Campus",
+                    "Use of electric vehicles",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
   );
-};
+}
 
 export default SustainabilityOutcomesAC;

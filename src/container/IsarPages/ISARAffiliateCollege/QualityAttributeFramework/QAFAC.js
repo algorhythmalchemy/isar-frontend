@@ -13,8 +13,28 @@ import {
 } from "@mui/material";
 
 import { lazy, Suspense, useState } from "react";
+import { setCollegeAfStep } from "@/store/isarAFCSlice";
 
 const CurriculumForm = lazy(() => import("./CurriculamAC"));
+const FacultyForm = lazy(() => import("./FacultyResourcesAC"));
+const InfrastructureForm = lazy(() => import("./InfrastructureAC"));
+const FinancialResourcesForm = lazy(() => import("./FinancialResourcesAC"));
+
+const LearningTeachingForm = lazy(() => import("./LearningAndTeachingAC"));
+const ExtendedCurricularForm = lazy(() => import("./ExtendedCurricularAC.js"));
+const GovernanceAdministrationForm = lazy(() =>
+  import("./GovernanceAndAdministrationAC")
+);
+
+const StudentOutcomesForm = lazy(() => import("./StudentOutcomesAC"));
+const ResearchInnovationOutcomesForm = lazy(() =>
+  import("./ResearchAndInnovationAC")
+);
+const SustainabilityOutcomesForm = lazy(() =>
+  import("./SustainabilityOutcomesAC")
+);
+
+const UniquenessImpactForm = lazy(() => import("./UniquenessImpactAC"));
 
 // Define per-step validation schemas
 const stepSchemas = [
@@ -24,9 +44,7 @@ const stepSchemas = [
 const QAFAC = () => {
   const [submittedData, setSubmittedData] = useState(null);
   const dispatch = useDispatch();
-  const { CollegAfCurrentStep, valuesA } = useSelector(
-    (s) => s.isarafcform
-  );
+  const { CollegeAfCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
 
   // Group sections under headings
   const sectionGroups = [
@@ -39,12 +57,87 @@ const QAFAC = () => {
           questions: 8,
           Form: CurriculumForm,
         },
+        {
+          key: "faculty",
+          title: "2. Faculty Resources",
+          questions: 3,
+          Form: FacultyForm,
+        },
+        {
+          key: "infrastructure",
+          title: "3. Infrastructure",
+          questions: 6,
+          Form: InfrastructureForm,
+        },
+        {
+          key: "financial",
+          title: "4. Financial Resources & Management",
+          questions: 3,
+          Form: FinancialResourcesForm,
+        },
+      ],
+    },
+    {
+      header: "B. Process Attribute",
+      sections: [
+        {
+          key: "learningTeaching",
+          title: "5. Learning & Teaching",
+          questions: 7,
+          Form: LearningTeachingForm,
+        },
+        {
+          key: "Extended",
+          title: "6. Extended Curricular Engagements",
+          questions: 7,
+          Form: ExtendedCurricularForm,
+        },
+        {
+          key: "Governance",
+          title: "7. Governance & Administration",
+          questions: 7,
+          Form: GovernanceAdministrationForm,
+        },
+      ],
+    },
+    {
+      header: "C. Outcome Attribute",
+      sections: [
+        {
+          key: "studentOutcomes",
+          title: "8. Student Outcomes",
+          questions: 10,
+          Form: StudentOutcomesForm,
+        },
+        {
+          key: "researchInnovation",
+          title: "9. Research & Innovation Outcomes",
+          questions: 7,
+          Form: ResearchInnovationOutcomesForm,
+        },
+        {
+          key: "Sustainability",
+          title: "10. Sustainability Outcomes including Green Initiatives",
+          questions: 7,
+          Form: SustainabilityOutcomesForm,
+        },
+      ],
+    },
+    {
+      header: "D. Extended Attribute",
+      sections: [
+        {
+          key: "uniqueness",
+          title: "11. Uniqueness-Impact/Situatedness",
+          questions: 4,
+          Form: UniquenessImpactForm,
+        },
       ],
     },
   ];
 
   const isLast =
-    CollegAfCurrentStep ===
+    CollegeAfCurrentStep ===
     sectionGroups.reduce((sum, grp) => sum + grp.sections.length, 0) - 1;
 
   const handleNext = (stepValues, { setSubmitting }) => {
@@ -53,26 +146,26 @@ const QAFAC = () => {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
     } else {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
-      if (CollegAfCurrentStep == 0) {
+      if (CollegeAfCurrentStep == 0) {
         // Curriculum Form
-      } else if (CollegAfCurrentStep == 1) {
-      } else if (CollegAfCurrentStep == 2) {
+      } else if (CollegeAfCurrentStep == 1) {
+      } else if (CollegeAfCurrentStep == 2) {
         // Infrastructure Form
-      } else if (CollegAfCurrentStep == 3) {
+      } else if (CollegeAfCurrentStep == 3) {
         // Financial Resource & Management Form
-      } else if (CollegAfCurrentStep == 4) {
+      } else if (CollegeAfCurrentStep == 4) {
         // Learning & Teaching Form
-      } else if (CollegAfCurrentStep == 5) {
+      } else if (CollegeAfCurrentStep == 5) {
         // Extended Curricular Engagements Form
-      } else if (CollegAfCurrentStep == 6) {
+      } else if (CollegeAfCurrentStep == 6) {
         // Governance and Administration Form
-      } else if (CollegAfCurrentStep == 7) {
+      } else if (CollegeAfCurrentStep == 7) {
         // Student Outcomes Form
-      } else if (CollegAfCurrentStep == 8) {
+      } else if (CollegeAfCurrentStep == 8) {
         // Research & Innovation Outcomes Form
-      } else if (CollegAfCurrentStep == 9) {
+      } else if (CollegeAfCurrentStep == 9) {
         // Sustainability Outcomes Form
-      } else if (CollegAfCurrentStep == 10) {
+      } else if (CollegeAfCurrentStep == 10) {
         // Uniqueness & Impact Form
       }
     }
@@ -92,7 +185,7 @@ const QAFAC = () => {
       initialValues={{
         ...valuesA,
       }}
-      validationSchema={stepSchemas[CollegAfCurrentStep]}
+      validationSchema={stepSchemas[CollegeAfCurrentStep]}
       onSubmit={handleNext}
       enableReinitialize
     >
@@ -135,7 +228,7 @@ const QAFAC = () => {
                     }}
                   >
                     <Accordion
-                      expanded={CollegAfCurrentStep === globalIndex}
+                      expanded={CollegeAfCurrentStep === globalIndex}
                       onChange={() => dispatch(setCollegeAfStep(globalIndex))}
                       TransitionProps={{ unmountOnExit: true }}
                     >

@@ -1,13 +1,296 @@
-import React from "react";
-import { Box, Typography } from "@mui/material";
+import React, { useEffect } from "react";
+import { useField, useFormikContext } from "formik";
+import {
+  Grid,
+  Card,
+  CardContent,
+  Box,
+  Typography,
+  FormControl,
+  FormHelperText,
+  IconButton,
+} from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import { useDispatch } from "react-redux";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import { getLearningTeaching } from "../../ISARUniversity/ISARUniversityAPIServices";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 const LearningAndTeachingAC = () => {
+  const { values, setFieldValue } = useFormikContext();
+
+  const handleAdd = (fieldName, questionId) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: questionId },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
+  const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
+    "form5OtherStrategyDetails"
+  );
+  const [form5effectiveUses, errorForm5effectiveUses] =
+    useField("form5effectiveUses");
+  const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
+    useField("form5LearningDiversitySupport");
+
+  const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
+    "form5ResultToDegreeDays"
+  );
+
+  const [form5Learning7Doc, errorForm5Learning7Doc] =
+    useField("form5Learning7Doc");
+
   return (
-    <Box>
-      <Typography variant="h6" gutterBottom>
-        5. Learning & Teaching
-      </Typography>
-    </Box>
+    <Grid container direction="column" spacing={3}>
+      {/* 5.1 Pedagogical Approaches */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  Teaching-learning strategies include
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5Strategy"
+                  value={form5Strategy.value}
+                  otherDetailsName="form5OtherStrategyDetails"
+                  options={[
+                    "Collaborative and Cooperative Learning",
+                    "Individual learning/self-study",
+                    "Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other, please specify",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.2 Learning Management System */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                5.2 Learning Management System
+              </Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
+                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
+                    ].map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  Effective use of the Institution’s LMS is reflected through
+                  the following:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5effectiveUses"
+                  value={form5effectiveUses.value}
+                  options={[
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "Blended learning support",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.3 Adherence to Academic Calendar */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                5.7 Adherence to Academic Calendar
+              </Typography>
+              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              {/* 5.7.3.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.7.3.1 . Number of days taken from declaration of results to
+                  handing over the degree certificate to the students’ year-wise
+                  during the last three years
+                </Typography>
+                <FinancialYearField
+                  name={form5ResultToDegreeDays.name}
+                  value={form5ResultToDegreeDays.value}
+                  option={["Number of days"]}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Academic Calendar attested by the competent authority (Registrar)",
+                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
+                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
+                          "Examination timetable released by the Controller of Examination",
+                          "Notification/Invitation reflecting the date of Convocation held",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form5Learning7Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingExcelDocument
+                      QuestionId={"5.7"}
+                      namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
+                      namePurpose={`form5Learning7Doc[${idx}].purpose`}
+                      nameFile={`form5Learning7Doc[${idx}].fileId`}
+                      value={item.fileId}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form5Learning7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form5Learning7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                      }}
+                    />
+
+                    {form5Learning7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form5Learning7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form5Learning7Doc.value.length - 1 &&
+                      form5Learning7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.4 Catering to Learning Diversity */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                5.5 Catering to Learning Diversity
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  Support for Differential Learning includes:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Advanced Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
   );
 };
 
