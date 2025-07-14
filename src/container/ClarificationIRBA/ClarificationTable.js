@@ -46,6 +46,7 @@ const ClarificationTable = ({
   data = [],
   onClarify = () => {},
   onView = () => {},
+  onViewSummary = () => {},
   onReopen = () => {},
   onSubmitted = () => {},
   onReview = () => {},
@@ -134,9 +135,11 @@ const ClarificationTable = ({
   };
 
   const renderActionButton = (row) => {
+    let primaryButton;
+
     switch (row.status) {
       case STATUS_CLARIFICATIONS?.CREATE:
-        return (
+        primaryButton = (
           <Button
             variant="contained"
             color="primary"
@@ -146,8 +149,9 @@ const ClarificationTable = ({
             Clarify
           </Button>
         );
+        break;
       case STATUS_CLARIFICATIONS?.CLOSED:
-        return (
+        primaryButton = (
           <Button
             variant="outlined"
             color="info"
@@ -157,8 +161,9 @@ const ClarificationTable = ({
             View
           </Button>
         );
+        break;
       case STATUS_CLARIFICATIONS?.SUBMITTED:
-        return (
+        primaryButton = (
           <Button
             variant="contained"
             color="info"
@@ -168,8 +173,9 @@ const ClarificationTable = ({
             Review
           </Button>
         );
+        break;
       case STATUS_CLARIFICATIONS?.REVIEW:
-        return (
+        primaryButton = (
           <Button
             variant="contained"
             color="success"
@@ -179,8 +185,9 @@ const ClarificationTable = ({
             RE-CHECK
           </Button>
         );
+        break;
       case STATUS_CLARIFICATIONS?.REQUIRED:
-        return (
+        primaryButton = (
           <Button
             variant="contained"
             color="success"
@@ -190,10 +197,91 @@ const ClarificationTable = ({
             Submited
           </Button>
         );
+        break;
       default:
-        return <Typography variant="body2">-NA—</Typography>;
+        primaryButton = <Typography variant="body2">-NA—</Typography>;
+        break;
     }
+
+    return (
+      <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+        {primaryButton}
+        {/* Show summary button for all statuses except a new one */}
+        {row.status !== STATUS_CLARIFICATIONS?.CREATE && (
+          <Button
+            variant="outlined"
+            color="secondary"
+            size="small"
+            onClick={() => onViewSummary(row)}
+          >
+            View Summary
+          </Button>
+        )}
+      </Box>
+    );
   };
+
+  // const renderActionButton = (row) => {
+  //   switch (row.status) {
+  //     case STATUS_CLARIFICATIONS?.CREATE:
+  //       return (
+  //         <Button
+  //           variant="contained"
+  //           color="primary"
+  //           size="small"
+  //           onClick={() => onClarify(row)}
+  //         >
+  //           Clarify
+  //         </Button>
+  //       );
+  //     case STATUS_CLARIFICATIONS?.CLOSED:
+  //       return (
+  //         <Button
+  //           variant="outlined"
+  //           color="info"
+  //           size="small"
+  //           onClick={() => onView(row)}
+  //         >
+  //           View
+  //         </Button>
+  //       );
+  //     case STATUS_CLARIFICATIONS?.SUBMITTED:
+  //       return (
+  //         <Button
+  //           variant="contained"
+  //           color="info"
+  //           size="small"
+  //           onClick={() => onReview(row)}
+  //         >
+  //           Review
+  //         </Button>
+  //       );
+  //     case STATUS_CLARIFICATIONS?.REVIEW:
+  //       return (
+  //         <Button
+  //           variant="contained"
+  //           color="success"
+  //           size="small"
+  //           onClick={() => onReopen(row)}
+  //         >
+  //           RE-CHECK
+  //         </Button>
+  //       );
+  //     case STATUS_CLARIFICATIONS?.REQUIRED:
+  //       return (
+  //         <Button
+  //           variant="contained"
+  //           color="success"
+  //           size="small"
+  //           onClick={() => onSubmitted(row)}
+  //         >
+  //           Submited
+  //         </Button>
+  //       );
+  //     default:
+  //       return <Typography variant="body2">-NA—</Typography>;
+  //   }
+  // };
 
   return (
     <TableContainer component={Paper} sx={{ mt: 2 }}>

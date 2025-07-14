@@ -36,6 +36,7 @@ import Chip from "@mui/material/Chip";
 import ClarificationActions from "../ClarificationActions";
 import Paper from "@mui/material/Paper";
 import Divider from "@mui/material/Divider";
+import SummaryTable from "../SummaryTable";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -129,6 +130,8 @@ const ClarificationCollege = () => {
   const [clarificationHistData, setClarificationHistData] = useState(null);
   const [unsavedChanges, setUnsavedChanges] = useState({});
   const loader = useSelector((state) => state?.ui?.loader);
+  const [showSummary, setShowSummary] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -144,6 +147,12 @@ const ClarificationCollege = () => {
     STATUS_CLARIFICATIONS?.SUBMITTED,
     STATUS_CLARIFICATIONS?.REVIEW,
   ];
+
+  const hideAllSections = () => {
+    setShowSummary(false);
+    setShowDetails(false);
+    dispatch(clearClarificationData());
+  };
 
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
@@ -1018,6 +1027,8 @@ const ClarificationCollege = () => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setShowSummary(false);
+    setShowDetails(true);
   };
 
   const handleView = (row) => {
@@ -1028,6 +1039,8 @@ const ClarificationCollege = () => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setShowSummary(false);
+    setShowDetails(true);
   };
 
   const handleReopen = (row) => {
@@ -1038,6 +1051,8 @@ const ClarificationCollege = () => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setShowSummary(false);
+    setShowDetails(true);
   };
 
   const handleReview = (row) => {
@@ -1056,6 +1071,7 @@ const ClarificationCollege = () => {
             },
           });
           getInitData();
+          hideAllSections();
           const viewOnly = isViewOnlyStatus.includes(status);
           dispatch(
             setClarificationData({ clarificationId, viewOnly, status, ...row })
@@ -1089,6 +1105,25 @@ const ClarificationCollege = () => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setShowSummary(false);
+    setShowDetails(true);
+  };
+
+  const handleViewSummary = (row) => {
+    if (!row?.id) return;
+    const { id: clarificationId, status } = row;
+    handlePreClarificationAll(clarificationId);
+    const viewOnly = isViewOnlyStatus.includes(status);
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
+    setShowSummary(true);
+    setShowDetails(false);
+  };
+
+  const handleViewDetailsFromSummary = () => {
+    setShowSummary(false);
+    setShowDetails(true);
   };
 
   const handleSubmitClarification = (status) => {
@@ -1242,6 +1277,7 @@ const ClarificationCollege = () => {
               getInitData={getInitData}
               onSubmitted={handleOnSubmitted}
               onReview={handleReview}
+              onViewSummary={handleViewSummary}
             />
           ) : (
             <Paper
@@ -1262,83 +1298,91 @@ const ClarificationCollege = () => {
             </Paper>
           )}
         </Grid>
-        <Grid size={12}>
-          <Divider variant="middle">
-            <Typography variant="h6" color="info">
-              IRBA {clarificationId ? "Submitted Details" : "Preview"}
-            </Typography>
-          </Divider>
-          {steps?.map((stepName, index) => (
-            <Accordion
-              key={index}
-              expanded={expandedIndex === index}
-              onChange={() =>
-                setExpandedIndex((prev) => (prev === index ? null : index))
-              }
-              sx={{
-                backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-                color: (theme) => ` ${theme.palette.common.black}`,
-                border: 0.2,
-                borderColor: (theme) =>
-                  `${
-                    clarificationVer
-                      ? theme.palette.warning.light
-                      : theme.palette.info.light
-                  }`,
-                "&:before": { display: "none" },
-                borderRadius: "12px",
-                my: 1,
-              }}
-              elevation={4}
-            >
-              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                <Box
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="space-between"
-                  width="98%"
+
+        {showSummary && (
+          <Grid size={12} mt={5}>
+            <SummaryTable onViewDetails={handleViewDetailsFromSummary} />
+          </Grid>
+        )}
+        {showDetails && (
+          <>
+            <Grid size={12}>
+              <Divider variant="middle">
+                <Typography variant="h6" color="info">
+                  IRBA {clarificationId ? "Submitted Details" : "Preview"}
+                </Typography>
+              </Divider>
+              {steps?.map((stepName, index) => (
+                <Accordion
+                  key={index}
+                  expanded={expandedIndex === index}
+                  onChange={() =>
+                    setExpandedIndex((prev) => (prev === index ? null : index))
+                  }
+                  sx={{
+                    backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
+                    color: (theme) => ` ${theme.palette.common.black}`,
+                    border: 0.2,
+                    borderColor: (theme) =>
+                      `${
+                        clarificationVer
+                          ? theme.palette.warning.light
+                          : theme.palette.info.light
+                      }`,
+                    "&:before": { display: "none" },
+                    borderRadius: "12px",
+                    my: 1,
+                  }}
+                  elevation={4}
                 >
-                  <Typography variant="h6">{stepName}</Typography>
-                  {clarificationVer && (
-                    <Tooltip
-                      title={`Clarification Version ${clarificationVer}`}
+                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                    <Box
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      width="98%"
                     >
-                      <Badge badgeContent={clarificationVer} color="info">
-                        <Chip
-                          label="Clarification"
-                          size="small"
-                          color="warning"
-                          variant="filled"
-                          clickable={false}
-                          onClick={() => {}}
-                        />
-                      </Badge>
-                    </Tooltip>
-                  )}
-                </Box>
-              </AccordionSummary>
-              {clarificationId ? (
-                <AccordionDetails>
-                  {renderEditComponent(stepName)}
-                </AccordionDetails>
-              ) : (
-                <AccordionDetails>
-                  {stepRenderers[stepName] ? (
-                    stepRenderers[stepName]()
+                      <Typography variant="h6">{stepName}</Typography>
+                      {clarificationVer && (
+                        <Tooltip
+                          title={`Clarification Version ${clarificationVer}`}
+                        >
+                          <Badge badgeContent={clarificationVer} color="info">
+                            <Chip
+                              label="Clarification"
+                              size="small"
+                              color="warning"
+                              variant="filled"
+                              clickable={false}
+                              onClick={() => {}}
+                            />
+                          </Badge>
+                        </Tooltip>
+                      )}
+                    </Box>
+                  </AccordionSummary>
+                  {clarificationId ? (
+                    <AccordionDetails>
+                      {renderEditComponent(stepName)}
+                    </AccordionDetails>
                   ) : (
-                    <Typography>
-                      No content configured for this step.
-                    </Typography>
+                    <AccordionDetails>
+                      {stepRenderers[stepName] ? (
+                        stepRenderers[stepName]()
+                      ) : (
+                        <Typography>
+                          No content configured for this step.
+                        </Typography>
+                      )}
+                      {stepName === "General Details" &&
+                        renderAccreditationHistory()}
+                      {stepName === "Academic Details" && renderProgrammes()}
+                    </AccordionDetails>
                   )}
-                  {stepName === "General Details" &&
-                    renderAccreditationHistory()}
-                  {stepName === "Academic Details" && renderProgrammes()}
-                </AccordionDetails>
-              )}
-            </Accordion>
-          ))}
-        </Grid>
-        {/* {clarificationId && (
+                </Accordion>
+              ))}
+            </Grid>
+            {/* {clarificationId && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           {status === STATUS_CLARIFICATIONS?.REVIEW ? (
             <Button
@@ -1369,14 +1413,16 @@ const ClarificationCollege = () => {
           )}
         </Box>
       )} */}
-        <Grid size={12}>
-          <ClarificationActions
-            clarificationId={clarificationId}
-            status={status}
-            handleSubmitClarification={handleSubmitClarification}
-            hasUnsavedChanges={hasUnsavedChanges}
-          />
-        </Grid>
+            <Grid size={12}>
+              <ClarificationActions
+                clarificationId={clarificationId}
+                status={status}
+                handleSubmitClarification={handleSubmitClarification}
+                hasUnsavedChanges={hasUnsavedChanges}
+              />
+            </Grid>
+          </>
+        )}
       </Grid>
     </Box>
   );
