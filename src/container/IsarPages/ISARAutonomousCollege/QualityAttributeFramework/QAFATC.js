@@ -13,8 +13,43 @@ import {
 } from "@mui/material";
 
 import { lazy, Suspense, useState } from "react";
+import { setCollegeATCStep } from "@/store/isarATCSlice";
+import {
+  submitCurriculum,
+  submitExtendedCurricularEngagements,
+  submitFacultyResources,
+  submitFinancialResourcesManagement,
+  submitGovernanceAdministration,
+  submitInfrastructure,
+  submitLearningTeaching,
+  submitResearchInnovationOutcomes,
+  submitStudentOutcomes,
+  submitSustainabilityOutcomes,
+  submitUniquenessImpact,
+} from "../ISARAutonomousAPIServices";
+import { useAuth } from "@/context/AuthContext";
 
-const CurriculumForm = lazy(() => import("./CurriculamATC"));
+// Section A Forms
+const CurriculamATC = lazy(() => import("./CurriculamATC"));
+const FacultyResourcesATC = lazy(() => import("./FacultyResourcesATC"));
+const InfrastructureATC = lazy(() => import("./InfrastructureATC"));
+const FinancialResourcesATC = lazy(() => import("./FinancialResourcesATC"));
+// Section B Forms
+const LearningTeachingATC = lazy(() => import("./LearningAndTeachingATC"));
+const ExtendedCurricularATC = lazy(() => import("./ExtendedCurricularATC.js"));
+const GovernanceAndAdministrationATC = lazy(() =>
+  import("./GovernanceAndAdministrationATC")
+);
+// Section C Forms
+const StudentOutcomesATC = lazy(() => import("./StudentOutcomesATC"));
+const ResearchInnovationOutcomesATC = lazy(() =>
+  import("./ResearchAndInnovationATC")
+);
+const SustainabilityOutcomesATC = lazy(() =>
+  import("./SustainabilityOutcomesATC")
+);
+// Section D Form
+const UniquenessImpactATC = lazy(() => import("./UniquenessImpactATC"));
 
 // Define per-step validation schemas
 const stepSchemas = [
@@ -24,7 +59,10 @@ const stepSchemas = [
 const QAFATC = () => {
   const [submittedData, setSubmittedData] = useState(null);
   const dispatch = useDispatch();
-  const { CollegAtCurrentStep, valuesA } = useSelector((s) => s.isaratcform);
+  const { CollegATCCurrentStep, valuesA } = useSelector((s) => s.isaratcform);
+
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   // Group sections under headings
   const sectionGroups = [
@@ -35,15 +73,195 @@ const QAFATC = () => {
           key: "curriculum",
           title: "1. Curriculum",
           questions: 8,
-          Form: CurriculumForm,
+          Form: CurriculamATC,
+        },
+        {
+          key: "faculty",
+          title: "2. Faculty Resources",
+          questions: 3,
+          Form: FacultyResourcesATC,
+        },
+        {
+          key: "infrastructure",
+          title: "3. Infrastructure",
+          questions: 6,
+          Form: InfrastructureATC,
+        },
+        {
+          key: "financial",
+          title: "4. Financial Resources & Management",
+          questions: 3,
+          Form: FinancialResourcesATC,
+        },
+      ],
+    },
+    {
+      header: "B. Process Attribute",
+      sections: [
+        {
+          key: "learningTeaching",
+          title: "5. Learning & Teaching",
+          questions: 7,
+          Form: LearningTeachingATC,
+        },
+        {
+          key: "extendedCurricular",
+          title: "6. Extended Curricular",
+          questions: 6,
+          Form: ExtendedCurricularATC,
+        },
+        {
+          key: "Governance",
+          title: "7. Governance & Administration",
+          questions: 6,
+          Form: GovernanceAndAdministrationATC,
+        },
+      ],
+    },
+    {
+      header: "C. Outcome Attribute",
+      sections: [
+        {
+          key: "studentOutcomes",
+          title: "8. Student Outcomes",
+          questions: 10,
+          Form: StudentOutcomesATC,
+        },
+        {
+          key: "researchInnovationOutcomes",
+          title: "9. Research & Innovation Outcomes",
+          questions: 7,
+          Form: ResearchInnovationOutcomesATC,
+        },
+        {
+          key: "sustainabilityOutcomes",
+          title: "10. Sustainability Outcomes",
+          questions: 4,
+          Form: SustainabilityOutcomesATC,
+        },
+      ],
+    },
+    {
+      header: "D. Extended Attribute",
+      sections: [
+        {
+          key: "uniquenessImpact",
+          title: "11. Uniqueness & Impact",
+          questions: 4,
+          Form: UniquenessImpactATC,
         },
       ],
     },
   ];
 
   const isLast =
-    CollegAtCurrentStep ===
+    CollegATCCurrentStep ===
     sectionGroups.reduce((sum, grp) => sum + grp.sections.length, 0) - 1;
+
+  const submitCurriculumForm1 = async (payload) => {
+    try {
+      const response = await submitCurriculum(payload, InstId);
+      console.log("Curriculam Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitFacultyResourcesForm2 = async (payload) => {
+    try {
+      const response = await submitFacultyResources(payload, InstId);
+      console.log("Faculty Resources Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitInfrastructureForm3 = async (payload) => {
+    try {
+      const response = await submitInfrastructure(payload, InstId);
+      console.log("Infrastructure Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitFinancialResourcesForm4 = async (payload) => {
+    try {
+      const response = await submitFinancialResourcesManagement(
+        payload,
+        InstId
+      );
+      console.log("Financial Resources Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitLearningTeachingForm5 = async (payload) => {
+    try {
+      const response = await submitLearningTeaching(payload, InstId);
+      console.log("Learning & Teaching Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitExtendedCurricularForm6 = async (payload) => {
+    try {
+      const response = await submitExtendedCurricularEngagements(
+        payload,
+        InstId
+      );
+      console.log("Extended Curricular Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    try {
+      const response = await submitGovernanceAdministration(payload, InstId);
+      console.log("Governance & Administration Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitStudentOutcomesForm8 = async (payload) => {
+    try {
+      const response = await submitStudentOutcomes(payload, InstId);
+      console.log("Student Outcomes Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    try {
+      const response = await submitResearchInnovationOutcomes(payload, InstId);
+      console.log("Research & Innovation Outcomes Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitSustainabilityOutcomesForm10 = async (payload) => {
+    try {
+      const response = await submitSustainabilityOutcomes(payload, InstId);
+      console.log("Sustainability Outcomes Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
+  const submitUniquenessImpactForm11 = async (payload) => {
+    try {
+      const response = await submitUniquenessImpact(payload, InstId);
+      console.log("Uniqueness & Impact Response:", response);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
 
   const handleNext = (stepValues, { setSubmitting }) => {
     // dispatch(saveStep(stepValues));
@@ -51,28 +269,52 @@ const QAFATC = () => {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
     } else {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
-      if (CollegAtCurrentStep == 0) {
+      if (CollegATCCurrentStep == 0) {
         // Curriculum Form
-      } else if (CollegAtCurrentStep == 1) {
-      } else if (CollegAtCurrentStep == 2) {
+        const form1PayLoad = {};
+        // submitCurriculumForm1(form1PayLoad);
+      } else if (CollegATCCurrentStep == 1) {
+        // Faculty Resources Form
+        const form2PayLoad = {};
+        // submitFacultyResourcesForm2(form2PayLoad);
+      } else if (CollegATCCurrentStep == 2) {
         // Infrastructure Form
-      } else if (CollegAtCurrentStep == 3) {
+        const form3PayLoad = {};
+        // submitInfrastructureForm3(form3PayLoad);
+      } else if (CollegATCCurrentStep == 3) {
         // Financial Resource & Management Form
-      } else if (CollegAtCurrentStep == 4) {
+        const form4PayLoad = {};
+        // submitFinancialResourcesForm4(form4PayLoad);
+      } else if (CollegATCCurrentStep == 4) {
         // Learning & Teaching Form
-      } else if (CollegAtCurrentStep == 5) {
+        const form5PayLoad = {};
+        // submitLearningTeachingForm5(form5PayLoad);
+      } else if (CollegATCCurrentStep == 5) {
         // Extended Curricular Engagements Form
-      } else if (CollegAtCurrentStep == 6) {
+        const form6PayLoad = {};
+        // submitExtendedCurricularForm6(form6PayLoad);
+      } else if (CollegATCCurrentStep == 6) {
         // Governance and Administration Form
-      } else if (CollegAtCurrentStep == 7) {
+        const form7Payload = {};
+        // submitGovernanceAndAdministrationForm7(form7Payload);
+      } else if (CollegATCCurrentStep == 7) {
         // Student Outcomes Form
-      } else if (CollegAtCurrentStep == 8) {
+        const form8Payload = {};
+        // submitStudentOutcomesForm8(form8Payload);
+      } else if (CollegATCCurrentStep == 8) {
         // Research & Innovation Outcomes Form
-      } else if (CollegAtCurrentStep == 9) {
+        const form9Payload = {};
+        // submitResearchInnovationOutcomesForm9(form9Payload);
+      } else if (CollegATCCurrentStep == 9) {
         // Sustainability Outcomes Form
-      } else if (CollegAtCurrentStep == 10) {
+        const form10Payload = {};
+        // submitSustainabilityOutcomesForm10(form10Payload);
+      } else if (CollegATCCurrentStep == 10) {
         // Uniqueness & Impact Form
+        const form11Payload = {};
+        // submitUniquenessImpactForm11(form11Payload);
       }
+      setSubmittedData(stepValues);
     }
     setSubmitting(false);
   };
@@ -84,12 +326,13 @@ const QAFATC = () => {
     return Object.values(sectionData).filter((v) => v !== "" && v != null)
       .length;
   };
+
   return (
     <Formik
       initialValues={{
         ...valuesA,
       }}
-      validationSchema={stepSchemas[CollegAtCurrentStep]}
+      validationSchema={stepSchemas[CollegATCCurrentStep]}
       onSubmit={handleNext}
       enableReinitialize
     >
@@ -132,8 +375,8 @@ const QAFATC = () => {
                     }}
                   >
                     <Accordion
-                      expanded={CollegAtCurrentStep === globalIndex}
-                      onChange={() => dispatch(setCollegeAfStep(globalIndex))}
+                      expanded={CollegATCCurrentStep === globalIndex}
+                      onChange={() => dispatch(setCollegeATCStep(globalIndex))}
                       TransitionProps={{ unmountOnExit: true }}
                     >
                       <AccordionSummary
@@ -169,7 +412,7 @@ const QAFATC = () => {
                             <Button
                               variant="outlined"
                               onClick={() =>
-                                dispatch(setCollegeAfStep(globalIndex - 1))
+                                dispatch(setCollegeATCStep(globalIndex - 1))
                               }
                               sx={{ mr: 1 }}
                             >
