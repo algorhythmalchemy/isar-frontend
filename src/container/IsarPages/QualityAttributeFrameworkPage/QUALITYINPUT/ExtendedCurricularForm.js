@@ -123,12 +123,14 @@ function ExtendedCurricularForm() {
 
       setFieldValue(
         "form6Field12",
-        res?.villageAdopted?.supportingDocuments === null
+        res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
           ? []
-          : res?.villageAdopted?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+          : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
       );
     } catch (error) {
       console.log(error);
