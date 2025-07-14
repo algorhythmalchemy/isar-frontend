@@ -8,7 +8,7 @@ import {
 import { getAuthToken } from "@/utils/authTokenManager";
 import { axiosInstance } from "@/lib/axiosApiServices";
 
-// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar/";
+// const BASE_URL_ISAR = "http://10.244.3.138:8011/api/auth/isar/";
 // const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar/";
 // const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar/";
 

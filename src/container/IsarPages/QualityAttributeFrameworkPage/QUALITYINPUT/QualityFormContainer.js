@@ -1903,7 +1903,7 @@ export default function QualityFormContainer() {
                       facilitiesDescription: "",
                     },
                     booleanValue: {
-                      isAvailable: Yup.boolean(item?.number),
+                      isAvailable: Boolean(item?.number),
                       details: item?.details,
                     },
                     supportingDocuments: [item?.supportingDocuments],

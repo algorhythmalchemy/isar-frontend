@@ -123,7 +123,7 @@ function ExtendedCurricularForm() {
 
       setFieldValue(
         "form6Field12",
-        res?.communityAndHealth?.supportingDocuments === null
+        res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
           ? []
           : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
               (item) => ({
@@ -582,6 +582,7 @@ function ExtendedCurricularForm() {
                     "Electoral literacy",
                     "Any other, please specify",
                   ]}
+                  QuestionId="6.6.1"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -598,6 +599,7 @@ function ExtendedCurricularForm() {
                     "Promoting village sports",
                     "Educating rural students",
                   ]}
+                  QuestionId="6.6.2"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -609,6 +611,7 @@ function ExtendedCurricularForm() {
                   name="form6Field12"
                   value={form6Field12.value}
                   options={["Adoption of villages (such as UBA"]}
+                  QuestionId="6.6.3"
                 />
               </Grid>
             </Grid>
