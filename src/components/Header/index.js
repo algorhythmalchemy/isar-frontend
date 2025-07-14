@@ -245,7 +245,8 @@ const Header = () => {
               color="inherit"
               aria-label="open drawer"
               edge="end"
-              onClick={toggleDrawer(true)}
+              // onClick={toggleDrawer(true)}
+              onClick={() => setDrawerOpen(!drawerOpen)}
             >
               <MenuIcon />
             </IconButton>
