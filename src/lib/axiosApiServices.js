@@ -697,6 +697,28 @@ export const getDashboardStatistics = async (role, userId) => {
 
 // ***************** END ADMIN DASHBOARD ***************** //
 
+export const getAllInstitutes = async () => {
+  try {
+    const token = getAuthToken();
+    const path = "user/institute";
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+
+    console.log();
+    // Make sure the API returns the required fields
+    return (
+      res?.data?.data?.map((user) => ({
+        email: user.email,
+        firstName: user.firstName,
+        mobileno: user.mobile,
+        aisheId: user.aisheId,
+      })) ?? []
+    );
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
+};
+
 export const submitCollegeStep1 = async (id, payload) => {
   const token = getAuthToken();
   const path = `common/update-step-1?instituteId=${id}`;

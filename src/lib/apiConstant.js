@@ -28,7 +28,7 @@ export const AUTH_URL = BASE_URL + "/api/im/";
 export const BASE_URL_MASTER = BASE_URL + "/public/masters/";
 export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";
 // export const BASE_URL_UM = BASE_URL + "/api/um/";
-export const BASE_URL_UM = "http://10.244.2.76:8081/um/";
+export const BASE_URL_UM = "http://10.244.3.37:8081/um/";
 export const DASHBOARD_BASE_URL = BASE_URL + "/api/dashboard/";
 export const MEDIA_VIEW_URL = BASE_URL;
 

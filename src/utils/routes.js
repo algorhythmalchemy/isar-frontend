@@ -28,6 +28,7 @@ const routes = {
   MANAGEUSER: "/admin/manageuser",
   MANAGEROLE: "/admin/managerole",
   MANAGEORGANIZATION: "/admin/manageorganization",
+  ALLINSTITUTES: "/admin/allinstitutes",
 
   // ISAR - University (need to be used)
   isarUniversityDashboard: "/isar/university/isardashboard",

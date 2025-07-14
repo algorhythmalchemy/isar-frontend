@@ -1,5 +1,5 @@
-import TnCSignUpDialog from '@/container/Auth/TnCSignUpDialog';
-import { keycloakClient } from '@/utils/keycloak';
+import TnCSignUpDialog from "@/container/Auth/TnCSignUpDialog";
+import { keycloakClient } from "@/utils/keycloak";
 import {
   AppBar,
   Box,
@@ -11,27 +11,27 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from '@mui/material';
-import { styled } from '@mui/material/styles';
-import MenuIcon from '@mui/icons-material/Menu';
-import React from 'react';
-import { useRouter } from 'next/router';
-import HeaderActions from './HeaderActions';
-import { useAuth } from '@/context/AuthContext';
-import routes from '@/utils/routes';
+} from "@mui/material";
+import { styled } from "@mui/material/styles";
+import MenuIcon from "@mui/icons-material/Menu";
+import React from "react";
+import { useRouter } from "next/router";
+import HeaderActions from "./HeaderActions";
+import { useAuth } from "@/context/AuthContext";
+import routes from "@/utils/routes";
 
-const nationalEmblemUrl = '/logo/national-emblem.png';
-const image2Url = '/logo/naac.png';
+const nationalEmblemUrl = "/logo/national-emblem.png";
+const image2Url = "/logo/naac.png";
 
 // Styled Nav Button
 const NavButton = styled(Button)(({ theme, active }) => ({
-  textTransform: 'none',
-  borderRadius: '10px',
+  textTransform: "none",
+  borderRadius: "10px",
   padding: theme.spacing(1.25),
-  backgroundColor: active ? theme.palette.action.selected : 'transparent',
+  backgroundColor: active ? theme.palette.action.selected : "transparent",
   color: active ? theme.palette.primary.main : theme.palette.text.secondary,
   fontWeight: active ? 600 : 400,
-  '&:hover': {
+  "&:hover": {
     backgroundColor: theme.palette.action.hover,
   },
 }));
@@ -41,7 +41,7 @@ const Header = () => {
   const router = useRouter();
   const { pathname } = router;
   const { authenticated } = useAuth();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const [openSignUp, setOpenSignUp] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
@@ -54,7 +54,7 @@ const Header = () => {
 
   const renderNavItems = () => (
     <Stack
-      direction={isMobile ? 'column' : 'row'}
+      direction={isMobile ? "column" : "row"}
       spacing={isMobile ? 2 : 6.875}
       alignItems="center"
     >
@@ -74,8 +74,8 @@ const Header = () => {
               variant="body1"
               sx={{
                 fontFamily: isActive
-                  ? 'Noto Sans-SemiBold, Helvetica'
-                  : 'Noto Sans-Regular, Helvetica',
+                  ? "Noto Sans-SemiBold, Helvetica"
+                  : "Noto Sans-Regular, Helvetica",
               }}
             >
               {item.label}
@@ -91,8 +91,8 @@ const Header = () => {
       <AppBar position="static" color="transparent" elevation={3}>
         <Toolbar
           sx={{
-            height: '100%',
-            justifyContent: 'space-between',
+            height: "100%",
+            justifyContent: "space-between",
           }}
         >
           {/* Logos */}
@@ -103,7 +103,12 @@ const Header = () => {
               alt="National emblem"
               sx={{ width: 24, height: 40 }}
             />
-            <Box component="img" src={image2Url} alt="NAAC" sx={{ width: 57, height: 54 }} />
+            <Box
+              component="img"
+              src={image2Url}
+              alt="NAAC"
+              sx={{ width: 57, height: 54 }}
+            />
           </Stack>
 
           {/* Desktop Nav */}
@@ -111,7 +116,11 @@ const Header = () => {
 
           {/* Mobile Menu Icon */}
           {isMobile && (
-            <IconButton edge="end" color="inherit" onClick={() => setDrawerOpen(true)}>
+            <IconButton
+              edge="end"
+              color="inherit"
+              onClick={() => setDrawerOpen(true)}
+            >
               <MenuIcon />
             </IconButton>
           )}
@@ -123,10 +132,10 @@ const Header = () => {
                 <Button
                   variant="contained"
                   sx={{
-                    borderRadius: '10px',
-                    textTransform: 'none',
+                    borderRadius: "10px",
+                    textTransform: "none",
                     boxShadow: theme.shadows[2],
-                    fontFamily: 'Noto Sans-DisplayMedium, Helvetica',
+                    fontFamily: "Noto Sans-DisplayMedium, Helvetica",
                     fontWeight: 500,
                   }}
                   onClick={() => {
@@ -141,10 +150,10 @@ const Header = () => {
                     <Button
                       variant="contained"
                       sx={{
-                        borderRadius: '10px',
-                        textTransform: 'none',
+                        borderRadius: "10px",
+                        textTransform: "none",
                         boxShadow: theme.shadows[2],
-                        fontFamily: 'Noto Sans-DisplayMedium, Helvetica',
+                        fontFamily: "Noto Sans-DisplayMedium, Helvetica",
                         fontWeight: 500,
                       }}
                       onClick={() => {
@@ -179,7 +188,11 @@ const Header = () => {
       </AppBar>
 
       {/* Drawer for Mobile */}
-      <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+      <Drawer
+        anchor="right"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+      >
         <Box sx={{ width: 250, p: 2 }}>
           {renderNavItems()}
           <Stack spacing={2} mt={3}>
@@ -187,10 +200,10 @@ const Header = () => {
               <Button
                 variant="contained"
                 sx={{
-                  borderRadius: '10px',
-                  textTransform: 'none',
+                  borderRadius: "10px",
+                  textTransform: "none",
                   boxShadow: theme.shadows[2],
-                  fontFamily: 'Noto Sans-DisplayMedium, Helvetica',
+                  fontFamily: "Noto Sans-DisplayMedium, Helvetica",
                   fontWeight: 500,
                 }}
                 onClick={() => {
@@ -205,10 +218,10 @@ const Header = () => {
                   <Button
                     variant="contained"
                     sx={{
-                      borderRadius: '10px',
-                      textTransform: 'none',
+                      borderRadius: "10px",
+                      textTransform: "none",
                       boxShadow: theme.shadows[2],
-                      fontFamily: 'Noto Sans-DisplayMedium, Helvetica',
+                      fontFamily: "Noto Sans-DisplayMedium, Helvetica",
                       fontWeight: 500,
                     }}
                     onClick={() => {

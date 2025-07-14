@@ -34,10 +34,13 @@ import {
   School as SchoolIcon,
   CheckCircle as CheckCircleIcon,
 } from "@mui/icons-material";
-
+import { useRouter } from "next/router";
+import routes from "@/utils/routes";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
 const AdminDashboard = ({ role, userId }) => {
+  const router = useRouter();
+  const { pathname } = router;
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,6 +49,7 @@ const AdminDashboard = ({ role, userId }) => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
+  const [showAllUsers, setShowAllUsers] = useState(false);
 
   console.log("AdminDashboard Role", role);
 
@@ -650,7 +654,7 @@ const AdminDashboard = ({ role, userId }) => {
                   flexDirection: "column",
                 }}
               >
-                <Typography
+                {/* <Typography
                   variant="h6"
                   component="h2"
                   sx={{
@@ -660,7 +664,41 @@ const AdminDashboard = ({ role, userId }) => {
                   }}
                 >
                   Institution Distribution
-                </Typography>
+                </Typography> */}
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    mb: isSmallScreen ? 1 : 2,
+                  }}
+                >
+                  <Typography
+                    variant="h6"
+                    component="h2"
+                    sx={{
+                      fontWeight: 600,
+                      fontSize: isSmallScreen ? "1rem" : "1.25rem",
+                    }}
+                  >
+                    Institution Distribution
+                  </Typography>
+                  <Button
+                    size="small"
+                    color="primary"
+                    sx={{
+                      textTransform: "none",
+                      fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                    }}
+                    onClick={() => {
+                      router.push(routes.ALLINSTITUTES);
+                    }}
+                  >
+                    View All Institution
+                  </Button>
+                </Box>
+
                 {renderPieChart()}
                 <Box
                   sx={{
