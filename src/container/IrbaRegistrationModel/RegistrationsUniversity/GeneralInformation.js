@@ -2269,14 +2269,8 @@ export default function GeneralInformation({
                 />
               </RadioGroup>
               {isClassification.type?.isClarificationRequired && (
-                <Typography color="error" variant="body2" mt={1}>
-                  {isClassification.type.clarificationMessage}
-                </Typography>
-              )}
-            </FormControl>
-            <Grid>
-              {touched.minorityStatus && errors.minorityStatus && (
                 <>
+                  {" "}
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
@@ -2293,6 +2287,15 @@ export default function GeneralInformation({
                       }}
                     />
                   </FormControl>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isClassification.type.clarificationMessage}
+                  </Typography>
+                </>
+              )}
+            </FormControl>
+            <Grid>
+              {touched.minorityStatus && errors.minorityStatus && (
+                <>
                   <Typography color="error" variant="caption">
                     {errors.minorityStatus}
                   </Typography>

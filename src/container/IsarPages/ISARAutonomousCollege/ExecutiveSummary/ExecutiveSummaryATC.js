@@ -1,27 +1,32 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
+
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { useAuth } from "@/context/AuthContext";
+
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
 } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
 const ExecutiveSummaryATC = () => {
-  const [submittedData, setSubmittedData] = useState(null);
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -87,7 +92,6 @@ const ExecutiveSummaryATC = () => {
         futureStrategicInititives: values.futureStrategicInititives,
       };
       handleSubmit(payload);
-      setSubmittedData(values);
     },
   });
 
@@ -280,25 +284,6 @@ const ExecutiveSummaryATC = () => {
           </Button>
         </Box>
       </form>
-
-      {/* 🔽 JSON Preview Output */}
-      {submittedData && (
-        <Box mt={4}>
-          <Typography variant="h6">Submitted JSON:</Typography>
-          <pre
-            style={{
-              background: "#1e1e1e",
-              color: "#f1f1f1",
-              padding: "16px",
-              borderRadius: "8px",
-              overflow: "auto",
-              maxHeight: "400px",
-            }}
-          >
-            {JSON.stringify(submittedData, null, 2)}
-          </pre>
-        </Box>
-      )}
     </Box>
   );
 };
