@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
@@ -7,33 +7,152 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useAuth } from "@/context/AuthContext";
+import {
+  getExecutiveSummary,
+  submitExecutiveSummary,
+} from "../ISARAutonomousAPIServices";
+import { countWords } from "@/utils/helper";
+import routes from "@/utils/routes";
 
 const ExecutiveSummaryATC = () => {
   const [submittedData, setSubmittedData] = useState(null);
   const { t } = useTranslation();
+  const router = useRouter();
+  const { notify } = useNotifier();
+  const maxWords = 250;
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
     initialValues: {
-      section1: "",
-      section2: "",
-      section3: "",
-      section4: "",
+      visionMissionHistory: "",
+      achievementResearchDevelopment: "",
+      strengthWeaknessOpportunitiesChallenges: "",
+      futureStrategicInititives: "",
     },
     validationSchema: Yup.object({
-      section1: Yup.string().required("This section is required"),
-      section2: Yup.string().required("This section is required"),
-      section3: Yup.string().required("This section is required"),
-      section4: Yup.string().required("This section is required"),
+      visionMissionHistory: Yup.string()
+        .required("This section is required")
+        .test(
+          "maxWords",
+          `Maximum ${maxWords} words allowed`,
+          function (value) {
+            const wordCount = countWords(value || "");
+            return wordCount <= maxWords;
+          }
+        ),
+      achievementResearchDevelopment: Yup.string()
+        .required("This section is required")
+        .test(
+          "maxWords",
+          `Maximum ${maxWords} words allowed`,
+          function (value) {
+            const wordCount = countWords(value || "");
+            return wordCount <= maxWords;
+          }
+        ),
+      strengthWeaknessOpportunitiesChallenges: Yup.string()
+        .required("This section is required")
+        .test(
+          "maxWords",
+          `Maximum ${maxWords} words allowed`,
+          function (value) {
+            const wordCount = countWords(value || "");
+            return wordCount <= maxWords;
+          }
+        ),
+      futureStrategicInititives: Yup.string()
+        .required("This section is required")
+        .test(
+          "maxWords",
+          `Maximum ${maxWords} words allowed`,
+          function (value) {
+            const wordCount = countWords(value || "");
+            return wordCount <= maxWords;
+          }
+        ),
     }),
     onSubmit: (values) => {
-      console.log("Form Data:", values);
-      alert("Form submitted successfully!");
+      const payload = {
+        visionMissionHistory: values.visionMissionHistory,
+        achievementResearchDevelopment: values.achievementResearchDevelopment,
+        strengthWeaknessOpportunitiesChallenges:
+          values.strengthWeaknessOpportunitiesChallenges,
+        futureStrategicInititives: values.futureStrategicInititives,
+      };
+      handleSubmit(payload);
       setSubmittedData(values);
     },
   });
+
+  const handleSubmit = (payload) => {
+    submitExecutiveSummary(payload, InstId)
+      .then((res) => {
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        if (res) {
+          router.push(routes.isarAutoCollegeExtendedProfile);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        notify({
+          message: err?.message || "Something went wrong",
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+
+  useEffect(() => {
+    fetchExecutiveSummary();
+  }, []);
+
+  const fetchExecutiveSummary = () => {
+    getExecutiveSummary(InstId)
+      .then((res) => {
+        if (res) {
+          formik.setValues({
+            visionMissionHistory: res?.visionMissionHistory,
+            achievementResearchDevelopment: res?.achievementResearchDevelopment,
+            strengthWeaknessOpportunitiesChallenges:
+              res?.strengthWeaknessOpportunitiesChallenges,
+            futureStrategicInititives: res?.futureStrategicInititives,
+          });
+        } else {
+          formik.setValues({
+            visionMissionHistory: "",
+            achievementResearchDevelopment: "",
+            strengthWeaknessOpportunitiesChallenges: "",
+            futureStrategicInititives: "",
+          });
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
+  };
+
+  const handleBack = () => {
+    router.push(routes.isarAutoCollegeProfileOfCollege);
+  };
 
   return (
     <Box p={2}>
@@ -42,56 +161,116 @@ const ExecutiveSummaryATC = () => {
         <Grid container spacing={3} mt={2}>
           {/* Section 1 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title="1. State the Vision, Mission, and history of the institution" />
+            <GlobalSectionHeader
+              title={t(
+                "1. State the Vision, Mission, and History of the institution"
+              )}
+            />
             <GlobalEditor
-              value={formik.values.section1}
-              onChange={(value) => formik.setFieldValue("section1", value)}
-              onBlur={() => formik.setFieldTouched("section1", true)}
-              error={formik.touched.section1 && Boolean(formik.errors.section1)}
-              helperText={formik.touched.section1 && formik.errors.section1}
+              value={formik.values.visionMissionHistory}
+              onChange={(value) =>
+                formik.setFieldValue("visionMissionHistory", value)
+              }
+              onBlur={() =>
+                formik.setFieldTouched("visionMissionHistory", true)
+              }
+              error={
+                formik.touched.visionMissionHistory &&
+                Boolean(formik.errors.visionMissionHistory)
+              }
+              helperText={
+                formik.touched.visionMissionHistory &&
+                formik.errors.visionMissionHistory
+              }
             />
           </Grid>
 
           {/* Section 2 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title="2. Major achievements in academics, research and development, community engagements etc." />
+            <GlobalSectionHeader
+              title={t(
+                "2. Major achievements in academics, research and development, community engagements etc."
+              )}
+            />
             <GlobalEditor
-              value={formik.values.section2}
-              onChange={(value) => formik.setFieldValue("section2", value)}
-              onBlur={() => formik.setFieldTouched("section2", true)}
-              error={formik.touched.section2 && Boolean(formik.errors.section2)}
-              helperText={formik.touched.section2 && formik.errors.section2}
+              value={formik.values.achievementResearchDevelopment}
+              onChange={(value) =>
+                formik.setFieldValue("achievementResearchDevelopment", value)
+              }
+              onBlur={() =>
+                formik.setFieldTouched("achievementResearchDevelopment", true)
+              }
+              error={
+                formik.touched.achievementResearchDevelopment &&
+                Boolean(formik.errors.achievementResearchDevelopment)
+              }
+              helperText={
+                formik.touched.achievementResearchDevelopment &&
+                formik.errors.achievementResearchDevelopment
+              }
             />
           </Grid>
 
           {/* Section 3 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title="3. Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution" />
+            <GlobalSectionHeader
+              title={t(
+                "3. Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution"
+              )}
+            />
             <GlobalEditor
-              value={formik.values.section3}
-              onChange={(value) => formik.setFieldValue("section3", value)}
-              onBlur={() => formik.setFieldTouched("section3", true)}
-              error={formik.touched.section3 && Boolean(formik.errors.section3)}
-              helperText={formik.touched.section3 && formik.errors.section3}
+              value={formik.values.strengthWeaknessOpportunitiesChallenges}
+              onChange={(value) =>
+                formik.setFieldValue(
+                  "strengthWeaknessOpportunitiesChallenges",
+                  value
+                )
+              }
+              onBlur={() =>
+                formik.setFieldTouched(
+                  "strengthWeaknessOpportunitiesChallenges",
+                  true
+                )
+              }
+              error={
+                formik.touched.strengthWeaknessOpportunitiesChallenges &&
+                Boolean(formik.errors.strengthWeaknessOpportunitiesChallenges)
+              }
+              helperText={
+                formik.touched.strengthWeaknessOpportunitiesChallenges &&
+                formik.errors.strengthWeaknessOpportunitiesChallenges
+              }
             />
           </Grid>
 
           {/* Section 4 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title="4. Future strategic initiatives" />
+            <GlobalSectionHeader title={t("4. Future strategic initiatives")} />
             <GlobalEditor
-              value={formik.values.section4}
-              onChange={(value) => formik.setFieldValue("section4", value)}
-              onBlur={() => formik.setFieldTouched("section4", true)}
-              error={formik.touched.section4 && Boolean(formik.errors.section4)}
-              helperText={formik.touched.section4 && formik.errors.section4}
+              value={formik.values.futureStrategicInititives}
+              onChange={(value) =>
+                formik.setFieldValue("futureStrategicInititives", value)
+              }
+              onBlur={() =>
+                formik.setFieldTouched("futureStrategicInititives", true)
+              }
+              error={
+                formik.touched.futureStrategicInititives &&
+                Boolean(formik.errors.futureStrategicInititives)
+              }
+              helperText={
+                formik.touched.futureStrategicInititives &&
+                formik.errors.futureStrategicInititives
+              }
             />
           </Grid>
         </Grid>
 
         {/* Navigation Buttons */}
         <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
-          <Button variant="outlined">{t("Back")}</Button>
+          <Button variant="outlined" onClick={handleBack}>
+            {t("Back")}
+          </Button>
           <Button
             type="submit"
             variant="contained"

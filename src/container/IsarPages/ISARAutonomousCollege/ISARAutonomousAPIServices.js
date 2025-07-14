@@ -8,13 +8,13 @@ import {
 import { getAuthToken } from "@/utils/authTokenManager";
 import { axiosInstance } from "@/lib/axiosApiServices";
 
-// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
-// const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar";
-// const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar";
+// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar/";
+// const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar/";
+// const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar/";
 
 // AUTONOMOUS COLLEGE - Dashboard
 
-// AUTONOMOUS COLLEGE - Profile Of Affiliate College
+// AUTONOMOUS COLLEGE - Profile Of Autonomous College
 
 // AUTONOMOUS COLLEGE - Executive Summary
 export const submitExecutiveSummary = async (payload, id) => {
@@ -247,4 +247,15 @@ export const PreviewFilePdf = async (mediaId) => {
     responseType: "blob", // ← This is key!
   });
   return res?.data ?? null;
+};
+
+export const uploadExcelFile = async (payload) => {
+  const token = getAuthToken();
+  const path = `/media/survey-upload`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
 };
