@@ -1,19 +1,18 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { Formik, Form } from "formik";
-import * as Yup from "yup";
-import {
-  Paper,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Button,
-  Typography,
-  Box,
-} from "@mui/material";
 
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
+
+import { Form, Formik } from "formik";
+import { useDispatch, useSelector } from "react-redux";
 import { lazy, Suspense, useState } from "react";
-import { setCollegeATCStep } from "@/store/isarATCSlice";
+import { useTranslation } from "react-i18next";
+
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -27,7 +26,10 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "../ISARAutonomousAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
+import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 // Section A Forms
 const CurriculamATC = lazy(() => import("./CurriculamATC"));
@@ -58,6 +60,7 @@ const stepSchemas = [
 
 const QAFATC = () => {
   const [submittedData, setSubmittedData] = useState(null);
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { CollegATCCurrentStep, valuesA } = useSelector((s) => s.isaratcform);
 
@@ -328,141 +331,148 @@ const QAFATC = () => {
   };
 
   return (
-    <Formik
-      initialValues={{
-        ...valuesA,
-      }}
-      validationSchema={stepSchemas[CollegATCCurrentStep]}
-      onSubmit={handleNext}
-      enableReinitialize
-    >
-      {({ isSubmitting, submitForm }) => (
-        <Form>
-          {sectionGroups.map((group, gi) => (
-            <Box key={gi} mb={4} mt={2}>
-              {/* Group header */}
-              <Typography
-                variant="h6"
-                sx={{
-                  px: 2,
-                  py: 1,
-                  backgroundColor: "#f5f5f5",
-                  borderRadius: "8px",
-                }}
-              >
-                {group.header}
-              </Typography>
+    <Box>
+      <Typography variant="h6" gutterBottom>
+        {t("Attributes of Quality (AoQ)")}
+      </Typography>
+      <Formik
+        initialValues={{
+          ...valuesA,
+        }}
+        validationSchema={stepSchemas[CollegATCCurrentStep]}
+        onSubmit={handleNext}
+        enableReinitialize
+      >
+        {({ isSubmitting, submitForm }) => (
+          <Form>
+            {sectionGroups.map((group, gi) => (
+              <Box key={gi} mb={4} mt={2}>
+                {/* Group header */}
+                <Typography
+                  variant="h6"
+                  sx={{
+                    px: 2,
+                    py: 1,
+                    backgroundColor: "#f5f5f5",
+                    borderRadius: "8px",
+                  }}
+                >
+                  {group.header}
+                </Typography>
 
-              {/* Sections under this group */}
-              {group.sections.map((item, idx) => {
-                const globalIndex =
-                  sectionGroups
-                    .slice(0, gi)
-                    .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
-                const answered = getAnsweredCount(item.key);
-                const FormComponent = item.Form;
+                {/* Sections under this group */}
+                {group.sections.map((item, idx) => {
+                  const globalIndex =
+                    sectionGroups
+                      .slice(0, gi)
+                      .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
+                  const answered = getAnsweredCount(item.key);
+                  const FormComponent = item.Form;
 
-                return (
-                  <Paper
-                    key={item.key}
-                    elevation={1}
-                    sx={{
-                      borderRadius: "20px",
-                      my: 2,
-                      overflow: "hidden",
-                      width: "95%",
-                      mx: "auto",
-                    }}
-                  >
-                    <Accordion
-                      expanded={CollegATCCurrentStep === globalIndex}
-                      onChange={() => dispatch(setCollegeATCStep(globalIndex))}
-                      TransitionProps={{ unmountOnExit: true }}
+                  return (
+                    <Paper
+                      key={item.key}
+                      elevation={1}
+                      sx={{
+                        borderRadius: "20px",
+                        my: 2,
+                        overflow: "hidden",
+                        width: "95%",
+                        mx: "auto",
+                      }}
                     >
-                      <AccordionSummary
-                        disableGutters
-                        sx={{
-                          backgroundColor: "rgba(22, 47, 106, 0.1)",
-                          color: "#162F6A",
-                        }}
+                      <Accordion
+                        expanded={CollegATCCurrentStep === globalIndex}
+                        onChange={() =>
+                          dispatch(setCollegeATCStep(globalIndex))
+                        }
+                        TransitionProps={{ unmountOnExit: true }}
                       >
-                        <Box
+                        <AccordionSummary
+                          disableGutters
                           sx={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            width: "100%",
+                            backgroundColor: "rgba(22, 47, 106, 0.1)",
+                            color: "#162F6A",
                           }}
                         >
-                          <Typography>{item.title}</Typography>
-                          <Typography>
-                            Answered: {answered} / {item.questions}
-                          </Typography>
-                        </Box>
-                      </AccordionSummary>
-
-                      <AccordionDetails>
-                        <Suspense
-                          fallback={<Typography>Loading form…</Typography>}
-                        >
-                          <FormComponent />
-                        </Suspense>
-
-                        <Box mt={2} display="flex" justifyContent="flex-end">
-                          {globalIndex > 0 && (
-                            <Button
-                              variant="outlined"
-                              onClick={() =>
-                                dispatch(setCollegeATCStep(globalIndex - 1))
-                              }
-                              sx={{ mr: 1 }}
-                            >
-                              Back
-                            </Button>
-                          )}
-                          <Button
-                            variant="contained"
-                            disabled={isSubmitting}
-                            onClick={submitForm}
+                          <Box
+                            sx={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              width: "100%",
+                            }}
                           >
-                            {globalIndex <
-                            sectionGroups.reduce(
-                              (sum, grp) => sum + grp.sections.length,
-                              0
-                            ) -
-                              1
-                              ? "Save & Next"
-                              : "Finish"}
-                          </Button>
-                        </Box>
-                      </AccordionDetails>
-                    </Accordion>
-                  </Paper>
-                );
-              })}
-            </Box>
-          ))}
+                            <Typography>{item.title}</Typography>
+                            <Typography>
+                              Answered: {answered} / {item.questions}
+                            </Typography>
+                          </Box>
+                        </AccordionSummary>
 
-          {/* 🔽 JSON Preview Output */}
-          {submittedData && (
-            <Box mt={4}>
-              <Typography variant="h6">Submitted JSON:</Typography>
-              <pre
-                style={{
-                  background: "#1e1e1e",
-                  color: "#f1f1f1",
-                  padding: "16px",
-                  borderRadius: "8px",
-                  overflow: "auto",
-                  maxHeight: "400px",
-                }}
-              >
-                {JSON.stringify(submittedData, null, 2)}
-              </pre>
-            </Box>
-          )}
-        </Form>
-      )}
-    </Formik>
+                        <AccordionDetails>
+                          <Suspense
+                            fallback={<Typography>Loading form…</Typography>}
+                          >
+                            <FormComponent />
+                          </Suspense>
+
+                          <Box mt={2} display="flex" justifyContent="flex-end">
+                            {globalIndex > 0 && (
+                              <Button
+                                variant="outlined"
+                                onClick={() =>
+                                  dispatch(setCollegeATCStep(globalIndex - 1))
+                                }
+                                sx={{ mr: 1 }}
+                              >
+                                Back
+                              </Button>
+                            )}
+                            <Button
+                              variant="contained"
+                              disabled={isSubmitting}
+                              onClick={submitForm}
+                            >
+                              {globalIndex <
+                              sectionGroups.reduce(
+                                (sum, grp) => sum + grp.sections.length,
+                                0
+                              ) -
+                                1
+                                ? "Save & Next"
+                                : "Finish"}
+                            </Button>
+                          </Box>
+                        </AccordionDetails>
+                      </Accordion>
+                    </Paper>
+                  );
+                })}
+              </Box>
+            ))}
+
+            {/* 🔽 JSON Preview Output */}
+            {submittedData && (
+              <Box mt={4}>
+                <Typography variant="h6">Submitted JSON:</Typography>
+                <pre
+                  style={{
+                    background: "#1e1e1e",
+                    color: "#f1f1f1",
+                    padding: "16px",
+                    borderRadius: "8px",
+                    overflow: "auto",
+                    maxHeight: "400px",
+                  }}
+                >
+                  {JSON.stringify(submittedData, null, 2)}
+                </pre>
+              </Box>
+            )}
+          </Form>
+        )}
+      </Formik>
+    </Box>
   );
 };
 
