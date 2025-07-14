@@ -45,6 +45,7 @@ const AdminDashboard = ({ role }) => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
+  const handleTabChange = (event, newValue) => setActiveTab(newValue);
 
   console.log("AdminDashboard Role", role);
 
@@ -248,8 +249,6 @@ const AdminDashboard = ({ role }) => {
     );
   };
 
-  const handleTabChange = (event, newValue) => setActiveTab(newValue);
-
   if (loading) {
     return (
       <Box
@@ -309,8 +308,9 @@ const AdminDashboard = ({ role }) => {
   return (
     <Box
       sx={{
-        p: isSmallScreen ? 2 : 4,
+        p: isSmallScreen ? 2 : 3,
         width: "100%",
+        backgroundColor: "#F9FAFB",
         overflowX: "hidden",
         height: "100vh",
         display: "flex",
@@ -335,6 +335,8 @@ const AdminDashboard = ({ role }) => {
           spacing={isSmallScreen ? 2 : 3}
           sx={{
             mb: isSmallScreen ? 2 : 3,
+            justifyContent: "center",
+            alignItems: "center",
             width: "100%",
           }}
         >
@@ -347,7 +349,7 @@ const AdminDashboard = ({ role }) => {
               sx={{
                 display: "flex",
                 flexDirection: "column",
-                minWidth: isSmallScreen ? "100%" : "48%",
+                minWidth: isSmallScreen ? "100%" : "40%",
               }}
             >
               <Card
@@ -522,104 +524,14 @@ const AdminDashboard = ({ role }) => {
           container
           spacing={isSmallScreen ? 2 : 3}
           sx={{
-            flex: 1,
+            mb: isSmallScreen ? 1 : 3,
+            justifyContent: "center",
+            alignItems: "stretch", // Make cards equal height
             width: "100%",
           }}
         >
-          <Card
-            sx={{
-              height: "100%",
-              minHeight: "190px",
-              boxShadow: theme.shadows[1],
-              borderRadius: "12px",
-              transition: "box-shadow 0.3s ease",
-              "&:hover": { boxShadow: theme.shadows[3] },
-            }}
-          >
-            <CardContent
-              sx={{
-                p: isSmallScreen ? 2 : 3,
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  mb: isSmallScreen ? 1 : 2,
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  component="h2"
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: isSmallScreen ? "1rem" : "1.25rem",
-                  }}
-                >
-                  Registration Overview
-                </Typography>
-              </Box>
-
-              <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 1 }}>
-                <Tabs
-                  value={activeTab}
-                  onChange={handleTabChange}
-                  aria-label="registration tabs"
-                  variant={isSmallScreen ? "scrollable" : "standard"}
-                  scrollButtons="auto"
-                  allowScrollButtonsMobile
-                  sx={{
-                    minHeight: "36px",
-                    "& .MuiTab-root": {
-                      minWidth: "unset",
-                      px: isSmallScreen ? 1 : 1.5,
-                      fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
-                      textTransform: "capitalize",
-                      fontWeight: 500,
-                      minHeight: "36px",
-                    },
-                    "& .Mui-selected": {
-                      color: theme.palette.primary.main,
-                      fontWeight: 600,
-                    },
-                  }}
-                >
-                  <Tab label="All" value="all" />
-                  <Tab label="Today" value="today" />
-                  <Tab label="Last Week" value="lastWeek" />
-                  <Tab label="Last Month" value="lastMonth" />
-                </Tabs>
-              </Box>
-
-              <Box
-                sx={{
-                  flex: 1,
-                  mt: 1,
-                  minHeight: isSmallScreen ? "180px" : "220px",
-                }}
-              >
-                {renderBarChart(dashboardData.registrationData[activeTab])}
-              </Box>
-            </CardContent>
-          </Card>
           {/* Registration Overview */}
-          <Grid
-            item
-            xs={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: "30%",
-              "@media (max-width: 600px)": {
-                minWidth: "100%",
-                width: "100%",
-              },
-            }}
-          >
+          <Grid item xs={12} sm={12} md={3} lg={3} xl={3}>
             <Card
               sx={{
                 height: "100%",
@@ -703,19 +615,7 @@ const AdminDashboard = ({ role }) => {
           </Grid>
 
           {/* Institution Distribution */}
-          <Grid
-            item
-            xs={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: "30%",
-              "@media (max-width: 600px)": {
-                minWidth: "100%",
-                width: "100%",
-              },
-            }}
-          >
+          <Grid item xs={12} sm={12} md={3} lg={3} xl={3}>
             <Card
               sx={{
                 height: "100%",
@@ -746,48 +646,12 @@ const AdminDashboard = ({ role }) => {
                   Institution Distribution
                 </Typography>
                 {renderPieChart()}
-                <Box
-                  sx={{
-                    mt: 1,
-                    display: "flex",
-                    justifyContent: "center",
-                    flexWrap: "wrap",
-                    gap: 1,
-                  }}
-                >
-                  {["College", "University"].map((label, index) => (
-                    <Chip
-                      key={label}
-                      label={label}
-                      size="small"
-                      sx={{
-                        backgroundColor: COLORS[index % COLORS.length],
-                        color: theme.palette.getContrastText(
-                          COLORS[index % COLORS.length]
-                        ),
-                        fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
-                      }}
-                    />
-                  ))}
-                </Box>
               </CardContent>
             </Card>
           </Grid>
 
-          {/* Most Recent Activities (10 activities) */}
-          <Grid
-            item
-            xs={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: "30%",
-              "@media (max-width: 600px)": {
-                minWidth: "100%",
-                width: "100%",
-              },
-            }}
-          >
+          {/* Most Recent Activities */}
+          <Grid item xs={12} sm={12} md={3} lg={3} xl={3}>
             <Card
               sx={{
                 height: "100%",
