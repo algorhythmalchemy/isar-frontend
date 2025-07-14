@@ -619,7 +619,7 @@ export const updateUser = async (payload) => {
 export const getDashboardStatistics = async (role, userId) => {
   try {
     const token = getAuthToken();
-    const path = `/dashboard/statistic`;
+    const path = `/statistic`;
     console.log("DASHBOARD ROLEWISE >> " + role);
 
     const graphqlQuery = `query {
