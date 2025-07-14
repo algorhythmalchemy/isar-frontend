@@ -1,7 +1,63 @@
 import React from "react";
+import {
+  Box,
+  Typography,
+  Checkbox,
+  IconButton,
+  Paper,
+  Grid,
+} from "@mui/material";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+
+const profileSections = [
+  { title: "Basic Eligibility", answered: 1, total: 1 },
+  { title: "General Details", answered: 2, total: 2 },
+  { title: "Academic Details", answered: 8, total: 8 },
+  { title: "Declaration & Payment", answered: 8, total: 8 },
+];
 
 const ProfileOfAC = () => {
-  return <div>Profile Of Affiliate College</div>;
+  return (
+    <Box p={2}>
+      {/* Section Header */}
+      <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
+        Profile of College
+      </Typography>
+
+      {/* Section List */}
+      {profileSections.map((section, index) => (
+        <Paper
+          key={index}
+          elevation={1}
+          sx={{
+            mb: 2,
+            p: 1.5,
+            backgroundColor: "#e3e9f4",
+            borderRadius: "8px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Box display="flex" alignItems="center">
+            <Checkbox checked />
+            <Typography variant="body1" fontWeight="bold" color="primary">
+              {index + 1}. {section.title}
+            </Typography>
+          </Box>
+
+          <Grid container alignItems="center" justifyContent="flex-end">
+            <Typography variant="body2" color="text.secondary" mr={1}>
+              No.of question Answered: {section.answered}/{section.total}
+            </Typography>
+            <IconButton>
+              <VisibilityIcon />
+            </IconButton>
+          </Grid>
+        </Paper>
+      ))}
+    </Box>
+  );
 };
 
 export default ProfileOfAC;
