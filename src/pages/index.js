@@ -11,6 +11,8 @@ import HEIDashboard from "@/container/Dashboard/DashboardHEI";
 export default function Home() {
   const { roles, userInfo } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
+  const userId = userInfo?.subId?.toLowerCase();
+  console.log(userId);
 
   return (
     <>
@@ -18,10 +20,11 @@ export default function Home() {
       {/* <DashboardView /> */}
 
       {userRole === "hei" && <DashboardView />}
-      {/* {userRole === "hei" && <HEIDashboard role="hei" />} */}
-      {userRole === "admin" && <AdminDashboard role="admin" />}
+      {/* {userRole === "hei" && <HEIDashboard role="hei" userId={userId} />} */}
+      {userRole === "admin" && <AdminDashboard role="admin" userId={userId} />}
+
       {userRole === "coordinator" && (
-        <CoordinatorDashboard role="coordinator" />
+        <CoordinatorDashboard role="coordinator" userId={userId} />
       )}
 
       {/* Optional fallback for unknown roles */}
