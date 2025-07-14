@@ -37,7 +37,17 @@ function MultiSelectCheckboxField({
   otherDetailsName,
 }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
-  const selected = (getIn(values, name) || []).filter((item) => item != null);
+
+  const raw = getIn(values, name) || [];
+
+  const selected = raw
+    // 1) drop null/undefined items and those missing optionId
+    .filter((item) => item != null && item.optionId != null)
+    // 2) only keep the *first* occurrence of each optionId
+    .filter(
+      (item, idx, arr) =>
+        idx === arr.findIndex((other) => other.optionId == item.optionId)
+    );
 
   // array-level validation state
   const arrayTouched = getIn(touched, name) || [];

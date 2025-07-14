@@ -126,7 +126,7 @@ export default function FacultyForm() {
         console.error("No data received from the API");
       }
     } catch (err) {
-      console.error("Failed to fetch faculty data:", err);
+      console.error("Failed to fetch faculty data");
     }
   };
 
