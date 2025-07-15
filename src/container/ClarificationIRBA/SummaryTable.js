@@ -10,9 +10,9 @@ import {
   Button,
   TableContainer,
   Typography,
+  CircularProgress,
 } from "@mui/material";
 import { useSelector } from "react-redux";
-import { summaryData } from "../Dashboard/data";
 import { getSummaryData } from "@/lib/axiosApiServices";
 
 // const dummyData = [
@@ -37,13 +37,18 @@ import { getSummaryData } from "@/lib/axiosApiServices";
 // ];
 
 const SummaryTable = ({ onViewDetails = () => {} }) => {
-  const [summaryData, setSummaryData] = useState([]);
+  const [summaryData, setSummaryData] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  // console.log("summary data", summaryData);
 
   const { clarificationId } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
   useEffect(() => {
+    if (!clarificationId) {
+      return;
+    }
     setLoading(true);
     getSummaryData(clarificationId)
       .then((res) => {
@@ -53,38 +58,44 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
       })
       .catch((err) => {
         console.error("Error fetching summary data: ", err);
+        setSummaryData({});
       })
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [clarificationId]);
 
   const tableData = useMemo(() => {
+    // Guard clause: If summaryData is not yet loaded or is null, return an empty array
+    if (!summaryData) {
+      return [];
+    }
+
     const processedData = [];
     const sections = Object.keys(summaryData);
 
     sections.forEach((sectionKey) => {
       const fields = summaryData[sectionKey];
-      fields.forEach((field, index) => {
-        if (
-          field.clarificationMessage &&
-          field.clarificationMessage.trim() !== ""
-        ) {
-          processedData.push({
-            id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
-            field: field.fieldName,
-            clarificationMessage: field.clarificationMessage,
-            heiResponse: field.clarificationResponse || "Awaiting Response",
-
-            sectionKey: sectionKey,
-            fieldId: field.fieldId,
-          });
-        }
-      });
+      if (Array.isArray(fields)) {
+        fields.forEach((field, index) => {
+          if (
+            field.clarificationMessage &&
+            field.clarificationMessage.trim() !== ""
+          ) {
+            processedData.push({
+              id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
+              field: field.fieldName,
+              clarificationMessage: field.clarificationMessage,
+              heiResponse: field.clarificationResponse || "Awaiting Response",
+              sectionKey: sectionKey,
+              fieldId: field.fieldId,
+            });
+          }
+        });
+      }
     });
     return processedData;
-  }, []);
-
+  }, [summaryData]);
   return (
     <Grid container spacing={2} justifyContent={"center"}>
       <Grid size={12}>

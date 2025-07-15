@@ -225,7 +225,6 @@ export default function BasicEligibilityCollege({
       formik.setFieldValue("bostugrad", "yes");
     }
 
-    console.log(previewData, "previewData");
     if (previewData) {
       if (previewData?.basicEligibility)
         setBasicEligibility(formik, previewData.basicEligibility);
@@ -259,7 +258,6 @@ export default function BasicEligibilityCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -545,7 +543,6 @@ export default function BasicEligibilityCollege({
                   label="Academic Year1"
                   value={values?.startYear1}
                   onChange={(val) => {
-                    console.log("values of the date", val);
                     setFieldValue("startYear1", val);
                   }}
                   minYear={minStartYear1}
@@ -595,7 +592,6 @@ export default function BasicEligibilityCollege({
                   label="Academic Year2"
                   value={values?.startYear2}
                   onChange={(val) => {
-                    console.log("values of the date", val);
                     setFieldValue("startYear2", val);
                   }}
                   minYear={minStartYear2}
