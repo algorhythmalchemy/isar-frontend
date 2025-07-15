@@ -30,6 +30,7 @@ import { setBasicEligibility } from "../formikHelpers";
 import { useSnackbarContext } from "@/context/SnackBarContext";
 import {
   submitCollegeStep1,
+  submitStep1Status,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -118,33 +119,58 @@ export default function BasicEligibilityCollege({
     }
   };
 
-  const saveMeassageResponse = () => {
+  const UpdateMeassageResponse = async () => {
     const payload = {
       establishmentInfo: {
         establishmentDocument: {
-          isClarificationRequired: true,
-          clarificationMessage: "Please upload this document",
           clarificationResponse: formik.values.doeotuClarificationResponse,
         },
         establishmentDate: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.doeotuDateClarificationResponse,
         },
       },
       graduationRecord: {
         latestGraduationYear: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.startYear1ClarificationResponse,
         },
         secondLatestGraduationYear: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.startYear2ClarificationResponse,
         },
       },
     };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep1Status(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const {
@@ -398,6 +424,13 @@ export default function BasicEligibilityCollege({
               sx={textField}
               fullWidth
             />
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDate?.clarificationMessage}
+            </Typography>
             {fieldEstablishmentInfoDate?.isClarificationRequired && (
               <FormControl fullWidth>
                 <TextField
@@ -416,13 +449,6 @@ export default function BasicEligibilityCollege({
                 />
               </FormControl>
             )}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fieldEstablishmentInfoDate?.clarificationMessage}
-            </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 8 }}>
             <Box
@@ -467,32 +493,32 @@ export default function BasicEligibilityCollege({
                 mediaId={values.doeotuFileId || ""}
                 formik={formik}
               />
-              {fieldEstablishmentInfoDocument?.isClarificationRequired && (
-                <FormControl>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="clarification message"
-                    name="doeotuClarificationResponse"
-                    multiline
-                    rows={2} // You can adjust this number based on the desired height
-                    value={formik.values.doeotuClarificationResponse}
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        "doeotuClarificationResponse",
-                        e.target.value
-                      );
-                    }}
-                  />
-                </FormControl>
-              )}
-              <Typography
-                sx={{
-                  color: "red",
-                }}
-              >
-                {fieldEstablishmentInfoDocument?.clarificationMessage}
-              </Typography>
             </Box>
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDocument?.clarificationMessage}
+            </Typography>
+            {fieldEstablishmentInfoDocument?.isClarificationRequired && (
+              <FormControl>
+                <TextField
+                  sx={textAreaStyle}
+                  label="clarification message"
+                  name="doeotuClarificationResponse"
+                  multiline
+                  rows={2} // You can adjust this number based on the desired height
+                  value={formik.values.doeotuClarificationResponse}
+                  onChange={(e) => {
+                    formik.setFieldValue(
+                      "doeotuClarificationResponse",
+                      e.target.value
+                    );
+                  }}
+                />
+              </FormControl>
+            )}
           </Grid>
 
           <Grid size={12}>
@@ -552,6 +578,13 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 />
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear1?.clarificationMessage}
+                </Typography>
                 {fieldEstablishmentInfoYear1?.isClarificationRequired && (
                   <FormControl component="fieldset" fullWidth>
                     <TextField
@@ -570,13 +603,6 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 )}
-                <Typography
-                  sx={{
-                    color: "red",
-                  }}
-                >
-                  {fieldEstablishmentInfoYear1?.clarificationMessage}
-                </Typography>
               </Grid>
 
               <Grid>
@@ -665,6 +691,7 @@ export default function BasicEligibilityCollege({
                   };
                   // console.log(basicEligibility);
                   saveBasicEligibilityData(basicEligibility, userRegId);
+                  UpdateMeassageResponse();
                 }}
               >
                 Update
