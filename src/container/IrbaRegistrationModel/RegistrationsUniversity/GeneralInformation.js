@@ -365,7 +365,11 @@ export default function GeneralInformation({
       if (clarificationId === undefined) {
         throw new Error("clarification ID is required");
       }
-      const data = await submitStep2UniversityStatus(clarificationId, payload);
+      const data = await submitStep2UniversityStatus(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
 
       notify({
         message: `Successfully Updated`,

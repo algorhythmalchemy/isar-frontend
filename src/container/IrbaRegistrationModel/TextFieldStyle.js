@@ -62,6 +62,7 @@ export const buttonStyle = {
 
 export const textAreaStyle = {
   mt: 2,
+  mb: 2,
   "& .MuiOutlinedInput-root": {
     borderRadius: "10px",
     boxShadow: "0px 4px 12px rgba(0,0,0,0.2)",
