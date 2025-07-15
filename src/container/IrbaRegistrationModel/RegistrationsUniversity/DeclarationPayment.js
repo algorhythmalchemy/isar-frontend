@@ -14,6 +14,7 @@ import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   submitCollegeStep4,
+  submitStep4Status,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -60,6 +61,47 @@ export default function DeclarationPayment({
       console.log(values);
     },
   });
+
+  const UpdateMeassageResponse = async () => {
+    const payload = {
+      affidavitDocument: {
+        clarificationResponse:
+          formik.values.affidavitUgcOthrClarificationResponse,
+      },
+      gstNumber: {
+        clarificationResponse: formik.values.gstNumberClarificationResponse,
+      },
+    };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep4Status(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const {
     values,
@@ -217,9 +259,7 @@ export default function DeclarationPayment({
               justifyContent={"flex-start"}
             >
               <MuiFileUploadComponent
-                disabled={
-                  clarificationId || !fileUplodItems?.isClarificationRequired
-                }
+                disabled={!fileUplodItems?.isClarificationRequired}
                 name={"affidavitUgcOthr"}
                 value={values?.affidavitUgcOthr}
                 onClear={() => {
@@ -250,6 +290,14 @@ export default function DeclarationPayment({
                 formik={formik}
               />
             </Box>
+
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fileUplodItems?.clarificationMessage}
+            </Typography>
             {fileUplodItems?.isClarificationRequired && (
               <FormControl component="fieldset" fullWidth>
                 <TextField
@@ -268,13 +316,6 @@ export default function DeclarationPayment({
                 />
               </FormControl>
             )}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fileUplodItems?.clarificationMessage}
-            </Typography>
           </Grid>
 
           <Grid size={12}>
@@ -295,6 +336,13 @@ export default function DeclarationPayment({
               size="medium"
               sx={textField}
             />
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {gstNumber?.clarificationMessage}
+            </Typography>
             {gstNumber?.isClarificationRequired && (
               <FormControl component="fieldset" fullWidth>
                 <TextField
@@ -313,13 +361,6 @@ export default function DeclarationPayment({
                 />
               </FormControl>
             )}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {gstNumber?.clarificationMessage}
-            </Typography>
           </Grid>
 
           <Grid
@@ -330,7 +371,7 @@ export default function DeclarationPayment({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
+                disabled={clarificationId === undefined ? true : false}
                 variant="contained"
                 color="warning"
                 onClick={() => {
@@ -342,6 +383,7 @@ export default function DeclarationPayment({
                     gstNumber: formik.values.gstNumber || "",
                   };
                   saveDeclationPaymentData(declarationAndPayment);
+                  UpdateMeassageResponse();
                 }}
               >
                 Update

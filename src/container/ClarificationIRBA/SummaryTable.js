@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Grid from "@mui/system/Grid";
 import {
   Table,
@@ -12,32 +12,79 @@ import {
   Typography,
 } from "@mui/material";
 import { useSelector } from "react-redux";
+import { summaryData } from "../Dashboard/data";
+import { getSummaryData } from "@/lib/axiosApiServices";
 
-const dummyData = [
-  {
-    id: 1,
-    field: "College Name",
-    clarificationMessage: "Please provide the updated name",
-    heiResponse: "Name updated to 'ABC College of Engineering'",
-  },
-  {
-    id: 2,
-    field: "Establishment Year",
-    clarificationMessage: "Mismatch in documents",
-    heiResponse: "Corrected year to 1998",
-  },
-  {
-    id: 3,
-    field: "Affiliation Status",
-    clarificationMessage: "Status not clear",
-    heiResponse: "Affiliated to XYZ University",
-  },
-];
+// const dummyData = [
+//   {
+//     id: 1,
+//     field: "College Name",
+//     clarificationMessage: "Please provide the updated name",
+//     heiResponse: "Name updated to 'ABC College of Engineering'",
+//   },
+//   {
+//     id: 2,
+//     field: "Establishment Year",
+//     clarificationMessage: "Mismatch in documents",
+//     heiResponse: "Corrected year to 1998",
+//   },
+//   {
+//     id: 3,
+//     field: "Affiliation Status",
+//     clarificationMessage: "Status not clear",
+//     heiResponse: "Affiliated to XYZ University",
+//   },
+// ];
 
 const SummaryTable = ({ onViewDetails = () => {} }) => {
-  const { number: clarificationVer } = useSelector(
+  const [summaryData, setSummaryData] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const { clarificationId } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+  useEffect(() => {
+    setLoading(true);
+    getSummaryData(clarificationId)
+      .then((res) => {
+        if (res) {
+          setSummaryData(res);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching summary data: ", err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  const tableData = useMemo(() => {
+    const processedData = [];
+    const sections = Object.keys(summaryData);
+
+    sections.forEach((sectionKey) => {
+      const fields = summaryData[sectionKey];
+      fields.forEach((field, index) => {
+        if (
+          field.clarificationMessage &&
+          field.clarificationMessage.trim() !== ""
+        ) {
+          processedData.push({
+            id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
+            field: field.fieldName,
+            clarificationMessage: field.clarificationMessage,
+            heiResponse: field.clarificationResponse || "Awaiting Response",
+
+            sectionKey: sectionKey,
+            fieldId: field.fieldId,
+          });
+        }
+      });
+    });
+    return processedData;
+  }, []);
+
   return (
     <Grid container spacing={2} justifyContent={"center"}>
       <Grid size={12}>
@@ -66,7 +113,7 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {dummyData.map((row, index) => (
+              {tableData?.map((row, index) => (
                 <TableRow key={row.id}>
                   <TableCell>{index + 1}</TableCell>
                   <TableCell>{row.field}</TableCell>
@@ -74,7 +121,7 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
                   <TableCell>{row.heiResponse}</TableCell>
                   <TableCell>
                     <Button
-                      onClick={onViewDetails}
+                      onClick={() => onViewDetails(row)}
                       variant="outlined"
                       size="small"
                     >

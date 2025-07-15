@@ -408,6 +408,14 @@ export const getAssignedInstitutes = async (username) => {
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
 };
+
+export const getSummaryData = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/common/get-all-steps-summary?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
 /* Co-ordinator Clarification Ends */
 
 // ==================== ROLE GROUP APIs ==================== //
@@ -793,5 +801,45 @@ export const updateUniversityStep3 = async (id, payload) => {
   const token = getAuthToken();
   const path = `university/update-step-3?instituteId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const submitStep1Status = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/common/response/update-step-1?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const submitStep2UniversityStatus = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/university/response/update-step-2?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const submitStep3UniversityStatus = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/university/response/update-step-3?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const submitStep4Status = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/common/response/update-step-4?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
   return res?.data ?? null;
 };

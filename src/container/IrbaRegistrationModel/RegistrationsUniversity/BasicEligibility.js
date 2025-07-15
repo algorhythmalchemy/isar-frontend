@@ -30,6 +30,7 @@ import { setBasicEligibility } from "../formikHelpers";
 import { useSnackbarContext } from "@/context/SnackBarContext";
 import {
   submitCollegeStep1,
+  submitStep1Status,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -87,6 +88,56 @@ export default function BasicEligibilityCollege({
     validationSchema: fallbackSchema,
     onSubmit: (values) => {},
   });
+
+  const UpdateMeassageResponse = async () => {
+    const payload = {
+      establishmentInfo: {
+        establishmentDocument: {
+          clarificationResponse: formik.values.doeotuClarificationResponse,
+        },
+        establishmentDate: {
+          clarificationResponse: formik.values.doeotuDateClarificationResponse,
+        },
+      },
+      graduationRecord: {
+        latestGraduationYear: {
+          clarificationResponse: formik.values.startYear1ClarificationResponse,
+        },
+        secondLatestGraduationYear: {
+          clarificationResponse: formik.values.startYear2ClarificationResponse,
+        },
+      },
+    };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep1Status(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const saveBasicEligibilityData = async (payload, userRegId) => {
     try {
@@ -147,8 +198,6 @@ export default function BasicEligibilityCollege({
         requireToUpadte?.graduationRecord?.secondLatestGraduationYear
       );
     }
-
-    console.log(requireToUpadte, "update data");
   }, [requireToUpadte]);
 
   const requireSpan = () => {
@@ -231,7 +280,6 @@ export default function BasicEligibilityCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -349,10 +397,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
             <DatePicker
-              disabled={
-                clarificationId ||
-                !fieldEstablishmentInfoDate?.isClarificationRequired
-              }
+              disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
               views={["year", "month"]} // 👈 Allows only Month-Year selection
               label="Select date (MM-YYYY)"
               name="doeotuDate"
@@ -378,6 +423,14 @@ export default function BasicEligibilityCollege({
                 },
               }}
             />
+
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDate?.clarificationMessage}
+            </Typography>
 
             {fieldEstablishmentInfoDate?.isClarificationRequired && (
               <FormControl fullWidth>
@@ -425,13 +478,6 @@ export default function BasicEligibilityCollege({
               sx={textField}
               fullWidth
             />*/}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fieldEstablishmentInfoDate?.clarificationMessage}
-            </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 8 }}>
             <Box
@@ -441,7 +487,6 @@ export default function BasicEligibilityCollege({
             >
               <MuiFileUploadComponent
                 disabled={
-                  clarificationId ||
                   !fieldEstablishmentInfoDocument?.isClarificationRequired
                 }
                 name={"doeotu"}
@@ -485,6 +530,14 @@ export default function BasicEligibilityCollege({
               />
             </Box>
 
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDocument?.clarificationMessage}
+            </Typography>
+
             {fieldEstablishmentInfoDocument?.isClarificationRequired && (
               <FormControl>
                 <TextField
@@ -503,14 +556,6 @@ export default function BasicEligibilityCollege({
                 />
               </FormControl>
             )}
-
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fieldEstablishmentInfoDocument?.clarificationMessage}
-            </Typography>
           </Grid>
 
           <Grid size={12}>
@@ -554,7 +599,6 @@ export default function BasicEligibilityCollege({
                 </Box>
                 <YearDropdown
                   disabled={
-                    clarificationId ||
                     !fieldEstablishmentInfoYear1?.isClarificationRequired
                   }
                   name="startYear1"
@@ -571,6 +615,13 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 />
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear1?.clarificationMessage}
+                </Typography>
                 {fieldEstablishmentInfoYear1?.isClarificationRequired && (
                   <FormControl component="fieldset" fullWidth>
                     <TextField
@@ -589,14 +640,6 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 )}
-
-                <Typography
-                  sx={{
-                    color: "red",
-                  }}
-                >
-                  {fieldEstablishmentInfoYear1?.clarificationMessage}
-                </Typography>
               </Grid>
 
               <Grid>
@@ -605,7 +648,6 @@ export default function BasicEligibilityCollege({
                 </Box>
                 <YearDropdown
                   disabled={
-                    clarificationId ||
                     !fieldEstablishmentInfoYear2?.isClarificationRequired
                   }
                   name="startYear2"
@@ -622,6 +664,14 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 />
+
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear2?.clarificationMessage}
+                </Typography>
 
                 {fieldEstablishmentInfoYear2?.isClarificationRequired && (
                   <FormControl component="fieldset" fullWidth>
@@ -641,14 +691,6 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 )}
-
-                <Typography
-                  sx={{
-                    color: "red",
-                  }}
-                >
-                  {fieldEstablishmentInfoYear2?.clarificationMessage}
-                </Typography>
               </Grid>
             </>
           )}
@@ -661,7 +703,7 @@ export default function BasicEligibilityCollege({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
+                disabled={clarificationId === undefined ? true : false}
                 variant="contained"
                 color="warning"
                 onClick={() => {
@@ -687,6 +729,7 @@ export default function BasicEligibilityCollege({
                     },
                   };
                   // console.log(basicEligibility);
+                  UpdateMeassageResponse();
                   saveBasicEligibilityData(basicEligibility, userRegId);
                 }}
               >

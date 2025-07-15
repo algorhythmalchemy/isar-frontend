@@ -37,6 +37,7 @@ import {
   getStateMinistry,
   getUniversityByStateId,
   submitCollegeStep3,
+  submitStep3UniversityStatus,
   UpdateNewFile,
   updateUniversityStep3,
   UploadFile,
@@ -56,8 +57,6 @@ export default function AcademicInformation({
   clarificationId,
   requireToUpadte,
 }) {
-  console.log(previewData?.academicInformation, requireToUpadte, "previewData");
-
   const [isJurisdictionType, setIsJurisdictionType] = useState({});
   const [isSraCompliance, setIsSraCompliance] = useState([]);
   const [nameOfTheMinistry, setNameOfTheMinistry] = useState({});
@@ -112,8 +111,6 @@ export default function AcademicInformation({
     }
   }, [requireToUpadte]);
 
-  console.log(requireToUpadte, "requireToUpadte");
-
   const formik = useFormik({
     initialValues: {
       isSRA: "",
@@ -156,6 +153,7 @@ export default function AcademicInformation({
       section2fFileId: null,
       section2fFileUrl: null,
       section2fDate: null,
+      section2fDateClarificationResponse: "",
 
       section12B: "",
       section12BClarificationResponse: "",
@@ -165,6 +163,7 @@ export default function AcademicInformation({
       section12BFileId: null,
       section12BFileUrl: null,
       section12BDate: null,
+      section12BDateClarificationResponse: "",
 
       section3: "",
       section3ClarificationResponse: "",
@@ -174,9 +173,11 @@ export default function AcademicInformation({
       section3FileId: null,
       section3FileUrl: null,
       section3Date: null,
+      section3DateClarificationResponse: "",
 
       isUniversityministry: "",
       isUniversitystatecentral: "",
+      isUniversitystatecentralClarificationResponse: "",
 
       nameofministry: null,
       nameofministryClarificationResponse: "",
@@ -190,6 +191,7 @@ export default function AcademicInformation({
       programmes: [
         {
           level: "",
+          levelClarificationResponse: "",
           numberOfProgrammes: "",
           numberOfProgrammesClarificationResponse: "",
           disciplines: [],
@@ -208,6 +210,146 @@ export default function AcademicInformation({
       console.log(values);
     },
   });
+
+  const UpdateMeassageResponse = async () => {
+    const payload = {
+      sraCompliance: {
+        recognizedPrograms: formik?.values?.sraRecognitions.map((item) => ({
+          selectedSra: {
+            clarificationResponse: item?.isSRAFileClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse: item?.sraRecognitionClarificationResponse,
+          },
+        })),
+      },
+      recognizedRegionalUnits: {
+        recognizedRegionalUnitsList: [],
+      },
+
+      ugcRecognitionDetails: {
+        section2f: {
+          recognitionStatus: {
+            clarificationResponse:
+              formik?.values?.section2fClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse:
+              formik?.values?.section12BFileClarificationResponse,
+          },
+          dateOfRecognition: {
+            clarificationResponse:
+              formik?.values?.section2fDateClarificationResponse,
+          },
+        },
+        section12b: {
+          recognitionStatus: {
+            clarificationResponse:
+              formik?.values?.section12BClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse:
+              formik?.values?.section12BFileClarificationResponse,
+          },
+          dateOfRecognition: {
+            clarificationResponse:
+              formik?.values?.section12BDateClarificationResponse,
+          },
+        },
+        section3: {
+          recognitionStatus: {
+            clarificationResponse:
+              formik?.values?.section3ClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse:
+              formik?.values?.section3FileFileClarificationResponse,
+          },
+          dateOfRecognition: {
+            clarificationResponse:
+              formik?.values?.section12BDateClarificationResponse,
+          },
+        },
+      },
+
+      parentMinistryJurisdiction: {
+        jurisdictionType: {
+          clarificationResponse:
+            formik.values.isUniversitystatecentralClarificationResponse,
+        },
+        nameOfTheMinistry: {
+          clarificationResponse:
+            formik.values?.nameofministryClarificationResponse,
+        },
+        jurisdictionDocument: {
+          clarificationResponse:
+            formik.values?.isministryFileClarificationResponse,
+        },
+      },
+
+      academicProgramDetails: {
+        totalProgramsByLevel: formik.values?.programmes.map((item) => ({
+          level: {
+            clarificationResponse: item?.levelClarificationResponse,
+          },
+          numberOfPrograms: {
+            clarificationResponse:
+              item?.numberOfProgrammesClarificationResponse,
+          },
+        })),
+
+        programDisciplinesByLevel: formik.values?.programmes?.map((item) => ({
+          // use [ ] for dynamic key
+          [item.level]: item.disciplines.map((discipline) => ({
+            degreeName: {
+              clarificationResponse: discipline?.degreeClarificationResponse,
+            },
+            departmentName: {
+              clarificationResponse:
+                discipline?.departmentClarificationResponse,
+            },
+            specializationName: {
+              clarificationResponse:
+                discipline?.specializationClarificationResponse,
+            },
+            sraRecognitionStatus: {
+              clarificationResponse:
+                discipline?.sRARecognitionClarificationResponse,
+            },
+          })),
+        }))[0],
+      },
+    };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep3UniversityStatus(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const {
     values,
@@ -1046,6 +1188,12 @@ export default function AcademicInformation({
                           {isSraCompliance[index]?.selectedSra
                             ?.isClarificationRequired && (
                             <>
+                              <Typography color="error" variant="body2" mt={1}>
+                                {
+                                  isSraCompliance[index].selectedSra
+                                    ?.clarificationMessage
+                                }
+                              </Typography>
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
@@ -1082,12 +1230,6 @@ export default function AcademicInformation({
                                   }}
                                 />
                               </FormControl>
-                              <Typography color="error" variant="body2" mt={1}>
-                                {
-                                  isSraCompliance[index].selectedSra
-                                    ?.clarificationMessage
-                                }
-                              </Typography>
                             </>
                           )}
                         </Grid>
@@ -1156,6 +1298,16 @@ export default function AcademicInformation({
                             {isSraCompliance[index]?.recognitionDocument
                               ?.isClarificationRequired && (
                               <>
+                                <Typography
+                                  color="error"
+                                  variant="body2"
+                                  mt={1}
+                                >
+                                  {
+                                    isSraCompliance[index].recognitionDocument
+                                      ?.clarificationMessage
+                                  }
+                                </Typography>
                                 <FormControl component="fieldset" fullWidth>
                                   <TextField
                                     sx={textAreaStyle}
@@ -1172,16 +1324,6 @@ export default function AcademicInformation({
                                     }}
                                   />
                                 </FormControl>
-                                <Typography
-                                  color="error"
-                                  variant="body2"
-                                  mt={1}
-                                >
-                                  {
-                                    isSraCompliance[index].recognitionDocument
-                                      ?.clarificationMessage
-                                  }
-                                </Typography>
                               </>
                             )}
                           </Box>
@@ -1579,28 +1721,30 @@ export default function AcademicInformation({
                   {isSection[section?.label]?.recognitionStatus
                     ?.clarificationMessage && (
                     <>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="clarification message"
-                          name={section?.nameClarificationResponse}
-                          multiline
-                          rows={2} // You can adjust this number based on the desired height
-                          onChange={(e) => {
-                            formik.setFieldValue(
-                              section?.nameClarificationResponse,
-                              e.target.value
-                            );
-                          }}
-                        />
-                      </FormControl>
-
                       <Typography color="error">
                         {
                           isSection[section?.label]?.recognitionStatus
                             ?.clarificationMessage
                         }
                       </Typography>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          name={`${section.name}ClarificationResponse`}
+                          value={
+                            values?.[`${section.name}ClarificationResponse`]
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              `${section.name}ClarificationResponse`,
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
                     </>
                   )}
 
@@ -1663,6 +1807,38 @@ export default function AcademicInformation({
                         />
                       </Box>
 
+                      {isSection[section?.label]?.recognitionDocument
+                        ?.isClarificationRequired && (
+                        <>
+                          <Typography color="error">
+                            {
+                              isSection[section?.label]?.recognitionDocument
+                                ?.clarificationMessage
+                            }
+                          </Typography>
+                          <FormControl component="fieldset" fullWidth>
+                            <TextField
+                              sx={textAreaStyle}
+                              label="clarification message"
+                              multiline
+                              rows={2} // You can adjust this number based on the desired height
+                              name={`${section.name}FileClarificationResponse`}
+                              value={
+                                values?.[
+                                  `${section.name}FileClarificationResponse`
+                                ]
+                              }
+                              onChange={(e) => {
+                                formik.setFieldValue(
+                                  `${section.name}FileClarificationResponse`,
+                                  e.target.value
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </>
+                      )}
+
                       {/* Date Picker */}
                       <Box>
                         {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -1716,6 +1892,38 @@ export default function AcademicInformation({
                             },
                           }}
                         />
+
+                        {isSection[section?.label]?.dateOfRecognition
+                          ?.isClarificationRequired && (
+                          <>
+                            <Typography color="error">
+                              {
+                                isSection[section?.label]?.dateOfRecognition
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                name={`${section.name}DateClarificationResponse`}
+                                value={
+                                  values?.[
+                                    `${section.name}DateClarificationResponse`
+                                  ]
+                                }
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `${section.name}DateClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+                          </>
+                        )}
                         {/* <TextField
                       autoComplete="off"
                       required
@@ -1743,35 +1951,6 @@ export default function AcademicInformation({
                       </Box>
                     </>
                   )}
-                {isSection[section?.label]?.recognitionDocument
-                  ?.isClarificationRequired && (
-                  <>
-                    <FormControl component="fieldset" fullWidth>
-                      <TextField
-                        sx={textAreaStyle}
-                        label="clarification message"
-                        multiline
-                        rows={2} // You can adjust this number based on the desired height
-                        name={`${section.name}FileClarificationResponse`}
-                        value={
-                          values?.[`${section.name}FileClarificationResponse`]
-                        }
-                        onChange={(e) => {
-                          formik.setFieldValue(
-                            `${section.name}FileClarificationResponse`,
-                            e.target.value
-                          );
-                        }}
-                      />
-                    </FormControl>
-                    <Typography color="error">
-                      {
-                        isSection[section?.label]?.recognitionDocument
-                          ?.clarificationMessage
-                      }
-                    </Typography>
-                  </>
-                )}
               </Grid>
             );
           })}
@@ -1852,6 +2031,37 @@ export default function AcademicInformation({
                       {errors.isUniversitystatecentral}
                     </Typography>
                   )}
+
+                {isParentMinistryJurisdiction?.jurisdictionType
+                  ?.isClarificationRequired && (
+                  <>
+                    <Typography color="error">
+                      {
+                        isParentMinistryJurisdiction?.jurisdictionType
+                          ?.clarificationMessage
+                      }
+                    </Typography>
+                    <FormControl component="fieldset" fullWidth>
+                      <TextField
+                        sx={textAreaStyle}
+                        label="clarification message"
+                        name="isUniversitystatecentralClarificationResponse"
+                        multiline
+                        rows={2} // You can adjust this number based on the desired height
+                        value={
+                          formik.values
+                            .isUniversitystatecentralClarificationResponse
+                        }
+                        onChange={(e) => {
+                          formik.setFieldValue(
+                            "isUniversitystatecentralClarificationResponse",
+                            e.target.value
+                          );
+                        }}
+                      />
+                    </FormControl>
+                  </>
+                )}
               </FormControl>
             </Grid>
           )}
@@ -1895,6 +2105,12 @@ export default function AcademicInformation({
                 {isParentMinistryJurisdiction?.nameOfTheMinistry
                   ?.isClarificationRequired && (
                   <>
+                    <Typography color="error">
+                      {
+                        isParentMinistryJurisdiction?.nameOfTheMinistry
+                          ?.clarificationMessage
+                      }
+                    </Typography>
                     <FormControl component="fieldset" fullWidth>
                       <TextField
                         sx={textAreaStyle}
@@ -1913,13 +2129,6 @@ export default function AcademicInformation({
                         }}
                       />
                     </FormControl>
-
-                    <Typography color="error">
-                      {
-                        isParentMinistryJurisdiction?.nameOfTheMinistry
-                          ?.clarificationMessage
-                      }
-                    </Typography>
                   </>
                 )}
               </Grid>
@@ -1973,6 +2182,12 @@ export default function AcademicInformation({
                 {isParentMinistryJurisdiction?.jurisdictionDocument
                   ?.isClarificationRequired && (
                   <>
+                    <Typography color="error">
+                      {
+                        isParentMinistryJurisdiction?.jurisdictionDocument
+                          ?.clarificationMessage
+                      }
+                    </Typography>
                     <FormControl component="fieldset" fullWidth>
                       <TextField
                         sx={textAreaStyle}
@@ -1991,13 +2206,6 @@ export default function AcademicInformation({
                         }}
                       />
                     </FormControl>
-
-                    <Typography color="error">
-                      {
-                        isParentMinistryJurisdiction?.jurisdictionDocument
-                          ?.clarificationMessage
-                      }
-                    </Typography>
                   </>
                 )}
               </Grid>
@@ -2065,6 +2273,13 @@ export default function AcademicInformation({
                           pIndex
                         ].level?.isClarificationRequired && (
                           <>
+                            <Typography color="error">
+                              {
+                                isAcademicProgramDetails
+                                  ?.totalProgramsByLevel?.[pIndex].level
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
@@ -2084,14 +2299,6 @@ export default function AcademicInformation({
                                 }}
                               />
                             </FormControl>
-
-                            <Typography color="error">
-                              {
-                                isAcademicProgramDetails
-                                  ?.totalProgramsByLevel?.[pIndex].level
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
                           </>
                         )}
                       </Grid>
@@ -2145,6 +2352,13 @@ export default function AcademicInformation({
                           pIndex
                         ].numberOfPrograms?.isClarificationRequired && (
                           <>
+                            <Typography color="error" variant="body2" mt={1}>
+                              {
+                                isAcademicProgramDetails
+                                  ?.totalProgramsByLevel?.[pIndex]
+                                  .numberOfPrograms?.clarificationMessage
+                              }
+                            </Typography>
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
@@ -2160,14 +2374,6 @@ export default function AcademicInformation({
                                 }}
                               />
                             </FormControl>
-
-                            <Typography color="error" variant="body2" mt={1}>
-                              {
-                                isAcademicProgramDetails
-                                  ?.totalProgramsByLevel?.[pIndex]
-                                  .numberOfPrograms?.clarificationMessage
-                              }
-                            </Typography>
                           </>
                         )}
                       </Grid>
@@ -2285,6 +2491,19 @@ export default function AcademicInformation({
                                     dIndex
                                   ]?.degreeName?.isClarificationRequired && (
                                     <>
+                                      <Typography
+                                        color="error"
+                                        variant="body2"
+                                        mt={1}
+                                      >
+                                        {
+                                          isAcademicProgramDetails
+                                            .programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.degreeName
+                                            ?.clarificationMessage
+                                        }
+                                      </Typography>
                                       <FormControl
                                         component="fieldset"
                                         fullWidth
@@ -2303,20 +2522,6 @@ export default function AcademicInformation({
                                           }}
                                         />
                                       </FormControl>
-
-                                      <Typography
-                                        color="error"
-                                        variant="body2"
-                                        mt={1}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.degreeName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
                                     </>
                                   )}
                                 </Grid>
@@ -2375,6 +2580,19 @@ export default function AcademicInformation({
                                   ]?.specializationName
                                     ?.isClarificationRequired && (
                                     <>
+                                      <Typography
+                                        color="error"
+                                        variant="body2"
+                                        mt={1}
+                                      >
+                                        {
+                                          isAcademicProgramDetails
+                                            .programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.specializationName
+                                            ?.clarificationMessage
+                                        }
+                                      </Typography>
                                       <FormControl
                                         component="fieldset"
                                         fullWidth
@@ -2393,20 +2611,6 @@ export default function AcademicInformation({
                                           }}
                                         />
                                       </FormControl>
-
-                                      <Typography
-                                        color="error"
-                                        variant="body2"
-                                        mt={1}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.specializationName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
                                     </>
                                   )}
                                 </Grid>
@@ -2463,6 +2667,19 @@ export default function AcademicInformation({
                                   ]?.departmentName
                                     ?.isClarificationRequired && (
                                     <>
+                                      <Typography
+                                        color="error"
+                                        variant="body2"
+                                        mt={1}
+                                      >
+                                        {
+                                          isAcademicProgramDetails
+                                            .programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.departmentName
+                                            ?.clarificationMessage
+                                        }
+                                      </Typography>
                                       <FormControl
                                         component="fieldset"
                                         fullWidth
@@ -2481,20 +2698,6 @@ export default function AcademicInformation({
                                           }}
                                         />
                                       </FormControl>
-
-                                      <Typography
-                                        color="error"
-                                        variant="body2"
-                                        mt={1}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.departmentName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
                                     </>
                                   )}
                                 </Grid>
@@ -2564,6 +2767,19 @@ export default function AcademicInformation({
                                   ]?.sraRecognitionStatus
                                     ?.isClarificationRequired && (
                                     <>
+                                      <Typography
+                                        color="error"
+                                        variant="body2"
+                                        mt={1}
+                                      >
+                                        {
+                                          isAcademicProgramDetails
+                                            .programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.sraRecognitionStatus
+                                            ?.clarificationMessage
+                                        }
+                                      </Typography>
                                       <FormControl
                                         component="fieldset"
                                         fullWidth
@@ -2582,20 +2798,6 @@ export default function AcademicInformation({
                                           }}
                                         />
                                       </FormControl>
-
-                                      <Typography
-                                        color="error"
-                                        variant="body2"
-                                        mt={1}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.sraRecognitionStatus
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
                                     </>
                                   )}
                                 </Grid>
@@ -2619,11 +2821,11 @@ export default function AcademicInformation({
         >
           <Grid item>
             <Button
-              disabled={clarificationId}
               variant="contained"
               color="warning"
               onClick={() => {
                 saveAcademicInformationData();
+                UpdateMeassageResponse();
               }}
             >
               Update

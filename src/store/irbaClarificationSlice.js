@@ -14,12 +14,13 @@ const getLocalData = (key, fallback) => {
 const initialState = {
   institutionData: getLocalData("institutionData", {
     instituteId: "",
-    instituteType: "",
+    orgType: "",
     aisheId: "",
     status: "",
     assigned_date: "",
     due_date: "",
     name: "",
+    firstName: "",
   }),
   clarificationData: getLocalData("clarificationData", {
     clarificationId: null,
@@ -44,12 +45,13 @@ const irbaClarificationSlice = createSlice({
     clearIrbainstitutionData: (state) => {
       state.institutionData = {
         instituteId: "",
-        instituteType: "",
+        orgType: "",
         aisheId: "",
         status: "",
         assigned_date: "",
         due_date: "",
         name: "",
+        firstName: "",
       };
       localStorage.removeItem("institutionData");
     },

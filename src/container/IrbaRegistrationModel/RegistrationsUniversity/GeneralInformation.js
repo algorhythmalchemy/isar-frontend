@@ -31,6 +31,7 @@ import {
   getUniversityGenderType,
   getUniversityManagementTypes,
   submitCollegeStep2,
+  submitStep2UniversityStatus,
   UpdateNewFile,
   updateUniversityStep2,
   UploadFile,
@@ -209,6 +210,182 @@ export default function GeneralInformation({
       // console.log(values);
     },
   });
+
+  const UpdateMeassageResponse = async () => {
+    const payload = {
+      institutionDetails: {
+        name: {
+          clarificationResponse:
+            formik.values.universityNameClarificationResponse,
+        },
+        aisheCertificateDocument: {
+          clarificationResponse:
+            formik.values.aisheCertificateClarificationResponse,
+        },
+        addressLine1: {
+          clarificationResponse:
+            formik.values.addressLine1ClarificationResponse,
+        },
+        addressLine2: {
+          clarificationResponse:
+            formik.values.addressLine2ClarificationResponse,
+        },
+        townOrCity: {
+          clarificationResponse: formik.values.cityClarificationResponse,
+        },
+        district: {
+          clarificationResponse: formik.values.districtClarificationResponse,
+        },
+        state: {
+          clarificationResponse: formik.values.stateClarificationResponse,
+        },
+        pincode: {
+          clarificationResponse: formik.values.pincodeClarificationResponse,
+        },
+        locationType: {
+          clarificationResponse: formik.values.locationClarificationResponse,
+        },
+        websiteUrl: {
+          clarificationResponse: formik.values.websiteClarificationResponse,
+        },
+      },
+      communicationDetails: {
+        headOfInstitution: {
+          clarificationResponse:
+            formik.values.instiHeadNameClarificationResponse,
+        },
+        headDesignation: {
+          clarificationResponse:
+            formik.values.instiDesignationClarificationResponse,
+        },
+        alternateMobileNumber: {
+          clarificationResponse:
+            formik.values.instiAlternateMobileClarificationResponse,
+        },
+        alternateEmailId: {
+          clarificationResponse:
+            formik.values.instiAlternateEmailClarificationResponse,
+        },
+      },
+      qualityAssuranceDetails: {
+        iqacDirectorName: {
+          clarificationResponse: formik.values.iqacNameClarificationResponse,
+        },
+        directorDesignation: {
+          clarificationResponse:
+            formik.values.iqacDesignationClarificationResponse,
+        },
+        primaryMobileNumber: {
+          clarificationResponse: formik.values.iqacMobileClarificationResponse,
+        },
+        alternateMobileNumber: {
+          clarificationResponse:
+            formik.values.iqacAlternateMobileClarificationResponse,
+        },
+        officialEmailId: {
+          clarificationResponse: formik.values.iqacEmailClarificationResponse,
+        },
+        alternateEmailId: {
+          clarificationResponse:
+            formik.values.iqacAlternateEmailClarificationResponse,
+        },
+      },
+      classification: {
+        natureByAct: {
+          clarificationResponse:
+            formik.values.natureOfUniversityActClarificationResponse,
+        },
+        specialStatus: {
+          clarificationResponse:
+            formik.values.specialStatusClarificationResponse,
+        },
+        natureByManagement: {
+          clarificationResponse:
+            formik.values.natureByManagementClarificationResponse,
+        },
+        genderClassification: {
+          clarificationResponse:
+            formik.values.genderSpecificClarificationResponse,
+        },
+        type: {
+          clarificationResponse: "",
+        },
+        discipline: {
+          clarificationResponse: "",
+        },
+      },
+      minorityStatus: {
+        minorityCertificateDocument: {
+          clarificationResponse:
+            formik.values.minorityStatusClarificationResponse,
+        },
+      },
+      studentEnrollment: {
+        male: {
+          clarificationResponse:
+            formik.values.maleStudentsClarificationResponse,
+        },
+        female: {
+          clarificationResponse:
+            formik.values.femaleStudentsClarificationResponse,
+        },
+        transgender: {
+          clarificationResponse:
+            formik.values.transgenderStudentsClarificationResponse,
+        },
+        total: {
+          clarificationResponse:
+            formik.values.totalStudentsClarificationResponse,
+        },
+      },
+      previousAccreditation: {
+        accreditationRecords: formik?.values?.previouslyAccreditedYes?.map(
+          (item) => ({
+            cycle: {
+              clarificationResponse: item?.cycleClarificationResponse,
+            },
+            grade: {
+              clarificationResponse: item?.gradeClarificationResponse,
+            },
+            cgpa: {
+              clarificationResponse: item?.cgpaClarificationResponse,
+            },
+            declarationDate: {
+              clarificationResponse: item?.declarationDateClarificationResponse,
+            },
+          })
+        ),
+      },
+    };
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep2UniversityStatus(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const {
     values,
@@ -752,6 +929,9 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.name?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.name.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -768,10 +948,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.name.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -836,6 +1012,12 @@ export default function GeneralInformation({
             {isInstitutionDetails.aisheCertificateDocument
               ?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {
+                    isInstitutionDetails.aisheCertificateDocument
+                      .clarificationMessage
+                  }
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -852,13 +1034,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {
-                    isInstitutionDetails.aisheCertificateDocument
-                      .clarificationMessage
-                  }
-                </Typography>
               </>
             )}
           </Grid>
@@ -884,6 +1059,9 @@ export default function GeneralInformation({
             {isInstitutionDetails.addressLine1?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isInstitutionDetails.addressLine1.clarificationMessage}
+                  </Typography>
                   <TextField
                     sx={textAreaStyle}
                     label="clarification message"
@@ -899,10 +1077,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.addressLine1.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -931,6 +1105,9 @@ export default function GeneralInformation({
             {isInstitutionDetails.addressLine2?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isInstitutionDetails.addressLine2.clarificationMessage}
+                  </Typography>
                   <TextField
                     sx={textAreaStyle}
                     label="clarification message"
@@ -946,10 +1123,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.addressLine2.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -976,6 +1149,9 @@ export default function GeneralInformation({
             {isInstitutionDetails.state?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isInstitutionDetails.state.clarificationMessage}
+                  </Typography>
                   <TextField
                     sx={textAreaStyle}
                     label="clarification message"
@@ -991,10 +1167,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.state.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -1020,6 +1192,9 @@ export default function GeneralInformation({
             {isInstitutionDetails.district?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isInstitutionDetails.district.clarificationMessage}
+                  </Typography>
                   <TextField
                     sx={textAreaStyle}
                     label="clarification message"
@@ -1035,10 +1210,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.district.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -1064,6 +1235,9 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.townOrCity?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.townOrCity.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -1080,10 +1254,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.townOrCity.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -1118,6 +1288,9 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.pincode?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.pincode.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -1134,10 +1307,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.pincode.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -1175,6 +1344,9 @@ export default function GeneralInformation({
 
               {isInstitutionDetails.locationType?.isClarificationRequired && (
                 <>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isInstitutionDetails.locationType.clarificationMessage}
+                  </Typography>
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
@@ -1191,10 +1363,6 @@ export default function GeneralInformation({
                       }}
                     />
                   </FormControl>
-
-                  <Typography color="error" variant="body2" mt={1}>
-                    {isInstitutionDetails.locationType.clarificationMessage}
-                  </Typography>
                 </>
               )}
             </FormControl>
@@ -1229,6 +1397,9 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.websiteUrl?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isInstitutionDetails.websiteUrl.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -1245,10 +1416,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isInstitutionDetails.websiteUrl.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -1291,6 +1458,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails?.headOfInstitution
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails?.headOfInstitution
+                            ?.clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1309,13 +1482,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isCommunicationDetails?.headOfInstitution
-                            ?.clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1349,6 +1515,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails.headDesignation
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails.headDesignation
+                            ?.clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1367,13 +1539,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isCommunicationDetails.headDesignation
-                            ?.clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1495,6 +1660,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails.alternateMobileNumber
+                            ?.clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1514,13 +1685,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isCommunicationDetails.alternateMobileNumber
-                            ?.clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1579,6 +1743,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails.alternateEmailId
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isCommunicationDetails.alternateEmailId
+                            .clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1598,12 +1768,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isCommunicationDetails.alternateEmailId
-                            .clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1641,6 +1805,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.iqacDirectorName
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.iqacDirectorName
+                            ?.clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1657,13 +1827,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isQualityAssuranceDetails.iqacDirectorName
-                            ?.clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1698,6 +1861,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.directorDesignation
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.directorDesignation
+                            .clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1716,13 +1885,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isQualityAssuranceDetails.directorDesignation
-                            .clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1789,6 +1951,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.primaryMobileNumber
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.primaryMobileNumber
+                            .clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1805,13 +1973,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isQualityAssuranceDetails.primaryMobileNumber
-                            .clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1879,6 +2040,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.alternateMobileNumber
+                            .clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1898,13 +2065,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isQualityAssuranceDetails.alternateMobileNumber
-                            .clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1937,6 +2097,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.officialEmailId
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.officialEmailId
+                            .clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -1953,13 +2119,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isQualityAssuranceDetails.officialEmailId
-                            .clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -1993,6 +2152,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.alternateEmailId
                     ?.isClarificationRequired && (
                     <>
+                      <Typography color="error" variant="body2" mt={1}>
+                        {
+                          isQualityAssuranceDetails.alternateEmailId
+                            .clarificationMessage
+                        }
+                      </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
@@ -2012,12 +2177,6 @@ export default function GeneralInformation({
                           }}
                         />
                       </FormControl>
-                      <Typography color="error" variant="body2" mt={1}>
-                        {
-                          isQualityAssuranceDetails.alternateEmailId
-                            .clarificationMessage
-                        }
-                      </Typography>
                     </>
                   )}
                 </Grid>
@@ -2065,6 +2224,9 @@ export default function GeneralInformation({
             />
             {isClassification.natureByAct?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.natureByAct.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -2083,10 +2245,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isClassification.natureByAct.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -2111,6 +2269,9 @@ export default function GeneralInformation({
             />
             {isClassification?.specialStatus?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification?.specialStatus.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -2127,10 +2288,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isClassification?.specialStatus.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -2161,6 +2318,9 @@ export default function GeneralInformation({
             />
             {isClassification.natureByManagement?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.natureByManagement?.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -2179,10 +2339,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isClassification.natureByManagement?.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -2210,6 +2366,9 @@ export default function GeneralInformation({
             />
             {isClassification.genderClassification?.isClarificationRequired && (
               <>
+                <Typography color="error" variant="body2" mt={1}>
+                  {isClassification.genderClassification.clarificationMessage}
+                </Typography>
                 <FormControl component="fieldset" fullWidth>
                   <TextField
                     sx={textAreaStyle}
@@ -2226,10 +2385,6 @@ export default function GeneralInformation({
                     }}
                   />
                 </FormControl>
-
-                <Typography color="error" variant="body2" mt={1}>
-                  {isClassification.genderClassification.clarificationMessage}
-                </Typography>
               </>
             )}
           </Grid>
@@ -2270,7 +2425,9 @@ export default function GeneralInformation({
               </RadioGroup>
               {isClassification.type?.isClarificationRequired && (
                 <>
-                  {" "}
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isClassification.type.clarificationMessage}
+                  </Typography>
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
@@ -2287,9 +2444,6 @@ export default function GeneralInformation({
                       }}
                     />
                   </FormControl>
-                  <Typography color="error" variant="body2" mt={1}>
-                    {isClassification.type.clarificationMessage}
-                  </Typography>
                 </>
               )}
             </FormControl>
@@ -2346,6 +2500,9 @@ export default function GeneralInformation({
               />
               {isClassification.discipline?.isClarificationRequired && (
                 <>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {isClassification.discipline.clarificationMessage}
+                  </Typography>
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
@@ -2364,10 +2521,6 @@ export default function GeneralInformation({
                       }}
                     />
                   </FormControl>
-
-                  <Typography color="error" variant="body2" mt={1}>
-                    {isClassification.discipline.clarificationMessage}
-                  </Typography>
                 </>
               )}
             </Grid>
@@ -2510,6 +2663,9 @@ export default function GeneralInformation({
 
                     {isStudentEnrollment[label1]?.isClarificationRequired && (
                       <>
+                        <Typography color="error" variant="body2" mt={1}>
+                          {isStudentEnrollment[label1]?.clarificationMessage}
+                        </Typography>
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
@@ -2526,10 +2682,6 @@ export default function GeneralInformation({
                             }}
                           />
                         </FormControl>
-
-                        <Typography color="error" variant="body2" mt={1}>
-                          {isStudentEnrollment[label1]?.clarificationMessage}
-                        </Typography>
                       </>
                     )}
                   </Grid>
@@ -2618,6 +2770,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.cycle
                           ?.isClarificationRequired && (
                           <>
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.cycle
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
@@ -2633,13 +2791,6 @@ export default function GeneralInformation({
                                 }}
                               />
                             </FormControl>
-
-                            <Typography color="error">
-                              {
-                                isPreviousAccreditation[index]?.cycle
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
                           </>
                         )}
                       </Grid>
@@ -2699,6 +2850,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.grade
                           ?.isClarificationRequired && (
                           <>
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.grade
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
@@ -2714,13 +2871,6 @@ export default function GeneralInformation({
                                 }}
                               />
                             </FormControl>
-
-                            <Typography color="error">
-                              {
-                                isPreviousAccreditation[index]?.grade
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
                           </>
                         )}
                       </Grid>
@@ -2758,6 +2908,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.cgpa
                           ?.isClarificationRequired && (
                           <>
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.cgpa
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
@@ -2773,13 +2929,6 @@ export default function GeneralInformation({
                                 }}
                               />
                             </FormControl>
-
-                            <Typography color="error">
-                              {
-                                isPreviousAccreditation[index]?.cgpa
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
                           </>
                         )}
                       </Grid>
@@ -2904,11 +3053,11 @@ export default function GeneralInformation({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
                 variant="contained"
                 color="warning"
                 onClick={() => {
                   saveBasicEligibilityData();
+                  UpdateMeassageResponse();
                 }}
               >
                 Update

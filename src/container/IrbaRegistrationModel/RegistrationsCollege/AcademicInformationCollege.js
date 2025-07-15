@@ -119,14 +119,19 @@ export default function AcademicInformationCollege({
       typeOfCollegeFileId: null,
       typeOfCollegeFileUrl: null,
       typeOfCollegeFileType: ".pdf",
+      typeOfCollegeClarificationResponse: "",
+      typeOfCollegeFileClarificationResponse: "",
+      specTypeOfCollegeClarificationResponse: "",
 
       isSRA: true,
       sraRecognitions: [
         {
           sraRecognition: "",
           isSRAFile: "",
+          isSRAFileClarificationResponse: "",
           isSRAFileId: null,
           isSRAFileUrl: null,
+          sraRecognitionClarificationResponse: "",
         },
       ],
       isSRAFileSize: 2,
@@ -151,7 +156,9 @@ export default function AcademicInformationCollege({
       uploadUGCFileType: ".pdf",
 
       section2f: "",
+      section2fClarificationResponse: "",
       section2fFile: "",
+      section2fFileClarificationResponse: "",
       section2fFileSize: 2,
       section2fFileFileId: null,
       section2fFileUrl: null,
@@ -159,7 +166,9 @@ export default function AcademicInformationCollege({
       section2fFileType: ".pdf",
 
       section12B: "",
+      section12BClarificationResponse: "",
       section12BFile: "",
+      section12BFileClarificationResponse: "",
       section12BFileSize: 2,
       section12BFileFileId: null,
       section12BFileUrl: null,
@@ -171,6 +180,7 @@ export default function AcademicInformationCollege({
         {
           level: "",
           numberOfProgrammes: "",
+          numberOfProgrammesClarificationResponse: "",
           disciplines: [],
         },
       ],
@@ -880,9 +890,30 @@ export default function AcademicInformationCollege({
 
               {isCollegeAffiliationDetails.collegeType
                 ?.isClarificationRequired && (
-                <Typography color="error" variant="body2" mt={1}>
-                  {isCollegeAffiliationDetails.collegeType.clarificationMessage}
-                </Typography>
+                <>
+                  <FormControl>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="typeOfCollegeClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.typeOfCollegeClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "typeOfCollegeClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                    />
+                  </FormControl>
+                  <Typography color="error" variant="body2" mt={1}>
+                    {
+                      isCollegeAffiliationDetails.collegeType
+                        .clarificationMessage
+                    }
+                  </Typography>
+                </>
               )}
             </FormControl>
             {values.typeOfCollege && (
@@ -932,12 +963,30 @@ export default function AcademicInformationCollege({
             )}
             {isCollegeAffiliationDetails.universityAffiliationDocument
               ?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {
-                  isCollegeAffiliationDetails.universityAffiliationDocument
-                    .clarificationMessage
-                }
-              </Typography>
+              <>
+                <FormControl>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="typeOfCollegeFileClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.typeOfCollegeFileClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "typeOfCollegeFileClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+                <Typography color="error" variant="body2" mt={1}>
+                  {
+                    isCollegeAffiliationDetails.universityAffiliationDocument
+                      .clarificationMessage
+                  }
+                </Typography>
+              </>
             )}
           </Grid>
 
@@ -1062,12 +1111,33 @@ export default function AcademicInformationCollege({
 
                           {isSraCompliance[index]?.selectedSra
                             ?.isClarificationRequired && (
-                            <Typography color="error" variant="body2" mt={1}>
-                              {
-                                isSraCompliance[index].selectedSra
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
+                            <>
+                              <FormControl>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="clarification message"
+                                  multiline
+                                  rows={2} // You can adjust this number based on the desired height
+                                  name={`sraRecognitions[${index}].sraRecognitionClarificationResponse`}
+                                  value={
+                                    sra?.["sraRecognitionClarificationResponse"]
+                                  }
+                                  onChange={(e) => {
+                                    const value = e.target.value;
+                                    setFieldValue(
+                                      `sraRecognitions[${index}].sraRecognitionClarificationResponse`,
+                                      value
+                                    );
+                                  }}
+                                />
+                              </FormControl>
+                              <Typography color="error" variant="body2" mt={1}>
+                                {
+                                  isSraCompliance[index].selectedSra
+                                    ?.clarificationMessage
+                                }
+                              </Typography>
+                            </>
                           )}
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
@@ -1133,14 +1203,32 @@ export default function AcademicInformationCollege({
                             />
                           </Box>
                           {isSraCompliance[index]?.recognitionDocument
-                            ?.isClarificationRequired && (
-                            <Typography color="error" variant="body2" mt={1}>
-                              {
-                                isSraCompliance[index].recognitionDocument
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
-                          )}
+                            ?.isClarificationRequired &&
+                            (<>
+                              {" "}
+                              <FormControl>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="clarification message"
+                                  name={`sraRecognitions[${index}].isSRAFileClarificationResponse`}
+                                  multiline
+                                  rows={2} // You can adjust this number based on the desired height
+                                  value={sra?.isSRAFileClarificationResponse}
+                                  onChange={(e) => {
+                                    formik.setFieldValue(
+                                      `sraRecognitions[${index}].isSRAFileClarificationResponse`,
+                                      e.target.value
+                                    );
+                                  }}
+                                />
+                              </FormControl>
+                              <Typography color="error" variant="body2" mt={1}>
+                                {
+                                  isSraCompliance[index].recognitionDocument
+                                    ?.clarificationMessage
+                                }
+                              </Typography>
+                            </>)()}
                         </Grid>
                         {index === values?.sraRecognitions.length - 1 && (
                           <Grid
@@ -1412,14 +1500,30 @@ export default function AcademicInformationCollege({
               }}
             />
             {isCollegeAffiliationDetails.collegeDiscipline
-              ?.isClarificationRequired && (
-              <Typography color="error" variant="body2" mt={1}>
-                {
-                  isCollegeAffiliationDetails.collegeDiscipline
-                    .clarificationMessage
-                }
-              </Typography>
-            )}
+              ?.isClarificationRequired &&
+              (<>
+                {" "}
+                <TextField
+                  sx={textAreaStyle}
+                  label="clarification message"
+                  name="specTypeOfCollegeClarificationResponse"
+                  multiline
+                  rows={2} // You can adjust this number based on the desired height
+                  value={formik.values.specTypeOfCollegeClarificationResponse}
+                  onChange={(e) => {
+                    formik.setFieldValue(
+                      "specTypeOfCollegeClarificationResponse",
+                      e.target.value
+                    );
+                  }}
+                />
+                <Typography color="error" variant="body2" mt={1}>
+                  {
+                    isCollegeAffiliationDetails.collegeDiscipline
+                      .clarificationMessage
+                  }
+                </Typography>
+              </>)()}
           </Grid>
           {/*3.5 Recognition Details  */}
           <Grid size={12}>
@@ -1621,13 +1725,33 @@ export default function AcademicInformationCollege({
                         {isAcademicProgramDetails?.totalProgramsByLevel?.[
                           pIndex
                         ].level?.isClarificationRequired && (
-                          <Typography color="error" variant="body2" mt={1}>
-                            {
-                              isAcademicProgramDetails?.totalProgramsByLevel?.[
-                                pIndex
-                              ].level?.clarificationMessage
-                            }
-                          </Typography>
+                          <>
+                            {" "}
+                            <TextField
+                              sx={textAreaStyle}
+                              label="clarification message"
+                              name={`programmes[${pIndex}].levelClarificationResponse`}
+                              multiline
+                              rows={2} // You can adjust this number based on the desired height
+                              value={
+                                formik.values
+                                  .nameofministryClarificationResponse
+                              }
+                              onChange={(e) => {
+                                formik.setFieldValue(
+                                  `programmes[${pIndex}].levelClarificationResponse`,
+                                  e.target.value
+                                );
+                              }}
+                            />
+                            <Typography color="error" variant="body2" mt={1}>
+                              {
+                                isAcademicProgramDetails
+                                  ?.totalProgramsByLevel?.[pIndex].level
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                          </>
                         )}
                       </Grid>
 
