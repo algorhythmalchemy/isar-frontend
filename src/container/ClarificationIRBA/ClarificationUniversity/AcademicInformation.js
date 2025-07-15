@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react";
 import Box from "@mui/material/Box";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import FeildShower from "../FeildShower";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -46,6 +46,7 @@ export default function AcademicInformation({
   clarificationData,
   handlePreClarificationAll,
   onUnsavedChanges,
+  targetField,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -694,6 +695,47 @@ export default function AcademicInformation({
     }
   };
 
+  const fieldRefs = useRef({});
+
+  useEffect(() => {
+    if (
+      targetField &&
+      targetField.sectionKey === "academicInformation" &&
+      targetField.fieldId
+    ) {
+      let refKey;
+
+      // Build the unique key for the ref based on the target field's properties
+      if (targetField.levelId) {
+        // For nested discipline fields (e.g., degreeName)
+        refKey = `${targetField.fieldId}-${targetField.levelId}-${targetField.fieldIndex}`;
+      } else if (
+        targetField.fieldIndex !== undefined &&
+        targetField.fieldIndex !== null
+      ) {
+        // For fields in simple arrays (e.g., campuses, top-level programmes)
+        refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
+      } else {
+        // For simple, non-array fields
+        refKey = targetField.fieldId;
+      }
+
+      const targetElement = fieldRefs.current[refKey];
+
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetElement.style.transition = "background-color 0.5s ease-in-out";
+        targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
+        return () => clearTimeout(timer); // Cleanup timer
+      }
+    }
+  }, [targetField]);
+
   return (
     <Box>
       <FeildShower
@@ -706,48 +748,54 @@ export default function AcademicInformation({
           {/* 3.1 Does the university */}
 
           <Grid size={12}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="isSRA"
-              fieldLabel="Does the university offer any programmes recognized by any
-                  other Statutory Regulatory Authority (SRA)"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
+            <Box
+              ref={(el) =>
+                (fieldRefs.current["isOffersRecognizedPrograms"] = el)
+              }
             >
-              <FormControl required>
-                <Typography variant="h6">
-                  3.1 Does the university offer any programmes recognized by any
-                  other Statutory Regulatory Authority (SRA)
-                  {requireSpan()}
-                </Typography>
-                <RadioGroup
-                  sx={{ mt: 1, color: "grey" }}
-                  row
-                  name="isSRA"
-                  value={values.isSRA}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
-                  />
-                </RadioGroup>
-                {touched.isSRA && errors.isSRA && (
-                  <Typography color="error" variant="caption">
-                    {errors.isSRA}
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="isSRA"
+                fieldLabel="Does the university offer any programmes recognized by any
+                  other Statutory Regulatory Authority (SRA)"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <FormControl required>
+                  <Typography variant="h6">
+                    3.1 Does the university offer any programmes recognized by
+                    any other Statutory Regulatory Authority (SRA)
+                    {requireSpan()}
                   </Typography>
-                )}
-              </FormControl>
-            </ClarifiableField>
+                  <RadioGroup
+                    sx={{ mt: 1, color: "grey" }}
+                    row
+                    name="isSRA"
+                    value={values.isSRA}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Yes"
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="No"
+                    />
+                  </RadioGroup>
+                  {touched.isSRA && errors.isSRA && (
+                    <Typography color="error" variant="caption">
+                      {errors.isSRA}
+                    </Typography>
+                  )}
+                </FormControl>
+              </ClarifiableField>
+            </Box>
           </Grid>
           <Grid size={12}>
             {values.isSRA === "yes" &&
@@ -761,80 +809,86 @@ export default function AcademicInformation({
                             SRA Recognition
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
-                          <ClarifiableField
-                            viewOnly={viewOnly}
-                            fieldName={`sraRecognitions[${index}].sraRecognition`}
-                            fieldLabel="Select"
-                            values={values}
-                            openClarificationDialog={openClarificationDialog}
+                          <Box
+                            ref={(el) =>
+                              (fieldRefs.current[`selectedSra-${index}`] = el)
+                            }
                           >
-                            <SelectDropdown
-                              disabled={clarificationId}
-                              fullWidth
-                              label={"Select"}
-                              name={`sraRecognitions[${index}].sraRecognition`}
-                              value={sra?.["sraRecognition"]}
-                              onChange={(e) => {
-                                const value = e.target.value;
-                                setFieldValue(
-                                  `sraRecognitions[${index}].sraRecognition`,
-                                  value
-                                );
-                                const updated = [
-                                  ...formik.values.sraRecognitions,
-                                ];
-                                const oldValue =
-                                  updated[index]["sraRecognition"];
-                                updated[index]["sraRecognition"] = value;
+                            <ClarifiableField
+                              viewOnly={viewOnly}
+                              fieldName={`sraRecognitions[${index}].sraRecognition`}
+                              fieldLabel="Select"
+                              values={values}
+                              openClarificationDialog={openClarificationDialog}
+                            >
+                              <SelectDropdown
+                                disabled={clarificationId}
+                                fullWidth
+                                label={"Select"}
+                                name={`sraRecognitions[${index}].sraRecognition`}
+                                value={sra?.["sraRecognition"]}
+                                onChange={(e) => {
+                                  const value = e.target.value;
+                                  setFieldValue(
+                                    `sraRecognitions[${index}].sraRecognition`,
+                                    value
+                                  );
+                                  const updated = [
+                                    ...formik.values.sraRecognitions,
+                                  ];
+                                  const oldValue =
+                                    updated[index]["sraRecognition"];
+                                  updated[index]["sraRecognition"] = value;
 
-                                setSelectedSrs((prev) => {
-                                  const filtered = prev.filter(
-                                    (v) => v !== oldValue
-                                  ); // remove old
-                                  return [...filtered, value];
-                                });
-                              }}
-                              error={
-                                touched?.sraRecognitions?.[index]?.[
-                                  "sraRecognition"
-                                ] &&
-                                Boolean(
+                                  setSelectedSrs((prev) => {
+                                    const filtered = prev.filter(
+                                      (v) => v !== oldValue
+                                    ); // remove old
+                                    return [...filtered, value];
+                                  });
+                                }}
+                                error={
+                                  touched?.sraRecognitions?.[index]?.[
+                                    "sraRecognition"
+                                  ] &&
+                                  Boolean(
+                                    errors?.sraRecognitions?.[index]?.[
+                                      "sraRecognition"
+                                    ]
+                                  )
+                                }
+                                helperText={
+                                  touched?.sraRecognitions?.[index]?.[
+                                    "sraRecognition"
+                                  ] &&
                                   errors?.sraRecognitions?.[index]?.[
                                     "sraRecognition"
                                   ]
-                                )
-                              }
-                              helperText={
-                                touched?.sraRecognitions?.[index]?.[
-                                  "sraRecognition"
-                                ] &&
-                                errors?.sraRecognitions?.[index]?.[
-                                  "sraRecognition"
-                                ]
-                              }
-                              options={sraFirstOption.filter(
-                                (opt) =>
-                                  !selectedSrs.includes(opt.value) ||
-                                  opt.value === sra?.["sraRecognition"]
-                              )}
-                              sx={styeleTextDropdwon}
-                              MenuProps={{
-                                PaperProps: {
-                                  sx: {
-                                    borderRadius: "10px",
-                                    boxShadow:
-                                      "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                                    mt: 1,
-                                    px: 14,
-                                    py: 5,
+                                }
+                                options={sraFirstOption.filter(
+                                  (opt) =>
+                                    !selectedSrs.includes(opt.value) ||
+                                    opt.value === sra?.["sraRecognition"]
+                                )}
+                                sx={styeleTextDropdwon}
+                                MenuProps={{
+                                  PaperProps: {
+                                    sx: {
+                                      borderRadius: "10px",
+                                      boxShadow:
+                                        "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                                      mt: 1,
+                                      px: 14,
+                                      py: 5,
+                                    },
                                   },
-                                },
-                                MenuListProps: {
-                                  disablePadding: true,
-                                },
-                              }}
-                            />
-                          </ClarifiableField>
+                                  MenuListProps: {
+                                    disablePadding: true,
+                                  },
+                                }}
+                              />
+                            </ClarifiableField>
+                          </Box>
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
                           <Box
@@ -843,66 +897,76 @@ export default function AcademicInformation({
                             justifyContent={"flex-start"}
                             mt={5}
                           >
-                            <ClarifiableField
-                              viewOnly={viewOnly}
-                              fieldName={`sraRecognitions[${index}].isSRAFile`}
-                              fieldLabel="Choose a file"
-                              values={values}
-                              openClarificationDialog={openClarificationDialog}
+                            <Box
+                              ref={(el) =>
+                                (fieldRefs.current[
+                                  `recognitionDocument-${index}`
+                                ] = el)
+                              }
                             >
-                              <MuiFileUploadComponent
-                                disabled={clarificationId}
-                                name={`sraRecognitions[${index}].isSRAFile`}
-                                value={sra?.isSRAFile}
-                                onClear={() => {
-                                  handleFileClear(
-                                    `sraRecognitions[${index}].isSRAFile`
-                                  );
-                                }}
-                                acceptedFileTypes={values?.isSRAFileType}
-                                onFileSelect={(file, error) => {
-                                  handleFileSelect(
-                                    file,
-                                    error,
-                                    `sraRecognitions[${index}].isSRAFile`
-                                  );
-                                }}
-                                onUpload={async (file) => {
-                                  const response = await handleUpload(
-                                    file,
-                                    `sraRecognitions[${index}].isSRAFile`
-                                  );
-                                  if (response?.success) {
-                                    handleUploadSuccess(
-                                      response,
+                              <ClarifiableField
+                                viewOnly={viewOnly}
+                                fieldName={`sraRecognitions[${index}].isSRAFile`}
+                                fieldLabel="Choose a file"
+                                values={values}
+                                openClarificationDialog={
+                                  openClarificationDialog
+                                }
+                              >
+                                <MuiFileUploadComponent
+                                  disabled={clarificationId}
+                                  name={`sraRecognitions[${index}].isSRAFile`}
+                                  value={sra?.isSRAFile}
+                                  onClear={() => {
+                                    handleFileClear(
                                       `sraRecognitions[${index}].isSRAFile`
                                     );
-                                    dispatch(setUploadFileTitle(false));
-                                    await formik.setFieldValue(
-                                      `sraRecognitions[${index}].isSRAFileId`,
-                                      response?.data?.mediaId || ""
+                                  }}
+                                  acceptedFileTypes={values?.isSRAFileType}
+                                  onFileSelect={(file, error) => {
+                                    handleFileSelect(
+                                      file,
+                                      error,
+                                      `sraRecognitions[${index}].isSRAFile`
                                     );
-                                    return response;
+                                  }}
+                                  onUpload={async (file) => {
+                                    const response = await handleUpload(
+                                      file,
+                                      `sraRecognitions[${index}].isSRAFile`
+                                    );
+                                    if (response?.success) {
+                                      handleUploadSuccess(
+                                        response,
+                                        `sraRecognitions[${index}].isSRAFile`
+                                      );
+                                      dispatch(setUploadFileTitle(false));
+                                      await formik.setFieldValue(
+                                        `sraRecognitions[${index}].isSRAFileId`,
+                                        response?.data?.mediaId || ""
+                                      );
+                                      return response;
+                                    }
+                                  }}
+                                  maxFileSizeMB={values.isSRAFileSize}
+                                  fullWidth
+                                  fError={
+                                    errors?.sraRecognitions?.[index]
+                                      ?.isSRAFileId ||
+                                    (sra?.isSRAFile &&
+                                      !sra?.isSRAFileId &&
+                                      `Click the upload icon to upload the PDF.`)
                                   }
-                                }}
-                                maxFileSizeMB={values.isSRAFileSize}
-                                fullWidth
-                                fError={
-                                  errors?.sraRecognitions?.[index]
-                                    ?.isSRAFileId ||
-                                  (sra?.isSRAFile &&
-                                    !sra?.isSRAFileId &&
-                                    `Click the upload icon to upload the PDF.`)
-                                }
-                                onBlur={handleBlur}
-                                title={"Choose a file"}
-                                mediaId={
-                                  values?.sraRecognitions?.[index]
-                                    ?.isSRAFileId || ""
-                                }
-                                formik={formik}
-                              />
-                            </ClarifiableField>
+                                  onBlur={handleBlur}
+                                  title={"Choose a file"}
+                                  mediaId={
+                                    values?.sraRecognitions?.[index]
+                                      ?.isSRAFileId || ""
+                                  }
+                                  formik={formik}
+                                />
+                              </ClarifiableField>
+                            </Box>
                           </Box>
                         </Grid>
                       </Grid>
@@ -914,48 +978,50 @@ export default function AcademicInformation({
           {/* 3.2 Does the university have a duly recognized */}
 
           <Grid size={12}>
-            <FormControl required>
-              <Typography variant="h6">
-                3.2 Does the university have a duly recognized Regional
-                Centre/Offshore/off campus/multiple campus/PG Center
-                {requireSpan()}
-              </Typography>
-              <ClarifiableField
-                viewOnly={viewOnly}
-                fieldName="hasRegionalCentre"
-                fieldLabel="Does the university have a duly recognized Regional
-                Centre/Offshore/off campus/multiple campus/PG Center"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              >
-                <RadioGroup
-                  row
-                  name="hasRegionalCentre"
-                  value={values.hasRegionalCentre}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  sx={{ mt: 2, color: "grey" }}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
-                  />
-                </RadioGroup>
-              </ClarifiableField>
-              {touched.hasRegionalCentre && errors.hasRegionalCentre && (
-                <Typography color="error" variant="caption">
-                  {errors.hasRegionalCentre}
+            <Box ref={(el) => (fieldRefs.current["isRecognized"] = el)}>
+              <FormControl required>
+                <Typography variant="h6">
+                  3.2 Does the university have a duly recognized Regional
+                  Centre/Offshore/off campus/multiple campus/PG Center
+                  {requireSpan()}
                 </Typography>
-              )}
-            </FormControl>
+                <ClarifiableField
+                  viewOnly={viewOnly}
+                  fieldName="hasRegionalCentre"
+                  fieldLabel="Does the university have a duly recognized Regional
+                Centre/Offshore/off campus/multiple campus/PG Center"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
+                >
+                  <RadioGroup
+                    row
+                    name="hasRegionalCentre"
+                    value={values.hasRegionalCentre}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    sx={{ mt: 2, color: "grey" }}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Yes"
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="No"
+                    />
+                  </RadioGroup>
+                </ClarifiableField>
+                {touched.hasRegionalCentre && errors.hasRegionalCentre && (
+                  <Typography color="error" variant="caption">
+                    {errors.hasRegionalCentre}
+                  </Typography>
+                )}
+              </FormControl>
+            </Box>
           </Grid>
 
           {values.hasRegionalCentre === "yes" &&
@@ -967,33 +1033,39 @@ export default function AcademicInformation({
                       <Typography variant="h6">
                         Name of the Campus/Centre
                       </Typography>
-                      <ClarifiableField
-                        viewOnly={viewOnly}
-                        fieldName={`campuses[${index}].nameofcampus`}
-                        fieldLabel="Name of the University"
-                        values={values}
-                        openClarificationDialog={openClarificationDialog}
+                      <Box
+                        ref={(el) =>
+                          (fieldRefs.current[`campusName-${index}`] = el)
+                        }
                       >
-                        <TextField
-                          disabled={clarificationId}
-                          autoComplete="off"
-                          fullWidth
-                          label="Name of the University"
-                          name={`campuses[${index}].nameofcampus`}
-                          value={campus.nameofcampus}
-                          onChange={handleChange}
-                          error={
-                            touched?.campuses?.[index]?.nameofcampus &&
-                            Boolean(errors?.campuses?.[index]?.nameofcampus)
-                          }
-                          helperText={
-                            touched?.campuses?.[index]?.nameofcampus &&
-                            errors?.campuses?.[index]?.nameofcampus
-                          }
-                          size="medium"
-                          sx={textField}
-                        />
-                      </ClarifiableField>
+                        <ClarifiableField
+                          viewOnly={viewOnly}
+                          fieldName={`campuses[${index}].nameofcampus`}
+                          fieldLabel="Name of the University"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <TextField
+                            disabled={clarificationId}
+                            autoComplete="off"
+                            fullWidth
+                            label="Name of the University"
+                            name={`campuses[${index}].nameofcampus`}
+                            value={campus.nameofcampus}
+                            onChange={handleChange}
+                            error={
+                              touched?.campuses?.[index]?.nameofcampus &&
+                              Boolean(errors?.campuses?.[index]?.nameofcampus)
+                            }
+                            helperText={
+                              touched?.campuses?.[index]?.nameofcampus &&
+                              errors?.campuses?.[index]?.nameofcampus
+                            }
+                            size="medium"
+                            sx={textField}
+                          />
+                        </ClarifiableField>
+                      </Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, md: 6 }}>
@@ -1007,201 +1079,225 @@ export default function AcademicInformation({
                         justifyContent="flex-start"
                         mt={1}
                       >
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`campuses[${index}].uploadUGC`}
-                          fieldLabel="Upload UGC/MoE approval letter/provision in the
-                        university act"
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[`approvalDocument-${index}`] =
+                              el)
+                          }
                         >
-                          <MuiFileUploadComponent
-                            disabled={clarificationId}
-                            name={`campuses[${index}].uploadUGC`}
-                            // value={values?.[`campuses[${index}].uploadUGC`]}
-                            value={campus.uploadUGC || null}
-                            onClear={() => {
-                              handleFileClear(`campuses[${index}].uploadUGC`);
-                            }}
-                            acceptedFileTypes=".pdf"
-                            onFileSelect={(file, error) => {
-                              handleFileSelect(
-                                file,
-                                error,
-                                `campuses[${index}].uploadUGC`
-                              );
-                              if (file != null) {
-                                dispatch(setUploadFileTitle(true));
-                              }
-                            }}
-                            onUpload={async (file) => {
-                              const response = await handleUpload(
-                                file,
-                                `campuses[${index}].uploadUGC`
-                              );
-                              if (response?.success) {
-                                handleUploadSuccess(
-                                  response,
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`campuses[${index}].uploadUGC`}
+                            fieldLabel="Upload UGC/MoE approval letter/provision in the
+                        university act"
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <MuiFileUploadComponent
+                              disabled={clarificationId}
+                              name={`campuses[${index}].uploadUGC`}
+                              // value={values?.[`campuses[${index}].uploadUGC`]}
+                              value={campus.uploadUGC || null}
+                              onClear={() => {
+                                handleFileClear(`campuses[${index}].uploadUGC`);
+                              }}
+                              acceptedFileTypes=".pdf"
+                              onFileSelect={(file, error) => {
+                                handleFileSelect(
+                                  file,
+                                  error,
                                   `campuses[${index}].uploadUGC`
                                 );
-                                dispatch(setUploadFileTitle(false));
-                                await formik.setFieldValue(
-                                  `campuses[${index}].uploadUGCFileId`,
-                                  response?.data?.mediaId || ""
+                                if (file != null) {
+                                  dispatch(setUploadFileTitle(true));
+                                }
+                              }}
+                              onUpload={async (file) => {
+                                const response = await handleUpload(
+                                  file,
+                                  `campuses[${index}].uploadUGC`
                                 );
-                                dispatch(setUploadFileTitle(false));
-                                return response;
+                                if (response?.success) {
+                                  handleUploadSuccess(
+                                    response,
+                                    `campuses[${index}].uploadUGC`
+                                  );
+                                  dispatch(setUploadFileTitle(false));
+                                  await formik.setFieldValue(
+                                    `campuses[${index}].uploadUGCFileId`,
+                                    response?.data?.mediaId || ""
+                                  );
+                                  dispatch(setUploadFileTitle(false));
+                                  return response;
+                                }
+                              }}
+                              maxFileSizeMB={values.uploadUGCFileSize}
+                              fullWidth
+                              fError={
+                                errors?.campuses?.[index]?.uploadUGCFileId ||
+                                (campus?.uploadUGC &&
+                                  !campus?.uploadUGCFileId &&
+                                  `Click the upload icon to upload the PDF.`)
                               }
-                            }}
-                            maxFileSizeMB={values.uploadUGCFileSize}
-                            fullWidth
-                            fError={
-                              errors?.campuses?.[index]?.uploadUGCFileId ||
-                              (campus?.uploadUGC &&
-                                !campus?.uploadUGCFileId &&
-                                `Click the upload icon to upload the PDF.`)
-                            }
-                            onBlur={handleBlur}
-                            title={"Choose a file"}
-                            mediaId={
-                              values?.campuses?.[index]?.uploadUGCFileId || ""
-                            }
-                            formik={formik}
-                          />
-                        </ClarifiableField>
+                              onBlur={handleBlur}
+                              title={"Choose a file"}
+                              mediaId={
+                                values?.campuses?.[index]?.uploadUGCFileId || ""
+                              }
+                              formik={formik}
+                            />
+                          </ClarifiableField>
+                        </Box>
                       </Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, md: 6 }}>
-                      <ClarifiableField
-                        viewOnly={viewOnly}
-                        fieldName={`campuses[${index}].country`}
-                        fieldLabel="country"
-                        values={values}
-                        openClarificationDialog={openClarificationDialog}
+                      <Box
+                        ref={(el) =>
+                          (fieldRefs.current[`country-${index}`] = el)
+                        }
                       >
-                        <FormControl component="fieldset">
-                          <RadioGroup
-                            sx={{ color: "grey" }}
-                            row
-                            name={`campuses[${index}].country`}
-                            value={campus.country}
-                            onChange={handleChange}
-                          >
-                            <Typography
-                              variant="h6"
-                              mt={0.5}
-                              fontWeight={500}
-                              color="black"
-                              px={1}
+                        <ClarifiableField
+                          viewOnly={viewOnly}
+                          fieldName={`campuses[${index}].country`}
+                          fieldLabel="country"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <FormControl component="fieldset">
+                            <RadioGroup
+                              sx={{ color: "grey" }}
+                              row
+                              name={`campuses[${index}].country`}
+                              value={campus.country}
+                              onChange={handleChange}
                             >
-                              Country
-                            </Typography>
-                            <FormControlLabel
-                              disabled={clarificationId}
-                              value="yes"
-                              control={<Radio sx={{ color: "grey" }} />}
-                              label="India"
-                            />
-                            <FormControlLabel
-                              disabled={clarificationId}
-                              value="no"
-                              control={<Radio sx={{ color: "grey" }} />}
-                              label="Other"
-                            />
-                          </RadioGroup>
-                        </FormControl>
-                      </ClarifiableField>
-                      <ClarifiableField
-                        viewOnly={viewOnly}
-                        fieldName={`campuses[${index}].state`}
-                        fieldLabel="Select"
-                        values={values}
-                        openClarificationDialog={openClarificationDialog}
+                              <Typography
+                                variant="h6"
+                                mt={0.5}
+                                fontWeight={500}
+                                color="black"
+                                px={1}
+                              >
+                                Country
+                              </Typography>
+                              <FormControlLabel
+                                disabled={clarificationId}
+                                value="yes"
+                                control={<Radio sx={{ color: "grey" }} />}
+                                label="India"
+                              />
+                              <FormControlLabel
+                                disabled={clarificationId}
+                                value="no"
+                                control={<Radio sx={{ color: "grey" }} />}
+                                label="Other"
+                              />
+                            </RadioGroup>
+                          </FormControl>
+                        </ClarifiableField>
+                      </Box>
+                      <Box
+                        ref={(el) => (fieldRefs.current[`state-${index}`] = el)}
                       >
-                        {campus.country === "yes" ? (
-                          <SelectDropdown
-                            disabled={clarificationId}
-                            fullWidth
-                            label="Select"
-                            name={`campuses[${index}].state`}
-                            value={campus.state}
-                            onChange={handleChange}
-                            error={
-                              touched?.campuses?.[index]?.state &&
-                              Boolean(errors?.campuses?.[index]?.state)
-                            }
-                            helperText={
-                              touched?.campuses?.[index]?.state &&
-                              errors?.campuses?.[index]?.state
-                            }
-                            options={sateOp}
-                            sx={styeleTextDropdwon}
-                            MenuProps={{
-                              PaperProps: {
-                                sx: {
-                                  borderRadius: "10px",
-                                  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                                  px: 14,
-                                  py: 5,
+                        <ClarifiableField
+                          viewOnly={viewOnly}
+                          fieldName={`campuses[${index}].state`}
+                          fieldLabel="Select"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          {campus.country === "yes" ? (
+                            <SelectDropdown
+                              disabled={clarificationId}
+                              fullWidth
+                              label="Select"
+                              name={`campuses[${index}].state`}
+                              value={campus.state}
+                              onChange={handleChange}
+                              error={
+                                touched?.campuses?.[index]?.state &&
+                                Boolean(errors?.campuses?.[index]?.state)
+                              }
+                              helperText={
+                                touched?.campuses?.[index]?.state &&
+                                errors?.campuses?.[index]?.state
+                              }
+                              options={sateOp}
+                              sx={styeleTextDropdwon}
+                              MenuProps={{
+                                PaperProps: {
+                                  sx: {
+                                    borderRadius: "10px",
+                                    boxShadow:
+                                      "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                                    px: 14,
+                                    py: 5,
+                                  },
                                 },
-                              },
-                              MenuListProps: {
-                                disablePadding: true,
-                              },
-                            }}
-                          />
-                        ) : (
-                          <TextField
-                            disabled={clarificationId}
-                            fullWidth
-                            label="Enter Country Name"
-                            name={`campuses[${index}].state`}
-                            value={campus.state}
-                            onChange={handleChange}
-                            error={
-                              touched?.campuses?.[index]?.state &&
-                              Boolean(errors?.campuses?.[index]?.state)
-                            }
-                            helperText={
-                              touched?.campuses?.[index]?.state &&
-                              errors?.campuses?.[index]?.state
-                            }
-                            sx={textField}
-                          />
-                        )}
-                      </ClarifiableField>
+                                MenuListProps: {
+                                  disablePadding: true,
+                                },
+                              }}
+                            />
+                          ) : (
+                            <TextField
+                              disabled={clarificationId}
+                              fullWidth
+                              label="Enter Country Name"
+                              name={`campuses[${index}].state`}
+                              value={campus.state}
+                              onChange={handleChange}
+                              error={
+                                touched?.campuses?.[index]?.state &&
+                                Boolean(errors?.campuses?.[index]?.state)
+                              }
+                              helperText={
+                                touched?.campuses?.[index]?.state &&
+                                errors?.campuses?.[index]?.state
+                              }
+                              sx={textField}
+                            />
+                          )}
+                        </ClarifiableField>
+                      </Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
                       <Typography variant="h6">Address</Typography>
-                      <ClarifiableField
-                        viewOnly={viewOnly}
-                        fieldName={`campuses[${index}].address`}
-                        fieldLabel="Address"
-                        values={values}
-                        openClarificationDialog={openClarificationDialog}
+                      <Box
+                        ref={(el) =>
+                          (fieldRefs.current[`address-${index}`] = el)
+                        }
                       >
-                        <TextField
-                          disabled={clarificationId}
-                          autoComplete="off"
-                          fullWidth
-                          label="Address"
-                          name={`campuses[${index}].address`}
-                          value={campus.address}
-                          onChange={handleChange}
-                          error={
-                            touched?.campuses?.[index]?.address &&
-                            Boolean(errors?.campuses?.[index]?.address)
-                          }
-                          helperText={
-                            touched?.campuses?.[index]?.address &&
-                            errors?.campuses?.[index]?.address
-                          }
-                          size="medium"
-                          sx={textField}
-                        />
-                      </ClarifiableField>
+                        <ClarifiableField
+                          viewOnly={viewOnly}
+                          fieldName={`campuses[${index}].address`}
+                          fieldLabel="Address"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <TextField
+                            disabled={clarificationId}
+                            autoComplete="off"
+                            fullWidth
+                            label="Address"
+                            name={`campuses[${index}].address`}
+                            value={campus.address}
+                            onChange={handleChange}
+                            error={
+                              touched?.campuses?.[index]?.address &&
+                              Boolean(errors?.campuses?.[index]?.address)
+                            }
+                            helperText={
+                              touched?.campuses?.[index]?.address &&
+                              errors?.campuses?.[index]?.address
+                            }
+                            size="medium"
+                            sx={textField}
+                          />
+                        </ClarifiableField>
+                      </Box>
                     </Grid>
                   </Grid>
                 </Box>
@@ -1219,52 +1315,68 @@ export default function AcademicInformation({
             const dateKey = `${section.name}Date`;
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
-                <ClarifiableField
-                  viewOnly={viewOnly}
-                  fieldName={section.name}
-                  fieldLabel={section.label}
-                  values={values}
-                  openClarificationDialog={openClarificationDialog}
+                <Box
+                  ref={(el) =>
+                    (fieldRefs.current[`${section.name}_recognitionStatus`] =
+                      el)
+                  }
                 >
-                  <FormControl component="fieldset">
-                    <Typography variant="h6" mb={1}>
-                      {section.label}
-                    </Typography>
-
-                    <RadioGroup
-                      row
-                      name={section.name}
-                      value={values[section.name]}
-                      onChange={handleChange}
-                      sx={{ color: "grey" }}
-                    >
-                      {["Yes", "No", "Not Applicable"].map((option) => (
-                        <FormControlLabel
-                          disabled={clarificationId}
-                          key={option}
-                          value={option}
-                          control={<Radio sx={{ color: "grey" }} />}
-                          label={
-                            option === "notapplicable"
-                              ? "Not applicable"
-                              : option.charAt(0).toUpperCase() + option.slice(1)
-                          }
-                        />
-                      ))}
-                    </RadioGroup>
-
-                    {touched[section.name] && errors[section.name] && (
-                      <Typography color="error" variant="caption">
-                        {errors[section.name]}
+                  <ClarifiableField
+                    viewOnly={viewOnly}
+                    fieldName={section.name}
+                    fieldLabel={section.label}
+                    values={values}
+                    openClarificationDialog={openClarificationDialog}
+                  >
+                    <FormControl component="fieldset">
+                      <Typography variant="h6" mb={1}>
+                        {section.label}
                       </Typography>
-                    )}
-                  </FormControl>
-                </ClarifiableField>
+
+                      <RadioGroup
+                        row
+                        name={section.name}
+                        value={values[section.name]}
+                        onChange={handleChange}
+                        sx={{ color: "grey" }}
+                      >
+                        {["Yes", "No", "Not Applicable"].map((option) => (
+                          <FormControlLabel
+                            disabled={clarificationId}
+                            key={option}
+                            value={option}
+                            control={<Radio sx={{ color: "grey" }} />}
+                            label={
+                              option === "notapplicable"
+                                ? "Not applicable"
+                                : option.charAt(0).toUpperCase() +
+                                  option.slice(1)
+                            }
+                          />
+                        ))}
+                      </RadioGroup>
+
+                      {touched[section.name] && errors[section.name] && (
+                        <Typography color="error" variant="caption">
+                          {errors[section.name]}
+                        </Typography>
+                      )}
+                    </FormControl>
+                  </ClarifiableField>
+                </Box>
 
                 {section.showFileAndDate && values[section.name] === "Yes" && (
                   <>
                     {/* File Upload */}
-                    <Box display="flex" mt={1}>
+                    <Box
+                      display="flex"
+                      mt={1}
+                      ref={(el) =>
+                        (fieldRefs.current[
+                          `${section.name}_recognitionDocument`
+                        ] = el)
+                      }
+                    >
                       <ClarifiableField
                         viewOnly={viewOnly}
                         fieldName={`${section.name}File`}
@@ -1319,7 +1431,13 @@ export default function AcademicInformation({
                     </Box>
 
                     {/* Date Picker */}
-                    <Box>
+                    <Box
+                      ref={(el) =>
+                        (fieldRefs.current[
+                          `${section.name}_dateOfRecognition`
+                        ] = el)
+                      }
+                    >
                       <ClarifiableField
                         viewOnly={viewOnly}
                         fieldName={dateKey}
@@ -1374,61 +1492,12 @@ export default function AcademicInformation({
               Ministry/Authority?
               {requireSpan()}
             </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="isUniversityministry"
-              fieldLabel="Is the university direct under the purview of the parent
-              Ministry/Authority?"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl component="fieldset">
-                <RadioGroup
-                  sx={{ color: "grey" }}
-                  row
-                  name="isUniversityministry"
-                  value={values.isUniversityministry}
-                  onChange={(e) => {
-                    handleChange(e);
-                    if (
-                      e.target.name === "isUniversityministry" &&
-                      e.target.value === "no"
-                    ) {
-                      setFieldValue("isUniversitystatecentral", "");
-                      setFieldValue("nameofministry", "");
-                      setFieldValue("isministryFile", null);
-                    }
-                  }}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
-                  />
-                </RadioGroup>
-                {touched.isUniversityministry &&
-                  errors.isUniversityministry && (
-                    <Typography color="error" variant="caption">
-                      {errors.isUniversityministry}
-                    </Typography>
-                  )}
-              </FormControl>
-            </ClarifiableField>
-          </Grid>
-
-          {values.isUniversityministry === "yes" && (
-            <Grid size={12}>
+            <Box ref={(el) => (fieldRefs.current["isUnderJurisdiction"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
-                fieldName="isUniversitystatecentral"
-                fieldLabel="is university state central"
+                fieldName="isUniversityministry"
+                fieldLabel="Is the university direct under the purview of the parent
+              Ministry/Authority?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
               >
@@ -1436,75 +1505,134 @@ export default function AcademicInformation({
                   <RadioGroup
                     sx={{ color: "grey" }}
                     row
-                    name="isUniversitystatecentral"
-                    value={values.isUniversitystatecentral}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
+                    name="isUniversityministry"
+                    value={values.isUniversityministry}
+                    onChange={(e) => {
+                      handleChange(e);
+                      if (
+                        e.target.name === "isUniversityministry" &&
+                        e.target.value === "no"
+                      ) {
+                        setFieldValue("isUniversitystatecentral", "");
+                        setFieldValue("nameofministry", "");
+                        setFieldValue("isministryFile", null);
+                      }
+                    }}
                   >
                     <FormControlLabel
                       disabled={clarificationId}
-                      value="State"
+                      value="yes"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="State"
+                      label="Yes"
                     />
                     <FormControlLabel
                       disabled={clarificationId}
-                      value="Central"
+                      value="no"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Central"
+                      label="No"
                     />
                   </RadioGroup>
-                  {touched.isUniversitystatecentral &&
-                    errors.isUniversitystatecentral && (
+                  {touched.isUniversityministry &&
+                    errors.isUniversityministry && (
                       <Typography color="error" variant="caption">
-                        {errors.isUniversitystatecentral}
+                        {errors.isUniversityministry}
                       </Typography>
                     )}
                 </FormControl>
               </ClarifiableField>
+            </Box>
+          </Grid>
+
+          {values.isUniversityministry === "yes" && (
+            <Grid size={12}>
+              <Box ref={(el) => (fieldRefs.current["jurisdictionType"] = el)}>
+                <ClarifiableField
+                  viewOnly={viewOnly}
+                  fieldName="isUniversitystatecentral"
+                  fieldLabel="is university state central"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
+                >
+                  <FormControl component="fieldset">
+                    <RadioGroup
+                      sx={{ color: "grey" }}
+                      row
+                      name="isUniversitystatecentral"
+                      value={values.isUniversitystatecentral}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                    >
+                      <FormControlLabel
+                        disabled={clarificationId}
+                        value="State"
+                        control={<Radio sx={{ color: "grey" }} />}
+                        label="State"
+                      />
+                      <FormControlLabel
+                        disabled={clarificationId}
+                        value="Central"
+                        control={<Radio sx={{ color: "grey" }} />}
+                        label="Central"
+                      />
+                    </RadioGroup>
+                    {touched.isUniversitystatecentral &&
+                      errors.isUniversitystatecentral && (
+                        <Typography color="error" variant="caption">
+                          {errors.isUniversitystatecentral}
+                        </Typography>
+                      )}
+                  </FormControl>
+                </ClarifiableField>
+              </Box>
             </Grid>
           )}
 
           {["State", "Central"].includes(values.isUniversitystatecentral) && (
             <>
               <Grid size={{ xs: 12, md: 6 }}>
-                <ClarifiableField
-                  viewOnly={viewOnly}
-                  fieldName="nameofministry"
-                  fieldLabel="Select"
-                  values={values}
-                  openClarificationDialog={openClarificationDialog}
+                <Box
+                  ref={(el) => (fieldRefs.current["nameOfTheMinistry"] = el)}
                 >
-                  <SelectDropdown
-                    disabled={clarificationId}
-                    fullWidth
-                    label="Select"
-                    name="nameofministry"
-                    value={values.nameofministry}
-                    onChange={handleChange}
-                    error={
-                      touched.nameofministry && Boolean(errors.nameofministry)
-                    }
-                    helperText={touched.nameofministry && errors.nameofministry}
-                    sx={styeleTextDropdwon}
-                    options={parentMinistryOption}
-                    MenuProps={{
-                      PaperProps: {
-                        sx: {
-                          borderRadius: "10px",
-                          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                          mt: 1,
-                          px: 14,
-                          py: 5,
+                  <ClarifiableField
+                    viewOnly={viewOnly}
+                    fieldName="nameofministry"
+                    fieldLabel="Select"
+                    values={values}
+                    openClarificationDialog={openClarificationDialog}
+                  >
+                    <SelectDropdown
+                      disabled={clarificationId}
+                      fullWidth
+                      label="Select"
+                      name="nameofministry"
+                      value={values.nameofministry}
+                      onChange={handleChange}
+                      error={
+                        touched.nameofministry && Boolean(errors.nameofministry)
+                      }
+                      helperText={
+                        touched.nameofministry && errors.nameofministry
+                      }
+                      sx={styeleTextDropdwon}
+                      options={parentMinistryOption}
+                      MenuProps={{
+                        PaperProps: {
+                          sx: {
+                            borderRadius: "10px",
+                            boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                            mt: 1,
+                            px: 14,
+                            py: 5,
+                          },
                         },
-                      },
-                      MenuListProps: {
-                        disablePadding: true,
-                      },
-                    }}
-                    placeholder="Name of the Ministry"
-                  />
-                </ClarifiableField>
+                        MenuListProps: {
+                          disablePadding: true,
+                        },
+                      }}
+                      placeholder="Name of the Ministry"
+                    />
+                  </ClarifiableField>
+                </Box>
               </Grid>
 
               <Grid size={{ xs: 12, md: 6 }}>
@@ -1514,48 +1642,54 @@ export default function AcademicInformation({
                   justifyContent="flex-start"
                   mt={1}
                 >
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="isministryFile"
-                    fieldLabel="Upload proof of establishment"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) =>
+                      (fieldRefs.current["jurisdictionDocument"] = el)
+                    }
                   >
-                    <MuiFileUploadComponent
-                      disabled={clarificationId}
-                      name="isministryFile"
-                      value={values?.isministryFile}
-                      onClear={() => {
-                        handleFileClear(`isministryFile`);
-                      }}
-                      acceptedFileTypes=".pdf"
-                      onFileSelect={(file, error) =>
-                        handleFileSelect(file, error, "isministryFile")
-                      }
-                      onUpload={async (file) => {
-                        const response = await handleUpload(
-                          file,
-                          "isministryFile"
-                        );
-                        if (response?.success) {
-                          handleUploadSuccess(response, "isministry");
-                          return response;
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="isministryFile"
+                      fieldLabel="Upload proof of establishment"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <MuiFileUploadComponent
+                        disabled={clarificationId}
+                        name="isministryFile"
+                        value={values?.isministryFile}
+                        onClear={() => {
+                          handleFileClear(`isministryFile`);
+                        }}
+                        acceptedFileTypes=".pdf"
+                        onFileSelect={(file, error) =>
+                          handleFileSelect(file, error, "isministryFile")
                         }
-                      }}
-                      maxFileSizeMB={values.isministryFileSize}
-                      fullWidth
-                      fError={
-                        errors?.isministryFileId ||
-                        (formik.values?.isministryFile &&
-                          !formik.values?.isministryFileId &&
-                          `Click the upload icon to upload the PDF.`)
-                      }
-                      onBlur={handleBlur}
-                      title="Upload proof of establishment"
-                      mediaId={values.isministryFileId || ""}
-                      formik={formik}
-                    />
-                  </ClarifiableField>
+                        onUpload={async (file) => {
+                          const response = await handleUpload(
+                            file,
+                            "isministryFile"
+                          );
+                          if (response?.success) {
+                            handleUploadSuccess(response, "isministry");
+                            return response;
+                          }
+                        }}
+                        maxFileSizeMB={values.isministryFileSize}
+                        fullWidth
+                        fError={
+                          errors?.isministryFileId ||
+                          (formik.values?.isministryFile &&
+                            !formik.values?.isministryFileId &&
+                            `Click the upload icon to upload the PDF.`)
+                        }
+                        onBlur={handleBlur}
+                        title="Upload proof of establishment"
+                        mediaId={values.isministryFileId || ""}
+                        formik={formik}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Box>
               </Grid>
             </>
@@ -1578,85 +1712,99 @@ export default function AcademicInformation({
                   <Grid container spacing={2} alignItems="center">
                     <Grid size={5}>
                       <Typography variant="subtitle1">Level</Typography>
-                      <ClarifiableField
-                        viewOnly={viewOnly}
-                        fieldName={`programmes[${pIndex}].level`}
-                        fieldLabel="Level"
-                        values={values}
-                        openClarificationDialog={openClarificationDialog}
+                      <Box
+                        ref={(el) =>
+                          (fieldRefs.current[`level-${pIndex}`] = el)
+                        }
                       >
-                        <SelectDropdown
-                          disabled={clarificationId}
-                          autoComplete="off"
-                          fullWidth
-                          name={`programmes[${pIndex}].level`}
-                          value={prog.level}
-                          onChange={(e) => {
-                            handleProgrammeChange(
-                              pIndex,
-                              "level",
-                              e.target.value
-                            );
-                          }}
-                          onBlur={handleBlur}
-                          error={
-                            Boolean(errors?.programmes?.[pIndex]?.level) &&
-                            Boolean(touched?.programmes?.[pIndex]?.level)
-                          }
-                          helperText={
-                            touched?.programmes?.[pIndex]?.level &&
-                            errors?.programmes?.[pIndex]?.level
-                          }
-                          options={levelOption.filter(
-                            (opt) =>
-                              !selectedLevels.includes(opt.value) ||
-                              opt.value === prog.level
-                          )}
-                          sx={styeleTextDropdwon}
-                        />
-                      </ClarifiableField>
+                        <ClarifiableField
+                          viewOnly={viewOnly}
+                          fieldName={`programmes[${pIndex}].level`}
+                          fieldLabel="Level"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <SelectDropdown
+                            disabled={clarificationId}
+                            autoComplete="off"
+                            fullWidth
+                            name={`programmes[${pIndex}].level`}
+                            value={prog.level}
+                            onChange={(e) => {
+                              handleProgrammeChange(
+                                pIndex,
+                                "level",
+                                e.target.value
+                              );
+                            }}
+                            onBlur={handleBlur}
+                            error={
+                              Boolean(errors?.programmes?.[pIndex]?.level) &&
+                              Boolean(touched?.programmes?.[pIndex]?.level)
+                            }
+                            helperText={
+                              touched?.programmes?.[pIndex]?.level &&
+                              errors?.programmes?.[pIndex]?.level
+                            }
+                            options={levelOption.filter(
+                              (opt) =>
+                                !selectedLevels.includes(opt.value) ||
+                                opt.value === prog.level
+                            )}
+                            sx={styeleTextDropdwon}
+                          />
+                        </ClarifiableField>
+                      </Box>
                     </Grid>
 
                     <Grid size={5}>
                       <Typography variant="subtitle1">
                         No. of Programmes
                       </Typography>
-                      <ClarifiableField
-                        viewOnly={viewOnly}
-                        fieldName={`programmes[${pIndex}].numberOfProgrammes`}
-                        fieldLabel="No. of Programmes"
-                        values={values}
-                        openClarificationDialog={openClarificationDialog}
+                      <Box
+                        ref={(el) =>
+                          (fieldRefs.current[`numberOfPrograms-${pIndex}`] = el)
+                        }
                       >
-                        <TextField
-                          disabled={clarificationId}
-                          autoComplete="off"
-                          fullWidth
-                          name={`programmes[${pIndex}].numberOfProgrammes`}
-                          value={prog.numberOfProgrammes}
-                          onChange={(e) =>
-                            handleProgrammeChange(
-                              pIndex,
-                              "numberOfProgrammes",
-                              e.target.value
-                            )
-                          }
-                          onBlur={handleBlur}
-                          error={
-                            Boolean(
+                        <ClarifiableField
+                          viewOnly={viewOnly}
+                          fieldName={`programmes[${pIndex}].numberOfProgrammes`}
+                          fieldLabel="No. of Programmes"
+                          values={values}
+                          openClarificationDialog={openClarificationDialog}
+                        >
+                          <TextField
+                            disabled={clarificationId}
+                            autoComplete="off"
+                            fullWidth
+                            name={`programmes[${pIndex}].numberOfProgrammes`}
+                            value={prog.numberOfProgrammes}
+                            onChange={(e) =>
+                              handleProgrammeChange(
+                                pIndex,
+                                "numberOfProgrammes",
+                                e.target.value
+                              )
+                            }
+                            onBlur={handleBlur}
+                            error={
+                              Boolean(
+                                errors?.programmes?.[pIndex]?.numberOfProgrammes
+                              ) &&
+                              Boolean(
+                                touched?.programmes?.[pIndex]
+                                  ?.numberOfProgrammes
+                              )
+                            }
+                            helperText={
+                              touched?.programmes?.[pIndex]
+                                ?.numberOfProgrammes &&
                               errors?.programmes?.[pIndex]?.numberOfProgrammes
-                            ) &&
-                            Boolean(
-                              touched?.programmes?.[pIndex]?.numberOfProgrammes
-                            )
-                          }
-                          helperText={
-                            touched?.programmes?.[pIndex]?.numberOfProgrammes &&
-                            errors?.programmes?.[pIndex]?.numberOfProgrammes
-                          }
-                          sx={textField}
-                        />
-                      </ClarifiableField>
+                            }
+                            sx={textField}
+                          />
+                        </ClarifiableField>
+                      </Box>
                     </Grid>
 
                     {/* Discipline Section */}
@@ -1686,111 +1834,128 @@ export default function AcademicInformation({
                                 <Typography variant="subtitle1">
                                   Degree
                                 </Typography>
-                                <ClarifiableField
-                                  viewOnly={viewOnly}
-                                  fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                  fieldLabel="Degree"
-                                  values={values}
-                                  openClarificationDialog={
-                                    openClarificationDialog
+                                <Box
+                                  ref={(el) =>
+                                    (fieldRefs.current[
+                                      `degreeName-${prog.level}-${dIndex}`
+                                    ] = el)
                                   }
                                 >
-                                  {" "}
-                                  <SelectDropdown
-                                    disabled={clarificationId}
-                                    autoComplete="off"
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                    value={d.degree}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "degree",
-                                        e.target.value
-                                      )
+                                  <ClarifiableField
+                                    viewOnly={viewOnly}
+                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                    fieldLabel="Degree"
+                                    values={values}
+                                    openClarificationDialog={
+                                      openClarificationDialog
                                     }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                  >
+                                    {" "}
+                                    <SelectDropdown
+                                      disabled={clarificationId}
+                                      autoComplete="off"
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                      value={d.degree}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "degree",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]?.degree
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree
-                                    }
-                                    options={(
-                                      values.programmes[pIndex].degreeOptions ||
-                                      []
-                                    ).filter(
-                                      (degOpt) =>
-                                        !getUsedDegrees(
-                                          pIndex,
-                                          dIndex
-                                        ).includes(degOpt.value) ||
-                                        degOpt.value === d.degree
-                                    )}
-                                    sx={styeleTextDropdwon}
-                                  />
-                                </ClarifiableField>
+                                      }
+                                      options={(
+                                        values.programmes[pIndex]
+                                          .degreeOptions || []
+                                      ).filter(
+                                        (degOpt) =>
+                                          !getUsedDegrees(
+                                            pIndex,
+                                            dIndex
+                                          ).includes(degOpt.value) ||
+                                          degOpt.value === d.degree
+                                      )}
+                                      sx={styeleTextDropdwon}
+                                    />
+                                  </ClarifiableField>
+                                </Box>
                               </Grid>
                               <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   Specialization
                                 </Typography>
-                                <ClarifiableField
-                                  viewOnly={viewOnly}
-                                  fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                  fieldLabel="Specialization"
-                                  values={values}
-                                  openClarificationDialog={
-                                    openClarificationDialog
+                                <Box
+                                  ref={(el) =>
+                                    (fieldRefs.current[
+                                      `specializationName-${prog.level}-${dIndex}`
+                                    ] = el)
                                   }
                                 >
-                                  <TextField
-                                    disabled={clarificationId}
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                    value={d.specialization}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "specialization",
-                                        e.target.value
-                                      )
+                                  <ClarifiableField
+                                    viewOnly={viewOnly}
+                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                    fieldLabel="Specialization"
+                                    values={values}
+                                    openClarificationDialog={
+                                      openClarificationDialog
                                     }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                  >
+                                    <TextField
+                                      disabled={clarificationId}
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                      value={d.specialization}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "specialization",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.specialization &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
                                           ?.specialization
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]
-                                          ?.specialization
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]
-                                        ?.specialization &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.specialization
-                                    }
-                                    sx={textField}
-                                  />
-                                </ClarifiableField>
+                                      }
+                                      sx={textField}
+                                    />
+                                  </ClarifiableField>
+                                </Box>
                               </Grid>
 
                               {/* Department (Text) */}
@@ -1798,102 +1963,119 @@ export default function AcademicInformation({
                                 <Typography variant="subtitle1">
                                   Department
                                 </Typography>
-                                <ClarifiableField
-                                  viewOnly={viewOnly}
-                                  fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                  fieldLabel="Department"
-                                  values={values}
-                                  openClarificationDialog={
-                                    openClarificationDialog
+                                <Box
+                                  ref={(el) =>
+                                    (fieldRefs.current[
+                                      `departmentName-${prog.level}-${dIndex}`
+                                    ] = el)
                                   }
                                 >
-                                  <TextField
-                                    disabled={clarificationId}
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                    value={d.department}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "department",
-                                        e.target.value
-                                      )
+                                  <ClarifiableField
+                                    viewOnly={viewOnly}
+                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                    fieldLabel="Department"
+                                    values={values}
+                                    openClarificationDialog={
+                                      openClarificationDialog
                                     }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                  >
+                                    <TextField
+                                      disabled={clarificationId}
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                      value={d.department}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "department",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.department
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.department
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.department &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]?.department
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.department
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department
-                                    }
-                                    sx={textField}
-                                  />
-                                </ClarifiableField>
+                                      }
+                                      sx={textField}
+                                    />
+                                  </ClarifiableField>
+                                </Box>
                               </Grid>
                               <Grid size={{ xs: 12, md: 6, xl: 4 }}>
                                 <Typography variant="subtitle1">
                                   SRA Recognition
                                 </Typography>
-                                <ClarifiableField
-                                  viewOnly={viewOnly}
-                                  fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                  fieldLabel=" SRA Recognition"
-                                  values={values}
-                                  openClarificationDialog={
-                                    openClarificationDialog
+                                <Box
+                                  ref={(el) =>
+                                    (fieldRefs.current[
+                                      `sraRecognitionStatus-${prog.level}-${dIndex}`
+                                    ] = el)
                                   }
                                 >
-                                  <SelectDropdown
-                                    disabled={clarificationId}
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                    value={d.sRARecognition}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "sRARecognition",
-                                        e.target.value
-                                      )
+                                  <ClarifiableField
+                                    viewOnly={viewOnly}
+                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                    fieldLabel=" SRA Recognition"
+                                    values={values}
+                                    openClarificationDialog={
+                                      openClarificationDialog
                                     }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                  >
+                                    <SelectDropdown
+                                      disabled={clarificationId}
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                      value={d.sRARecognition}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "sRARecognition",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.sRARecognition
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.sRARecognition
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.sRARecognition &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
                                           ?.sRARecognition
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]
-                                          ?.sRARecognition
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]
-                                        ?.sRARecognition &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.sRARecognition
-                                    }
-                                    options={
-                                      values.programmes[pIndex]
-                                        .SRARecognitionOptions || []
-                                    }
-                                    sx={styeleTextDropdwon}
-                                  />
-                                </ClarifiableField>
+                                      }
+                                      options={
+                                        values.programmes[pIndex]
+                                          .SRARecognitionOptions || []
+                                      }
+                                      sx={styeleTextDropdwon}
+                                    />
+                                  </ClarifiableField>
+                                </Box>
                               </Grid>
                             </Grid>
                           </Box>

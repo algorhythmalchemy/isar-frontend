@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -136,6 +136,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const loader = useSelector((state) => state?.ui?.loader);
   const [showSummary, setShowSummary] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [targetField, setTargetField] = useState(null); // To store { sectionKey, fieldId }
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -146,6 +147,16 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     STATUS_CLARIFICATIONS?.SUBMITTED,
     STATUS_CLARIFICATIONS?.REVIEW,
   ];
+
+  const sectionKeyToIndexMap = useMemo(
+    () => ({
+      basicEligibility: 0,
+      generalInformation: 1,
+      academicInformation: 2,
+      declarationAndPayment: 3,
+    }),
+    []
+  );
 
   const {
     clarificationId,
@@ -356,8 +367,17 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       });
   };
 
-  const handleViewDetailsFromSummary = () => {
-    // Data is already loaded, just toggle visibility
+  const handleViewDetailsFromSummary = (row) => {
+    // 1. Set the target field based on the row clicked in the summary
+    setTargetField({ sectionKey: row.sectionKey, fieldId: row.fieldId });
+
+    // 2. Find the correct accordion index and expand it
+    const targetIndex = sectionKeyToIndexMap[row.sectionKey];
+    if (targetIndex !== undefined) {
+      setExpandedIndex(targetIndex);
+    }
+
+    // 3. Toggle visibility
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -370,6 +390,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setTargetField(null);
     setShowSummary(true);
     setShowDetails(false);
   };
@@ -507,6 +528,11 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     : "General Information";
 
   const renderEditComponent = (stepName) => {
+    const componentProps = {
+      previewData,
+      handlePreClarificationAll,
+      targetField, // Pass the new prop
+    };
     switch (stepName) {
       case "Basic Eligibility":
         return (

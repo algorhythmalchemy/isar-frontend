@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import Grid from "@mui/system/Grid";
 import {
   Table,
@@ -12,32 +12,60 @@ import {
   Typography,
 } from "@mui/material";
 import { useSelector } from "react-redux";
+import { SummaryTableDataForUniversity } from "../Dashboard/data";
 
-const dummyData = [
-  {
-    id: 1,
-    field: "College Name",
-    clarificationMessage: "Please provide the updated name",
-    heiResponse: "Name updated to 'ABC College of Engineering'",
-  },
-  {
-    id: 2,
-    field: "Establishment Year",
-    clarificationMessage: "Mismatch in documents",
-    heiResponse: "Corrected year to 1998",
-  },
-  {
-    id: 3,
-    field: "Affiliation Status",
-    clarificationMessage: "Status not clear",
-    heiResponse: "Affiliated to XYZ University",
-  },
-];
+// const dummyData = [
+//   {
+//     id: 1,
+//     field: "College Name",
+//     clarificationMessage: "Please provide the updated name",
+//     heiResponse: "Name updated to 'ABC College of Engineering'",
+//   },
+//   {
+//     id: 2,
+//     field: "Establishment Year",
+//     clarificationMessage: "Mismatch in documents",
+//     heiResponse: "Corrected year to 1998",
+//   },
+//   {
+//     id: 3,
+//     field: "Affiliation Status",
+//     clarificationMessage: "Status not clear",
+//     heiResponse: "Affiliated to XYZ University",
+//   },
+// ];
 
 const SummaryTable = ({ onViewDetails = () => {} }) => {
   const { number: clarificationVer } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+
+  const tableData = useMemo(() => {
+    const processedData = [];
+    const sections = Object.keys(SummaryTableDataForUniversity);
+
+    sections.forEach((sectionKey) => {
+      const fields = SummaryTableDataForUniversity[sectionKey];
+      fields.forEach((field, index) => {
+        if (
+          field.clarificationMessage &&
+          field.clarificationMessage.trim() !== ""
+        ) {
+          processedData.push({
+            id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
+            field: field.fieldName,
+            clarificationMessage: field.clarificationMessage,
+            heiResponse: field.clarificationResponse || "Awaiting Response",
+
+            sectionKey: sectionKey,
+            fieldId: field.fieldId,
+          });
+        }
+      });
+    });
+    return processedData;
+  }, []);
+
   return (
     <Grid container spacing={2} justifyContent={"center"}>
       <Grid size={12}>
@@ -66,7 +94,7 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {dummyData.map((row, index) => (
+              {tableData?.map((row, index) => (
                 <TableRow key={row.id}>
                   <TableCell>{index + 1}</TableCell>
                   <TableCell>{row.field}</TableCell>
@@ -74,7 +102,7 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
                   <TableCell>{row.heiResponse}</TableCell>
                   <TableCell>
                     <Button
-                      onClick={onViewDetails}
+                      onClick={() => onViewDetails(row)}
                       variant="outlined"
                       size="small"
                     >

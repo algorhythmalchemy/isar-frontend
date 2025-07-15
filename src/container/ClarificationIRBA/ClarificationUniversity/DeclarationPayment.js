@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -28,6 +28,7 @@ export default function DeclarationPayment({
   clarificationData,
   handlePreClarificationAll,
   onUnsavedChanges,
+  targetField,
 }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
@@ -265,6 +266,37 @@ export default function DeclarationPayment({
     }
   }, [clarificationData]);
 
+  const fieldRefs = useRef({});
+
+  useEffect(() => {
+    // Check if the target is for this component
+    if (
+      targetField &&
+      targetField.sectionKey === "declarationAndPayment" &&
+      targetField.fieldId
+    ) {
+      const targetElement = fieldRefs.current[targetField.fieldId];
+
+      if (targetElement) {
+        // Scroll to the element
+        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        // Apply a temporary highlight
+        targetElement.style.transition = "background-color 0.5s ease-in-out";
+        targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
+
+        // Remove the highlight after 3 seconds
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
+
+        return () => clearTimeout(timer); // Cleanup on unmount
+      }
+    }
+  }, [targetField]); // Rerun when targetField changes
+
   return (
     <Box>
       <FeildShower
@@ -286,47 +318,52 @@ export default function DeclarationPayment({
               alignItems="center"
               justifyContent={"flex-start"}
             >
-              <ClarifiableField
-                viewOnly={viewOnly}
-                fieldName="affidavitUgcOthr"
-                fieldLabel="Affidavit"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
+              <Box
+                ref={(el) => (fieldRefs.current["affidavitUgcOthr"] = el)}
+                width="100%"
               >
-                <MuiFileUploadComponent
-                  name={"affidavitUgcOthr"}
-                  value={values?.affidavitUgcOthr}
-                  onClear={() => {
-                    handleFileClear(`affidavitUgcOthr`);
-                  }}
-                  acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                  onFileSelect={(file, error) => {
-                    handleFileSelect(file, error, "affidavitUgcOthr");
-                    if (file != null) {
-                      dispatch(setUploadFileTitle(true));
-                    }
-                  }}
-                  onUpload={async (file) => {
-                    const response = await handleUpload(
-                      file,
-                      "affidavitUgcOthr"
-                    );
-                    if (response?.success) {
-                      handleUploadSuccess(response, "affidavitUgcOthr");
-                      dispatch(setUploadFileTitle(false));
-                      return response;
-                    }
-                  }}
-                  maxFileSizeMB={values?.affidavitUgcOthrFileSize}
-                  fullWidth
-                  fError={formik.errors.affidavitUgcOthrFileId}
-                  onBlur={formik.handleBlur}
-                  title={"Choose a file"}
-                  mediaId={values.affidavitUgcOthrFileId || ""}
-                  formik={formik}
-                  disabled={clarificationId}
-                />
-              </ClarifiableField>
+                <ClarifiableField
+                  viewOnly={viewOnly}
+                  fieldName="affidavitUgcOthr"
+                  fieldLabel="Affidavit"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
+                >
+                  <MuiFileUploadComponent
+                    name={"affidavitUgcOthr"}
+                    value={values?.affidavitUgcOthr}
+                    onClear={() => {
+                      handleFileClear(`affidavitUgcOthr`);
+                    }}
+                    acceptedFileTypes={values?.affidavitUgcOthrFileType}
+                    onFileSelect={(file, error) => {
+                      handleFileSelect(file, error, "affidavitUgcOthr");
+                      if (file != null) {
+                        dispatch(setUploadFileTitle(true));
+                      }
+                    }}
+                    onUpload={async (file) => {
+                      const response = await handleUpload(
+                        file,
+                        "affidavitUgcOthr"
+                      );
+                      if (response?.success) {
+                        handleUploadSuccess(response, "affidavitUgcOthr");
+                        dispatch(setUploadFileTitle(false));
+                        return response;
+                      }
+                    }}
+                    maxFileSizeMB={values?.affidavitUgcOthrFileSize}
+                    fullWidth
+                    fError={formik.errors.affidavitUgcOthrFileId}
+                    onBlur={formik.handleBlur}
+                    title={"Choose a file"}
+                    mediaId={values.affidavitUgcOthrFileId || ""}
+                    formik={formik}
+                    disabled={clarificationId}
+                  />
+                </ClarifiableField>
+              </Box>
             </Box>
           </Grid>
 
@@ -334,29 +371,31 @@ export default function DeclarationPayment({
             <Typography variant="h6">4.2 GST Number (if applicable)</Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="gstNumber"
-              fieldLabel="GST number"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              {" "}
-              <TextField
-                autoComplete="off"
-                fullWidth
-                placeholder="Enter GST number"
-                name="gstNumber"
-                value={values.gstNumber}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.gstNumber && Boolean(errors.gstNumber)}
-                helperText={touched.gstNumber && errors.gstNumber}
-                size="medium"
-                sx={textField}
-                disabled={clarificationId}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="gstNumber"
+                fieldLabel="GST number"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                {" "}
+                <TextField
+                  autoComplete="off"
+                  fullWidth
+                  placeholder="Enter GST number"
+                  name="gstNumber"
+                  value={values.gstNumber}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={touched.gstNumber && Boolean(errors.gstNumber)}
+                  helperText={touched.gstNumber && errors.gstNumber}
+                  size="medium"
+                  sx={textField}
+                  disabled={clarificationId}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
           <Grid size={{ xs: 12 }}>
             <Box display={"flex"} justifyContent={"center"}>
