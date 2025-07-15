@@ -109,7 +109,7 @@ const QAFATC = () => {
         },
         {
           key: "extendedCurricular",
-          title: "6. Extended Curricular",
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           Form: ExtendedCurricularATC,
         },
