@@ -38,6 +38,7 @@ import {
   getStatusOfAllitation,
   getUniversityByStateId,
   submitCollegeStep3,
+  submitStep3CollegeStatus,
   universityFetchAll,
   UpdateNewFile,
   UploadFile,
@@ -61,6 +62,8 @@ export default function AcademicInformationCollege({
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
   const { authenticated, userInfo } = useAuth();
+
+  console.log(requireToUpadte, "requireToUpadte");
 
   const userRegId = userInfo?.family_name;
   const theme = useTheme();
@@ -145,10 +148,13 @@ export default function AcademicInformationCollege({
       affiliations: [
         {
           state: "",
+          stateClarificationResponse: "",
           university: "",
+          universityClarificationResponse: "",
           fileId: null,
           universityOption: [],
           file: null,
+          fileClarificationResponse: "",
         },
       ],
 
@@ -218,9 +224,32 @@ export default function AcademicInformationCollege({
           },
         })),
       },
-      recognizedRegionalUnits: {
-        recognizedRegionalUnitsList: [],
+
+      collegeAffiliationDetails: {
+        collegeType: {
+          clarificationResponse:
+            formik?.values?.typeOfCollegeClarificationResponse,
+        },
+        universityAffiliationDocument: {
+          clarificationResponse:
+            formik?.values?.typeOfCollegeFileClarificationResponse,
+        },
+        collegeDiscipline: {
+          clarificationResponse:
+            formik?.values?.specTypeOfCollegeClarificationResponse,
+        },
       },
+      affiliatingUniversities: formik?.values?.affiliations.map((item) => ({
+        state: {
+          clarificationResponse: item?.stateClarificationResponse,
+        },
+        universityName: {
+          clarificationResponse: item?.universityClarificationResponse,
+        },
+        affiliationLetterDocument: {
+          clarificationResponse: item?.fileClarificationResponse,
+        },
+      })),
 
       ugcRecognitionDetails: {
         section2f: {
@@ -264,7 +293,6 @@ export default function AcademicInformationCollege({
         })),
 
         programDisciplinesByLevel: formik.values?.programmes?.map((item) => ({
-          // use [ ] for dynamic key
           [item.level]: item.disciplines.map((discipline) => ({
             degreeName: {
               clarificationResponse: discipline?.degreeClarificationResponse,
@@ -290,7 +318,11 @@ export default function AcademicInformationCollege({
       if (clarificationId === undefined) {
         throw new Error("clarification ID is required");
       }
-      const data = await submitStep3UniversityStatus(clarificationId, payload);
+      const data = await submitStep3CollegeStatus(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
 
       notify({
         message: `Successfully Updated`,
@@ -1457,12 +1489,33 @@ export default function AcademicInformationCollege({
                         options={sateOp}
                         sx={textField}
                       />
-                      <Typography color="error">
-                        {
-                          isAffiliatingUniversities[index]?.state
-                            ?.clarificationMessage
-                        }
-                      </Typography>
+
+                      {isAffiliatingUniversities[index]?.state
+                        ?.isClarificationRequired && (
+                        <>
+                          <Typography color="error">
+                            {
+                              isAffiliatingUniversities[index]?.state
+                                ?.clarificationMessage
+                            }
+                          </Typography>
+                          <FormControl component="fieldset" fullWidth>
+                            <TextField
+                              sx={textAreaStyle}
+                              label="clarification message"
+                              name={`affiliations[${index}].stateClarificationResponse`}
+                              multiline
+                              rows={2} // You can adjust this number based on the desired height
+                              onChange={(e) => {
+                                formik.setFieldValue(
+                                  `affiliations[${index}].stateClarificationResponse`,
+                                  e.target.value
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </>
+                      )}
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -1490,12 +1543,32 @@ export default function AcademicInformationCollege({
                         sx={styeleTextDropdwon}
                       />
 
-                      <Typography color="error">
-                        {
-                          isAffiliatingUniversities[index]?.universityName
-                            ?.clarificationMessage
-                        }
-                      </Typography>
+                      {isAffiliatingUniversities[index]?.universityName
+                        ?.isClarificationRequired && (
+                        <>
+                          <Typography color="error">
+                            {
+                              isAffiliatingUniversities[index]?.universityName
+                                ?.clarificationMessage
+                            }
+                          </Typography>
+                          <FormControl component="fieldset" fullWidth>
+                            <TextField
+                              sx={textAreaStyle}
+                              label="clarification message"
+                              name={`affiliations[${index}].universityClarificationResponse`}
+                              multiline
+                              rows={2} // You can adjust this number based on the desired height
+                              onChange={(e) => {
+                                formik.setFieldValue(
+                                  `affiliations[${index}].universityClarificationResponse`,
+                                  e.target.value
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </>
+                      )}
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -1548,12 +1621,35 @@ export default function AcademicInformationCollege({
                         mediaId={values?.affiliations?.[index]?.fileId || ""}
                         formik={formik}
                       />
-                      <Typography color="error">
-                        {
-                          isAffiliatingUniversities[index]
-                            ?.affiliationLetterDocument?.clarificationMessage
-                        }
-                      </Typography>
+
+                      {isAffiliatingUniversities[index]
+                        ?.affiliationLetterDocument
+                        ?.isClarificationRequired && (
+                        <>
+                          <Typography color="error">
+                            {
+                              isAffiliatingUniversities[index]
+                                ?.affiliationLetterDocument
+                                ?.clarificationMessage
+                            }
+                          </Typography>
+                          <FormControl component="fieldset" fullWidth>
+                            <TextField
+                              sx={textAreaStyle}
+                              label="clarification message"
+                              name={`affiliations[${index}].fileClarificationResponse`}
+                              multiline
+                              rows={2} // You can adjust this number based on the desired height
+                              onChange={(e) => {
+                                formik.setFieldValue(
+                                  `affiliations[${index}].fileClarificationResponse`,
+                                  e.target.value
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </>
+                      )}
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 1 }} textAlign="right">
@@ -2474,6 +2570,7 @@ export default function AcademicInformationCollege({
               onClick={() => {
                 // console.log(basicEligibility);
                 saveAcademicInformationData();
+                UpdateMeassageResponse();
               }}
             >
               Update
