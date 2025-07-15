@@ -85,7 +85,7 @@ const ClarificationTable = ({
 
       createClarification(
         institutionData?.instituteId,
-        institutionData?.instituteType
+        institutionData?.orgType
       )
         .then((res) => {
           if (res) {

@@ -170,7 +170,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
 
       createClarification(
         institutionData?.instituteId,
-        institutionData?.instituteType
+        institutionData?.orgType
       )
         .then((res) => {
           if (res) {
@@ -1179,9 +1179,9 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         <Grid size={12}>
           <Paper sx={{ p: 1 }} elevation={3}>
             <Typography variant="h5" color="textPrimary">
-              {institutionData?.name}{" "}
+              {institutionData?.firstName}{" "}
               <Chip
-                label={institutionData?.instituteType}
+                label={institutionData?.orgType}
                 size="small"
                 color="info"
                 variant="filled"

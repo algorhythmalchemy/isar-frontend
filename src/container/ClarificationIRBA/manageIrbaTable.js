@@ -66,7 +66,7 @@ const ManageIrbaTable = () => {
     };
 
     function routingCheck() {
-      switch (institution?.instituteType) {
+      switch (institution?.orgType) {
         case "College":
           dispatch(setIrbainstitutionData(institution));
           router.push(routes?.COORDINATOR_CLARIFICATION_COLLEGE);
@@ -225,8 +225,8 @@ const ManageIrbaTable = () => {
               <StyledTableRow key={institution.instituteId}>
                 <StyledTableCell>{index + 1}</StyledTableCell>
                 <StyledTableCell>{institution.aisheId}</StyledTableCell>
-                <StyledTableCell>{institution.name}</StyledTableCell>
-                <StyledTableCell>{institution.instituteType}</StyledTableCell>
+                <StyledTableCell>{institution.firstName}</StyledTableCell>
+                <StyledTableCell>{institution.orgType}</StyledTableCell>
                 <StyledTableCell>
                   {dayjs(institution.assigned_date).format(
                     "DD/MM/YYYY, hh:mm A"
