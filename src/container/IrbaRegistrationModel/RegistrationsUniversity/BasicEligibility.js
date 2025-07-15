@@ -30,7 +30,7 @@ import { setBasicEligibility } from "../formikHelpers";
 import { useSnackbarContext } from "@/context/SnackBarContext";
 import {
   submitCollegeStep1,
-  submitCollegeStep1Status,
+  submitStep1Status,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -93,35 +93,27 @@ export default function BasicEligibilityCollege({
     const payload = {
       establishmentInfo: {
         establishmentDocument: {
-          isClarificationRequired: true,
-          clarificationMessage: "Please upload this document",
           clarificationResponse: formik.values.doeotuClarificationResponse,
         },
         establishmentDate: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.doeotuDateClarificationResponse,
         },
       },
       graduationRecord: {
         latestGraduationYear: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.startYear1ClarificationResponse,
         },
         secondLatestGraduationYear: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.startYear2ClarificationResponse,
         },
       },
     };
 
     try {
-      if (userRegId === undefined) {
-        throw new Error("Institute ID is required");
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
       }
-      const data = await submitCollegeStep1Status(userRegId, payload);
+      const data = await submitStep1Status(clarificationId, payload);
 
       notify({
         message: `Successfully Updated`,
@@ -405,10 +397,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
             <DatePicker
-              disabled={
-                clarificationId ||
-                !fieldEstablishmentInfoDate?.isClarificationRequired
-              }
+              disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
               views={["year", "month"]} // 👈 Allows only Month-Year selection
               label="Select date (MM-YYYY)"
               name="doeotuDate"
@@ -498,7 +487,6 @@ export default function BasicEligibilityCollege({
             >
               <MuiFileUploadComponent
                 disabled={
-                  clarificationId ||
                   !fieldEstablishmentInfoDocument?.isClarificationRequired
                 }
                 name={"doeotu"}
@@ -611,7 +599,6 @@ export default function BasicEligibilityCollege({
                 </Box>
                 <YearDropdown
                   disabled={
-                    clarificationId ||
                     !fieldEstablishmentInfoYear1?.isClarificationRequired
                   }
                   name="startYear1"
@@ -661,7 +648,6 @@ export default function BasicEligibilityCollege({
                 </Box>
                 <YearDropdown
                   disabled={
-                    clarificationId ||
                     !fieldEstablishmentInfoYear2?.isClarificationRequired
                   }
                   name="startYear2"
@@ -717,7 +703,7 @@ export default function BasicEligibilityCollege({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
+                disabled={clarificationId === undefined ? true : false}
                 variant="contained"
                 color="warning"
                 onClick={() => {

@@ -31,6 +31,7 @@ import {
   getUniversityGenderType,
   getUniversityManagementTypes,
   submitCollegeStep2,
+  submitStep2UniversityStatus,
   UpdateNewFile,
   updateUniversityStep2,
   UploadFile,
@@ -210,191 +211,129 @@ export default function GeneralInformation({
     },
   });
 
-  const upadteMessageResponse = () => {
+  const UpdateMeassageResponse = async () => {
     const payload = {
       institutionDetails: {
         name: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.universityNameClarificationResponse,
         },
         aisheCertificateDocument: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.aisheCertificateClarificationResponse,
         },
         addressLine1: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.addressLine1ClarificationResponse,
         },
         addressLine2: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.addressLine2ClarificationResponse,
         },
         townOrCity: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.cityClarificationResponse,
         },
         district: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.districtClarificationResponse,
         },
         state: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.stateClarificationResponse,
         },
         pincode: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.pincodeClarificationResponse,
         },
         locationType: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.locationClarificationResponse,
         },
         websiteUrl: {
-          isClarificationRequired: true,
-          clarificationMessage: "This URL is not valid.",
           clarificationResponse: formik.values.websiteClarificationResponse,
         },
       },
       communicationDetails: {
         headOfInstitution: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.instiHeadNameClarificationResponse,
         },
         headDesignation: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.instiDesignationClarificationResponse,
         },
         alternateMobileNumber: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.instiAlternateMobileClarificationResponse,
         },
         alternateEmailId: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.instiAlternateEmailClarificationResponse,
         },
       },
       qualityAssuranceDetails: {
         iqacDirectorName: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.iqacNameClarificationResponse,
         },
         directorDesignation: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.iqacDesignationClarificationResponse,
         },
         primaryMobileNumber: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.iqacMobileClarificationResponse,
         },
         alternateMobileNumber: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.iqacAlternateMobileClarificationResponse,
         },
         officialEmailId: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: formik.values.iqacEmailClarificationResponse,
         },
         alternateEmailId: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.iqacAlternateEmailClarificationResponse,
         },
       },
       classification: {
         natureByAct: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.natureOfUniversityActClarificationResponse,
         },
         specialStatus: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.specialStatusClarificationResponse,
         },
         natureByManagement: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.natureByManagementClarificationResponse,
         },
         genderClassification: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.genderSpecificClarificationResponse,
         },
         type: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: "",
         },
         discipline: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse: "",
         },
       },
       minorityStatus: {
         minorityCertificateDocument: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.minorityStatusClarificationResponse,
         },
       },
       studentEnrollment: {
         male: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.maleStudentsClarificationResponse,
         },
         female: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.femaleStudentsClarificationResponse,
         },
         transgender: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.transgenderStudentsClarificationResponse,
         },
         total: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.totalStudentsClarificationResponse,
         },
@@ -403,29 +342,49 @@ export default function GeneralInformation({
         accreditationRecords: formik?.values?.previouslyAccreditedYes?.map(
           (item) => ({
             cycle: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse: item?.cycleClarificationResponse,
             },
             grade: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse: item?.gradeClarificationResponse,
             },
             cgpa: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse: item?.cgpaClarificationResponse,
             },
             declarationDate: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse: item?.declarationDateClarificationResponse,
             },
           })
         ),
       },
     };
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep2UniversityStatus(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const {
@@ -3094,11 +3053,11 @@ export default function GeneralInformation({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
                 variant="contained"
                 color="warning"
                 onClick={() => {
                   saveBasicEligibilityData();
+                  UpdateMeassageResponse();
                 }}
               >
                 Update

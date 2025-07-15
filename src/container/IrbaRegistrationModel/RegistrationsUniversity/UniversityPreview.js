@@ -193,7 +193,7 @@ const UniversityPreview = ({
         return (
           <BasicEligibility
             previewData={previewData}
-            clarificationId={clarificationId === undefined ? true : false}
+            clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.basicEligibility}
           />
         );
@@ -202,7 +202,7 @@ const UniversityPreview = ({
         return (
           <GeneralInformation
             previewData={previewData}
-            clarificationId={clarificationId === undefined ? true : false}
+            clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.generalInformation}
           />
         );
@@ -211,7 +211,7 @@ const UniversityPreview = ({
         return (
           <AcademicInformation
             previewData={previewData}
-            clarificationId={clarificationId === undefined ? true : false}
+            clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.academicInformation}
           />
         );
@@ -219,7 +219,7 @@ const UniversityPreview = ({
         return (
           <DeclarationPayment
             previewData={previewData}
-            clarificationId={clarificationId === undefined ? true : false}
+            clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.declarationAndPayment}
           />
         );

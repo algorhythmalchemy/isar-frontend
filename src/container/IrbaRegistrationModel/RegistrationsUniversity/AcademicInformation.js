@@ -37,6 +37,7 @@ import {
   getStateMinistry,
   getUniversityByStateId,
   submitCollegeStep3,
+  submitStep3UniversityStatus,
   UpdateNewFile,
   updateUniversityStep3,
   UploadFile,
@@ -56,8 +57,6 @@ export default function AcademicInformation({
   clarificationId,
   requireToUpadte,
 }) {
-  console.log(previewData?.academicInformation, requireToUpadte, "previewData");
-
   const [isJurisdictionType, setIsJurisdictionType] = useState({});
   const [isSraCompliance, setIsSraCompliance] = useState([]);
   const [nameOfTheMinistry, setNameOfTheMinistry] = useState({});
@@ -111,8 +110,6 @@ export default function AcademicInformation({
       );
     }
   }, [requireToUpadte]);
-
-  console.log(requireToUpadte, "requireToUpadte");
 
   const formik = useFormik({
     initialValues: {
@@ -214,18 +211,14 @@ export default function AcademicInformation({
     },
   });
 
-  const updateStatus = () => {
+  const UpdateMeassageResponse = async () => {
     const payload = {
       sraCompliance: {
         recognizedPrograms: formik?.values?.sraRecognitions.map((item) => ({
           selectedSra: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse: item?.isSRAFileClarificationResponse,
           },
           recognitionDocument: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse: item?.sraRecognitionClarificationResponse,
           },
         })),
@@ -237,60 +230,42 @@ export default function AcademicInformation({
       ugcRecognitionDetails: {
         section2f: {
           recognitionStatus: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section2fClarificationResponse,
           },
           recognitionDocument: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section12BFileClarificationResponse,
           },
           dateOfRecognition: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section2fDateClarificationResponse,
           },
         },
         section12b: {
           recognitionStatus: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section12BClarificationResponse,
           },
           recognitionDocument: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section12BFileClarificationResponse,
           },
           dateOfRecognition: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section12BDateClarificationResponse,
           },
         },
         section3: {
           recognitionStatus: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section3ClarificationResponse,
           },
           recognitionDocument: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section3FileFileClarificationResponse,
           },
           dateOfRecognition: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               formik?.values?.section12BDateClarificationResponse,
           },
@@ -299,71 +274,81 @@ export default function AcademicInformation({
 
       parentMinistryJurisdiction: {
         jurisdictionType: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values.isUniversitystatecentralClarificationResponse,
         },
         nameOfTheMinistry: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values?.nameofministryClarificationResponse,
         },
         jurisdictionDocument: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
           clarificationResponse:
             formik.values?.isministryFileClarificationResponse,
         },
       },
 
       academicProgramDetails: {
-        totalProgramsByLevel: programmes.map((item) => ({
+        totalProgramsByLevel: formik.values?.programmes.map((item) => ({
           level: {
-            id: 2,
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse: item?.levelClarificationResponse,
           },
           numberOfPrograms: {
-            isClarificationRequired: false,
-            clarificationMessage: "",
             clarificationResponse:
               item?.numberOfProgrammesClarificationResponse,
           },
         })),
 
-        programDisciplinesByLevel: programmes?.map((item) => ({
+        programDisciplinesByLevel: formik.values?.programmes?.map((item) => ({
           // use [ ] for dynamic key
           [item.level]: item.disciplines.map((discipline) => ({
             degreeName: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse: discipline?.degreeClarificationResponse,
             },
             departmentName: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse:
                 discipline?.departmentClarificationResponse,
             },
             specializationName: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse:
                 discipline?.specializationClarificationResponse,
             },
             sraRecognitionStatus: {
-              isClarificationRequired: false,
-              clarificationMessage: "",
               clarificationResponse:
                 discipline?.sRARecognitionClarificationResponse,
             },
           })),
-        })),
+        }))[0],
       },
     };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep3UniversityStatus(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const {
@@ -2836,11 +2821,11 @@ export default function AcademicInformation({
         >
           <Grid item>
             <Button
-              disabled={clarificationId}
               variant="contained"
               color="warning"
               onClick={() => {
                 saveAcademicInformationData();
+                UpdateMeassageResponse();
               }}
             >
               Update

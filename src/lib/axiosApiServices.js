@@ -770,9 +770,39 @@ export const updateUniversityStep3 = async (id, payload) => {
   return res?.data ?? null;
 };
 
-export const submitCollegeStep1Status = async (clarificationId, payload) => {
+export const submitStep1Status = async (clarificationId, payload) => {
   const token = getAuthToken();
   const path = `/features/clarification/common/response/update-step-1?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const submitStep2UniversityStatus = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/university/response/update-step-2?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const submitStep3UniversityStatus = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/university/response/update-step-3?clarificationId=${clarificationId}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const submitStep4Status = async (clarificationId, payload) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/common/response/update-step-4?clarificationId=${clarificationId}`;
   const res = await axiosInstance("http://10.244.3.37:5002", token).post(
     path,
     payload

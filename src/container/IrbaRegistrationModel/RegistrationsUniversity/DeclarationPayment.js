@@ -14,6 +14,7 @@ import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   submitCollegeStep4,
+  submitStep4Status,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -61,22 +62,45 @@ export default function DeclarationPayment({
     },
   });
 
-  console.log(requireToUpadte, "decraltion");
-
-  const setIsCalrificationMeassage = () => {
+  const UpdateMeassageResponse = async () => {
     const payload = {
       affidavitDocument: {
-        isClarificationRequired: true,
-        clarificationMessage: "Upload a proper document.",
         clarificationResponse:
           formik.values.affidavitUgcOthrClarificationResponse,
       },
       gstNumber: {
-        isClarificationRequired: false,
-        clarificationMessage: "",
         clarificationResponse: formik.values.gstNumberClarificationResponse,
       },
     };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep4Status(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const {
@@ -235,9 +259,7 @@ export default function DeclarationPayment({
               justifyContent={"flex-start"}
             >
               <MuiFileUploadComponent
-                disabled={
-                  clarificationId || !fileUplodItems?.isClarificationRequired
-                }
+                disabled={!fileUplodItems?.isClarificationRequired}
                 name={"affidavitUgcOthr"}
                 value={values?.affidavitUgcOthr}
                 onClear={() => {
@@ -349,7 +371,7 @@ export default function DeclarationPayment({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
+                disabled={clarificationId === undefined ? true : false}
                 variant="contained"
                 color="warning"
                 onClick={() => {
@@ -361,6 +383,7 @@ export default function DeclarationPayment({
                     gstNumber: formik.values.gstNumber || "",
                   };
                   saveDeclationPaymentData(declarationAndPayment);
+                  UpdateMeassageResponse();
                 }}
               >
                 Update
