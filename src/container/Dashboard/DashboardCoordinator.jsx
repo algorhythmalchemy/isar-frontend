@@ -353,7 +353,7 @@ const CoordinatorDashboard = () => {
           sx={{
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "30%",
+            minWidth: isSmallScreen ? "100%" : "15%",
           }}
         >
           <Card
@@ -443,7 +443,7 @@ const CoordinatorDashboard = () => {
           sx={{
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "30%",
+            minWidth: isSmallScreen ? "100%" : "15%",
           }}
         >
           <Card
