@@ -15,16 +15,12 @@ import {
   alpha,
 } from "@mui/material";
 import {
-  XAxis,
-  YAxis,
   Tooltip as RechartsTooltip,
   Legend,
   ResponsiveContainer,
   PieChart,
   Pie,
   Cell,
-  AreaChart,
-  Area,
   RadialBarChart,
   RadialBar,
 } from "recharts";
@@ -36,7 +32,6 @@ import {
   PriorityHigh as PriorityIcon,
   HourglassEmpty as HourglassIcon,
   Refresh as RefreshIcon,
-  FilterList as FilterListIcon,
   ArrowDropUp as ArrowDropUpIcon,
   ArrowDropDown as ArrowDropDownIcon,
 } from "@mui/icons-material";
@@ -53,7 +48,7 @@ const CoordinatorDashboard = () => {
   const [activePriority, setActivePriority] = useState("ALL");
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-
+  const [viewAllAssignments, setViewAllAssignments] = useState(false);
   const { userInfo } = useAuth();
   const reviewerId = userInfo?.subId?.toLowerCase();
 
@@ -82,6 +77,7 @@ const CoordinatorDashboard = () => {
 
   const handlePriorityFilter = (priority) => {
     setActivePriority(priority);
+    setViewAllAssignments(false);
   };
 
   const filteredAssignments =
@@ -233,7 +229,7 @@ const CoordinatorDashboard = () => {
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        gap: 3, // Consistent spacing between sections
+        gap: 3,
         backgroundColor: theme.palette.background.default,
       }}
     >
@@ -536,12 +532,13 @@ const CoordinatorDashboard = () => {
                   <Button
                     variant="text"
                     size="small"
+                    onClick={() => setViewAllAssignments(!viewAllAssignments)}
                     sx={{
                       textTransform: "none",
                       color: theme.palette.text.secondary,
                     }}
                   >
-                    View All
+                    {viewAllAssignments ? "View Less" : "View All"}
                   </Button>
                 </Box>
               </Box>
@@ -606,95 +603,117 @@ const CoordinatorDashboard = () => {
                     <Typography variant="subtitle2">Days Pending</Typography>
                   </Box>
 
-                  {filteredAssignments.map((assignment) => (
-                    <Box
-                      key={assignment.assignmentId}
-                      sx={{
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr 1fr 1fr 1fr",
-                        p: 2,
-                        borderBottom: `1px solid ${theme.palette.divider}`,
-                        "&:last-child": { borderBottom: "none" },
-                        "&:hover": {
-                          backgroundColor: alpha(
-                            theme.palette.primary.main,
-                            0.03
-                          ),
-                        },
-                        minWidth: 700,
-                      }}
-                    >
-                      <Typography
-                        variant="body2"
+                  {filteredAssignments
+                    .slice(
+                      0,
+                      viewAllAssignments ? filteredAssignments.length : 5
+                    )
+                    .map((assignment) => (
+                      <Box
+                        key={assignment.assignmentId}
                         sx={{
-                          fontWeight: 500,
-                          display: "flex",
-                          alignItems: "center",
+                          display: "grid",
+                          gridTemplateColumns: "1fr 1fr 1fr 1fr 1fr",
+                          p: 2,
+                          borderBottom: `1px solid ${theme.palette.divider}`,
+                          "&:last-child": { borderBottom: "none" },
+                          "&:hover": {
+                            backgroundColor: alpha(
+                              theme.palette.primary.main,
+                              0.03
+                            ),
+                          },
+                          minWidth: 700,
                         }}
                       >
-                        {assignment.assignmentId}
-                      </Typography>
-                      <Tooltip title={assignment.instituteName}>
                         <Typography
                           variant="body2"
                           sx={{
                             fontWeight: 500,
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
                             display: "flex",
                             alignItems: "center",
                           }}
                         >
-                          {assignment.instituteName}
+                          {assignment.assignmentId}
                         </Typography>
-                      </Tooltip>
-                      <Box sx={{ display: "flex", alignItems: "center" }}>
-                        <Chip
-                          label={assignment.status}
-                          size="small"
-                          color={
-                            assignment.status === "COMPLETED"
-                              ? "success"
-                              : "info"
-                          }
+                        <Tooltip title={assignment.instituteName}>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              fontWeight: 500,
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              display: "flex",
+                              alignItems: "center",
+                            }}
+                          >
+                            {assignment.instituteName}
+                          </Typography>
+                        </Tooltip>
+                        <Box sx={{ display: "flex", alignItems: "center" }}>
+                          <Chip
+                            label={assignment.status}
+                            size="small"
+                            color={
+                              assignment.status === "COMPLETED"
+                                ? "success"
+                                : "info"
+                            }
+                            sx={{
+                              borderRadius: 1,
+                              fontWeight: "bold",
+                              textTransform: "uppercase",
+                            }}
+                          />
+                        </Box>
+                        <Box
                           sx={{
-                            borderRadius: 1,
-                            fontWeight: "bold",
-                            textTransform: "uppercase",
+                            display: { xs: "none", sm: "flex" },
+                            alignItems: "center",
+                            gap: 1,
                           }}
-                        />
+                        >
+                          <PriorityIcon
+                            sx={{
+                              color: getPriorityColor(assignment.priority),
+                            }}
+                          />
+                          <Typography variant="body2" fontWeight={500}>
+                            {assignment.priority}
+                          </Typography>
+                        </Box>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                        >
+                          <HourglassIcon
+                            fontSize="small"
+                            color="action"
+                            sx={{ opacity: 0.7 }}
+                          />
+                          <Typography variant="body2" fontWeight={500}>
+                            {formatDaysPending(assignment.daysPending)}
+                          </Typography>
+                        </Box>
                       </Box>
-                      <Box
-                        sx={{
-                          display: { xs: "none", sm: "flex" },
-                          alignItems: "center",
-                          gap: 1,
-                        }}
-                      >
-                        <PriorityIcon
-                          sx={{
-                            color: getPriorityColor(assignment.priority),
-                          }}
-                        />
-                        <Typography variant="body2" fontWeight={500}>
-                          {assignment.priority}
-                        </Typography>
-                      </Box>
-                      <Box
-                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                      >
-                        <HourglassIcon
-                          fontSize="small"
-                          color="action"
-                          sx={{ opacity: 0.7 }}
-                        />
-                        <Typography variant="body2" fontWeight={500}>
-                          {formatDaysPending(assignment.daysPending)}
-                        </Typography>
-                      </Box>
+                    ))}
+
+                  {filteredAssignments.length > 5 && !viewAllAssignments && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        p: 2,
+                        backgroundColor: alpha(theme.palette.action.hover, 0.3),
+                        borderBottom: `1px dashed ${theme.palette.divider}`,
+                      }}
+                    >
+                      <Typography variant="body2" color="text.secondary">
+                        Showing 5 of {filteredAssignments.length} assignments
+                      </Typography>
                     </Box>
-                  ))}
+                  )}
                 </Box>
               ) : (
                 <Box
