@@ -143,7 +143,7 @@ const LearningAndTeachingAC = () => {
         </Card>
       </Grid>
 
-      {/* 5.3 Adherence to Academic Calendar */}
+      {/* 5.3 Internships,Projects, etc.  */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -152,22 +152,27 @@ const LearningAndTeachingAC = () => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.7 Adherence to Academic Calendar
+                5.3 Internships,Projects, etc.
               </Typography>
               <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
             </Box>
             <Grid container direction="column" spacing={2}>
+              <Typography>
+                Percentage of students undertaking projects, internships and
+                on-the-job-training (OJT) during the last three years
+              </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.3.1 . Number of days taken from declaration of results to
-                  handing over the degree certificate to the students’ year-wise
-                  during the last three years
+                  5.3.1 Number of students undertaking projects, internships and
+                  on-the-job-training (OJT) year-wise during the last three
+                  years
                 </Typography>
                 <FinancialYearField
                   name={form5ResultToDegreeDays.name}
                   value={form5ResultToDegreeDays.value}
                   option={["Number of days"]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -264,7 +269,7 @@ const LearningAndTeachingAC = () => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.5 Catering to Learning Diversity
+                5.4 Catering to Learning Diversity
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>

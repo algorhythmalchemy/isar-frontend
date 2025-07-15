@@ -301,21 +301,102 @@ const QAFAC = () => {
         };
         submitCurriculumForm1(form1PayLoad);
       } else if (CollegeAfCurrentStep == 1) {
-        // Faculty Resources Form
-        const form2PayLoad = {};
-        // submitFacultyResourcesForm2(form2PayLoad);
+        const form2PayLoad = {
+          facultyQualityDoctoralDto: {
+            id: "2.2.1.1",
+            teachersWithDoctoralOrEquivalentCount:
+              stepValues?.facultyTeachersWithDoctoralOrEquivalentCount,
+            supportingDocuments: stepValues?.facultyQualityDoctoralDoc1,
+          },
+          facultyQualityExperienceDto: {
+            id: "2.2.2.1",
+            totalFacultyTeachingExperienceYears:
+              stepValues?.facultyAverageExperienceYears,
+            supportingDocuments: stepValues?.facultyQualityExperienceDoc2,
+          },
+          facultyDevelopmentDto: {
+            id: "2.3.1.1",
+            teachersInDevelopmentProgramsCount:
+              stepValues?.FacultyTeachersInDevelopmentProgramsCount,
+            supportingDocuments: stepValues?.facultyDevelopmentDoc,
+          },
+          facultyDevelopmentTrainingDto: {
+            id: "2.3.2.1",
+            facultySponsoredForTrainingCount:
+              stepValues?.facultySponsoredForTrainingCount,
+            supportingDocuments: stepValues?.facultyDevelopmentTrainingDoc2,
+          },
+        };
+
+        submitFacultyResourcesForm2(form2PayLoad);
       } else if (CollegeAfCurrentStep == 2) {
         // Infrastructure Form
         const form3PayLoad = {};
         // submitInfrastructureForm3(form3PayLoad);
       } else if (CollegeAfCurrentStep == 3) {
+        const form4PayLoad = {
+          capitalData: {
+            capitalIncome: {
+              id: "4.1.1",
+              data: stepValues?.form4Financial2[0],
+              supportingDocuments: stepValues?.form4Financial32Doc,
+            },
+            capitalExpenditure: {
+              id: "4.1.2",
+              data: stepValues?.form4Financial5[0],
+              supportingDocuments: stepValues?.form4Financial6Doc,
+            },
+          },
+        };
+
         // Financial Resource & Management Form
-        const form4PayLoad = {};
-        // submitFinancialResourcesForm4(form4PayLoad);
+
+        submitFinancialResourcesForm4(form4PayLoad);
       } else if (CollegeAfCurrentStep == 4) {
         // Learning & Teaching Form
-        const form5PayLoad = {};
-        // submitLearningTeachingForm5(form5PayLoad);
+        const form5PayLoad = {
+          pedagogicalApproaches: {
+            id: "5.1",
+            selectedStrategyIds: stepValues?.form5Strategy.map(
+              (item) => item.optionId
+            ),
+            otherStrategyDetails: stepValues?.form5OtherStrategyDetails,
+            supportingDocuments: stepValues?.form5Strategy.map(
+              (item) => item.documents
+            ),
+          },
+          learningManagementSystem: {
+            id: "5.2",
+            effectiveUses: [
+              {
+                optionId: "string",
+                details: "string",
+              },
+            ],
+            supportingDocuments: stepValues?.form5effectiveUses?.map(
+              (item) => item?.documents
+            ),
+            selectedLMSIds: stepValues?.form5effectiveUses?.map(
+              (item) => item?.optionId
+            ),
+          },
+          learningDiversitySupport: {
+            id: "5.4",
+            selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5LearningDiversitySupport?.map(
+              (item) => item?.documents
+            ),
+          },
+          academicCalendarAdherence: {
+            id: "5.3",
+            resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
+            supportingDocuments: stepValues?.form5Learning7Doc,
+          },
+        };
+
+        submitLearningTeachingForm5(form5PayLoad);
       } else if (CollegeAfCurrentStep == 5) {
         // Extended Curricular Engagements Form
         const form6PayLoad = {};
