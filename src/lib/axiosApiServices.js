@@ -615,7 +615,7 @@ export const updateUser = async (payload) => {
 };
 
 // ***************** START ADMIN DASHBOARD ***************** //
-
+// Admin Dashboard
 export const getDashboardStatistics = async (role, userId) => {
   try {
     const token = getAuthToken();
@@ -691,6 +691,32 @@ export const getDashboardStatistics = async (role, userId) => {
     return res.data;
   } catch (error) {
     console.error("Error fetching dashboard statistics:", error);
+    throw error;
+  }
+};
+
+// // Coordinator Dashboard
+export const getReviewerPerformance = async (reviewerId) => {
+  try {
+    if (!reviewerId) {
+      throw new Error("Reviewer ID is required");
+    }
+
+    const token = getAuthToken();
+    const path = `irba/reviewer/${reviewerId}/performance`;
+
+    const res = await axiosInstance(BASE_URL_UM, token).get(path); // Changed from post to get if appropriate
+
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+
+    return res.data;
+  } catch (error) {
+    console.error(
+      `Error fetching reviewer performance for ID ${reviewerId}:`,
+      error
+    );
     throw error;
   }
 };
