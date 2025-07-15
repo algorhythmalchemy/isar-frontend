@@ -34,6 +34,7 @@ import {
   getUniversityManagementTypes,
   getUniversityProgramTypes,
   submitCollegeStep2,
+  submitStep2CollegeStatus,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -63,6 +64,8 @@ export default function GeneralInformationCollege({
   clarificationId,
   requireToUpadte,
 }) {
+  console.log(requireToUpadte, "requireToUpadte");
+
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const [districtOp, setDistrictOp] = useState([]);
@@ -225,7 +228,7 @@ export default function GeneralInformationCollege({
     setFieldTouched,
   } = formik;
 
-  const upadteMessageResponse = () => {
+  const UpdateMeassageResponse = async () => {
     const payload = {
       institutionDetails: {
         name: {
@@ -304,27 +307,20 @@ export default function GeneralInformationCollege({
         },
       },
       classification: {
-        // natureByAct: {
-        //   clarificationResponse:
-        //     formik.values.natureOfUniversityActClarificationResponse,
-        // },
-        // specialStatus: {
-        //   clarificationResponse:
-        //     formik.values.specialStatusClarificationResponse,
-        // },
         natureByManagement: {
-          clarificationResponse:
-            formik.values.natureByManagementClarificationResponse,
+          ownership: {
+            clarificationResponse:
+              formik?.values?.natureByManagementClarificationResponse,
+          },
+          privateCategory: {
+            clarificationResponse:
+              formik?.values?.natureOfFundingClarificationResponse,
+          },
         },
+
         genderClassification: {
           clarificationResponse:
             formik.values.genderSpecificClarificationResponse,
-        },
-        type: {
-          clarificationResponse: "",
-        },
-        discipline: {
-          clarificationResponse: "",
         },
       },
       minorityStatus: {
@@ -371,6 +367,38 @@ export default function GeneralInformationCollege({
         ),
       },
     };
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep2CollegeStatus(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const saveGeneralInformationDataCollege = async () => {
@@ -2807,6 +2835,7 @@ export default function GeneralInformationCollege({
                 color="warning"
                 onClick={() => {
                   saveGeneralInformationDataCollege();
+                  UpdateMeassageResponse();
                 }}
               >
                 Update

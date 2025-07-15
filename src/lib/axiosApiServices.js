@@ -851,3 +851,17 @@ export const submitStep4Status = async (clarificationId, payload, role) => {
   );
   return res?.data ?? null;
 };
+
+export const submitStep2CollegeStatus = async (
+  clarificationId,
+  payload,
+  role
+) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}`;
+  const res = await axiosInstance("http://10.244.3.37:5002", token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
