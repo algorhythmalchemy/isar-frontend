@@ -187,7 +187,9 @@ export default function GeneralInformation({
       minorityStatusYesFileUrl: null,
 
       typeOfUniversity: "",
+      typeOfUniversityClarificationResponse: "",
       specificType: "",
+      specificTypeClarificationResponse: "",
 
       maleStudentsClarificationResponse: "",
       femaleStudentsClarificationResponse: "",
@@ -308,10 +310,12 @@ export default function GeneralInformation({
             formik.values.genderSpecificClarificationResponse,
         },
         type: {
-          clarificationResponse: "",
+          clarificationResponse:
+            formik?.values?.typeOfUniversityClarificationResponse,
         },
         discipline: {
-          clarificationResponse: "",
+          clarificationResponse:
+            formik?.values?.specificTypeClarificationResponse,
         },
       },
       minorityStatus: {
@@ -914,7 +918,7 @@ export default function GeneralInformation({
             </Typography>
             <TextField
               autoComplete="off"
-              disabled={true}
+              disabled={!isInstitutionDetails.name?.isClarificationRequired}
               // required
               fullWidth
               placeholder="Enter Name of the University"
@@ -2543,11 +2547,13 @@ export default function GeneralInformation({
                   value="Affiliating"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Affiliating"
+                  disabled={!isClassification?.type?.isClarificationRequired}
                 />
                 <FormControlLabel
                   value="Unitary"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Unitary"
+                  disabled={!isClassification?.type?.isClarificationRequired}
                 />
               </RadioGroup>
               {touched.typeOfUniversity && errors.typeOfUniversity && (
@@ -2556,6 +2562,36 @@ export default function GeneralInformation({
                 </Typography>
               )}
             </FormControl>
+
+            {isClassification?.type?.isClarificationRequired && (
+              <>
+                <Typography
+                  color="error"
+                  variant="body2"
+                  mt={1}
+                  sx={{
+                    width: "50px",
+                  }}
+                >
+                  {isClassification?.type?.clarificationMessage}
+                </Typography>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="typeOfUniversityClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "typeOfUniversityClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+              </>
+            )}
           </Grid>
 
           {/* Specify Specific Type (Discipline) */}
@@ -2568,6 +2604,7 @@ export default function GeneralInformation({
             <SelectDropdown
               fullWidth
               // required
+              disabled={!isClassification?.discipline?.isClarificationRequired}
               label="Select"
               name="specificType"
               value={values?.specificType}
@@ -2577,6 +2614,36 @@ export default function GeneralInformation({
               options={programTypesforUniversity}
               sx={styeleTextDropdwon}
             />
+
+            {isClassification?.discipline?.isClarificationRequired && (
+              <>
+                <Typography
+                  color="error"
+                  variant="body2"
+                  mt={1}
+                  sx={{
+                    width: "50px",
+                  }}
+                >
+                  {isClassification?.discipline?.clarificationMessage}
+                </Typography>
+                <FormControl component="fieldset" fullWidth>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="specificTypeClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "specificTypeClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
+              </>
+            )}
           </Grid>
           {/* 12-15 Student counts */}
 
@@ -2663,7 +2730,14 @@ export default function GeneralInformation({
 
                     {isStudentEnrollment[label1]?.isClarificationRequired && (
                       <>
-                        <Typography color="error" variant="body2" mt={1}>
+                        <Typography
+                          color="error"
+                          variant="body2"
+                          mt={1}
+                          sx={{
+                            width: "50px",
+                          }}
+                        >
                           {isStudentEnrollment[label1]?.clarificationMessage}
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2979,6 +3053,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.declarationDate
                           ?.isClarificationRequired && (
                           <>
+                            <Typography color="error">
+                              {
+                                isPreviousAccreditation[index]?.declarationDate
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
@@ -2994,13 +3074,6 @@ export default function GeneralInformation({
                                 }}
                               />
                             </FormControl>
-
-                            <Typography color="error">
-                              {
-                                isPreviousAccreditation[index]?.declarationDate
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
                           </>
                         )}
                       </Grid>
