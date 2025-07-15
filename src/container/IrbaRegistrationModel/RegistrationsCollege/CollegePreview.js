@@ -131,7 +131,6 @@ const CollegePreview = ({
       console.error(error);
     }
   };
-  console.log("userInfo", userInfo);
   const statusClarificationUpdate = async () => {
     try {
       const data = statusClarification(

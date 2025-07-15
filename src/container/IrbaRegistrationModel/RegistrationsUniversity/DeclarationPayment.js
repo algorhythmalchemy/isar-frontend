@@ -77,7 +77,11 @@ export default function DeclarationPayment({
       if (clarificationId === undefined) {
         throw new Error("clarification ID is required");
       }
-      const data = await submitStep4Status(clarificationId, payload);
+      const data = await submitStep4Status(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
 
       notify({
         message: `Successfully Updated`,

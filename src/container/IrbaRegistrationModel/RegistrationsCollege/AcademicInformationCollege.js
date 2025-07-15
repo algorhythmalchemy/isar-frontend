@@ -15,7 +15,11 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
-import { styeleTextDropdwon, textField } from "../TextFieldStyle";
+import {
+  styeleTextDropdwon,
+  textAreaStyle,
+  textField,
+} from "../TextFieldStyle";
 import AddIcon from "@mui/icons-material/Add";
 import { fallbackSchema, maxYear, minYear } from "./validationSchemas";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -162,6 +166,7 @@ export default function AcademicInformationCollege({
       section2fFileSize: 2,
       section2fFileFileId: null,
       section2fFileUrl: null,
+      section2fDateClarificationResponse: "",
       section2fDate: null,
       section2fFileType: ".pdf",
 
@@ -170,6 +175,7 @@ export default function AcademicInformationCollege({
       section12BFile: "",
       section12BFileClarificationResponse: "",
       section12BFileSize: 2,
+      section12BDateClarificationResponse: "",
       section12BFileFileId: null,
       section12BFileUrl: null,
       section12BDate: null,
@@ -179,6 +185,7 @@ export default function AcademicInformationCollege({
       programmes: [
         {
           level: "",
+          levelClarificationResponse: "",
           numberOfProgrammes: "",
           numberOfProgrammesClarificationResponse: "",
           disciplines: [],
@@ -198,6 +205,116 @@ export default function AcademicInformationCollege({
       // console.log(values);
     },
   });
+
+  const UpdateMeassageResponse = async () => {
+    const payload = {
+      sraCompliance: {
+        recognizedPrograms: formik?.values?.sraRecognitions.map((item) => ({
+          selectedSra: {
+            clarificationResponse: item?.isSRAFileClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse: item?.sraRecognitionClarificationResponse,
+          },
+        })),
+      },
+      recognizedRegionalUnits: {
+        recognizedRegionalUnitsList: [],
+      },
+
+      ugcRecognitionDetails: {
+        section2f: {
+          recognitionStatus: {
+            clarificationResponse:
+              formik?.values?.section2fClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse:
+              formik?.values?.section12BFileClarificationResponse,
+          },
+          dateOfRecognition: {
+            clarificationResponse:
+              formik?.values?.section2fDateClarificationResponse,
+          },
+        },
+        section12b: {
+          recognitionStatus: {
+            clarificationResponse:
+              formik?.values?.section12BClarificationResponse,
+          },
+          recognitionDocument: {
+            clarificationResponse:
+              formik?.values?.section12BFileClarificationResponse,
+          },
+          dateOfRecognition: {
+            clarificationResponse:
+              formik?.values?.section12BDateClarificationResponse,
+          },
+        },
+      },
+      academicProgramDetails: {
+        totalProgramsByLevel: formik.values?.programmes.map((item) => ({
+          level: {
+            clarificationResponse: item?.levelClarificationResponse,
+          },
+          numberOfPrograms: {
+            clarificationResponse:
+              item?.numberOfProgrammesClarificationResponse,
+          },
+        })),
+
+        programDisciplinesByLevel: formik.values?.programmes?.map((item) => ({
+          // use [ ] for dynamic key
+          [item.level]: item.disciplines.map((discipline) => ({
+            degreeName: {
+              clarificationResponse: discipline?.degreeClarificationResponse,
+            },
+            departmentName: {
+              clarificationResponse:
+                discipline?.departmentClarificationResponse,
+            },
+            specializationName: {
+              clarificationResponse:
+                discipline?.specializationClarificationResponse,
+            },
+            sraRecognitionStatus: {
+              clarificationResponse:
+                discipline?.sRARecognitionClarificationResponse,
+            },
+          })),
+        }))[0],
+      },
+    };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep3UniversityStatus(clarificationId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
   const getStatusLabel = (status) => {
     if (!status) return "";
@@ -663,7 +780,6 @@ export default function AcademicInformationCollege({
     formik.setFieldValue(sectionName, value);
 
     if (value !== "yes") {
-      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
       formik.setFieldValue(`${fieldName}`, null);
       formik.setFieldValue(`${fieldName}File`, null);
       formik.setFieldValue(`${fieldName}FileId`, null);

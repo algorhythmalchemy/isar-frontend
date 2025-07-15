@@ -32,12 +32,10 @@ export default function DeclarationPaymentCollege({
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
-  console.log("userInfo", userInfo);
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
       setFileUplodItems(requireToUpadte?.affidavitDocument);
       setgstNumber(requireToUpadte?.gstNumber);
-      console.log(requireToUpadte?.affidavitDocument, "affidavitDocument");
     }
   }, [requireToUpadte]);
 
@@ -57,9 +55,7 @@ export default function DeclarationPaymentCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {
-      console.log(values);
-    },
+    onSubmit: (values) => {},
   });
 
   const {
@@ -109,7 +105,6 @@ export default function DeclarationPaymentCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,

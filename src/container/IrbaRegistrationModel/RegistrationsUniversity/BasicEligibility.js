@@ -113,7 +113,11 @@ export default function BasicEligibilityCollege({
       if (clarificationId === undefined) {
         throw new Error("clarification ID is required");
       }
-      const data = await submitStep1Status(clarificationId, payload);
+      const data = await submitStep1Status(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
 
       notify({
         message: `Successfully Updated`,
