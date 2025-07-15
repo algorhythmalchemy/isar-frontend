@@ -61,6 +61,24 @@ export default function DeclarationPayment({
     },
   });
 
+  console.log(requireToUpadte, "decraltion");
+
+  const setIsCalrificationMeassage = () => {
+    const payload = {
+      affidavitDocument: {
+        isClarificationRequired: true,
+        clarificationMessage: "Upload a proper document.",
+        clarificationResponse:
+          formik.values.affidavitUgcOthrClarificationResponse,
+      },
+      gstNumber: {
+        isClarificationRequired: false,
+        clarificationMessage: "",
+        clarificationResponse: formik.values.gstNumberClarificationResponse,
+      },
+    };
+  };
+
   const {
     values,
     touched,

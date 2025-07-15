@@ -118,6 +118,35 @@ export default function BasicEligibilityCollege({
     }
   };
 
+  const saveMeassageResponse = () => {
+    const payload = {
+      establishmentInfo: {
+        establishmentDocument: {
+          isClarificationRequired: true,
+          clarificationMessage: "Please upload this document",
+          clarificationResponse: formik.values.doeotuClarificationResponse,
+        },
+        establishmentDate: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+          clarificationResponse: formik.values.doeotuDateClarificationResponse,
+        },
+      },
+      graduationRecord: {
+        latestGraduationYear: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+          clarificationResponse: formik.values.startYear1ClarificationResponse,
+        },
+        secondLatestGraduationYear: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+          clarificationResponse: formik.values.startYear2ClarificationResponse,
+        },
+      },
+    };
+  };
+
   const {
     values,
     touched,

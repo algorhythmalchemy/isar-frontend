@@ -88,6 +88,35 @@ export default function BasicEligibilityCollege({
     onSubmit: (values) => {},
   });
 
+  const saveMeassageResponse = () => {
+    const payload = {
+      establishmentInfo: {
+        establishmentDocument: {
+          isClarificationRequired: true,
+          clarificationMessage: "Please upload this document",
+          clarificationResponse: formik.values.doeotuClarificationResponse,
+        },
+        establishmentDate: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+          clarificationResponse: formik.values.doeotuDateClarificationResponse,
+        },
+      },
+      graduationRecord: {
+        latestGraduationYear: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+          clarificationResponse: formik.values.startYear1ClarificationResponse,
+        },
+        secondLatestGraduationYear: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+          clarificationResponse: formik.values.startYear2ClarificationResponse,
+        },
+      },
+    };
+  };
+
   const saveBasicEligibilityData = async (payload, userRegId) => {
     try {
       if (userRegId === undefined) {
@@ -147,8 +176,6 @@ export default function BasicEligibilityCollege({
         requireToUpadte?.graduationRecord?.secondLatestGraduationYear
       );
     }
-
-    console.log(requireToUpadte, "update data");
   }, [requireToUpadte]);
 
   const requireSpan = () => {
@@ -231,7 +258,6 @@ export default function BasicEligibilityCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,

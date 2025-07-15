@@ -183,6 +183,22 @@ export default function DeclarationPaymentCollege({
     }
   };
 
+  const setIsCalrificationMeassage = () => {
+    const payload = {
+      affidavitDocument: {
+        isClarificationRequired: true,
+        clarificationMessage: "Upload a proper document.",
+        clarificationResponse:
+          formik.values.affidavitUgcOthrClarificationResponse,
+      },
+      gstNumber: {
+        isClarificationRequired: false,
+        clarificationMessage: "",
+        clarificationResponse: formik.values.gstNumberClarificationResponse,
+      },
+    };
+  };
+
   useEffect(() => {
     if (previewData?.declarationAndPayment) {
       formik.setFieldValue("step3", previewData?.declarationAndPayment);
