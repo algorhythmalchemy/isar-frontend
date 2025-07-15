@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Grid from "@mui/system/Grid";
 import {
   Table,
@@ -12,7 +12,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useSelector } from "react-redux";
-import { SummaryTableDataForUniversity } from "../Dashboard/data";
+import { summaryData } from "../Dashboard/data";
+import { getSummaryData } from "@/lib/axiosApiServices";
 
 // const dummyData = [
 //   {
@@ -36,16 +37,34 @@ import { SummaryTableDataForUniversity } from "../Dashboard/data";
 // ];
 
 const SummaryTable = ({ onViewDetails = () => {} }) => {
-  const { number: clarificationVer } = useSelector(
+  const [summaryData, setSummaryData] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const { clarificationId } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+  useEffect(() => {
+    setLoading(true);
+    getSummaryData(clarificationId)
+      .then((res) => {
+        if (res) {
+          setSummaryData(res);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching summary data: ", err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
   const tableData = useMemo(() => {
     const processedData = [];
-    const sections = Object.keys(SummaryTableDataForUniversity);
+    const sections = Object.keys(summaryData);
 
     sections.forEach((sectionKey) => {
-      const fields = SummaryTableDataForUniversity[sectionKey];
+      const fields = summaryData[sectionKey];
       fields.forEach((field, index) => {
         if (
           field.clarificationMessage &&

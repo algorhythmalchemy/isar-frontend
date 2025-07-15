@@ -408,6 +408,14 @@ export const getAssignedInstitutes = async (username) => {
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
 };
+
+export const getSummaryData = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/common/get-all-steps-summary?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
 /* Co-ordinator Clarification Ends */
 
 // ==================== ROLE GROUP APIs ==================== //
