@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Button from "@mui/material/Button";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -132,6 +132,7 @@ const ClarificationCollege = () => {
   const loader = useSelector((state) => state?.ui?.loader);
   const [showSummary, setShowSummary] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [targetField, setTargetField] = useState(null);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -147,6 +148,16 @@ const ClarificationCollege = () => {
     STATUS_CLARIFICATIONS?.SUBMITTED,
     STATUS_CLARIFICATIONS?.REVIEW,
   ];
+
+  const sectionKeyToIndexMap = useMemo(
+    () => ({
+      basicEligibility: 0,
+      generalInformation: 1, // Or generalInformationForClg if that's the key
+      academicInformation: 2, // Or academicInformationForClg
+      declarationAndPayment: 3,
+    }),
+    []
+  );
 
   const hideAllSections = () => {
     setShowSummary(false);
@@ -221,13 +232,18 @@ const ClarificationCollege = () => {
   };
 
   const renderEditComponent = (stepName) => {
+    const componentProps = {
+      previewData,
+      handlePreClarificationAll,
+      targetField, // --- STEP 4: Pass the targetField prop ---
+    };
+
     switch (stepName) {
       case "Basic Eligibility":
         return (
           <BasicEligibilityCollege
-            previewData={previewData}
+            {...componentProps}
             clarificationData={basicEligibilityData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Basic Eligibility", hasChanges)
             }
@@ -236,9 +252,8 @@ const ClarificationCollege = () => {
       case "General Details":
         return (
           <GeneralInformationCollege
-            previewData={previewData}
+            {...componentProps}
             clarificationData={generalDetailsData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("General Details", hasChanges)
             }
@@ -247,9 +262,8 @@ const ClarificationCollege = () => {
       case "Academic Details":
         return (
           <AcademicInformationCollege
-            previewData={previewData}
+            {...componentProps}
             clarificationData={acadamicDetailsData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Academic Details", hasChanges)
             }
@@ -258,9 +272,8 @@ const ClarificationCollege = () => {
       case "Declaration & Payment":
         return (
           <DeclarationPaymentCollege
-            previewData={previewData}
+            {...componentProps}
             clarificationData={declarationData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Declaration & Payment", hasChanges)
             }
@@ -270,6 +283,57 @@ const ClarificationCollege = () => {
         return null;
     }
   };
+
+  // const renderEditComponent = (stepName) => {
+  //   switch (stepName) {
+  //     case "Basic Eligibility":
+  //       return (
+  //         <BasicEligibilityCollege
+  //           previewData={previewData}
+  //           clarificationData={basicEligibilityData}
+  //           handlePreClarificationAll={handlePreClarificationAll}
+  //           onUnsavedChanges={(hasChanges) =>
+  //             handleUnsavedChanges("Basic Eligibility", hasChanges)
+  //           }
+  //         />
+  //       );
+  //     case "General Details":
+  //       return (
+  //         <GeneralInformationCollege
+  //           previewData={previewData}
+  //           clarificationData={generalDetailsData}
+  //           handlePreClarificationAll={handlePreClarificationAll}
+  //           onUnsavedChanges={(hasChanges) =>
+  //             handleUnsavedChanges("General Details", hasChanges)
+  //           }
+  //         />
+  //       );
+  //     case "Academic Details":
+  //       return (
+  //         <AcademicInformationCollege
+  //           previewData={previewData}
+  //           clarificationData={acadamicDetailsData}
+  //           handlePreClarificationAll={handlePreClarificationAll}
+  //           onUnsavedChanges={(hasChanges) =>
+  //             handleUnsavedChanges("Academic Details", hasChanges)
+  //           }
+  //         />
+  //       );
+  //     case "Declaration & Payment":
+  //       return (
+  //         <DeclarationPaymentCollege
+  //           previewData={previewData}
+  //           clarificationData={declarationData}
+  //           handlePreClarificationAll={handlePreClarificationAll}
+  //           onUnsavedChanges={(hasChanges) =>
+  //             handleUnsavedChanges("Declaration & Payment", hasChanges)
+  //           }
+  //         />
+  //       );
+  //     default:
+  //       return null;
+  //   }
+  // };
 
   const renderBasicEligibility = () => (
     <>
@@ -1027,6 +1091,7 @@ const ClarificationCollege = () => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setTargetField(null);
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -1119,9 +1184,25 @@ const ClarificationCollege = () => {
     );
     setShowSummary(true);
     setShowDetails(false);
+    setTargetField(null);
   };
 
-  const handleViewDetailsFromSummary = () => {
+  const handleViewDetailsFromSummary = (row) => {
+    // 1. Set the target field from the clicked summary row
+    setTargetField({
+      sectionKey: row.sectionKey,
+      fieldId: row.fieldId,
+      fieldIndex: row.fieldIndex, // Pass index for array fields
+      levelId: row.levelId, // Pass levelId for deeply nested fields
+    });
+
+    // 2. Find the correct accordion index from our map and expand it
+    const targetIndex = sectionKeyToIndexMap[row.sectionKey];
+    if (targetIndex !== undefined) {
+      setExpandedIndex(targetIndex);
+    }
+
+    // 3. Toggle visibility to show the details forms
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -1343,7 +1424,7 @@ const ClarificationCollege = () => {
                       width="98%"
                     >
                       <Typography variant="h6">{stepName}</Typography>
-                      {clarificationVer && (
+                      {/* {clarificationVer && (
                         <Tooltip
                           title={`Clarification Version ${clarificationVer}`}
                         >
@@ -1358,7 +1439,7 @@ const ClarificationCollege = () => {
                             />
                           </Badge>
                         </Tooltip>
-                      )}
+                      )} */}
                     </Box>
                   </AccordionSummary>
                   {clarificationId ? (

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -50,6 +50,7 @@ export default function GeneralInformationCollege({
   clarificationData,
   handlePreClarificationAll,
   onUnsavedChanges,
+  targetField,
 }) {
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
@@ -544,6 +545,72 @@ export default function GeneralInformationCollege({
     }
   }, [clarificationData]);
 
+  const fieldRefs = useRef({});
+
+  useEffect(() => {
+    if (
+      targetField &&
+      targetField.sectionKey === "generalInformation" &&
+      targetField.fieldId
+    ) {
+      let refKey;
+      if (
+        targetField.fieldIndex !== undefined &&
+        targetField.fieldIndex !== null
+      ) {
+        // For fields in an array (e.g., accreditation history)
+        refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
+      } else {
+        // For simple, non-array fields
+        refKey = targetField.fieldId;
+      }
+
+      const targetElement = fieldRefs.current[refKey];
+
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetElement.style.transition = "background-color 0.5s ease-in-out";
+        targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
+        return () => clearTimeout(timer); // Cleanup timer
+      }
+    }
+  }, [targetField]);
+
+  // useEffect(() => {
+  //   if (
+  //     targetField &&
+  //     targetField.sectionKey === "generalInformation" &&
+  //     targetField.fieldId
+  //   ) {
+  //     // Find the key in our map that matches the backend path
+  //     const fieldIdToFind = Object.keys(clarificationFieldPathMap).find(
+  //       (key) => clarificationFieldPathMap[key] === targetField.fieldId
+  //     );
+
+  //     // Look for the element in our refs using the found key
+  //     const targetElement = fieldRefs.current[fieldIdToFind || targetField.fieldId];
+
+  //     if (targetElement) {
+  //       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+  //       targetElement.style.transition = "background-color 0.5s ease-in-out";
+  //       targetElement.style.backgroundColor = "#fff9c4";
+
+  //       const timer = setTimeout(() => {
+  //         if (targetElement) {
+  //           targetElement.style.backgroundColor = "transparent";
+  //         }
+  //       }, 3000);
+
+  //       return () => clearTimeout(timer);
+  //     }
+  //   }
+  // }, [targetField]);
+
   return (
     <Box>
       <FeildShower
@@ -558,93 +625,102 @@ export default function GeneralInformationCollege({
               2.1 Name of the College {requireSpan()}
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="collegeName"
-              fieldLabel="Enter Name of the University"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                fullWidth
-                placeholder="Enter Name of the University"
-                name="collegeName"
-                value={values?.collegeName}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.collegeName && Boolean(errors.collegeName)}
-                helperText={touched.collegeName && errors.collegeName}
-                size="medium"
-                sx={textField}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["collegeName"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="collegeName"
+                fieldLabel="Enter Name of the University"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  fullWidth
+                  placeholder="Enter Name of the University"
+                  name="collegeName"
+                  value={values?.collegeName}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={touched.collegeName && Boolean(errors.collegeName)}
+                  helperText={touched.collegeName && errors.collegeName}
+                  size="medium"
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 AISHE ID{requireSpan()}</Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="aisheId"
-              fieldLabel="AISHE ID"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                required
-                fullWidth
-                value={values?.aisheId}
-                error={touched.aisheId && Boolean(errors.aisheId)}
-                helperText={touched.aisheId && errors.aisheId}
-                size="small"
-                sx={textField}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["aisheId"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="aisheId"
+                fieldLabel="AISHE ID"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  required
+                  fullWidth
+                  value={values?.aisheId}
+                  error={touched.aisheId && Boolean(errors.aisheId)}
+                  helperText={touched.aisheId && errors.aisheId}
+                  size="small"
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="aisheCertificate"
-              fieldLabel="AISHE Certificate"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <MuiFileUploadComponent
-                disabled={clarificationId}
-                name={"aisheCertificate"}
-                value={values?.aisheCertificate}
-                onClear={() => {
-                  handleFileClear(`aisheCertificate`);
-                  dispatch(setIsAishe(false));
-                }}
-                onFileSelect={(file, error) => {
-                  handleFileSelect(file, error, "aisheCertificate");
-                  if (file != null) {
-                    dispatch(setIsAishe(true));
-                  }
-                }}
-                onUpload={async (file) => {
-                  const response = await handleUpload(file, "aisheCertificate");
-                  if (response?.success) {
-                    handleUploadSuccess(response, "aisheCertificate");
+            <Box ref={(el) => (fieldRefs.current["aisheCertificate"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="aisheCertificate"
+                fieldLabel="AISHE Certificate"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <MuiFileUploadComponent
+                  disabled={clarificationId}
+                  name={"aisheCertificate"}
+                  value={values?.aisheCertificate}
+                  onClear={() => {
+                    handleFileClear(`aisheCertificate`);
                     dispatch(setIsAishe(false));
-                    return response;
-                  }
-                }}
-                acceptedFileTypes=".pdf"
-                maxFileSizeMB={values?.aisheCertificateFileSize}
-                fullWidth
-                fError={errors?.aisheCertificateFileId}
-                onBlur={formik.handleBlur}
-                placeholder={"Upload AISHE certificate"}
-                required
-                mediaId={values.aisheCertificateFileId || ""}
-                formik={formik}
-              />
-            </ClarifiableField>
+                  }}
+                  onFileSelect={(file, error) => {
+                    handleFileSelect(file, error, "aisheCertificate");
+                    if (file != null) {
+                      dispatch(setIsAishe(true));
+                    }
+                  }}
+                  onUpload={async (file) => {
+                    const response = await handleUpload(
+                      file,
+                      "aisheCertificate"
+                    );
+                    if (response?.success) {
+                      handleUploadSuccess(response, "aisheCertificate");
+                      dispatch(setIsAishe(false));
+                      return response;
+                    }
+                  }}
+                  acceptedFileTypes=".pdf"
+                  maxFileSizeMB={values?.aisheCertificateFileSize}
+                  fullWidth
+                  fError={errors?.aisheCertificateFileId}
+                  onBlur={formik.handleBlur}
+                  placeholder={"Upload AISHE certificate"}
+                  required
+                  mediaId={values.aisheCertificateFileId || ""}
+                  formik={formik}
+                />
+              </ClarifiableField>
+            </Box>
             {isAishe && (
               <Box
                 sx={{
@@ -657,28 +733,30 @@ export default function GeneralInformationCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="addressLine1"
-              fieldLabel="Address Line 1"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                required
-                fullWidth
-                placeholder="Address Line 1"
-                name="addressLine1"
-                value={values?.addressLine1}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.addressLine1 && Boolean(errors.addressLine1)}
-                helperText={touched.addressLine1 && errors.addressLine1}
-                sx={textField}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["addressLine1"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="addressLine1"
+                fieldLabel="Address Line 1"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  required
+                  fullWidth
+                  placeholder="Address Line 1"
+                  name="addressLine1"
+                  value={values?.addressLine1}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={touched.addressLine1 && Boolean(errors.addressLine1)}
+                  helperText={touched.addressLine1 && errors.addressLine1}
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
 
           {/* Address Line 2 */}
@@ -686,176 +764,190 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">
               Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
             </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="addressLine2"
-              fieldLabel="Address Line 2"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                fullWidth
-                placeholder="Enter Address Line 2"
-                name="addressLine2"
-                value={values?.addressLine2}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.addressLine2 && Boolean(errors.addressLine2)}
-                helperText={touched.addressLine2 && errors.addressLine2}
-                sx={textField}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["addressLine2"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="addressLine2"
+                fieldLabel="Address Line 2"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  fullWidth
+                  placeholder="Enter Address Line 2"
+                  name="addressLine2"
+                  value={values?.addressLine2}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={touched.addressLine2 && Boolean(errors.addressLine2)}
+                  helperText={touched.addressLine2 && errors.addressLine2}
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
 
           {/* State/UT */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">State/UT</Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="state"
-              fieldLabel="State"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <SelectDropdown
-                disabled={clarificationId}
-                required
-                fullWidth
-                label={`${!values?.state ? "Select" : ""}`}
-                name="state"
-                value={values?.state}
-                onChange={handleChangeState}
-                onBlur={handleBlur}
-                error={touched.state && Boolean(errors.state)}
-                helperText={touched.state && errors.state}
-                options={sateOp}
-                sx={styeleTextDropdwon}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["state"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="state"
+                fieldLabel="State"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <SelectDropdown
+                  disabled={clarificationId}
+                  required
+                  fullWidth
+                  label={`${!values?.state ? "Select" : ""}`}
+                  name="state"
+                  value={values?.state}
+                  onChange={handleChangeState}
+                  onBlur={handleBlur}
+                  error={touched.state && Boolean(errors.state)}
+                  helperText={touched.state && errors.state}
+                  options={sateOp}
+                  sx={styeleTextDropdwon}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
 
           {/* District */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">District</Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="district"
-              fieldLabel="District"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <SelectDropdown
-                disabled={clarificationId}
-                required
-                fullWidth
-                label={`${!values?.district ? "Select" : ""}`}
-                name="district"
-                value={values?.district}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.district && Boolean(errors.district)}
-                helperText={touched.district && errors.district}
-                options={districtOp}
-                sx={styeleTextDropdwon}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["district"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="district"
+                fieldLabel="District"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <SelectDropdown
+                  disabled={clarificationId}
+                  required
+                  fullWidth
+                  label={`${!values?.district ? "Select" : ""}`}
+                  name="district"
+                  value={values?.district}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={touched.district && Boolean(errors.district)}
+                  helperText={touched.district && errors.district}
+                  options={districtOp}
+                  sx={styeleTextDropdwon}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
 
           {/* Town/City */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Town/City</Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="city"
-              fieldLabel="Town/City "
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                required
-                fullWidth
-                name="city"
-                value={values?.city}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.city && Boolean(errors.city)}
-                helperText={touched.city && errors.city}
-                placeholder="Enter Town/City Name"
-                sx={textField}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["city"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="city"
+                fieldLabel="Town/City "
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  required
+                  fullWidth
+                  name="city"
+                  value={values?.city}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={touched.city && Boolean(errors.city)}
+                  helperText={touched.city && errors.city}
+                  placeholder="Enter Town/City Name"
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
 
           {/* Pincode */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Pincode</Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="pincode"
-              fieldLabel="Pincode"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                required
-                fullWidth
-                name="pincode"
-                value={values?.pincode}
-                onInput={(e) => {
-                  e.target.value = e.target.value
-                    .replace(/[^0-9]/g, "")
-                    .slice(0, 6);
-                }}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.pincode && Boolean(errors.pincode)}
-                helperText={touched.pincode && errors.pincode}
-                placeholder="Enter Pincode"
-                sx={textField}
-              />
-            </ClarifiableField>
-          </Grid>
-          <Grid size={12}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="location"
-              fieldLabel="Location(Type)"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl error={touched.location && Boolean(errors.location)}>
-                <Typography variant="h6">
-                  2.4 Location(Type){requireSpan()}
-                </Typography>
-
-                <RadioGroup
-                  row
-                  name="location"
-                  value={values?.location}
+            <Box ref={(el) => (fieldRefs.current["pincode"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="pincode"
+                fieldLabel="Pincode"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  required
+                  fullWidth
+                  name="pincode"
+                  value={values?.pincode}
+                  onInput={(e) => {
+                    e.target.value = e.target.value
+                      .replace(/[^0-9]/g, "")
+                      .slice(0, 6);
+                  }}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  sx={{ mt: 1, color: "grey" }}
+                  error={touched.pincode && Boolean(errors.pincode)}
+                  helperText={touched.pincode && errors.pincode}
+                  placeholder="Enter Pincode"
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
+          </Grid>
+          <Grid size={12}>
+            <Box ref={(el) => (fieldRefs.current["location"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="location"
+                fieldLabel="Location(Type)"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <FormControl
+                  error={touched.location && Boolean(errors.location)}
                 >
-                  {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
-                    (loc) => (
-                      <FormControlLabel
-                        disabled={clarificationId}
-                        key={loc}
-                        value={loc}
-                        control={<Radio sx={{ color: "grey" }} />}
-                        label={loc}
-                      />
-                    )
-                  )}
-                </RadioGroup>
-              </FormControl>
-            </ClarifiableField>
+                  <Typography variant="h6">
+                    2.4 Location(Type){requireSpan()}
+                  </Typography>
+
+                  <RadioGroup
+                    row
+                    name="location"
+                    value={values?.location}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    sx={{ mt: 1, color: "grey" }}
+                  >
+                    {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
+                      (loc) => (
+                        <FormControlLabel
+                          disabled={clarificationId}
+                          key={loc}
+                          value={loc}
+                          control={<Radio sx={{ color: "grey" }} />}
+                          label={loc}
+                        />
+                      )
+                    )}
+                  </RadioGroup>
+                </FormControl>
+              </ClarifiableField>
+            </Box>
             {touched.location && errors.location && (
               <Typography color="error" variant="caption">
                 {errors.location}
@@ -867,28 +959,30 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">
               2.5 Website URL {requireSpan()}
             </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="website"
-              fieldLabel="Website URL"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <TextField
-                disabled={clarificationId}
-                autoComplete="off"
-                required
-                fullWidth
-                placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
-                name="website"
-                value={values?.website}
-                onChange={handleChange}
-                onBlur={formik.handleBlur}
-                error={touched.website && Boolean(errors.website)}
-                helperText={touched.website && errors.website}
-                sx={textField}
-              />
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["website"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="website"
+                fieldLabel="Website URL"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <TextField
+                  disabled={clarificationId}
+                  autoComplete="off"
+                  required
+                  fullWidth
+                  placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
+                  name="website"
+                  value={values?.website}
+                  onChange={handleChange}
+                  onBlur={formik.handleBlur}
+                  error={touched.website && Boolean(errors.website)}
+                  helperText={touched.website && errors.website}
+                  sx={textField}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
           {/* Communication Details */}
           <Grid size={12}>
@@ -904,32 +998,34 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" mb={1}>
                     Name of the Head of the Institution
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="instiHeadName"
-                    fieldLabel="Name of the Head of the Institution"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
-                  >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      fullWidth
-                      name="instiHeadName"
-                      value={formik.values?.instiHeadName}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        formik.touched.instiHeadName && errors.instiHeadName
-                      )}
-                      helperText={
-                        formik.touched.instiHeadName && errors.instiHeadName
-                      }
-                      placeholder="Enter Name of the Institution"
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                  <Box ref={(el) => (fieldRefs.current["instiHeadName"] = el)}>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="instiHeadName"
+                      fieldLabel="Name of the Head of the Institution"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        fullWidth
+                        name="instiHeadName"
+                        value={formik.values?.instiHeadName}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          formik.touched.instiHeadName && errors.instiHeadName
+                        )}
+                        helperText={
+                          formik.touched.instiHeadName && errors.instiHeadName
+                        }
+                        placeholder="Enter Name of the Institution"
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* Designation */}
@@ -937,33 +1033,37 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" mb={1}>
                     Designation {requireSpan()}
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="instiDesignation"
-                    fieldLabel="Designation"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) => (fieldRefs.current["instiDesignation"] = el)}
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      fullWidth
-                      name="instiDesignation"
-                      value={formik.values?.instiDesignation}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        touched.instiDesignation && errors.instiDesignation
-                      )}
-                      helperText={
-                        formik.touched.instiDesignation &&
-                        errors.instiDesignation
-                      }
-                      placeholder="Enter the Designation"
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="instiDesignation"
+                      fieldLabel="Designation"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        fullWidth
+                        name="instiDesignation"
+                        value={formik.values?.instiDesignation}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          touched.instiDesignation && errors.instiDesignation
+                        )}
+                        helperText={
+                          formik.touched.instiDesignation &&
+                          errors.instiDesignation
+                        }
+                        placeholder="Enter the Designation"
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* Registered Mobile Number (with +91 and divider) */}
@@ -971,60 +1071,66 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" mb={1}>
                     Registered Mobile Number
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="instiRegisteredMobile"
-                    fieldLabel=" Registered Mobile Number"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) =>
+                      (fieldRefs.current["instiRegisteredMobile"] = el)
+                    }
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      fullWidth
-                      name="instiRegisteredMobile"
-                      autoComplete="off"
-                      value={formik.values?.instiRegisteredMobile}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        touched.instiRegisteredMobile &&
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="instiRegisteredMobile"
+                      fieldLabel=" Registered Mobile Number"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        fullWidth
+                        name="instiRegisteredMobile"
+                        autoComplete="off"
+                        value={formik.values?.instiRegisteredMobile}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          touched.instiRegisteredMobile &&
+                            errors.instiRegisteredMobile
+                        )}
+                        helperText={
+                          touched.instiRegisteredMobile &&
                           errors.instiRegisteredMobile
-                      )}
-                      helperText={
-                        touched.instiRegisteredMobile &&
-                        errors.instiRegisteredMobile
-                      }
-                      sx={textField}
-                      slotProps={{
-                        maxLength: 10,
-                        input: {
-                          inputMode: "numeric",
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <span
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  fontWeight: 500,
-                                }}
-                              >
-                                +91
-                                <Divider
-                                  orientation="vertical"
-                                  flexItem
-                                  sx={{
-                                    mx: 1,
-                                    height: 28,
-                                    bgcolor: theme.palette.divider,
+                        }
+                        sx={textField}
+                        slotProps={{
+                          maxLength: 10,
+                          input: {
+                            inputMode: "numeric",
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <span
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    fontWeight: 500,
                                   }}
-                                />
-                              </span>
-                            </InputAdornment>
-                          ),
-                        },
-                      }}
-                    />
-                  </ClarifiableField>
+                                >
+                                  +91
+                                  <Divider
+                                    orientation="vertical"
+                                    flexItem
+                                    sx={{
+                                      mx: 1,
+                                      height: 28,
+                                      bgcolor: theme.palette.divider,
+                                    }}
+                                  />
+                                </span>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* Alternate Mobile Number (with +91 and divider) */}
@@ -1032,66 +1138,72 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" mb={1}>
                     Alternate Number (Optional)
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="instiAlternateMobile"
-                    fieldLabel=" Alternate Number (Optional)"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) =>
+                      (fieldRefs.current["instiAlternateMobile"] = el)
+                    }
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      fullWidth
-                      name="instiAlternateMobile"
-                      autoComplete="off"
-                      onInput={(e) => {
-                        e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
-                          .slice(0, 10);
-                      }}
-                      value={formik.values?.instiAlternateMobile}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        touched.instiAlternateMobile &&
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="instiAlternateMobile"
+                      fieldLabel=" Alternate Number (Optional)"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        fullWidth
+                        name="instiAlternateMobile"
+                        autoComplete="off"
+                        onInput={(e) => {
+                          e.target.value = e.target.value
+                            .replace(/[^0-9]/g, "")
+                            .slice(0, 10);
+                        }}
+                        value={formik.values?.instiAlternateMobile}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          touched.instiAlternateMobile &&
+                            errors.instiAlternateMobile
+                        )}
+                        helperText={
+                          touched.instiAlternateMobile &&
                           errors.instiAlternateMobile
-                      )}
-                      helperText={
-                        touched.instiAlternateMobile &&
-                        errors.instiAlternateMobile
-                      }
-                      placeholder="Enter alternate mobile number"
-                      sx={textField}
-                      slotProps={{
-                        maxLength: 10,
-                        input: {
-                          inputMode: "numeric",
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <span
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  fontWeight: 500,
-                                }}
-                              >
-                                +91
-                                <Divider
-                                  orientation="vertical"
-                                  flexItem
-                                  sx={{
-                                    mx: 1,
-                                    height: 28,
-                                    bgcolor: theme.palette.divider,
+                        }
+                        placeholder="Enter alternate mobile number"
+                        sx={textField}
+                        slotProps={{
+                          maxLength: 10,
+                          input: {
+                            inputMode: "numeric",
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <span
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    fontWeight: 500,
                                   }}
-                                />
-                              </span>
-                            </InputAdornment>
-                          ),
-                        },
-                      }}
-                    />
-                  </ClarifiableField>
+                                >
+                                  +91
+                                  <Divider
+                                    orientation="vertical"
+                                    flexItem
+                                    sx={{
+                                      mx: 1,
+                                      height: 28,
+                                      bgcolor: theme.palette.divider,
+                                    }}
+                                  />
+                                </span>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* Registered Email */}
@@ -1099,33 +1211,39 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" mb={1}>
                     Registered Official e-mail
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="instiRegisteredEmail"
-                    fieldLabel=" Registered Official e-mail"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) =>
+                      (fieldRefs.current["instiRegisteredEmail"] = el)
+                    }
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      fullWidth
-                      required
-                      name="instiRegisteredEmail"
-                      autoComplete="off"
-                      value={formik.values?.instiRegisteredEmail}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        touched.instiRegisteredEmail &&
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="instiRegisteredEmail"
+                      fieldLabel=" Registered Official e-mail"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        fullWidth
+                        required
+                        name="instiRegisteredEmail"
+                        autoComplete="off"
+                        value={formik.values?.instiRegisteredEmail}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          touched.instiRegisteredEmail &&
+                            errors.instiRegisteredEmail
+                        )}
+                        helperText={
+                          touched.instiRegisteredEmail &&
                           errors.instiRegisteredEmail
-                      )}
-                      helperText={
-                        touched.instiRegisteredEmail &&
-                        errors.instiRegisteredEmail
-                      }
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                        }
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* Alternate Email */}
@@ -1133,33 +1251,40 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" mb={1}>
                     Alternate e-mail (Optional)
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="instiAlternateEmail"
-                    fieldLabel=" Alternate e-mail (Optional)"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) =>
+                      (fieldRefs.current["instiAlternateEmail"] = el)
+                    }
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      fullWidth
-                      name="instiAlternateEmail"
-                      autoComplete="off"
-                      value={formik.values?.instiAlternateEmail}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        touched.instiAlternateEmail &&
+                    {" "}
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="instiAlternateEmail"
+                      fieldLabel=" Alternate e-mail (Optional)"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        fullWidth
+                        name="instiAlternateEmail"
+                        autoComplete="off"
+                        value={formik.values?.instiAlternateEmail}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          touched.instiAlternateEmail &&
+                            errors.instiAlternateEmail
+                        )}
+                        helperText={
+                          touched.instiAlternateEmail &&
                           errors.instiAlternateEmail
-                      )}
-                      helperText={
-                        touched.instiAlternateEmail &&
-                        errors.instiAlternateEmail
-                      }
-                      placeholder="Enter alternate Email-id"
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                        }
+                        placeholder="Enter alternate Email-id"
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
               </Grid>
             </Box>
@@ -1173,31 +1298,33 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" gutterBottom>
                     2.7 Name of the IQAC Director {requireSpan()}
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="iqacName"
-                    fieldLabel="Name of the IQAC Director"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
-                  >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      fullWidth
-                      placeholder="Name of the IQAC Director"
-                      name="iqacName"
-                      value={formik.values?.iqacName}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={
-                        formik.touched.iqacName &&
-                        Boolean(formik.errors.iqacName)
-                      }
-                      helperText={formik.touched.iqacName && errors.iqacName}
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                  <Box ref={(el) => (fieldRefs.current["iqacName"] = el)}>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="iqacName"
+                      fieldLabel="Name of the IQAC Director"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        fullWidth
+                        placeholder="Name of the IQAC Director"
+                        name="iqacName"
+                        value={formik.values?.iqacName}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          formik.touched.iqacName &&
+                          Boolean(formik.errors.iqacName)
+                        }
+                        helperText={formik.touched.iqacName && errors.iqacName}
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* 2. Designation */}
@@ -1205,33 +1332,38 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" gutterBottom>
                     Designation {requireSpan()}
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="iqacDesignation"
-                    fieldLabel="Designation"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) => (fieldRefs.current["iqacDesignation"] = el)}
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      fullWidth
-                      placeholder="Enter Designation"
-                      name="iqacDesignation"
-                      value={formik.values?.iqacDesignation}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={
-                        formik.touched.iqacDesignation &&
-                        Boolean(formik.errors.iqacDesignation)
-                      }
-                      helperText={
-                        formik.touched.iqacDesignation && errors.iqacDesignation
-                      }
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="iqacDesignation"
+                      fieldLabel="Designation"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        fullWidth
+                        placeholder="Enter Designation"
+                        name="iqacDesignation"
+                        value={formik.values?.iqacDesignation}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          formik.touched.iqacDesignation &&
+                          Boolean(formik.errors.iqacDesignation)
+                        }
+                        helperText={
+                          formik.touched.iqacDesignation &&
+                          errors.iqacDesignation
+                        }
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* 3. Mobile Number */}
@@ -1239,66 +1371,68 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" gutterBottom>
                     Mobile Number {requireSpan()}
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="iqacMobile"
-                    fieldLabel="Mobile Number"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
-                  >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      fullWidth
-                      name="iqacMobile"
-                      value={formik.values?.iqacMobile}
-                      placeholder="Enter your mobile number"
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      onInput={(e) => {
-                        e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
-                          .slice(0, 10);
-                      }}
-                      error={
-                        formik.touched.iqacMobile &&
-                        Boolean(formik.errors.iqacMobile)
-                      }
-                      helperText={
-                        formik.touched.iqacMobile && errors.iqacMobile
-                      }
-                      slotProps={{
-                        maxLength: 10,
-                        input: {
-                          inputMode: "numeric",
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <span
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  fontWeight: 500,
-                                }}
-                              >
-                                +91
-                                <Divider
-                                  orientation="vertical"
-                                  flexItem
-                                  sx={{
-                                    mx: 1,
-                                    height: 28,
-                                    bgcolor: theme.palette.divider,
+                  <Box ref={(el) => (fieldRefs.current["iqacMobile"] = el)}>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="iqacMobile"
+                      fieldLabel="Mobile Number"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        fullWidth
+                        name="iqacMobile"
+                        value={formik.values?.iqacMobile}
+                        placeholder="Enter your mobile number"
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        onInput={(e) => {
+                          e.target.value = e.target.value
+                            .replace(/[^0-9]/g, "")
+                            .slice(0, 10);
+                        }}
+                        error={
+                          formik.touched.iqacMobile &&
+                          Boolean(formik.errors.iqacMobile)
+                        }
+                        helperText={
+                          formik.touched.iqacMobile && errors.iqacMobile
+                        }
+                        slotProps={{
+                          maxLength: 10,
+                          input: {
+                            inputMode: "numeric",
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <span
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    fontWeight: 500,
                                   }}
-                                />
-                              </span>
-                            </InputAdornment>
-                          ),
-                        },
-                      }}
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                                >
+                                  +91
+                                  <Divider
+                                    orientation="vertical"
+                                    flexItem
+                                    sx={{
+                                      mx: 1,
+                                      height: 28,
+                                      bgcolor: theme.palette.divider,
+                                    }}
+                                  />
+                                </span>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* 4. Alternate Mobile */}
@@ -1306,66 +1440,72 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" gutterBottom>
                     Alternate Number (Optional)
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="iqacAlternateMobile"
-                    fieldLabel=" Alternate Number (Optional)"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) =>
+                      (fieldRefs.current["iqacAlternateMobile"] = el)
+                    }
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      fullWidth
-                      placeholder="Enter your mobile number"
-                      name="iqacAlternateMobile"
-                      value={formik.values?.iqacAlternateMobile}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      onInput={(e) => {
-                        e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
-                          .slice(0, 10);
-                      }}
-                      error={
-                        touched.iqacAlternateMobile &&
-                        Boolean(formik.errors.iqacAlternateMobile)
-                      }
-                      helperText={
-                        touched.iqacAlternateMobile &&
-                        errors.iqacAlternateMobile
-                      }
-                      slotProps={{
-                        maxLength: 10,
-                        input: {
-                          inputMode: "numeric",
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <span
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  fontWeight: 500,
-                                }}
-                              >
-                                +91
-                                <Divider
-                                  orientation="vertical"
-                                  flexItem
-                                  sx={{
-                                    mx: 1,
-                                    height: 28,
-                                    bgcolor: theme.palette.divider,
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="iqacAlternateMobile"
+                      fieldLabel=" Alternate Number (Optional)"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        fullWidth
+                        placeholder="Enter your mobile number"
+                        name="iqacAlternateMobile"
+                        value={formik.values?.iqacAlternateMobile}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        onInput={(e) => {
+                          e.target.value = e.target.value
+                            .replace(/[^0-9]/g, "")
+                            .slice(0, 10);
+                        }}
+                        error={
+                          touched.iqacAlternateMobile &&
+                          Boolean(formik.errors.iqacAlternateMobile)
+                        }
+                        helperText={
+                          touched.iqacAlternateMobile &&
+                          errors.iqacAlternateMobile
+                        }
+                        slotProps={{
+                          maxLength: 10,
+                          input: {
+                            inputMode: "numeric",
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <span
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    fontWeight: 500,
                                   }}
-                                />
-                              </span>
-                            </InputAdornment>
-                          ),
-                        },
-                      }}
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                                >
+                                  +91
+                                  <Divider
+                                    orientation="vertical"
+                                    flexItem
+                                    sx={{
+                                      mx: 1,
+                                      height: 28,
+                                      bgcolor: theme.palette.divider,
+                                    }}
+                                  />
+                                </span>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* 5. Official Email */}
@@ -1373,31 +1513,35 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" gutterBottom>
                     Official e-mail {requireSpan()}
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="iqacEmail"
-                    fieldLabel="Official e-mail"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
-                  >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      fullWidth
-                      placeholder="Enter Email-id"
-                      name="iqacEmail"
-                      value={formik.values?.iqacEmail}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={
-                        formik.touched.iqacEmail &&
-                        Boolean(formik.errors.iqacEmail)
-                      }
-                      helperText={formik.touched.iqacEmail && errors.iqacEmail}
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                  <Box ref={(el) => (fieldRefs.current["iqacEmail"] = el)}>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="iqacEmail"
+                      fieldLabel="Official e-mail"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        fullWidth
+                        placeholder="Enter Email-id"
+                        name="iqacEmail"
+                        value={formik.values?.iqacEmail}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          formik.touched.iqacEmail &&
+                          Boolean(formik.errors.iqacEmail)
+                        }
+                        helperText={
+                          formik.touched.iqacEmail && errors.iqacEmail
+                        }
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
 
                 {/* 6. Alternate Email */}
@@ -1405,119 +1549,135 @@ export default function GeneralInformationCollege({
                   <Typography variant="h6" gutterBottom>
                     Alternate e-mail (Optional)
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName="iqacAlternateEmail"
-                    fieldLabel="Alternate e-mail (Optional)"
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
+                  <Box
+                    ref={(el) => (fieldRefs.current["iqacAlternateEmail"] = el)}
                   >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      fullWidth
-                      placeholder="Enter Email-id"
-                      name="iqacAlternateEmail"
-                      value={formik.values?.iqacAlternateEmail}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={
-                        touched.iqacAlternateEmail &&
-                        Boolean(formik.errors.iqacAlternateEmail)
-                      }
-                      helperText={
-                        touched.iqacAlternateEmail && errors.iqacAlternateEmail
-                      }
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName="iqacAlternateEmail"
+                      fieldLabel="Alternate e-mail (Optional)"
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        fullWidth
+                        placeholder="Enter Email-id"
+                        name="iqacAlternateEmail"
+                        value={formik.values?.iqacAlternateEmail}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          touched.iqacAlternateEmail &&
+                          Boolean(formik.errors.iqacAlternateEmail)
+                        }
+                        helperText={
+                          touched.iqacAlternateEmail &&
+                          errors.iqacAlternateEmail
+                        }
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
               </Grid>
             </Box>
           </Grid>
           {/* Minority Status of the College */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="minorityStatus"
-              fieldLabel="Minority Status of the College"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl>
-                <Typography variant="h6">
-                  2.8 Minority Status of the College {requireSpan()}
-                </Typography>
+            <Box ref={(el) => (fieldRefs.current["minorityStatus"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="minorityStatus"
+                fieldLabel="Minority Status of the College"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <FormControl>
+                  <Typography variant="h6">
+                    2.8 Minority Status of the College {requireSpan()}
+                  </Typography>
 
-                <RadioGroup
-                  row
-                  name="minorityStatus"
-                  value={values?.minorityStatus}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  sx={{ mt: 2, color: "grey" }}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
-                  />
-                </RadioGroup>
-              </FormControl>
-            </ClarifiableField>
+                  <RadioGroup
+                    row
+                    name="minorityStatus"
+                    value={values?.minorityStatus}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    sx={{ mt: 2, color: "grey" }}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Yes"
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="No"
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </ClarifiableField>
+            </Box>
             <Box>
               <Grid container spacing={2}>
                 {values?.minorityStatus === "yes" && (
                   <Grid size={12}>
-                    <ClarifiableField
-                      viewOnly={viewOnly}
-                      fieldName="minorityStatusYes"
-                      fieldLabel="Minority status"
-                      values={values}
-                      openClarificationDialog={openClarificationDialog}
+                    <Box
+                      ref={(el) =>
+                        (fieldRefs.current["minorityStatusYes"] = el)
+                      }
                     >
-                      <MuiFileUploadComponent
-                        disabled={clarificationId}
-                        name={"minorityStatusYes"}
-                        value={values?.minorityStatusYes}
-                        onClear={() => {
-                          handleFileClear(`minorityStatusYes`);
-                          dispatch(setIsMinirity(false));
-                        }}
-                        onFileSelect={(file, error) => {
-                          handleFileSelect(file, error, "minorityStatusYes");
-                          if (file != null) {
-                            dispatch(setIsMinirity(true));
-                          }
-                        }}
-                        onUpload={async (file) => {
-                          const response = await handleUpload(
-                            file,
-                            "minorityStatusYes"
-                          );
-                          if (response?.success) {
-                            handleUploadSuccess(response, "minorityStatusYes");
+                      <ClarifiableField
+                        viewOnly={viewOnly}
+                        fieldName="minorityStatusYes"
+                        fieldLabel="Minority status"
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        <MuiFileUploadComponent
+                          disabled={clarificationId}
+                          name={"minorityStatusYes"}
+                          value={values?.minorityStatusYes}
+                          onClear={() => {
+                            handleFileClear(`minorityStatusYes`);
                             dispatch(setIsMinirity(false));
-                            return response;
-                          }
-                        }}
-                        acceptedFileTypes=".pdf"
-                        maxFileSizeMB={values?.minorityStatusFileSize}
-                        fullWidth
-                        fError={errors?.minorityStatusYesFileId}
-                        onBlur={formik.handleBlur}
-                        placeholder="Upload file"
-                        mediaId={values.minorityStatusYesFileId || ""}
-                        formik={formik}
-                      />
-                    </ClarifiableField>
+                          }}
+                          onFileSelect={(file, error) => {
+                            handleFileSelect(file, error, "minorityStatusYes");
+                            if (file != null) {
+                              dispatch(setIsMinirity(true));
+                            }
+                          }}
+                          onUpload={async (file) => {
+                            const response = await handleUpload(
+                              file,
+                              "minorityStatusYes"
+                            );
+                            if (response?.success) {
+                              handleUploadSuccess(
+                                response,
+                                "minorityStatusYes"
+                              );
+                              dispatch(setIsMinirity(false));
+                              return response;
+                            }
+                          }}
+                          acceptedFileTypes=".pdf"
+                          maxFileSizeMB={values?.minorityStatusFileSize}
+                          fullWidth
+                          fError={errors?.minorityStatusYesFileId}
+                          onBlur={formik.handleBlur}
+                          placeholder="Upload file"
+                          mediaId={values.minorityStatusYesFileId || ""}
+                          formik={formik}
+                        />
+                      </ClarifiableField>
+                    </Box>
                     {isMinirity && (
                       <Box
                         sx={{
@@ -1537,43 +1697,82 @@ export default function GeneralInformationCollege({
             <Typography variant="h6" gutterBottom>
               2.9 Nature of the College by Management{requireSpan()}
             </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="natureByManagement"
-              fieldLabel="Nature of the College by Management"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl component="fieldset">
-                <RadioGroup
-                  sx={{ mt: 1, color: "grey" }}
-                  row
-                  name="natureByManagement"
-                  value={values.natureByManagement}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="Private"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Private"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="Government"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Government"
-                  />
-                </RadioGroup>
-              </FormControl>
-            </ClarifiableField>
-
-            {values?.natureByManagement === "Private" && (
+            <Box ref={(el) => (fieldRefs.current["natureByManagement"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
-                fieldName="natureOfFunding"
-                fieldLabel="nature by management"
+                fieldName="natureByManagement"
+                fieldLabel="Nature of the College by Management"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    sx={{ mt: 1, color: "grey" }}
+                    row
+                    name="natureByManagement"
+                    value={values.natureByManagement}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="Private"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Private"
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="Government"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Government"
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </ClarifiableField>
+            </Box>
+
+            {values?.natureByManagement === "Private" && (
+              <Box ref={(el) => (fieldRefs.current["natureOfFunding"] = el)}>
+                <ClarifiableField
+                  viewOnly={viewOnly}
+                  fieldName="natureOfFunding"
+                  fieldLabel="nature by management"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
+                >
+                  <SelectDropdown
+                    disabled={clarificationId}
+                    fullWidth
+                    required
+                    label={"Select"}
+                    name={"natureOfFunding"}
+                    value={values["natureOfFunding"]}
+                    onChange={handleChange}
+                    onBlur={formik.handleBlur}
+                    error={
+                      touched["natureOfFunding"] &&
+                      Boolean(errors["natureOfFunding"])
+                    }
+                    helperText={
+                      touched["natureOfFunding"] && errors["natureOfFunding"]
+                    }
+                    options={collegeByManagement}
+                    sx={styeleTextDropdwon}
+                  />
+                </ClarifiableField>
+              </Box>
+            )}
+          </Grid>
+          {/*  Specify the College by Gender */}
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Typography variant="h6" gutterBottom>
+              2.10 Specify the College by Gender {requireSpan()}
+            </Typography>
+            <Box ref={(el) => (fieldRefs.current["genderSpecific"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="genderSpecific"
+                fieldLabel="Specify the College by Gender"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
               >
@@ -1582,54 +1781,22 @@ export default function GeneralInformationCollege({
                   fullWidth
                   required
                   label={"Select"}
-                  name={"natureOfFunding"}
-                  value={values["natureOfFunding"]}
+                  name={"genderSpecific"}
+                  value={values["genderSpecific"]}
                   onChange={handleChange}
                   onBlur={formik.handleBlur}
                   error={
-                    touched["natureOfFunding"] &&
-                    Boolean(errors["natureOfFunding"])
+                    touched["genderSpecific"] &&
+                    Boolean(errors["genderSpecific"])
                   }
                   helperText={
-                    touched["natureOfFunding"] && errors["natureOfFunding"]
+                    touched["genderSpecific"] && errors["genderSpecific"]
                   }
-                  options={collegeByManagement}
+                  options={genderTypeforUniversity}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
-            )}
-          </Grid>
-          {/*  Specify the College by Gender */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" gutterBottom>
-              2.10 Specify the College by Gender {requireSpan()}
-            </Typography>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="genderSpecific"
-              fieldLabel="Specify the College by Gender"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <SelectDropdown
-                disabled={clarificationId}
-                fullWidth
-                required
-                label={"Select"}
-                name={"genderSpecific"}
-                value={values["genderSpecific"]}
-                onChange={handleChange}
-                onBlur={formik.handleBlur}
-                error={
-                  touched["genderSpecific"] && Boolean(errors["genderSpecific"])
-                }
-                helperText={
-                  touched["genderSpecific"] && errors["genderSpecific"]
-                }
-                options={genderTypeforUniversity}
-                sx={styeleTextDropdwon}
-              />
-            </ClarifiableField>
+            </Box>
           </Grid>
 
           {/* Number of  Student counts */}
@@ -1671,29 +1838,31 @@ export default function GeneralInformationCollege({
                   <Typography variant="body1" fontWeight={500} mb={0.5}>
                     {label}
                   </Typography>
-                  <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName={name}
-                    fieldLabel={label}
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
-                  >
-                    <TextField
-                      disabled={clarificationId}
-                      autoComplete="off"
-                      required
-                      type="number"
-                      fullWidth
-                      name={name}
-                      placeholder={placeholder}
-                      value={values[name]}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      error={touched[name] && Boolean(errors[name])}
-                      helperText={touched[name] && errors[name]}
-                      sx={textField}
-                    />
-                  </ClarifiableField>
+                  <Box ref={(el) => (fieldRefs.current[name] = el)}>
+                    <ClarifiableField
+                      viewOnly={viewOnly}
+                      fieldName={name}
+                      fieldLabel={label}
+                      values={values}
+                      openClarificationDialog={openClarificationDialog}
+                    >
+                      <TextField
+                        disabled={clarificationId}
+                        autoComplete="off"
+                        required
+                        type="number"
+                        fullWidth
+                        name={name}
+                        placeholder={placeholder}
+                        value={values[name]}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        error={touched[name] && Boolean(errors[name])}
+                        helperText={touched[name] && errors[name]}
+                        sx={textField}
+                      />
+                    </ClarifiableField>
+                  </Box>
                 </Grid>
               ))}
             </Box>
@@ -1701,40 +1870,42 @@ export default function GeneralInformationCollege({
 
           {/* Previously Accredited */}
           <Grid size={12}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="previouslyAccredited"
-              fieldLabel="Are you previously accredited?"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <FormControl>
-                <Typography variant="h6">
-                  2.12 Are you previously accredited? {requireSpan()}
-                  <HelpTooltip title="NAAC Accreditation Status" />
-                </Typography>
-                <RadioGroup
-                  row
-                  name="previouslyAccredited"
-                  value={values?.previouslyAccredited}
-                  onChange={handleChange}
-                  sx={{ mt: 2, color: "grey" }}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
-                  />
-                </RadioGroup>
-              </FormControl>
-            </ClarifiableField>
+            <Box ref={(el) => (fieldRefs.current["previouslyAccredited"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="previouslyAccredited"
+                fieldLabel="Are you previously accredited?"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <FormControl>
+                  <Typography variant="h6">
+                    2.12 Are you previously accredited? {requireSpan()}
+                    <HelpTooltip title="NAAC Accreditation Status" />
+                  </Typography>
+                  <RadioGroup
+                    row
+                    name="previouslyAccredited"
+                    value={values?.previouslyAccredited}
+                    onChange={handleChange}
+                    sx={{ mt: 2, color: "grey" }}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Yes"
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="No"
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </ClarifiableField>
+            </Box>
 
             {formik.values?.previouslyAccredited === "yes" && (
               <Box>
@@ -1742,159 +1913,191 @@ export default function GeneralInformationCollege({
                   <Box key={index}>
                     <Grid container spacing={2} alignItems="center">
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`previouslyAccreditedYes[${index}].cycle`}
-                          fieldLabel={`Cycle ${index + 1} - Number`}
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].cycle`
+                            ] = el)
+                          }
                         >
-                          <TextField
-                            disabled={clarificationId}
-                            autoComplete="off"
-                            required
-                            placeholder="Enter Cycle details"
-                            fullWidth
-                            name={`previouslyAccreditedYes[${index}].cycle`}
-                            value={item.cycle}
-                            onInput={(e) => {
-                              e.target.value = e.target.value
-                                .replace(/[^0-9]/g, "")
-                                .slice(0, 5);
-                            }}
-                            onChange={formik.handleChange}
-                            error={
-                              !!formik.errors.previouslyAccreditedYes?.[index]
-                                ?.cycle
-                            }
-                            helperText={
-                              formik.errors.previouslyAccreditedYes?.[index]
-                                ?.cycle
-                            }
-                            sx={textField}
-                          />
-                        </ClarifiableField>
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`previouslyAccreditedYes[${index}].cycle`}
+                            fieldLabel={`Cycle ${index + 1} - Number`}
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <TextField
+                              disabled={clarificationId}
+                              autoComplete="off"
+                              required
+                              placeholder="Enter Cycle details"
+                              fullWidth
+                              name={`previouslyAccreditedYes[${index}].cycle`}
+                              value={item.cycle}
+                              onInput={(e) => {
+                                e.target.value = e.target.value
+                                  .replace(/[^0-9]/g, "")
+                                  .slice(0, 5);
+                              }}
+                              onChange={formik.handleChange}
+                              error={
+                                !!formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.cycle
+                              }
+                              helperText={
+                                formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.cycle
+                              }
+                              sx={textField}
+                            />
+                          </ClarifiableField>
+                        </Box>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`previouslyAccreditedYes[${index}].grade`}
-                          fieldLabel={`Cycle ${index + 1} - Grade`}
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].grade`
+                            ] = el)
+                          }
                         >
-                          <SelectDropdown
-                            disabled={clarificationId}
-                            fullWidth
-                            required
-                            label="Select Grade"
-                            name={`previouslyAccreditedYes[${index}].grade`}
-                            value={
-                              formik.values.previouslyAccreditedYes?.[index]
-                                ?.grade || ""
-                            }
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
-                            error={Boolean(
-                              formik.touched.previouslyAccreditedYes?.[index]
-                                ?.grade &&
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`previouslyAccreditedYes[${index}].grade`}
+                            fieldLabel={`Cycle ${index + 1} - Grade`}
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <SelectDropdown
+                              disabled={clarificationId}
+                              fullWidth
+                              required
+                              label="Select Grade"
+                              name={`previouslyAccreditedYes[${index}].grade`}
+                              value={
+                                formik.values.previouslyAccreditedYes?.[index]
+                                  ?.grade || ""
+                              }
+                              onChange={formik.handleChange}
+                              onBlur={formik.handleBlur}
+                              error={Boolean(
+                                formik.touched.previouslyAccreditedYes?.[index]
+                                  ?.grade &&
+                                  formik.errors.previouslyAccreditedYes?.[index]
+                                    ?.grade
+                              )}
+                              helperText={
+                                formik.touched.previouslyAccreditedYes?.[index]
+                                  ?.grade &&
                                 formik.errors.previouslyAccreditedYes?.[index]
                                   ?.grade
-                            )}
-                            helperText={
-                              formik.touched.previouslyAccreditedYes?.[index]
-                                ?.grade &&
-                              formik.errors.previouslyAccreditedYes?.[index]
-                                ?.grade
-                            }
-                            options={[
-                              { label: "A++", value: "1" },
-                              { label: "A+", value: "2" },
-                              { label: "A", value: "3" },
-                              { label: "B++", value: "4" },
-                              { label: "B+", value: "5" },
-                              { label: "B", value: "6" },
-                              { label: "C", value: "7" },
-                              { label: "D", value: "8" },
-                            ]}
-                            sx={styeleTextDropdwon}
-                          />
-                        </ClarifiableField>
+                              }
+                              options={[
+                                { label: "A++", value: "1" },
+                                { label: "A+", value: "2" },
+                                { label: "A", value: "3" },
+                                { label: "B++", value: "4" },
+                                { label: "B+", value: "5" },
+                                { label: "B", value: "6" },
+                                { label: "C", value: "7" },
+                                { label: "D", value: "8" },
+                              ]}
+                              sx={styeleTextDropdwon}
+                            />
+                          </ClarifiableField>
+                        </Box>
                       </Grid>
 
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`previouslyAccreditedYes[${index}].cgpa`}
-                          fieldLabel={`Cycle ${index + 1} - CGPA`}
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].cgpa`
+                            ] = el)
+                          }
                         >
-                          <TextField
-                            disabled={clarificationId}
-                            autoComplete="off"
-                            required
-                            placeholder="Enter CGPA"
-                            fullWidth
-                            name={`previouslyAccreditedYes[${index}].cgpa`}
-                            value={item.cgpa}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
-                                formik.setFieldValue(
-                                  `previouslyAccreditedYes[${index}].cgpa`,
-                                  val
-                                );
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`previouslyAccreditedYes[${index}].cgpa`}
+                            fieldLabel={`Cycle ${index + 1} - CGPA`}
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <TextField
+                              disabled={clarificationId}
+                              autoComplete="off"
+                              required
+                              placeholder="Enter CGPA"
+                              fullWidth
+                              name={`previouslyAccreditedYes[${index}].cgpa`}
+                              value={item.cgpa}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
+                                  formik.setFieldValue(
+                                    `previouslyAccreditedYes[${index}].cgpa`,
+                                    val
+                                  );
+                                }
+                              }}
+                              error={
+                                !!formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.cgpa
                               }
-                            }}
-                            error={
-                              !!formik.errors.previouslyAccreditedYes?.[index]
-                                ?.cgpa
-                            }
-                            helperText={
-                              formik.errors.previouslyAccreditedYes?.[index]
-                                ?.cgpa
-                            }
-                            sx={textField}
-                          />
-                        </ClarifiableField>
+                              helperText={
+                                formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.cgpa
+                              }
+                              sx={textField}
+                            />
+                          </ClarifiableField>
+                        </Box>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
-                          fieldLabel={`Cycle ${index + 1} - Date`}
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].declarationDate`
+                            ] = el)
+                          }
                         >
-                          <DatePicker
-                            disabled={clarificationId}
-                            label="Date of Declaration"
-                            name="declarationDate"
-                            value={
-                              item.declarationDate
-                                ? dayjs(item.declarationDate)
-                                : null
-                            }
-                            onChange={(value) => {
-                              const field = `previouslyAccreditedYes[${index}].declarationDate`;
-                              setFieldValue(field, value);
-                              setFieldTouched(field, true, true); // mark as touched
-                            }}
-                            slotProps={{
-                              textField: {
-                                require: true,
-                                helperText: `${
-                                  errors.previouslyAccreditedYes?.[index]
-                                    ?.declarationDate || " "
-                                }`,
-                                onblur: handleBlur,
-                                size: "small",
-                                style: textField,
-                              },
-                            }}
-                          />
-                        </ClarifiableField>
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
+                            fieldLabel={`Cycle ${index + 1} - Date`}
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <DatePicker
+                              disabled={clarificationId}
+                              label="Date of Declaration"
+                              name="declarationDate"
+                              value={
+                                item.declarationDate
+                                  ? dayjs(item.declarationDate)
+                                  : null
+                              }
+                              onChange={(value) => {
+                                const field = `previouslyAccreditedYes[${index}].declarationDate`;
+                                setFieldValue(field, value);
+                                setFieldTouched(field, true, true); // mark as touched
+                              }}
+                              slotProps={{
+                                textField: {
+                                  require: true,
+                                  helperText: `${
+                                    errors.previouslyAccreditedYes?.[index]
+                                      ?.declarationDate || " "
+                                  }`,
+                                  onblur: handleBlur,
+                                  size: "small",
+                                  style: textField,
+                                },
+                              }}
+                            />
+                          </ClarifiableField>
+                        </Box>
                       </Grid>
                     </Grid>
                   </Box>

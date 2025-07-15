@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import FeildShower from "../FeildShower";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
@@ -46,6 +46,7 @@ export default function BasicEligibilityCollege({
   clarificationData,
   handlePreClarificationAll,
   onUnsavedChanges,
+  targetField,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -323,6 +324,39 @@ export default function BasicEligibilityCollege({
     }
   }, [clarificationData]);
 
+  // --- ADD THIS ---
+  const fieldRefs = useRef({});
+  // This effect handles the scrolling and highlighting
+  useEffect(() => {
+    // Check if the targetField is meant for this component ('basicEligibility')
+    if (
+      targetField &&
+      targetField.sectionKey === "basicEligibility" &&
+      targetField.fieldId
+    ) {
+      const targetElement = fieldRefs.current[targetField.fieldId];
+
+      if (targetElement) {
+        // Scroll to the element
+        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        // Apply a temporary highlight
+        targetElement.style.transition = "background-color 0.5s ease-in-out";
+        targetElement.style.backgroundColor = "#fff9c4"; // A light yellow color
+
+        // Remove the highlight after 3 seconds
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
+
+        return () => clearTimeout(timer); // Cleanup timer on unmount
+      }
+    }
+  }, [targetField]); // Rerun whenever the targetField prop changes
+  // --- END OF ADDITION ---
+
   return (
     <Box>
       <FeildShower
@@ -386,182 +420,192 @@ export default function BasicEligibilityCollege({
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="doeotuDate"
-              fieldLabel="Date of Establishment"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <DatePicker
-                disabled={clarificationId}
-                fullWidth
-                views={["year", "month"]}
-                label="Select date (MM-YYYY)"
-                name="doeotuDate"
-                value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
-                onChange={(value) => {
-                  formik.setFieldValue("doeotuDate", value);
-                }}
-                onBlur={() => formik.setFieldTouched("doeotuDate", true)}
-                minDate={dayjs(minYear)}
-                maxDate={dayjs(maxDate)}
-                slotProps={{
-                  textField: {
-                    required: true,
-                    helperText:
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
-                        ? formik.errors.doeotuDate
-                        : " ",
+            <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="doeotuDate"
+                fieldLabel="Date of Establishment"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <DatePicker
+                  disabled={clarificationId}
+                  fullWidth
+                  views={["year", "month"]}
+                  label="Select date (MM-YYYY)"
+                  name="doeotuDate"
+                  value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
+                  onChange={(value) => {
+                    formik.setFieldValue("doeotuDate", value);
+                  }}
+                  onBlur={() => formik.setFieldTouched("doeotuDate", true)}
+                  minDate={dayjs(minYear)}
+                  maxDate={dayjs(maxDate)}
+                  slotProps={{
+                    textField: {
+                      required: true,
+                      helperText:
+                        formik.touched.doeotuDate && formik.errors.doeotuDate
+                          ? formik.errors.doeotuDate
+                          : " ",
 
-                    size: "small",
-                    style: textField,
-                  },
-                }}
-              />
-            </ClarifiableField>
+                      size: "small",
+                      style: textField,
+                    },
+                  }}
+                />
+              </ClarifiableField>
+            </Box>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <ClarifiableField
-              viewOnly={viewOnly}
-              fieldName="doeotu"
-              fieldLabel="Document Establishment"
-              values={values}
-              openClarificationDialog={openClarificationDialog}
-            >
-              <Box
-                display={"flex"}
-                alignItems="center"
-                justifyContent={"flex-start"}
+            <Box ref={(el) => (fieldRefs.current["doeotu"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="doeotu"
+                fieldLabel="Document Establishment"
+                values={values}
+                openClarificationDialog={openClarificationDialog}
               >
-                <MuiFileUploadComponent
-                  name={"doeotu"}
-                  value={values?.doeotu}
-                  onClear={() => {
-                    handleFileClear("doeotu");
-                    dispatch(setUploadFileTitle(false));
-                  }}
-                  acceptedFileTypes=".pdf"
-                  onFileSelect={(file, error) => {
-                    handleFileSelect(file, error, "doeotu");
-                    if (file != null) {
-                      dispatch(setUploadFileTitle(true));
-                    }
-                  }}
-                  onUpload={async (file) => {
-                    const response = await handleUpload(file, "doeotu");
-                    if (response?.success) {
-                      handleUploadSuccess(response, "doeotu");
+                <Box
+                  display={"flex"}
+                  alignItems="center"
+                  justifyContent={"flex-start"}
+                >
+                  <MuiFileUploadComponent
+                    name={"doeotu"}
+                    value={values?.doeotu}
+                    onClear={() => {
+                      handleFileClear("doeotu");
                       dispatch(setUploadFileTitle(false));
-                      return response;
+                    }}
+                    acceptedFileTypes=".pdf"
+                    onFileSelect={(file, error) => {
+                      handleFileSelect(file, error, "doeotu");
+                      if (file != null) {
+                        dispatch(setUploadFileTitle(true));
+                      }
+                    }}
+                    onUpload={async (file) => {
+                      const response = await handleUpload(file, "doeotu");
+                      if (response?.success) {
+                        handleUploadSuccess(response, "doeotu");
+                        dispatch(setUploadFileTitle(false));
+                        return response;
+                      }
+                    }}
+                    maxFileSizeMB={values.doeotuFileSize}
+                    fullWidth
+                    fError={
+                      errors?.doeotuFileId ||
+                      (isUpload && `Click the upload icon to upload the PDF.`)
                     }
-                  }}
-                  maxFileSizeMB={values.doeotuFileSize}
-                  fullWidth
-                  fError={
-                    errors?.doeotuFileId ||
-                    (isUpload && `Click the upload icon to upload the PDF.`)
-                  }
-                  onBlur={handleBlur}
-                  title={"Choose a file"}
-                  mediaId={values.doeotuFileId || ""}
-                  formik={formik}
-                  disabled={true}
-                />
-              </Box>
-            </ClarifiableField>
+                    onBlur={handleBlur}
+                    title={"Choose a file"}
+                    mediaId={values.doeotuFileId || ""}
+                    formik={formik}
+                    disabled={true}
+                  />
+                </Box>
+              </ClarifiableField>
+            </Box>
           </Grid>
           <Grid size={{ xs: 12 }}>
-            <FormControl>
-              <Typography id="demo-bostugrad" variant="h6">
-                1.3 Whether the College has record of atleast two batches of
-                students graduated?
-                {requireSpan()}
-              </Typography>
-              <RadioGroup
-                row
-                name="bostugrad"
-                value={values?.bostugrad}
-                onChange={handleChangeForNo}
-                onBlur={handleBlur}
-                sx={{ mt: 2, color: "grey" }}
-              >
-                <FormControlLabel
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                  disabled={clarificationId}
-                />
-                <FormControlLabel
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                  disabled={clarificationId}
-                />
-              </RadioGroup>
-              {touched?.bostugrad && errors?.bostugrad && (
-                <Typography color="error">{errors?.bostugrad}</Typography>
-              )}
-            </FormControl>
+            <Box ref={(el) => (fieldRefs.current["bostugrad"] = el)}>
+              <FormControl>
+                <Typography id="demo-bostugrad" variant="h6">
+                  1.3 Whether the College has record of atleast two batches of
+                  students graduated?
+                  {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="bostugrad"
+                  value={values?.bostugrad}
+                  onChange={handleChangeForNo}
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                    disabled={clarificationId}
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={clarificationId}
+                  />
+                </RadioGroup>
+                {touched?.bostugrad && errors?.bostugrad && (
+                  <Typography color="error">{errors?.bostugrad}</Typography>
+                )}
+              </FormControl>
+            </Box>
           </Grid>
           {values?.bostugrad === "yes" && (
             <>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <Box>
-                  <HelpTooltip title="Year of graduation of latest Batch" />
+                <Box ref={(el) => (fieldRefs.current["startYear1"] = el)}>
+                  <Box>
+                    <HelpTooltip title="Year of graduation of latest Batch" />
+                  </Box>
+                  <ClarifiableField
+                    viewOnly={viewOnly}
+                    fieldName="startYear1"
+                    fieldLabel="Academic Year1"
+                    values={values}
+                    openClarificationDialog={openClarificationDialog}
+                  >
+                    <YearDropdown
+                      name="startYear1"
+                      label="Academic Year1"
+                      value={values?.startYear1}
+                      onChange={(val) => {
+                        setFieldValue("startYear1", val);
+                      }}
+                      minYear={minStartYear1}
+                      maxYear={maxYear}
+                      error={touched.startYear1 && Boolean(errors.startYear1)}
+                      helperText={touched.startYear1 && errors.startYear1}
+                      sx={textField}
+                      disabled={clarificationId}
+                      required
+                    />{" "}
+                  </ClarifiableField>
                 </Box>
-                <ClarifiableField
-                  viewOnly={viewOnly}
-                  fieldName="startYear1"
-                  fieldLabel="Academic Year1"
-                  values={values}
-                  openClarificationDialog={openClarificationDialog}
-                >
-                  <YearDropdown
-                    name="startYear1"
-                    label="Academic Year1"
-                    value={values?.startYear1}
-                    onChange={(val) => {
-                      setFieldValue("startYear1", val);
-                    }}
-                    minYear={minStartYear1}
-                    maxYear={maxYear}
-                    error={touched.startYear1 && Boolean(errors.startYear1)}
-                    helperText={touched.startYear1 && errors.startYear1}
-                    sx={textField}
-                    disabled={clarificationId}
-                    required
-                  />{" "}
-                </ClarifiableField>
               </Grid>
 
               <Grid size={{ xs: 12, sm: 6 }}>
-                <Box>
-                  <HelpTooltip title="Year of graduation of second latest Batch" />
+                <Box ref={(el) => (fieldRefs.current["startYear2"] = el)}>
+                  <Box>
+                    <HelpTooltip title="Year of graduation of second latest Batch" />
+                  </Box>
+                  <ClarifiableField
+                    viewOnly={viewOnly}
+                    fieldName="startYear2"
+                    fieldLabel="Academic Year2"
+                    values={values}
+                    openClarificationDialog={openClarificationDialog}
+                  >
+                    <YearDropdown
+                      name="startYear2"
+                      label="Academic Year2"
+                      value={values?.startYear2}
+                      onChange={(val) => {
+                        setFieldValue("startYear2", val);
+                      }}
+                      minYear={minStartYear2}
+                      maxYear={maxYear}
+                      error={touched.startYear2 && Boolean(errors.startYear2)}
+                      helperText={touched.startYear2 && errors.startYear2}
+                      sx={textField}
+                      disabled={clarificationId}
+                      required
+                    />
+                  </ClarifiableField>
                 </Box>
-                <ClarifiableField
-                  viewOnly={viewOnly}
-                  fieldName="startYear2"
-                  fieldLabel="Academic Year2"
-                  values={values}
-                  openClarificationDialog={openClarificationDialog}
-                >
-                  <YearDropdown
-                    name="startYear2"
-                    label="Academic Year2"
-                    value={values?.startYear2}
-                    onChange={(val) => {
-                      setFieldValue("startYear2", val);
-                    }}
-                    minYear={minStartYear2}
-                    maxYear={maxYear}
-                    error={touched.startYear2 && Boolean(errors.startYear2)}
-                    helperText={touched.startYear2 && errors.startYear2}
-                    sx={textField}
-                    disabled={clarificationId}
-                    required
-                  />
-                </ClarifiableField>
               </Grid>
             </>
           )}
