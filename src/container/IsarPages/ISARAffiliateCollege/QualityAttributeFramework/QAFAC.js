@@ -274,8 +274,32 @@ const QAFAC = () => {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
       if (CollegeAfCurrentStep == 0) {
         // Curriculum Form
-        const form1PayLoad = {};
-        // submitCurriculumForm1(form1PayLoad);
+        const form1PayLoad = {
+          academicEnrichment: {
+            id: "1.1",
+            nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
+            supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
+          },
+          indianKnowledgeSystem: {
+            id: "1.2",
+            selectedOptionIds: stepValues?.form1CurriculumIndian?.map((item) =>
+              item?.optionId.toString()
+            ),
+            supportingDocuments: stepValues?.form1CurriculumIndian?.map(
+              (item) => item?.documents
+            ),
+          },
+          feedbackToAffiliatingUniversity: {
+            id: "1.3",
+            selectedStakeholderIds: stepValues?.form1CurriculumFeedback?.map(
+              (item) => item?.optionId.toString()
+            ),
+            supportingDocuments: stepValues?.form1CurriculumFeedback?.map(
+              (item) => item?.documents
+            ),
+          },
+        };
+        submitCurriculumForm1(form1PayLoad);
       } else if (CollegeAfCurrentStep == 1) {
         // Faculty Resources Form
         const form2PayLoad = {};
