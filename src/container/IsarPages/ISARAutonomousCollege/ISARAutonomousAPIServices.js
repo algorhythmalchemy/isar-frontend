@@ -21,14 +21,14 @@ import { getAuthToken } from "@/utils/authTokenManager";
 // AUTONOMOUS COLLEGE - Executive Summary
 export const submitExecutiveSummary = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitExecutiveSummary/${id}`;
+  const path = `autonomous-college/submitExecutiveSummary/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExecutiveSummary = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getExecutiveSummary/${id}`;
+  const path = `autonomous-college/getExecutiveSummary/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -36,14 +36,14 @@ export const getExecutiveSummary = async (id) => {
 // AUTONOMOUS COLLEGE - Extended Profile
 export const submitExtendedProfile = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitExtendedProfile/${id}`;
+  const path = `autonomous-college/submitExtendedProfile/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExtendedProfile = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getExtendedProfile/${id}`;
+  const path = `autonomous-college/getExtendedProfile/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -53,14 +53,14 @@ export const getExtendedProfile = async (id) => {
 // 1. Curriculum
 export const submitCurriculum = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitCurriculum/${id}`;
+  const path = `autonomous-college/submitCurriculum/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getCurriculum = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getCurriculum/${id}`;
+  const path = `autonomous-college/getCurriculum/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -68,14 +68,14 @@ export const getCurriculum = async (id) => {
 // 2. Faculty Resources
 export const submitFacultyResources = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitFacultyResources/${id}`;
+  const path = `autonomous-college/submitFacultyResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getFacultyResources = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getFacultyResources/${id}`;
+  const path = `autonomous-college/getFacultyResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -83,14 +83,14 @@ export const getFacultyResources = async (id) => {
 // 3. Infrastructure
 export const submitInfrastructure = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitInfrastructureDetails/${id}`;
+  const path = `autonomous-college/submitInfrastructureDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getInfrastructure = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getInfrastructureDetails/${id}`;
+  const path = `autonomous-college/getInfrastructureDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -98,14 +98,14 @@ export const getInfrastructure = async (id) => {
 // 4. Financial Resources & Management
 export const submitFinancialResourcesManagement = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitFinancialResources/${id}`;
+  const path = `autonomous-college/submitFinancialResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getFinancialResourcesManagement = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getFinancialResources/${id}`;
+  const path = `autonomous-college/getFinancialResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -114,14 +114,14 @@ export const getFinancialResourcesManagement = async (id) => {
 // 5. Learning & Teaching
 export const submitLearningTeaching = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitLearningandTeaching/${id}`;
+  const path = `autonomous-college/submitLearningandTeaching/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getLearningTeaching = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getLearningAndTeaching/${id}`;
+  const path = `autonomous-college/getLearningAndTeaching/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -129,14 +129,14 @@ export const getLearningTeaching = async (id) => {
 // 6. Extended Curricular Engagements
 export const submitExtendedCurricularEngagements = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitExtendedCurricularAndCommunityEngagements/${id}`;
+  const path = `autonomous-college/submitExtendedCurricularAndCommunityEngagements/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExtendedCurricularEngagements = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getExtendedCurricularAndCommunityEngagements/${id}`;
+  const path = `autonomous-college/getExtendedCurricularAndCommunityEngagements/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -144,14 +144,14 @@ export const getExtendedCurricularEngagements = async (id) => {
 // 7. Governance & Administration
 export const submitGovernanceAdministration = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitGovernanceAndAdministration/${id}`;
+  const path = `autonomous-college/submitGovernanceAndAdministration/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getGovernanceAdministration = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getGovernanceAndAdministration/${id}`;
+  const path = `autonomous-college/getGovernanceAndAdministration/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -160,14 +160,14 @@ export const getGovernanceAdministration = async (id) => {
 // 8. Student Outcomes
 export const submitStudentOutcomes = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitStudentOutcome/${id}`;
+  const path = `autonomous-college/submitStudentOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getStudentOutcomes = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getStudentOutcome/${id}`;
+  const path = `autonomous-college/getStudentOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -175,14 +175,14 @@ export const getStudentOutcomes = async (id) => {
 // 9. Research & Innovation Outcomes
 export const submitResearchInnovationOutcomes = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitResearchAndInnovationOutcome/${id}`;
+  const path = `autonomous-college/submitResearchAndInnovationOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getResearchInnovationOutcomes = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getResearchAndInnovationOutcome/${id}`;
+  const path = `autonomous-college/getResearchAndInnovationOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -190,14 +190,14 @@ export const getResearchInnovationOutcomes = async (id) => {
 // 10. Sustainability Outcomes
 export const submitSustainabilityOutcomes = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitSustainabilityAndGreenInitiatives/${id}`;
+  const path = `autonomous-college/submitSustainabilityAndGreenInitiatives/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getSustainabilityOutcomes = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getSustainabilityAndGreenInitiatives/${id}`;
+  const path = `autonomous-college/getSustainabilityAndGreenInitiatives/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -206,14 +206,14 @@ export const getSustainabilityOutcomes = async (id) => {
 // 11. Uniqueness & Impact
 export const submitUniquenessImpact = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/submitUniqueness/${id}`;
+  const path = `autonomous-college/submitUniqueness/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getUniquenessImpact = async (id) => {
   const token = getAuthToken();
-  const path = `autonomous/getUniqueness/${id}`;
+  const path = `autonomous-college/getUniqueness/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -221,7 +221,7 @@ export const getUniquenessImpact = async (id) => {
 // AUTONOMOUS COLLEGE - Student Details
 export const submitStudentDetails = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous/{name}/${id}`;
+  const path = `autonomous-college/{name}/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
