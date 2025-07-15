@@ -30,6 +30,7 @@ import { setBasicEligibility } from "../formikHelpers";
 import { useSnackbarContext } from "@/context/SnackBarContext";
 import {
   submitCollegeStep1,
+  submitCollegeStep1Status,
   UpdateNewFile,
   UploadFile,
 } from "@/lib/axiosApiServices";
@@ -88,7 +89,7 @@ export default function BasicEligibilityCollege({
     onSubmit: (values) => {},
   });
 
-  const saveMeassageResponse = () => {
+  const UpdateMeassageResponse = async () => {
     const payload = {
       establishmentInfo: {
         establishmentDocument: {
@@ -115,6 +116,35 @@ export default function BasicEligibilityCollege({
         },
       },
     };
+
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+      const data = await submitCollegeStep1Status(userRegId, payload);
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const saveBasicEligibilityData = async (payload, userRegId) => {
@@ -405,6 +435,14 @@ export default function BasicEligibilityCollege({
               }}
             />
 
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDate?.clarificationMessage}
+            </Typography>
+
             {fieldEstablishmentInfoDate?.isClarificationRequired && (
               <FormControl fullWidth>
                 <TextField
@@ -451,13 +489,6 @@ export default function BasicEligibilityCollege({
               sx={textField}
               fullWidth
             />*/}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fieldEstablishmentInfoDate?.clarificationMessage}
-            </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 8 }}>
             <Box
@@ -511,6 +542,14 @@ export default function BasicEligibilityCollege({
               />
             </Box>
 
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fieldEstablishmentInfoDocument?.clarificationMessage}
+            </Typography>
+
             {fieldEstablishmentInfoDocument?.isClarificationRequired && (
               <FormControl>
                 <TextField
@@ -529,14 +568,6 @@ export default function BasicEligibilityCollege({
                 />
               </FormControl>
             )}
-
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fieldEstablishmentInfoDocument?.clarificationMessage}
-            </Typography>
           </Grid>
 
           <Grid size={12}>
@@ -597,6 +628,13 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 />
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear1?.clarificationMessage}
+                </Typography>
                 {fieldEstablishmentInfoYear1?.isClarificationRequired && (
                   <FormControl component="fieldset" fullWidth>
                     <TextField
@@ -615,14 +653,6 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 )}
-
-                <Typography
-                  sx={{
-                    color: "red",
-                  }}
-                >
-                  {fieldEstablishmentInfoYear1?.clarificationMessage}
-                </Typography>
               </Grid>
 
               <Grid>
@@ -649,6 +679,14 @@ export default function BasicEligibilityCollege({
                   required
                 />
 
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
+                >
+                  {fieldEstablishmentInfoYear2?.clarificationMessage}
+                </Typography>
+
                 {fieldEstablishmentInfoYear2?.isClarificationRequired && (
                   <FormControl component="fieldset" fullWidth>
                     <TextField
@@ -667,14 +705,6 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 )}
-
-                <Typography
-                  sx={{
-                    color: "red",
-                  }}
-                >
-                  {fieldEstablishmentInfoYear2?.clarificationMessage}
-                </Typography>
               </Grid>
             </>
           )}
@@ -713,6 +743,7 @@ export default function BasicEligibilityCollege({
                     },
                   };
                   // console.log(basicEligibility);
+                  UpdateMeassageResponse();
                   saveBasicEligibilityData(basicEligibility, userRegId);
                 }}
               >

@@ -268,6 +268,14 @@ export default function DeclarationPayment({
                 formik={formik}
               />
             </Box>
+
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {fileUplodItems?.clarificationMessage}
+            </Typography>
             {fileUplodItems?.isClarificationRequired && (
               <FormControl component="fieldset" fullWidth>
                 <TextField
@@ -286,13 +294,6 @@ export default function DeclarationPayment({
                 />
               </FormControl>
             )}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fileUplodItems?.clarificationMessage}
-            </Typography>
           </Grid>
 
           <Grid size={12}>
@@ -313,6 +314,13 @@ export default function DeclarationPayment({
               size="medium"
               sx={textField}
             />
+            <Typography
+              sx={{
+                color: "red",
+              }}
+            >
+              {gstNumber?.clarificationMessage}
+            </Typography>
             {gstNumber?.isClarificationRequired && (
               <FormControl component="fieldset" fullWidth>
                 <TextField
@@ -331,13 +339,6 @@ export default function DeclarationPayment({
                 />
               </FormControl>
             )}
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {gstNumber?.clarificationMessage}
-            </Typography>
           </Grid>
 
           <Grid
