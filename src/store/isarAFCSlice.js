@@ -5,7 +5,9 @@ const initialState = {
   valuesA: {
     // Form 1 - Curriculum
     form1CurriculumAcademic: "",
-    form1CurriculumAcademicDoc: [],
+    form1CurriculumAcademicDoc: [
+      { purpose: "", fileId: "", questionId: "1.1", previewUrl: "" },
+    ],
     form1CurriculumIndian: [],
     form1CurriculumFeedback: [],
 
