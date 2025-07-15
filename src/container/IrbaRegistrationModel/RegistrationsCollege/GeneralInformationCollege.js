@@ -357,7 +357,6 @@ export default function GeneralInformationCollege({
               clarificationResponse: item?.gradeClarificationResponse,
             },
             cgpa: {
-              clarificationMessage: "",
               clarificationResponse: item?.cgpaClarificationResponse,
             },
             declarationDate: {
@@ -812,7 +811,7 @@ export default function GeneralInformationCollege({
             </Typography>
             <TextField
               autoComplete="off"
-              disabled={true}
+              disabled={!isInstitutionDetails.name?.isClarificationRequired}
               // required
               fullWidth
               placeholder="Enter Name of the University"
@@ -2830,7 +2829,6 @@ export default function GeneralInformationCollege({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
                 variant="contained"
                 color="warning"
                 onClick={() => {

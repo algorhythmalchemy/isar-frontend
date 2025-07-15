@@ -398,10 +398,7 @@ export default function BasicEligibilityCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
             <TextField
-              disabled={
-                clarificationId ||
-                !fieldEstablishmentInfoDate?.isClarificationRequired
-              }
+              disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
               autoComplete="off"
               required
               label="Select date (MM-YYYY)"
@@ -458,7 +455,6 @@ export default function BasicEligibilityCollege({
             >
               <MuiFileUploadComponent
                 disabled={
-                  clarificationId ||
                   !fieldEstablishmentInfoDocument?.isClarificationRequired
                 }
                 name={"doeotu"}
@@ -537,13 +533,13 @@ export default function BasicEligibilityCollege({
                 sx={{ mt: 2, color: "grey" }}
               >
                 <FormControlLabel
-                  disabled={clarificationId}
+                  disabled={true}
                   value="yes"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Yes"
                 />
                 <FormControlLabel
-                  disabled={clarificationId}
+                  disabled={true}
                   value="no"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="No"
@@ -562,7 +558,6 @@ export default function BasicEligibilityCollege({
                 </Box>
                 <YearDropdown
                   disabled={
-                    clarificationId ||
                     !fieldEstablishmentInfoYear1?.isClarificationRequired
                   }
                   name="startYear1"
@@ -611,7 +606,6 @@ export default function BasicEligibilityCollege({
                 </Box>
                 <YearDropdown
                   disabled={
-                    clarificationId ||
                     !fieldEstablishmentInfoYear2?.isClarificationRequired
                   }
                   name="startYear2"
@@ -664,7 +658,6 @@ export default function BasicEligibilityCollege({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
                 variant="contained"
                 color="warning"
                 onClick={() => {

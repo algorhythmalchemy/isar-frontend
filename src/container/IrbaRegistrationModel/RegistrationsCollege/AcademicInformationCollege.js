@@ -2502,7 +2502,7 @@ export default function AcademicInformationCollege({
                                       Status of Affiliation
                                     </Typography>
                                     <SelectDropdown
-                                      disabled={clarificationId}
+                                      disabled={true}
                                       autoComplete="off"
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
@@ -2564,7 +2564,6 @@ export default function AcademicInformationCollege({
         >
           <Grid item>
             <Button
-              disabled={clarificationId}
               variant="contained"
               color="warning"
               onClick={() => {

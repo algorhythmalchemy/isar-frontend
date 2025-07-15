@@ -262,9 +262,7 @@ export default function DeclarationPaymentCollege({
               justifyContent={"flex-start"}
             >
               <MuiFileUploadComponent
-                disabled={
-                  clarificationId || !fileUplodItems?.isClarificationRequired
-                }
+                disabled={!fileUplodItems?.isClarificationRequired}
                 name={"affidavitUgcOthr"}
                 value={values?.affidavitUgcOthr}
                 onClear={() => {
@@ -371,7 +369,6 @@ export default function DeclarationPaymentCollege({
           >
             <Grid item>
               <Button
-                disabled={clarificationId}
                 variant="contained"
                 color="warning"
                 onClick={() => {
