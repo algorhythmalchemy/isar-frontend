@@ -8,6 +8,7 @@ const initialState = {
     form1Curriculum1Doc: {
       purpose: "",
       fileId: "",
+      optionId: "",
       questionId: "1.1",
       previewUrl: "",
     },
@@ -19,21 +20,39 @@ const initialState = {
     form1Curriculum44: "",
     form1Curriculum45: "",
     form1Curriculum4Doc: [
-      { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.4",
+        previewUrl: "",
+      },
     ],
     form1Curriculum5: [],
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
     form1Curriculum7Doc: [
-      { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.7",
+        previewUrl: "",
+      },
     ],
     form1Curriculum8: "",
     form1Curriculum81: "",
-    form1Curriculum82: "",
-    form1Curriculum83: "",
+    // form1Curriculum82: "",
+    // form1Curriculum83: "",
     form1Curriculum84: [
-      { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.8",
+        previewUrl: "",
+      },
     ],
 
     // Form 2 - Faculty Resources
@@ -41,22 +60,46 @@ const initialState = {
     form2faculty2: "",
     form2faculty3: "",
     form2faculty4Doc: [
-      { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.1.1",
+        previewUrl: "",
+      },
     ],
     form2faculty5: "",
     form2faculty6: "",
     form2faculty7Doc: [
-      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.2.1",
+        previewUrl: "",
+      },
     ],
     form2faculty8: "",
     form2faculty9: "",
     form2faculty10Doc: [
-      { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.3.1.1",
+        previewUrl: "",
+      },
     ],
-    form2faculty11: "",
+    // form2faculty11: "",
     form2faculty12: "",
     form2faculty13Doc: [
-      { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.3.2.1",
+        previewUrl: "",
+      },
     ],
 
     // Form 3 - Faculty Resources
@@ -67,6 +110,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
+        optionId: "",
         questionId: "",
         previewUrl: "",
       },
@@ -77,14 +121,26 @@ const initialState = {
     form1Infrastructure2Year3: "",
     form1Infrastructure21: [{ year1: "", year2: "", year3: "" }],
     form1Infrastructure2Doc: [
-      { purpose: "", fileId: "", questionId: "3.2", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "3.2",
+        previewUrl: "",
+      },
     ],
     form1Infrastructure3: [],
     form1Infrastructure4: "",
     form1Infrastructure41: "",
     form1Infrastructure42: "",
     form1Infrastructure4Doc: [
-      { purpose: "", fileId: "", questionId: "3.4", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "3.4",
+        previewUrl: "",
+      },
     ],
     form1Infrastructure5: [],
     form1Infrastructures6: [],

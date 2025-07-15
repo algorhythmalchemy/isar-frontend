@@ -274,12 +274,109 @@ const QAFATC = () => {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
       if (CollegATCCurrentStep == 0) {
         // Curriculum Form
-        const form1PayLoad = {};
-        // submitCurriculumForm1(form1PayLoad);
+        const form1PayLoad = {
+          outcomeBasedCurriculum: {
+            id: "1.1",
+            supportingDocuments: [stepValues?.form1Curriculum1Doc],
+            isObeAligned: stepValues?.form1Curriculum1,
+          },
+          stakeholderParticipation: {
+            id: "1.2",
+            stakeholderDocuments: stepValues?.form1Curriculum2?.map(
+              (item) => item?.documents
+            ),
+          },
+          curriculumFlexibility: {
+            id: "1.3",
+            flexibilityOptions: [
+              {
+                optionId: stepValues?.form1Curriculum3?.map((item) =>
+                  item?.optionId.toString()
+                ),
+                documents: stepValues?.form1Curriculum3?.map(
+                  (item) => item?.documents
+                ),
+              },
+            ],
+          },
+          practicalAndIndustryFocus: {
+            id: "1.4",
+            skillBasedCoursesCount: stepValues?.form1Curriculum42,
+            programsWithProjectsCount: stepValues?.form1Curriculum44,
+            totalProgramsCount: stepValues?.form1Curriculum45,
+            supportingDocuments: stepValues?.form1Curriculum4Doc,
+          },
+          skillOrientation: {
+            id: "1.5",
+            frameworkDocuments: [
+              {
+                optionId: stepValues?.form1Curriculum5?.map((item) =>
+                  item?.optionId.toString()
+                ),
+                documents: stepValues?.form1Curriculum5?.map(
+                  (item) => item?.documents
+                ),
+              },
+            ],
+          },
+          indianKnowledgeSystem: {
+            id: "1.6",
+            promotionMethodDocuments: [
+              {
+                optionId: stepValues?.form1Curriculum6?.map((item) =>
+                  item?.optionId.toString()
+                ),
+                documents: stepValues?.form1Curriculum6?.map(
+                  (item) => item?.documents
+                ),
+              },
+            ],
+          },
+          onlineAndBlendedLearning: {
+            id: "1.7",
+            onlineCoursesCount: stepValues?.form1Curriculum71,
+            supportingDocuments: stepValues?.form1Curriculum7Doc,
+          },
+          curriculumRevision: {
+            id: "1.8",
+            revisedCoursesCount: stepValues?.form1Curriculum81,
+            supportingDocuments: stepValues?.form1Curriculum84,
+          },
+        };
+        submitCurriculumForm1(form1PayLoad);
       } else if (CollegATCCurrentStep == 1) {
         // Faculty Resources Form
-        const form2PayLoad = {};
-        // submitFacultyResourcesForm2(form2PayLoad);
+        const form2PayLoad = {
+          facultyQualityDoctoralDto: {
+            id: "2.2.1.1",
+            teachersWithDoctoralOrEquivalentCount: Number(
+              stepValues?.form2faculty3
+            ),
+            supportingDocuments: stepValues?.form2faculty4Doc,
+          },
+          facultyQualityExperienceDto: {
+            id: "2.2.2.1",
+            totalFacultyTeachingExperienceYears: Number(
+              stepValues?.form2faculty6
+            ),
+            supportingDocuments: stepValues?.form2faculty7Doc,
+          },
+          facultyDevelopmentDto: {
+            id: "2.3.1.1",
+            teachersInDevelopmentProgramsCount: Number(
+              stepValues?.form2faculty9
+            ),
+            supportingDocuments: stepValues?.form2faculty10Doc,
+          },
+          facultyDevelopmentTrainingDto: {
+            id: "2.3.2.1",
+            facultySponsoredForTrainingCount: Number(
+              stepValues?.form2faculty12
+            ),
+            supportingDocuments: stepValues?.form2faculty13Doc,
+          },
+        };
+        submitFacultyResourcesForm2(form2PayLoad);
       } else if (CollegATCCurrentStep == 2) {
         // Infrastructure Form
         const form3PayLoad = {};

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -24,6 +24,8 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 import YesNoField from "@/components/InputFields/YesNoField";
+
+import { getCurriculum } from "../ISARAutonomousAPIServices";
 
 const CurriculamATC = () => {
   const { t } = useTranslation();
@@ -74,6 +76,137 @@ const CurriculamATC = () => {
       updated.splice(idx, 1); // remove item at index
       setFieldValue(fieldName, updated);
     }
+  };
+
+  useEffect(() => {
+    fetchCurriculum();
+  }, []);
+
+  const fetchCurriculum = () => {
+    getCurriculum(InstId)
+      .then((res) => {
+        if (res) {
+          // 1.1 Outcome-based curriculum
+          setFieldValue(
+            "form1Curriculum1",
+            res?.outcomeBasedCurriculum?.isObeAligned
+          );
+          setFieldValue(
+            "form1Curriculum1Doc",
+            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          );
+
+          // 1.2 Stakeholder Participation
+          setFieldValue(
+            "form1Curriculum2",
+            res?.stakeholderParticipation?.stakeholderDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          // 1.3 Curriculum Flexibility
+          setFieldValue(
+            "form1Curriculum3",
+            res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          // 1.4 Practical and Industry Focus
+          setFieldValue(
+            "form1Curriculum41",
+            res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
+          );
+          setFieldValue(
+            "form1Curriculum42",
+            res?.practicalAndIndustryFocus?.skillBasedCoursesCount
+          );
+          setFieldValue(
+            "form1Curriculum43",
+            res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+          );
+          setFieldValue(
+            "form1Curriculum44",
+            res?.practicalAndIndustryFocus?.programsWithProjectsCount
+          );
+          setFieldValue(
+            "form1Curriculum45",
+            res?.practicalAndIndustryFocus?.totalProgramsCount
+          );
+          setFieldValue(
+            "form1Curriculum4Doc",
+            res?.practicalAndIndustryFocus?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+            ]
+          );
+
+          // 1.5 Skill Orientation
+          setFieldValue(
+            "form1Curriculum5",
+            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          // 1.6 Indian Knowledge System
+          setFieldValue(
+            "form1Curriculum6",
+            res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          // 1.7 Online and Blended Learning
+          setFieldValue(
+            "form1Curriculum71",
+            res?.onlineAndBlendedLearning?.onlineCoursesCount
+          );
+          setFieldValue(
+            "form1Curriculum7",
+            res?.onlineAndBlendedLearning?.onlineCoursesCount || 0
+          );
+          setFieldValue(
+            "form1Curriculum7Doc",
+            res?.onlineAndBlendedLearning?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+            ]
+          );
+
+          // 1.8 Curriculum Revision
+          setFieldValue(
+            "form1Curriculum8",
+            res?.curriculumRevision?.revisedCoursesPercentage
+          ),
+            setFieldValue(
+              "form1Curriculum81",
+              res?.curriculumRevision?.revisedCoursesCount
+            );
+          setFieldValue(
+            "form1Curriculum84",
+            res?.curriculumRevision?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -20,6 +20,8 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { getFacultyResources } from "../ISARAutonomousAPIServices";
 
 const FacultyResourcesATC = () => {
   const { t } = useTranslation();
@@ -64,6 +66,118 @@ const FacultyResourcesATC = () => {
       updated.splice(idx, 1); // remove item at index
       setFieldValue(fieldName, updated);
     }
+  };
+
+  useEffect(() => {
+    fetchFacultyResources();
+  }, []);
+
+  const fetchFacultyResources = () => {
+    getFacultyResources(InstId)
+      .then((res) => {
+        if (res) {
+          // 2.1 Faculty-Student Ratio
+          setFieldValue("form2faculty1", res?.facultyStudentRatio || "");
+
+          // 2.2 Faculty Quality
+          // 2.2.1 Percentage of teachers with doctoral degrees
+          setFieldValue(
+            "form2faculty2",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentPercentage || ""
+          );
+          setFieldValue(
+            "form2faculty3",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentCount || ""
+          );
+          setFieldValue(
+            "form2faculty4Doc",
+            res?.facultyQualityDoctoralDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 2.2.2 Average Experience
+          setFieldValue(
+            "form2faculty5",
+            res?.facultyQualityExperienceDto?.averageExperienceYears || ""
+          );
+          setFieldValue(
+            "form2faculty6",
+            res?.facultyQualityExperienceDto
+              ?.totalFacultyTeachingExperienceYears || ""
+          );
+          setFieldValue(
+            "form2faculty7Doc",
+            res?.facultyQualityExperienceDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 2.3 Faculty Development
+          // 2.3.1 Teachers in development programs
+          setFieldValue(
+            "form2faculty8",
+            res?.facultyDevelopmentDto
+              ?.teachersInDevelopmentProgramsPercentage || ""
+          );
+          setFieldValue(
+            "form2faculty9",
+            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+          );
+          setFieldValue(
+            "form2faculty10Doc",
+            res?.facultyDevelopmentDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 2.3.2 Faculty Sponsored for Training
+          // setFieldValue(
+          //   "form2faculty11",
+          //   res?.facultyDevelopmentTrainingDto
+          //     ?.facultySponsoredForTrainingPercentage || ""
+          // );
+          setFieldValue(
+            "form2faculty12",
+            res?.facultyDevelopmentTrainingDto
+              ?.facultySponsoredForTrainingCount || ""
+          );
+          setFieldValue(
+            "form2faculty13Doc",
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -366,7 +480,7 @@ const FacultyResourcesATC = () => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -467,10 +581,10 @@ const FacultyResourcesATC = () => {
                 ))}
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -479,12 +593,13 @@ const FacultyResourcesATC = () => {
                     value={form2faculty11.value}
                   />
                 </FormControl>
-              </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography  gutterBottom>
-                  {
-                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
-                  }
+              </Grid> */}
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -493,8 +608,9 @@ const FacultyResourcesATC = () => {
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
-              </Grid> */}
-              {/* <Grid size={{ xs: 12 }}>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -567,7 +683,7 @@ const FacultyResourcesATC = () => {
                       )}
                   </Box>
                 ))}
-              </Grid> */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
