@@ -15,6 +15,11 @@ import {
 import { useSelector } from "react-redux";
 import { getSummaryData } from "@/lib/axiosApiServices";
 
+const cellWrapStyle = {
+  maxWidth: "200px", // Adjust this width as needed for your layout
+  whiteSpace: "normal",
+  wordBreak: "break-word",
+};
 // const dummyData = [
 //   {
 //     id: 1,
@@ -86,7 +91,7 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
               id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
               field: field.fieldName,
               clarificationMessage: field.clarificationMessage,
-              heiResponse: field.clarificationResponse || "Awaiting Response",
+              heiResponse: field.clarificationResponse || "NA",
               sectionKey: sectionKey,
               fieldId: field.fieldId,
             });
@@ -128,7 +133,9 @@ const SummaryTable = ({ onViewDetails = () => {} }) => {
                 <TableRow key={row.id}>
                   <TableCell>{index + 1}</TableCell>
                   <TableCell>{row.field}</TableCell>
-                  <TableCell>{row.clarificationMessage}</TableCell>
+                  <TableCell sx={cellWrapStyle}>
+                    {row.clarificationMessage}
+                  </TableCell>
                   <TableCell>{row.heiResponse}</TableCell>
                   <TableCell>
                     <Button
