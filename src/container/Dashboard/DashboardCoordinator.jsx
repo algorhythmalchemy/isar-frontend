@@ -11,29 +11,18 @@ import {
   useMediaQuery,
   Button,
   CircularProgress,
-  Paper,
   Tooltip,
-  Divider,
-  Skeleton,
   alpha,
-  IconButton,
-  Menu,
-  MenuItem,
-  Badge,
 } from "@mui/material";
 import {
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip as RechartsTooltip,
   Legend,
   ResponsiveContainer,
   PieChart,
   Pie,
   Cell,
-  Label,
   AreaChart,
   Area,
   RadialBarChart,
@@ -46,12 +35,10 @@ import {
   Speed as SpeedIcon,
   PriorityHigh as PriorityIcon,
   HourglassEmpty as HourglassIcon,
-  MoreVert as MoreVertIcon,
   Refresh as RefreshIcon,
   FilterList as FilterListIcon,
   ArrowDropUp as ArrowDropUpIcon,
   ArrowDropDown as ArrowDropDownIcon,
-  Notifications as NotificationsIcon,
 } from "@mui/icons-material";
 import { getReviewerPerformance } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
@@ -97,14 +84,6 @@ const CoordinatorDashboard = () => {
     setActivePriority(priority);
   };
 
-  const handleMenuClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = () => {
-    setAnchorEl(null);
-  };
-
   const filteredAssignments =
     performanceData?.recentAssignments?.filter(
       (assignment) =>
@@ -142,16 +121,6 @@ const CoordinatorDashboard = () => {
     if (days === 1) return "1 day ago";
     return `${days} days ago`;
   };
-
-  const performanceTrendData = [
-    { name: "Jan", value: 65 },
-    { name: "Feb", value: 72 },
-    { name: "Mar", value: 78 },
-    { name: "Apr", value: 82 },
-    { name: "May", value: 85 },
-    { name: "Jun", value: 88 },
-    { name: "Jul", value: performanceData?.reviewingSpeedScore || 90 },
-  ];
 
   if (loading && !refreshing) {
     return (
@@ -261,7 +230,10 @@ const CoordinatorDashboard = () => {
       sx={{
         p: isSmallScreen ? 2 : 3,
         width: "100%",
-        overflowX: "hidden",
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 3, // Consistent spacing between sections
         backgroundColor: theme.palette.background.default,
       }}
     >
@@ -271,38 +243,51 @@ const CoordinatorDashboard = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mb: 4,
-          flexWrap: "wrap",
-          gap: 2,
+          mb: 2,
         }}
       >
         <Box>
-          <Typography variant="h4" component="h1" fontWeight="bold">
-            Reviewer Dashboard
-          </Typography>
           <Typography variant="subtitle1" color="text.secondary">
-            Welcome back, {performanceData.name}
+            Welcome back, <b>{performanceData.name.toUpperCase()} ! </b>
           </Typography>
         </Box>
       </Box>
 
-      {/* Stats Cards */}
+      {/* First Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {/* Total Assigned */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={3}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "20%",
+          }}
+        >
           <StatCard
             title="Total Assigned"
             value={performanceData.totalAssigned}
             icon={<AssignmentIcon />}
             color={theme.palette.primary.main}
             description="Total IRBAs assigned"
-            trend="up"
-            trendValue="12%"
           />
         </Grid>
 
         {/* Completed */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={3}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "20%",
+          }}
+        >
           <StatCard
             title="Completed"
             value={performanceData.totalCompleted}
@@ -310,13 +295,21 @@ const CoordinatorDashboard = () => {
             color={theme.palette.success.main}
             description="Reviewed IRBAs"
             secondaryValue={`${performanceData.completionRate}% completion`}
-            trend="up"
-            trendValue="8%"
           />
         </Grid>
 
         {/* Pending */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={3}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "20%",
+          }}
+        >
           <StatCard
             title="Pending"
             value={performanceData.totalPending}
@@ -324,13 +317,21 @@ const CoordinatorDashboard = () => {
             color={theme.palette.warning.main}
             description="Awaiting review"
             secondaryValue={`Current load: ${performanceData.currentLoad}`}
-            trend="down"
-            trendValue="5%"
           />
         </Grid>
 
         {/* Performance */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={3}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "20%",
+          }}
+        >
           <StatCard
             title="Review Speed"
             value={`${performanceData.avgReviewTimeHours}h`}
@@ -338,20 +339,185 @@ const CoordinatorDashboard = () => {
             color={theme.palette.info.main}
             description="Average time"
             secondaryValue={`Score: ${performanceData.reviewingSpeedScore}`}
-            trend="up"
-            trendValue="15%"
           />
         </Grid>
       </Grid>
 
-      {/* Priority Filter and Assignments Section */}
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
+      {/* Second Row */}
+      <Grid container spacing={3} sx={{ mb: 4 }}>
+        {/* Performance Summary */}
+        <Grid
+          item
+          xs={12}
+          md={3}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "30%",
+          }}
+        >
           <Card
             sx={{
               borderRadius: 4,
               boxShadow: theme.shadows[2],
               height: "100%",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <CardContent sx={{ flexGrow: 1 }}>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Performance Summary
+              </Typography>
+
+              {/* Radial Progress */}
+              <Box sx={{ height: 200, mt: 2 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadialBarChart
+                    innerRadius="70%"
+                    outerRadius="100%"
+                    data={[
+                      {
+                        name: "Completion",
+                        value: performanceData.completionRate,
+                        fill: theme.palette.primary.main,
+                      },
+                    ]}
+                    startAngle={90}
+                    endAngle={-270}
+                  >
+                    <RadialBar background dataKey="value" cornerRadius={10} />
+                    <text
+                      x="50%"
+                      y="50%"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      style={{
+                        fontSize: "24px",
+                        fontWeight: "bold",
+                        fill: theme.palette.text.primary,
+                      }}
+                    >
+                      {performanceData.completionRate}%
+                    </text>
+                    <text
+                      x="50%"
+                      y="60%"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      style={{
+                        fontSize: "12px",
+                        fill: theme.palette.text.secondary,
+                      }}
+                    >
+                      Completion Rate
+                    </text>
+                  </RadialBarChart>
+                </ResponsiveContainer>
+              </Box>
+
+              {/* Performance Metrics */}
+              <Box sx={{ mt: 3 }}>
+                <PerformanceMetric
+                  label="Review Speed"
+                  value={`${performanceData.avgReviewTimeHours}h`}
+                />
+                <PerformanceMetric
+                  label="Accuracy Score"
+                  value={`${performanceData.reviewingSpeedScore}/100`}
+                />
+                <PerformanceMetric
+                  label="Pending Reviews"
+                  value={performanceData.totalPending}
+                />
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Completion Progress */}
+        <Grid
+          item
+          xs={12}
+          md={3}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "30%",
+          }}
+        >
+          <Card
+            sx={{
+              borderRadius: 4,
+              boxShadow: theme.shadows[2],
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <CardContent sx={{ flexGrow: 1 }}>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Completion Progress
+              </Typography>
+              <Box sx={{ height: 300 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={[
+                        {
+                          name: "Completed",
+                          value: performanceData.totalCompleted,
+                          color: theme.palette.success.main,
+                        },
+                        {
+                          name: "Pending",
+                          value: performanceData.totalPending,
+                          color: theme.palette.warning.main,
+                        },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={80}
+                      innerRadius={60}
+                      paddingAngle={5}
+                      dataKey="value"
+                      label={({ name, percent }) =>
+                        `${name}: ${(percent * 100).toFixed(0)}%`
+                      }
+                    >
+                      {[
+                        theme.palette.success.main,
+                        theme.palette.warning.main,
+                      ].map((color, index) => (
+                        <Cell key={`cell-${index}`} fill={color} />
+                      ))}
+                    </Pie>
+                    <RechartsTooltip
+                      formatter={(value, name) => [value, name]}
+                    />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Recent Assignments */}
+        <Grid
+          item
+          xs={12}
+          md={6}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: isSmallScreen ? "100%" : "60%",
+          }}
+        >
+          <Card
+            sx={{
+              borderRadius: 4,
+              boxShadow: theme.shadows[2],
             }}
           >
             <CardContent>
@@ -367,13 +533,6 @@ const CoordinatorDashboard = () => {
                   Recent Assignments
                 </Typography>
                 <Box sx={{ display: "flex", gap: 1 }}>
-                  <Chip
-                    icon={<FilterListIcon fontSize="small" />}
-                    label="Filter"
-                    variant="outlined"
-                    size="small"
-                    sx={{ borderRadius: 2 }}
-                  />
                   <Button
                     variant="text"
                     size="small"
@@ -387,7 +546,6 @@ const CoordinatorDashboard = () => {
                 </Box>
               </Box>
 
-              {/* Priority Filter Chips */}
               <Box sx={{ mb: 3, display: "flex", gap: 1, flexWrap: "wrap" }}>
                 {["ALL", "HIGH", "MEDIUM", "LOW"].map((priority) => (
                   <Chip
@@ -437,7 +595,7 @@ const CoordinatorDashboard = () => {
                     }}
                   >
                     <Typography variant="subtitle2">Assignment ID</Typography>
-                    <Typography variant="subtitle2">Institute</Typography>
+                    <Typography variant="subtitle2">Institute Name</Typography>
                     <Typography variant="subtitle2">Status</Typography>
                     <Typography
                       variant="subtitle2"
@@ -476,7 +634,7 @@ const CoordinatorDashboard = () => {
                       >
                         {assignment.assignmentId}
                       </Typography>
-                      <Tooltip title={assignment.instituteId}>
+                      <Tooltip title={assignment.instituteName}>
                         <Typography
                           variant="body2"
                           sx={{
@@ -488,7 +646,7 @@ const CoordinatorDashboard = () => {
                             alignItems: "center",
                           }}
                         >
-                          {assignment.instituteId.substring(0, 8)}...
+                          {assignment.instituteName}
                         </Typography>
                       </Tooltip>
                       <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -555,210 +713,6 @@ const CoordinatorDashboard = () => {
                   </Typography>
                 </Box>
               )}
-            </CardContent>
-          </Card>
-        </Grid>
-
-        {/* Performance Summary */}
-        <Grid item xs={12} md={4}>
-          <Card
-            sx={{
-              borderRadius: 4,
-              boxShadow: theme.shadows[2],
-              height: "100%",
-            }}
-          >
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Performance Summary
-              </Typography>
-
-              {/* Radial Progress */}
-              <Box sx={{ height: 200, mt: 2 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadialBarChart
-                    innerRadius="70%"
-                    outerRadius="100%"
-                    data={[
-                      {
-                        name: "Completion",
-                        value: performanceData.completionRate,
-                        fill: theme.palette.primary.main,
-                      },
-                    ]}
-                    startAngle={90}
-                    endAngle={-270}
-                  >
-                    <RadialBar background dataKey="value" cornerRadius={10} />
-                    <text
-                      x="50%"
-                      y="50%"
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      style={{
-                        fontSize: "24px",
-                        fontWeight: "bold",
-                        fill: theme.palette.text.primary,
-                      }}
-                    >
-                      {performanceData.completionRate}%
-                    </text>
-                    <text
-                      x="50%"
-                      y="60%"
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      style={{
-                        fontSize: "12px",
-                        fill: theme.palette.text.secondary,
-                      }}
-                    >
-                      Completion Rate
-                    </text>
-                  </RadialBarChart>
-                </ResponsiveContainer>
-              </Box>
-
-              {/* Performance Metrics */}
-              <Box sx={{ mt: 3 }}>
-                <PerformanceMetric
-                  label="Review Speed"
-                  value={`${performanceData.avgReviewTimeHours}h`}
-                  trend="up"
-                  trendValue="15%"
-                />
-                <PerformanceMetric
-                  label="Accuracy Score"
-                  value={`${performanceData.reviewingSpeedScore}/100`}
-                  trend="up"
-                  trendValue="8%"
-                />
-                <PerformanceMetric
-                  label="Pending Reviews"
-                  value={performanceData.totalPending}
-                  trend="down"
-                  trendValue="5%"
-                />
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
-
-      {/* Charts Section */}
-      <Grid container spacing={3} sx={{ mt: 1 }}>
-        {/* Completion Rate */}
-        <Grid item xs={12} md={6}>
-          <Card
-            sx={{
-              borderRadius: 4,
-              boxShadow: theme.shadows[2],
-            }}
-          >
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Completion Progress
-              </Typography>
-              <Box sx={{ height: 300 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={[
-                        {
-                          name: "Completed",
-                          value: performanceData.totalCompleted,
-                          color: theme.palette.success.main,
-                        },
-                        {
-                          name: "Pending",
-                          value: performanceData.totalPending,
-                          color: theme.palette.warning.main,
-                        },
-                      ]}
-                      cx="50%"
-                      cy="50%"
-                      outerRadius={80}
-                      innerRadius={60}
-                      paddingAngle={5}
-                      dataKey="value"
-                      label={({ name, percent }) =>
-                        `${name}: ${(percent * 100).toFixed(0)}%`
-                      }
-                    >
-                      {[
-                        theme.palette.success.main,
-                        theme.palette.warning.main,
-                      ].map((color, index) => (
-                        <Cell key={`cell-${index}`} fill={color} />
-                      ))}
-                    </Pie>
-                    <RechartsTooltip
-                      formatter={(value, name) => [value, name]}
-                    />
-                    <Legend />
-                  </PieChart>
-                </ResponsiveContainer>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-
-        {/* Performance Trend */}
-        <Grid item xs={12} md={6}>
-          <Card
-            sx={{
-              borderRadius: 4,
-              boxShadow: theme.shadows[2],
-            }}
-          >
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Performance Trend
-              </Typography>
-              <Box sx={{ height: 300 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={performanceTrendData}
-                    margin={{
-                      top: 10,
-                      right: 30,
-                      left: 0,
-                      bottom: 0,
-                    }}
-                  >
-                    <defs>
-                      <linearGradient
-                        id="colorValue"
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="5%"
-                          stopColor={theme.palette.primary.main}
-                          stopOpacity={0.8}
-                        />
-                        <stop
-                          offset="95%"
-                          stopColor={theme.palette.primary.main}
-                          stopOpacity={0}
-                        />
-                      </linearGradient>
-                    </defs>
-                    <XAxis dataKey="name" />
-                    <YAxis />
-                    <RechartsTooltip />
-                    <Area
-                      type="monotone"
-                      dataKey="value"
-                      stroke={theme.palette.primary.main}
-                      fillOpacity={1}
-                      fill="url(#colorValue)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </Box>
             </CardContent>
           </Card>
         </Grid>
