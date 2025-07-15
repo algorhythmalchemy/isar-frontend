@@ -4,76 +4,137 @@ const initialState = {
   CollegATCCurrentStep: 0,
   valuesA: {
     // Form 1 - Curriculum
-    form1CurriculumAcademic: "",
-    form1CurriculumAcademicDoc: [],
-    form1CurriculumIndian: [],
-    form1CurriculumFeedback: [],
+    form1Curriculum1: "",
+    form1Curriculum1Doc: {
+      purpose: "",
+      fileId: "",
+      questionId: "1.1",
+      previewUrl: "",
+    },
+    form1Curriculum2: [],
+    form1Curriculum3: [],
+    form1Curriculum41: "",
+    form1Curriculum42: "",
+    form1Curriculum43: "",
+    form1Curriculum44: "",
+    form1Curriculum45: "",
+    form1Curriculum4Doc: [
+      { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+    ],
+    form1Curriculum5: [],
+    form1Curriculum6: [],
+    form1Curriculum7: "",
+    form1Curriculum71: "",
+    form1Curriculum7Doc: [
+      { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+    ],
+    form1Curriculum8: "",
+    form1Curriculum81: "",
+    form1Curriculum82: "",
+    form1Curriculum83: "",
+    form1Curriculum84: [
+      { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+    ],
 
     // Form 2 - Faculty Resources
-    facultyRatio: "",
-    facultyTeachersWithDoctoralOrEquivalentPercentage: "",
-    facultyTeachersWithDoctoralOrEquivalentCount: "",
-    facultyQualityDoctoralDoc1: [
+    form2faculty1: "",
+    form2faculty2: "",
+    form2faculty3: "",
+    form2faculty4Doc: [
       { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
     ],
-    facultyAverageExperienceYears: "",
-    facultyTotalFacultyTeachingExperienceYears: "",
-    facultyQualityExperienceDoc2: [
+    form2faculty5: "",
+    form2faculty6: "",
+    form2faculty7Doc: [
       { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
     ],
-    facultyTeachersInDevelopmentProgramsPercentage: "",
-    FacultyTeachersInDevelopmentProgramsCount: "",
-    facultyDevelopmentDoc: [
-      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+    form2faculty8: "",
+    form2faculty9: "",
+    form2faculty10Doc: [
+      { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
     ],
-    facultySponsoredForTrainingPercentage: "",
-    facultySponsoredForTrainingCount: "",
-    facultyDevelopmentTrainingDoc2: [
-      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+    form2faculty11: "",
+    form2faculty12: "",
+    form2faculty13Doc: [
+      { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
     ],
 
     // Form 3 - Faculty Resources
-    form3InfrastructureType: "Essential",
-    form3Infrastructure1: [],
-    form3InfrastructureAuxilliary2: [],
-    form3Infrastructure3Auto: "",
-    form3Infrastructure4: "",
-    form3Infrastructure5: [
-      { year1: "", year2: "", year3: "" },
-      { year1: "", year2: "", year3: "" },
+    form1InfrastructureType: "Essential",
+    form1Infrastructure1: [],
+    form1InfrastructureAuxilliary: [],
+    form1Infrastructure1Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "",
+        previewUrl: "",
+      },
     ],
-    form3Infrastructure6Doc: [
+    form1Infrastructure2: "",
+    form1Infrastructure2Year1: "",
+    form1Infrastructure2Year2: "",
+    form1Infrastructure2Year3: "",
+    form1Infrastructure21: [{ year1: "", year2: "", year3: "" }],
+    form1Infrastructure2Doc: [
       { purpose: "", fileId: "", questionId: "3.2", previewUrl: "" },
     ],
-    form3Infrastructure7: [],
-    form3Infrastructure8: "",
-    form3Infrastructure9Auto: "",
-    form3Infrastructure10: "",
-    form3Infrastructure11Doc: [
+    form1Infrastructure3: [],
+    form1Infrastructure4: "",
+    form1Infrastructure41: "",
+    form1Infrastructure42: "",
+    form1Infrastructure4Doc: [
       { purpose: "", fileId: "", questionId: "3.4", previewUrl: "" },
     ],
+    form1Infrastructure5: [],
+    form1Infrastructures6: [],
 
     // Form 4 - Financial Resources & Management
-    form4Financial1: "",
-    form4Financial2: [{ year1: "", year2: "", year3: "" }],
-    form4Financial32Doc: [
+    form1Financial1: "",
+    form1Financial12: [{ year1: "", year2: "", year3: "" }],
+    form1Financial12Doc: [
       { purpose: "", fileId: "", questionId: "4.1.1", previewUrl: "" },
     ],
-    form4Financial4: "",
-    form4Financial5: [{ year1: "", year2: "", year3: "" }],
-    form4Financial6Doc: [
+    form1Financial13: "",
+    form1Financial14: [{ year1: "", year2: "", year3: "" }],
+    form1Financial14Doc: [
       { purpose: "", fileId: "", questionId: "4.1.2", previewUrl: "" },
     ],
+    form1Financial2: "",
+    form1Financial22: [{ year1: "", year2: "", year3: "" }],
+    form1Financial21Doc: [
+      { purpose: "", fileId: "", questionId: "4.2.1", previewUrl: "" },
+    ],
+    form1Financial23: "",
+    form1Financial24: [{ year1: "", year2: "", year3: "" }],
+    form1Financial22Doc: [
+      { purpose: "", fileId: "", questionId: "4.2.2", previewUrl: "" },
+    ],
+    form1Financial3: [],
 
     // Form 5 - Learning & Teaching
     form5Strategy: [],
     form5OtherStrategyDetails: "",
-    form5effectiveUses: [],
+    form5OtherStrategyFile: null,
+    form5OtherStrategyOptions: [],
+    form5OtherComponentDetails: "",
+    form5otherComponentFile: null,
+    form5otherComponentDetailsOptions: [],
+    form5IndustryAcademiaLinkage: [],
+    form5AssessmentComponents: [],
+    form5AssessmentOtherDetails: "",
     form5LearningDiversitySupport: [],
+    form5AcademicGrievanceRedressal: [],
+    form2Learning7: "",
+    form5TeachingDays: [{ year1: "", year2: "", year3: "" }],
+    form2Learning72: "",
+    form5ExamToResultDays: [{ year1: "", year2: "", year3: "" }],
+    form2Learning74: "",
     form5ResultToDegreeDays: [{ year1: "", year2: "", year3: "" }],
     form5Learning7Doc: [
-      { purpose: "", fileId: "", questionId: "5.3", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "5.7", previewUrl: "" },
     ],
+    form5effectiveUses: [],
 
     // Form 6 - Extended Curricular Engagements
     form6Field1: [],
@@ -103,36 +164,39 @@ const initialState = {
     // Form 7 - Governance & Administration
     form7Field1: [],
     form7Field2: [],
-    form7Field3: [],
-    form7Field4: [],
+    form7Field3: "",
+    form7Field4: "",
     form7Field5: [],
-    form7Field5OtherDetails: "",
     form7Field6: [],
-    form7Field6OtherDetails: "",
     form7Field7: [],
     form7Field7OtherDetails: "",
+    form7Field8: [],
+    form7Field8OtherDetails: "",
+    form7Field9: [],
+    form7Field9OtherDetails: "",
+    form7Field10: [],
+    form7Field10OtherDetails: "",
+    form7Field11: [],
+    form7Field11Doc: [
+      { purpose: "", fileId: "", questionId: "", previewUrl: "" },
+    ],
+    form7Field12: "",
 
     // Form 8 - Student Outcomes
-    form8Student1Auto: "",
-    form8Student2: [{ year1: "", year2: "", year3: "" }],
-    form8Student3: [{ year1: "", year2: "", year3: "" }],
-    form8Student4Doc: [
+    form2Student1: "",
+    form2Student12: [{ year1: "", year2: "", year3: "" }],
+    form2Student13: [{ year1: "", year2: "", year3: "" }],
+    form2Student1Doc: [
       { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
     ],
-    form8Student5Auto: "",
-    form8Student6: [{ year1: "", year2: "", year3: "" }],
-    form8Student7: [{ year1: "", year2: "", year3: "" }],
-    form8Student8Doc: [
-      { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-    ],
-    form8Student9Auto: "",
-    form8Student10: [
+    form2Student2: "",
+    form2Student21: [
       { higherEducation: "", placed: "", entrepreneur: "" },
       { higherEducation: "", placed: "", entrepreneur: "" },
       { higherEducation: "", placed: "", entrepreneur: "" },
     ],
-    form8Student11: [{ year1: "", year2: "", year3: "" }],
-    form8Student12Doc: [
+    form2Student23: [{ year1: "", year2: "", year3: "" }],
+    form2Student2Doc: [
       {
         purpose: "",
         fileId: "",
@@ -140,9 +204,9 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form8Student13: "",
-    form8Student14: "",
-    form8Student15Doc: [
+    form2Student3: "",
+    form2Student31: "",
+    form2Student3Doc: [
       {
         purpose: "",
         fileId: "",
@@ -150,24 +214,71 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form8Student16Doc: [
+    form2Student4Doc: [
       {
         purpose: "",
         fileId: "",
         questionId: "8.4",
         previewUrl: "",
       },
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "8.5",
+        previewUrl: "",
+      },
     ],
 
     // Form 9 - Research & Innovation Outcomes
-    form9External1: [{ year1: "", year2: "", year3: "" }],
-    form9External2Doc: [
+    form2External1: "",
+    form2External12: [{ year1: "", year2: "", year3: "" }],
+    form2External13: "",
+    form2External14: [{ year1: "", year2: "", year3: "" }],
+    form2External1Doc: [
       { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
     ],
-    form9External3: "",
-    form9External4: "",
-    form9External5Doc: [
+    form2External2: "",
+    form2External21: "",
+    form2External2Doc: [
       { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+    ],
+    form2External3: "",
+    form2External31: "",
+    form2External4: "",
+    form2External41: "",
+    form2External4Doc: [
+      { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+    ],
+    form2External5: "",
+    form2External51: "",
+    form2External5Doc: [
+      { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
+    ],
+    form2External6: "",
+    form2External61: [
+      { year1: "", year2: "", year3: "" },
+      { year1: "", year2: "", year3: "" },
+    ],
+    form2External63: "",
+    form2External64: [{ year1: "", year2: "", year3: "" }],
+    form2External6Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        questionId: "9.6",
+        previewUrl: "",
+      },
+    ],
+    form2External7: "",
+    form2External71: [{ year1: "", year2: "", year3: "" }],
+    form2External72: "",
+    form2External73: [{ year1: "", year2: "", year3: "" }],
+    form2External74: "",
+    form2External75: [{ year1: "", year2: "", year3: "" }],
+    form2External76: "",
+    form2External77: [{ year1: "", year2: "", year3: "" }],
+    form2External7Doc: [
+      { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
     ],
 
     // Form 10 - Sustainability Outcomes

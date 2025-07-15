@@ -1,13 +1,727 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
+import AddIcon from "@mui/icons-material/Add";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import { useAuth } from "@/context/AuthContext";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
+import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 const CurriculamATC = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue } = useFormikContext();
+
+  const [form1Curriculum1, meta1] = useField("form1Curriculum1");
+  const [form1Curriculum1Doc, meta1Doc] = useField("form1Curriculum1Doc");
+  const [form1Curriculum2, meta2] = useField("form1Curriculum2");
+  const [form1Curriculum3, meta3] = useField("form1Curriculum3");
+
+  const [form1Curriculum41, meta41] = useField("form1Curriculum41");
+  const [form1Curriculum42, meta42] = useField("form1Curriculum42");
+  const [form1Curriculum43, meta43] = useField("form1Curriculum43");
+  const [form1Curriculum44, meta44] = useField("form1Curriculum44");
+  const [form1Curriculum45, meta45] = useField("form1Curriculum45");
+
+  const [form1Curriculum4Doc, meta4D] = useField("form1Curriculum4Doc");
+
+  const [form1Curriculum5, meta5] = useField("form1Curriculum5");
+  const [form1Curriculum6, meta6] = useField("form1Curriculum6");
+
+  const [form1Curriculum7, meta7] = useField("form1Curriculum7");
+  const [form1Curriculum71, meta71] = useField("form1Curriculum71");
+  const [form1Curriculum7Doc, meta7Doc] = useField("form1Curriculum7Doc");
+
+  const [form1Curriculum8, meta8] = useField("form1Curriculum8");
+  const [form1Curriculum81, meta81] = useField("form1Curriculum81");
+  const [form1Curriculum84, meta84] = useField("form1Curriculum84");
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
   return (
-    <Box>
-      <Typography variant="h6" gutterBottom>
-        1. Curriculam
-      </Typography>
-    </Box>
+    <Grid container direction="column" spacing={3}>
+      {/* 1.1 Outcome-based curriculum */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.1 Outcome-based curriculum")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
+                )}
+              />
+            </Box>
+            <Typography gutterBottom>
+              {t(
+                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(meta1.touched && meta1.error)}
+            >
+              <YesNoField
+                name={form1Curriculum1.name}
+                value={form1Curriculum1.value}
+              />
+              {meta1.touched && meta1.error && (
+                <FormHelperText>{meta1.error}</FormHelperText>
+              )}
+            </FormControl>
+            {form1Curriculum1?.value.toString() == "true" && (
+              <Box>
+                <Box sx={{ display: "flex", mt: 2 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={t(
+                      "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
+                    )}
+                  />
+                </Box>
+                <SuportingDocument
+                  QuestionId={"1.1"}
+                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
+                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
+                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
+                  acceptedFileTypes=".pdf"
+                  maxFileSizeMB={10}
+                  fullWidth
+                  title="Choose a file"
+                  placeholder="Choose a file"
+                />
+              </Box>
+            )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.2 Stakeholder Participation */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Grid container direction="column" spacing={2}>
+              <Grid item>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">
+                    {t("1.2 Stakeholder Participation")}
+                  </Typography>
+                  <HelpTooltip
+                    title={t(
+                      "Only feedback concerned with curriculum design will be considered"
+                    )}
+                  />
+                </Box>
+                <Typography gutterBottom>
+                  {t(
+                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  {/* Pass only the string name (not value) */}
+                  <MultiSelectCheckboxField
+                    QuestionId={"1.2"}
+                    name="form1Curriculum2"
+                    value={form1Curriculum2.value}
+                    options={[
+                      "Students",
+                      "Teachers",
+                      "Employers / Industry",
+                      "Alumni",
+                    ]}
+                  />
+                </FormControl>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.3 Curriculum Flexibility */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.3 Curriculum Flexibility")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Sample evidence may be sought during verification for the claims made"
+                )}
+              />
+            </Box>
+            <Typography gutterBottom>
+              {t("Curriculum flexibility is reflected through the following:")}
+            </Typography>
+            <FormControl component="fieldset">
+              <MultiSelectCheckboxField
+                QuestionId={"1.3"}
+                name="form1Curriculum3"
+                value={form1Curriculum3.value}
+                options={[
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+                ]}
+              />
+            </FormControl>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.4 Practical and Industry Focus */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.4 Practical and Industry Focus")}
+              </Typography>
+              {/* <HelpTooltip title={t("Industry focus metrics")} /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum41.name}
+                    value={form1Curriculum41.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum42.name}
+                    value={form1Curriculum42.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
+                  )}
+                </Typography>
+                <FormControl>
+                  <AutoFieldText
+                    name={form1Curriculum43.name}
+                    value={form1Curriculum43.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum44.name}
+                    value={form1Curriculum44.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.2.2 Total number of programmes during the latest completed academic year."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum45.name}
+                    value={form1Curriculum45.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of courses with a focus on practicals, industry, skill-based training, and/or field work certified by Head of the institutions.",
+                          "List of Programme with focus on projects / internship, certified by the Head of the institutions",
+                          "Approved minutes of BoS / Academic Council meeting highlighting the claims made",
+                          "Copies of correspondence / MoUs may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+                {form1Curriculum4Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingExcelDocument
+                      QuestionId={"1.4"}
+                      nameFile={`form1Curriculum4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                      onChange={(file) => {
+                        const updated = form1Curriculum4Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Curriculum4Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
+                      }}
+                    />
+                    {form1Curriculum4Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Curriculum4Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                    {idx === form1Curriculum4Doc.value.length - 1 &&
+                      form1Curriculum4Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form1Curriculum4Doc", "1.4")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.5 Skill Orientation */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+              {/* <HelpTooltip title={t("Skill-oriented courses alignment")} /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid item>
+                <Typography gutterBottom>
+                  {t(
+                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <MultiSelectCheckboxField
+                    QuestionId={"1.5"}
+                    name="form1Curriculum5"
+                    value={form1Curriculum5.value}
+                    options={["NSQF only", "NHEQF only", "NSQF & NHEQF"]}
+                  />
+                </FormControl>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.6 Indian Knowledge System */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.6 Indian Knowledge System")}
+              </Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Only activities related to IKS to be claimed",
+                      "Report should consists photographs, circulars, notifications, correspondence",
+                    ].map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid item>
+                <Typography gutterBottom>
+                  {t(
+                    "The promotion of Indian Knowledge System (IKS) is done through"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <MultiSelectCheckboxField
+                    QuestionId={"1.6"}
+                    name="form1Curriculum6"
+                    value={form1Curriculum6.value}
+                    options={[
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                    ]}
+                  />
+                </FormControl>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.7 Online and Blended Learning */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.7 Online and Blended Learning")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
+                )}
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum7.name}
+                    value={form1Curriculum7.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, credited into the curriculum during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum71.name}
+                    value={form1Curriculum71.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
+                          "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
+                        ].map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+                {form1Curriculum7Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SuportingDocument
+                      QuestionId={"1.7"}
+                      nameFile={`form1Curriculum7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum7Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum7Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                      onChange={(file) => {
+                        const updated = form1Curriculum7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileItem: file } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Curriculum7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                      }}
+                    />
+                    {form1Curriculum7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Curriculum7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                    {idx === form1Curriculum7Doc.value.length - 1 &&
+                      form1Curriculum7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form1Curriculum7Doc", "1.7")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.8 Curriculum Revision */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.8 Curriculum Revision")}
+              </Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Random 5% sample (system generated) will be asked",
+                      "Renaming/minor changes in the course content not to be claimed",
+                    ].map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {
+                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                  }
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum8.name}
+                    value={form1Curriculum8.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum81.name}
+                    value={form1Curriculum81.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
+                          "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
+                        ].map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+                {form1Curriculum84.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SuportingDocument
+                      QuestionId={"1.8"}
+                      nameFile={`form1Curriculum84[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum84[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum84[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                      onChange={(file) => {
+                        const updated = form1Curriculum84.value.map((d, i) =>
+                          i === idx ? { ...d, fileItem: file } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum84: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Curriculum84.value.map((d, i) =>
+                          i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(saveStep({ form1Curriculum84: updated }));
+                      }}
+                    />
+                    {form1Curriculum84.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form1Curriculum84", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                    {idx === form1Curriculum84.value.length - 1 &&
+                      form1Curriculum84.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form1Curriculum84", "1.8")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
   );
 };
 

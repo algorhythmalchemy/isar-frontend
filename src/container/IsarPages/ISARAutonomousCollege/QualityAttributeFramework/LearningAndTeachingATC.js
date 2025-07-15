@@ -1,13 +1,510 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import { useAuth } from "@/context/AuthContext";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 const LearningAndTeachingATC = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue } = useFormikContext();
+
+  const [form5Strategy, eerorform5Strategy] = useField("form5Strategy");
+  const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
+    "OtherStrategyDetails"
+  );
+  const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
+    "OtherStrategyDetails"
+  );
+
+  const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
+    "OtherStrategyDetails"
+  );
+
+  const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
+    "form5OtherComponentDetails"
+  );
+  const [form5otherComponentFile, errorOtherComponentFile] = useField(
+    "form5otherComponentFile"
+  );
+
+  const [form5otherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
+    useField("form5otherComponentDetailsOptions");
+
+  const [form5effectiveUses, errorform5effectiveUses] =
+    useField("form5effectiveUses");
+  const [form5IndustryAcademiaLinkage, errorform5IndustryAcademiaLinkage] =
+    useField("form5IndustryAcademiaLinkage");
+  const [form5AssessmentComponents, errorform5AssessmentComponents] = useField(
+    "form5AssessmentComponents"
+  );
+  const [form5LearningDiversitySupport, errorform5LearningDiversitySupport] =
+    useField("form5LearningDiversitySupport");
+  const [
+    form5AcademicGrievanceRedressal,
+    errorform5AcademicGrievanceRedressal,
+  ] = useField("form5AcademicGrievanceRedressal");
+  const [form2Learning7, errorForm2Learning7] = useField("form2Learning7");
+  const [form5TeachingDays, errorform5TeachingDays] =
+    useField("form5TeachingDays");
+  const [form2Learning72, errorform2Learning72] = useField("form2Learning72");
+  const [form5ExamToResultDays, errorform5ExamToResultDays] = useField(
+    "form5ExamToResultDays"
+  );
+  const [form2Learning74, errorform2Learning74] = useField("form2Learning74");
+  const [form5ResultToDegreeDays, errorform5ResultToDegreeDays] = useField(
+    "form5ResultToDegreeDays"
+  );
+  const [form5Learning7Doc, errorform5Learning7Doc] =
+    useField("form5Learning7Doc");
+
   return (
-    <Box>
-      <Typography variant="h6" gutterBottom>
-        5. Learning & Teaching
-      </Typography>
-    </Box>
+    <Grid container direction="column" spacing={3}>
+      {/* 5.1 Pedagogical Approaches */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.1 Pedagogical Approaches")}
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t("Teaching-learning strategies include")}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5Strategy"
+                  value={form5Strategy.value}
+                  otherDetailsName="form5OtherStrategyDetails"
+                  options={[
+                    "Collaborative and Cooperative Learning",
+                    "Individual learning/self-study",
+                    "Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other, please specify",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.2 Learning Management System */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.2 Learning Management System")}
+              </Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
+                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
+                    ].map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "Effective use of the Institution’s LMS is reflected through the following:"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5effectiveUses"
+                  value={form5effectiveUses.value}
+                  options={[
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "Blended learning support",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.3 Industry -Academia Linkage */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.3 Industry -Academia Linkage")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Sample evaluative report submitted by the students upon completion of field/industry visits may be"
+                )}
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "Nature of industry-academia collaborations and activities including the following:"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5IndustryAcademiaLinkage"
+                  value={form5IndustryAcademiaLinkage.value}
+                  options={[
+                    "Lectures from Industry experts",
+                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
+                    "Field/Industry visit",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.4 Assessment Components */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.4 Assessment Components")}
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "The Continuous Evaluation system involves the following:"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5AssessmentComponents"
+                  value={form5AssessmentComponents.value}
+                  otherDetailsName="form5AssessmentOtherDetails"
+                  options={[
+                    "Quiz with MCQ",
+                    "Case Study",
+                    "Projects",
+                    "Assignments",
+                    "Seminar Presentations",
+                    "Any other, please specify",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.5 Catering to Learning Diversity */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.5 Catering to Learning Diversity")}
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t("Support for Differential Learning includes:")}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Advanced Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.6 Academic Grievances Redressal */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.6 Academic Grievances Redressal")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Sample documents for each option may be sought during verification"
+                )}
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t("Academic-related grievance redressal includes:")}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5AcademicGrievanceRedressal"
+                  value={form5AcademicGrievanceRedressal.value}
+                  options={[
+                    "Sharing copies of answer-scripts",
+                    "Re-totaling",
+                    "Re-evaluation",
+                    "Condonation of Shortage of attendance",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.7 Adherence to Academic Calendar */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("5.7 Adherence to Academic Calendar")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Relevant proof showing timely handing over of degree certificates"
+                )}
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              {/* 5.7.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "5.7.1 Average number of teaching days during the last three years"
+                  )}
+                </Typography>
+                <FormControl>
+                  <AutoFieldText
+                    name={form2Learning7.name}
+                    value={form2Learning7.value}
+                  />
+                </FormControl>
+              </Grid>
+
+              {/* 5.7.1.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "5.7.1.1 Number of teaching days year-wise during the last three years"
+                  )}
+                </Typography>
+                <FinancialYearField
+                  name={form5TeachingDays.name}
+                  value={form5TeachingDays.value}
+                  option={["Number of teaching days in a academic year"]}
+                  label={t("Academic Year")}
+                />
+              </Grid>
+
+              {/* 5.7.2 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
+                  )}
+                </Typography>
+                <FormControl>
+                  <AutoFieldText
+                    name={form2Learning72.name}
+                    value={form2Learning72.value}
+                  />
+                </FormControl>
+              </Grid>
+
+              {/* 5.7.2.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
+                  )}
+                </Typography>
+                <FinancialYearField
+                  name={form5ExamToResultDays.name}
+                  value={form5ExamToResultDays.value}
+                  option={["Number of days"]}
+                  label={t("handleRemove")}
+                />
+              </Grid>
+
+              {/* 5.7.3 */}
+              {/* <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.7.3 Average number of days taken from declaration of results
+                  to handing over the degree certificate to the student during
+                  the last three years
+                </Typography>
+                <FormControl>
+                  <AutoFieldText
+                    name={form2Learning74.name}
+                    value={form2Learning74.value}
+                  />
+                </FormControl>
+              </Grid> */}
+
+              {/* 5.7.3.1 */}
+              {/* <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.7.3.1 . Number of days taken from declaration of results to
+                  handing over the degree certificate to the students’ year-wise
+                  during the last three years
+                </Typography>
+                <FinancialYearField
+                  name={form5ResultToDegreeDays.name}
+                  value={form5ResultToDegreeDays.value}
+                  option={["Number of days"]}
+                  label="Academic Year"
+                />
+              </Grid> */}
+
+              {/* <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Academic Calendar attested by the competent authority (Registrar)",
+                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
+                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
+                          "Examination timetable released by the Controller of Examination",
+                          "Notification/Invitation reflecting the date of Convocation held",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form5Learning7Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingExcelDocument
+                      QuestionId={"5.7"}
+                      namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
+                      namePurpose={`form5Learning7Doc[${idx}].purpose`}
+                      nameFile={`form5Learning7Doc[${idx}].fileId`}
+                      value={item.fileId}
+                      acceptedFileTypes=".xlsx,.xls"
+                      maxFileSizeMB={2}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                      onChange={(file) => {
+                        const updated = form5Learning7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form5Learning7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                      }}
+                    />
+
+                    {form5Learning7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form5Learning7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form5Learning7Doc.value.length - 1 &&
+                      form5Learning7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid> */}
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
   );
 };
 

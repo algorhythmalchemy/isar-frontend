@@ -408,6 +408,14 @@ export const getAssignedInstitutes = async (username) => {
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
 };
+
+export const getSummaryData = async (clarificationId) => {
+  const token = getAuthToken();
+  const path = `/features/clarification/common/get-all-steps-summary?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res?.data?.data ?? [];
+};
+
 /* Co-ordinator Clarification Ends */
 
 // ==================== ROLE GROUP APIs ==================== //
@@ -615,7 +623,7 @@ export const updateUser = async (payload) => {
 };
 
 // ***************** START ADMIN DASHBOARD ***************** //
-
+// Admin Dashboard
 export const getDashboardStatistics = async (role, userId) => {
   try {
     const token = getAuthToken();
@@ -691,6 +699,32 @@ export const getDashboardStatistics = async (role, userId) => {
     return res.data;
   } catch (error) {
     console.error("Error fetching dashboard statistics:", error);
+    throw error;
+  }
+};
+
+// // Coordinator Dashboard
+export const getReviewerPerformance = async (reviewerId) => {
+  try {
+    if (!reviewerId) {
+      throw new Error("Reviewer ID is required");
+    }
+
+    const token = getAuthToken();
+    const path = `irba/reviewer/${reviewerId}/performance`;
+
+    const res = await axiosInstance(BASE_URL_UM, token).get(path); // Changed from post to get if appropriate
+
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+
+    return res.data;
+  } catch (error) {
+    console.error(
+      `Error fetching reviewer performance for ID ${reviewerId}:`,
+      error
+    );
     throw error;
   }
 };

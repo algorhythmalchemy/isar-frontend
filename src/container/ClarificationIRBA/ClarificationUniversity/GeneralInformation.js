@@ -1994,7 +1994,7 @@ export default function GeneralInformation({
                   <Typography variant="body1" fontWeight={500} mb={0.5}>
                     {label}
                   </Typography>
-                  <Box ref={(el) => (fieldRefs.current[fieldId] = el)}>
+                  <Box ref={(el) => (fieldRefs.current[name] = el)}>
                     <ClarifiableField
                       viewOnly={viewOnly}
                       fieldName={name}
