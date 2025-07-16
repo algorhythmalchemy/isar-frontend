@@ -48,7 +48,7 @@ const initialState = {
       { purpose: "", fileId: "", questionId: "3.2", previewUrl: "" },
     ],
     form3Infrastructure7: [],
-    form3Infrastructure7Othere: "",
+
     form3Infrastructure8: "",
     form3Infrastructure9Auto: "",
     form3Infrastructure10: "",

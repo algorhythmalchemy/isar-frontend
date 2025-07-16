@@ -81,6 +81,8 @@ const initialState = {
       { purpose: "", fileId: "", questionId: "3.2", previewUrl: "" },
     ],
     form1Infrastructure3: [],
+    form1Infrastructure3Other: "",
+
     form1Infrastructure4: "",
     form1Infrastructure41: "",
     form1Infrastructure42: "",
@@ -89,6 +91,7 @@ const initialState = {
     ],
     form1Infrastructure5: [],
     form1Infrastructures6: [],
+    form1Infrastructures6Other: "",
 
     // Form 4 - Financial Resources & Management
     form1Financial1: "",

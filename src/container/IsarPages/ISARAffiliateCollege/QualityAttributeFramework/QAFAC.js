@@ -369,14 +369,13 @@ const QAFAC = () => {
             expenditureOnBooks: stepValues?.form3Infrastructure5[0],
             totalExpenditureExcludingSalary:
               stepValues?.form3Infrastructure5[1],
-            supportingDocuments: stepValues?.form1Infrastructure2Doc,
+            supportingDocuments: stepValues?.form3Infrastructure6Doc,
           },
-          researchResources: {
+          divyangjanFriendlyFacilities: {
             id: "3.3",
-            selectedResourceIds: stepValues?.form3Infrastructure7?.map(
+            selectedFacilityIds: stepValues?.form3Infrastructure7?.map(
               (item) => item?.optionId
             ),
-            otherResourceDetails: stepValues?.form3Infrastructure7Othere,
             supportingDocuments: stepValues?.form3Infrastructure7?.map(
               (item) => item?.documents
             ),
