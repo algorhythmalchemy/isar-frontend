@@ -25,7 +25,7 @@ import {
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
 // Your facilities metadata with per‑row rules
-const FACILITIES = [
+const table1 = [
   { id: 1, label: "Language lab", maxDigits: 2 },
   { id: 2, label: "Auditoriums", maxDigits: 1 },
   { id: 3, label: "Gymnasium", maxDigits: 1 },
@@ -69,7 +69,11 @@ const FACILITIES = [
   { id: 10, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
-export default function FacilitiesTable2({ name, QuestionId }) {
+export default function FacilitiesTable2({
+  name,
+  QuestionId,
+  FACILITIES = table1,
+}) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const fileInputRefs = useRef([]);
   const [fileObjs, setFileObjs] = useState({});

@@ -27,7 +27,7 @@ import {
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
 // Your facilities metadata
-const FACILITIES = [
+const item = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
   { id: 3, label: "Smart classrooms" },
@@ -40,7 +40,11 @@ const FACILITIES = [
   { id: 10, label: "Ladies Common Room" },
 ];
 
-export default function FacilitiesTable({ name, QuestionId }) {
+export default function FacilitiesTable({
+  name,
+  QuestionId,
+  FACILITIES = item,
+}) {
   const { values, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef([]);
   const [fileObjs, setFileObjs] = useState({});

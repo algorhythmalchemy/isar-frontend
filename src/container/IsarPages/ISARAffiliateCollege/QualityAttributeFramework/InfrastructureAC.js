@@ -27,6 +27,26 @@ import { getInfrastructure } from "../../ISARUniversity/ISARUniversityAPIService
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 
+const tabel1 = [
+  { id: 1, label: "Classrooms" },
+  { id: 2, label: "Teaching Laboratories" },
+  { id: 3, label: "Hostel" },
+  { id: 4, label: "Canteen" },
+  { id: 5, label: "Sports 	facilities" },
+  { id: 6, label: "Playground" },
+  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 8, label: "Potable drinking water facilities" },
+  { id: 9, label: "Potable drinking water facilities" },
+];
+
+const tabel2 = [
+  { id: 1, label: "Language Lab" },
+  { id: 2, label: "Gymnasium" },
+  { id: 3, label: "Seminar halls" },
+  { id: 4, label: "Faculty common room" },
+  { id: 5, label: "Ladies 	common room" },
+];
+
 const InfrastructureAC = () => {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
@@ -165,11 +185,13 @@ const InfrastructureAC = () => {
               <FacilitiesTable
                 name={form3Infrastructure1.name}
                 value={form3Infrastructure1.value}
+                FACILITIES={tabel1}
               />
             ) : (
               <FacilitiesTable2
                 name={form3InfrastructureAuxilliary2.name}
                 value={form3InfrastructureAuxilliary2.value}
+                FACILITIES={tabel2}
               />
             )}
           </CardContent>
