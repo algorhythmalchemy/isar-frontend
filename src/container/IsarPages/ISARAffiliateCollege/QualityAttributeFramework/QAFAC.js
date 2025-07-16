@@ -330,9 +330,66 @@ const QAFAC = () => {
 
         submitFacultyResourcesForm2(form2PayLoad);
       } else if (CollegeAfCurrentStep == 2) {
-        // Infrastructure Form
-        const form3PayLoad = {};
-        // submitInfrastructureForm3(form3PayLoad);
+        const form3PayLoad = {
+          physicalInfrastructure: {
+            id: "3.1",
+            facilities: [
+              ...(stepValues?.form3Infrastructure1 ?? []).map((item, index) => {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: item?.number,
+                    capacity: null,
+                    facilitiesDescription: item?.details,
+                  },
+                  booleanValue: { isAvailable: false, details: "" },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              }),
+              ...(stepValues?.form3InfrastructureAuxilliary2 ?? []).map(
+                (item, index) => {
+                  return {
+                    facilityId: index + 1,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: item?.number,
+                      capacity: null,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: { isAvailable: false, details: "" },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                }
+              ),
+            ],
+          },
+          learningResources: {
+            id: "3.2",
+            expenditureOnBooks: stepValues?.form3Infrastructure5[0],
+            totalExpenditureExcludingSalary:
+              stepValues?.form3Infrastructure5[1],
+            supportingDocuments: stepValues?.form1Infrastructure2Doc,
+          },
+          researchResources: {
+            id: "3.3",
+            selectedResourceIds: stepValues?.form3Infrastructure7?.map(
+              (item) => item?.optionId
+            ),
+            otherResourceDetails: stepValues?.form3Infrastructure7Othere,
+            supportingDocuments: stepValues?.form3Infrastructure7?.map(
+              (item) => item?.documents
+            ),
+          },
+          itInfrastructure: {
+            id: "3.4",
+            totalBandwidthMbps: stepValues?.form3Infrastructure8,
+            desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
+            supportingDocuments: stepValues?.form3Infrastructure11Doc,
+          },
+        };
+        // console.log(form3PayLoad, "form3PayLoad");
+        submitInfrastructureForm3(form3PayLoad);
       } else if (CollegeAfCurrentStep == 3) {
         const form4PayLoad = {
           capitalData: {

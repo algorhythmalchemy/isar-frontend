@@ -1979,7 +1979,7 @@ export default function QualityFormContainer() {
             selectedResourceIds: stepValues?.form1Infrastructure3?.map(
               (item) => item?.optionId
             ),
-            otherResourceDetails: "string",
+            otherResourceDetails: stepValues?.form1Infrastructure3Other,
             supportingDocuments: stepValues?.form1Infrastructure3?.map(
               (item) => item?.documents
             ),
@@ -2004,6 +2004,7 @@ export default function QualityFormContainer() {
             availableResources: stepValues?.form1Infrastructures6?.map(
               (item) => item?.optionId
             ),
+            otherResourcesdetails: stepValues?.form1Infrastructures6Other,
             supportingDocuments: stepValues?.form1Infrastructures6?.map(
               (item) => item?.documents
             ),
@@ -2091,7 +2092,7 @@ export default function QualityFormContainer() {
             selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
               (item) => item?.optionId
             ),
-            otherComponentDetails: "string",
+            otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
             supportingDocuments: stepValues?.form5AssessmentComponents?.map(
               (item) => item?.documents
             ),

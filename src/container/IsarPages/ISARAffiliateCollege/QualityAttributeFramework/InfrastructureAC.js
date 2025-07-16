@@ -219,11 +219,13 @@ const InfrastructureAC = () => {
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
             </Typography>
 
-            <InputTextField
-              name={form3Infrastructure4.name}
-              value={form3Infrastructure4.value}
-              label={"Please Enter Number"}
-            />
+            <FormControl>
+              <InputTextField
+                name={form3Infrastructure4.name}
+                value={form3Infrastructure4.value}
+                label={"Please Enter Number"}
+              />
+            </FormControl>
 
             <Typography>
               3.2.2 Total revenue expenditure excluding salary year-wise
@@ -337,6 +339,7 @@ const InfrastructureAC = () => {
                 "Discipline-specific simulation software",
                 "Any other to be specified",
               ]}
+              otherDetailsName="form3Infrastructure7Othere"
             />
           </CardContent>
         </Card>
