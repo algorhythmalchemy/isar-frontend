@@ -67,8 +67,8 @@ const CoordinatorDashboard = () => {
   const mapOldPriorityToNew = (priority) => {
     const priorityMap = {
       HIGH: "ASSIGNED",
-      MEDIUM: "COMPLETE",
-      LOW: "PENDING",
+      MEDIUM: "PENDING",
+      LOW: "COMPLETE",
       ASSIGNED: "ASSIGNED",
       COMPLETE: "COMPLETE",
       PENDING: "PENDING",
@@ -673,20 +673,17 @@ const CoordinatorDashboard = () => {
                           </Typography>
                         </Tooltip>
                         <Box sx={{ display: "flex", alignItems: "center" }}>
-                          <Chip
-                            label={assignment.status}
-                            size="small"
+                          <Typography
+                            variant="body2"
+                            fontWeight={500}
                             color={
                               assignment.status === "COMPLETED"
                                 ? "success"
                                 : "info"
                             }
-                            sx={{
-                              borderRadius: 1,
-                              fontWeight: "bold",
-                              textTransform: "uppercase",
-                            }}
-                          />
+                          >
+                            {assignment.status}
+                          </Typography>
                         </Box>
                         <Box
                           sx={{
