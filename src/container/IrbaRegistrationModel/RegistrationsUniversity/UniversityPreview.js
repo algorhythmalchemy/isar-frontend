@@ -195,6 +195,7 @@ const UniversityPreview = ({
             previewData={previewData}
             clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.basicEligibility}
+            onUpdate={() => setExpandedIndex(null)}
           />
         );
       case "General Information":
@@ -204,6 +205,7 @@ const UniversityPreview = ({
             previewData={previewData}
             clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.generalInformation}
+            onUpdate={() => setExpandedIndex(null)}
           />
         );
       case "Academic Information":
@@ -213,6 +215,7 @@ const UniversityPreview = ({
             previewData={previewData}
             clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.academicInformation}
+            onUpdate={() => setExpandedIndex(null)}
           />
         );
       case "Declaration & Payment":
@@ -221,6 +224,7 @@ const UniversityPreview = ({
             previewData={previewData}
             clarificationId={clarificationId}
             requireToUpadte={requireFieldData?.declarationAndPayment}
+            onUpdate={() => setExpandedIndex(null)}
           />
         );
       default:

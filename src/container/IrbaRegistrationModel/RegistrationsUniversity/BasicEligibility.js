@@ -43,6 +43,7 @@ export default function BasicEligibilityCollege({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   const { userInfo } = useAuth();
 
@@ -93,17 +94,33 @@ export default function BasicEligibilityCollege({
     const payload = {
       establishmentInfo: {
         establishmentDocument: {
+          clarificationMessage:
+            fieldEstablishmentInfoDocument?.clarificationMessage,
+          isClarificationRequired:
+            fieldEstablishmentInfoDocument?.isClarificationRequired,
           clarificationResponse: formik.values.doeotuClarificationResponse,
         },
         establishmentDate: {
+          clarificationMessage:
+            fieldEstablishmentInfoDate?.clarificationMessage,
+          isClarificationRequired:
+            fieldEstablishmentInfoDate?.isClarificationRequired,
           clarificationResponse: formik.values.doeotuDateClarificationResponse,
         },
       },
       graduationRecord: {
         latestGraduationYear: {
+          clarificationMessage:
+            fieldEstablishmentInfoYear1?.clarificationMessage,
+          isClarificationRequired:
+            fieldEstablishmentInfoYear1?.isClarificationRequired,
           clarificationResponse: formik.values.startYear1ClarificationResponse,
         },
         secondLatestGraduationYear: {
+          clarificationMessage:
+            fieldEstablishmentInfoYear2?.clarificationMessage,
+          isClarificationRequired:
+            fieldEstablishmentInfoYear2?.isClarificationRequired,
           clarificationResponse: formik.values.startYear2ClarificationResponse,
         },
       },
@@ -735,6 +752,7 @@ export default function BasicEligibilityCollege({
                   // console.log(basicEligibility);
                   UpdateMeassageResponse();
                   saveBasicEligibilityData(basicEligibility, userRegId);
+                  onUpdate?.();
                 }}
               >
                 Update
