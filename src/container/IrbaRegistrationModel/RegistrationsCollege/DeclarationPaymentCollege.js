@@ -26,6 +26,7 @@ export default function DeclarationPaymentCollege({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   const theme = useTheme();
   const [fileUplodItems, setFileUplodItems] = useState({});
@@ -182,10 +183,14 @@ export default function DeclarationPaymentCollege({
   const UpdateMeassageResponse = async () => {
     const payload = {
       affidavitDocument: {
+        clarificationMessage: fileUplodItems?.clarificationMessage,
+        isClarificationRequired: fileUplodItems?.isClarificationRequired,
         clarificationResponse:
           formik.values.affidavitUgcOthrClarificationResponse,
       },
       gstNumber: {
+        clarificationMessage: gstNumber?.clarificationMessage,
+        isClarificationRequired: gstNumber?.isClarificationRequired,
         clarificationResponse: formik.values.gstNumberClarificationResponse,
       },
     };
@@ -320,7 +325,7 @@ export default function DeclarationPaymentCollege({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <TextField
-              disabled={clarificationId || gstNumber?.isClarificationRequired}
+              disabled={!gstNumber?.isClarificationRequired}
               autoComplete="off"
               fullWidth
               placeholder="Enter GST number"
@@ -381,6 +386,7 @@ export default function DeclarationPaymentCollege({
                   };
                   saveDeclationPaymentData(declarationAndPayment);
                   UpdateMeassageResponse();
+                  onUpdate();
                 }}
               >
                 Update
