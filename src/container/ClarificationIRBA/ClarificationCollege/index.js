@@ -14,6 +14,7 @@ import {
   getAllClarification,
   getClarificationStepAll,
   getInstituteDetails,
+  getSummaryData,
   PreviewFile,
   statusClarification,
 } from "@/lib/axiosApiServices";
@@ -131,7 +132,9 @@ const ClarificationCollege = () => {
   const [unsavedChanges, setUnsavedChanges] = useState({});
   const loader = useSelector((state) => state?.ui?.loader);
   const [showSummary, setShowSummary] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [summaryData, setSummaryData] = useState(null);
   const [targetField, setTargetField] = useState(null);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
@@ -247,6 +250,7 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Basic Eligibility", hasChanges)
             }
+            summaryData={summaryData?.basicEligibility}
           />
         );
       case "General Details":
@@ -257,6 +261,7 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("General Details", hasChanges)
             }
+            summaryData={summaryData?.generalInformation}
           />
         );
       case "Academic Details":
@@ -267,6 +272,7 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Academic Details", hasChanges)
             }
+            summaryData={summaryData?.academicInformation}
           />
         );
       case "Declaration & Payment":
@@ -277,6 +283,7 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Declaration & Payment", hasChanges)
             }
+            summaryData={summaryData?.declarationAndPayment}
           />
         );
       default:
@@ -1182,9 +1189,23 @@ const ClarificationCollege = () => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
-    setShowSummary(true);
-    setShowDetails(false);
-    setTargetField(null);
+    setLoading(true);
+    getSummaryData(clarificationId)
+      .then((res) => {
+        if (res) {
+          setSummaryData(res);
+          setTargetField(null);
+          setShowSummary(true);
+          setShowDetails(false);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching summary data: ", err);
+        setSummaryData({});
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleViewDetailsFromSummary = (row) => {
@@ -1380,9 +1401,12 @@ const ClarificationCollege = () => {
           )}
         </Grid>
 
-        {showSummary && (
+        {showSummary && summaryData !== null && (
           <Grid size={12} mt={5}>
-            <SummaryTable onViewDetails={handleViewDetailsFromSummary} />
+            <SummaryTable
+              onViewDetails={handleViewDetailsFromSummary}
+              summaryData={summaryData}
+            />
           </Grid>
         )}
         {showDetails && (
