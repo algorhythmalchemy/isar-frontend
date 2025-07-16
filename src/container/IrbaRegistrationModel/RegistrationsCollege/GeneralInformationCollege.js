@@ -63,6 +63,7 @@ export default function GeneralInformationCollege({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   console.log(requireToUpadte, "requireToUpadte");
 
@@ -232,76 +233,168 @@ export default function GeneralInformationCollege({
     const payload = {
       institutionDetails: {
         name: {
+          clarificationMessage:
+            isInstitutionDetails?.name?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.name?.isClarificationRequired,
           clarificationResponse: formik.values.collegeNameClarificationResponse,
         },
         aisheCertificateDocument: {
+          clarificationMessage:
+            isInstitutionDetails?.aisheCertificateDocument
+              ?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.aisheCertificateDocument
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.aisheCertificateClarificationResponse,
         },
         addressLine1: {
+          clarificationMessage:
+            isInstitutionDetails?.addressLine1?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.addressLine1?.isClarificationRequired,
           clarificationResponse:
             formik.values.addressLine1ClarificationResponse,
         },
         addressLine2: {
+          clarificationMessage:
+            isInstitutionDetails?.addressLine2?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.addressLine2?.isClarificationRequired,
           clarificationResponse:
             formik.values.addressLine2ClarificationResponse,
         },
         townOrCity: {
+          clarificationMessage:
+            isInstitutionDetails?.townOrCity?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.isClarificationRequired
+              ?.isClarificationRequired,
           clarificationResponse: formik.values.cityClarificationResponse,
         },
         district: {
+          clarificationMessage:
+            isInstitutionDetails?.district?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.district?.isClarificationRequired,
           clarificationResponse: formik.values.districtClarificationResponse,
         },
         state: {
+          clarificationMessage:
+            isInstitutionDetails?.state?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.state?.isClarificationRequired,
           clarificationResponse: formik.values.stateClarificationResponse,
         },
         pincode: {
+          clarificationMessage:
+            isInstitutionDetails?.pincode?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.pincode?.isClarificationRequired,
           clarificationResponse: formik.values.pincodeClarificationResponse,
         },
         locationType: {
+          clarificationMessage:
+            isInstitutionDetails?.locationType?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.locationType?.isClarificationRequired,
           clarificationResponse: formik.values.locationClarificationResponse,
         },
         websiteUrl: {
+          clarificationMessage:
+            isInstitutionDetails?.websiteUrl?.clarificationMessage,
+          isClarificationRequired:
+            isInstitutionDetails?.websiteUrl?.isClarificationRequired,
           clarificationResponse: formik.values.websiteClarificationResponse,
         },
       },
       communicationDetails: {
         headOfInstitution: {
+          clarificationMessage:
+            isCommunicationDetails?.headOfInstitution?.clarificationMessage,
+          isClarificationRequired:
+            isCommunicationDetails?.headOfInstitution?.isClarificationRequired,
           clarificationResponse:
             formik.values.instiHeadNameClarificationResponse,
         },
         headDesignation: {
+          clarificationMessage:
+            isCommunicationDetails?.headDesignation?.clarificationMessage,
+          isClarificationRequired:
+            isCommunicationDetails?.headDesignation?.isClarificationRequired,
           clarificationResponse:
             formik.values.instiDesignationClarificationResponse,
         },
         alternateMobileNumber: {
+          clarificationMessage:
+            isCommunicationDetails?.alternateMobileNumber?.clarificationMessage,
+          isClarificationRequired:
+            isCommunicationDetails?.alternateMobileNumber
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.instiAlternateMobileClarificationResponse,
         },
         alternateEmailId: {
+          clarificationMessage:
+            isCommunicationDetails?.alternateEmailId?.clarificationMessage,
+          isClarificationRequired:
+            isCommunicationDetails?.alternateEmailId?.isClarificationRequired,
           clarificationResponse:
             formik.values.instiAlternateEmailClarificationResponse,
         },
       },
       qualityAssuranceDetails: {
         iqacDirectorName: {
+          clarificationMessage:
+            isQualityAssuranceDetails?.iqacDirectorName?.clarificationMessage,
+          isClarificationRequired:
+            isQualityAssuranceDetails?.iqacDirectorName
+              ?.isClarificationRequired,
           clarificationResponse: formik.values.iqacNameClarificationResponse,
         },
         directorDesignation: {
+          clarificationMessage:
+            isQualityAssuranceDetails?.directorDesignation
+              ?.clarificationMessage,
+          isClarificationRequired:
+            isQualityAssuranceDetails?.directorDesignation
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.iqacDesignationClarificationResponse,
         },
         primaryMobileNumber: {
+          clarificationMessage:
+            isQualityAssuranceDetails?.primaryMobileNumber
+              ?.clarificationMessage,
+          isClarificationRequired:
+            isQualityAssuranceDetails?.primaryMobileNumber
+              ?.isClarificationRequired,
           clarificationResponse: formik.values.iqacMobileClarificationResponse,
         },
         alternateMobileNumber: {
+          clarificationMessage:
+            isQualityAssuranceDetails?.alternateMobileNumber
+              ?.clarificationMessage,
+          isClarificationRequired:
+            isQualityAssuranceDetails?.alternateMobileNumber
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.iqacAlternateMobileClarificationResponse,
         },
         officialEmailId: {
+          clarificationMessage:
+            isQualityAssuranceDetails?.officialEmailId?.clarificationMessage,
+          isClarificationRequired:
+            isQualityAssuranceDetails?.officialEmailId?.isClarificationRequired,
           clarificationResponse: formik.values.iqacEmailClarificationResponse,
         },
         alternateEmailId: {
+          clarificationMessage:
+            isQualityAssuranceDetails?.alternateEmailId?.clarificationMessage,
+          isClarificationRequired:
+            isQualityAssuranceDetails?.alternateEmailId
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.iqacAlternateEmailClarificationResponse,
         },
@@ -309,40 +402,79 @@ export default function GeneralInformationCollege({
       classification: {
         natureByManagement: {
           ownership: {
+            clarificationMessage:
+              isClassification?.natureByManagement?.ownership
+                ?.clarificationMessage,
+            isClarificationRequired:
+              isClassification?.natureByManagement?.ownership
+                ?.isClarificationRequired,
             clarificationResponse:
               formik?.values?.natureByManagementClarificationResponse,
           },
           privateCategory: {
+            clarificationMessage:
+              isClassification?.natureByManagement?.privateCategory
+                ?.clarificationMessage,
+            isClarificationRequired:
+              isClassification?.natureByManagement?.privateCategory
+                ?.isClarificationRequired,
             clarificationResponse:
               formik?.values?.natureOfFundingClarificationResponse,
           },
         },
 
         genderClassification: {
+          clarificationMessage:
+            isClassification?.genderClassification?.clarificationMessage,
+          isClarificationRequired:
+            isClassification?.genderClassification?.isClarificationRequired,
           clarificationResponse:
             formik.values.genderSpecificClarificationResponse,
         },
       },
+
       minorityStatus: {
         minorityCertificateDocument: {
+          clarificationMessage:
+            isMinorityStatus?.minorityCertificateDocument?.clarificationMessage,
+          isClarificationRequired:
+            isMinorityStatus?.minorityCertificateDocument
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.minorityStatusClarificationResponse,
         },
       },
       studentEnrollment: {
         male: {
+          clarificationMessage: isStudentEnrollment?.male?.clarificationMessage,
+          isClarificationRequired:
+            isStudentEnrollment?.minorityCertificateDocument
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.maleStudentsClarificationResponse,
         },
         female: {
+          clarificationMessage:
+            isStudentEnrollment?.female?.clarificationMessage,
+          isClarificationRequired:
+            isStudentEnrollment?.minorityCertificateDocument
+              ?.isClarificationRequired,
           clarificationResponse:
             formik.values.femaleStudentsClarificationResponse,
         },
         transgender: {
+          clarificationMessage:
+            isStudentEnrollment?.transgender?.clarificationMessage,
+          isClarificationRequired:
+            isStudentEnrollment?.transgender?.isClarificationRequired,
           clarificationResponse:
             formik.values.transgenderStudentsClarificationResponse,
         },
         total: {
+          clarificationMessage:
+            isStudentEnrollment?.total?.clarificationMessage,
+          isClarificationRequired:
+            isStudentEnrollment?.total?.isClarificationRequired,
           clarificationResponse:
             formik.values.totalStudentsClarificationResponse,
         },
@@ -2834,6 +2966,7 @@ export default function GeneralInformationCollege({
                 onClick={() => {
                   saveGeneralInformationDataCollege();
                   UpdateMeassageResponse();
+                  onUpdate();
                 }}
               >
                 Update
