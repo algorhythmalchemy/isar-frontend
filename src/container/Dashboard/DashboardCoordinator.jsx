@@ -605,15 +605,15 @@ const CoordinatorDashboard = () => {
                     sx={{
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr 1fr 1fr 1fr",
-                      p: 2,
+                      p: 1,
                       backgroundColor: alpha(theme.palette.primary.main, 0.05),
                       borderBottom: `1px solid ${theme.palette.divider}`,
                       fontWeight: "bold",
                       minWidth: 700,
                     }}
                   >
-                    <Typography variant="subtitle2">Assignment ID</Typography>
-                    <Typography variant="subtitle2">Institute Name</Typography>
+                    <Typography variant="subtitle2">ID</Typography>
+                    <Typography variant="subtitle2">Institute</Typography>
                     <Typography variant="subtitle2">Status</Typography>
                     <Typography
                       variant="subtitle2"
