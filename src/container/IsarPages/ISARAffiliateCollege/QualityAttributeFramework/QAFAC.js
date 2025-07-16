@@ -398,13 +398,153 @@ const QAFAC = () => {
 
         submitLearningTeachingForm5(form5PayLoad);
       } else if (CollegeAfCurrentStep == 5) {
-        // Extended Curricular Engagements Form
-        const form6PayLoad = {};
-        // submitExtendedCurricularForm6(form6PayLoad);
+        const form6PayLoad = {
+          domainRelatedEngagements: {
+            id: "6.1",
+            selectedActivityIds: stepValues?.form6Field1?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field1?.map(
+              (item) => item?.documents
+            ),
+          },
+          culturalEngagements: {
+            id: "6.2",
+            selectedActivityIds: stepValues?.form6Field2?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field2?.map(
+              (item) => item?.documents
+            ),
+          },
+          mentalWellbeing: {
+            id: "6.3",
+            selectedActivityIds: stepValues?.form6Field3?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field3?.map(
+              (item) => item?.documents
+            ),
+          },
+          valueEducation: {
+            id: "6.4",
+            coursesCount: stepValues?.form6Field4,
+            lecturesSeminarsCount: stepValues?.form6Field5,
+            supportingDocuments: stepValues?.form6Field6Doc,
+          },
+          sportsParticipation: {
+            id: "6.5",
+            percentageOfStudentParticipated: 0,
+            participationData: {
+              state: stepValues?.form6Field8[0],
+              regional: stepValues?.form6Field8[1],
+              national: stepValues?.form6Field8[2],
+            },
+            supportingDocuments: stepValues?.form6Field9Doc,
+          },
+          communityAndHealth: {
+            id: "6.6",
+            communityFocus: {
+              selectedOptionIds: stepValues?.form6Field10?.map(
+                (item) => item?.optionId
+              ),
+              otherCommunityDetails: stepValues?.form6OtherCommunityDetails,
+              supportingDocuments: stepValues?.form6Field10?.map(
+                (item) => item?.documents
+              ),
+            },
+            healthRelated: {
+              healthRelatedOptionIds: stepValues?.form6Field11?.map(
+                (item) => item?.optionId
+              ),
+              supportingDocuments: stepValues?.form6Field11?.map(
+                (item) => item?.documents
+              ),
+            },
+            villageAdopted: {
+              supportingDocuments: stepValues?.form6Field12?.map(
+                (item) => item?.documents
+              ),
+              adopted:
+                stepValues?.form6Field12?.map((item) => item?.optionId).length >
+                0,
+            },
+          },
+        };
+        submitExtendedCurricularForm6(form6PayLoad);
       } else if (CollegeAfCurrentStep == 6) {
         // Governance and Administration Form
-        const form7Payload = {};
-        // submitGovernanceAndAdministrationForm7(form7Payload);
+        const form7Payload = {
+          institutionalDevelopmentPlan: {
+            id: "7.1",
+            selectedPlanFeatureIds: stepValues?.form7Field1.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field1.map(
+              (item) => item?.documents
+            ),
+          },
+          effectiveLeadership: {
+            id: "7.2",
+            leadershipPractices: {
+              selectedPracticeIds: stepValues?.form7Field2.map(
+                (item) => item?.optionId
+              ),
+            },
+            supportingDocuments: stepValues?.form7Field2.map(
+              (item) => item?.documents
+            ),
+          },
+          qualityAssuranceSystem: {
+            id: "7.3",
+            selectedFacetIds: stepValues?.form7Field3.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field3.map(
+              (item) => item?.documents
+            ),
+          },
+          statutoryCompliance: {
+            id: "7.4",
+            selectedDisclosureIds: stepValues?.form7Field4.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field4.map(
+              (item) => item?.documents
+            ),
+          },
+          effortsForEmployability: {
+            id: "7.5",
+            selectedEmployabilityIds: stepValues?.form7Field8.map(
+              (item) => item?.optionId
+            ),
+            otherEmployabilityDetails: stepValues?.form7Field5OtherDetails,
+            supportingDocuments: stepValues?.form7Field8.map(
+              (item) => item?.documents
+            ),
+          },
+          grievanceHandling: {
+            id: "7.6",
+            selectedRedressalCellIds: stepValues?.form7Field6.map(
+              (item) => item?.optionId
+            ),
+            otherCellDetails: stepValues?.form7Field6OtherDetails,
+            supportingDocuments: stepValues?.form7Field6.map(
+              (item) => item?.documents
+            ),
+          },
+          egovernance: {
+            id: "7.7",
+            selectedEgovIds: stepValues?.form7Field7.map(
+              (item) => item?.optionId
+            ),
+            otherEgovDetails: stepValues?.form7Field7OtherDetails,
+            supportingDocuments: stepValues?.form7Field7.map(
+              (item) => item?.documents
+            ),
+          },
+        };
+        submitGovernanceAndAdministrationForm7(form7Payload);
       } else if (CollegeAfCurrentStep == 7) {
         // Student Outcomes Form
         const form8Payload = {};
