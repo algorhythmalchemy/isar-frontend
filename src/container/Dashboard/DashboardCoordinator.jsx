@@ -52,11 +52,36 @@ const CoordinatorDashboard = () => {
   const { userInfo } = useAuth();
   const reviewerId = userInfo?.subId?.toLowerCase();
 
+  const transformPriorityLabels = (data) => {
+    if (!data?.recentAssignments) return data;
+
+    return {
+      ...data,
+      recentAssignments: data.recentAssignments.map((assignment) => ({
+        ...assignment,
+        priority: mapOldPriorityToNew(assignment.priority),
+      })),
+    };
+  };
+
+  const mapOldPriorityToNew = (priority) => {
+    const priorityMap = {
+      HIGH: "ASSIGNED",
+      MEDIUM: "COMPLETE",
+      LOW: "PENDING",
+      ASSIGNED: "ASSIGNED",
+      COMPLETE: "COMPLETE",
+      PENDING: "PENDING",
+    };
+    return priorityMap[priority] || priority;
+  };
+
   const fetchPerformanceData = async () => {
     try {
       setLoading(true);
       const response = await getReviewerPerformance(reviewerId);
-      setPerformanceData(response);
+      const transformedData = transformPriorityLabels(response);
+      setPerformanceData(transformedData);
       setError(null);
     } catch (err) {
       setError(err.message || "Failed to load performance data");
@@ -86,27 +111,23 @@ const CoordinatorDashboard = () => {
         activePriority === "ALL" || assignment.priority === activePriority
     ) || [];
 
-  const priorityCounts = {
-    ALL: performanceData?.recentAssignments?.length || 0,
-    HIGH:
-      performanceData?.recentAssignments?.filter((a) => a.priority === "HIGH")
-        .length || 0,
-    MEDIUM:
-      performanceData?.recentAssignments?.filter((a) => a.priority === "MEDIUM")
-        .length || 0,
-    LOW:
-      performanceData?.recentAssignments?.filter((a) => a.priority === "LOW")
-        .length || 0,
-  };
+  const priorityCounts = performanceData?.recentAssignments?.reduce(
+    (counts, assignment) => {
+      counts.ALL++;
+      counts[assignment.priority]++;
+      return counts;
+    },
+    { ALL: 0, ASSIGNED: 0, COMPLETE: 0, PENDING: 0 }
+  ) || { ALL: 0, ASSIGNED: 0, COMPLETE: 0, PENDING: 0 };
 
   const getPriorityColor = (priority) => {
     switch (priority) {
-      case "HIGH":
+      case "ASSIGNED":
         return theme.palette.error.main;
-      case "MEDIUM":
-        return theme.palette.warning.main;
-      case "LOW":
+      case "COMPLETE":
         return theme.palette.success.main;
+      case "PENDING":
+        return theme.palette.warning.main;
       default:
         return theme.palette.text.secondary;
     }
@@ -544,7 +565,7 @@ const CoordinatorDashboard = () => {
               </Box>
 
               <Box sx={{ mb: 3, display: "flex", gap: 1, flexWrap: "wrap" }}>
-                {["ALL", "HIGH", "MEDIUM", "LOW"].map((priority) => (
+                {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map((priority) => (
                   <Chip
                     key={priority}
                     label={`${priority} (${priorityCounts[priority]})`}
@@ -553,11 +574,11 @@ const CoordinatorDashboard = () => {
                       activePriority === priority ? "filled" : "outlined"
                     }
                     color={
-                      priority === "HIGH"
+                      priority === "ASSIGNED"
                         ? "error"
-                        : priority === "MEDIUM"
-                        ? "warning"
-                        : "success"
+                        : priority === "COMPLETE"
+                        ? "success"
+                        : "warning"
                     }
                     sx={{
                       fontWeight:
