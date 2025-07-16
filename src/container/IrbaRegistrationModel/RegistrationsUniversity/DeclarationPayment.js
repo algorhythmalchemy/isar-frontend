@@ -26,6 +26,7 @@ export default function DeclarationPayment({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   const theme = useTheme();
   const [fileUplodItems, setFileUplodItems] = useState({});
@@ -65,10 +66,14 @@ export default function DeclarationPayment({
   const UpdateMeassageResponse = async () => {
     const payload = {
       affidavitDocument: {
+        clarificationMessage: fileUplodItems?.clarificationMessage,
+        isClarificationRequired: fileUplodItems?.isClarificationRequired,
         clarificationResponse:
           formik.values.affidavitUgcOthrClarificationResponse,
       },
       gstNumber: {
+        clarificationMessage: gstNumber?.clarificationMessage,
+        isClarificationRequired: gstNumber?.isClarificationRequired,
         clarificationResponse: formik.values.gstNumberClarificationResponse,
       },
     };
@@ -388,6 +393,7 @@ export default function DeclarationPayment({
                   };
                   saveDeclationPaymentData(declarationAndPayment);
                   UpdateMeassageResponse();
+                  onUpdate();
                 }}
               >
                 Update
