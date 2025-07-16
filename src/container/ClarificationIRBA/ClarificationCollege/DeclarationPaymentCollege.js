@@ -269,27 +269,20 @@ export default function DeclarationPaymentCollege({
   useEffect(() => {
     if (
       targetField &&
-      targetField.sectionKey === "declarationPayment" &&
+      targetField.sectionKey === "declarationAndPayment" &&
       targetField.fieldId
     ) {
-      const fieldIdToFind = Object.keys(clarificationFieldPathMap).find(
+      const formikFieldName = Object.keys(clarificationFieldPathMap).find(
         (key) => clarificationFieldPathMap[key] === targetField.fieldId
       );
 
       const targetElement =
-        fieldRefs.current[fieldIdToFind || targetField.fieldId];
+        fieldRefs.current[formikFieldName || targetField.fieldId];
 
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-
-        // const timer = setTimeout(() => {
-        //   if (targetElement) {
-        //     targetElement.style.backgroundColor = "transparent";
-        //   }
-        // }, 3000);
-        // return () => clearTimeout(timer);
       }
     }
   }, [targetField]);
@@ -311,7 +304,7 @@ export default function DeclarationPaymentCollege({
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["affidavitDocument"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["affidavitUgcOthr"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="affidavitUgcOthr"

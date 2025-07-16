@@ -324,23 +324,47 @@ export default function BasicEligibilityCollege({
     }
   }, [clarificationData]);
 
+  const fieldIdToRefKeyMap = {
+    establishmentDocument: "doeotu",
+    establishmentDate: "doeotuDate",
+    latestGraduationYear: "startYear1",
+    secondLatestGraduationYear: "startYear2",
+  };
+
   const fieldRefs = useRef({});
   useEffect(() => {
-    if (
-      targetField &&
-      targetField.sectionKey === "basicEligibility" &&
-      targetField.fieldId
-    ) {
-      const targetElement = fieldRefs.current[targetField.fieldId];
+    if (!targetField || !targetField.sectionKey || !targetField.fieldId) {
+      return;
+    }
+
+    if (targetField.sectionKey === "basicEligibility") {
+      const refKey = fieldIdToRefKeyMap[targetField.fieldId];
+      if (!refKey) return;
+
+      const isConditionalField = ["startYear1", "startYear2"].includes(refKey);
+
+      if (isConditionalField && formik.values.bostugrad !== "yes") {
+        formik.setFieldValue("bostugrad", "yes");
+        return;
+      }
+
+      const targetElement = fieldRefs.current[refKey];
 
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4";
+
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
+
+        return () => clearTimeout(timer);
       }
     }
-  }, [targetField]);
+  }, [targetField, formik.values.bostugrad]);
 
   return (
     <Box>
@@ -405,7 +429,7 @@ export default function BasicEligibilityCollege({
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["establishmentDate"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotuDate"
