@@ -37,6 +37,7 @@ import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import SearchIcon from "@mui/icons-material/Search";
 import { SnackbarProvider, useSnackbar } from "notistack";
+import { useAuth } from "@/context/AuthContext";
 import {
   addRole,
   getAllRoles,
@@ -86,6 +87,9 @@ const RoleGroupsTab = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
+
+  const { userInfo } = useAuth();
+  const username = userInfo?.userId?.toLowerCase();
 
   // Table state
   const [order, setOrder] = useState("asc");
@@ -143,7 +147,7 @@ const RoleGroupsTab = () => {
     setError("");
     setSubmitting(true);
     try {
-      await addRoleGroup({ roleGroupName: trimmedName });
+      await addRoleGroup({ roleGroupName: trimmedName, createdBy: username });
       enqueueSnackbar("Role group created successfully!", {
         variant: "success",
       });
