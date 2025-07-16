@@ -37,7 +37,7 @@ import {
 
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
-const DashboardHEI = ({ role, userId }) => {
+const DashboardHEI = () => {
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -52,7 +52,7 @@ const DashboardHEI = ({ role, userId }) => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const responseData = await getDashboardStatistics(role, userId);
+        const responseData = await getDashboardStatistics();
         const response = responseData.data.dashboard;
         // console.log(response);
         if (response && response.success) {

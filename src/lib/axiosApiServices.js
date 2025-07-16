@@ -624,14 +624,15 @@ export const updateUser = async (payload) => {
 
 // ***************** START ADMIN DASHBOARD ***************** //
 // Admin Dashboard
-export const getDashboardStatistics = async (role, userId) => {
+export const getDashboardStatistics = async () => {
   try {
     const token = getAuthToken();
     const path = `/statistic`;
-    console.log("DASHBOARD ROLEWISE >> " + role);
+    // console.log("DASHBOARD ROLEWISE >> " + role);
 
+    // dashboard(role:"${role}", userId:"${userId}"){
     const graphqlQuery = `query {
-      dashboard(role:"${role}", userId:"${userId}"){
+      dashboard {
         success
         message
         status

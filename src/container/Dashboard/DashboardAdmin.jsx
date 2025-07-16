@@ -38,7 +38,7 @@ import { useRouter } from "next/router";
 import routes from "@/utils/routes";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
-const AdminDashboard = ({ role, userId }) => {
+const AdminDashboard = () => {
   const router = useRouter();
   const { pathname } = router;
   const [activeTab, setActiveTab] = useState("all");
@@ -51,13 +51,13 @@ const AdminDashboard = ({ role, userId }) => {
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
   const [showAllUsers, setShowAllUsers] = useState(false);
 
-  console.log("AdminDashboard Role", role);
+  // console.log("AdminDashboard Role", role);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const responseData = await getDashboardStatistics(role, userId);
+        const responseData = await getDashboardStatistics();
         const response = responseData.data.dashboard;
         // console.log(response);
         if (response && response.success) {
