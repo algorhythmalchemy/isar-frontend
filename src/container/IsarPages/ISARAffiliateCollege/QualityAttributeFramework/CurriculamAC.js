@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Box,
   Card,
@@ -18,9 +18,13 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import AddIcon from "@mui/icons-material/Add";
+import { getCurriculum } from "../ISARAffiliateCollegeAPIServices";
+import { useAuth } from "@/context/AuthContext";
 
 const CurriculamAC = () => {
   const { values, setFieldValue } = useFormikContext();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -52,6 +56,79 @@ const CurriculamAC = () => {
   const [form1CurriculumFeedback, errorform1CurriculumFeedback] = useField(
     "form1CurriculumFeedback"
   );
+
+  const fetchCurriculum = async () => {
+    try {
+      const data = await getCurriculum(InstId);
+
+      if (data) {
+        const form1PayLoad = {
+          academicEnrichment: {
+            id: "1.1",
+            nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
+            supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
+          },
+          indianKnowledgeSystem: {
+            id: "1.2",
+            selectedOptionIds: stepValues?.form1CurriculumIndian?.map((item) =>
+              item?.optionId.toString()
+            ),
+            supportingDocuments: stepValues?.form1CurriculumIndian?.map(
+              (item) => item?.documents
+            ),
+          },
+          feedbackToAffiliatingUniversity: {
+            id: "1.3",
+            selectedStakeholderIds: stepValues?.form1CurriculumFeedback?.map(
+              (item) => item?.optionId.toString()
+            ),
+            supportingDocuments: stepValues?.form1CurriculumFeedback?.map(
+              (item) => item?.documents
+            ),
+          },
+        };
+
+        setFieldValue(
+          "form1CurriculumAcademic",
+          data?.academicEnrichment?.nonCreditCoursesCount
+        );
+        setFieldValue(
+          "form1CurriculumAcademicDoc",
+          data?.academicEnrichment?.supportingDocuments[0]
+        );
+
+        setFieldValue(
+          "form1CurriculumIndian",
+          data.indianKnowledgeSystem?.supportingDocuments?.map(
+            (item, index) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        setFieldValue(
+          "form1CurriculumFeedback",
+          data.feedbackToAffiliatingUniversity?.supportingDocuments?.map(
+            (item, index) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+      } else {
+        console.error("No data received from the API.");
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchCurriculum();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

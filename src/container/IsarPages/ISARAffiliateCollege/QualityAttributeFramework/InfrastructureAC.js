@@ -334,7 +334,7 @@ const InfrastructureAC = () => {
             </Typography>
 
             <MultiSelectCheckboxField
-              name="form1Infrastructure5"
+              name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
