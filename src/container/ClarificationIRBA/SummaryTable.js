@@ -13,36 +13,13 @@ import {
 } from "@mui/material";
 
 const cellWrapStyle = {
-  maxWidth: "200px", // Adjust this width as needed for your layout
+  maxWidth: "200px",
   whiteSpace: "normal",
   wordBreak: "break-word",
 };
-// const dummyData = [
-//   {
-//     id: 1,
-//     field: "College Name",
-//     clarificationMessage: "Please provide the updated name",
-//     heiResponse: "Name updated to 'ABC College of Engineering'",
-//   },
-//   {
-//     id: 2,
-//     field: "Establishment Year",
-//     clarificationMessage: "Mismatch in documents",
-//     heiResponse: "Corrected year to 1998",
-//   },
-//   {
-//     id: 3,
-//     field: "Affiliation Status",
-//     clarificationMessage: "Status not clear",
-//     heiResponse: "Affiliated to XYZ University",
-//   },
-// ];
 
 const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
-  // console.log("summary data", summaryData);
-
   const tableData = useMemo(() => {
-    // Guard clause: If summaryData is not yet loaded or is null, return an empty array
     if (!summaryData) {
       return [];
     }

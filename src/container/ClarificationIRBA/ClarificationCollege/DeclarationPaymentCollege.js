@@ -311,7 +311,7 @@ export default function DeclarationPaymentCollege({
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["affidavitUgcOthr"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["affidavitDocument"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="affidavitUgcOthr"

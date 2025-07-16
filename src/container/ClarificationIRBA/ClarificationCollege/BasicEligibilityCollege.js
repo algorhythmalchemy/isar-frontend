@@ -324,11 +324,8 @@ export default function BasicEligibilityCollege({
     }
   }, [clarificationData]);
 
-  // --- ADD THIS ---
   const fieldRefs = useRef({});
-  // This effect handles the scrolling and highlighting
   useEffect(() => {
-    // Check if the targetField is meant for this component ('basicEligibility')
     if (
       targetField &&
       targetField.sectionKey === "basicEligibility" &&
@@ -337,25 +334,13 @@ export default function BasicEligibilityCollege({
       const targetElement = fieldRefs.current[targetField.fieldId];
 
       if (targetElement) {
-        // Scroll to the element
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
 
-        // Apply a temporary highlight
         targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4"; // A light yellow color
-
-        // Remove the highlight after 3 seconds
-        // const timer = setTimeout(() => {
-        //   if (targetElement) {
-        //     targetElement.style.backgroundColor = "transparent";
-        //   }
-        // }, 3000);
-
-        // return () => clearTimeout(timer); // Cleanup timer on unmount
+        targetElement.style.backgroundColor = "#fff9c4";
       }
     }
-  }, [targetField]); // Rerun whenever the targetField prop changes
-  // --- END OF ADDITION ---
+  }, [targetField]);
 
   return (
     <Box>
@@ -420,7 +405,7 @@ export default function BasicEligibilityCollege({
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["establishmentDate"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotuDate"
@@ -458,7 +443,9 @@ export default function BasicEligibilityCollege({
             </Box>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["doeotu"] = el)}>
+            <Box
+              ref={(el) => (fieldRefs.current["establishmentDocument"] = el)}
+            >
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotu"
