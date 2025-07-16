@@ -250,7 +250,6 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Basic Eligibility", hasChanges)
             }
-            summaryData={summaryData?.basicEligibility}
           />
         );
       case "General Details":
@@ -261,7 +260,6 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("General Details", hasChanges)
             }
-            summaryData={summaryData?.generalInformation}
           />
         );
       case "Academic Details":
@@ -272,7 +270,6 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Academic Details", hasChanges)
             }
-            summaryData={summaryData?.academicInformation}
           />
         );
       case "Declaration & Payment":
@@ -283,7 +280,6 @@ const ClarificationCollege = () => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Declaration & Payment", hasChanges)
             }
-            summaryData={summaryData?.declarationAndPayment}
           />
         );
       default:

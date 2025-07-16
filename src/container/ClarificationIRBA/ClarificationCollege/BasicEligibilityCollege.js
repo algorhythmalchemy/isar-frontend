@@ -324,38 +324,47 @@ export default function BasicEligibilityCollege({
     }
   }, [clarificationData]);
 
-  // --- ADD THIS ---
+  const fieldIdToRefKeyMap = {
+    establishmentDocument: "doeotu",
+    establishmentDate: "doeotuDate",
+    latestGraduationYear: "startYear1",
+    secondLatestGraduationYear: "startYear2",
+  };
+
   const fieldRefs = useRef({});
-  // This effect handles the scrolling and highlighting
   useEffect(() => {
-    // Check if the targetField is meant for this component ('basicEligibility')
-    if (
-      targetField &&
-      targetField.sectionKey === "basicEligibility" &&
-      targetField.fieldId
-    ) {
-      const targetElement = fieldRefs.current[targetField.fieldId];
+    if (!targetField || !targetField.sectionKey || !targetField.fieldId) {
+      return;
+    }
+
+    if (targetField.sectionKey === "basicEligibility") {
+      const refKey = fieldIdToRefKeyMap[targetField.fieldId];
+      if (!refKey) return;
+
+      const isConditionalField = ["startYear1", "startYear2"].includes(refKey);
+
+      if (isConditionalField && formik.values.bostugrad !== "yes") {
+        formik.setFieldValue("bostugrad", "yes");
+        return;
+      }
+
+      const targetElement = fieldRefs.current[refKey];
 
       if (targetElement) {
-        // Scroll to the element
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-
-        // Apply a temporary highlight
         targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4"; // A light yellow color
+        targetElement.style.backgroundColor = "#fff9c4";
 
-        // Remove the highlight after 3 seconds
-        // const timer = setTimeout(() => {
-        //   if (targetElement) {
-        //     targetElement.style.backgroundColor = "transparent";
-        //   }
-        // }, 3000);
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
 
-        // return () => clearTimeout(timer); // Cleanup timer on unmount
+        return () => clearTimeout(timer);
       }
     }
-  }, [targetField]); // Rerun whenever the targetField prop changes
-  // --- END OF ADDITION ---
+  }, [targetField, formik.values.bostugrad]);
 
   return (
     <Box>
@@ -458,7 +467,9 @@ export default function BasicEligibilityCollege({
             </Box>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["doeotu"] = el)}>
+            <Box
+              ref={(el) => (fieldRefs.current["establishmentDocument"] = el)}
+            >
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotu"

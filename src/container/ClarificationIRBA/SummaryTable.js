@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Grid from "@mui/system/Grid";
 import {
   Table,
@@ -13,68 +13,64 @@ import {
 } from "@mui/material";
 
 const cellWrapStyle = {
-  maxWidth: "200px", // Adjust this width as needed for your layout
+  maxWidth: "200px",
   whiteSpace: "normal",
   wordBreak: "break-word",
 };
-// const dummyData = [
-//   {
-//     id: 1,
-//     field: "College Name",
-//     clarificationMessage: "Please provide the updated name",
-//     heiResponse: "Name updated to 'ABC College of Engineering'",
-//   },
-//   {
-//     id: 2,
-//     field: "Establishment Year",
-//     clarificationMessage: "Mismatch in documents",
-//     heiResponse: "Corrected year to 1998",
-//   },
-//   {
-//     id: 3,
-//     field: "Affiliation Status",
-//     clarificationMessage: "Status not clear",
-//     heiResponse: "Affiliated to XYZ University",
-//   },
-// ];
+
+// Helper function to format section keys into readable titles
+const formatSectionTitle = (key) => {
+  const result = key.replace(/([A-Z])/g, " $1");
+  return result.charAt(0).toUpperCase() + result.slice(1);
+};
 
 const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
-  // console.log("summary data", summaryData);
-
-  const tableData = useMemo(() => {
-    // Guard clause: If summaryData is not yet loaded or is null, return an empty array
+  // 1. MODIFICATION: Change the data structure to be grouped by section
+  const groupedTableData = useMemo(() => {
     if (!summaryData) {
-      return [];
+      return {}; // Return an empty object instead of an array
     }
 
-    const processedData = [];
+    const processedData = {};
     const sections = Object.keys(summaryData);
 
     sections.forEach((sectionKey) => {
       const fields = summaryData[sectionKey];
       if (Array.isArray(fields)) {
-        fields.forEach((field, index) => {
-          if (
-            field.clarificationMessage &&
-            field.clarificationMessage.trim() !== ""
-          ) {
-            processedData.push({
-              id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
-              field: field.fieldName,
-              clarificationMessage: field.clarificationMessage,
-              heiResponse: field.clarificationResponse || "NA",
-              sectionKey: sectionKey,
-              fieldId: field.fieldId,
-            });
-          }
-        });
+        // Filter and map fields that have a clarification message
+        const clarifiedFields = fields
+          .filter(
+            (field) =>
+              field.clarificationMessage &&
+              field.clarificationMessage.trim() !== ""
+          )
+          .map((field, index) => ({
+            id: `${sectionKey}-${field.fieldId}-${field.fieldIndex || index}`,
+            field: field.fieldName,
+            clarificationMessage: field.clarificationMessage,
+            heiResponse: field.clarificationResponse || "NA",
+            sectionKey: sectionKey,
+            fieldId: field.fieldId,
+          }));
+
+        // If there are any fields with clarifications for this section, add them to our object
+        if (clarifiedFields.length > 0) {
+          processedData[sectionKey] = clarifiedFields;
+        }
       }
     });
+
     return processedData;
   }, [summaryData]);
+
+  // To keep a running count for the serial number across all sections
+  let serialNumber = 0;
+
   return (
     <Grid container spacing={2} justifyContent={"center"}>
       <Grid size={12}>
+        {" "}
+        {/* Use item and xs for proper Grid layout */}
         <Typography variant="h6" gutterBottom>
           Clarification Summary
         </Typography>
@@ -82,43 +78,73 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
           <Table size="small" stickyHeader>
             <TableHead>
               <TableRow>
-                <TableCell>
+                <TableCell style={{ width: "5%" }}>
                   <strong>Sr.</strong>
                 </TableCell>
-                <TableCell>
-                  <strong> Field</strong>
+                <TableCell style={{ width: "20%" }}>
+                  <strong>Field</strong>
                 </TableCell>
-                <TableCell>
-                  <strong> Clarification Message</strong>
+                <TableCell style={{ width: "35%" }}>
+                  <strong>Clarification Message</strong>
                 </TableCell>
-                <TableCell>
+                <TableCell style={{ width: "25%" }}>
                   <strong>HEI Response</strong>
                 </TableCell>
-                <TableCell>
+                <TableCell style={{ width: "15%" }}>
                   <strong>Action</strong>
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {tableData?.map((row, index) => (
-                <TableRow key={row.id}>
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell>{row.field}</TableCell>
-                  <TableCell sx={cellWrapStyle}>
-                    {row.clarificationMessage}
-                  </TableCell>
-                  <TableCell>{row.heiResponse}</TableCell>
-                  <TableCell>
-                    <Button
-                      onClick={() => onViewDetails(row)}
-                      variant="outlined"
-                      size="small"
-                    >
-                      View
-                    </Button>
+              {/* 2. MODIFICATION: Use nested loops to render grouped data */}
+              {Object.keys(groupedTableData).length > 0 ? (
+                Object.keys(groupedTableData).map((sectionKey) => (
+                  // Use React.Fragment to group the section header and its rows
+                  <React.Fragment key={sectionKey}>
+                    {/* Section Header Row */}
+                    <TableRow sx={{ backgroundColor: "rgba(0, 0, 0, 0.04)" }}>
+                      <TableCell colSpan={5}>
+                        <Typography
+                          variant="subtitle2"
+                          sx={{ fontWeight: "bold" }}
+                        >
+                          {formatSectionTitle(sectionKey)}
+                        </Typography>
+                      </TableCell>
+                    </TableRow>
+
+                    {/* Data Rows for this section */}
+                    {groupedTableData[sectionKey].map((row) => {
+                      serialNumber++; // Increment the global serial number
+                      return (
+                        <TableRow key={row.id}>
+                          <TableCell>{serialNumber}</TableCell>
+                          <TableCell>{row.field}</TableCell>
+                          <TableCell sx={cellWrapStyle}>
+                            {row.clarificationMessage}
+                          </TableCell>
+                          <TableCell>{row.heiResponse}</TableCell>
+                          <TableCell>
+                            <Button
+                              onClick={() => onViewDetails(row)}
+                              variant="outlined"
+                              size="small"
+                            >
+                              View
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </React.Fragment>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={5} align="center">
+                    No clarifications found.
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </TableContainer>

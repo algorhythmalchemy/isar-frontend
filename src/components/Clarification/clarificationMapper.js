@@ -91,6 +91,7 @@ export const buildClarificationDataForGeneralClg = (data, fieldPathMap) => {
         clarificationResult[formFieldName] = {
           isClarificationRequired: true,
           clarificationMessage: current.clarificationMessage || "",
+          clarificationResponse: current.clarificationResponse || null,
         };
       }
       return;
@@ -121,6 +122,7 @@ export const buildClarificationDataForAcadamicInfoClg = (data) => {
       clarificationData[path] = {
         isClarificationRequired: true,
         clarificationMessage: currentValue.clarificationMessage || "",
+        clarificationResponse: currentValue.clarificationResponse || null,
       };
       return;
     }
@@ -155,6 +157,7 @@ export const buildClarificationData = (data, fieldPathMap) => {
       clarificationData[fieldName] = {
         isClarificationRequired: true,
         clarificationMessage: current.clarificationMessage || "",
+        clarificationResponse: current.clarificationResponse || null,
       };
     }
   });
