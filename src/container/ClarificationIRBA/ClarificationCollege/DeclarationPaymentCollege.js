@@ -284,12 +284,12 @@ export default function DeclarationPaymentCollege({
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
 
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-        return () => clearTimeout(timer);
+        // const timer = setTimeout(() => {
+        //   if (targetElement) {
+        //     targetElement.style.backgroundColor = "transparent";
+        //   }
+        // }, 3000);
+        // return () => clearTimeout(timer);
       }
     }
   }, [targetField]);

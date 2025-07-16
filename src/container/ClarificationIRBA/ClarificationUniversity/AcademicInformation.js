@@ -726,12 +726,12 @@ export default function AcademicInformation({
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-        return () => clearTimeout(timer); // Cleanup timer
+        // const timer = setTimeout(() => {
+        //   if (targetElement) {
+        //     targetElement.style.backgroundColor = "transparent";
+        //   }
+        // }, 3000);
+        // return () => clearTimeout(timer); // Cleanup timer
       }
     }
   }, [targetField]);
@@ -748,11 +748,7 @@ export default function AcademicInformation({
           {/* 3.1 Does the university */}
 
           <Grid size={12}>
-            <Box
-              ref={(el) =>
-                (fieldRefs.current["isOffersRecognizedPrograms"] = el)
-              }
-            >
+            <Box ref={(el) => (fieldRefs.current["isSRA"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="isSRA"
@@ -811,7 +807,9 @@ export default function AcademicInformation({
                           </Typography>
                           <Box
                             ref={(el) =>
-                              (fieldRefs.current[`selectedSra-${index}`] = el)
+                              (fieldRefs.current[
+                                `sraRecognitions[${index}].sraRecognition`
+                              ] = el)
                             }
                           >
                             <ClarifiableField
@@ -900,7 +898,7 @@ export default function AcademicInformation({
                             <Box
                               ref={(el) =>
                                 (fieldRefs.current[
-                                  `recognitionDocument-${index}`
+                                  `sraRecognitions[${index}].isSRAFile`
                                 ] = el)
                               }
                             >
@@ -978,21 +976,22 @@ export default function AcademicInformation({
           {/* 3.2 Does the university have a duly recognized */}
 
           <Grid size={12}>
-            <Box ref={(el) => (fieldRefs.current["isRecognized"] = el)}>
-              <FormControl required>
-                <Typography variant="h6">
-                  3.2 Does the university have a duly recognized Regional
-                  Centre/Offshore/off campus/multiple campus/PG Center
-                  {requireSpan()}
-                </Typography>
-                <ClarifiableField
-                  viewOnly={viewOnly}
-                  fieldName="hasRegionalCentre"
-                  fieldLabel="Does the university have a duly recognized Regional
+            <Box ref={(el) => (fieldRefs.current["hasRegionalCentre"] = el)}>
+              <ClarifiableField
+                viewOnly={viewOnly}
+                fieldName="hasRegionalCentre"
+                fieldLabel="Does the university have a duly recognized Regional
                 Centre/Offshore/off campus/multiple campus/PG Center"
-                  values={values}
-                  openClarificationDialog={openClarificationDialog}
-                >
+                values={values}
+                openClarificationDialog={openClarificationDialog}
+              >
+                <FormControl required>
+                  <Typography variant="h6">
+                    3.2 Does the university have a duly recognized Regional
+                    Centre/Offshore/off campus/multiple campus/PG Center
+                    {requireSpan()}
+                  </Typography>
+
                   <RadioGroup
                     row
                     name="hasRegionalCentre"
@@ -1014,13 +1013,14 @@ export default function AcademicInformation({
                       label="No"
                     />
                   </RadioGroup>
-                </ClarifiableField>
-                {touched.hasRegionalCentre && errors.hasRegionalCentre && (
-                  <Typography color="error" variant="caption">
-                    {errors.hasRegionalCentre}
-                  </Typography>
-                )}
-              </FormControl>
+
+                  {touched.hasRegionalCentre && errors.hasRegionalCentre && (
+                    <Typography color="error" variant="caption">
+                      {errors.hasRegionalCentre}
+                    </Typography>
+                  )}
+                </FormControl>{" "}
+              </ClarifiableField>
             </Box>
           </Grid>
 
@@ -1035,7 +1035,9 @@ export default function AcademicInformation({
                       </Typography>
                       <Box
                         ref={(el) =>
-                          (fieldRefs.current[`campusName-${index}`] = el)
+                          (fieldRefs.current[
+                            `campuses[${index}].nameofcampus`
+                          ] = el)
                         }
                       >
                         <ClarifiableField
@@ -1081,7 +1083,7 @@ export default function AcademicInformation({
                       >
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`approvalDocument-${index}`] =
+                            (fieldRefs.current[`campuses[${index}].uploadUGC`] =
                               el)
                           }
                         >
@@ -1154,7 +1156,7 @@ export default function AcademicInformation({
                     <Grid size={{ xs: 12, md: 6 }}>
                       <Box
                         ref={(el) =>
-                          (fieldRefs.current[`country-${index}`] = el)
+                          (fieldRefs.current[`campuses[${index}].country`] = el)
                         }
                       >
                         <ClarifiableField
@@ -1198,7 +1200,9 @@ export default function AcademicInformation({
                         </ClarifiableField>
                       </Box>
                       <Box
-                        ref={(el) => (fieldRefs.current[`state-${index}`] = el)}
+                        ref={(el) =>
+                          (fieldRefs.current[`campuses[${index}].state`] = el)
+                        }
                       >
                         <ClarifiableField
                           viewOnly={viewOnly}
@@ -1267,7 +1271,7 @@ export default function AcademicInformation({
                       <Typography variant="h6">Address</Typography>
                       <Box
                         ref={(el) =>
-                          (fieldRefs.current[`address-${index}`] = el)
+                          (fieldRefs.current[`campuses[${index}].address`] = el)
                         }
                       >
                         <ClarifiableField
@@ -1315,12 +1319,7 @@ export default function AcademicInformation({
             const dateKey = `${section.name}Date`;
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
-                <Box
-                  ref={(el) =>
-                    (fieldRefs.current[`${section.name}_recognitionStatus`] =
-                      el)
-                  }
-                >
+                <Box ref={(el) => (fieldRefs.current[section.name] = el)}>
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName={section.name}
@@ -1372,9 +1371,7 @@ export default function AcademicInformation({
                       display="flex"
                       mt={1}
                       ref={(el) =>
-                        (fieldRefs.current[
-                          `${section.name}_recognitionDocument`
-                        ] = el)
+                        (fieldRefs.current[`${section.name}File`] = el)
                       }
                     >
                       <ClarifiableField
@@ -1431,13 +1428,7 @@ export default function AcademicInformation({
                     </Box>
 
                     {/* Date Picker */}
-                    <Box
-                      ref={(el) =>
-                        (fieldRefs.current[
-                          `${section.name}_dateOfRecognition`
-                        ] = el)
-                      }
-                    >
+                    <Box ref={(el) => (fieldRefs.current[dateKey] = el)}>
                       <ClarifiableField
                         viewOnly={viewOnly}
                         fieldName={dateKey}
@@ -1492,7 +1483,7 @@ export default function AcademicInformation({
               Ministry/Authority?
               {requireSpan()}
             </Typography>
-            <Box ref={(el) => (fieldRefs.current["isUnderJurisdiction"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["isUniversityministry"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="isUniversityministry"
@@ -1545,7 +1536,11 @@ export default function AcademicInformation({
 
           {values.isUniversityministry === "yes" && (
             <Grid size={12}>
-              <Box ref={(el) => (fieldRefs.current["jurisdictionType"] = el)}>
+              <Box
+                ref={(el) =>
+                  (fieldRefs.current["isUniversitystatecentral"] = el)
+                }
+              >
                 <ClarifiableField
                   viewOnly={viewOnly}
                   fieldName="isUniversitystatecentral"
@@ -1590,9 +1585,7 @@ export default function AcademicInformation({
           {["State", "Central"].includes(values.isUniversitystatecentral) && (
             <>
               <Grid size={{ xs: 12, md: 6 }}>
-                <Box
-                  ref={(el) => (fieldRefs.current["nameOfTheMinistry"] = el)}
-                >
+                <Box ref={(el) => (fieldRefs.current["nameofministry"] = el)}>
                   <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName="nameofministry"
@@ -1642,11 +1635,7 @@ export default function AcademicInformation({
                   justifyContent="flex-start"
                   mt={1}
                 >
-                  <Box
-                    ref={(el) =>
-                      (fieldRefs.current["jurisdictionDocument"] = el)
-                    }
-                  >
+                  <Box ref={(el) => (fieldRefs.current["isministryFile"] = el)}>
                     <ClarifiableField
                       viewOnly={viewOnly}
                       fieldName="isministryFile"
@@ -1714,7 +1703,8 @@ export default function AcademicInformation({
                       <Typography variant="subtitle1">Level</Typography>
                       <Box
                         ref={(el) =>
-                          (fieldRefs.current[`level-${pIndex}`] = el)
+                          (fieldRefs.current[`programmes[${pIndex}].level`] =
+                            el)
                         }
                       >
                         <ClarifiableField
@@ -1763,7 +1753,9 @@ export default function AcademicInformation({
                       </Typography>
                       <Box
                         ref={(el) =>
-                          (fieldRefs.current[`numberOfPrograms-${pIndex}`] = el)
+                          (fieldRefs.current[
+                            `programmes[${pIndex}].numberOfProgrammes`
+                          ] = el)
                         }
                       >
                         <ClarifiableField
@@ -1837,7 +1829,7 @@ export default function AcademicInformation({
                                 <Box
                                   ref={(el) =>
                                     (fieldRefs.current[
-                                      `degreeName-${prog.level}-${dIndex}`
+                                      `programmes[${pIndex}].disciplines[${dIndex}].degree`
                                     ] = el)
                                   }
                                 >
@@ -1905,7 +1897,7 @@ export default function AcademicInformation({
                                 <Box
                                   ref={(el) =>
                                     (fieldRefs.current[
-                                      `specializationName-${prog.level}-${dIndex}`
+                                      `programmes[${pIndex}].disciplines[${dIndex}].specialization`
                                     ] = el)
                                   }
                                 >
@@ -1966,7 +1958,7 @@ export default function AcademicInformation({
                                 <Box
                                   ref={(el) =>
                                     (fieldRefs.current[
-                                      `departmentName-${prog.level}-${dIndex}`
+                                      `programmes[${pIndex}].disciplines[${dIndex}].department`
                                     ] = el)
                                   }
                                 >
@@ -2021,7 +2013,7 @@ export default function AcademicInformation({
                                 <Box
                                   ref={(el) =>
                                     (fieldRefs.current[
-                                      `sraRecognitionStatus-${prog.level}-${dIndex}`
+                                      `programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`
                                     ] = el)
                                   }
                                 >

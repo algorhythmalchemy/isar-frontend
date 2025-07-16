@@ -637,12 +637,12 @@ export default function GeneralInformation({
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-        return () => clearTimeout(timer); // Cleanup timer
+        // const timer = setTimeout(() => {
+        //   if (targetElement) {
+        //     targetElement.style.backgroundColor = "transparent";
+        //   }
+        // }, 3000);
+        // return () => clearTimeout(timer); // Cleanup timer
       }
     }
   }, [targetField]);
@@ -661,7 +661,7 @@ export default function GeneralInformation({
               2.1 Name of the University {requireSpan()}
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
-            <Box ref={(el) => (fieldRefs.current["name"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["universityName"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="universityName"
@@ -715,9 +715,7 @@ export default function GeneralInformation({
           </Grid>
 
           <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
-            <Box
-              ref={(el) => (fieldRefs.current["aisheCertificateDocument"] = el)}
-            >
+            <Box ref={(el) => (fieldRefs.current["aisheCertificate"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="aisheCertificate"
@@ -887,7 +885,7 @@ export default function GeneralInformation({
           {/* Town/City */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="h6">Town/City</Typography>
-            <Box ref={(el) => (fieldRefs.current["townOrCity"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["city"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="city"
@@ -953,7 +951,7 @@ export default function GeneralInformation({
             </Box>
           </Grid>
           <Grid size={12}>
-            <Box ref={(el) => (fieldRefs.current["locationType"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["location"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="location"
@@ -998,7 +996,7 @@ export default function GeneralInformation({
             <Typography variant="h6">
               2.5 Website URL {requireSpan()}
             </Typography>
-            <Box ref={(el) => (fieldRefs.current["websiteUrl"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["website"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="website"
@@ -1036,9 +1034,7 @@ export default function GeneralInformation({
                   <Typography variant="h6" mb={1}>
                     Name of the Head of the Institution
                   </Typography>
-                  <Box
-                    ref={(el) => (fieldRefs.current["headOfInstitution"] = el)}
-                  >
+                  <Box ref={(el) => (fieldRefs.current["instiHeadName"] = el)}>
                     <ClarifiableField
                       viewOnly={viewOnly}
                       fieldName="instiHeadName"
@@ -1073,7 +1069,7 @@ export default function GeneralInformation({
                     Designation
                   </Typography>
                   <Box
-                    ref={(el) => (fieldRefs.current["headDesignation"] = el)}
+                    ref={(el) => (fieldRefs.current["instiDesignation"] = el)}
                   >
                     <ClarifiableField
                       viewOnly={viewOnly}
@@ -1110,7 +1106,9 @@ export default function GeneralInformation({
                     Registered Mobile Number
                   </Typography>
                   <Box
-                    ref={(el) => (fieldRefs.current["registeredMobile"] = el)}
+                    ref={(el) =>
+                      (fieldRefs.current["instiRegisteredMobile"] = el)
+                    }
                   >
                     <ClarifiableField
                       viewOnly={viewOnly}
@@ -1176,7 +1174,7 @@ export default function GeneralInformation({
                   </Typography>
                   <Box
                     ref={(el) =>
-                      (fieldRefs.current["alternateMobileNumber"] = el)
+                      (fieldRefs.current["instiAlternateMobile"] = el)
                     }
                   >
                     <ClarifiableField
@@ -1252,7 +1250,9 @@ export default function GeneralInformation({
                     Registered Official e-mail
                   </Typography>
                   <Box
-                    ref={(el) => (fieldRefs.current["registeredEmail"] = el)}
+                    ref={(el) =>
+                      (fieldRefs.current["instiRegisteredEmail"] = el)
+                    }
                   >
                     <ClarifiableField
                       viewOnly={viewOnly}
@@ -1289,7 +1289,9 @@ export default function GeneralInformation({
                     Alternate e-mail (Optional)
                   </Typography>
                   <Box
-                    ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
+                    ref={(el) =>
+                      (fieldRefs.current["instiAlternateEmail"] = el)
+                    }
                   >
                     <ClarifiableField
                       viewOnly={viewOnly}
@@ -1332,9 +1334,7 @@ export default function GeneralInformation({
                   <Typography variant="h6" gutterBottom>
                     2.7 Name of the IQAC Director {requireSpan()}
                   </Typography>
-                  <Box
-                    ref={(el) => (fieldRefs.current["iqacDirectorName"] = el)}
-                  >
+                  <Box ref={(el) => (fieldRefs.current["iqacName"] = el)}>
                     <ClarifiableField
                       viewOnly={viewOnly}
                       fieldName="iqacName"
@@ -1368,9 +1368,7 @@ export default function GeneralInformation({
                     Designation {requireSpan()}
                   </Typography>
                   <Box
-                    ref={(el) =>
-                      (fieldRefs.current["directorDesignation"] = el)
-                    }
+                    ref={(el) => (fieldRefs.current["iqacDesignation"] = el)}
                   >
                     <ClarifiableField
                       viewOnly={viewOnly}
@@ -1407,11 +1405,7 @@ export default function GeneralInformation({
                   <Typography variant="h6" gutterBottom>
                     Mobile Number {requireSpan()}
                   </Typography>
-                  <Box
-                    ref={(el) =>
-                      (fieldRefs.current["primaryMobileNumber"] = el)
-                    }
-                  >
+                  <Box ref={(el) => (fieldRefs.current["iqacMobile"] = el)}>
                     <ClarifiableField
                       viewOnly={viewOnly}
                       fieldName="iqacMobile"
@@ -1482,7 +1476,7 @@ export default function GeneralInformation({
                   </Typography>
                   <Box
                     ref={(el) =>
-                      (fieldRefs.current["alternateMobileNumber_iqac"] = el)
+                      (fieldRefs.current["iqacAlternateMobile"] = el)
                     }
                   >
                     <ClarifiableField
@@ -1557,9 +1551,7 @@ export default function GeneralInformation({
                   <Typography variant="h6" gutterBottom>
                     Official e-mail {requireSpan()}
                   </Typography>
-                  <Box
-                    ref={(el) => (fieldRefs.current["officialEmailId"] = el)}
-                  >
+                  <Box ref={(el) => (fieldRefs.current["iqacEmail"] = el)}>
                     <ClarifiableField
                       viewOnly={viewOnly}
                       fieldName="iqacEmail"
@@ -1595,9 +1587,7 @@ export default function GeneralInformation({
                     Alternate e-mail
                   </Typography>
                   <Box
-                    ref={(el) =>
-                      (fieldRefs.current["alternateEmailId_iqac"] = el)
-                    }
+                    ref={(el) => (fieldRefs.current["iqacAlternateEmail"] = el)}
                   >
                     <ClarifiableField
                       viewOnly={viewOnly}
@@ -1636,7 +1626,9 @@ export default function GeneralInformation({
               2.8 Nature of the University (Established as per Act){" "}
               {requireSpan()}
             </Typography>
-            <Box ref={(el) => (fieldRefs.current["natureByAct"] = el)}>
+            <Box
+              ref={(el) => (fieldRefs.current["natureOfUniversityAct"] = el)}
+            >
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="natureOfUniversityAct"
@@ -1749,7 +1741,7 @@ export default function GeneralInformation({
             <Typography variant="h6" gutterBottom>
               2.11 Specify the University by Gender {requireSpan()}
             </Typography>
-            <Box ref={(el) => (fieldRefs.current["genderClassification"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["genderSpecific"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="genderSpecific"
@@ -1782,7 +1774,7 @@ export default function GeneralInformation({
 
           {/* Minority Status */}
           <Grid size={12}>
-            <Box ref={(el) => (fieldRefs.current["minorityInstitution"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["minorityStatus"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="minorityStatus"
@@ -1827,11 +1819,7 @@ export default function GeneralInformation({
           </Grid>
           {values?.minorityStatus === "yes" && (
             <Grid size={12}>
-              <Box
-                ref={(el) =>
-                  (fieldRefs.current["minorityCertificateDocument"] = el)
-                }
-              >
+              <Box ref={(el) => (fieldRefs.current["minorityStatusYes"] = el)}>
                 <ClarifiableField
                   viewOnly={viewOnly}
                   fieldName="minorityStatusYes"
@@ -1885,7 +1873,7 @@ export default function GeneralInformation({
 
           {/* Type of University */}
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Box ref={(el) => (fieldRefs.current["type"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["typeOfUniversity"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="typeOfUniversity"
@@ -1935,7 +1923,7 @@ export default function GeneralInformation({
               2.14 Specify Specific Type (Discipline) {requireSpan()}
               <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
             </Typography>
-            <Box ref={(el) => (fieldRefs.current["discipline"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["specificType"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="specificType"
@@ -2035,7 +2023,7 @@ export default function GeneralInformation({
 
           {/* Previously Accredited */}
           <Grid size={12}>
-            <Box ref={(el) => (fieldRefs.current["accreditedBefore"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["previouslyAccredited"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="previouslyAccredited"
@@ -2083,7 +2071,9 @@ export default function GeneralInformation({
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`cycle-${index}`] = el)
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].cycle`
+                            ] = el)
                           }
                         >
                           <ClarifiableField
@@ -2123,7 +2113,9 @@ export default function GeneralInformation({
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`grade-${index}`] = el)
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].grade`
+                            ] = el)
                           }
                         >
                           <ClarifiableField
@@ -2174,7 +2166,9 @@ export default function GeneralInformation({
                       <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`cgpa-${index}`] = el)
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].cgpa`
+                            ] = el)
                           }
                         >
                           <ClarifiableField
@@ -2216,7 +2210,9 @@ export default function GeneralInformation({
                       <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`declarationDate-${index}`] = el)
+                            (fieldRefs.current[
+                              `previouslyAccreditedYes[${index}].declarationDate`
+                            ] = el)
                           }
                         >
                           <ClarifiableField

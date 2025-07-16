@@ -320,11 +320,8 @@ export default function BasicEligibility({
     }
   };
 
-  // --- ADD THIS ---
   const fieldRefs = useRef({});
-  // This effect handles the scrolling and highlighting
   useEffect(() => {
-    // Check if the targetField is meant for this component ('basicEligibility')
     if (
       targetField &&
       targetField.sectionKey === "basicEligibility" &&
@@ -333,25 +330,13 @@ export default function BasicEligibility({
       const targetElement = fieldRefs.current[targetField.fieldId];
 
       if (targetElement) {
-        // Scroll to the element
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
 
-        // Apply a temporary highlight
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // A light yellow color
-
-        // Remove the highlight after 3 seconds
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-
-        return () => clearTimeout(timer); // Cleanup timer on unmount
       }
     }
-  }, [targetField]); // Rerun whenever the targetField prop changes
-  // --- END OF ADDITION ---
+  }, [targetField]);
 
   return (
     <Box>

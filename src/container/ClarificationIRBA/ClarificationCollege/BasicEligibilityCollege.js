@@ -345,13 +345,13 @@ export default function BasicEligibilityCollege({
         targetElement.style.backgroundColor = "#fff9c4"; // A light yellow color
 
         // Remove the highlight after 3 seconds
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
+        // const timer = setTimeout(() => {
+        //   if (targetElement) {
+        //     targetElement.style.backgroundColor = "transparent";
+        //   }
+        // }, 3000);
 
-        return () => clearTimeout(timer); // Cleanup timer on unmount
+        // return () => clearTimeout(timer); // Cleanup timer on unmount
       }
     }
   }, [targetField]); // Rerun whenever the targetField prop changes

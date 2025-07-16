@@ -286,13 +286,13 @@ export default function DeclarationPayment({
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
 
         // Remove the highlight after 3 seconds
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
+        // const timer = setTimeout(() => {
+        //   if (targetElement) {
+        //     targetElement.style.backgroundColor = "transparent";
+        //   }
+        // }, 3000);
 
-        return () => clearTimeout(timer); // Cleanup on unmount
+        // return () => clearTimeout(timer); // Cleanup on unmount
       }
     }
   }, [targetField]); // Rerun when targetField changes

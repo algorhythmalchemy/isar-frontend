@@ -558,10 +558,8 @@ export default function GeneralInformationCollege({
         targetField.fieldIndex !== undefined &&
         targetField.fieldIndex !== null
       ) {
-        // For fields in an array (e.g., accreditation history)
         refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
       } else {
-        // For simple, non-array fields
         refKey = targetField.fieldId;
       }
 
@@ -570,46 +568,10 @@ export default function GeneralInformationCollege({
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-        return () => clearTimeout(timer); // Cleanup timer
+        targetElement.style.backgroundColor = "#fff9c4";
       }
     }
   }, [targetField]);
-
-  // useEffect(() => {
-  //   if (
-  //     targetField &&
-  //     targetField.sectionKey === "generalInformation" &&
-  //     targetField.fieldId
-  //   ) {
-  //     // Find the key in our map that matches the backend path
-  //     const fieldIdToFind = Object.keys(clarificationFieldPathMap).find(
-  //       (key) => clarificationFieldPathMap[key] === targetField.fieldId
-  //     );
-
-  //     // Look for the element in our refs using the found key
-  //     const targetElement = fieldRefs.current[fieldIdToFind || targetField.fieldId];
-
-  //     if (targetElement) {
-  //       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-  //       targetElement.style.transition = "background-color 0.5s ease-in-out";
-  //       targetElement.style.backgroundColor = "#fff9c4";
-
-  //       const timer = setTimeout(() => {
-  //         if (targetElement) {
-  //           targetElement.style.backgroundColor = "transparent";
-  //         }
-  //       }, 3000);
-
-  //       return () => clearTimeout(timer);
-  //     }
-  //   }
-  // }, [targetField]);
 
   return (
     <Box>
