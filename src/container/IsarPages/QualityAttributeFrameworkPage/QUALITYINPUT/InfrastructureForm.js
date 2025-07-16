@@ -432,6 +432,7 @@ export default function InfrastructureForm() {
             <MultiSelectCheckboxField
               name="form1Infrastructure3"
               value={form1Infrastructure3.value}
+              otherDetailsName="form1Infrastructure3Other"
               options={[
                 "e – journals / consortia membership/subscription",
                 "Membership/subscription of e – Shodh Sindhu",
@@ -439,7 +440,7 @@ export default function InfrastructureForm() {
                 "Plagiarism Check software",
                 "Licensed statistical software",
                 "Discipline-specific simulation software",
-                "Any other to be specified",
+                "Any other, please specify",
               ]}
             />
           </CardContent>
@@ -615,7 +616,11 @@ export default function InfrastructureForm() {
             <MultiSelectCheckboxField
               name="form1Infrastructures6"
               value={form1Infrastructures6.value}
-              options={["Innovation/tinkering labs", "Any other"]}
+              options={[
+                "Innovation/tinkering labs",
+                "Any other, please specify",
+              ]}
+              otherDetailsName="form1Infrastructures6Other"
             />
           </CardContent>
         </Card>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Grid from "@mui/system/Grid";
 import {
   Table,
@@ -10,10 +10,7 @@ import {
   Button,
   TableContainer,
   Typography,
-  CircularProgress,
 } from "@mui/material";
-import { useSelector } from "react-redux";
-import { getSummaryData } from "@/lib/axiosApiServices";
 
 const cellWrapStyle = {
   maxWidth: "200px", // Adjust this width as needed for your layout
@@ -41,34 +38,8 @@ const cellWrapStyle = {
 //   },
 // ];
 
-const SummaryTable = ({ onViewDetails = () => {} }) => {
-  const [summaryData, setSummaryData] = useState(null);
-  const [loading, setLoading] = useState(false);
-
+const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
   // console.log("summary data", summaryData);
-
-  const { clarificationId } = useSelector(
-    (state) => state.irbaClarification.clarificationData
-  );
-  useEffect(() => {
-    if (!clarificationId) {
-      return;
-    }
-    setLoading(true);
-    getSummaryData(clarificationId)
-      .then((res) => {
-        if (res) {
-          setSummaryData(res);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching summary data: ", err);
-        setSummaryData({});
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [clarificationId]);
 
   const tableData = useMemo(() => {
     // Guard clause: If summaryData is not yet loaded or is null, return an empty array

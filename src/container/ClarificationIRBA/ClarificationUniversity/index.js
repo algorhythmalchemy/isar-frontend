@@ -14,6 +14,7 @@ import {
   getAllClarification,
   getClarificationStepAll,
   getInstituteDetails,
+  getSummaryData,
   PreviewFile,
   statusClarification,
 } from "@/lib/axiosApiServices";
@@ -126,7 +127,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [editIndex, setEditIndex] = useState(null);
   const [previewData, setPreviewData] = useState(null);
-
+  const [loading, setLoading] = useState(false);
   const [basicEligibilityData, setBasicEligibilityData] = useState(null);
   const [generalDetailsData, setGeneralDetailsData] = useState(null);
   const [acadamicDetailsData, setAcadamicDetailsData] = useState(null);
@@ -136,7 +137,8 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const loader = useSelector((state) => state?.ui?.loader);
   const [showSummary, setShowSummary] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
-  const [targetField, setTargetField] = useState(null); // To store { sectionKey, fieldId }
+  const [targetField, setTargetField] = useState(null);
+  const [summaryData, setSummaryData] = useState(null);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -390,9 +392,23 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
-    setTargetField(null);
-    setShowSummary(true);
-    setShowDetails(false);
+    setLoading(true);
+    getSummaryData(clarificationId)
+      .then((res) => {
+        if (res) {
+          setSummaryData(res);
+          setTargetField(null);
+          setShowSummary(true);
+          setShowDetails(false);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching summary data: ", err);
+        setSummaryData({});
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleOnSubmitted = (row) => {
@@ -543,6 +559,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Basic Eligibility", hasChanges)
             }
+            summaryData={summaryData?.basicEligibility}
           />
         );
       case "General Information":
@@ -555,6 +572,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("General Details", hasChanges)
             }
+            summaryData={summaryData?.generalInformation}
           />
         );
       case "Academic Information":
@@ -567,6 +585,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Academic Details", hasChanges)
             }
+            summaryData={summaryData?.academicInformation}
           />
         );
       case "Declaration & Payment":
@@ -578,6 +597,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Declaration & Payment", hasChanges)
             }
+            summaryData={summaryData?.declarationAndPayment}
           />
         );
       default:
@@ -1337,9 +1357,12 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             </Grid>
           </>
         )}
-        {showSummary && (
+        {showSummary && summaryData !== null && (
           <Grid size={12} mt={5}>
-            <SummaryTable onViewDetails={handleViewDetailsFromSummary} />
+            <SummaryTable
+              onViewDetails={handleViewDetailsFromSummary}
+              summaryData={summaryData}
+            />
           </Grid>
         )}
       </Grid>

@@ -219,11 +219,13 @@ const InfrastructureAC = () => {
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
             </Typography>
 
-            <InputTextField
-              name={form3Infrastructure4.name}
-              value={form3Infrastructure4.value}
-              label={"Please Enter Number"}
-            />
+            <FormControl>
+              <InputTextField
+                name={form3Infrastructure4.name}
+                value={form3Infrastructure4.value}
+                label={"Please Enter Number"}
+              />
+            </FormControl>
 
             <Typography>
               3.2.2 Total revenue expenditure excluding salary year-wise
@@ -316,26 +318,30 @@ const InfrastructureAC = () => {
         </Card>
       </Grid>
 
-      {/* 3.3 Research Resources */}
+      {/* 3.5 Divyangjan-friendly Facilities */}
       <Grid item xs={12}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.3 Research Resources</Typography>
-              <HelpTooltip title="Research resources" />
+              <Typography variant="h6">
+                3.3 Divyangjan-friendly Facilities
+              </Typography>
+              <HelpTooltip title="Accessibility facilities" />
             </Box>
+            <Typography variant="h6">
+              The institution has Divyangjan-friendly, barrierfree environment
+              facilities like:
+            </Typography>
 
             <MultiSelectCheckboxField
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                "e – journals / consortia membership/subscription",
-                "Membership/subscription of e – Shodh Sindhu",
-                "Discipline-specific Databases",
-                "Plagiarism Check software",
-                "Licensed statistical software",
-                "Discipline-specific simulation software",
-                "Any other to be specified",
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
               ]}
             />
           </CardContent>

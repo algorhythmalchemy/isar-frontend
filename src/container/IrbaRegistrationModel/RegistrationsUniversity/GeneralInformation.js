@@ -67,8 +67,6 @@ export default function GeneralInformation({
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
 
-  console.log(requireToUpadte, previewData, "requireToUpadte");
-
   const userRegId = userInfo?.family_name;
 
   // 1️⃣ Define all dropdown states
@@ -485,17 +483,36 @@ export default function GeneralInformation({
       },
       previousAccreditation: {
         accreditationRecords: formik?.values?.previouslyAccreditedYes?.map(
-          (item) => ({
+          (item, index) => ({
             cycle: {
+              clarificationMessage:
+                isPreviousAccreditation[index].cycle?.clarificationMessage,
+              isClarificationRequired:
+                isPreviousAccreditation[index]?.cycle?.isClarificationRequired,
+
               clarificationResponse: item?.cycleClarificationResponse,
             },
             grade: {
+              clarificationMessage:
+                isPreviousAccreditation[index]?.grade?.clarificationMessage,
+              isClarificationRequired:
+                isPreviousAccreditation[index]?.grade?.isClarificationRequired,
               clarificationResponse: item?.gradeClarificationResponse,
             },
             cgpa: {
+              clarificationMessage:
+                isPreviousAccreditation[index]?.cgpa?.clarificationMessage,
+              isClarificationRequired:
+                isPreviousAccreditation[index]?.cgpa?.isClarificationRequired,
               clarificationResponse: item?.cgpaClarificationResponse,
             },
             declarationDate: {
+              clarificationMessage:
+                isPreviousAccreditation[index]?.declarationDate
+                  ?.clarificationMessage,
+              isClarificationRequired:
+                isPreviousAccreditation[index]?.declarationDate
+                  ?.isClarificationRequired,
               clarificationResponse: item?.declarationDateClarificationResponse,
             },
           })
