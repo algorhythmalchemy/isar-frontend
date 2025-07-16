@@ -62,39 +62,13 @@ const CurriculamAC = () => {
       const data = await getCurriculum(InstId);
 
       if (data) {
-        const form1PayLoad = {
-          academicEnrichment: {
-            id: "1.1",
-            nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
-            supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
-          },
-          indianKnowledgeSystem: {
-            id: "1.2",
-            selectedOptionIds: stepValues?.form1CurriculumIndian?.map((item) =>
-              item?.optionId.toString()
-            ),
-            supportingDocuments: stepValues?.form1CurriculumIndian?.map(
-              (item) => item?.documents
-            ),
-          },
-          feedbackToAffiliatingUniversity: {
-            id: "1.3",
-            selectedStakeholderIds: stepValues?.form1CurriculumFeedback?.map(
-              (item) => item?.optionId.toString()
-            ),
-            supportingDocuments: stepValues?.form1CurriculumFeedback?.map(
-              (item) => item?.documents
-            ),
-          },
-        };
-
         setFieldValue(
           "form1CurriculumAcademic",
           data?.academicEnrichment?.nonCreditCoursesCount
         );
         setFieldValue(
           "form1CurriculumAcademicDoc",
-          data?.academicEnrichment?.supportingDocuments[0]
+          data?.academicEnrichment?.supportingDocuments
         );
 
         setFieldValue(
