@@ -485,34 +485,15 @@ export default function GeneralInformation({
         accreditationRecords: formik?.values?.previouslyAccreditedYes?.map(
           (item, index) => ({
             cycle: {
-              clarificationMessage:
-                isPreviousAccreditation[index].cycle?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.cycle?.isClarificationRequired,
-
               clarificationResponse: item?.cycleClarificationResponse,
             },
             grade: {
-              clarificationMessage:
-                isPreviousAccreditation[index]?.grade?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.grade?.isClarificationRequired,
               clarificationResponse: item?.gradeClarificationResponse,
             },
             cgpa: {
-              clarificationMessage:
-                isPreviousAccreditation[index]?.cgpa?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.cgpa?.isClarificationRequired,
               clarificationResponse: item?.cgpaClarificationResponse,
             },
             declarationDate: {
-              clarificationMessage:
-                isPreviousAccreditation[index]?.declarationDate
-                  ?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.declarationDate
-                  ?.isClarificationRequired,
               clarificationResponse: item?.declarationDateClarificationResponse,
             },
           })

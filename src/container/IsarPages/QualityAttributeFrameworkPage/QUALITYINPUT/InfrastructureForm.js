@@ -27,6 +27,63 @@ import { getInfrastructure } from "../../ISARUniversity/ISARUniversityAPIService
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 
+const table1 = [
+  { id: 1, label: "Language lab", maxDigits: 2 },
+  { id: 2, label: "Auditoriums", maxDigits: 1 },
+  { id: 3, label: "Gymnasium", maxDigits: 1 },
+  {
+    id: 4,
+    label: "Seminar halls",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 5,
+    label: "Health and wellness center",
+    maxDigits: 1,
+    detailsHint: "Facilities: (Max.250 characters)",
+  },
+  {
+    id: 6,
+    label: "Guest House",
+    maxDigits: 1,
+    detailsHint: "Number of rooms:",
+  },
+  {
+    id: 7,
+    label: "Transportation facilities",
+    maxDigits: 2,
+    detailsHint: "Max.250 characters",
+  },
+  {
+    id: 8,
+    label: "Museum",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 9,
+    label:
+      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
+    maxDigits: 1,
+    detailsHint: "Max.250 characters",
+  },
+  { id: 10, label: "Ladies Common Room", maxDigits: 1 },
+];
+
+const table2 = [
+  { id: 1, label: "Teaching Laboratories" },
+  { id: 2, label: "Research labs" },
+  { id: 3, label: "Smart classrooms" },
+  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
+  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
+  { id: 6, label: "Sports facilities" },
+  { id: 7, label: "Playgrounds" },
+  { id: 8, label: "Separate, clean washrooms for girls & boys" },
+  { id: 9, label: "Potable drinking water facilities", type: "radio" },
+  { id: 10, label: "Ladies Common Room" },
+];
+
 export default function InfrastructureForm() {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -287,11 +344,16 @@ export default function InfrastructureForm() {
             </Box>
 
             {values?.form1InfrastructureType === "Essential" ? (
-              <FacilitiesTable name={infra1.name} value={infra1.value} />
+              <FacilitiesTable
+                name={infra1.name}
+                value={infra1.value}
+                FACILITIES={table1}
+              />
             ) : (
               <FacilitiesTable2
                 name={form1InfrastructureAuxilliary.name}
                 value={form1InfrastructureAuxilliary.value}
+                FACILITIES={table2}
               />
             )}
           </CardContent>
@@ -430,6 +492,7 @@ export default function InfrastructureForm() {
             </Box>
 
             <MultiSelectCheckboxField
+              QuestionId="3.3"
               name="form1Infrastructure3"
               value={form1Infrastructure3.value}
               otherDetailsName="form1Infrastructure3Other"
@@ -590,6 +653,7 @@ export default function InfrastructureForm() {
             </Box>
 
             <MultiSelectCheckboxField
+              QuestionId="3.5"
               name="form1Infrastructure5"
               value={form1Infrastructure5.value}
               options={[

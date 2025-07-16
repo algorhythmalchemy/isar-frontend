@@ -16,13 +16,15 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import { useDispatch } from "react-redux";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getLearningTeaching } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getLearningTeaching } from "../ISARAffiliateCollegeAPIServices";
 
 const LearningAndTeachingAC = () => {
   const { values, setFieldValue } = useFormikContext();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -58,6 +60,65 @@ const LearningAndTeachingAC = () => {
 
   const [form5Learning7Doc, errorForm5Learning7Doc] =
     useField("form5Learning7Doc");
+
+  const fetchData = async () => {
+    try {
+      const res = await getLearningTeaching(InstId);
+
+      setFieldValue(
+        "form5OtherStrategyDetails",
+        res?.pedagogicalApproaches?.otherStrategyDetails
+      );
+      setFieldValue(
+        "form5Strategy",
+        res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form5effectiveUses",
+        res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form5LearningDiversitySupport",
+        res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue("form5ResultToDegreeDays", [
+        res?.academicCalendarAdherence?.resultToDegreeDays != null
+          ? res.academicCalendarAdherence.resultToDegreeDays
+          : { year1: "", year2: "", year3: "" },
+      ]);
+
+      setFieldValue(
+        "form5Learning7Doc",
+        res?.academicCalendarAdherence?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "5.3",
+            previewUrl: "",
+          },
+        ]
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

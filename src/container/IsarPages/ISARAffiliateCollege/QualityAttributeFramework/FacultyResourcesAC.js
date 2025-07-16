@@ -18,13 +18,15 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
-import { getFacultyResources } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import { setCollegeAfStep } from "@/store/isarAFCSlice";
+import { getFacultyResources } from "../ISARAffiliateCollegeAPIServices";
 
 const FacultyResourcesAC = () => {
   const { setFieldValue, values } = useFormikContext();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   const [facultyRatio, errorFacultyRatio] = useField("facultyRatio");
   const [
@@ -87,6 +89,83 @@ const FacultyResourcesAC = () => {
       setFieldValue(fieldName, updated);
     }
   };
+
+  const fetchFacultyResources = async () => {
+    try {
+      const data = await getFacultyResources(InstId);
+      if (data) {
+        // Faculty-Student Ratio
+
+        setFieldValue("facultyRatio", data?.facultyStudentRatio || 0);
+
+        setFieldValue(
+          "facultyTeachersWithDoctoralOrEquivalentCount",
+          data?.facultyQualityDoctoralDto?.teachersWithDoctoralOrEquivalentCount
+        );
+        setFieldValue(
+          "facultyTeachersWithDoctoralOrEquivalentPercentage",
+          data?.facultyQualityDoctoralDto
+            ?.teachersWithDoctoralOrEquivalentPercentage || 0
+        );
+        setFieldValue(
+          "facultyQualityDoctoralDoc1",
+          data?.facultyQualityDoctoralDto?.supportingDocuments
+        );
+
+        setFieldValue(
+          "facultyTotalFacultyTeachingExperienceYears",
+          data?.facultyQualityExperienceDto?.totalFacultyTeachingExperienceYears
+        );
+        setFieldValue(
+          "facultyAverageExperienceYears",
+          data?.facultyQualityExperienceDto?.averageExperienceYears || 0
+        );
+        setFieldValue(
+          "facultyQualityExperienceDoc2",
+          data?.facultyQualityExperienceDto?.supportingDocuments
+        );
+
+        setFieldValue(
+          "FacultyTeachersInDevelopmentProgramsCount",
+          data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
+        );
+        setFieldValue(
+          "facultyTeachersInDevelopmentProgramsPercentage",
+          data?.facultyDevelopmentDto
+            ?.teachersInDevelopmentProgramsPercentage || 0
+        );
+        setFieldValue(
+          "facultyDevelopmentDoc",
+          data?.facultyDevelopmentDto?.supportingDocuments || 0
+        );
+
+        setFieldValue(
+          "facultySponsoredForTrainingCount",
+          data?.facultyDevelopmentTrainingDto
+            ?.facultySponsoredForTrainingCount || 0
+        );
+        setFieldValue(
+          "facultySponsoredForTrainingPercentage",
+          data?.facultyDevelopmentTrainingDto
+            ?.facultySponsoredForTrainingPercentage || 0
+        );
+        setFieldValue(
+          "facultyDevelopmentTrainingDoc2",
+          data?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
+        );
+      } else {
+        console.error("No data received from the API");
+      }
+    } catch (err) {
+      console.error("Failed to fetch faculty data");
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchFacultyResources();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

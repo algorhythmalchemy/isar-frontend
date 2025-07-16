@@ -21,12 +21,14 @@ import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getFinancialResourcesManagement } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import { getFinancialResourcesManagement } from "../ISARAffiliateCollegeAPIServices";
 
 const FinancialResourcesAC = () => {
   const { values, setFieldValue } = useFormikContext();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -55,6 +57,49 @@ const FinancialResourcesAC = () => {
   const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
   const [form4Financial6Doc, errorForm4Financial6Doc] =
     useField("form4Financial6Doc");
+
+  const fetchData = async () => {
+    try {
+      const res = await getFinancialResourcesManagement(InstId);
+      setFieldValue("form4Financial2", [res?.capitalData?.capitalIncome?.data]);
+
+      setFieldValue(
+        "form4Financial32Doc",
+        res?.capitalData?.capitalIncome?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "4.1.1",
+            previewUrl: "",
+          },
+        ]
+      );
+
+      setFieldValue("form4Financial5", [
+        res?.capitalData?.capitalExpenditure?.data,
+      ]);
+
+      setFieldValue(
+        "form4Financial6Doc",
+        res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "4.1.2",
+            previewUrl: "",
+          },
+        ]
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

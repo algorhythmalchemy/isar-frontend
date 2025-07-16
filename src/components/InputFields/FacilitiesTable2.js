@@ -25,55 +25,8 @@ import {
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
 // Your facilities metadata with per‑row rules
-const table1 = [
-  { id: 1, label: "Language lab", maxDigits: 2 },
-  { id: 2, label: "Auditoriums", maxDigits: 1 },
-  { id: 3, label: "Gymnasium", maxDigits: 1 },
-  {
-    id: 4,
-    label: "Seminar halls",
-    maxDigits: 1,
-    detailsHint: "Total area (in sq. m):",
-  },
-  {
-    id: 5,
-    label: "Health and wellness center",
-    maxDigits: 1,
-    detailsHint: "Facilities: (Max.250 characters)",
-  },
-  {
-    id: 6,
-    label: "Guest House",
-    maxDigits: 1,
-    detailsHint: "Number of rooms:",
-  },
-  {
-    id: 7,
-    label: "Transportation facilities",
-    maxDigits: 2,
-    detailsHint: "Max.250 characters",
-  },
-  {
-    id: 8,
-    label: "Museum",
-    maxDigits: 1,
-    detailsHint: "Total area (in sq. m):",
-  },
-  {
-    id: 9,
-    label:
-      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
-    maxDigits: 1,
-    detailsHint: "Max.250 characters",
-  },
-  { id: 10, label: "Ladies Common Room", maxDigits: 1 },
-];
 
-export default function FacilitiesTable2({
-  name,
-  QuestionId,
-  FACILITIES = table1,
-}) {
+export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const fileInputRefs = useRef([]);
   const [fileObjs, setFileObjs] = useState({});
@@ -93,7 +46,7 @@ export default function FacilitiesTable2({
         fileId: row.supportingDocuments?.fileId ?? "",
         document: row.supportingDocuments?.document ?? null,
         previewUrl: row.supportingDocuments?.previewUrl ?? "",
-        optionId: idx + 1,
+        optionId: meta?.id,
       },
     };
   });
@@ -123,7 +76,7 @@ export default function FacilitiesTable2({
     setFieldValue(name, next);
   };
 
-  const handleUploadClick = async (idx, e) => {
+  const handleUploadClick = async (idx, Id, e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
     if (!file) {
@@ -134,6 +87,7 @@ export default function FacilitiesTable2({
     const formData = new FormData();
     formData.append("mediaPurpose", `supporting document${QuestionId}-${idx}`);
     formData.append("file", file);
+    console.log(Id);
 
     try {
       const res = await uploadFile(formData);
@@ -145,8 +99,10 @@ export default function FacilitiesTable2({
         fileId: mediaId,
         previewUrl,
         document: file,
-        optionId: idx + 1,
+        optionId: Id,
       };
+
+      console.log(next);
       setFieldValue(name, next);
     } catch {
       setMessages((m) => ({ ...m, [idx]: "Upload failed. Try again." }));
@@ -221,7 +177,7 @@ export default function FacilitiesTable2({
 
             return (
               <TableRow key={fac.id}>
-                <TableCell>{fac.id}</TableCell>
+                <TableCell>{idx + 1}</TableCell>
                 <TableCell>{fac.label}</TableCell>
                 <TableCell>
                   <TextField
@@ -302,7 +258,9 @@ export default function FacilitiesTable2({
                           endAdornment: (
                             <InputAdornment position="end">
                               <IconButton
-                                onClick={(e) => handleUploadClick(idx, e)}
+                                onClick={(e) =>
+                                  handleUploadClick(idx, fac.id, e)
+                                }
                               >
                                 <CloudUploadIcon />
                               </IconButton>

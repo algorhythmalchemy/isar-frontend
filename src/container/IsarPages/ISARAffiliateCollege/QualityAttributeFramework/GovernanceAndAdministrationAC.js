@@ -15,8 +15,8 @@ import {
 import { useField, useFormikContext } from "formik";
 import React, { useEffect } from "react";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
-import { getGovernanceAdministration } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
+import { getGovernanceAdministration } from "../ISARAffiliateCollegeAPIServices";
 
 function GovernanceAndAdministrationAC() {
   const { userInfo } = useAuth();
@@ -33,6 +33,88 @@ function GovernanceAndAdministrationAC() {
   const [form7Field6, meta8] = useField("form7Field6");
   const [form7Field7, meta9] = useField("form7Field7");
   const [form7Field8, meta10] = useField("form7Field8");
+
+  const fetchData = async () => {
+    try {
+      const res = await getGovernanceAdministration(InstId);
+
+      setFieldValue(
+        "form7Field1",
+        res?.institutionalDevelopmentPlan?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form7Field2",
+        res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field3",
+        res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field4",
+        res?.statutoryCompliance?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field5",
+        res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field5OtherDetails",
+        res?.effortsForEmployability?.otherEmployabilityDetails
+      );
+
+      setFieldValue(
+        "form7Field6",
+        res?.grievanceHandling?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field6OtherDetails",
+        res?.grievanceHandling?.otherCellDetails
+      );
+
+      setFieldValue(
+        "form7Field7",
+        res?.egovernance?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field7OtherDetails",
+        res?.egovernance?.otherEgovDetails
+      );
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>
