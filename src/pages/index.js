@@ -9,10 +9,8 @@ import CoordinatorDashboard from "@/container/Dashboard/DashboardCoordinator";
 import HEIDashboard from "@/container/Dashboard/DashboardHEI";
 
 export default function Home() {
-  const { roles, userInfo } = useAuth();
+  const { userInfo } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
-  const userId = userInfo?.subId?.toLowerCase();
-  console.log(userId);
 
   return (
     <>
@@ -20,12 +18,9 @@ export default function Home() {
       {/* <DashboardView /> */}
 
       {userRole === "hei" && <DashboardView />}
-      {/* {userRole === "hei" && <HEIDashboard role="hei" userId={userId} />} */}
-      {userRole === "admin" && <AdminDashboard role="admin" userId={userId} />}
-
-      {userRole === "coordinator" && (
-        <CoordinatorDashboard role="coordinator" userId={userId} />
-      )}
+      {/* {userRole === "hei" && <HEIDashboard/>} */}
+      {userRole === "admin" && <AdminDashboard />}
+      {userRole === "coordinator" && <CoordinatorDashboard />}
 
       {/* Optional fallback for unknown roles */}
       {!["hei", "coordinator", "admin"].includes(userRole) && (
