@@ -559,7 +559,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Basic Eligibility", hasChanges)
             }
-            summaryData={summaryData?.basicEligibility}
           />
         );
       case "General Information":
@@ -572,7 +571,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("General Details", hasChanges)
             }
-            summaryData={summaryData?.generalInformation}
           />
         );
       case "Academic Information":
@@ -585,7 +583,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Academic Details", hasChanges)
             }
-            summaryData={summaryData?.academicInformation}
           />
         );
       case "Declaration & Payment":
@@ -597,7 +594,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Declaration & Payment", hasChanges)
             }
-            summaryData={summaryData?.declarationAndPayment}
           />
         );
       default:

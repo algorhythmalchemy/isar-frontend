@@ -108,6 +108,7 @@ export const buildClarificationData = (apiData, formProgrammes = []) => {
       newClarificationData[formikFieldName] = {
         isClarificationRequired: true,
         clarificationMessage: target.clarificationMessage || "",
+        clarificationResponse: target.clarificationResponse || null,
       };
     }
   };

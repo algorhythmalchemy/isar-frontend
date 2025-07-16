@@ -23,6 +23,7 @@ const ClarifiableField = ({
   viewOnly,
 }) => {
   const clarification = values?.clarificationData?.[fieldName];
+
   const hasClarification =
     clarification?.isClarificationRequired &&
     clarification?.clarificationMessage;
@@ -85,7 +86,6 @@ const ClarifiableField = ({
           >
             {clarification?.clarificationMessage}
           </Typography>
-
           {viewOnly === false && (
             <IconButton
               color="warning"
@@ -96,6 +96,27 @@ const ClarifiableField = ({
               <EditNoteIcon fontSize="inherit" />
             </IconButton>
           )}
+        </Box>
+      )}
+      {clarification?.clarificationResponse && (
+        <Box
+          display="flex"
+          alignItems="center"
+          flexWrap="wrap"
+          my={1}
+          gap={1}
+          sx={{ wordBreak: "break-word" }}
+        >
+          <Typography
+            variant="body2"
+            color={theme?.palette.error.light}
+            sx={{ wordBreak: "break-word", whiteSpace: "pre-line", flex: 1 }}
+          >
+            <strong>
+              <i>HEI Reply: </i>
+            </strong>
+            {clarification?.clarificationResponse}
+          </Typography>
         </Box>
       )}
     </Box>

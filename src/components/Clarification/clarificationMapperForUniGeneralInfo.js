@@ -82,6 +82,7 @@ export const buildClarificationData = (data, fieldPathMap) => {
             clarificationData[resolvedFieldKey] = {
               isClarificationRequired: true,
               clarificationMessage: value.clarificationMessage || "",
+              clarificationResponse: value.clarificationResponse || null,
             };
           }
         });
@@ -99,6 +100,7 @@ export const buildClarificationData = (data, fieldPathMap) => {
         clarificationData[fieldName] = {
           isClarificationRequired: true,
           clarificationMessage: current.clarificationMessage || "",
+          clarificationResponse: current.clarificationResponse || null,
         };
       }
     }
