@@ -27,12 +27,10 @@ export const sidebarItems = [
       { text: "IRBA Table", path: routes?.IRBATABLE },
     ],
   },
-
   {
     text: "Admin Settings",
     roles: [ROLES?.ADMIN],
     type: "accordion",
-    path: routes?.MANAGEROLE,
     children: [
       {
         text: "Manage Role",
@@ -98,9 +96,26 @@ export const sidebarItems = [
   {
     text: "Reports",
     type: "accordion",
-    children: [],
     roles: [ROLES?.ALL],
+    children: [
+      {
+        text: "Transaction",
+        path: routes?.TRANSACTIONREPORT,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "IRBA",
+        path: routes?.IRBAREPORT,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "ISAR",
+        path: routes?.ISARREPORT,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
   },
+
   { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
   {
     text: "Manage Profile Details",

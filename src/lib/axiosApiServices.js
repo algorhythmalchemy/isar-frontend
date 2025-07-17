@@ -12,6 +12,7 @@ import {
   REGESTRATION,
   BASE_URL_UM,
   DASHBOARD_BASE_URL,
+  REPORT_URL,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -731,6 +732,61 @@ export const getReviewerPerformance = async (reviewerId) => {
 };
 
 // ***************** END ADMIN DASHBOARD ***************** //
+
+// ***************** REPORTS START *********************** //
+
+export const getInstituteStatusList = async () => {
+  const token = getAuthToken();
+  const path = `getinstitutestatuslist`;
+  const res = await axiosInstance(AUTH_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getInstituteStatusByInstituteId = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
+  const res = await axiosInstance(AUTH_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+// http://naacweb-dcstaging.hyderabad.cdac.in/api/report/getInstituteIRBAReport/{instituteId}
+export const getInstituteIRBAReport = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `getInstituteIRBAReport/${instituteId}`;
+  const res = await axiosInstance(REPORT_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+// Preview Media
+export const PreviewFilePdf = async (mediaId) => {
+  const token = getAuthToken();
+  const path = `media/preview-file/${mediaId}`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).get(path, {
+    responseType: "blob",
+  });
+  return res?.data ?? null;
+};
+
+// export const previewMedia = async (mediaVersionId) => {
+//   const token = getAuthToken();
+//   const path = `preview-file/${mediaVersionId}`;
+//   const res = await axiosInstance(MEDIA_VIEW_URL, token).get(path);
+//   return res?.data ?? null;
+// };
+
+// // Download Media
+// export const downloadMedia = async (mediaVersionId) => {
+//   const token = getAuthToken();
+//   const path = `download/${mediaVersionId}`;
+//   const res = await axiosInstance(REPORT_URL, token).get(path);
+//   return res?.data ?? null;
+// };
+
+// ***************** REPORTS END *********************** //
 
 export const getAllInstitutes = async () => {
   try {
