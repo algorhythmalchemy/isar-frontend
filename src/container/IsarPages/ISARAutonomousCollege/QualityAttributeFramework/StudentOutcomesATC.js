@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -17,6 +17,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
+import { getStudentOutcomes } from "../ISARAutonomousAPIServices";
 
 const StudentOutcomesATC = () => {
   const { t } = useTranslation();
@@ -41,6 +42,126 @@ const StudentOutcomesATC = () => {
   const [form2Student3Doc, metaDocs3] = useField("form2Student3Doc");
 
   const [form2Student4Doc, metaDocs4] = useField("form2Student4Doc");
+
+  const getDetailsgetStudentOutcomes = async () => {
+    try {
+      const res = await getStudentOutcomes(InstId);
+
+      setFieldValue(
+        "form2Student1",
+        res?.studentEnrollment?.studentsEnrollmentPercentage
+      );
+      setFieldValue(
+        "form2Student2",
+        res?.graduateProgression?.graduateProgressionPercentage
+      );
+
+      setFieldValue(
+        "form2Student12",
+
+        res?.studentEnrollment?.studentsAdmitted != null
+          ? [res?.studentEnrollment?.studentsAdmitted]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form2Student13",
+        res?.studentEnrollment?.sanctionedSeats != null
+          ? [res?.studentEnrollment?.sanctionedSeats]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form2Student1Doc",
+        res?.studentEnrollment?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form2Student21",
+        res?.graduateProgression?.progressionData != null
+          ? [
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
+          : [
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
+      );
+
+      setFieldValue(
+        "form2Student23",
+        res?.graduateProgression?.studentsGraduated != null
+          ? [res?.graduateProgression?.studentsGraduated]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form2Student2Doc",
+        res?.graduateProgression?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.2",
+            previewUrl: "",
+          },
+        ]
+      );
+
+      setFieldValue(
+        "form2Student3",
+        ...res?.awardsAndRecognitions?.academicAwardsCount
+      );
+
+      setFieldValue(
+        "form2Student31",
+        ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+      );
+
+      setFieldValue(
+        "form2Student3Doc",
+        res?.awardsAndRecognitions?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.3",
+            previewUrl: "",
+          },
+        ]
+      );
+
+      setFieldValue(
+        "form2Student4Doc",
+        res?.learningExperienceSurvey?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.4",
+            previewUrl: "",
+          },
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.5",
+            previewUrl: "",
+          },
+        ]
+      );
+      setCountValue(10);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      getDetailsgetStudentOutcomes();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

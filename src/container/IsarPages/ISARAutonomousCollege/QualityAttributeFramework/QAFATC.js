@@ -576,12 +576,37 @@ const QAFATC = () => {
         // submitGovernanceAndAdministrationForm7(form7Payload);
       } else if (CollegATCCurrentStep == 7) {
         // Student Outcomes Form
-        const form8Payload = {};
-        // submitStudentOutcomesForm8(form8Payload);
+        const form8Payload = {
+          studentEnrollment: {
+            id: "8.1",
+            studentsAdmitted: stepValues?.form2Student12[0],
+            sanctionedSeats: stepValues?.form2Student13[0],
+            supportingDocuments: stepValues?.form2Student1Doc,
+          },
+          graduateProgression: {
+            id: "8.2",
+            progressionData: {
+              year1: stepValues?.form2Student21[0],
+              year2: stepValues?.form2Student21[1],
+              year3: stepValues?.form2Student21[2],
+            },
+            studentsGraduated: stepValues?.form2Student23[0],
+            supportingDocuments: stepValues?.form2Student2Doc,
+          },
+          awardsAndRecognitions: {
+            id: "8.3",
+            academicAwardsCount: stepValues?.form2Student3,
+            curricularAndSportsAwardsCount: stepValues?.form2Student31,
+            supportingDocuments: stepValues?.form2Student3Doc,
+          },
+          learningExperienceSurvey: {
+            id: "8.4",
+            supportingDocuments: stepValues?.form2Student4Doc,
+          },
+        };
+        submitStudentOutcomesForm8(form8Payload);
       } else if (CollegATCCurrentStep == 8) {
-        // Research & Innovation Outcomes Form
-        const form9Payload = {};
-        // submitResearchInnovationOutcomesForm9(form9Payload);
+        // Student Outcomes Form
       } else if (CollegATCCurrentStep == 9) {
         // Sustainability Outcomes Form
         const form10Payload = {};
