@@ -253,7 +253,7 @@ export const PreviewFilePdf = async (mediaId) => {
 
 export const uploadExcelFile = async (payload) => {
   const token = getAuthToken();
-  const path = `media/survey-upload`;
+  const path = `media/upload-excel`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,

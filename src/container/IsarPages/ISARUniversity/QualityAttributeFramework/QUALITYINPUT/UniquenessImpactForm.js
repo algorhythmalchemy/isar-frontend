@@ -9,10 +9,10 @@ import Typography from "@mui/material/Typography";
 import { useField, useFormikContext } from "formik";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import { getUniquenessImpact } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
+import { getUniquenessImpact } from "../../ISARUniversityAPIServices";
 
-const UniquenessImpactForm = () => {
+const UniquenessImpactForm = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -169,6 +169,7 @@ const UniquenessImpactForm = () => {
             setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
 
             setCurrentPageSituatedness(1);
+            setCountValue(4);
           }
         } else {
           console.error("Error fetching uniqueness impact");

@@ -1,7 +1,22 @@
-import React from "react";
+import { Box, Typography } from "@mui/material";
+import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
-const QAFU = () => {
-  return <div>Quality Attribute Framework University</div>;
-};
+function QAFU() {
+  return (
+    <Box>
+      <Typography
+        sx={{
+          color: "#8E8E8E",
+          fontSize: "22px",
+        }}
+      >
+        Attributes of Quality (AoQ)
+      </Typography>
+      <Box>
+        <QualityInput />
+      </Box>
+    </Box>
+  );
+}
 
 export default QAFU;

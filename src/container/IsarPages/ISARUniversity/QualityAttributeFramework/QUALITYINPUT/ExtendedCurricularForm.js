@@ -16,13 +16,13 @@ import AddIcon from "@mui/icons-material/Add";
 import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LevelTableField from "../../../../components/InputFields/LevelTableField";
-import { getExtendedCurricularEngagements } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import LevelTableField from "@/components/InputFields/LevelTableField";
+import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIServices";
 
-function ExtendedCurricularForm() {
+function ExtendedCurricularForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -132,6 +132,7 @@ function ExtendedCurricularForm() {
               })
             )
       );
+      setCountValue(7);
     } catch (error) {
       console.log(error);
     }

@@ -16,12 +16,12 @@ import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getResearchInnovationOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getResearchInnovationOutcomes } from "../../ISARUniversityAPIServices";
 
-function ResearchInnovationOutcomesForm() {
+function ResearchInnovationOutcomesForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -134,7 +134,10 @@ function ResearchInnovationOutcomesForm() {
           { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
         ]
       );
-    } catch (error) {}
+      setCountValue(7);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   useEffect(() => {

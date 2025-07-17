@@ -18,11 +18,11 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
-import { getFacultyResources } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import { getFacultyResources } from "../../ISARUniversityAPIServices";
 
-export default function FacultyForm() {
+export default function FacultyForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -49,6 +49,7 @@ export default function FacultyForm() {
   const fetchFacultyResources = async () => {
     try {
       const data = await getFacultyResources(InstId);
+      setCountValue(3);
       if (data) {
         // Faculty-Student Ratio
         setFieldValue("form2faculty1", data?.facultyStudentRatio || "");

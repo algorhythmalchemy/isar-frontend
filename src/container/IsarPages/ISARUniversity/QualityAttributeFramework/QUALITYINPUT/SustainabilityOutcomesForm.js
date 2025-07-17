@@ -17,12 +17,12 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getSustainabilityOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getSustainabilityOutcomes } from "../../ISARUniversityAPIServices";
 
-function SustainabilityOutcomesForm() {
+function SustainabilityOutcomesForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -117,17 +117,7 @@ function SustainabilityOutcomesForm() {
         }))
       );
 
-      const form10Payload = {
-        greenAudits: {
-          id: "10.4",
-          selectedMonitoringIds: stepValues?.form10Field13?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: stepValues?.form10Field13?.map(
-            (item) => item?.documents
-          ),
-        },
-      };
+      setCountValue(7);
     } catch (err) {
       console.error(err);
     }

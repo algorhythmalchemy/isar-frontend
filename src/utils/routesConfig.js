@@ -7,7 +7,7 @@ const routesConfig = {
     guestOnly: false,
   },
 
-  [routes.ISARQAF]: {
+  [routes.ISAR]: {
     protected: false,
     guestOnly: false,
   },

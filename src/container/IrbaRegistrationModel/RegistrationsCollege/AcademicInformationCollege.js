@@ -58,6 +58,7 @@ export default function AcademicInformationCollege({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
@@ -212,6 +213,20 @@ export default function AcademicInformationCollege({
     },
   });
 
+  const getStatusLabel = (status) => {
+    if (!status) return "";
+    switch (status.toLowerCase()) {
+      case "yes":
+        return "Yes";
+      case "no":
+        return "No";
+      case "notapplicable":
+        return "Not Applicable";
+      default:
+        return "";
+    }
+  };
+
   const UpdateMeassageResponse = async () => {
     const payload = {
       sraCompliance: {
@@ -347,20 +362,6 @@ export default function AcademicInformationCollege({
       });
     }
   };
-
-  const getStatusLabel = (status) => {
-    if (!status) return "";
-    switch (status.toLowerCase()) {
-      case "yes":
-        return "Yes";
-      case "no":
-        return "No";
-      case "notapplicable":
-        return "Not Applicable";
-      default:
-        return "";
-    }
-  };
   const saveAcademicInformationData = async () => {
     try {
       if (userRegId === undefined) {
@@ -465,6 +466,10 @@ export default function AcademicInformationCollege({
         userRegId,
         academicInformationForCollege
       );
+
+      UpdateMeassageResponse();
+
+      onUpdate();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
@@ -2569,7 +2574,6 @@ export default function AcademicInformationCollege({
               onClick={() => {
                 // console.log(basicEligibility);
                 saveAcademicInformationData();
-                UpdateMeassageResponse();
               }}
             >
               Update

@@ -12,21 +12,22 @@ import {
   TextField,
   IconButton,
 } from "@mui/material";
+
+import AddIcon from "@mui/icons-material/Add";
+import { useDispatch } from "react-redux";
+import CloseIcon from "@mui/icons-material/Close";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useAuth } from "@/context/AuthContext";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import YesNoField from "@/components/InputFields/YesNoField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import AddIcon from "@mui/icons-material/Add";
-import { useDispatch } from "react-redux";
-import CloseIcon from "@mui/icons-material/Close";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { getCurriculum } from "../../ISARUniversity/ISARUniversityAPIServices";
-import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getCurriculum } from "../../ISARUniversityAPIServices";
 
-export default function CurriculumForm() {
+export default function CurriculumForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -58,6 +59,7 @@ export default function CurriculumForm() {
   const fetchCurriculum = async () => {
     try {
       const data = await getCurriculum(InstId);
+      setCountValue(8);
 
       if (data) {
         // 1.1 Outcome-based curriculum

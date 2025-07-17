@@ -214,6 +214,203 @@ export default function GeneralInformation({
     },
   });
 
+  const {
+    values,
+    touched,
+    errors,
+    handleChange,
+    handleBlur,
+    setFieldValue,
+    setFieldTouched,
+  } = formik;
+  const requireSpan = () => {
+    return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
+  };
+  let total = requiredFields.length;
+  let answered = requiredFields.reduce(
+    (count, field) =>
+      count +
+      (values[field] !== 0 && values[field] !== null && values[field] !== ""
+        ? 1
+        : 0),
+    0
+  );
+
+  const handleChangeState = (e) => {
+    const { name, value } = e.target;
+    if (value) {
+      setFieldValue("state", value);
+      getDistrictOptions(value);
+    }
+  };
+
+  const handleAdd = () => {
+    const updated = [
+      ...formik.values?.previouslyAccreditedYes,
+      {
+        cycle: "",
+        grade: "",
+        cgpa: "",
+        declarationDate: null,
+      },
+    ];
+    setFieldValue("previouslyAccreditedYes", updated);
+  };
+
+  const handleRemove = (index) => {
+    const updated = [...formik.values?.previouslyAccreditedYes];
+    updated.splice(index, 1);
+    setFieldValue("previouslyAccreditedYes", updated);
+  };
+
+  useEffect(() => {
+    if (
+      values?.previouslyAccredited === "yes" &&
+      values?.previouslyAccreditedYes.length === 0
+    ) {
+      setFieldValue("previouslyAccreditedYes", [
+        {
+          cycle: "",
+          grade: "",
+          cgpa: "",
+          declarationDate: null,
+        },
+      ]);
+    }
+
+    if (formik.values?.previouslyAccredited === "no") {
+      setFieldValue("previouslyAccreditedYes", []);
+    }
+  }, [formik.values?.previouslyAccredited]);
+
+  // 2️⃣ Separated async function
+  const fetchUniversityDropdowns = async () => {
+    return Promise.all([
+      getEstablishUniFetchAll(),
+      getSpecialStatus(),
+      getUniversityManagementTypes(),
+      getUniversityGenderType(),
+      getDisciplineUniversity(),
+    ]);
+  };
+
+  // 3️⃣ Call it inside useEffect using then-catch-finally
+  useEffect(() => {
+    setDropdownLoading(true);
+
+    fetchUniversityDropdowns()
+      .then(
+        ([
+          universityActRes,
+          specialStatusRes,
+          managementTypesRes,
+          genderTypeRes,
+          programTypesRes,
+        ]) => {
+          if (universityActRes && universityActRes?.data?.length > 0) {
+            const newEsta = universityActRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.establishName,
+                value: ele?.establishId,
+              };
+            });
+
+            setUniversityActOptions(newEsta);
+          }
+          if (specialStatusRes && specialStatusRes?.data?.length > 0) {
+            const newSpeSta = specialStatusRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.statusName,
+                value: ele?.specialStatusId,
+              };
+            });
+
+            setSpecialStatus(newSpeSta);
+          }
+          if (managementTypesRes && managementTypesRes?.data?.length > 0) {
+            const newManTres = managementTypesRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.managementName,
+                value: ele?.managementId,
+              };
+            });
+            setUniversityManagementoptions(newManTres);
+          }
+          if (genderTypeRes && genderTypeRes?.data?.length > 0) {
+            const newGenTyres = genderTypeRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.genderName,
+                value: ele?.universityByGenderId,
+              };
+            });
+            setGenderTypeforUniversity(newGenTyres);
+          }
+          if (programTypesRes && programTypesRes?.data?.length > 0) {
+            const newDeciTyres = programTypesRes?.data?.map((ele, idx) => {
+              return {
+                label: ele?.disciplineName,
+                value: ele?.disciplineId,
+              };
+            });
+            setProgramTypesforUniversity(newDeciTyres);
+          }
+        }
+      )
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err.response.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        setDropdownLoading(false);
+      });
+  }, []);
+
+  // Automatically calculate total
+  useEffect(() => {
+    const male = Number(values?.maleStudents) || 0;
+    const female = Number(values?.femaleStudents) || 0;
+    const trans = Number(values?.transgenderStudents) || 0;
+    setFieldValue("totalStudents", male + female + trans);
+  }, [
+    values?.maleStudents,
+    values?.femaleStudents,
+    values?.transgenderStudents,
+  ]);
+
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setIsNatureByManagement(
+        requireToUpadte?.classification?.natureByManagement
+      );
+      setNatureByManagementType(requireToUpadte?.classification?.type);
+      setIsAisheCertificateDocument(
+        requireToUpadte?.institutionDetails?.aisheCertificateDocument
+      );
+      setIsAccreditationRecords(
+        requireToUpadte?.previousAccreditation?.accreditationRecords
+      );
+      setIsInstitutionDetails(requireToUpadte?.institutionDetails);
+      setIsCommunicationDetails(requireToUpadte?.communicationDetails);
+      setIsStudentEnrollment(requireToUpadte?.studentEnrollment);
+      setIsPreviousAccreditation(
+        requireToUpadte?.previousAccreditation?.accreditationRecords
+      );
+      setIsClassification(requireToUpadte?.classification);
+      setIsQualityAssuranceDetails(requireToUpadte?.qualityAssuranceDetails);
+      setIsMinorityStatus(requireToUpadte?.minorityStatus);
+    }
+  }, [requireToUpadte]);
+
   const UpdateMeassageResponse = async () => {
     const payload = {
       institutionDetails: {
@@ -485,34 +682,15 @@ export default function GeneralInformation({
         accreditationRecords: formik?.values?.previouslyAccreditedYes?.map(
           (item, index) => ({
             cycle: {
-              clarificationMessage:
-                isPreviousAccreditation[index].cycle?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.cycle?.isClarificationRequired,
-
               clarificationResponse: item?.cycleClarificationResponse,
             },
             grade: {
-              clarificationMessage:
-                isPreviousAccreditation[index]?.grade?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.grade?.isClarificationRequired,
               clarificationResponse: item?.gradeClarificationResponse,
             },
             cgpa: {
-              clarificationMessage:
-                isPreviousAccreditation[index]?.cgpa?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.cgpa?.isClarificationRequired,
               clarificationResponse: item?.cgpaClarificationResponse,
             },
             declarationDate: {
-              clarificationMessage:
-                isPreviousAccreditation[index]?.declarationDate
-                  ?.clarificationMessage,
-              isClarificationRequired:
-                isPreviousAccreditation[index]?.declarationDate
-                  ?.isClarificationRequired,
               clarificationResponse: item?.declarationDateClarificationResponse,
             },
           })
@@ -552,203 +730,6 @@ export default function GeneralInformation({
       });
     }
   };
-
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
-  const requireSpan = () => {
-    return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
-  };
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count +
-      (values[field] !== 0 && values[field] !== null && values[field] !== ""
-        ? 1
-        : 0),
-    0
-  );
-
-  const handleChangeState = (e) => {
-    const { name, value } = e.target;
-    if (value) {
-      setFieldValue("state", value);
-      getDistrictOptions(value);
-    }
-  };
-
-  const handleAdd = () => {
-    const updated = [
-      ...formik.values?.previouslyAccreditedYes,
-      {
-        cycle: "",
-        grade: "",
-        cgpa: "",
-        declarationDate: null,
-      },
-    ];
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
-  const handleRemove = (index) => {
-    const updated = [...formik.values?.previouslyAccreditedYes];
-    updated.splice(index, 1);
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
-  useEffect(() => {
-    if (
-      values?.previouslyAccredited === "yes" &&
-      values?.previouslyAccreditedYes.length === 0
-    ) {
-      setFieldValue("previouslyAccreditedYes", [
-        {
-          cycle: "",
-          grade: "",
-          cgpa: "",
-          declarationDate: null,
-        },
-      ]);
-    }
-
-    if (formik.values?.previouslyAccredited === "no") {
-      setFieldValue("previouslyAccreditedYes", []);
-    }
-  }, [formik.values?.previouslyAccredited]);
-
-  // 2️⃣ Separated async function
-  const fetchUniversityDropdowns = async () => {
-    return Promise.all([
-      getEstablishUniFetchAll(),
-      getSpecialStatus(),
-      getUniversityManagementTypes(),
-      getUniversityGenderType(),
-      getDisciplineUniversity(),
-    ]);
-  };
-
-  // 3️⃣ Call it inside useEffect using then-catch-finally
-  useEffect(() => {
-    setDropdownLoading(true);
-
-    fetchUniversityDropdowns()
-      .then(
-        ([
-          universityActRes,
-          specialStatusRes,
-          managementTypesRes,
-          genderTypeRes,
-          programTypesRes,
-        ]) => {
-          if (universityActRes && universityActRes?.data?.length > 0) {
-            const newEsta = universityActRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.establishName,
-                value: ele?.establishId,
-              };
-            });
-
-            setUniversityActOptions(newEsta);
-          }
-          if (specialStatusRes && specialStatusRes?.data?.length > 0) {
-            const newSpeSta = specialStatusRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.statusName,
-                value: ele?.specialStatusId,
-              };
-            });
-
-            setSpecialStatus(newSpeSta);
-          }
-          if (managementTypesRes && managementTypesRes?.data?.length > 0) {
-            const newManTres = managementTypesRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.managementName,
-                value: ele?.managementId,
-              };
-            });
-            setUniversityManagementoptions(newManTres);
-          }
-          if (genderTypeRes && genderTypeRes?.data?.length > 0) {
-            const newGenTyres = genderTypeRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.genderName,
-                value: ele?.universityByGenderId,
-              };
-            });
-            setGenderTypeforUniversity(newGenTyres);
-          }
-          if (programTypesRes && programTypesRes?.data?.length > 0) {
-            const newDeciTyres = programTypesRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.disciplineName,
-                value: ele?.disciplineId,
-              };
-            });
-            setProgramTypesforUniversity(newDeciTyres);
-          }
-        }
-      )
-      .catch((err) => {
-        notify({
-          message: ` ${
-            err.response.data?.message ||
-            err?.message ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
-      })
-      .finally(() => {
-        setDropdownLoading(false);
-      });
-  }, []);
-
-  // Automatically calculate total
-  useEffect(() => {
-    const male = Number(values?.maleStudents) || 0;
-    const female = Number(values?.femaleStudents) || 0;
-    const trans = Number(values?.transgenderStudents) || 0;
-    setFieldValue("totalStudents", male + female + trans);
-  }, [
-    values?.maleStudents,
-    values?.femaleStudents,
-    values?.transgenderStudents,
-  ]);
-
-  useEffect(() => {
-    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
-      setIsNatureByManagement(
-        requireToUpadte?.classification?.natureByManagement
-      );
-      setNatureByManagementType(requireToUpadte?.classification?.type);
-      setIsAisheCertificateDocument(
-        requireToUpadte?.institutionDetails?.aisheCertificateDocument
-      );
-      setIsAccreditationRecords(
-        requireToUpadte?.previousAccreditation?.accreditationRecords
-      );
-      setIsInstitutionDetails(requireToUpadte?.institutionDetails);
-      setIsCommunicationDetails(requireToUpadte?.communicationDetails);
-      setIsStudentEnrollment(requireToUpadte?.studentEnrollment);
-      setIsPreviousAccreditation(
-        requireToUpadte?.previousAccreditation?.accreditationRecords
-      );
-      setIsClassification(requireToUpadte?.classification);
-      setIsQualityAssuranceDetails(requireToUpadte?.qualityAssuranceDetails);
-      setIsMinorityStatus(requireToUpadte?.minorityStatus);
-    }
-  }, [requireToUpadte]);
 
   const saveBasicEligibilityData = async () => {
     try {
@@ -828,6 +809,9 @@ export default function GeneralInformation({
         userRegId,
         generalInformationForCollege
       );
+
+      UpdateMeassageResponse();
+      onUpdate();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
@@ -3307,8 +3291,6 @@ export default function GeneralInformation({
                 color="warning"
                 onClick={() => {
                   saveBasicEligibilityData();
-                  UpdateMeassageResponse();
-                  onUpdate();
                 }}
               >
                 Update

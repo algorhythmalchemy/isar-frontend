@@ -69,8 +69,10 @@ const FacultyResourcesATC = () => {
   };
 
   useEffect(() => {
-    fetchFacultyResources();
-  }, []);
+    if (InstId) {
+      fetchCurriculum();
+    }
+  }, [InstId]);
 
   const fetchFacultyResources = () => {
     getFacultyResources(InstId)

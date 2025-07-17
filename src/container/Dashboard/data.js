@@ -57,15 +57,18 @@ export const sidebarItems = [
     children: [
       {
         text: "ISAR Daashboard",
-        path: routes?.ISARISARDASHBOARD,
+        path: routes?.isarUniversityDashboard,
       },
-      { text: "Profile of University", path: routes?.ISARPROFILEUNIVERSITY },
-      { text: "Executive Summary", path: routes?.ISAREXTENDEDSUMMARY },
-      { text: "Extended Profile", path: routes?.ISAREXTENDEDPROFILE },
-      { text: "Quality Attribute Framework (QAF)", path: routes?.ISARQAF },
+      {
+        text: "Profile of University",
+        path: routes?.isarUniversityProfileOfUniversity,
+      },
+      { text: "Executive Summary", path: routes?.ISAR },
+      { text: "Extended Profile", path: "" },
+      { text: "Quality Attribute Framework (QAF)", path: "" },
       {
         text: "Student details for satisfaction survey",
-        path: routes?.ISARSTUDENTDETAILS,
+        path: "",
       },
     ],
   },

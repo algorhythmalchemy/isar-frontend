@@ -157,29 +157,6 @@ export default function DeclarationPaymentCollege({
     }
   };
 
-  const saveDeclationPaymentData = async (payload) => {
-    try {
-      if (userRegId == undefined) {
-        throw new Error("Institute ID is required");
-      }
-      const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
-      notify({ message: saveDataStep4?.message, variant: "success" });
-    } catch (err) {
-      notify({
-        message: `${
-          err?.response?.data?.message ||
-          err?.message ||
-          "An unexpected server error occurred."
-        }`,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
-    }
-  };
-
   const UpdateMeassageResponse = async () => {
     const payload = {
       affidavitDocument: {
@@ -213,6 +190,31 @@ export default function DeclarationPaymentCollege({
           horizontal: "right",
         },
       });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
+  const saveDeclationPaymentData = async (payload) => {
+    try {
+      if (userRegId == undefined) {
+        throw new Error("Institute ID is required");
+      }
+      const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
+      notify({ message: saveDataStep4?.message, variant: "success" });
+      UpdateMeassageResponse();
+      onUpdate();
     } catch (err) {
       notify({
         message: `${
@@ -385,8 +387,6 @@ export default function DeclarationPaymentCollege({
                     gstNumber: formik.values.gstNumber || "",
                   };
                   saveDeclationPaymentData(declarationAndPayment);
-                  UpdateMeassageResponse();
-                  onUpdate();
                 }}
               >
                 Update

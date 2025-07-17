@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -21,6 +21,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
 
 const SustainabilityOutcomesATC = () => {
   const { t } = useTranslation();
@@ -59,6 +60,75 @@ const SustainabilityOutcomesATC = () => {
       setFieldValue(fieldName, updated);
     }
   };
+
+  const fetchData = async () => {
+    try {
+      const res = await getSustainabilityOutcomes(InstId);
+
+      // setFieldValue("form10Field1",res?.)
+
+      setFieldValue("form10Field3", [
+        res?.communityActivities?.nssNccActivities?.activitiesConducted,
+      ]);
+      setFieldValue("form10Field5", [
+        res?.communityActivities?.nssNccActivities?.studentsParticipated,
+      ]);
+
+      setFieldValue("form10Field7", [
+        res?.communityActivities?.collaborationActivities
+          ?.totalCommunityActivities,
+      ]);
+      setFieldValue("form10Field9", [
+        res?.communityActivities?.collaborationActivities
+          ?.collaborationActivitiesConducted,
+      ]);
+
+      setFieldValue(
+        "form10Field10Doc",
+        res?.communityActivities?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form10Field11",
+
+        res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form10Field12",
+        res?.netZeroProgression?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form10OtherMeasureDetails",
+        res?.netZeroProgression?.otherMeasureDetails
+      );
+
+      setFieldValue(
+        "form10Field13",
+        res?.greenAudits?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

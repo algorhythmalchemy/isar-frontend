@@ -15,11 +15,11 @@ import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getStudentOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getStudentOutcomes } from "../../ISARUniversityAPIServices";
 
-function StudentOutcomesForm() {
+function StudentOutcomesForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -152,6 +152,7 @@ function StudentOutcomesForm() {
           },
         ]
       );
+      setCountValue(10);
     } catch (err) {
       console.error(err);
     }

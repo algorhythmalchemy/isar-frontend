@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -18,6 +18,8 @@ import { useAuth } from "@/context/AuthContext";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { getFinancialResourcesManagement } from "../ISARAutonomousAPIServices";
 
 const FinancialResourcesATC = () => {
   const { t } = useTranslation();
@@ -60,6 +62,102 @@ const FinancialResourcesATC = () => {
       updated.splice(idx, 1); // remove item at index
       setFieldValue(fieldName, updated);
     }
+  };
+
+  useEffect(() => {
+    if (InstId) {
+      fetchFinancialResources();
+    }
+  }, [InstId]);
+
+  const fetchFinancialResources = () => {
+    getFinancialResourcesManagement(InstId)
+      .then((res) => {
+        if (res) {
+          // 4.1 Ratio of Capital Income Vs Capital Expenditure
+          // 4.1.1 Capital Income
+          setFieldValue("form1Financial12", [
+            res?.capitalData?.capitalIncome?.data,
+          ]);
+          setFieldValue(
+            "form1Financial12Doc",
+            res?.capitalData?.capitalIncome?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 4.1.2 Capital Expenditure
+          setFieldValue("form1Financial14", [
+            res?.capitalData?.capitalExpenditure?.data,
+          ]);
+          setFieldValue(
+            "form1Financial14Doc",
+            res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.2",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
+          // 4.2.1 Revenue Income
+          setFieldValue("form1Financial22", [
+            res?.revenueData?.revenueIncome?.data,
+          ]);
+          setFieldValue(
+            "form1Financial21Doc",
+            res?.revenueData?.revenueIncome?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 4.2.2 Revenue Expenditure
+          setFieldValue("form1Financial24", [
+            res?.revenueData?.revenueExpenditure?.data,
+          ]);
+          setFieldValue(
+            "form1Financial22Doc",
+            res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.2.2",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 4.3 Financial Sustainability Controls
+          setFieldValue(
+            "form1Financial3",
+            res?.financialSustainabilityControls?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            ) || []
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (

@@ -23,9 +23,9 @@ import YearField from "@/components/InputFields/YearField";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
-import { getInfrastructure } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import { getInfrastructure } from "../ISARAffiliateCollegeAPIServices";
 
 const tabel1 = [
   { id: 1, label: "Classrooms" },
@@ -40,15 +40,112 @@ const tabel1 = [
 ];
 
 const tabel2 = [
-  { id: 1, label: "Language Lab" },
-  { id: 2, label: "Gymnasium" },
-  { id: 3, label: "Seminar halls" },
-  { id: 4, label: "Faculty common room" },
-  { id: 5, label: "Ladies 	common room" },
+  { id: 10, label: "Language Lab" },
+  { id: 11, label: "Gymnasium" },
+  { id: 12, label: "Seminar halls" },
+  { id: 13, label: "Faculty common room" },
+  { id: 14, label: "Ladies 	common room" },
 ];
 
 const InfrastructureAC = () => {
   const { values, setFieldValue, touched, errors } = useFormikContext();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  const fethDetailsOfData = async () => {
+    try {
+      const res = await getInfrastructure(InstId);
+
+      const essentials = res?.physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "ESSENTIAL")
+        .map((item, idx) => {
+          // now `idx` is the index *within* the filtered list
+          return {
+            number: item.details?.text,
+            details: item.details?.facilitiesDescription,
+            supportingDocuments: item.supportingDocuments[0],
+          };
+        });
+
+      const auxiliaries = res?.physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "AUXILIARY")
+        .map((item, idx) => {
+          // you can consolidate the multiple `index === ...` checks here too
+          return {
+            number: item.details?.text,
+            details: item.details?.facilitiesDescription,
+            supportingDocuments: item.supportingDocuments[0],
+          };
+        });
+
+      setFieldValue("form3Infrastructure1", essentials);
+      setFieldValue("form3InfrastructureAuxilliary2", auxiliaries);
+
+      setFieldValue(
+        "form3Infrastructure7",
+        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form3Infrastructure3Auto",
+        res?.learningResources?.percentageOfExpenditure
+      );
+
+      setFieldValue("form3Infrastructure5", [
+        res?.learningResources?.expenditureOnBooks,
+        res?.learningResources?.totalExpenditureExcludingSalary,
+      ]);
+
+      setFieldValue(
+        "form3Infrastructure6Doc",
+        res?.learningResources?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "3.2",
+            previewUrl: "",
+          },
+        ]
+      );
+
+      setFieldValue(
+        "form3Infrastructure9Auto",
+        res?.itInfrastructure?.studentComputerRatio
+      );
+
+      setFieldValue(
+        "form3Infrastructure8",
+        res?.itInfrastructure?.totalBandwidthMbps
+      );
+      setFieldValue(
+        "form3Infrastructure10",
+        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+      );
+      setFieldValue(
+        "form3Infrastructure11Doc",
+        res?.itInfrastructure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "3.4",
+            previewUrl: "",
+          },
+        ]
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fethDetailsOfData();
+    }
+  }, [InstId]);
+
   const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
     "form3InfrastructureType"
   );
@@ -215,7 +312,7 @@ const InfrastructureAC = () => {
               value={form3Infrastructure3Auto.value}
             />
 
-            <Typography sx={{ mt: 2 }}>
+            {/* <Typography sx={{ mt: 2 }}>
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
             </Typography>
 
@@ -225,7 +322,7 @@ const InfrastructureAC = () => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl>
+            </FormControl> */}
 
             <Typography>
               3.2.2 Total revenue expenditure excluding salary year-wise

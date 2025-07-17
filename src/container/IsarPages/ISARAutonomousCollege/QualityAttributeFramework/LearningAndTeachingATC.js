@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -9,7 +9,6 @@ import Typography from "@mui/material/Typography";
 
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -17,9 +16,10 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
+import { getLearningTeaching } from "../ISARAutonomousAPIServices";
+
 const LearningAndTeachingATC = () => {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -73,6 +73,137 @@ const LearningAndTeachingATC = () => {
   );
   const [form5Learning7Doc, errorform5Learning7Doc] =
     useField("form5Learning7Doc");
+
+  useEffect(() => {
+    if (InstId) {
+      fetchLearningAndTeaching();
+    }
+  }, [InstId]);
+
+  const fetchLearningAndTeaching = () => {
+    getLearningTeaching(InstId)
+      .then((res) => {
+        if (res) {
+          // 5.1 Pedagogical Approaches
+          setFieldValue(
+            "form5Strategy",
+            res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5OtherStrategyDetails",
+            res?.pedagogicalApproaches?.otherStrategyDetails
+          );
+
+          // 5.2 Learning Management System
+          setFieldValue(
+            "form5effectiveUses",
+            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          // 5.3 Industry -Academia Linkage
+          setFieldValue(
+            "form5IndustryAcademiaLinkage",
+            res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          // 5.4 Assessment Components
+          setFieldValue(
+            "form5AssessmentComponents",
+            res?.assessmentComponents?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5AssessmentOtherDetails",
+            res?.assessmentComponents?.otherComponentDetails
+          );
+
+          // 5.5 Catering to Learning Diversity
+          setFieldValue(
+            "form5LearningDiversitySupport",
+            res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          // 5.6 Academic Grievances Redressal
+          setFieldValue(
+            "form5AcademicGrievanceRedressal",
+            res?.academicGrievanceRedressal?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          // 5.7 Adherence to Academic Calendar
+          // 5.7.1.1
+          setFieldValue("form5TeachingDays", [
+            res?.academicCalendarAdherence?.teachingDays != null
+              ? res.academicCalendarAdherence.teachingDays
+              : { year1: "", year2: "", year3: "" },
+          ]);
+
+          // 5.7.2.1
+          setFieldValue("form5ExamToResultDays", [
+            res?.academicCalendarAdherence?.examToResultDays != null
+              ? res.academicCalendarAdherence.examToResultDays
+              : { year1: "", year2: "", year3: "" },
+          ]);
+
+          // 5.7.3.1
+          setFieldValue("form5ResultToDegreeDays", [
+            res?.academicCalendarAdherence?.resultToDegreeDays != null
+              ? res.academicCalendarAdherence.resultToDegreeDays
+              : { year1: "", year2: "", year3: "" },
+          ]);
+
+          //  5.7.1
+          setFieldValue(
+            "form2Learning7",
+            res?.academicCalendarAdherence?.averageTeachingDays
+          );
+          setFieldValue(
+            "form2Learning72",
+            res?.academicCalendarAdherence?.examToResultAvg
+          );
+          setFieldValue(
+            "form2Learning74",
+            res?.academicCalendarAdherence?.resultToDegreeAvg
+          );
+
+          setFieldValue(
+            "form5Learning7Doc",
+            res?.academicCalendarAdherence?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "5.7",
+                previewUrl: "",
+              },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
+  };
 
   return (
     <Grid container direction="column" spacing={3}>

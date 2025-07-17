@@ -27,24 +27,8 @@ import {
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
 // Your facilities metadata
-const item = [
-  { id: 1, label: "Teaching Laboratories" },
-  { id: 2, label: "Research labs" },
-  { id: 3, label: "Smart classrooms" },
-  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
-  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
-  { id: 6, label: "Sports facilities" },
-  { id: 7, label: "Playgrounds" },
-  { id: 8, label: "Separate, clean washrooms for girls & boys" },
-  { id: 9, label: "Potable drinking water facilities", type: "radio" },
-  { id: 10, label: "Ladies Common Room" },
-];
 
-export default function FacilitiesTable({
-  name,
-  QuestionId,
-  FACILITIES = item,
-}) {
+export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
   const { values, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef([]);
   const [fileObjs, setFileObjs] = useState({});
@@ -62,7 +46,7 @@ export default function FacilitiesTable({
       fileId: null,
       document: null,
       previewUrl: null,
-      optionId: idx + 1,
+      optionId: fac?.id,
     };
     return {
       number: row.number || "",
@@ -214,7 +198,7 @@ export default function FacilitiesTable({
             const doc = facilitiesArr[idx].supportingDocuments;
             return (
               <TableRow key={fac.id}>
-                <TableCell>{fac.id}</TableCell>
+                <TableCell>{idx + 1}</TableCell>
                 <TableCell>{fac.label}</TableCell>
                 <TableCell>
                   {fac.type === "radio" ? (

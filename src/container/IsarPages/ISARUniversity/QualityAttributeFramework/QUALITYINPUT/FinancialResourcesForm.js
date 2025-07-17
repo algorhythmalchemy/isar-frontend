@@ -21,11 +21,11 @@ import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import { useDispatch } from "react-redux";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getFinancialResourcesManagement } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
+import { getFinancialResourcesManagement } from "../../ISARUniversityAPIServices";
 
-export default function FinancialResourcesForm() {
+export default function FinancialResourcesForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -143,6 +143,7 @@ export default function FinancialResourcesForm() {
           })
         ) || []
       );
+      setCountValue(3);
     } catch (error) {
       console.log(error);
     }

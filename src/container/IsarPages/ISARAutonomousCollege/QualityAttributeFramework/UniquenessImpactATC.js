@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -10,15 +10,15 @@ import Typography from "@mui/material/Typography";
 
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
+import { getUniquenessImpact } from "../ISARAutonomousAPIServices";
+
 const UniquenessImpactATC = () => {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -95,6 +95,99 @@ const UniquenessImpactATC = () => {
 
   const handleTextFieldChange = (e, formName) => {
     setFieldValue(formName?.name, e.target.value);
+  };
+
+  useEffect(() => {
+    if (InstId) {
+      fetchUniquenessImpact();
+    }
+  }, [InstId]);
+
+  const fetchUniquenessImpact = () => {
+    getUniquenessImpact(InstId)
+      .then((res) => {
+        if (res) {
+          setFieldValue("form11AttributeType", res?.reportAttributeType);
+
+          if (res?.reportAttributeType === "institutional") {
+            const A = res.entryA || {};
+            const B = res.entryB || {};
+            const C = res.entryC || {};
+            // Part A
+            setFieldValue("form11IUPartA1", A?.title || "");
+            setFieldValue("form11IUPartA2", A?.briefNote || "");
+            setFieldValue("form11IUPartA3", A?.contextOrLimitations || "");
+            setFieldValue("form11IUPartA4", A?.conceptualization || "");
+            setFieldValue("form11IUPartA5", A?.implementationPeriod || "");
+            setFieldValue("form11IUPartASD", A?.supportingDocuments || []);
+            // Part B
+            setFieldValue("form11IUPartB1", B?.stakeholderOrSituatedness || "");
+            setFieldValue(
+              "form11IUPartB2",
+              B?.areasToImproveOrStakeholders || ""
+            );
+            setFieldValue("form11IUPartB3", B?.stepsTaken || "");
+            setFieldValue("form11IUPartB4", B?.resources || "");
+            setFieldValue("form11IUPartB5", B?.communication || "");
+            setFieldValue("form11IUPartB6", B?.collaboration || "");
+            setFieldValue("form11IUPartB7", B?.challenges || "");
+            setFieldValue("form11IUPartBSD", B?.supportingDocuments || []);
+            // Part C
+            setFieldValue(
+              "form11IUPartC1",
+              C?.successStoriesOrImprovements || ""
+            );
+            setFieldValue("form11IUPartC2", C?.plan || "");
+            setFieldValue("form11IUPartC3", C?.impactOrInterventions || "");
+            setFieldValue("form11IUPartC4", C?.commentOrConcerns || "");
+            setFieldValue("form11IUPartC5", C?.details || "");
+            setFieldValue("form11IUPartCSD", C?.supportingDocuments || []);
+
+            setCurrentPageInstitutional(1);
+          }
+
+          if (res?.reportAttributeType === "situatedness") {
+            const A = res.entryA || {};
+            const B = res.entryB || {};
+            const C = res.entryC || {};
+            // Part A
+            setFieldValue("form11SPartA1", A?.title || "");
+            setFieldValue("form11SPartA2", A?.briefNote || "");
+            setFieldValue("form11SPartA3", A?.contextOrLimitations || "");
+            setFieldValue("form11SPartA4", A?.conceptualization || "");
+            setFieldValue("form11SPartA5", A?.implementationPeriod || "");
+            setFieldValue("form11SPartASD", A?.supportingDocuments || []);
+            // Part B
+            setFieldValue(
+              "form11SPartB1",
+              B?.areasToImproveOrStakeholders || ""
+            );
+            setFieldValue("form11SPartB2", B?.stakeholderOrSituatedness || "");
+            setFieldValue("form11SPartB3", B?.stepsTaken || "");
+            setFieldValue("form11SPartB4", B?.collaboration || "");
+            setFieldValue("form11SPartB5", B?.resources || "");
+            setFieldValue("form11SPartB6", B?.communication || "");
+            setFieldValue("form11SPartBSD", B?.supportingDocuments || []);
+            // Part C
+            setFieldValue(
+              "form11SPartC1",
+              C?.successStoriesOrImprovements || ""
+            );
+            setFieldValue("form11SPartC2", C?.plan || "");
+            setFieldValue("form11SPartC3", C?.impactOrInterventions || "");
+            setFieldValue("form11SPartC4", C?.commentOrConcerns || "");
+            setFieldValue("form11SPartC5", C?.details || "");
+            setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
+
+            setCurrentPageSituatedness(1);
+          }
+        } else {
+          console.error("Error fetching uniqueness impact");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   };
 
   // ----------------- INSTITUTIONAL -----------------

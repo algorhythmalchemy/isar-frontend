@@ -311,7 +311,7 @@ const QAFAC = () => {
           facultyQualityExperienceDto: {
             id: "2.2.2.1",
             totalFacultyTeachingExperienceYears:
-              stepValues?.facultyAverageExperienceYears,
+              stepValues?.facultyTotalFacultyTeachingExperienceYears,
             supportingDocuments: stepValues?.facultyQualityExperienceDoc2,
           },
           facultyDevelopmentDto: {
@@ -350,7 +350,7 @@ const QAFAC = () => {
               ...(stepValues?.form3InfrastructureAuxilliary2 ?? []).map(
                 (item, index) => {
                   return {
-                    facilityId: index + 1,
+                    facilityId: index + 10,
                     facilityType: "AUXILIARY",
                     details: {
                       text: item?.number,
@@ -373,12 +373,12 @@ const QAFAC = () => {
           },
           divyangjanFriendlyFacilities: {
             id: "3.3",
-            selectedFacilityIds: stepValues?.form3Infrastructure7?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form3Infrastructure7?.map(
-              (item) => item?.documents
-            ),
+            selectedFacilityIds: stepValues?.form3Infrastructure7
+              ?.filter((item) => item.optionId != null)
+              .map((item) => item.optionId),
+            supportingDocuments: stepValues?.form3Infrastructure7
+              ?.filter((item) => item.optionId != null)
+              .map((item) => item.documents),
           },
           itInfrastructure: {
             id: "3.4",
@@ -391,13 +391,13 @@ const QAFAC = () => {
         submitInfrastructureForm3(form3PayLoad);
       } else if (CollegeAfCurrentStep == 3) {
         const form4PayLoad = {
-          capitalData: {
-            capitalIncome: {
+          revenueData: {
+            revenueIncome: {
               id: "4.1.1",
               data: stepValues?.form4Financial2[0],
               supportingDocuments: stepValues?.form4Financial32Doc,
             },
-            capitalExpenditure: {
+            revenueExpenditure: {
               id: "4.1.2",
               data: stepValues?.form4Financial5[0],
               supportingDocuments: stepValues?.form4Financial6Doc,

@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BASE_URL_ISAR,
+  // BASE_URL_ISAR,
   BASE_URL_MEDIA,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
 } from "@/lib/apiConstant";
@@ -10,7 +10,7 @@ import { axiosInstance } from "@/lib/axiosApiServices";
 
 import { getAuthToken } from "@/utils/authTokenManager";
 
-// const BASE_URL_ISAR = "http://10.244.3.138:8011/api/auth/isar";
+const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
 // const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar";
 // const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar";
 
@@ -253,7 +253,7 @@ export const PreviewFilePdf = async (mediaId) => {
 
 export const uploadExcelFile = async (payload) => {
   const token = getAuthToken();
-  const path = `/media/survey-upload`;
+  const path = `media/upload-excel`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,

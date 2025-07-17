@@ -56,6 +56,7 @@ export default function AcademicInformation({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   const [isJurisdictionType, setIsJurisdictionType] = useState({});
   const [isSraCompliance, setIsSraCompliance] = useState([]);
@@ -211,6 +212,63 @@ export default function AcademicInformation({
     },
   });
 
+  const {
+    values,
+    touched,
+    errors,
+    handleChange,
+    handleBlur,
+    setFieldValue,
+    setFieldTouched,
+  } = formik;
+  const requireSpan = () => {
+    return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
+  };
+
+  let total = requiredFields.length;
+  let answered = requiredFields.reduce(
+    (count, field) =>
+      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
+    0
+  );
+  const ugcSections = [
+    {
+      label: "Section 2(f) of the UGC Act",
+      name: "section2f",
+      showFileAndDate: true,
+      label: "section2f",
+      nameClarificationResponse: "section2fClarificationResponse",
+    },
+    {
+      label: "Section 12B of the UGC Act",
+      name: "section12B",
+      showFileAndDate: true,
+      label: "section12b",
+      nameClarificationResponse: "section12BClarificationResponse",
+    },
+    {
+      label: "Section 3 of the UGC Act",
+      name: "section3",
+      showFileAndDate: true,
+      label: "section3",
+      nameClarificationResponse: "section3ClarificationResponse",
+    },
+  ];
+
+  const getStatusLabel = (status) => {
+    if (!status) return "";
+    switch (status.toLowerCase()) {
+      case "yes":
+        return "Yes";
+      case "no":
+        return "No";
+      case "notapplicable":
+        return "Not Applicable";
+      default:
+        return "";
+    }
+  };
+
   const UpdateMeassageResponse = async () => {
     const payload = {
       sraCompliance: {
@@ -355,63 +413,6 @@ export default function AcademicInformation({
     }
   };
 
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
-  const requireSpan = () => {
-    return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
-  };
-
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
-  );
-  const ugcSections = [
-    {
-      label: "Section 2(f) of the UGC Act",
-      name: "section2f",
-      showFileAndDate: true,
-      label: "section2f",
-      nameClarificationResponse: "section2fClarificationResponse",
-    },
-    {
-      label: "Section 12B of the UGC Act",
-      name: "section12B",
-      showFileAndDate: true,
-      label: "section12b",
-      nameClarificationResponse: "section12BClarificationResponse",
-    },
-    {
-      label: "Section 3 of the UGC Act",
-      name: "section3",
-      showFileAndDate: true,
-      label: "section3",
-      nameClarificationResponse: "section3ClarificationResponse",
-    },
-  ];
-
-  const getStatusLabel = (status) => {
-    if (!status) return "";
-    switch (status.toLowerCase()) {
-      case "yes":
-        return "Yes";
-      case "no":
-        return "No";
-      case "notapplicable":
-        return "Not Applicable";
-      default:
-        return "";
-    }
-  };
-
   const saveAcademicInformationData = async () => {
     try {
       if (userRegId === undefined) {
@@ -532,6 +533,9 @@ export default function AcademicInformation({
         userRegId,
         academicInformationForUniversity
       );
+
+      UpdateMeassageResponse();
+      onUpdate?.();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
@@ -2829,7 +2833,6 @@ export default function AcademicInformation({
               color="warning"
               onClick={() => {
                 saveAcademicInformationData();
-                UpdateMeassageResponse();
               }}
             >
               Update
