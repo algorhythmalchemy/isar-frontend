@@ -79,8 +79,10 @@ const CurriculamATC = () => {
   };
 
   useEffect(() => {
-    fetchCurriculum();
-  }, []);
+    if (InstId) {
+      fetchCurriculum();
+    }
+  }, [InstId]);
 
   const fetchCurriculum = () => {
     getCurriculum(InstId)
