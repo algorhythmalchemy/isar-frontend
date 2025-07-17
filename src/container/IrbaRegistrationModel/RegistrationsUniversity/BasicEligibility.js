@@ -167,6 +167,9 @@ export default function BasicEligibilityCollege({
       }
       const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
 
+      onUpdate?.();
+      UpdateMeassageResponse();
+
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
@@ -750,9 +753,8 @@ export default function BasicEligibilityCollege({
                     },
                   };
                   // console.log(basicEligibility);
-                  UpdateMeassageResponse();
+
                   saveBasicEligibilityData(basicEligibility, userRegId);
-                  onUpdate?.();
                 }}
               >
                 Update

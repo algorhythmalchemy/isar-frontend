@@ -63,55 +63,6 @@ export default function DeclarationPayment({
     },
   });
 
-  const UpdateMeassageResponse = async () => {
-    const payload = {
-      affidavitDocument: {
-        clarificationMessage: fileUplodItems?.clarificationMessage,
-        isClarificationRequired: fileUplodItems?.isClarificationRequired,
-        clarificationResponse:
-          formik.values.affidavitUgcOthrClarificationResponse,
-      },
-      gstNumber: {
-        clarificationMessage: gstNumber?.clarificationMessage,
-        isClarificationRequired: gstNumber?.isClarificationRequired,
-        clarificationResponse: formik.values.gstNumberClarificationResponse,
-      },
-    };
-
-    try {
-      if (clarificationId === undefined) {
-        throw new Error("clarification ID is required");
-      }
-      const data = await submitStep4Status(
-        clarificationId,
-        payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
-      );
-
-      notify({
-        message: `Successfully Updated`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-    } catch (err) {
-      notify({
-        message: `${
-          err?.response?.data?.message ||
-          err?.message ||
-          "An unexpected server error occurred."
-        }`,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
-    }
-  };
-
   const {
     values,
     touched,
@@ -208,12 +159,63 @@ export default function DeclarationPayment({
     }
   };
 
+  const UpdateMeassageResponse = async () => {
+    const payload = {
+      affidavitDocument: {
+        clarificationMessage: fileUplodItems?.clarificationMessage,
+        isClarificationRequired: fileUplodItems?.isClarificationRequired,
+        clarificationResponse:
+          formik.values.affidavitUgcOthrClarificationResponse,
+      },
+      gstNumber: {
+        clarificationMessage: gstNumber?.clarificationMessage,
+        isClarificationRequired: gstNumber?.isClarificationRequired,
+        clarificationResponse: formik.values.gstNumberClarificationResponse,
+      },
+    };
+
+    try {
+      if (clarificationId === undefined) {
+        throw new Error("clarification ID is required");
+      }
+      const data = await submitStep4Status(
+        clarificationId,
+        payload,
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+      );
+
+      notify({
+        message: `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const saveDeclationPaymentData = async (payload) => {
     try {
       if (userRegId == undefined) {
         throw new Error("Institute ID is required");
       }
       const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
+      UpdateMeassageResponse();
+      onUpdate();
       notify({ message: saveDataStep4?.message, variant: "success" });
     } catch (err) {
       notify({
@@ -392,8 +394,6 @@ export default function DeclarationPayment({
                     gstNumber: formik.values.gstNumber || "",
                   };
                   saveDeclationPaymentData(declarationAndPayment);
-                  UpdateMeassageResponse();
-                  onUpdate();
                 }}
               >
                 Update

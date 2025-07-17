@@ -89,39 +89,6 @@ export default function BasicEligibilityCollege({
     onSubmit: (values) => {},
   });
 
-  const saveBasicEligibilityData = async (payload, userRegId) => {
-    try {
-      if (userRegId === undefined) {
-        throw new Error("Institute ID is required");
-      }
-      const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
-
-      notify({
-        message: saveDataStep1.message || `Successfully Updated`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-      UpdateMeassageResponse();
-      onUpdate();
-    } catch (err) {
-      notify({
-        message: `${
-          err?.response?.data?.message ||
-          err?.message ||
-          "An unexpected server error occurred."
-        }`,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
-    }
-  };
-
   const UpdateMeassageResponse = async () => {
     const payload = {
       establishmentInfo: {
@@ -176,6 +143,39 @@ export default function BasicEligibilityCollege({
           horizontal: "right",
         },
       });
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
+  const saveBasicEligibilityData = async (payload, userRegId) => {
+    try {
+      if (userRegId === undefined) {
+        throw new Error("Institute ID is required");
+      }
+      const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
+
+      notify({
+        message: saveDataStep1.message || `Successfully Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+      UpdateMeassageResponse();
+      onUpdate();
     } catch (err) {
       notify({
         message: `${

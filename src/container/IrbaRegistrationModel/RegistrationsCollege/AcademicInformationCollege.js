@@ -213,6 +213,20 @@ export default function AcademicInformationCollege({
     },
   });
 
+  const getStatusLabel = (status) => {
+    if (!status) return "";
+    switch (status.toLowerCase()) {
+      case "yes":
+        return "Yes";
+      case "no":
+        return "No";
+      case "notapplicable":
+        return "Not Applicable";
+      default:
+        return "";
+    }
+  };
+
   const UpdateMeassageResponse = async () => {
     const payload = {
       sraCompliance: {
@@ -346,20 +360,6 @@ export default function AcademicInformationCollege({
           horizontal: "center",
         },
       });
-    }
-  };
-
-  const getStatusLabel = (status) => {
-    if (!status) return "";
-    switch (status.toLowerCase()) {
-      case "yes":
-        return "Yes";
-      case "no":
-        return "No";
-      case "notapplicable":
-        return "Not Applicable";
-      default:
-        return "";
     }
   };
   const saveAcademicInformationData = async () => {
