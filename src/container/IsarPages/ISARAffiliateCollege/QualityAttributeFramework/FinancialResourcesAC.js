@@ -61,34 +61,50 @@ const FinancialResourcesAC = () => {
   const fetchData = async () => {
     try {
       const res = await getFinancialResourcesManagement(InstId);
-      setFieldValue("form4Financial2", [res?.capitalData?.capitalIncome?.data]);
+      setFieldValue("form4Financial2", [
+        res?.capitalData?.capitalIncome?.data || {
+          year1: "",
+          year2: "",
+          year3: "",
+        },
+      ]);
 
       setFieldValue(
         "form4Financial32Doc",
-        res?.capitalData?.capitalIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.1",
-            previewUrl: "",
-          },
-        ]
+        res?.capitalData?.capitalIncome?.supportingDocuments.length == 0 ||
+          res?.capitalData?.capitalIncome?.supportingDocuments == null
+          ? [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.1",
+                previewUrl: "",
+              },
+            ]
+          : res?.capitalData?.capitalIncome?.supportingDocuments
       );
 
       setFieldValue("form4Financial5", [
-        res?.capitalData?.capitalExpenditure?.data,
+        res?.capitalData?.capitalExpenditure?.data || {
+          year1: "",
+          year2: "",
+          year3: "",
+        },
       ]);
 
       setFieldValue(
         "form4Financial6Doc",
-        res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.2",
-            previewUrl: "",
-          },
-        ]
+        res?.capitalData?.capitalExpenditure?.supportingDocuments.length == 0 ||
+          res?.capitalData?.capitalExpenditure?.supportingDocuments == null
+          ? [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.2",
+                previewUrl: "",
+              },
+            ]
+          : res?.capitalData?.capitalExpenditure?.supportingDocuments
       );
     } catch (error) {
       console.log(error);

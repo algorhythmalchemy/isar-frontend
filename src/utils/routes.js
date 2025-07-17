@@ -14,12 +14,7 @@ const routes = {
   IRBADASHBOARD: "/irba",
   IRBATABLE: "/irbatable",
 
-  ISARISARDASHBOARD: "/isar/university/isardashboard",
-  ISARPROFILEUNIVERSITY: "/isar/university/profileofuniversity",
-  ISAREXTENDEDSUMMARY: "/isar/university/executivesummary",
-  ISAREXTENDEDPROFILE: "/isar/university/extendedprofile",
   ISAR: "/isar",
-  ISARSTUDENTDETAILS: "/isar/university/studentdetails",
 
   // COORDINATOR_CLARIFICATION: "/coordinator",
   COORDINATOR_CLARIFICATION_COLLEGE: "/irbatable/college",
