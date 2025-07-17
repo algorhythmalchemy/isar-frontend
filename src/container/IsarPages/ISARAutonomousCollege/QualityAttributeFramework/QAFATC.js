@@ -641,8 +641,49 @@ const QAFATC = () => {
         submitResearchInnovationOutcomesForm9(form9Payload);
       } else if (CollegATCCurrentStep == 9) {
         // Sustainability Outcomes Form
-        const form10Payload = {};
-        // submitSustainabilityOutcomesForm10(form10Payload);
+        const form10Payload = {
+          communityActivities: {
+            id: "10.1",
+            nssNccActivities: {
+              activitiesConducted: stepValues?.form10Field3[0],
+              studentsParticipated: stepValues?.form10Field5[0],
+            },
+            collaborationActivities: {
+              totalCommunityActivities: stepValues?.form10Field7[0],
+              collaborationActivitiesConducted: stepValues?.form10Field9[0],
+            },
+            supportingDocuments: stepValues?.form10Field10Doc,
+          },
+          waterAndWasteManagement: {
+            id: "10.2",
+            selectedMeasureIds: stepValues?.form10Field11?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field11?.map(
+              (item) => item?.documents
+            ),
+          },
+          netZeroProgression: {
+            id: "10.3",
+            selectedMeasureIds: stepValues?.form10Field12?.map(
+              (item) => item?.optionId
+            ),
+            otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+            supportingDocuments: stepValues?.form10Field12?.map(
+              (item) => item?.documents
+            ),
+          },
+          greenAudits: {
+            id: "10.4",
+            selectedMonitoringIds: stepValues?.form10Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field13?.map(
+              (item) => item?.documents
+            ),
+          },
+        };
+        submitSustainabilityOutcomesForm10(form10Payload);
       } else if (CollegATCCurrentStep == 10) {
         // Uniqueness & Impact Form
         const isInstitutional =

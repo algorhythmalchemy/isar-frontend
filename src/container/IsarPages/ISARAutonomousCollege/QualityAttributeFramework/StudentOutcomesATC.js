@@ -151,7 +151,6 @@ const StudentOutcomesATC = () => {
           },
         ]
       );
-      setCountValue(10);
     } catch (err) {
       console.error(err);
     }
