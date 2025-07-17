@@ -606,7 +606,39 @@ const QAFATC = () => {
         };
         submitStudentOutcomesForm8(form8Payload);
       } else if (CollegATCCurrentStep == 8) {
-        // Student Outcomes Form
+        // Research & Innovation Outcomes Form
+        const form9Payload = {
+          externalResearchGrants: {
+            id: "9.1",
+            projectsCount: stepValues?.form2External12[0],
+            grantsReceived: stepValues?.form2External14[0],
+            supportingDocuments: stepValues?.form2External1Doc,
+          },
+          researchPublications: {
+            id: "9.2",
+            journalAndProceedingsCount: stepValues?.form2External2,
+            bookAndChapterCount: stepValues?.form2External21,
+            supportingDocuments: stepValues?.form2External2Doc,
+          },
+          researchQuality: {
+            id: "9.3",
+            hIndex: stepValues?.form2External3,
+            citationIndex: stepValues?.form2External31,
+          },
+          consultancyAndTraining: {
+            id: "9.4",
+            consultancy: {
+              projectsCount: stepValues?.form2External71[0],
+              revenueGenerated: stepValues?.form2External73[0],
+            },
+            training: {
+              programsCount: stepValues?.form2External75[0],
+              revenueGenerated: stepValues?.form2External77[0],
+            },
+            supportingDocuments: stepValues?.form2External7Doc,
+          },
+        };
+        submitResearchInnovationOutcomesForm9(form9Payload);
       } else if (CollegATCCurrentStep == 9) {
         // Sustainability Outcomes Form
         const form10Payload = {};
