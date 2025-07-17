@@ -1,15 +1,10 @@
 import React from "react";
-import {
-  Box,
-  Grid,
-  IconButton,
-  Tooltip,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Box, IconButton, Tooltip, Typography, useTheme } from "@mui/material";
 import AddCommentIcon from "@mui/icons-material/AddComment";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import EditNoteIcon from "@mui/icons-material/EditNote";
+// import HistoryIcon from "@mui/icons-material/History";
+// import VersionDialogTable from "./VersionDialogTable";
 
 /**
  * Wraps any field and adds a clarification icon (+ or ✅) with tooltip.
@@ -28,6 +23,8 @@ const ClarifiableField = ({
     clarification?.isClarificationRequired &&
     clarification?.clarificationMessage;
   const theme = useTheme();
+  const [versionDialogOpen, setVersionDialogOpen] = React.useState(false);
+
   return (
     <Box>
       {viewOnly === false ? (
@@ -119,8 +116,50 @@ const ClarifiableField = ({
           </Typography>
         </Box>
       )}
+      {/* <IconButton
+        color="secondary"
+        size="medium"
+        onClick={() => setVersionDialogOpen(true)}
+        sx={{ p: 0.5 }}
+      >
+        <Tooltip title="View Version History" arrow>
+          <HistoryIcon fontSize="medium" />
+        </Tooltip>
+      </IconButton>
+      <VersionDialogTable
+        open={versionDialogOpen}
+        handleClose={() => setVersionDialogOpen(false)}
+        title={`Version History for "${fieldLabel}"`}
+        versionData={versionData}
+        clarificationMessage={clarification?.clarificationMessage}
+        clarificationResponse={clarification?.clarificationResponse}
+        children={children}
+      /> */}
     </Box>
   );
 };
 
 export default ClarifiableField;
+
+const versionData = [
+  {
+    data: "Original field value from initial submission.",
+    clarificationMessage: null,
+    clarificationResponse: null,
+  },
+  {
+    data: "Updated after 1st clarification.",
+    clarificationMessage: "Please explain why this value was chosen.",
+    clarificationResponse: "We chose this based on recent data changes.",
+  },
+  // {
+  //   data: "Updated after 2nd clarification.",
+  //   clarificationMessage: "Please align with the official document.",
+  //   clarificationResponse: "Document uploaded and values updated accordingly.",
+  // },
+  // {
+  //   data: "Updated after 2nd clarification.",
+  //   clarificationMessage: "Please align with the official document.",
+  //   clarificationResponse: "Document uploaded and values updated accordingly.",
+  // },
+];
