@@ -164,6 +164,8 @@ export default function DeclarationPaymentCollege({
       }
       const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
       notify({ message: saveDataStep4?.message, variant: "success" });
+      UpdateMeassageResponse();
+      onUpdate();
     } catch (err) {
       notify({
         message: `${
@@ -385,8 +387,6 @@ export default function DeclarationPaymentCollege({
                     gstNumber: formik.values.gstNumber || "",
                   };
                   saveDeclationPaymentData(declarationAndPayment);
-                  UpdateMeassageResponse();
-                  onUpdate();
                 }}
               >
                 Update

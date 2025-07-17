@@ -104,6 +104,8 @@ export default function BasicEligibilityCollege({
           horizontal: "right",
         },
       });
+      UpdateMeassageResponse();
+      onUpdate();
     } catch (err) {
       notify({
         message: `${
@@ -701,8 +703,6 @@ export default function BasicEligibilityCollege({
                   };
                   // console.log(basicEligibility);
                   saveBasicEligibilityData(basicEligibility, userRegId);
-                  UpdateMeassageResponse();
-                  onUpdate();
                 }}
               >
                 Update

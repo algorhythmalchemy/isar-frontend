@@ -610,6 +610,9 @@ export default function GeneralInformationCollege({
         generalInformationForCollege
       );
 
+      UpdateMeassageResponse();
+      onUpdate();
+
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
         variant: "success",
@@ -2965,8 +2968,6 @@ export default function GeneralInformationCollege({
                 color="warning"
                 onClick={() => {
                   saveGeneralInformationDataCollege();
-                  UpdateMeassageResponse();
-                  onUpdate();
                 }}
               >
                 Update

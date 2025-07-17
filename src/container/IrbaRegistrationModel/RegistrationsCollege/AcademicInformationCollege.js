@@ -58,6 +58,7 @@ export default function AcademicInformationCollege({
   previewData,
   clarificationId,
   requireToUpadte,
+  onUpdate,
 }) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
@@ -465,6 +466,10 @@ export default function AcademicInformationCollege({
         userRegId,
         academicInformationForCollege
       );
+
+      UpdateMeassageResponse();
+
+      onUpdate();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
@@ -2569,7 +2574,6 @@ export default function AcademicInformationCollege({
               onClick={() => {
                 // console.log(basicEligibility);
                 saveAcademicInformationData();
-                UpdateMeassageResponse();
               }}
             >
               Update
