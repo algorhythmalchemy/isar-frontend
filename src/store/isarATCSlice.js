@@ -262,10 +262,7 @@ const initialState = {
     // Form 7 - Governance & Administration
     form7Field1: [],
     form7Field2: [],
-    form7Field3: "",
-    form7Field4: "",
     form7Field5: [],
-    form7Field6: [],
     form7Field7: [],
     form7Field7OtherDetails: "",
     form7Field8: [],
@@ -275,10 +272,6 @@ const initialState = {
     form7Field10: [],
     form7Field10OtherDetails: "",
     form7Field11: [],
-    form7Field11Doc: [
-      { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
-    ],
-    form7Field12: "",
 
     // Form 8 - Student Outcomes
     form2Student1: "",
@@ -377,7 +370,7 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "9.4",
+        questionId: "9.7",
         previewUrl: "",
       },
     ],

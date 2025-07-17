@@ -38,6 +38,7 @@ import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { setBasicEligibility } from "../formikHelpers";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { deepMerge } from "@/components/Clarification/clarificationConstants";
 
 /* Icon ends */
 
@@ -121,9 +122,10 @@ export default function BasicEligibility({
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
+    const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep1(payload, clarificationId);
+      const res = await clarificationStep1(merged, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
@@ -320,23 +322,47 @@ export default function BasicEligibility({
     }
   };
 
+  const fieldIdToRefKeyMap = {
+    establishmentDocument: "doeotu",
+    establishmentDate: "doeotuDate",
+    latestGraduationYear: "startYear1",
+    secondLatestGraduationYear: "startYear2",
+  };
+
   const fieldRefs = useRef({});
   useEffect(() => {
-    if (
-      targetField &&
-      targetField.sectionKey === "basicEligibility" &&
-      targetField.fieldId
-    ) {
-      const targetElement = fieldRefs.current[targetField.fieldId];
+    if (!targetField || !targetField.sectionKey || !targetField.fieldId) {
+      return;
+    }
+
+    if (targetField.sectionKey === "basicEligibility") {
+      const refKey = fieldIdToRefKeyMap[targetField.fieldId];
+      if (!refKey) return;
+
+      const isConditionalField = ["startYear1", "startYear2"].includes(refKey);
+
+      if (isConditionalField && formik.values.bostugrad !== "yes") {
+        formik.setFieldValue("bostugrad", "yes");
+        return;
+      }
+
+      const targetElement = fieldRefs.current[refKey];
 
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-
         targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4"; // A light yellow color
+        targetElement.style.backgroundColor = "#fff9c4";
+
+        const timer = setTimeout(() => {
+          if (targetElement) {
+            targetElement.style.backgroundColor = "transparent";
+          }
+        }, 3000);
+
+        return () => clearTimeout(timer);
       }
     }
-  }, [targetField]);
+  }, [targetField, formik.values.bostugrad]);
 
   return (
     <Box>

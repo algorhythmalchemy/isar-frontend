@@ -93,14 +93,14 @@ const LearningAndTeachingAC = () => {
       );
 
       setFieldValue("form5ResultToDegreeDays", [
-        res?.academicCalendarAdherence?.resultToDegreeDays != null
-          ? res.academicCalendarAdherence.resultToDegreeDays
+        res?.ojtAndInternships?.data != null
+          ? res.ojtAndInternships.data
           : { year1: "", year2: "", year3: "" },
       ]);
 
       setFieldValue(
         "form5Learning7Doc",
-        res?.academicCalendarAdherence?.supportingDocuments || [
+        res?.ojtAndInternships?.supportingDocuments || [
           {
             purpose: "",
             fileId: "",

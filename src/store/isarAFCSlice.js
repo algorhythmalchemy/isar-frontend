@@ -108,6 +108,7 @@ const initialState = {
     form7Field2: [],
     form7Field3: [],
     form7Field4: [],
+    form7Field4OtherDetails: "",
     form7Field5: [],
     form7Field5OtherDetails: "",
     form7Field6: [],

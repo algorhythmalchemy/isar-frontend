@@ -44,6 +44,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
 import dayjs from "dayjs";
 import { fallbackSchema } from "../validationSchemas";
+import { deepMerge } from "@/components/Clarification/clarificationConstants";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -168,9 +169,10 @@ export default function GeneralInformationCollege({
   const handleSubmit = async () => {
     // 4. Submit API
     dispatch(setLoader(true));
+    const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep2College(payload, clarificationId);
+      const res = await clarificationStep2College(merged, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

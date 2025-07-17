@@ -347,6 +347,7 @@ const SustainabilityOutcomesATC = () => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
@@ -396,6 +397,7 @@ const SustainabilityOutcomesATC = () => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.3"
                   name="form10Field12"
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
@@ -434,6 +436,7 @@ const SustainabilityOutcomesATC = () => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[

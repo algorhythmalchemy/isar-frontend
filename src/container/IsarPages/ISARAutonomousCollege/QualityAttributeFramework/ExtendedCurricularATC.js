@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -23,6 +23,7 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
 const ExtendedCurricularATC = () => {
   const { t } = useTranslation();
@@ -67,6 +68,122 @@ const ExtendedCurricularATC = () => {
       setFieldValue(fieldName, updated);
     }
   };
+
+  const fetchData = async () => {
+    try {
+      const res = await getExtendedCurricularEngagements(InstId);
+
+      setFieldValue(
+        "form6Field7",
+        res?.sportsParticipation?.percentageOfStudentParticipated
+      );
+
+      setFieldValue(
+        "form6Field1",
+        res?.domainRelatedEngagements?.supportingDocuments === null
+          ? []
+          : res?.domainRelatedEngagements?.supportingDocuments?.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+      );
+
+      setFieldValue(
+        "form6Field2",
+        res?.culturalEngagements?.supportingDocuments === null
+          ? []
+          : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+      );
+
+      setFieldValue(
+        "form6Field3",
+        res?.mentalWellbeing?.supportingDocuments === null
+          ? []
+          : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+      );
+
+      setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+      setFieldValue("form6Field5", res?.valueEducation?.lecturesSeminarsCount);
+
+      // if you still want the raw docs array
+      setFieldValue(
+        "form6Field6Doc",
+        res?.valueEducation?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue("form6Field8", [
+        res?.sportsParticipation?.participationData?.state,
+        res?.sportsParticipation?.participationData?.regional,
+        res?.sportsParticipation?.participationData?.national,
+      ]);
+
+      setFieldValue(
+        "form6Field9Doc",
+        res?.sportsParticipation?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form6Field10",
+        res?.communityAndHealth?.supportingDocuments === null
+          ? []
+          : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+      );
+
+      // other‑details field
+      setFieldValue(
+        "form6OtherCommunityDetails",
+        res?.communityAndHealth?.communityFocus?.otherCommunityDetails
+      );
+
+      setFieldValue(
+        "form6Field11",
+        res?.communityAndHealth?.supportingDocuments === null
+          ? []
+          : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+      );
+
+      setFieldValue(
+        "form6Field12",
+        res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
+          ? []
+          : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+      );
+      setCountValue(7);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId !== undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

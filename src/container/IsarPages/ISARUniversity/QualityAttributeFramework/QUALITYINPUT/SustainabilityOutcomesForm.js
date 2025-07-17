@@ -359,6 +359,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   resources and manage waste through:
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
@@ -410,6 +411,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   conservation measures in the institution includes:
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.3"
                   name="form10Field12"
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
@@ -448,6 +450,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   is regularly monitored by:
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[

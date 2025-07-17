@@ -21,6 +21,7 @@ import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { setLoader } from "@/store/uiHelperSlice";
 import { fallbackSchema } from "../validationSchemas";
+import { deepMerge } from "@/components/Clarification/clarificationConstants";
 
 export default function DeclarationPaymentCollege({
   previewData,
@@ -127,8 +128,10 @@ export default function DeclarationPaymentCollege({
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
+    const merged = deepMerge(clarificationData, payload);
+
     try {
-      const res = await clarificationStep4(payload, clarificationId);
+      const res = await clarificationStep4(merged, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

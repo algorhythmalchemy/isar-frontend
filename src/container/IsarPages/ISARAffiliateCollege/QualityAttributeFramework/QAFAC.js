@@ -445,10 +445,12 @@ const QAFAC = () => {
               (item) => item?.documents
             ),
           },
-          academicCalendarAdherence: {
+
+          ojtAndInternships: {
             id: "5.3",
-            resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
+            data: stepValues?.form5ResultToDegreeDays[0],
             supportingDocuments: stepValues?.form5Learning7Doc,
+            ojtPercentage: 0,
           },
         };
 
@@ -560,11 +562,12 @@ const QAFAC = () => {
               (item) => item?.documents
             ),
           },
-          statutoryCompliance: {
+          employeeWelfare: {
             id: "7.4",
-            selectedDisclosureIds: stepValues?.form7Field4.map(
+            selectedWelfareIds: stepValues?.form7Field4.map(
               (item) => item?.optionId
             ),
+            otherWelfareDetails: stepValues?.form7Field4OtherDetails,
             supportingDocuments: stepValues?.form7Field4.map(
               (item) => item?.documents
             ),
