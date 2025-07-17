@@ -299,6 +299,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setTargetField(null);
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -311,6 +312,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setTargetField(null);
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -323,6 +325,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     dispatch(
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
+    setTargetField(null);
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -370,16 +373,18 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   };
 
   const handleViewDetailsFromSummary = (row) => {
-    // 1. Set the target field based on the row clicked in the summary
-    setTargetField({ sectionKey: row.sectionKey, fieldId: row.fieldId });
+    setTargetField({
+      sectionKey: row.sectionKey,
+      fieldId: row.fieldId,
+      fieldIndex: row.fieldIndex,
+      levelId: row.levelId,
+    });
 
-    // 2. Find the correct accordion index and expand it
     const targetIndex = sectionKeyToIndexMap[row.sectionKey];
     if (targetIndex !== undefined) {
       setExpandedIndex(targetIndex);
     }
 
-    // 3. Toggle visibility
     setShowSummary(false);
     setShowDetails(true);
   };
@@ -438,7 +443,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             },
           });
           dispatch(clearClarificationData());
-          hideAllSections(); // Hide sections after submitting
+          hideAllSections();
           getInitData();
         }
       })
@@ -547,15 +552,14 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     const componentProps = {
       previewData,
       handlePreClarificationAll,
-      targetField, // Pass the new prop
+      targetField,
     };
     switch (stepName) {
       case "Basic Eligibility":
         return (
           <BasicEligibility
-            previewData={previewData}
+            {...componentProps}
             clarificationData={basicEligibilityData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Basic Eligibility", hasChanges)
             }
@@ -565,9 +569,8 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       case "General Details":
         return (
           <GeneralInformation
-            previewData={previewData}
+            {...componentProps}
             clarificationData={generalDetailsData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("General Details", hasChanges)
             }
@@ -577,9 +580,8 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       case "Academic Details":
         return (
           <AcademicInformation
-            previewData={previewData}
+            {...componentProps}
             clarificationData={acadamicDetailsData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Academic Details", hasChanges)
             }
@@ -588,9 +590,8 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       case "Declaration & Payment":
         return (
           <DeclarationPayment
-            previewData={previewData}
+            {...componentProps}
             clarificationData={declarationData}
-            handlePreClarificationAll={handlePreClarificationAll}
             onUnsavedChanges={(hasChanges) =>
               handleUnsavedChanges("Declaration & Payment", hasChanges)
             }
@@ -638,7 +639,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     );
   };
 
-  // *** CHANGE 1: Moved renderAccreditationHistory() call inside here ***
   const renderGeneralInformation = () => {
     const generalInfo = previewData?.generalInformation;
     const basicDetails = previewData?.basicDetails;
@@ -824,7 +824,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         />
 
-        {/* Render accreditation history section here */}
         {renderAccreditationHistory()}
       </>
     );
@@ -873,7 +872,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         />
 
-        {/* Render SRA programs section here */}
         {renderSraPrograms()}
 
         <DataRow
@@ -884,7 +882,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           )}
         />
 
-        {/* Render campuses section here */}
         {renderCampuses()}
 
         <DataRow
@@ -1238,6 +1235,14 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             </Paper>
           )}
         </Grid>
+        {showSummary && summaryData !== null && (
+          <Grid size={12} mt={5}>
+            <SummaryTable
+              onViewDetails={handleViewDetailsFromSummary}
+              summaryData={summaryData}
+            />
+          </Grid>
+        )}
         {showDetails && (
           <>
             <Grid size={12}>
@@ -1277,21 +1282,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                       width="98%"
                     >
                       <Typography variant="h6">{stepName}</Typography>
-
-                      {/* {clarificationVer && (
-                        <Tooltip
-                          title={`Clarification Version ${clarificationVer}`}
-                        >
-                          <Badge badgeContent={clarificationVer} color="info">
-                            <Chip
-                              label="Clarification"
-                              size="small"
-                              color="warning"
-                              variant="filled"
-                            />
-                          </Badge>
-                        </Tooltip>
-                      )} */}
                     </Box>
                   </AccordionSummary>
                   {clarificationId ? (
@@ -1319,47 +1309,8 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                 handleSubmitClarification={handleSubmitClarification}
                 hasUnsavedChanges={hasUnsavedChanges}
               />
-              {/* {clarificationId && (
-        <Box display={"flex"} justifyContent={"center"} my={2}>
-          {status === STATUS_CLARIFICATIONS?.REVIEW ? (
-            <Button
-              variant="contained"
-              color="warning"
-              size="large"
-              sx={{ textTransform: "none" }}
-              onClick={() => {
-                handleSubmitClarification(STATUS_CLARIFICATIONS?.CLOSED);
-              }}
-            >
-              Close Clarification
-            </Button>
-          ) : (
-            status === STATUS_CLARIFICATIONS?.CREATE && (
-              <Button
-                variant="contained"
-                color="success"
-                size="large"
-                sx={{ textTransform: "none" }}
-                onClick={() => {
-                  handleSubmitClarification(STATUS_CLARIFICATIONS?.REQUIRED);
-                }}
-              >
-                Submit Clarification
-              </Button>
-            )
-          )}
-        </Box>
-      )} */}
             </Grid>
           </>
-        )}
-        {showSummary && summaryData !== null && (
-          <Grid size={12} mt={5}>
-            <SummaryTable
-              onViewDetails={handleViewDetailsFromSummary}
-              summaryData={summaryData}
-            />
-          </Grid>
         )}
       </Grid>
     </Box>

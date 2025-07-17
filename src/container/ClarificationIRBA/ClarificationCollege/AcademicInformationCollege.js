@@ -46,6 +46,7 @@ import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
+import { deepMerge } from "@/components/Clarification/clarificationConstants";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -187,8 +188,10 @@ export default function AcademicInformationCollege({
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
+    const merged = deepMerge(clarificationData, payload);
+
     try {
-      const res = await clarificationStep3College(payload, clarificationId);
+      const res = await clarificationStep3College(merged, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

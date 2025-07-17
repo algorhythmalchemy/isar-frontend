@@ -38,6 +38,7 @@ import { clarificationStep1 } from "@/lib/axiosApiServices";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { deepMerge } from "@/components/Clarification/clarificationConstants";
 
 /* Icon ends */
 
@@ -194,9 +195,10 @@ export default function BasicEligibilityCollege({
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
+    const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep1(payload, clarificationId);
+      const res = await clarificationStep1(merged, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

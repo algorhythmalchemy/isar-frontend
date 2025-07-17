@@ -134,8 +134,10 @@ export default function DeclarationPayment({
 
   const handleSubmit = async () => {
     dispatch(setLoader(true));
+    const merged = deepMerge(clarificationData, payload);
+
     try {
-      const res = await clarificationStep4(payload, clarificationId);
+      const res = await clarificationStep4(merged, clarificationId);
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
@@ -267,35 +269,26 @@ export default function DeclarationPayment({
   }, [clarificationData]);
 
   const fieldRefs = useRef({});
-
   useEffect(() => {
-    // Check if the target is for this component
     if (
       targetField &&
       targetField.sectionKey === "declarationAndPayment" &&
       targetField.fieldId
     ) {
-      const targetElement = fieldRefs.current[targetField.fieldId];
+      const formikFieldName = Object.keys(clarificationFieldPathMap).find(
+        (key) => clarificationFieldPathMap[key] === targetField.fieldId
+      );
+
+      const targetElement =
+        fieldRefs.current[formikFieldName || targetField.fieldId];
 
       if (targetElement) {
-        // Scroll to the element
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-
-        // Apply a temporary highlight
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-
-        // Remove the highlight after 3 seconds
-        // const timer = setTimeout(() => {
-        //   if (targetElement) {
-        //     targetElement.style.backgroundColor = "transparent";
-        //   }
-        // }, 3000);
-
-        // return () => clearTimeout(timer); // Cleanup on unmount
       }
     }
-  }, [targetField]); // Rerun when targetField changes
+  }, [targetField]);
 
   return (
     <Box>
