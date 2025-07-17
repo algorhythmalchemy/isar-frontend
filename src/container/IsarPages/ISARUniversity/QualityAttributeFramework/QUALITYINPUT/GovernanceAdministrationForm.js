@@ -18,7 +18,7 @@ import CollaborationTable from "@/components/InputFields/CollaborationFieldTable
 import { useAuth } from "@/context/AuthContext";
 import { getGovernanceAdministration } from "../../ISARUniversityAPIServices";
 
-function GovernanceAdministrationForm() {
+function GovernanceAdministrationForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -143,6 +143,7 @@ function GovernanceAdministrationForm() {
       setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
 
       setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+      setCountValue(7);
     } catch (error) {}
   };
 

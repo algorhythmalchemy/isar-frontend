@@ -25,7 +25,7 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import { useAuth } from "@/context/AuthContext";
 import { getFinancialResourcesManagement } from "../../ISARUniversityAPIServices";
 
-export default function FinancialResourcesForm() {
+export default function FinancialResourcesForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -143,6 +143,7 @@ export default function FinancialResourcesForm() {
           })
         ) || []
       );
+      setCountValue(3);
     } catch (error) {
       console.log(error);
     }

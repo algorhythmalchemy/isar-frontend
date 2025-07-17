@@ -22,7 +22,7 @@ import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 import { getSustainabilityOutcomes } from "../../ISARUniversityAPIServices";
 
-function SustainabilityOutcomesForm() {
+function SustainabilityOutcomesForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -117,17 +117,7 @@ function SustainabilityOutcomesForm() {
         }))
       );
 
-      const form10Payload = {
-        greenAudits: {
-          id: "10.4",
-          selectedMonitoringIds: stepValues?.form10Field13?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: stepValues?.form10Field13?.map(
-            (item) => item?.documents
-          ),
-        },
-      };
+      setCountValue(7);
     } catch (err) {
       console.error(err);
     }

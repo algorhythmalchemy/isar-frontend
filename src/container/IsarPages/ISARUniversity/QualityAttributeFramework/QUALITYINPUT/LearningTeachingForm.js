@@ -21,7 +21,7 @@ import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 import { getLearningTeaching } from "../../ISARUniversityAPIServices";
 
-export default function LearningSectionForm() {
+export default function LearningSectionForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -124,6 +124,7 @@ export default function LearningSectionForm() {
           },
         ]
       );
+      setCountValue(7);
     } catch (error) {
       console.error(error);
     }

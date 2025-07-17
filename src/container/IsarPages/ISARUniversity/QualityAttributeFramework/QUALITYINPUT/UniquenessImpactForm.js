@@ -12,7 +12,7 @@ import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import { useAuth } from "@/context/AuthContext";
 import { getUniquenessImpact } from "../../ISARUniversityAPIServices";
 
-const UniquenessImpactForm = () => {
+const UniquenessImpactForm = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -169,6 +169,7 @@ const UniquenessImpactForm = () => {
             setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
 
             setCurrentPageSituatedness(1);
+            setCountValue(4);
           }
         } else {
           console.error("Error fetching uniqueness impact");

@@ -22,7 +22,7 @@ import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDoc
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIServices";
 
-function ExtendedCurricularForm() {
+function ExtendedCurricularForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -132,6 +132,7 @@ function ExtendedCurricularForm() {
               })
             )
       );
+      setCountValue(7);
     } catch (error) {
       console.log(error);
     }

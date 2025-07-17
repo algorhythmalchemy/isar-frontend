@@ -27,7 +27,7 @@ import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 import { getCurriculum } from "../../ISARUniversityAPIServices";
 
-export default function CurriculumForm() {
+export default function CurriculumForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -59,6 +59,7 @@ export default function CurriculumForm() {
   const fetchCurriculum = async () => {
     try {
       const data = await getCurriculum(InstId);
+      setCountValue(8);
 
       if (data) {
         // 1.1 Outcome-based curriculum

@@ -84,7 +84,7 @@ const table2 = [
   { id: 10, label: "Ladies Common Room" },
 ];
 
-export default function InfrastructureForm() {
+export default function InfrastructureForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -262,6 +262,7 @@ export default function InfrastructureForm() {
           documents: item,
         }))
       );
+      setCountValue(6);
     } catch (error) {
       console.error(error);
     }
