@@ -13,6 +13,9 @@ const routes = {
   CLARIFICATION: "/clarification",
   IRBADASHBOARD: "/irba",
   IRBATABLE: "/irbatable",
+  TRANSACTIONREPORT: "/reports/transactionreport",
+  IRBAREPORT: "/reports/irbareport",
+  ISARREPORT: "/reports/isarreport",
 
   ISAR: "/isar",
 
