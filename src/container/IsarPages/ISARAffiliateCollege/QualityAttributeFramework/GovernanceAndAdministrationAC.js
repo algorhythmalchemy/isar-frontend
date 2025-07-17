@@ -63,10 +63,15 @@ function GovernanceAndAdministrationAC() {
 
       setFieldValue(
         "form7Field4",
-        res?.statutoryCompliance?.supportingDocuments.map((item) => ({
+        res?.employeeWelfare?.supportingDocuments.map((item) => ({
           optionId: item?.optionId,
           documents: item,
         }))
+      );
+
+      setFieldValue(
+        "form7Field4OtherDetails",
+        res?.employeeWelfare?.otherWelfareDetails
       );
 
       setFieldValue(
@@ -222,6 +227,7 @@ function GovernanceAndAdministrationAC() {
       </Grid>
 
       {/* 7.4 Field7 */}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -232,24 +238,28 @@ function GovernanceAndAdministrationAC() {
               <Grid item>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.4 Act, Statutory Compliance and Public Disclosure
+                    7.4 Student and Employee Welfare
                   </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field7]" /> */}
+                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Act, Statutes, Ordinances, Regulations of the university
-                  are framed in accordance with the statutory guidelines and
-                  made available on the institutional website.
+                  The Institution has effective welfare measures for teaching
+                  and nonteaching staff which include the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field4"
                   value={form7Field4.value}
+                  otherDetailsName={"form7Field4OtherDetails"}
                   options={[
-                    "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines",
-                    "Details of the members of different statutory committees and their functions",
-                    "Frequency of meetings and Minutes of meetings",
-                    "Annual reports",
-                    "Curriculum, Academic regulation, calendar circulars, etc.",
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Health and life insurance schemes",
+                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
+                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
+                    "CAS and other promotion avenues for faculty and staff",
+                    "Safety audit and resultant maintenance for continuous quality living and ambience",
+                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>

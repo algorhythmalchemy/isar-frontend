@@ -562,11 +562,12 @@ const QAFAC = () => {
               (item) => item?.documents
             ),
           },
-          statutoryCompliance: {
+          employeeWelfare: {
             id: "7.4",
-            selectedDisclosureIds: stepValues?.form7Field4.map(
+            selectedWelfareIds: stepValues?.form7Field4.map(
               (item) => item?.optionId
             ),
+            otherWelfareDetails: stepValues?.form7Field4OtherDetails,
             supportingDocuments: stepValues?.form7Field4.map(
               (item) => item?.documents
             ),
