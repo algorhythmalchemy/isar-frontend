@@ -18,7 +18,7 @@ const routes = {
   ISARPROFILEUNIVERSITY: "/isar/university/profileofuniversity",
   ISAREXTENDEDSUMMARY: "/isar/university/executivesummary",
   ISAREXTENDEDPROFILE: "/isar/university/extendedprofile",
-  ISARQAF: "/isar/qaf",
+  ISAR: "/isar",
   ISARSTUDENTDETAILS: "/isar/university/studentdetails",
 
   // COORDINATOR_CLARIFICATION: "/coordinator",
