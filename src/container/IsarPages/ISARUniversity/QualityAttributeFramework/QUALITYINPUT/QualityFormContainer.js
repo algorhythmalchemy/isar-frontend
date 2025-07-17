@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 
 import { saveStep, setStep } from "@/store/isrQualitySlice";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState, useRef, useEffect } from "react";
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -1380,6 +1380,8 @@ export default function QualityFormContainer() {
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
+  const sectionRefs = useRef({});
+
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -1495,9 +1497,27 @@ export default function QualityFormContainer() {
     },
   ];
 
-  const isLast =
-    currentStep ===
-    sectionGroups.reduce((sum, grp) => sum + grp.sections.length, 0) - 1;
+  const totalSteps = sectionGroups.reduce(
+    (sum, grp) => sum + grp.sections.length,
+    0
+  );
+
+  useEffect(() => {
+    // Find which sectionKey corresponds to currentStep
+    let count = 0;
+    outer: for (const group of sectionGroups) {
+      for (const section of group.sections) {
+        if (count === currentStep) {
+          const node = sectionRefs.current[section.key];
+          if (node) {
+            node.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          break outer;
+        }
+        count++;
+      }
+    }
+  }, [currentStep]);
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -2585,10 +2605,17 @@ export default function QualityFormContainer() {
                       width: "95%",
                       mx: "auto",
                     }}
+                    ref={(el) => (sectionRefs.current[item.key] = el)}
                   >
                     <Accordion
                       expanded={currentStep === globalIndex}
-                      onChange={() => dispatch(setStep(globalIndex))}
+                      onChange={() =>
+                        dispatch(
+                          setStep(
+                            currentStep === globalIndex ? null : globalIndex
+                          )
+                        )
+                      }
                       TransitionProps={{ unmountOnExit: true }}
                     >
                       <AccordionSummary
@@ -2667,14 +2694,7 @@ export default function QualityFormContainer() {
                             disabled={isSubmitting}
                             onClick={submitForm}
                           >
-                            {globalIndex <
-                            sectionGroups.reduce(
-                              (sum, grp) => sum + grp.sections.length,
-                              0
-                            ) -
-                              1
-                              ? "Save & Next"
-                              : "Finish"}
+                            Save & Next
                           </Button>
                         </Box>
                       </AccordionDetails>
@@ -2684,25 +2704,6 @@ export default function QualityFormContainer() {
               })}
             </Box>
           ))}
-
-          {/* 🔽 JSON Preview Output */}
-          {/* {submittedData && (
-            <Box mt={4}>
-              <Typography variant="h6">Submitted JSON:</Typography>
-              <pre
-                style={{
-                  background: "#1e1e1e",
-                  color: "#f1f1f1",
-                  padding: "16px",
-                  borderRadius: "8px",
-                  overflow: "auto",
-                  maxHeight: "400px",
-                }}
-              >
-                {JSON.stringify(submittedData, null, 2)}
-              </pre>
-            </Box>
-          )} */}
         </Form>
       )}
     </Formik>

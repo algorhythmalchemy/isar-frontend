@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  currentStep: 0,
+  currentStep: null,
   valuesA: {
     // Form 1 - Curriculum
     form1Curriculum1: "",
