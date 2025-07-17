@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -14,6 +14,7 @@ import { useAuth } from "@/context/AuthContext";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import { getGovernanceAdministration } from "../ISARAutonomousAPIServices";
 
 const GovernanceAndAdministrationATC = () => {
   const { t } = useTranslation();
@@ -40,17 +41,103 @@ const GovernanceAndAdministrationATC = () => {
 
   const [form7Field1, meta1] = useField("form7Field1");
   const [form7Field2, meta2] = useField("form7Field2");
-  const [form7Field3, meta3] = useField("form7Field3");
-  const [form7Field4, meta4] = useField("form7Field4");
   const [form7Field5, meta5] = useField("form7Field5");
-  const [form7Field6, meta6] = useField("form7Field6");
   const [form7Field7, meta7] = useField("form7Field7");
   const [form7Field8, meta8] = useField("form7Field8");
   const [form7Field9, meta9] = useField("form7Field9");
   const [form7Field10, meta10] = useField("form7Field10");
   const [form7Field11, meta11] = useField("form7Field11");
-  const [form7Field11Doc, meta11Doc] = useField("form7Field11Doc");
-  const [form7Field12, meta12] = useField("form7Field12");
+
+  const fetchData = async () => {
+    try {
+      const res = await getGovernanceAdministration(InstId);
+
+      setFieldValue(
+        "form7Field1",
+        res?.institutionalDevelopmentPlan?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form7Field2",
+        res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form7Field5",
+        res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field7",
+        res?.employeeWelfare?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field7OtherDetails",
+        res?.employeeWelfare?.otherWelfareDetails
+      );
+      setFieldValue(
+        "form7Field8",
+        res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field8OtherDetails",
+        res?.effortsForEmployability?.otherEmployabilityDetails
+      );
+
+      setFieldValue(
+        "form7Field8OtherDetails",
+        res?.employeeWelfare?.otherWelfareDetails
+      );
+      setFieldValue(
+        "form7Field9",
+        res?.grievanceHandling?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field9OtherDetails",
+        res?.grievanceHandling?.otherCellDetails
+      );
+
+      setFieldValue(
+        "form7Field10",
+        res?.egovernance?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form7Field10OtherDetails",
+        res?.egovernance?.otherEgovDetails
+      );
+
+      setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>
@@ -126,72 +213,6 @@ const GovernanceAndAdministrationATC = () => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 7.2.2 Percentage of Autonomous colleges */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t(
-                      "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges"
-                    )}
-                  </Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Inputs on curriculum design received from stakeholders"
-                    )}
-                  />
-                </Box>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "a. Total number of autonomous colleges affiliated to the University"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form7Field3.name}
-                    value={form7Field3.value}
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {
-                      "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges (Not applicable for Unitary Universities)"
-                    }
-                  </Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Inputs on curriculum design received from stakeholders"
-                    )}
-                  />
-                </Box>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "b. Total number of colleges affiliated to the University"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form7Field4.name}
-                    value={form7Field4.value}
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
-
       {/* 7.3 Quality Assurance System */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -232,43 +253,6 @@ const GovernanceAndAdministrationATC = () => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 7.4 Act, Statutory Compliance and Public Disclosure */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.4 Act, Statutory Compliance and Public Disclosure")}
-                  </Typography>
-                  <HelpTooltip title="" />
-                </Box>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
-                  )}
-                </Typography>
-                <MultiSelectCheckboxField
-                  name="form7Field6"
-                  value={form7Field6.value}
-                  options={[
-                    "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines",
-                    "Details of the members of different statutory committees and their functions",
-                    "Frequency of meetings and Minutes of meetings",
-                    "Annual reports",
-                    "Curriculum, Academic regulation, calendar circulars, etc.",
-                  ]}
-                />
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
 
       {/* 7.4 Student and Employee Welfare"*/}
       <Grid size={{ xs: 12 }}>
@@ -488,50 +472,6 @@ const GovernanceAndAdministrationATC = () => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 7.10 Faculty Retention */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.10 Faculty Retention")}
-                  </Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "Percentage of full-time teachers retained during the last three years"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form7Field12.name}
-                    value={form7Field12.value}
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

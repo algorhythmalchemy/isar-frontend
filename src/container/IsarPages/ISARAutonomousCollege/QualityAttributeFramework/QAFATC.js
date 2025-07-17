@@ -562,8 +562,84 @@ const QAFATC = () => {
       submitExtendedCurricularForm6(form6PayLoad);
     } else if (CollegATCCurrentStep == 6) {
       // Governance and Administration Form
-      const form7Payload = {};
-      // submitGovernanceAndAdministrationForm7(form7Payload);
+
+      const form7Payload = {
+        institutionalDevelopmentPlan: {
+          id: "7.1",
+          selectedPlanFeatureIds: stepValues?.form7Field1.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form7Field1.map(
+            (item) => item?.documents
+          ),
+        },
+        effectiveLeadership: {
+          id: "7.2",
+          leadershipPractices: {
+            selectedPracticeIds: stepValues?.form7Field2.map(
+              (item) => item?.optionId
+            ),
+          },
+          supportingDocuments: stepValues?.form7Field2.map(
+            (item) => item?.documents
+          ),
+        },
+        qualityAssuranceSystem: {
+          id: "7.3",
+          selectedFacetIds: stepValues?.form7Field5.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form7Field5.map(
+            (item) => item?.documents
+          ),
+        },
+        employeeWelfare: {
+          id: "7.4",
+          selectedWelfareIds: stepValues?.form7Field7.map(
+            (item) => item?.optionId
+          ),
+          otherWelfareDetails: stepValues?.form7Field7OtherDetails,
+          supportingDocuments: stepValues?.form7Field7.map(
+            (item) => item?.documents
+          ),
+        },
+        effortsForEmployability: {
+          id: "7.5",
+          selectedEmployabilityIds: stepValues?.form7Field8.map(
+            (item) => item?.optionId
+          ),
+          otherEmployabilityDetails: stepValues?.form7Field8OtherDetails,
+          supportingDocuments: stepValues?.form7Field8.map(
+            (item) => item?.documents
+          ),
+        },
+        grievanceHandling: {
+          id: "7.6",
+          selectedRedressalCellIds: stepValues?.form7Field9.map(
+            (item) => item?.optionId
+          ),
+          otherCellDetails: stepValues?.form7Field9OtherDetails,
+          supportingDocuments: stepValues?.form7Field9.map(
+            (item) => item?.documents
+          ),
+        },
+        collaborations: {
+          id: "7.8",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        egovernance: {
+          id: "7.7",
+          selectedEgovIds: stepValues?.form7Field10.map(
+            (item) => item?.optionId
+          ),
+          otherEgovDetails: stepValues?.form7Field10OtherDetails,
+          supportingDocuments: stepValues?.form7Field10.map(
+            (item) => item?.documents
+          ),
+        },
+      };
+
+      submitGovernanceAndAdministrationForm7(form7Payload);
     } else if (CollegATCCurrentStep == 7) {
       // Student Outcomes Form
       const form8Payload = {
@@ -616,7 +692,7 @@ const QAFATC = () => {
           citationIndex: stepValues?.form2External31,
         },
         consultancyAndTraining: {
-          id: "9.4",
+          id: "9.7",
           consultancy: {
             projectsCount: stepValues?.form2External71[0],
             revenueGenerated: stepValues?.form2External73[0],

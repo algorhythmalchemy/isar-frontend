@@ -445,10 +445,12 @@ const QAFAC = () => {
               (item) => item?.documents
             ),
           },
-          academicCalendarAdherence: {
+
+          ojtAndInternships: {
             id: "5.3",
-            resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
+            data: stepValues?.form5ResultToDegreeDays[0],
             supportingDocuments: stepValues?.form5Learning7Doc,
+            ojtPercentage: 0,
           },
         };
 

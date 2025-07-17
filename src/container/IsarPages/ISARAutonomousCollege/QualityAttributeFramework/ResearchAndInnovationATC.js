@@ -131,7 +131,7 @@ const ResearchAndInnovationATC = () => {
         "form2External7Doc",
         res?.consultancyAndTraining?.supportingDocuments.length == 0 ||
           res?.consultancyAndTraining?.supportingDocuments == null
-          ? [{ purpose: "", fileId: "", questionId: "9.4", previewUrl: "" }]
+          ? [{ purpose: "", fileId: "", questionId: "9.7", previewUrl: "" }]
           : res?.consultancyAndTraining?.supportingDocuments
       );
     } catch (error) {
