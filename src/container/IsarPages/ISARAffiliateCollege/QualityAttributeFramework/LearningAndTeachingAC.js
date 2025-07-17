@@ -232,7 +232,9 @@ const LearningAndTeachingAC = () => {
                 <FinancialYearField
                   name={form5ResultToDegreeDays.name}
                   value={form5ResultToDegreeDays.value}
-                  option={["Number of days"]}
+                  option={[
+                    "Number of students undertaking projects, internships and on-the-job-training (OJT)",
+                  ]}
                   label="Academic Year"
                 />
               </Grid>

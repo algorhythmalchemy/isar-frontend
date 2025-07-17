@@ -391,13 +391,13 @@ const QAFAC = () => {
         submitInfrastructureForm3(form3PayLoad);
       } else if (CollegeAfCurrentStep == 3) {
         const form4PayLoad = {
-          capitalData: {
-            capitalIncome: {
+          revenueData: {
+            revenueIncome: {
               id: "4.1.1",
               data: stepValues?.form4Financial2[0],
               supportingDocuments: stepValues?.form4Financial32Doc,
             },
-            capitalExpenditure: {
+            revenueExpenditure: {
               id: "4.1.2",
               data: stepValues?.form4Financial5[0],
               supportingDocuments: stepValues?.form4Financial6Doc,

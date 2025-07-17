@@ -62,7 +62,7 @@ const FinancialResourcesAC = () => {
     try {
       const res = await getFinancialResourcesManagement(InstId);
       setFieldValue("form4Financial2", [
-        res?.capitalData?.capitalIncome?.data || {
+        res?.revenueData?.revenueIncome?.data || {
           year1: "",
           year2: "",
           year3: "",
@@ -71,8 +71,8 @@ const FinancialResourcesAC = () => {
 
       setFieldValue(
         "form4Financial32Doc",
-        res?.capitalData?.capitalIncome?.supportingDocuments.length == 0 ||
-          res?.capitalData?.capitalIncome?.supportingDocuments == null
+        res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
+          res?.revenueData?.revenueIncome?.supportingDocuments == null
           ? [
               {
                 purpose: "",
@@ -81,11 +81,11 @@ const FinancialResourcesAC = () => {
                 previewUrl: "",
               },
             ]
-          : res?.capitalData?.capitalIncome?.supportingDocuments
+          : res?.revenueData?.revenueIncome?.supportingDocuments
       );
 
       setFieldValue("form4Financial5", [
-        res?.capitalData?.capitalExpenditure?.data || {
+        res?.revenueData?.revenueExpenditure?.data || {
           year1: "",
           year2: "",
           year3: "",
@@ -94,8 +94,8 @@ const FinancialResourcesAC = () => {
 
       setFieldValue(
         "form4Financial6Doc",
-        res?.capitalData?.capitalExpenditure?.supportingDocuments.length == 0 ||
-          res?.capitalData?.capitalExpenditure?.supportingDocuments == null
+        res?.revenueData?.revenueExpenditure?.supportingDocuments.length == 0 ||
+          res?.revenueData?.revenueExpenditure?.supportingDocuments == null
           ? [
               {
                 purpose: "",
@@ -104,7 +104,7 @@ const FinancialResourcesAC = () => {
                 previewUrl: "",
               },
             ]
-          : res?.capitalData?.capitalExpenditure?.supportingDocuments
+          : res?.revenueData?.revenueExpenditure?.supportingDocuments
       );
     } catch (error) {
       console.log(error);
