@@ -1039,7 +1039,12 @@ export default function GeneralInformationCollege({
             {isInstitutionDetails.aisheCertificateDocument
               ?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {
                     isInstitutionDetails.aisheCertificateDocument
                       .clarificationMessage
@@ -1086,7 +1091,12 @@ export default function GeneralInformationCollege({
             {isInstitutionDetails.addressLine1?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.addressLine1.clarificationMessage}
                   </Typography>
                   <TextField
@@ -1131,7 +1141,12 @@ export default function GeneralInformationCollege({
             />
             {isInstitutionDetails.addressLine2?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.addressLine2.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1175,7 +1190,12 @@ export default function GeneralInformationCollege({
             />
             {isInstitutionDetails.state?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.state.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1218,7 +1238,12 @@ export default function GeneralInformationCollege({
             />
             {isInstitutionDetails.district?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.district.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1262,7 +1287,12 @@ export default function GeneralInformationCollege({
             />
             {isInstitutionDetails.townOrCity?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.townOrCity.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1316,7 +1346,12 @@ export default function GeneralInformationCollege({
             />
             {isInstitutionDetails.pincode?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.pincode.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1372,7 +1407,12 @@ export default function GeneralInformationCollege({
 
               {isInstitutionDetails.locationType?.isClarificationRequired && (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.locationType.clarificationMessage}
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1425,7 +1465,12 @@ export default function GeneralInformationCollege({
             />
             {isInstitutionDetails.websiteUrl?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.websiteUrl.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1486,7 +1531,12 @@ export default function GeneralInformationCollege({
                   {isCommunicationDetails?.headOfInstitution
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails?.headOfInstitution
                             ?.clarificationMessage
@@ -1543,7 +1593,12 @@ export default function GeneralInformationCollege({
                   {isCommunicationDetails.headDesignation
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails.headDesignation
                             ?.clarificationMessage
@@ -1688,7 +1743,12 @@ export default function GeneralInformationCollege({
                   {isCommunicationDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails.alternateMobileNumber
                             ?.clarificationMessage
@@ -1771,7 +1831,12 @@ export default function GeneralInformationCollege({
                   {isCommunicationDetails.alternateEmailId
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails.alternateEmailId
                             .clarificationMessage
@@ -1833,7 +1898,12 @@ export default function GeneralInformationCollege({
                   {isQualityAssuranceDetails.iqacDirectorName
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.iqacDirectorName
                             ?.clarificationMessage
@@ -1889,7 +1959,12 @@ export default function GeneralInformationCollege({
                   {isQualityAssuranceDetails.directorDesignation
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.directorDesignation
                             .clarificationMessage
@@ -1979,7 +2054,12 @@ export default function GeneralInformationCollege({
                   {isQualityAssuranceDetails.primaryMobileNumber
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.primaryMobileNumber
                             .clarificationMessage
@@ -2068,7 +2148,12 @@ export default function GeneralInformationCollege({
                   {isQualityAssuranceDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.alternateMobileNumber
                             .clarificationMessage
@@ -2125,7 +2210,12 @@ export default function GeneralInformationCollege({
                   {isQualityAssuranceDetails.officialEmailId
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.officialEmailId
                             .clarificationMessage
@@ -2180,7 +2270,12 @@ export default function GeneralInformationCollege({
                   {isQualityAssuranceDetails.alternateEmailId
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.alternateEmailId
                             .clarificationMessage
@@ -2242,7 +2337,12 @@ export default function GeneralInformationCollege({
 
               {isClassification.type?.isClarificationRequired && (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isClassification.type.clarificationMessage}
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -2317,7 +2417,12 @@ export default function GeneralInformationCollege({
 
                     {isClassification.discipline?.isClarificationRequired && (
                       <>
-                        <Typography color="error" variant="body2" mt={1}>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
                           {isClassification.discipline.clarificationMessage}
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2375,7 +2480,12 @@ export default function GeneralInformationCollege({
               {isQualityAssuranceDetails.primaryMobileNumber
                 ?.isClarificationRequired && (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {
                       isClassification.natureByManagement?.ownership
                         ?.clarificationMessage
@@ -2430,7 +2540,12 @@ export default function GeneralInformationCollege({
             {isClassification.natureByManagement?.privateCategory
               ?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {
                     isClassification.natureByManagement?.privateCategory
                       ?.clarificationMessage
@@ -2481,7 +2596,12 @@ export default function GeneralInformationCollege({
 
             {isClassification.genderClassification?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isClassification.genderClassification.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -2589,7 +2709,12 @@ export default function GeneralInformationCollege({
 
                     {isStudentEnrollment[label1]?.isClarificationRequired && (
                       <>
-                        <Typography color="error" variant="body2" mt={1}>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
                           {isStudentEnrollment[label1]?.clarificationMessage}
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2695,7 +2820,12 @@ export default function GeneralInformationCollege({
                         {isPreviousAccreditation[index]?.cycle
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.cycle
                                   ?.clarificationMessage
@@ -2774,7 +2904,12 @@ export default function GeneralInformationCollege({
                         {isPreviousAccreditation[index]?.grade
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.grade
                                   ?.clarificationMessage
@@ -2831,7 +2966,12 @@ export default function GeneralInformationCollege({
                         {isPreviousAccreditation[index]?.cgpa
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.cgpa
                                   ?.clarificationMessage
@@ -2890,7 +3030,12 @@ export default function GeneralInformationCollege({
                         {isPreviousAccreditation[index]?.declarationDate
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.declarationDate
                                   ?.clarificationMessage

@@ -1196,7 +1196,12 @@ export default function AcademicInformation({
                           {isSraCompliance[index]?.selectedSra
                             ?.isClarificationRequired && (
                             <>
-                              <Typography color="error" variant="body2" mt={1}>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
                                 {
                                   isSraCompliance[index].selectedSra
                                     ?.clarificationMessage
@@ -1302,41 +1307,41 @@ export default function AcademicInformation({
                               }
                               formik={formik}
                             />
-
-                            {isSraCompliance[index]?.recognitionDocument
-                              ?.isClarificationRequired && (
-                              <>
-                                <Typography
-                                  color="error"
-                                  variant="body2"
-                                  mt={1}
-                                >
-                                  {
-                                    isSraCompliance[index].recognitionDocument
-                                      ?.clarificationMessage
-                                  }
-                                </Typography>
-                                <FormControl component="fieldset" fullWidth>
-                                  <TextField
-                                    sx={textAreaStyle}
-                                    label="clarification message"
-                                    name={`sraRecognitions[${index}].isSRAFileClarificationResponse`}
-                                    multiline
-                                    rows={2} // You can adjust this number based on the desired height
-                                    value={sra?.isSRAFileClarificationResponse}
-                                    onChange={(e) => {
-                                      formik.setFieldValue(
-                                        `sraRecognitions[${index}].isSRAFileClarificationResponse`,
-                                        e.target.value
-                                      );
-                                    }}
-                                  />
-                                </FormControl>
-                              </>
-                            )}
                           </Box>
+                          {isSraCompliance[index]?.recognitionDocument
+                            ?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  isSraCompliance[index].recognitionDocument
+                                    ?.clarificationMessage
+                                }
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="clarification message"
+                                  name={`sraRecognitions[${index}].isSRAFileClarificationResponse`}
+                                  multiline
+                                  rows={2} // You can adjust this number based on the desired height
+                                  value={sra?.isSRAFileClarificationResponse}
+                                  onChange={(e) => {
+                                    formik.setFieldValue(
+                                      `sraRecognitions[${index}].isSRAFileClarificationResponse`,
+                                      e.target.value
+                                    );
+                                  }}
+                                />
+                              </FormControl>
+                            </>
+                          )}
                         </Grid>
-                        {index === values?.sraRecognitions.length - 1 && (
+                        {/* {index === values?.sraRecognitions.length - 1 && (
                           <Grid
                             size={12}
                             display="flex"
@@ -1387,7 +1392,7 @@ export default function AcademicInformation({
                               </IconButton>
                             )}
                           </Grid>
-                        )}
+                        )} */}
                       </Grid>
                     </Box>
                   </React.Fragment>
@@ -1639,7 +1644,7 @@ export default function AcademicInformation({
                         sx={textField}
                       />
                     </Grid>
-                    {index === values?.campuses.length - 1 && (
+                    {/* {index === values?.campuses.length - 1 && (
                       <Grid
                         size={12}
                         display="flex"
@@ -1669,7 +1674,7 @@ export default function AcademicInformation({
                           </IconButton>
                         )}
                       </Grid>
-                    )}
+                    )} */}
                   </Grid>
                 </Box>
               </React.Fragment>
@@ -1729,7 +1734,12 @@ export default function AcademicInformation({
                   {isSection[section?.label]?.recognitionStatus
                     ?.clarificationMessage && (
                     <>
-                      <Typography color="error">
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isSection[section?.label]?.recognitionStatus
                             ?.clarificationMessage
@@ -1818,7 +1828,12 @@ export default function AcademicInformation({
                       {isSection[section?.label]?.recognitionDocument
                         ?.isClarificationRequired && (
                         <>
-                          <Typography color="error">
+                          <Typography
+                            component="div"
+                            color="error"
+                            variant="body2"
+                            sx={{ wordBreak: "break-word" }}
+                          >
                             {
                               isSection[section?.label]?.recognitionDocument
                                 ?.clarificationMessage
@@ -1904,7 +1919,12 @@ export default function AcademicInformation({
                         {isSection[section?.label]?.dateOfRecognition
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isSection[section?.label]?.dateOfRecognition
                                   ?.clarificationMessage
@@ -2043,7 +2063,12 @@ export default function AcademicInformation({
                 {isParentMinistryJurisdiction?.jurisdictionType
                   ?.isClarificationRequired && (
                   <>
-                    <Typography color="error">
+                    <Typography
+                      component="div"
+                      color="error"
+                      variant="body2"
+                      sx={{ wordBreak: "break-word" }}
+                    >
                       {
                         isParentMinistryJurisdiction?.jurisdictionType
                           ?.clarificationMessage
@@ -2113,7 +2138,12 @@ export default function AcademicInformation({
                 {isParentMinistryJurisdiction?.nameOfTheMinistry
                   ?.isClarificationRequired && (
                   <>
-                    <Typography color="error">
+                    <Typography
+                      component="div"
+                      color="error"
+                      variant="body2"
+                      sx={{ wordBreak: "break-word" }}
+                    >
                       {
                         isParentMinistryJurisdiction?.nameOfTheMinistry
                           ?.clarificationMessage
@@ -2190,7 +2220,12 @@ export default function AcademicInformation({
                 {isParentMinistryJurisdiction?.jurisdictionDocument
                   ?.isClarificationRequired && (
                   <>
-                    <Typography color="error">
+                    <Typography
+                      component="div"
+                      color="error"
+                      variant="body2"
+                      sx={{ wordBreak: "break-word" }}
+                    >
                       {
                         isParentMinistryJurisdiction?.jurisdictionDocument
                           ?.clarificationMessage
@@ -2281,7 +2316,12 @@ export default function AcademicInformation({
                           pIndex
                         ].level?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isAcademicProgramDetails
                                   ?.totalProgramsByLevel?.[pIndex].level
@@ -2360,7 +2400,12 @@ export default function AcademicInformation({
                           pIndex
                         ].numberOfPrograms?.isClarificationRequired && (
                           <>
-                            <Typography color="error" variant="body2" mt={1}>
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isAcademicProgramDetails
                                   ?.totalProgramsByLevel?.[pIndex]
@@ -2500,9 +2545,10 @@ export default function AcademicInformation({
                                   ]?.degreeName?.isClarificationRequired && (
                                     <>
                                       <Typography
+                                        component="div"
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }}
                                       >
                                         {
                                           isAcademicProgramDetails
@@ -2589,9 +2635,10 @@ export default function AcademicInformation({
                                     ?.isClarificationRequired && (
                                     <>
                                       <Typography
+                                        component="div"
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }}
                                       >
                                         {
                                           isAcademicProgramDetails
@@ -2676,9 +2723,10 @@ export default function AcademicInformation({
                                     ?.isClarificationRequired && (
                                     <>
                                       <Typography
+                                        component="div"
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }}
                                       >
                                         {
                                           isAcademicProgramDetails
@@ -2776,9 +2824,10 @@ export default function AcademicInformation({
                                     ?.isClarificationRequired && (
                                     <>
                                       <Typography
+                                        component="div"
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }}
                                       >
                                         {
                                           isAcademicProgramDetails

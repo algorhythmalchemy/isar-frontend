@@ -1060,7 +1060,12 @@ export default function AcademicInformationCollege({
                       }}
                     />
                   </FormControl>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {
                       isCollegeAffiliationDetails.collegeType
                         .clarificationMessage
@@ -1133,7 +1138,12 @@ export default function AcademicInformationCollege({
                     }}
                   />
                 </FormControl>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div" // render as block-level <div>
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {
                     isCollegeAffiliationDetails.universityAffiliationDocument
                       .clarificationMessage
@@ -1198,7 +1208,7 @@ export default function AcademicInformationCollege({
                             fullWidth
                             label={"Select"}
                             disabled={
-                              !isSraCompliance[index]?.selectedSra
+                              !isSraCompliance?.[index]?.selectedSra
                                 ?.isClarificationRequired
                             }
                             name={`sraRecognitions[${index}].sraRecognition`}
@@ -1262,7 +1272,7 @@ export default function AcademicInformationCollege({
                             }}
                           />
 
-                          {isSraCompliance[index]?.selectedSra
+                          {isSraCompliance?.[index]?.selectedSra
                             ?.isClarificationRequired && (
                             <>
                               <FormControl>
@@ -1286,7 +1296,7 @@ export default function AcademicInformationCollege({
                               </FormControl>
                               <Typography color="error" variant="body2" mt={1}>
                                 {
-                                  isSraCompliance[index].selectedSra
+                                  isSraCompliance?.[index].selectedSra
                                     ?.clarificationMessage
                                 }
                               </Typography>
@@ -1303,7 +1313,7 @@ export default function AcademicInformationCollege({
                             <MuiFileUploadComponent
                               name={`sraRecognitions[${index}].isSRAFile`}
                               disabled={
-                                !isSraCompliance[index]?.recognitionDocument
+                                !isSraCompliance?.[index]?.recognitionDocument
                                   ?.isClarificationRequired
                               }
                               value={sra?.isSRAFile}
@@ -1355,7 +1365,7 @@ export default function AcademicInformationCollege({
                               formik={formik}
                             />
                           </Box>
-                          {isSraCompliance[index]?.recognitionDocument
+                          {isSraCompliance?.[index]?.recognitionDocument
                             ?.isClarificationRequired &&
                             (<>
                               {" "}
@@ -1377,13 +1387,13 @@ export default function AcademicInformationCollege({
                               </FormControl>
                               <Typography color="error" variant="body2" mt={1}>
                                 {
-                                  isSraCompliance[index].recognitionDocument
+                                  isSraCompliance?.[index].recognitionDocument
                                     ?.clarificationMessage
                                 }
                               </Typography>
                             </>)()}
                         </Grid>
-                        {index === values?.sraRecognitions.length - 1 && (
+                        {/* {index === values?.sraRecognitions.length - 1 && (
                           <Grid
                             size={12}
                             display="flex"
@@ -1434,7 +1444,7 @@ export default function AcademicInformationCollege({
                               </IconButton>
                             )}
                           </Grid>
-                        )}
+                        )} */}
                       </Grid>
                     </Box>
                   </React.Fragment>
@@ -1551,7 +1561,12 @@ export default function AcademicInformationCollege({
                       {isAffiliatingUniversities[index]?.universityName
                         ?.isClarificationRequired && (
                         <>
-                          <Typography color="error">
+                          <Typography
+                            component="div" // render as block-level <div>
+                            color="error"
+                            variant="body2"
+                            sx={{ wordBreak: "break-word" }}
+                          >
                             {
                               isAffiliatingUniversities[index]?.universityName
                                 ?.clarificationMessage
@@ -1631,7 +1646,12 @@ export default function AcademicInformationCollege({
                         ?.affiliationLetterDocument
                         ?.isClarificationRequired && (
                         <>
-                          <Typography color="error">
+                          <Typography
+                            component="div"
+                            color="error"
+                            variant="body2"
+                            sx={{ wordBreak: "break-word" }}
+                          >
                             {
                               isAffiliatingUniversities[index]
                                 ?.affiliationLetterDocument
@@ -1670,11 +1690,11 @@ export default function AcademicInformationCollege({
                   </Grid>
                 ))}
 
-              <Box textAlign="center" mt={2}>
+              {/* <Box textAlign="center" mt={2}>
                 <IconButton onClick={handleAddAffiliation} color="primary">
                   <AddIcon />
                 </IconButton>
-              </Box>
+              </Box> */}
             </Box>
           </Grid>
           <Grid size={6}>
@@ -1734,7 +1754,12 @@ export default function AcademicInformationCollege({
                     );
                   }}
                 />
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {
                     isCollegeAffiliationDetails.collegeDiscipline
                       .clarificationMessage
@@ -1869,7 +1894,12 @@ export default function AcademicInformationCollege({
                     </Box>
                   </>
                 )}
-                <Typography color="error">
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {
                     isSection[section?.label]?.recognitionDocument
                       ?.clarificationMessage
@@ -1907,7 +1937,7 @@ export default function AcademicInformationCollege({
                           disabled={
                             !isAcademicProgramDetails?.totalProgramsByLevel?.[
                               pIndex
-                            ].level?.isClarificationRequired
+                            ]?.level?.isClarificationRequired
                           }
                           autoComplete="off"
                           fullWidth
@@ -1941,7 +1971,7 @@ export default function AcademicInformationCollege({
                         />
                         {isAcademicProgramDetails?.totalProgramsByLevel?.[
                           pIndex
-                        ].level?.isClarificationRequired && (
+                        ]?.level?.isClarificationRequired && (
                           <>
                             {" "}
                             <TextField
@@ -1961,10 +1991,15 @@ export default function AcademicInformationCollege({
                                 );
                               }}
                             />
-                            <Typography color="error" variant="body2" mt={1}>
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isAcademicProgramDetails
-                                  ?.totalProgramsByLevel?.[pIndex].level
+                                  ?.totalProgramsByLevel?.[pIndex]?.level
                                   ?.clarificationMessage
                               }
                             </Typography>
@@ -1982,7 +2017,7 @@ export default function AcademicInformationCollege({
                           disabled={
                             !isAcademicProgramDetails?.totalProgramsByLevel?.[
                               pIndex
-                            ].numberOfPrograms?.isClarificationRequired
+                            ]?.numberOfPrograms?.isClarificationRequired
                           } // label="No. of Programmes"
                           name={`programmes[${pIndex}].numberOfProgrammes`}
                           value={prog.numberOfProgrammes}
@@ -2022,8 +2057,13 @@ export default function AcademicInformationCollege({
                         />
                         {isAcademicProgramDetails?.totalProgramsByLevel?.[
                           pIndex
-                        ].numberOfPrograms?.isClarificationRequired && (
-                          <Typography color="error" variant="body2" mt={1}>
+                        ]?.numberOfPrograms?.isClarificationRequired && (
+                          <Typography
+                            component="div"
+                            color="error"
+                            variant="body2"
+                            sx={{ wordBreak: "break-word" }}
+                          >
                             {
                               isAcademicProgramDetails?.totalProgramsByLevel?.[
                                 pIndex
@@ -2032,7 +2072,7 @@ export default function AcademicInformationCollege({
                           </Typography>
                         )}
                       </Grid>
-                      <Grid size={2}>
+                      {/* <Grid size={2}>
                         {pIndex === formik.values.programmes.length - 1 && (
                           <Box
                             display={"flex"}
@@ -2065,7 +2105,7 @@ export default function AcademicInformationCollege({
                             )}
                           </Box>
                         )}
-                      </Grid>
+                      </Grid> */}
 
                       {/* Discipline Section */}
                       <Grid size={12}>
@@ -2155,19 +2195,29 @@ export default function AcademicInformationCollege({
                                       prog.level
                                     ]?.[dIndex]?.degreeName
                                       ?.isClarificationRequired && (
-                                      <Typography
-                                        color="error"
-                                        variant="body2"
-                                        mt={1}
+                                      <Box
+                                        sx={{
+                                          width: "100%", // force full width
+                                          mt: 1, // margin-top to separate from the input
+                                          display: "block", // ensure it’s block-level
+                                          clear: "both",
+                                        }}
                                       >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.degreeName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            isAcademicProgramDetails
+                                              .programDisciplinesByLevel?.[
+                                              prog.level
+                                            ]?.[dIndex]?.degreeName
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                      </Box>
                                     )}
                                   </Grid>
                                   {/* Specialization (Text) */}
@@ -2231,9 +2281,10 @@ export default function AcademicInformationCollege({
                                     ]?.[dIndex]?.specializationName
                                       ?.isClarificationRequired && (
                                       <Typography
+                                        component="div" // render as block-level <div>
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }} // wrap long messages
                                       >
                                         {
                                           isAcademicProgramDetails
@@ -2303,9 +2354,10 @@ export default function AcademicInformationCollege({
                                     ]?.[dIndex]?.departmentName
                                       ?.isClarificationRequired && (
                                       <Typography
+                                        component="div" // render as block-level <div>
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }} // wrap long messages
                                       >
                                         {
                                           isAcademicProgramDetails
@@ -2385,9 +2437,10 @@ export default function AcademicInformationCollege({
                                     ]?.[dIndex]?.universityAffiliated
                                       ?.isClarificationRequired && (
                                       <Typography
+                                        component="div" // render as block-level <div>
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }} // wrap long messages
                                       >
                                         {
                                           isAcademicProgramDetails
@@ -2478,9 +2531,10 @@ export default function AcademicInformationCollege({
                                     ]?.[dIndex]?.sraRecognitionStatus
                                       ?.isClarificationRequired && (
                                       <Typography
+                                        component="div"
                                         color="error"
                                         variant="body2"
-                                        mt={1}
+                                        sx={{ wordBreak: "break-word" }}
                                       >
                                         {
                                           isAcademicProgramDetails
