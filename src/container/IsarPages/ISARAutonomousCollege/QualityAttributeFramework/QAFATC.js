@@ -558,7 +558,6 @@ const QAFATC = () => {
           },
         },
       };
-      console.log("form6PayLoad", form6PayLoad);
       submitExtendedCurricularForm6(form6PayLoad);
     } else if (CollegATCCurrentStep == 6) {
       // Governance and Administration Form
