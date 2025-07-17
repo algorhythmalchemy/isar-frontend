@@ -24,24 +24,24 @@ import {
   Avatar,
   useTheme,
   useMediaQuery,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
   TableSortLabel,
   Badge,
-  Zoom,
   Fade,
+  Button,
 } from "@mui/material";
 import {
   Search as SearchIcon,
   FilterList as FilterListIcon,
   Refresh as RefreshIcon,
   ViewColumn as ViewColumnIcon,
-  MoreVert as MoreVertIcon,
   Close as CloseIcon,
   Info as InfoIcon,
+  PictureAsPdf as PdfIcon,
+  Receipt as ReceiptIcon,
+  Block as RejectedIcon,
+  NewReleases as NewIcon,
+  Save as SavedIcon,
+  Payment as PaidIcon,
 } from "@mui/icons-material";
 import {
   getInstituteStatusList,
@@ -63,14 +63,11 @@ const ISARReport = () => {
   const [columnAnchorEl, setColumnAnchorEl] = useState(null);
   const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [dense, setDense] = useState(false);
-  const [selectedRow, setSelectedRow] = useState(null);
-  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("nameOfInstitute");
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState(null);
   const [visibleColumns, setVisibleColumns] = useState({
-    id: true,
     name: true,
     type: true,
     aisheId: true,
@@ -88,6 +85,7 @@ const ISARReport = () => {
     "clarification_created",
     "new",
     "saved",
+    "paid",
   ];
 
   useEffect(() => {
@@ -110,14 +108,14 @@ const ISARReport = () => {
     fetchData();
   }, []);
 
-  const handleViewReport = async () => {
-    if (!selectedRow?.instituteId) return;
+  const handleViewReport = async (instituteId) => {
+    if (!instituteId) return;
 
     try {
       setReportLoading(true);
       setReportError(null);
 
-      const reportData = await getInstituteIRBAReport(selectedRow.instituteId);
+      const reportData = await getInstituteIRBAReport(instituteId);
 
       try {
         const result = await PreviewFilePdf(reportData.data);
@@ -134,6 +132,61 @@ const ISARReport = () => {
       setReportError(err.message || "Failed to fetch report");
     } finally {
       setReportLoading(false);
+    }
+  };
+
+  const handleViewReceipt = async (instituteId) => {
+    // Implement receipt viewing logic here
+    console.log("Viewing receipt for institute:", instituteId);
+  };
+
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case "rejected":
+        return <RejectedIcon fontSize="small" />;
+      case "new":
+        return <NewIcon fontSize="small" />;
+      case "saved":
+        return <SavedIcon fontSize="small" />;
+      case "paid":
+        return <PaidIcon fontSize="small" />;
+      case "accepted":
+      case "clarification_required":
+      case "clarification_created":
+        return <PdfIcon fontSize="small" />;
+      default:
+        return <ReceiptIcon fontSize="small" />;
+    }
+  };
+
+  const getStatusTooltip = (status) => {
+    switch (status) {
+      case "rejected":
+        return "Rejected";
+      case "new":
+        return "New Submission";
+      case "saved":
+        return "Saved Draft";
+      case "paid":
+        return "View Payment Receipt";
+      case "accepted":
+      case "clarification_required":
+      case "clarification_created":
+        return "View IRBA Report";
+      default:
+        return "View Details";
+    }
+  };
+
+  const handleStatusAction = (instituteId, status) => {
+    if (
+      ["accepted", "clarification_required", "clarification_created"].includes(
+        status
+      )
+    ) {
+      handleViewReport(instituteId);
+    } else if (["paid"].includes(status)) {
+      handleViewReceipt(instituteId);
     }
   };
 
@@ -223,28 +276,14 @@ const ISARReport = () => {
     setDense(!dense);
   };
 
-  const handleRowClick = (institute) => {
-    setSelectedRow(institute);
-    setDetailDialogOpen(true);
-  };
-
-  const handleCloseDialog = () => {
-    setDetailDialogOpen(false);
-  };
-
   const handleRefresh = () => {
-    // Implement refresh logic here
-    window.location.reload(); // or fetch data again
-  };
-
-  const handleExport = () => {
-    // Implement export logic here
-    console.log("Exporting data...");
+    window.location.reload();
   };
 
   const getStatusColor = (status) => {
     switch (status) {
       case "accepted":
+      case "paid":
         return "success";
       case "rejected":
         return "error";
@@ -451,12 +490,21 @@ const ISARReport = () => {
               size="small"
             />
             <Typography variant="body2">
-              {key === "id"
-                ? "Institute ID"
-                : key
-                    .split(/(?=[A-Z])/)
-                    .join(" ")
-                    .replace(/\b\w/g, (l) => l.toUpperCase())}
+              {key === "name"
+                ? "Institute Name"
+                : key === "aisheId"
+                ? "AISHE ID"
+                : key === "trackingId"
+                ? "Tracking ID"
+                : key === "email"
+                ? "Email"
+                : key === "mobile"
+                ? "Mobile"
+                : key === "status"
+                ? "Status"
+                : key === "type"
+                ? "Type"
+                : key}
             </Typography>
           </MenuItem>
         ))}
@@ -543,9 +591,7 @@ const ISARReport = () => {
                   <TableRow
                     key={index}
                     hover
-                    onClick={() => handleRowClick(institute)}
                     sx={{
-                      cursor: "pointer",
                       "&:last-child td, &:last-child th": { border: 0 },
                     }}
                   >
@@ -599,20 +645,7 @@ const ISARReport = () => {
                       <TableCell>{institute.mobileNo || "N/A"}</TableCell>
                     )}
                     {visibleColumns.status && (
-                      // <TableCell>
-                      //   <Chip
-                      //     label={formatStatus(institute.status)}
-                      //     size="small"
-                      //     color={getStatusColor(institute.status)}
-                      //     variant="outlined"
-                      //   />
-                      // </TableCell>
-
                       <TableCell>
-                        {/* <Badge
-                          badgeContent={formatStatus(institute.status)}
-                          color={getStatusColor(institute.status)}
-                        /> */}
                         <Typography
                           variant="body2"
                           sx={{
@@ -630,9 +663,65 @@ const ISARReport = () => {
                       </TableCell>
                     )}
                     <TableCell>
-                      <IconButton size="small">
-                        <MoreVertIcon fontSize="small" />
-                      </IconButton>
+                      <Box sx={{ display: "flex", gap: 1 }}>
+                        {/* Show View Payment Receipt for paid and accepted statuses */}
+                        {["paid", "accepted"].includes(institute.status) && (
+                          <Tooltip title="View Payment Receipt">
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleViewReceipt(institute.instituteId)
+                              }
+                              color="primary"
+                            >
+                              <ReceiptIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+
+                        {/* Status-specific action button */}
+                        {[
+                          "accepted",
+                          "clarification_required",
+                          "clarification_created",
+                          "paid",
+                          "rejected",
+                          "new",
+                          "saved",
+                        ].includes(institute.status) && (
+                          <Tooltip title={getStatusTooltip(institute.status)}>
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleStatusAction(
+                                  institute.instituteId,
+                                  institute.status
+                                )
+                              }
+                              color={
+                                institute.status === "rejected"
+                                  ? "error"
+                                  : institute.status === "new"
+                                  ? "info"
+                                  : institute.status === "saved"
+                                  ? "primary"
+                                  : "success"
+                              }
+                              disabled={
+                                reportLoading &&
+                                [
+                                  "accepted",
+                                  "clarification_required",
+                                  "clarification_created",
+                                  "paid",
+                                ].includes(institute.status)
+                              }
+                            >
+                              {getStatusIcon(institute.status)}
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                      </Box>
                     </TableCell>
                   </TableRow>
                 ))
@@ -683,139 +772,8 @@ const ISARReport = () => {
         onRowsPerPageChange={handleChangeRowsPerPage}
         sx={{ borderTop: `1px solid ${theme.palette.divider}` }}
       />
-
-      {/* Detail Dialog */}
-      <Dialog
-        open={detailDialogOpen}
-        onClose={handleCloseDialog}
-        maxWidth="md"
-        fullWidth
-        TransitionComponent={Zoom}
-      >
-        <DialogTitle
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Typography variant="h6">Institute Details</Typography>
-          <IconButton onClick={handleCloseDialog}>
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent dividers>
-          {selectedRow && (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <Box
-                sx={{ display: "flex", alignItems: "center", gap: 2, mb: 2 }}
-              >
-                <Avatar
-                  sx={{
-                    width: 64,
-                    height: 64,
-                    bgcolor: theme.palette.primary.main,
-                  }}
-                >
-                  {selectedRow.nameOfInstitute?.charAt(0) || "N"}
-                </Avatar>
-                <Box>
-                  <Typography variant="h6">
-                    {selectedRow.nameOfInstitute || "N/A"}
-                  </Typography>
-                  <Typography variant="body2" color="textSecondary">
-                    {selectedRow.institutionType || "N/A"} •{" "}
-                    {selectedRow.mhrdAisheId || "N/A"}
-                  </Typography>
-                </Box>
-              </Box>
-
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-                  gap: 2,
-                }}
-              >
-                <DetailItem
-                  label="Tracking ID"
-                  value={selectedRow.instituteTrackingId}
-                />
-                <DetailItem
-                  label="Email"
-                  value={selectedRow.institutionEmailId}
-                />
-                <DetailItem label="Mobile" value={selectedRow.mobileNo} />
-                <DetailItem label="Status" value={selectedRow.status} />
-              </Box>
-            </Box>
-          )}
-        </DialogContent>
-
-        {/* <DialogActions>
-          <Button onClick={handleCloseDialog}>Close</Button>
-          {selectedRow?.status !== "accepted" ? (
-            <Tooltip title="Report only available for accepted institutes">
-              <span>
-                <Button variant="contained" color="primary" disabled>
-                  VIEW REPORT
-                </Button>
-              </span>
-            </Tooltip>
-          ) : (
-            <Button variant="contained" color="primary">
-              VIEW REPORT
-            </Button>
-          )}
-        </DialogActions> */}
-
-        <DialogActions>
-          <Button onClick={handleCloseDialog}>Close</Button>
-          {selectedRow?.status !== "accepted" ? (
-            <Tooltip title="Report only available for accepted institutes">
-              <span>
-                <Button variant="contained" color="primary" disabled>
-                  VIEW REPORT
-                </Button>
-              </span>
-            </Tooltip>
-          ) : (
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleViewReport}
-              disabled={reportLoading}
-            >
-              {reportLoading ? (
-                <>
-                  <CircularProgress size={24} color="inherit" />
-                  <Box component="span" sx={{ ml: 1 }}>
-                    Loading...
-                  </Box>
-                </>
-              ) : (
-                "VIEW REPORT"
-              )}
-            </Button>
-          )}
-          {reportError && (
-            <Typography color="error" variant="body2" sx={{ ml: 2 }}>
-              {reportError}
-            </Typography>
-          )}
-        </DialogActions>
-      </Dialog>
     </Paper>
   );
 };
-
-const DetailItem = ({ label, value, children }) => (
-  <Box>
-    <Typography variant="caption" color="textSecondary">
-      {label}
-    </Typography>
-    {children || <Typography variant="body1">{value || "N/A"}</Typography>}
-  </Box>
-);
 
 export default ISARReport;

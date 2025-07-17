@@ -820,6 +820,7 @@ export const getAllInstitutes = async () => {
         firstName: user.firstName,
         mobileno: user.mobile,
         aisheId: user.aisheId,
+        orgType: user.orgType,
       })) ?? []
     );
   } catch (error) {

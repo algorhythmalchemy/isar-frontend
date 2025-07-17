@@ -22,13 +22,10 @@ export const sidebarItems = [
     text: "Manage IRBA",
     type: "accordion",
     roles: [ROLES?.COORDINATOR],
-    children: [
-      // { text: "IRBA Dashboard", path: routes?.IRBADASHBOARD },
-      { text: "IRBA Table", path: routes?.IRBATABLE },
-    ],
+    children: [{ text: "IRBA Table", path: routes?.IRBATABLE }],
   },
   {
-    text: "Admin Settings",
+    text: "Settings",
     roles: [ROLES?.ADMIN],
     type: "accordion",
     children: [
@@ -72,30 +69,30 @@ export const sidebarItems = [
       },
     ],
   },
-  {
-    text: "Manage DVV",
-    type: "accordion",
-    children: [],
-    roles: [ROLES?.ADMIN],
-  },
-  {
-    text: "Manage Assessment",
-    type: "accordion",
-    children: [],
-    roles: [ROLES?.ADMIN],
-  },
-  {
-    text: "Manage Appeal",
-    type: "accordion",
-    children: [],
-    roles: [ROLES?.ADMIN],
-  },
-  {
-    text: "Manage AQAR",
-    type: "accordion",
-    children: [],
-    roles: [ROLES?.ADMIN],
-  },
+  // {
+  //   text: "Manage DVV",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
+  // {
+  //   text: "Manage Assessment",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
+  // {
+  //   text: "Manage Appeal",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
+  // {
+  //   text: "Manage AQAR",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
   {
     text: "Reports",
     type: "accordion",

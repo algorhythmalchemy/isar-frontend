@@ -22,7 +22,6 @@ import {
   FilterList as FilterListIcon,
 } from "@mui/icons-material";
 import { getAllInstitutes } from "@/lib/axiosApiServices";
-// import * as XLSX from "xlsx";
 
 const AllInstitutes = () => {
   const [institutes, setInstitutes] = useState([]);
@@ -37,6 +36,7 @@ const AllInstitutes = () => {
   const [columnFilters, setColumnFilters] = useState({
     aisheId: "",
     email: "",
+    orgType: "", // <-- Added
     firstName: "",
     mobileno: "",
   });
@@ -60,7 +60,6 @@ const AllInstitutes = () => {
   useEffect(() => {
     let result = institutes;
 
-    // Apply global search
     if (searchText) {
       result = result.filter((item) =>
         Object.values(item).some(
@@ -71,7 +70,6 @@ const AllInstitutes = () => {
       );
     }
 
-    // Apply column filters
     Object.keys(columnFilters).forEach((key) => {
       if (columnFilters[key]) {
         result = result.filter((item) =>
@@ -84,7 +82,7 @@ const AllInstitutes = () => {
     });
 
     setFilteredData(result);
-    setPage(0); // Reset to first page when filters change
+    setPage(0);
   }, [searchText, columnFilters, institutes]);
 
   const handleRequestSort = (property) => {
@@ -93,75 +91,44 @@ const AllInstitutes = () => {
     setOrderBy(property);
   };
 
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
-
+  const handleChangePage = (event, newPage) => setPage(newPage);
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
-  const handleSearchChange = (event) => {
-    setSearchText(event.target.value);
-  };
-
-  const handleColumnFilterChange = (columnName, value) => {
-    setColumnFilters({
-      ...columnFilters,
-      [columnName]: value,
-    });
-  };
-
-  // const handleExport = () => {
-  //   const ws = XLSX.utils.json_to_sheet(filteredData);
-  //   const wb = XLSX.utils.book_new();
-  //   XLSX.utils.book_append_sheet(wb, ws, "Institutes");
-  //   XLSX.writeFile(wb, "institutes.xlsx");
-  // };
+  const handleSearchChange = (event) => setSearchText(event.target.value);
+  const handleColumnFilterChange = (columnName, value) =>
+    setColumnFilters({ ...columnFilters, [columnName]: value });
 
   const stableSort = (array, comparator) => {
-    const stabilizedThis = array.map((el, index) => [el, index]);
-    stabilizedThis.sort((a, b) => {
+    const stabilized = array.map((el, index) => [el, index]);
+    stabilized.sort((a, b) => {
       const order = comparator(a[0], b[0]);
-      if (order !== 0) return order;
-      return a[1] - b[1];
+      return order !== 0 ? order : a[1] - b[1];
     });
-    return stabilizedThis.map((el) => el[0]);
+    return stabilized.map((el) => el[0]);
   };
 
-  const getComparator = (order, orderBy) => {
-    return order === "desc"
+  const getComparator = (order, orderBy) =>
+    order === "desc"
       ? (a, b) => descendingComparator(a, b, orderBy)
       : (a, b) => -descendingComparator(a, b, orderBy);
-  };
 
   const descendingComparator = (a, b, orderBy) => {
-    if (b[orderBy] < a[orderBy]) {
-      return -1;
-    }
-    if (b[orderBy] > a[orderBy]) {
-      return 1;
-    }
+    if (b[orderBy] < a[orderBy]) return -1;
+    if (b[orderBy] > a[orderBy]) return 1;
     return 0;
   };
 
-  if (loading) {
+  if (loading)
     return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
-      >
+      <Box sx={{ display: "flex", justifyContent: "center", height: "100vh" }}>
         <CircularProgress />
       </Box>
     );
-  }
 
-  if (error) {
+  if (error)
     return (
       <Box
         sx={{
@@ -175,32 +142,24 @@ const AllInstitutes = () => {
         <Typography color="error" variant="h6">
           {error}
         </Typography>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={() => window.location.reload()}
-          sx={{ mt: 2 }}
-        >
+        <Button variant="contained" onClick={() => window.location.reload()}>
           Retry
         </Button>
       </Box>
     );
-  }
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h4" gutterBottom sx={{ mb: 3 }}>
+      <Typography variant="h4" gutterBottom>
         All Institutions
       </Typography>
 
       <Toolbar
         sx={{
-          pl: { sm: 2 },
-          pr: { xs: 1, sm: 1 },
-          mb: 2,
           display: "flex",
           flexDirection: { xs: "column", sm: "row" },
           justifyContent: "space-between",
+          mb: 2,
           gap: 2,
         }}
       >
@@ -219,32 +178,22 @@ const AllInstitutes = () => {
           }}
           sx={{ width: { xs: "100%", sm: 300 } }}
         />
-
-        <Box sx={{ display: "flex", gap: 1 }}>
-          <Button
-            variant="outlined"
-            startIcon={<FilterListIcon />}
-            onClick={() => {
-              // Reset all column filters
-              setColumnFilters({
-                aisheId: "",
-                email: "",
-                firstName: "",
-                mobileno: "",
-              });
-              setSearchText("");
-            }}
-          >
-            Clear Filters
-          </Button>
-          {/* <Button
-            variant="contained"
-            startIcon={<FileDownloadIcon />}
-            onClick={handleExport}
-          >
-            Export
-          </Button> */}
-        </Box>
+        <Button
+          variant="outlined"
+          startIcon={<FilterListIcon />}
+          onClick={() => {
+            setColumnFilters({
+              aisheId: "",
+              email: "",
+              orgType: "",
+              firstName: "",
+              mobileno: "",
+            });
+            setSearchText("");
+          }}
+        >
+          Clear Filters
+        </Button>
       </Toolbar>
 
       <TableContainer component={Paper}>
@@ -270,6 +219,7 @@ const AllInstitutes = () => {
                   sx={{ mt: 1, width: "100%" }}
                 />
               </TableCell>
+
               <TableCell>
                 <TableSortLabel
                   active={orderBy === "email"}
@@ -289,6 +239,27 @@ const AllInstitutes = () => {
                   sx={{ mt: 1, width: "100%" }}
                 />
               </TableCell>
+
+              <TableCell>
+                <TableSortLabel
+                  active={orderBy === "orgType"}
+                  direction={orderBy === "orgType" ? order : "asc"}
+                  onClick={() => handleRequestSort("orgType")}
+                >
+                  Org Type
+                </TableSortLabel>
+                <TextField
+                  size="small"
+                  variant="standard"
+                  placeholder="Filter"
+                  value={columnFilters.orgType}
+                  onChange={(e) =>
+                    handleColumnFilterChange("orgType", e.target.value)
+                  }
+                  sx={{ mt: 1, width: "100%" }}
+                />
+              </TableCell>
+
               <TableCell>
                 <TableSortLabel
                   active={orderBy === "firstName"}
@@ -308,6 +279,7 @@ const AllInstitutes = () => {
                   sx={{ mt: 1, width: "100%" }}
                 />
               </TableCell>
+
               <TableCell>
                 <TableSortLabel
                   active={orderBy === "mobileno"}
@@ -336,6 +308,7 @@ const AllInstitutes = () => {
                 <TableRow key={institute.aisheId} hover>
                   <TableCell>{institute.aisheId}</TableCell>
                   <TableCell>{institute.email}</TableCell>
+                  <TableCell>{institute.orgType}</TableCell>
                   <TableCell>{institute.firstName}</TableCell>
                   <TableCell>{institute.mobileno}</TableCell>
                 </TableRow>

@@ -24,24 +24,20 @@ import {
   Avatar,
   useTheme,
   useMediaQuery,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
   TableSortLabel,
   Badge,
-  Zoom,
   Fade,
+  Button,
 } from "@mui/material";
 import {
   Search as SearchIcon,
   FilterList as FilterListIcon,
   Refresh as RefreshIcon,
   ViewColumn as ViewColumnIcon,
-  MoreVert as MoreVertIcon,
   Close as CloseIcon,
   Info as InfoIcon,
+  Receipt as ReceiptIcon,
+  Payment as PaidIcon,
 } from "@mui/icons-material";
 import {
   getInstituteStatusList,
@@ -63,14 +59,11 @@ const TransactionReport = () => {
   const [columnAnchorEl, setColumnAnchorEl] = useState(null);
   const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [dense, setDense] = useState(false);
-  const [selectedRow, setSelectedRow] = useState(null);
-  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("nameOfInstitute");
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState(null);
   const [visibleColumns, setVisibleColumns] = useState({
-    id: true,
     name: true,
     type: true,
     aisheId: true,
@@ -80,15 +73,8 @@ const TransactionReport = () => {
     status: true,
   });
 
-  // Available status options
-  const statusOptions = [
-    "accepted",
-    "rejected",
-    "clarification_required",
-    "clarification_created",
-    "new",
-    "saved",
-  ];
+  // Only "paid" status is available now
+  const statusOptions = ["paid"];
 
   useEffect(() => {
     const fetchData = async () => {
@@ -96,7 +82,11 @@ const TransactionReport = () => {
         setLoading(true);
         const data = await getInstituteStatusList();
         if (data) {
-          setInstitutes(data);
+          // Filter to only show paid institutes
+          const paidInstitutes = data.filter(
+            (institute) => institute.status === "paid"
+          );
+          setInstitutes(paidInstitutes);
         } else {
           setError("No data received");
         }
@@ -110,30 +100,29 @@ const TransactionReport = () => {
     fetchData();
   }, []);
 
-  const handleViewReport = async () => {
-    if (!selectedRow?.instituteId) return;
+  const handleViewReceipt = async (instituteId) => {
+    if (!instituteId) return;
+    console.log("Viewing receipt for institute:", instituteId);
+    // Implement receipt viewing logic here
+  };
 
-    try {
-      setReportLoading(true);
-      setReportError(null);
+  const getStatusIcon = (status) => {
+    if (status === "paid") {
+      return <PaidIcon fontSize="small" />;
+    }
+    return <ReceiptIcon fontSize="small" />;
+  };
 
-      const reportData = await getInstituteIRBAReport(selectedRow.instituteId);
+  const getStatusTooltip = (status) => {
+    if (status === "paid") {
+      return "View Payment Receipt";
+    }
+    return "View Details";
+  };
 
-      try {
-        const result = await PreviewFilePdf(reportData.data);
-        if (result instanceof Blob) {
-          const blobUrl = URL.createObjectURL(result);
-          window.open(blobUrl, "_blank", "noopener,noreferrer");
-        } else {
-          alert("File not available for preview.");
-        }
-      } catch (err) {
-        console.error("Error previewing file:", err);
-      }
-    } catch (err) {
-      setReportError(err.message || "Failed to fetch report");
-    } finally {
-      setReportLoading(false);
+  const handleStatusAction = (instituteId, status) => {
+    if (status === "paid") {
+      handleViewReceipt(instituteId);
     }
   };
 
@@ -196,15 +185,6 @@ const TransactionReport = () => {
     setColumnAnchorEl(null);
   };
 
-  const handleStatusFilterChange = (status) => {
-    setSelectedStatuses((prev) =>
-      prev.includes(status)
-        ? prev.filter((s) => s !== status)
-        : [...prev, status]
-    );
-    setPage(0);
-  };
-
   const handleColumnVisibilityChange = (column) => {
     setVisibleColumns((prev) => ({
       ...prev,
@@ -223,41 +203,15 @@ const TransactionReport = () => {
     setDense(!dense);
   };
 
-  const handleRowClick = (institute) => {
-    setSelectedRow(institute);
-    setDetailDialogOpen(true);
-  };
-
-  const handleCloseDialog = () => {
-    setDetailDialogOpen(false);
-  };
-
   const handleRefresh = () => {
-    // Implement refresh logic here
-    window.location.reload(); // or fetch data again
-  };
-
-  const handleExport = () => {
-    // Implement export logic here
-    console.log("Exporting data...");
+    window.location.reload();
   };
 
   const getStatusColor = (status) => {
-    switch (status) {
-      case "accepted":
-        return "success";
-      case "rejected":
-        return "error";
-      case "clarification_required":
-      case "clarification_created":
-        return "warning";
-      case "new":
-        return "info";
-      case "saved":
-        return "primary";
-      default:
-        return "default";
+    if (status === "paid") {
+      return "success";
     }
+    return "default";
   };
 
   const formatStatus = (status) => {
@@ -392,46 +346,6 @@ const TransactionReport = () => {
         </Box>
       </Box>
 
-      {/* Filter Menu */}
-      <Menu
-        anchorEl={filterAnchorEl}
-        open={Boolean(filterAnchorEl)}
-        onClose={handleMenuClose}
-        TransitionComponent={Fade}
-      >
-        <MenuItem disabled>
-          <Typography variant="subtitle2">Filter by Status</Typography>
-        </MenuItem>
-        {statusOptions.map((status) => (
-          <MenuItem key={status}>
-            <Checkbox
-              checked={selectedStatuses.includes(status)}
-              onChange={() => handleStatusFilterChange(status)}
-              color="primary"
-              size="small"
-            />
-            <Chip
-              label={formatStatus(status)}
-              size="small"
-              color={getStatusColor(status)}
-              variant="outlined"
-              sx={{ ml: 1 }}
-            />
-          </MenuItem>
-        ))}
-        <MenuItem>
-          <Button
-            variant="text"
-            color="primary"
-            size="small"
-            onClick={handleResetFilters}
-            fullWidth
-          >
-            Reset Filters
-          </Button>
-        </MenuItem>
-      </Menu>
-
       {/* Column Visibility Menu */}
       <Menu
         anchorEl={columnAnchorEl}
@@ -451,12 +365,21 @@ const TransactionReport = () => {
               size="small"
             />
             <Typography variant="body2">
-              {key === "id"
-                ? "Institute ID"
-                : key
-                    .split(/(?=[A-Z])/)
-                    .join(" ")
-                    .replace(/\b\w/g, (l) => l.toUpperCase())}
+              {key === "name"
+                ? "Institute Name"
+                : key === "aisheId"
+                ? "AISHE ID"
+                : key === "trackingId"
+                ? "Tracking ID"
+                : key === "email"
+                ? "Email"
+                : key === "mobile"
+                ? "Mobile"
+                : key === "status"
+                ? "Status"
+                : key === "type"
+                ? "Type"
+                : key}
             </Typography>
           </MenuItem>
         ))}
@@ -543,9 +466,7 @@ const TransactionReport = () => {
                   <TableRow
                     key={index}
                     hover
-                    onClick={() => handleRowClick(institute)}
                     sx={{
-                      cursor: "pointer",
                       "&:last-child td, &:last-child th": { border: 0 },
                     }}
                   >
@@ -599,20 +520,7 @@ const TransactionReport = () => {
                       <TableCell>{institute.mobileNo || "N/A"}</TableCell>
                     )}
                     {visibleColumns.status && (
-                      // <TableCell>
-                      //   <Chip
-                      //     label={formatStatus(institute.status)}
-                      //     size="small"
-                      //     color={getStatusColor(institute.status)}
-                      //     variant="outlined"
-                      //   />
-                      // </TableCell>
-
                       <TableCell>
-                        {/* <Badge
-                          badgeContent={formatStatus(institute.status)}
-                          color={getStatusColor(institute.status)}
-                        /> */}
                         <Typography
                           variant="body2"
                           sx={{
@@ -630,9 +538,40 @@ const TransactionReport = () => {
                       </TableCell>
                     )}
                     <TableCell>
-                      <IconButton size="small">
-                        <MoreVertIcon fontSize="small" />
-                      </IconButton>
+                      <Box sx={{ display: "flex", gap: 1 }}>
+                        {/* Only show View Payment Receipt for paid status */}
+                        {institute.status === "paid" && (
+                          <Tooltip title="View Payment Receipt">
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleViewReceipt(institute.instituteId)
+                              }
+                              color="primary"
+                            >
+                              <ReceiptIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+
+                        {/* Status-specific action button */}
+                        {institute.status === "paid" && (
+                          <Tooltip title={getStatusTooltip(institute.status)}>
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleStatusAction(
+                                  institute.instituteId,
+                                  institute.status
+                                )
+                              }
+                              color="success"
+                            >
+                              {getStatusIcon(institute.status)}
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                      </Box>
                     </TableCell>
                   </TableRow>
                 ))
@@ -683,139 +622,8 @@ const TransactionReport = () => {
         onRowsPerPageChange={handleChangeRowsPerPage}
         sx={{ borderTop: `1px solid ${theme.palette.divider}` }}
       />
-
-      {/* Detail Dialog */}
-      <Dialog
-        open={detailDialogOpen}
-        onClose={handleCloseDialog}
-        maxWidth="md"
-        fullWidth
-        TransitionComponent={Zoom}
-      >
-        <DialogTitle
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Typography variant="h6">Institute Details</Typography>
-          <IconButton onClick={handleCloseDialog}>
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent dividers>
-          {selectedRow && (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <Box
-                sx={{ display: "flex", alignItems: "center", gap: 2, mb: 2 }}
-              >
-                <Avatar
-                  sx={{
-                    width: 64,
-                    height: 64,
-                    bgcolor: theme.palette.primary.main,
-                  }}
-                >
-                  {selectedRow.nameOfInstitute?.charAt(0) || "N"}
-                </Avatar>
-                <Box>
-                  <Typography variant="h6">
-                    {selectedRow.nameOfInstitute || "N/A"}
-                  </Typography>
-                  <Typography variant="body2" color="textSecondary">
-                    {selectedRow.institutionType || "N/A"} •{" "}
-                    {selectedRow.mhrdAisheId || "N/A"}
-                  </Typography>
-                </Box>
-              </Box>
-
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-                  gap: 2,
-                }}
-              >
-                <DetailItem
-                  label="Tracking ID"
-                  value={selectedRow.instituteTrackingId}
-                />
-                <DetailItem
-                  label="Email"
-                  value={selectedRow.institutionEmailId}
-                />
-                <DetailItem label="Mobile" value={selectedRow.mobileNo} />
-                <DetailItem label="Status" value={selectedRow.status} />
-              </Box>
-            </Box>
-          )}
-        </DialogContent>
-
-        {/* <DialogActions>
-          <Button onClick={handleCloseDialog}>Close</Button>
-          {selectedRow?.status !== "accepted" ? (
-            <Tooltip title="Report only available for accepted institutes">
-              <span>
-                <Button variant="contained" color="primary" disabled>
-                  VIEW REPORT
-                </Button>
-              </span>
-            </Tooltip>
-          ) : (
-            <Button variant="contained" color="primary">
-              VIEW REPORT
-            </Button>
-          )}
-        </DialogActions> */}
-
-        <DialogActions>
-          <Button onClick={handleCloseDialog}>Close</Button>
-          {selectedRow?.status !== "accepted" ? (
-            <Tooltip title="Report only available for accepted institutes">
-              <span>
-                <Button variant="contained" color="primary" disabled>
-                  VIEW REPORT
-                </Button>
-              </span>
-            </Tooltip>
-          ) : (
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleViewReport}
-              disabled={reportLoading}
-            >
-              {reportLoading ? (
-                <>
-                  <CircularProgress size={24} color="inherit" />
-                  <Box component="span" sx={{ ml: 1 }}>
-                    Loading...
-                  </Box>
-                </>
-              ) : (
-                "VIEW REPORT"
-              )}
-            </Button>
-          )}
-          {reportError && (
-            <Typography color="error" variant="body2" sx={{ ml: 2 }}>
-              {reportError}
-            </Typography>
-          )}
-        </DialogActions>
-      </Dialog>
     </Paper>
   );
 };
-
-const DetailItem = ({ label, value, children }) => (
-  <Box>
-    <Typography variant="caption" color="textSecondary">
-      {label}
-    </Typography>
-    {children || <Typography variant="body1">{value || "N/A"}</Typography>}
-  </Box>
-);
 
 export default TransactionReport;
