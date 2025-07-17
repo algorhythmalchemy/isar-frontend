@@ -370,23 +370,133 @@ const QAFATC = () => {
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (CollegATCCurrentStep == 2) {
       // Infrastructure Form
-      const form3PayLoad = {};
-      // submitInfrastructureForm3(form3PayLoad);
+
+      const form3PayLoad = {
+        physicalInfrastructure: {
+          id: "3.1",
+          facilities: [
+            ...(stepValues?.form1Infrastructure1 ?? []).map((item, index) => {
+              if (index === 3 || index === 4) {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: null,
+                    capacity: item?.number,
+                    facilitiesDescription: item?.details,
+                  },
+                  booleanValue: {
+                    isAvailable: false,
+                    details: "",
+                  },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              } else if (index === 8) {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: "",
+                    capacity: "",
+                    facilitiesDescription: "",
+                  },
+                  booleanValue: {
+                    isAvailable: Boolean(item?.number),
+                    details: item?.details,
+                  },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              } else {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: item?.number,
+                    capacity: null,
+                    facilitiesDescription: item?.details,
+                  },
+                  booleanValue: { isAvailable: false, details: "" },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              }
+            }),
+            ...(stepValues?.form1InfrastructureAuxilliary ?? []).map(
+              (item, index) => {
+                if (
+                  index === 3 ||
+                  index === 4 ||
+                  index == 5 ||
+                  index == 6 ||
+                  index == 7 ||
+                  index == 8
+                ) {
+                  return {
+                    facilityId: index + 11,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: null,
+                      capacity: item?.number,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: {
+                      isAvailable: false,
+                      details: "",
+                    },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                } else {
+                  return {
+                    facilityId: index + 11,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: item?.number,
+                      capacity: null,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: { isAvailable: false, details: "" },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                }
+              }
+            ),
+          ],
+        },
+        learningResources: {
+          id: "3.2",
+          expenditureOnBooks: stepValues?.form1Infrastructure22[0],
+          totalExpenditureExcludingSalary: stepValues?.form1Infrastructure21[0],
+          supportingDocuments: stepValues?.form1Infrastructure2Doc,
+        },
+        researchResources: {
+          id: "3.3",
+          selectedResourceIds: stepValues?.form1Infrastructure3?.map(
+            (item) => item?.optionId
+          ),
+          otherResourceDetails: stepValues?.form1Infrastructure3Other,
+          supportingDocuments: stepValues?.form1Infrastructure3?.map(
+            (item) => item?.documents
+          ),
+        },
+        itInfrastructure: {
+          id: "3.4",
+          totalBandwidthMbps: stepValues?.form1Infrastructure4,
+          desktopsLaptopsForStudentsCount: stepValues?.form1Infrastructure42,
+          supportingDocuments: stepValues?.form1Infrastructure4Doc,
+        },
+        divyangjanFriendlyFacilities: {
+          id: "3.5",
+          selectedFacilityIds: stepValues?.form1Infrastructure5?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form1Infrastructure5?.map(
+            (item) => item?.documents
+          ),
+        },
+      };
+      submitInfrastructureForm3(form3PayLoad);
     } else if (CollegATCCurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
-        // capitalData: {
-        //   capitalIncome: {
-        //     id: "4.1.1",
-        //     data: stepValues?.form1Financial12[0],
-        //     supportingDocuments: stepValues?.form1Financial12Doc,
-        //   },
-        //   capitalExpenditure: {
-        //     id: "4.1.2",
-        //     data: stepValues?.form1Financial14[0],
-        //     supportingDocuments: stepValues?.form1Financial14Doc,
-        //   },
-        // },
         revenueData: {
           revenueIncome: {
             id: "4.1.1",
@@ -399,15 +509,6 @@ const QAFATC = () => {
             supportingDocuments: stepValues?.form1Financial22Doc,
           },
         },
-        // financialSustainabilityControls: {
-        //   id: "4.3",
-        //   selectedSustainabilityIds: stepValues?.form1Financial3.map(
-        //     (item) => item?.optionId
-        //   ),
-        //   supportingDocuments: stepValues?.form1Financial3.map(
-        //     (item) => item?.documents
-        //   ),
-        // },
       };
       submitFinancialResourcesForm4(form4PayLoad);
     } else if (CollegATCCurrentStep == 4) {
@@ -475,11 +576,7 @@ const QAFATC = () => {
           id: "5.7",
           teachingDays: stepValues?.form5TeachingDays[0],
           examToResultDays: stepValues?.form5ExamToResultDays[0],
-          // resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
-          // averageTeachingDays: 0,
-          // examToResultAvg: 0,
-          // resultToDegreeAvg: 0,
         },
       };
       submitLearningTeachingForm5(form5PayLoad);

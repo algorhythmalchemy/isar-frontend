@@ -116,9 +116,7 @@ const initialState = {
       },
     ],
     form1Infrastructure2: "",
-    form1Infrastructure2Year1: "",
-    form1Infrastructure2Year2: "",
-    form1Infrastructure2Year3: "",
+    form1Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form1Infrastructure21: [{ year1: "", year2: "", year3: "" }],
     form1Infrastructure2Doc: [
       {

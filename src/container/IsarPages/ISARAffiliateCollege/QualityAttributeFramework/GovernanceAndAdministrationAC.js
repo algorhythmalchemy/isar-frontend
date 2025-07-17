@@ -298,9 +298,9 @@ function GovernanceAndAdministrationAC() {
                   and non-teaching staff which include the following:
                 </Typography> */}
                 <MultiSelectCheckboxField
-                  name="form7Field6"
-                  value={form7Field6.value}
-                  otherDetailsName="form7Field6OtherDetails"
+                  name="form7Field5"
+                  value={form7Field5.value}
+                  otherDetailsName="form7Field5OtherDetails"
                   options={[
                     "Aptitude development",
                     "Communication development",
@@ -346,9 +346,9 @@ function GovernanceAndAdministrationAC() {
                   grievances
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form7Field7"
-                  value={form7Field7.value}
-                  otherDetailsName="form7Field7OtherDetails"
+                  name="form7Field6"
+                  value={form7Field6.value}
+                  otherDetailsName="form7Field6OtherDetails"
                   options={[
                     "Complaints committee",
                     "Anti-Ragging Cell",
@@ -382,9 +382,9 @@ function GovernanceAndAdministrationAC() {
                   and its egovernance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form7Field8"
-                  value={form7Field8.value}
-                  otherDetailsName="form7Field8OtherDetails"
+                  name="form7Field7"
+                  value={form7Field7.value}
+                  otherDetailsName="form7Field7OtherDetails"
                   options={[
                     "NAD implementation",
                     "ABC implementation",

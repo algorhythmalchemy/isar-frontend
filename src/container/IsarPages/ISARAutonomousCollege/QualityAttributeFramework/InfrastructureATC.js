@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -26,6 +26,62 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import YearField from "@/components/InputFields/YearField";
+import { getInfrastructure } from "../ISARAutonomousAPIServices";
+const table1 = [
+  { id: 1, label: "Teaching Laboratories" },
+  { id: 2, label: "Research labs" },
+  { id: 3, label: "Smart classrooms" },
+  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
+  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
+  { id: 6, label: "Sports facilities" },
+  { id: 7, label: "Playgrounds" },
+  { id: 8, label: "Separate, clean washrooms for girls & boys" },
+  { id: 9, label: "Potable drinking water facilities", type: "radio" },
+  { id: 10, label: "Ladies Common Room" },
+];
+
+const table2 = [
+  { id: 11, label: "Language lab", maxDigits: 2 },
+  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  { id: 13, label: "Gymnasium", maxDigits: 1 },
+  {
+    id: 14,
+    label: "Seminar halls",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 15,
+    label: "Health and wellness center",
+    maxDigits: 1,
+    detailsHint: "Facilities: (Max.250 characters)",
+  },
+  {
+    id: 16,
+    label: "Guest House",
+    maxDigits: 1,
+    detailsHint: "Number of rooms:",
+  },
+  {
+    id: 17,
+    label: "Transportation facilities",
+    maxDigits: 2,
+    detailsHint: "Max.250 characters",
+  },
+  {
+    id: 18,
+    label: "Museum",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 19,
+    label:
+      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
+    maxDigits: 1,
+    detailsHint: "Max.250 characters",
+  },
+];
 
 const InfrastructureATC = () => {
   const { t } = useTranslation();
@@ -44,16 +100,12 @@ const InfrastructureATC = () => {
     useField("form1InfrastructureAuxilliary");
 
   const [infra2, meta2] = useField("form1Infrastructure2");
-  const [infra2Y1, meta2Y1] = useField("form1Infrastructure2Year1");
-  const [infra2Y2, meta2Y2] = useField("form1Infrastructure2Year2");
-  const [infra2Y3, meta2Y3] = useField("form1Infrastructure2Year3");
+  const [infra22, meta22] = useField("form1Infrastructure22");
   const [infra21, meta21] = useField("form1Infrastructure21");
   const [form1Infrastructure2Doc, meta2Doc] = useField(
     "form1Infrastructure2Doc"
   );
-
   const [form1Infrastructure3, meta3] = useField("form1Infrastructure3");
-
   const [infra4, meta4] = useField("form1Infrastructure4");
   const [infra41, meta41] = useField("form1Infrastructure41");
   const [infra42, meta42] = useField("form1Infrastructure42");
@@ -83,6 +135,121 @@ const InfrastructureATC = () => {
       setFieldValue(fieldName, updated);
     }
   };
+
+  const fethDetailsOfData = async () => {
+    try {
+      const res = await getInfrastructure(InstId);
+
+      const essentials = res?.physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "ESSENTIAL")
+        .map((item, idx) => {
+          // now `idx` is the index *within* the filtered list
+          if (idx == 3 || idx == 4) {
+            return {
+              number: item.details?.capacity,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          } else if (idx == 8) {
+            return {
+              number: item.booleanValue?.isAvailable.toString(),
+              details: item.booleanValue?.details,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          } else {
+            return {
+              number: item.details?.text,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          }
+        });
+
+      const auxiliaries = res?.physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "AUXILIARY")
+        .map((item, idx) => {
+          // you can consolidate the multiple `index === ...` checks here too
+          const useCapacity = idx >= 3 && idx <= 8;
+          return {
+            number: useCapacity ? item.details?.capacity : item.details?.text,
+            details: item.details?.facilitiesDescription,
+            supportingDocuments: item.supportingDocuments[0],
+          };
+        });
+
+      setFieldValue("form1Infrastructure1", essentials);
+      setFieldValue("form1InfrastructureAuxilliary", auxiliaries);
+
+      setFieldValue("form1Infrastructure2", [
+        res?.learningResources?.percentageOfExpenditure,
+      ]);
+
+      setFieldValue("form1Infrastructure21", [
+        res?.learningResources?.expenditureOnBooks,
+      ]);
+      setFieldValue("form1Infrastructure22", [
+        res?.learningResources?.totalExpenditureExcludingSalary,
+      ]);
+      setFieldValue(
+        "form1Infrastructure2Doc",
+        res?.learningResources?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "3.2",
+            previewUrl: "",
+          },
+        ]
+      );
+      setFieldValue(
+        "form1Infrastructure3",
+        res?.researchResources?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form1Infrastructure41",
+        res?.itInfrastructure?.studentComputerRatio
+      );
+
+      setFieldValue(
+        "form1Infrastructure4",
+        res?.itInfrastructure?.totalBandwidthMbps
+      );
+      setFieldValue(
+        "form1Infrastructure42",
+        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+      );
+      setFieldValue(
+        "form1Infrastructure4Doc",
+        res?.itInfrastructure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "3.4",
+            previewUrl: "",
+          },
+        ]
+      );
+      setFieldValue(
+        "form1Infrastructure5",
+        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fethDetailsOfData();
+    }
+  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>
@@ -155,11 +322,16 @@ const InfrastructureATC = () => {
               </Box>
             </Box>
             {values?.form1InfrastructureType === "Essential" ? (
-              <FacilitiesTable name={infra1.name} value={infra1.value} />
+              <FacilitiesTable
+                name={infra1.name}
+                value={infra1.value}
+                FACILITIES={table1}
+              />
             ) : (
               <FacilitiesTable2
                 name={form1InfrastructureAuxilliary.name}
                 value={form1InfrastructureAuxilliary.value}
+                FACILITIES={table2}
               />
             )}
           </CardContent>
@@ -207,8 +379,8 @@ const InfrastructureATC = () => {
               )}
             </Typography>
             <FinancialYearField
-              name={infra21.name}
-              value={infra21.value}
+              name={infra22.name}
+              value={infra22.value}
               option={[
                 "Total Revenue expenditure excluding salary (INR in Lakhs)",
               ]}
