@@ -58,7 +58,7 @@ export const sidebarItems = [
         path: routes?.isarUniversityDashboard,
       },
       {
-        text: "Profile of University",
+        text: "Profile of Institution",
         path: routes?.isarUniversityProfileOfUniversity,
       },
       { text: "Executive Summary", path: routes?.ISAR },

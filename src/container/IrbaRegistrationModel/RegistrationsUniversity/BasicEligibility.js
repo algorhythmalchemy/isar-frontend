@@ -36,9 +36,32 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import InputLabel from "@mui/material/InputLabel";
+import Select from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+import FormHelperText from "@mui/material/FormHelperText";
+import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 
 /* Icon ends */
+const getAcademicYearOptions = () => {
+  const today = dayjs();
+  const currentYear = today.year();
 
+  // Cutoff is May 31st. Month is 0-indexed, so May is 4.
+  const cutoffDate = dayjs().month(4).date(31);
+
+  if (today.isAfter(cutoffDate)) {
+    // Current date is ON or AFTER May 31st
+    // Example: July 2025 -> show [2025, 2024, 2023]
+    return [currentYear, currentYear - 1, currentYear - 2];
+  } else {
+    // Current date is BEFORE May 31st
+    // Example: April 2025 -> show [2024, 2023, 2022]
+    return [currentYear - 1, currentYear - 2, currentYear - 3];
+  }
+};
+
+const academicYearOptions = getAcademicYearOptions();
 export default function BasicEligibilityCollege({
   previewData,
   clarificationId,
@@ -358,6 +381,18 @@ export default function BasicEligibilityCollege({
     }
   };
 
+  const handleYear1Change = (event) => {
+    const year1 = event.target.value;
+    setFieldValue("startYear1", year1);
+
+    // Auto-fill Year 2
+    if (year1) {
+      const year2 = String(parseInt(year1, 10) - 1);
+      setFieldValue("startYear2", year2);
+    } else {
+      setFieldValue("startYear2", null);
+    }
+  };
   return (
     <Box>
       <FeildShower
@@ -621,7 +656,7 @@ export default function BasicEligibilityCollege({
                 <Box>
                   <HelpTooltip title="Year of graduation of latest Batch" />
                 </Box>
-                <YearDropdown
+                {/* <YearDropdown
                   disabled={
                     !fieldEstablishmentInfoYear1?.isClarificationRequired
                   }
@@ -638,7 +673,42 @@ export default function BasicEligibilityCollege({
                   helperText={touched.startYear1 && errors.startYear1}
                   sx={textField}
                   required
-                />
+                /> */}
+
+                <Grid item xs={12} md={6}>
+                  <FormControl
+                    fullWidth
+                    required
+                    error={touched.startYear1 && Boolean(errors.startYear1)}
+                  >
+                    <InputLabel id="startYear1-label">
+                      Academic Year 1
+                    </InputLabel>
+                    <Select
+                      disabled={
+                        !fieldEstablishmentInfoYear1?.isClarificationRequired
+                      }
+                      labelId="startYear1-label"
+                      name="startYear1"
+                      value={values.startYear1 || ""}
+                      label="Academic Year 1"
+                      onChange={handleYear1Change}
+                      onBlur={() => formik.setFieldTouched("startYear1", true)}
+                      sx={{ width: "200px" }}
+                    >
+                      {/* The options are now fixed based on the current date */}
+                      {academicYearOptions.map((year) => (
+                        <MenuItem key={year} value={String(year)}>
+                          {year}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {/* The error message from Yup will appear here if validation fails */}
+                    <FormHelperText>
+                      {touched.startYear1 && errors.startYear1}
+                    </FormHelperText>
+                  </FormControl>
+                </Grid>
                 <Typography
                   sx={{
                     color: "red",
@@ -670,7 +740,37 @@ export default function BasicEligibilityCollege({
                 <Box>
                   <HelpTooltip title="Year of graduation of second latest Batch" />
                 </Box>
-                <YearDropdown
+                <FormControl
+                  fullWidth
+                  required
+                  error={touched.startYear1 && Boolean(errors.startYear1)}
+                >
+                  <InputLabel id="startYear1-label">Academic Year 1</InputLabel>
+                  <Select
+                    disabled={
+                      !fieldEstablishmentInfoYear2?.isClarificationRequired
+                    }
+                    labelId="startYear1-label"
+                    name="startYear2"
+                    value={values?.startYear2 || ""}
+                    label="Academic Year 2"
+                    onChange={handleChange}
+                    onBlur={() => formik.setFieldTouched("startYear2", true)}
+                    sx={{ width: "200px" }}
+                  >
+                    {/* The options are now fixed based on the current date */}
+                    {academicYearOptions.map((year) => (
+                      <MenuItem key={year} value={String(year)}>
+                        {year}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                  {/* The error message from Yup will appear here if validation fails */}
+                  <FormHelperText>
+                    {touched.startYear2 && errors.startYear2}
+                  </FormHelperText>
+                </FormControl>
+                {/* <YearDropdown
                   disabled={
                     !fieldEstablishmentInfoYear2?.isClarificationRequired
                   }
@@ -687,7 +787,7 @@ export default function BasicEligibilityCollege({
                   helperText={touched.startYear2 && errors.startYear2}
                   sx={textField}
                   required
-                />
+                /> */}
 
                 <Typography
                   sx={{
