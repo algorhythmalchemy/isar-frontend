@@ -46,8 +46,7 @@ import {
   getInstituteStatusList,
   getInstituteIRBAReport,
   PreviewFilePdf,
-  getPaymentDatilsbyUserId,
-  getPaymentReceiptByOrderId,
+  getPaymentDetailsMediaId,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
 
@@ -150,13 +149,8 @@ const IRBAReport = () => {
       setReportLoading(true);
       setReportError(null);
 
-      const reportData = await getPaymentDatilsbyUserId(instituteId);
-
-      // getPaymentReceiptByOrderId;
-
-      console.log(reportData);
-      alert(instituteId);
-
+      const reportData = await getPaymentDetailsMediaId(instituteId);
+      console.log("PaymentDetailsMediaId >> " + reportData);
       try {
         const result = await PreviewFilePdf(reportData.data);
         if (result instanceof Blob) {

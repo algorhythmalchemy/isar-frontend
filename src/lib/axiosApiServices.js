@@ -847,19 +847,11 @@ export const DownloadMedia = async (mediaId) => {
   return res?.data ?? null;
 };
 
-// Payment Details By InstituteId
-export const getPaymentDatilsbyUserId = async (InstituteId) => {
+// PaymentDetailsMediaId;
+export const getPaymentDetailsMediaId = async (InstituteId) => {
   const token = getAuthToken();
-  const path = `api/payment/getpaymentDatilsbyUserId/${InstituteId}`;
-  const res = await axiosInstance(PAYMENT_REPORT_URL, token).get(path);
-  return res?.data ?? null;
-};
-
-// Payment Receipt By OrderId
-export const getPaymentReceiptByOrderId = async (orderId) => {
-  const token = getAuthToken();
-  const path = `public/report/payment/jasperpdf/export/${orderId}`;
-  const res = await axiosInstance(PAYMENT_REPORT_URL, token).get(path);
+  const path = `payment/getPaymentDetailsMediaId/${InstituteId}/IIQA001`;
+  const res = await axiosInstance(REPORT_URL, token).get(path);
   return res?.data ?? null;
 };
 
