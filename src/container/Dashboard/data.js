@@ -123,7 +123,7 @@ export const sidebarItems = [
     type: "link",
     roles: [ROLES?.ALL],
   },
-  { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
+  // { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
   { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
   { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
 ];
