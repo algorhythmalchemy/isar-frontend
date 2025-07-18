@@ -503,9 +503,6 @@ const ManageUser = () => {
           <PersonIcon fontSize="large" />
           User Management
         </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Manage and organize all user accounts within the system
-        </Typography>
       </Box>
 
       <Card elevation={3} sx={{ mb: 3 }}>
@@ -680,6 +677,7 @@ const ManageUser = () => {
                           size="small"
                           variant="outlined"
                           color="primary"
+                          onClick={() => {}}
                         />
                       </TableCell>
                       <TableCell>
@@ -689,6 +687,7 @@ const ManageUser = () => {
                           }
                           size="small"
                           color="secondary"
+                          onClick={() => {}}
                         />
                       </TableCell>
                       <TableCell>

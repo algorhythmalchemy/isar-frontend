@@ -398,6 +398,7 @@ const RoleGroupsTab = () => {
                         size="small"
                         variant="outlined"
                         color="primary"
+                        onClick={() => {}}
                       />
                     </TableCell>
                     <TableCell>
@@ -938,6 +939,7 @@ const RolesTab = () => {
                         size="small"
                         variant="outlined"
                         color="primary"
+                        onClick={() => {}}
                       />
                     </TableCell>
                     <TableCell>

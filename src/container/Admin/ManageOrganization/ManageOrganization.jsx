@@ -509,6 +509,7 @@ const OrganisationManagement = () => {
                           size="small"
                           variant="outlined"
                           color="primary"
+                          onClick={() => {}}
                         />
                       </TableCell>
                       <TableCell>

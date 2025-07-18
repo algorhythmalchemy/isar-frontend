@@ -13,9 +13,6 @@ const routes = {
   CLARIFICATION: "/clarification",
   IRBADASHBOARD: "/irba",
   IRBATABLE: "/irbatable",
-  TRANSACTIONREPORT: "/reports/transactionreport",
-  IRBAREPORT: "/reports/irbareport",
-  ISARREPORT: "/reports/isarreport",
 
   ISAR: "/isar",
 
@@ -23,10 +20,13 @@ const routes = {
   COORDINATOR_CLARIFICATION_COLLEGE: "/irbatable/college",
   COORDINATOR_CLARIFICATION_UNIVERSITY: "/irbatable/university",
 
-  MANAGEUSER: "/admin/manageuser",
   MANAGEROLE: "/admin/managerole",
+  MANAGEUSER: "/admin/manageuser",
   MANAGEORGANIZATION: "/admin/manageorganization",
   ALLINSTITUTES: "/admin/allinstitutes",
+  TRANSACTIONREPORT: "/reports/transactionreport",
+  IRBAREPORT: "/reports/irbareport",
+  ISARREPORT: "/reports/isarreport",
 
   // ISAR - University (need to be used)
   isarUniversityDashboard: "/isar/university/isardashboard",
