@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AppBar,
   Toolbar,
@@ -39,6 +39,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
 import { sidebarItems } from "@/container/Dashboard/data";
 import Sidebar from "@/container/Dashboard/Sidebar";
+import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -46,11 +47,6 @@ const emblemUrl = "/logos/nationalemblem.png";
 const collegeLogoUrl = "/logos/college.png";
 
 const drawerWidth = 240;
-
-const mockUser = {
-  name: "N.M.S.M. GOVERNMENT COLLEGE, KALPETTA",
-  email: "college@example.com",
-};
 
 const Header = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -69,6 +65,25 @@ const Header = () => {
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
   const sidebarItemsData = sidebarItems;
+
+  const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
+    useState({});
+  const InstId = userInfo?.instituteId;
+
+  const getInstitutestatusType = async () => {
+    try {
+      const res = await getInstitutestatusByType(InstId);
+      setDashboardInstitutionDetails(res);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId !== undefined) {
+      getInstitutestatusType();
+    }
+  }, [InstId]);
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -189,7 +204,7 @@ const Header = () => {
         {userInfo && (
           <Box sx={{ minWidth: 400 }}>
             <Typography variant="h6" component="div" gutterBottom>
-              {userInfo?.given_name}
+              {dashboardInstitutionDetails?.nameOfInstitute}
             </Typography>
             <DialogContentText>
               <strong>Email:</strong> {userInfo?.email}
@@ -236,7 +251,7 @@ const Header = () => {
                 variant="subtitle1"
                 sx={{ ml: 1, fontWeight: "bold" }}
               >
-                NAAC
+                {dashboardInstitutionDetails?.nameOfInstitute}
               </Typography>
             </Box>
 
@@ -321,7 +336,7 @@ const Header = () => {
                       fontWeight: "bold",
                     }}
                   >
-                    {userInfo?.given_name}
+                    {dashboardInstitutionDetails?.nameOfInstitute}{" "}
                   </Button>
                 </>
               ) : (

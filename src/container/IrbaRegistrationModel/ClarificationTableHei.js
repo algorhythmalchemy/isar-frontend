@@ -106,12 +106,14 @@ const ClarificationTableHei = ({
                           })
                         }
                         disabled={
-                          row?.status == STATUS_CLARIFICATIONS?.CREATE
+                          row?.status == STATUS_CLARIFICATIONS?.CREATE ||
+                          row?.status == STATUS_CLARIFICATIONS?.REQUIRED
                             ? false
                             : true
                         }
                       >
-                        {row?.status == STATUS_CLARIFICATIONS?.CREATE
+                        {row?.status == STATUS_CLARIFICATIONS?.CREATE ||
+                        row?.status == STATUS_CLARIFICATIONS?.REQUIRED
                           ? "open"
                           : row?.status == STATUS_CLARIFICATIONS?.SUBMITTED
                           ? "submitted"

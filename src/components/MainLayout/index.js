@@ -36,7 +36,7 @@ export default function MainLayout({ children }) {
   const [theme, setTheme] = useState(createTheme(themeValue));
   const loader = useSelector((state) => state.ui.loader);
   const muiTheme = useTheme();
-  const isMobile = useMediaQuery(muiTheme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(muiTheme.breakpoints.down("md"));
 
   useEffect(() => {
     const newTheme = createTheme(themeValue);
