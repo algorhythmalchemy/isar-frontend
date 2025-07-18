@@ -1,15 +1,36 @@
+import { useAuth } from "@/context/AuthContext";
+import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
 function IsarPages() {
-  const [isarRoutes, setIsarRoutes] = useState("unversity");
   const router = useRouter();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  const getInstitutestatusType = async () => {
+    try {
+      const res = await getInstitutestatusByType(InstId);
+
+      if (res?.institutionType?.toLowerCase() == "university") {
+        router.push("/isar/university/executivesummary");
+      } else if (res?.institutionType?.toLowerCase() == "college") {
+        if (res?.subCategory?.toLowerCase() == "affiliated college") {
+          router.push("/isar/affiliatecollege/executivesummary");
+        } else if (res?.subCategory?.toLowerCase() == "autonomous college") {
+          router.push("/isar/autonomouscollege/executivesummary");
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
-    if (isarRoutes == "unversity") {
-      router.push("/isar/university/executivesummary");
+    if (InstId !== undefined) {
+      getInstitutestatusType();
     }
-  }, []);
+  }, [InstId]);
   return <></>;
 }
 
