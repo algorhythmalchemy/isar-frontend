@@ -1163,7 +1163,12 @@ export default function GeneralInformation({
             {isInstitutionDetails.aisheCertificateDocument
               ?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {
                     isInstitutionDetails.aisheCertificateDocument
                       .clarificationMessage
@@ -1210,7 +1215,12 @@ export default function GeneralInformation({
             {isInstitutionDetails.addressLine1?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.addressLine1.clarificationMessage}
                   </Typography>
                   <TextField
@@ -1256,7 +1266,12 @@ export default function GeneralInformation({
             {isInstitutionDetails.addressLine2?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.addressLine2.clarificationMessage}
                   </Typography>
                   <TextField
@@ -1300,7 +1315,12 @@ export default function GeneralInformation({
             {isInstitutionDetails.state?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.state.clarificationMessage}
                   </Typography>
                   <TextField
@@ -1343,7 +1363,12 @@ export default function GeneralInformation({
             {isInstitutionDetails.district?.isClarificationRequired && (
               <>
                 <FormControl component="fieldset" fullWidth>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.district.clarificationMessage}
                   </Typography>
                   <TextField
@@ -1386,7 +1411,12 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.townOrCity?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.townOrCity.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1439,7 +1469,12 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.pincode?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.pincode.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1495,7 +1530,12 @@ export default function GeneralInformation({
 
               {isInstitutionDetails.locationType?.isClarificationRequired && (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isInstitutionDetails.locationType.clarificationMessage}
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1548,7 +1588,12 @@ export default function GeneralInformation({
             />
             {isInstitutionDetails.websiteUrl?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isInstitutionDetails.websiteUrl.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -1609,7 +1654,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails?.headOfInstitution
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails?.headOfInstitution
                             ?.clarificationMessage
@@ -1666,7 +1716,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails.headDesignation
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails.headDesignation
                             ?.clarificationMessage
@@ -1811,7 +1866,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails.alternateMobileNumber
                             ?.clarificationMessage
@@ -1894,7 +1954,12 @@ export default function GeneralInformation({
                   {isCommunicationDetails.alternateEmailId
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isCommunicationDetails.alternateEmailId
                             .clarificationMessage
@@ -1956,7 +2021,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.iqacDirectorName
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.iqacDirectorName
                             ?.clarificationMessage
@@ -2012,7 +2082,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.directorDesignation
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.directorDesignation
                             .clarificationMessage
@@ -2102,7 +2177,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.primaryMobileNumber
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.primaryMobileNumber
                             .clarificationMessage
@@ -2191,7 +2271,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.alternateMobileNumber
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.alternateMobileNumber
                             .clarificationMessage
@@ -2248,7 +2333,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.officialEmailId
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.officialEmailId
                             .clarificationMessage
@@ -2303,7 +2393,12 @@ export default function GeneralInformation({
                   {isQualityAssuranceDetails.alternateEmailId
                     ?.isClarificationRequired && (
                     <>
-                      <Typography color="error" variant="body2" mt={1}>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
                         {
                           isQualityAssuranceDetails.alternateEmailId
                             .clarificationMessage
@@ -2375,7 +2470,12 @@ export default function GeneralInformation({
             />
             {isClassification.natureByAct?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isClassification.natureByAct.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -2420,7 +2520,12 @@ export default function GeneralInformation({
             />
             {isClassification?.specialStatus?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isClassification?.specialStatus.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -2469,7 +2574,12 @@ export default function GeneralInformation({
             />
             {isClassification.natureByManagement?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isClassification.natureByManagement?.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -2517,7 +2627,12 @@ export default function GeneralInformation({
             />
             {isClassification.genderClassification?.isClarificationRequired && (
               <>
-                <Typography color="error" variant="body2" mt={1}>
+                <Typography
+                  component="div"
+                  color="error"
+                  variant="body2"
+                  sx={{ wordBreak: "break-word" }}
+                >
                   {isClassification.genderClassification.clarificationMessage}
                 </Typography>
                 <FormControl component="fieldset" fullWidth>
@@ -2583,7 +2698,12 @@ export default function GeneralInformation({
               {isMinorityStatus.minorityInstitution
                 ?.isClarificationRequired && (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {isMinorityStatus.minorityInstitution.clarificationMessage}
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -2662,7 +2782,12 @@ export default function GeneralInformation({
               {isMinorityStatus.minorityCertificateDocument
                 ?.isClarificationRequired && (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
                     {
                       isMinorityStatus.minorityCertificateDocument
                         ?.clarificationMessage
@@ -2727,12 +2852,10 @@ export default function GeneralInformation({
             {isClassification?.type?.isClarificationRequired && (
               <>
                 <Typography
+                  component="div"
                   color="error"
                   variant="body2"
-                  mt={1}
-                  sx={{
-                    width: "50px",
-                  }}
+                  sx={{ wordBreak: "break-word" }}
                 >
                   {isClassification?.type?.clarificationMessage}
                 </Typography>
@@ -2779,12 +2902,10 @@ export default function GeneralInformation({
             {isClassification?.discipline?.isClarificationRequired && (
               <>
                 <Typography
+                  component="div"
                   color="error"
                   variant="body2"
-                  mt={1}
-                  sx={{
-                    width: "50px",
-                  }}
+                  sx={{ wordBreak: "break-word" }}
                 >
                   {isClassification?.discipline?.clarificationMessage}
                 </Typography>
@@ -2892,12 +3013,10 @@ export default function GeneralInformation({
                     {isStudentEnrollment[label1]?.isClarificationRequired && (
                       <>
                         <Typography
+                          component="div"
                           color="error"
                           variant="body2"
-                          mt={1}
-                          sx={{
-                            width: "50px",
-                          }}
+                          sx={{ wordBreak: "break-word" }}
                         >
                           {isStudentEnrollment[label1]?.clarificationMessage}
                         </Typography>
@@ -3005,7 +3124,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.cycle
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.cycle
                                   ?.clarificationMessage
@@ -3085,7 +3209,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.grade
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.grade
                                   ?.clarificationMessage
@@ -3143,7 +3272,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.cgpa
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.cgpa
                                   ?.clarificationMessage
@@ -3214,7 +3348,12 @@ export default function GeneralInformation({
                         {isPreviousAccreditation[index]?.declarationDate
                           ?.isClarificationRequired && (
                           <>
-                            <Typography color="error">
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
                               {
                                 isPreviousAccreditation[index]?.declarationDate
                                   ?.clarificationMessage
@@ -3239,7 +3378,7 @@ export default function GeneralInformation({
                         )}
                       </Grid>
 
-                      <Grid size={12}>
+                      {/* <Grid size={12}>
                         {index ===
                           values?.previouslyAccreditedYes.length - 1 && (
                           <Box>
@@ -3272,7 +3411,7 @@ export default function GeneralInformation({
                             </Grid>
                           </Box>
                         )}
-                      </Grid>
+                      </Grid> */}
                     </Grid>
                   </Box>
                 ))}

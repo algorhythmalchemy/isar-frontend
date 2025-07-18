@@ -52,6 +52,44 @@ function ResearchAndInnovationAC() {
     }
   };
 
+  const fetchData = async () => {
+    try {
+      const res = await getResearchInnovationOutcomes(InstId);
+      setFieldValue("form9External1", [
+        res?.externalResearchGrants?.projectsCount,
+      ]);
+      setFieldValue(
+        "form9External2Doc",
+        res?.externalResearchGrants?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form9External3",
+        res?.researchPublications?.journalAndProceedingsCount
+      );
+
+      setFieldValue(
+        "form9External4",
+        res?.researchPublications?.bookAndChapterCount
+      );
+
+      setFieldValue(
+        "form9External5Doc",
+        res?.researchPublications?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+        ]
+      );
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
+
   return (
     <Grid container direction="column" spacing={3}>
       <Grid size={{ xs: 12 }}>

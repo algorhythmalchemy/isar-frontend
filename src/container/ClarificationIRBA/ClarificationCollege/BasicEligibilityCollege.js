@@ -385,47 +385,6 @@ export default function BasicEligibilityCollege({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              1.1 Institutions are required to submit an Affidavit related to
-              submission of valid data for IRBA and ISAR. You are required to
-              submit the signed copy of the Affidavit at the end of the IRBA
-              submission. Please read the Affidavit before proceeding further.
-            </Typography>
-          </Grid>
-          <Grid size={12}>
-            <Box>
-              <Button
-                onClick={downloadPDF}
-                variant="contained"
-                sx={{
-                  height: "43px",
-                  padding: 2.5,
-                  backgroundColor: "#d2dfff",
-                  borderRadius: "10px",
-                  color: "#162f6a",
-                  textTransform: "none",
-                  "&:hover": {
-                    backgroundColor: "#c0d0ff",
-                  },
-                  gap: 1,
-                }}
-                startIcon={<DownloadIcon color="primary" />}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: "'Noto Sans', Helvetica, sans-serif",
-                    fontSize: "18px",
-                    fontWeight: 400,
-                    letterSpacing: "0.5px",
-                    lineHeight: "24.3px",
-                  }}
-                >
-                  Download Template
-                </Typography>
-              </Button>
-            </Box>
-          </Grid>
-          <Grid size={12}>
-            <Typography variant="h6">
               1.2 Date of establishment of the College {requireSpan()}
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>

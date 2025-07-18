@@ -58,6 +58,85 @@ function SustainabilityOutcomesAC() {
     }
   };
 
+  const fetchData = async () => {
+    try {
+      const res = await getSustainabilityOutcomes(InstId);
+
+      setFieldValue("form10Field3", [
+        res?.communityActivities?.nssNccActivities?.activitiesConducted,
+      ]);
+      setFieldValue("form10Field5", [
+        res?.communityActivities?.nssNccActivities?.studentsParticipated,
+      ]);
+
+      setFieldValue("form10Field7", [
+        res?.communityActivities?.collaborationActivities
+          ?.totalCommunityActivities,
+      ]);
+      setFieldValue("form10Field9", [
+        res?.communityActivities?.collaborationActivities
+          ?.collaborationActivitiesConducted,
+      ]);
+
+      setFieldValue(
+        "form10Field10Doc",
+        res?.communityActivities?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form10Field11",
+
+        res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form10Field12",
+        res?.netZeroProgression?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      setFieldValue(
+        "form10OtherMeasureDetails",
+        res?.netZeroProgression?.otherMeasureDetails
+      );
+
+      setFieldValue(
+        "form10Field13",
+        res?.greenAudits?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+
+      const form10Payload = {
+        greenAudits: {
+          id: "10.4",
+          selectedMonitoringIds: stepValues?.form10Field13?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field13?.map(
+            (item) => item?.documents
+          ),
+        },
+      };
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      fetchData();
+    }
+  }, [InstId]);
+
   return (
     <Grid container direction="column" spacing={3}>
       <Grid size={{ xs: 12 }}>

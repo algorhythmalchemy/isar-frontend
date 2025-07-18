@@ -606,19 +606,139 @@ const QAFAC = () => {
         submitGovernanceAndAdministrationForm7(form7Payload);
       } else if (CollegeAfCurrentStep == 7) {
         // Student Outcomes Form
-        const form8Payload = {};
+
+        const form8Payload = {
+          studentEnrollment: {
+            id: "8.1",
+            studentsAdmitted: stepValues?.form8Student2[0],
+            sanctionedSeats: stepValues?.form8Student3[0],
+            supportingDocuments: stepValues?.form8Student4Doc,
+          },
+
+          studentEnrollment: {
+            id: "8.2",
+            studentsAdmitted: stepValues?.form8Student6[0],
+            sanctionedSeats: stepValues?.form8Student7[0],
+            supportingDocuments: stepValues?.form8Student8Doc,
+          },
+          graduateProgression: {
+            id: "8.3",
+            progressionData: {
+              year1: stepValues?.form8Student10[0],
+              year2: stepValues?.form8Student10[1],
+              year3: stepValues?.form8Student10[2],
+            },
+            studentsGraduated: stepValues?.form8Student11[0],
+            supportingDocuments: stepValues?.form2Student2Doc,
+          },
+          awardsAndRecognitions: {
+            id: "8.4",
+            academicAwardsCount: stepValues?.form8Student13,
+            curricularAndSportsAwardsCount: stepValues?.form8Student14,
+            supportingDocuments: stepValues?.form8Student15Doc,
+          },
+          learningExperienceSurvey: {
+            id: "8.5",
+            supportingDocuments: stepValues?.form8Student16Doc,
+          },
+        };
         // submitStudentOutcomesForm8(form8Payload);
       } else if (CollegeAfCurrentStep == 8) {
         // Research & Innovation Outcomes Form
-        const form9Payload = {};
+        const form9Payload = {
+          externalResearchGrants: {
+            id: "9.1",
+            projectsCount: stepValues?.form9External1[0],
+            supportingDocuments: stepValues?.form9External2Doc,
+          },
+          researchPublications: {
+            id: "9.2",
+            journalAndProceedingsCount: stepValues?.form9External3,
+            bookAndChapterCount: stepValues?.form9External4,
+            supportingDocuments: stepValues?.form9External5Doc,
+          },
+        };
         // submitResearchInnovationOutcomesForm9(form9Payload);
       } else if (CollegeAfCurrentStep == 9) {
-        // Sustainability Outcomes Form
-        const form10Payload = {};
+        const form10Payload = {
+          communityActivities: {
+            id: "10.1",
+            nssNccActivities: {
+              activitiesConducted: stepValues?.form10Field3[0],
+              studentsParticipated: stepValues?.form10Field5[0],
+            },
+            collaborationActivities: {
+              totalCommunityActivities: stepValues?.form10Field7[0],
+              collaborationActivitiesConducted: stepValues?.form10Field9[0],
+            },
+            supportingDocuments: stepValues?.form10Field10Doc,
+          },
+          waterAndWasteManagement: {
+            id: "10.2",
+            selectedMeasureIds: stepValues?.form10Field11?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field11?.map(
+              (item) => item?.documents
+            ),
+          },
+          netZeroProgression: {
+            id: "10.3",
+            selectedMeasureIds: stepValues?.form10Field12?.map(
+              (item) => item?.optionId
+            ),
+            otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+            supportingDocuments: stepValues?.form10Field12?.map(
+              (item) => item?.documents
+            ),
+          },
+          greenAudits: {
+            id: "10.4",
+            selectedMonitoringIds: stepValues?.form10Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field13?.map(
+              (item) => item?.documents
+            ),
+          },
+        };
         // submitSustainabilityOutcomesForm10(form10Payload);
       } else if (CollegeAfCurrentStep == 10) {
         // Uniqueness & Impact Form
-        const form11Payload = {};
+        const isInstitutional =
+          stepValues?.form11AttributeType === "institutional";
+        const prefix = isInstitutional ? "form11IU" : "form11S";
+        const form11Payload = {
+          id: "11.1",
+          reportAttributeType: stepValues?.form11AttributeType || "",
+          entryA: {
+            attributeType: stepValues?.form11AttributeType || "",
+            title: stepValues?.[`${prefix}PartA1`] || "",
+            briefNote: stepValues?.[`${prefix}PartA2`] || "",
+            contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
+            conceptualization: stepValues?.[`${prefix}PartA4`] || "",
+            implementationPeriod: stepValues?.[`${prefix}PartA5`] || "",
+            supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
+          },
+          entryB: {
+            stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
+            areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
+            stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
+            resources: stepValues?.[`${prefix}PartB4`] || "",
+            communication: stepValues?.[`${prefix}PartB5`] || "",
+            collaboration: stepValues?.[`${prefix}PartB6`] || "",
+            challenges: stepValues?.[`${prefix}PartB7`] || "",
+            supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
+          },
+          entryC: {
+            successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
+            plan: stepValues?.[`${prefix}PartC2`] || "",
+            impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
+            commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
+            details: stepValues?.[`${prefix}PartC5`] || "",
+            supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
+          },
+        };
         // submitUniquenessImpactForm11(form11Payload);
       }
       setSubmittedData(stepValues);

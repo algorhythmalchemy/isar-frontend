@@ -127,7 +127,7 @@ const initialState = {
     form8Student6: [{ year1: "", year2: "", year3: "" }],
     form8Student7: [{ year1: "", year2: "", year3: "" }],
     form8Student8Doc: [
-      { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+      { purpose: "", fileId: "", questionId: "8.2", previewUrl: "" },
     ],
     form8Student9Auto: "",
     form8Student10: [
@@ -140,7 +140,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
-        questionId: "8.2",
+        questionId: "8.3",
         previewUrl: "",
       },
     ],
@@ -150,7 +150,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
-        questionId: "8.3",
+        questionId: "8.4",
         previewUrl: "",
       },
     ],
@@ -158,7 +158,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
-        questionId: "8.4",
+        questionId: "8.5",
         previewUrl: "",
       },
     ],
