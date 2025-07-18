@@ -148,11 +148,10 @@ const IRBAReport = () => {
     try {
       setReportLoading(true);
       setReportError(null);
-      // alert("getPaymentDetailsMediaId :: " + instituteId);
       const reportData = await getPaymentDetailsMediaId(instituteId);
       console.log("PaymentDetailsMediaId >> " + reportData);
       try {
-        const result = await PreviewFilePdf(reportData.data);
+        const result = await PreviewFilePdf(reportData);
         if (result instanceof Blob) {
           const blobUrl = URL.createObjectURL(result);
           window.open(blobUrl, "_blank", "noopener,noreferrer");
