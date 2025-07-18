@@ -972,3 +972,10 @@ export const getInstitutestatusByType = async (instituteId) => {
   const res = await axiosInstance(AUTH_URL, token).get(path);
   return res?.data ?? null;
 };
+
+export const getUserInfo = async () => {
+  const token = getAuthToken();
+  const path = `api/um/user/get-by-id`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
