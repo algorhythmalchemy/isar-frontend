@@ -41,7 +41,6 @@ import {
   Block as RejectedIcon,
   NewReleases as NewIcon,
   Save as SavedIcon,
-  Payment as PaidIcon,
 } from "@mui/icons-material";
 import {
   getInstituteStatusList,
@@ -50,7 +49,7 @@ import {
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
 
-const ISARReport = () => {
+const IRBAReport = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [institutes, setInstitutes] = useState([]);
@@ -80,13 +79,18 @@ const ISARReport = () => {
 
   // Available status options
   const statusOptions = [
-    "accepted",
-    "rejected",
-    "clarification_required",
-    "clarification_created",
     "new",
     "saved",
     "paid",
+    "assigned",
+    "under_review",
+    "accepted",
+    "rejected",
+    "clarification_created",
+    "clarification_required",
+    "clarification_submitted",
+    "clarification_under_review",
+    "clarification_closed",
   ];
 
   useEffect(() => {
@@ -143,50 +147,45 @@ const ISARReport = () => {
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case "rejected":
-        return <RejectedIcon fontSize="small" />;
       case "new":
-        return <NewIcon fontSize="small" />;
+        return <NewIcon fontSize="small" color="info" />;
       case "saved":
-        return <SavedIcon fontSize="small" />;
-      case "paid":
-        return <PaidIcon fontSize="small" />;
-      case "accepted":
-      case "clarification_required":
-      case "clarification_created":
-        return <PdfIcon fontSize="small" />;
+        return <SavedIcon fontSize="small" color="primary" />;
+      case "rejected":
+        return <RejectedIcon fontSize="small" color="error" />;
       default:
-        return <ReceiptIcon fontSize="small" />;
+        return null;
     }
   };
 
   const getStatusTooltip = (status) => {
     switch (status) {
-      case "rejected":
-        return "Rejected";
       case "new":
         return "New Submission";
       case "saved":
         return "Saved Draft";
-      case "paid":
-        return "View Payment Receipt";
-      case "accepted":
-      case "clarification_required":
-      case "clarification_created":
-        return "View IRBA Report";
+      case "rejected":
+        return "Rejected";
       default:
-        return "View Details";
+        return "";
     }
   };
 
   const handleStatusAction = (instituteId, status) => {
-    if (
-      ["accepted", "clarification_required", "clarification_created"].includes(
-        status
-      )
-    ) {
+    if (status === "accepted") {
       handleViewReport(instituteId);
-    } else if (["paid"].includes(status)) {
+    } else if (
+      [
+        "paid",
+        "assigned",
+        "under_review",
+        "clarification_created",
+        "clarification_required",
+        "clarification_submitted",
+        "clarification_under_review",
+        "clarification_closed",
+      ].includes(status)
+    ) {
       handleViewReceipt(instituteId);
     }
   };
@@ -285,15 +284,20 @@ const ISARReport = () => {
     switch (status) {
       case "accepted":
       case "paid":
+      case "clarification_closed":
         return "success";
       case "rejected":
         return "error";
       case "clarification_required":
       case "clarification_created":
+      case "clarification_submitted":
+      case "clarification_under_review":
+      case "under_review":
         return "warning";
       case "new":
         return "info";
       case "saved":
+      case "assigned":
         return "primary";
       default:
         return "default";
@@ -542,9 +546,45 @@ const ISARReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              {visibleColumns.type && <TableCell>Type</TableCell>}
+              {visibleColumns.type && (
+                <TableCell
+                  sortDirection={orderBy === "institutionType" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "institutionType"}
+                    direction={orderBy === "institutionType" ? order : "asc"}
+                    onClick={() => handleRequestSort("institutionType")}
+                  >
+                    Type
+                    {orderBy === "institutionType" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
               {visibleColumns.subCategory && (
-                <TableCell>Sub Category</TableCell>
+                <TableCell
+                  sortDirection={orderBy === "subCategory" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "subCategory"}
+                    direction={orderBy === "subCategory" ? order : "asc"}
+                    onClick={() => handleRequestSort("subCategory")}
+                  >
+                    Sub Category
+                    {orderBy === "subCategory" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
               )}
               {visibleColumns.aisheId && (
                 <TableCell
@@ -566,9 +606,72 @@ const ISARReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              {visibleColumns.trackingId && <TableCell>Tracking ID</TableCell>}
-              {visibleColumns.email && <TableCell>Email</TableCell>}
-              {visibleColumns.mobile && <TableCell>Mobile</TableCell>}
+              {visibleColumns.trackingId && (
+                <TableCell
+                  sortDirection={
+                    orderBy === "instituteTrackingId" ? order : false
+                  }
+                >
+                  <TableSortLabel
+                    active={orderBy === "instituteTrackingId"}
+                    direction={
+                      orderBy === "instituteTrackingId" ? order : "asc"
+                    }
+                    onClick={() => handleRequestSort("instituteTrackingId")}
+                  >
+                    Tracking ID
+                    {orderBy === "instituteTrackingId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.email && (
+                <TableCell
+                  sortDirection={
+                    orderBy === "institutionEmailId" ? order : false
+                  }
+                >
+                  <TableSortLabel
+                    active={orderBy === "institutionEmailId"}
+                    direction={orderBy === "institutionEmailId" ? order : "asc"}
+                    onClick={() => handleRequestSort("institutionEmailId")}
+                  >
+                    Email
+                    {orderBy === "institutionEmailId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.mobile && (
+                <TableCell
+                  sortDirection={orderBy === "mobileNo" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "mobileNo"}
+                    direction={orderBy === "mobileNo" ? order : "asc"}
+                    onClick={() => handleRequestSort("mobileNo")}
+                  >
+                    Mobile
+                    {orderBy === "mobileNo" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
               {visibleColumns.status && (
                 <TableCell sortDirection={orderBy === "status" ? order : false}>
                   <TableSortLabel
@@ -667,8 +770,46 @@ const ISARReport = () => {
                     )}
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
-                        {/* Show View Payment Receipt for paid and accepted statuses */}
-                        {["paid", "accepted"].includes(institute.status) && (
+                        {/* For accepted status - show both receipt and report icons */}
+                        {institute.status === "accepted" && (
+                          <>
+                            <Tooltip title="View Payment Receipt">
+                              <IconButton
+                                size="small"
+                                onClick={() =>
+                                  handleViewReceipt(institute.instituteId)
+                                }
+                                color="primary"
+                              >
+                                <ReceiptIcon fontSize="small" color="primary" />
+                              </IconButton>
+                            </Tooltip>
+                            <Tooltip title="View IRBA Report">
+                              <IconButton
+                                size="small"
+                                onClick={() =>
+                                  handleViewReport(institute.instituteId)
+                                }
+                                color="success"
+                                disabled={reportLoading}
+                              >
+                                <PdfIcon fontSize="small" color="success" />
+                              </IconButton>
+                            </Tooltip>
+                          </>
+                        )}
+
+                        {/* For payment-related statuses - show only receipt icon */}
+                        {[
+                          "paid",
+                          "assigned",
+                          "under_review",
+                          "clarification_created",
+                          "clarification_required",
+                          "clarification_submitted",
+                          "clarification_under_review",
+                          "clarification_closed",
+                        ].includes(institute.status) && (
                           <Tooltip title="View Payment Receipt">
                             <IconButton
                               size="small"
@@ -677,48 +818,26 @@ const ISARReport = () => {
                               }
                               color="primary"
                             >
-                              <ReceiptIcon fontSize="small" />
+                              <ReceiptIcon fontSize="small" color="primary" />
                             </IconButton>
                           </Tooltip>
                         )}
 
-                        {/* Status-specific action button */}
-                        {[
-                          "accepted",
-                          "clarification_required",
-                          "clarification_created",
-                          "paid",
-                          "rejected",
-                          "new",
-                          "saved",
-                        ].includes(institute.status) && (
+                        {/* For new, saved, rejected - show only status icon */}
+                        {["new", "saved", "rejected"].includes(
+                          institute.status
+                        ) && (
                           <Tooltip title={getStatusTooltip(institute.status)}>
                             <IconButton
                               size="small"
-                              onClick={() =>
-                                handleStatusAction(
-                                  institute.instituteId,
-                                  institute.status
-                                )
-                              }
                               color={
                                 institute.status === "rejected"
                                   ? "error"
                                   : institute.status === "new"
                                   ? "info"
-                                  : institute.status === "saved"
-                                  ? "primary"
-                                  : "success"
+                                  : "primary"
                               }
-                              disabled={
-                                reportLoading &&
-                                [
-                                  "accepted",
-                                  "clarification_required",
-                                  "clarification_created",
-                                  "paid",
-                                ].includes(institute.status)
-                              }
+                              disabled
                             >
                               {getStatusIcon(institute.status)}
                             </IconButton>
@@ -779,4 +898,4 @@ const ISARReport = () => {
   );
 };
 
-export default ISARReport;
+export default IRBAReport;
