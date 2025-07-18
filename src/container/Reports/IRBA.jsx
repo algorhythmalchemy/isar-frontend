@@ -46,6 +46,8 @@ import {
   getInstituteStatusList,
   getInstituteIRBAReport,
   PreviewFilePdf,
+  getPaymentDatilsbyUserId,
+  getPaymentReceiptByOrderId,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
 
@@ -141,8 +143,36 @@ const IRBAReport = () => {
   };
 
   const handleViewReceipt = async (instituteId) => {
-    // Implement receipt viewing logic here
     console.log("Viewing receipt for institute:", instituteId);
+    if (!instituteId) return;
+
+    try {
+      setReportLoading(true);
+      setReportError(null);
+
+      const reportData = await getPaymentDatilsbyUserId(instituteId);
+
+      // getPaymentReceiptByOrderId;
+
+      console.log(reportData);
+      alert(instituteId);
+
+      try {
+        const result = await PreviewFilePdf(reportData.data);
+        if (result instanceof Blob) {
+          const blobUrl = URL.createObjectURL(result);
+          window.open(blobUrl, "_blank", "noopener,noreferrer");
+        } else {
+          alert("File not available for preview.");
+        }
+      } catch (err) {
+        console.error("Error previewing file:", err);
+      }
+    } catch (err) {
+      setReportError(err.message || "Failed to fetch report");
+    } finally {
+      setReportLoading(false);
+    }
   };
 
   const getStatusIcon = (status) => {
