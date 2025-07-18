@@ -15,6 +15,12 @@ export const BASE_URL_MEDIA =
 export const TINYMCE_SCRIPT_URL =
   "https://naacweb-dcstaging.hyderabad.cdac.in/tinymce/tinymce.min.js";
 
+export const SAMPLE_SURVEY_FILE_ALUMNI =
+  "https://naacweb-dcstaging.hyderabad.cdac.in/downloads/aluminiFile.xlsx";
+
+export const SAMPLE_SURVEY_FILE_STUDENT =
+  "https://naacweb-dcstaging.hyderabad.cdac.in/downloads/studentFile.xlsx";
+
 // **************************** STAGING **************************** //
 
 // **************************** PRODUCTION ************************* //
