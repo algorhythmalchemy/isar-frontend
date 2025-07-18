@@ -994,6 +994,18 @@ export default function AcademicInformationCollege({
     }
   };
 
+  useEffect(() => {
+    if (formik.values.programmes.length === 0) {
+      formik.setFieldValue("programmes", [
+        {
+          level: "",
+          numberOfProgrammes: "",
+          disciplines: [],
+        },
+      ]);
+    }
+  }, [formik.values.programmes]);
+
   return (
     <Box>
       <FeildShower
@@ -1012,9 +1024,10 @@ export default function AcademicInformationCollege({
                 sx={{ mt: 1, color: "grey" }}
                 row
                 name="typeOfCollege"
-                value={values.typeOfCollege}
+                value={values.typeOfCollege || " "}
                 onChange={(e) => {
                   const selectedType = e.target.value;
+                  handleChange(e);
                   setFieldValue("typeOfCollege", selectedType);
 
                   if (selectedType === "Stand-alone Institution") {
@@ -1032,7 +1045,7 @@ export default function AcademicInformationCollege({
                     !isCollegeAffiliationDetails.collegeType
                       ?.isClarificationRequired
                   }
-                  value="Affiliated College "
+                  value="Affiliated College"
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Affiliated College"
                 />
