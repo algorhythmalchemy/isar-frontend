@@ -185,9 +185,16 @@ export const handleAcademicInfo = async (
   const affUniv = data.affiliatingUniversities || [];
   formik.setFieldValue("step2", data);
 
+  const collegeType = data.collegeAffiliationDetails?.collegeType?.trim() || "";
+  console.log("collegeType", collegeType);
+  const validTypes = [
+    "Affiliated College",
+    "Autonomous College",
+    "Stand-alone Institution",
+  ];
   formik.setFieldValue(
     "typeOfCollege",
-    data.collegeAffiliationDetails?.collegeType || ""
+    validTypes.includes(collegeType) ? collegeType : ""
   );
   formik.setFieldValue(
     "typeOfCollegeFileId",

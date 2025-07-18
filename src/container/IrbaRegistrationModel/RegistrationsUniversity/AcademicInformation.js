@@ -455,7 +455,7 @@ export default function AcademicInformation({
           section2f: {
             recognitionStatus: getStatusLabel(formik.values.section2f),
 
-            ...(formik.values.section2f === "yes" && {
+            ...(formik.values.section2f === "Yes" && {
               recognitionDocument: {
                 fileId: formik.values.section2fFileId,
                 purpose: "section2f-recognitionDocument",
@@ -467,7 +467,7 @@ export default function AcademicInformation({
           },
           section12b: {
             recognitionStatus: getStatusLabel(formik.values.section12B),
-            ...(formik.values.section12B === "yes" && {
+            ...(formik.values.section12B === "Yes" && {
               recognitionDocument: {
                 fileId: formik.values.section12BFileId,
                 purpose: "section12b-recognitionDocument",
@@ -479,7 +479,7 @@ export default function AcademicInformation({
           },
           section3: {
             recognitionStatus: getStatusLabel(formik.values.section3),
-            ...(formik.values.section3 === "yes" && {
+            ...(formik.values.section3 === "Yes" && {
               recognitionDocument: {
                 fileId: formik.values.section3FileId,
                 purpose: "section3-recognitionDocument",
@@ -490,6 +490,51 @@ export default function AcademicInformation({
             }),
           },
         },
+        // ugcRecognitionDetails: {
+        //   section2f: {
+        //     recognitionStatus: getStatusLabel(formik.values.section2f),
+        //     ...(formik.values.section2fFileId && {
+        //       recognitionDocument: {
+        //         fileId: formik.values.section2fFileId,
+        //         purpose: "section2f-recognitionDocument",
+        //       },
+        //     }),
+        //     ...(formik.values.section2fDate && {
+        //       dateOfRecognition: dayjs(formik.values.section2fDate).format(
+        //         "DD-MM-YYYY"
+        //       ),
+        //     }),
+        //   },
+        //   section12b: {
+        //     recognitionStatus: getStatusLabel(formik.values.section12B),
+        //     ...(formik.values.section12BFileId && {
+        //       recognitionDocument: {
+        //         fileId: formik.values.section12BFileId,
+        //         purpose: "section12b-recognitionDocument",
+        //       },
+        //     }),
+        //     ...(formik.values.section12BDate && {
+        //       dateOfRecognition: dayjs(formik.values.section12BDate).format(
+        //         "DD-MM-YYYY"
+        //       ),
+        //     }),
+        //   },
+        //   section3: {
+        //     recognitionStatus: getStatusLabel(formik.values.section3),
+        //     ...(formik.values.section3FileId && {
+        //       recognitionDocument: {
+        //         fileId: formik.values.section3FileId,
+        //         purpose: "section3-recognitionDocument",
+        //       },
+        //     }),
+        //     ...(formik.values.section3Date && {
+        //       dateOfRecognition: dayjs(formik.values.section3Date).format(
+        //         "DD-MM-YYYY"
+        //       ),
+        //     }),
+        //   },
+        // },
+
         parentMinistryJurisdiction: {
           isUnderJurisdiction: formik.values.isUniversityministry === "yes",
           ...(formik.values.isUniversityministry === "yes" && {
@@ -1710,7 +1755,7 @@ export default function AcademicInformation({
                     }
                     sx={{ color: "grey" }}
                   >
-                    {["yes", "no", "notapplicable"].map((option) => {
+                    {["Yes", "No", "Not Applicable"].map((option) => {
                       return (
                         <FormControlLabel
                           disabled={
@@ -1773,7 +1818,7 @@ export default function AcademicInformation({
                   )}
                 </FormControl>
                 {section?.showFileAndDate &&
-                  values?.[section.name] === "yes" && (
+                  values?.[section.name] === "Yes" && (
                     <>
                       {/* File Upload */}
                       <Box display="flex" mt={1}>

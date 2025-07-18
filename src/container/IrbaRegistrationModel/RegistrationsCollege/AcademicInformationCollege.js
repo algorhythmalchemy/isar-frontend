@@ -121,7 +121,7 @@ export default function AcademicInformationCollege({
 
   const formik = useFormik({
     initialValues: {
-      typeOfCollege: true,
+      typeOfCollege: "",
       typeOfCollegeFile: null,
       typeOfCollegeFileSize: 2,
       typeOfCollegeFileId: null,
@@ -1014,7 +1014,7 @@ export default function AcademicInformationCollege({
                     !isCollegeAffiliationDetails.collegeType
                       ?.isClarificationRequired
                   }
-                  value=" Affiliated College "
+                  value="Affiliated College "
                   control={<Radio sx={{ color: "grey" }} />}
                   label="Affiliated College"
                 />
@@ -1796,7 +1796,7 @@ export default function AcademicInformationCollege({
                     }
                     sx={{ color: "grey" }}
                   >
-                    {["yes", "no", "notapplicable"].map((option) => (
+                    {["Yes", "No", "Not Applicable"].map((option) => (
                       <FormControlLabel
                         disabled={
                           !isSection[section?.label]?.recognitionDocument
@@ -1820,7 +1820,7 @@ export default function AcademicInformationCollege({
                   )}
                 </FormControl>
 
-                {section.showFileAndDate && values[section.name] === "yes" && (
+                {section.showFileAndDate && values[section.name] === "Yes" && (
                   <>
                     {/* File Upload */}
                     <Box display="flex" mt={1}>
