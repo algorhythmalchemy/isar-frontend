@@ -13,6 +13,7 @@ import {
   BASE_URL_UM,
   DASHBOARD_BASE_URL,
   REPORT_URL,
+  PAYMENT_REPORT_URL,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -730,22 +731,19 @@ export const getDashboardStatistics = async () => {
   }
 };
 
-// // Coordinator Dashboard
+// Coordinator Dashboard
 export const getReviewerPerformance = async (reviewerId) => {
   try {
     if (!reviewerId) {
       throw new Error("Reviewer ID is required");
     }
-
     const token = getAuthToken();
     const path = `irba/reviewer/${reviewerId}/performance`;
-
-    const res = await axiosInstance(BASE_URL_UM, token).get(path); // Changed from post to get if appropriate
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
 
     if (!res?.data) {
       throw new Error("No data received from API");
     }
-
     return res.data;
   } catch (error) {
     console.error(
@@ -756,30 +754,69 @@ export const getReviewerPerformance = async (reviewerId) => {
   }
 };
 
+// Fetch all Institute in dashboard
+export const getAllInstitutes = async () => {
+  try {
+    const token = getAuthToken();
+    const path = "user/institute";
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+
+    return (
+      res?.data?.data?.map((user) => ({
+        email: user.email,
+        firstName: user.firstName,
+        mobileno: user.mobile,
+        aisheId: user.aisheId,
+        orgType: user.orgType,
+      })) ?? []
+    );
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
+};
+
 // ***************** END ADMIN DASHBOARD ***************** //
 
 // ***************** REPORTS START *********************** //
 
+// All Institute Status List
 export const getInstituteStatusList = async () => {
-  const token = getAuthToken();
-  const path = `getinstitutestatuslist`;
-  const res = await axiosInstance(AUTH_URL, token).get(path);
-  return res && res.data ? res.data : null;
+  try {
+    const token = getAuthToken();
+    const path = `getinstitutestatuslist`;
+    const res = await axiosInstance(AUTH_URL, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching user institute list:", error);
+    throw error;
+  }
 };
 
+// Institute Status List By InstituteId
 export const getInstituteStatusByInstituteId = async (instituteId) => {
-  const token = getAuthToken();
-  const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
-  const res = await axiosInstance(AUTH_URL, token).get(path);
-  return res && res.data ? res.data : null;
+  try {
+    const token = getAuthToken();
+    const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
+    const res = await axiosInstance(AUTH_URL, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching user institute by institute Id:", error);
+    throw error;
+  }
 };
 
-// http://naacweb-dcstaging.hyderabad.cdac.in/api/report/getInstituteIRBAReport/{instituteId}
+// All Institute IRBA Report
 export const getInstituteIRBAReport = async (instituteId) => {
-  const token = getAuthToken();
-  const path = `getInstituteIRBAReport/${instituteId}`;
-  const res = await axiosInstance(REPORT_URL, token).get(path);
-  return res?.data ?? null;
+  try {
+    const token = getAuthToken();
+    const path = `getInstituteIRBAReport/${instituteId}`;
+    const res = await axiosInstance(REPORT_URL, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching All Institute IRBA :", error);
+    throw error;
+  }
 };
 
 // Preview Media
@@ -810,28 +847,23 @@ export const DownloadMedia = async (mediaId) => {
   return res?.data ?? null;
 };
 
-// ***************** REPORTS END *********************** //
-
-export const getAllInstitutes = async () => {
-  try {
-    const token = getAuthToken();
-    const path = "user/institute";
-    const res = await axiosInstance(BASE_URL_UM, token).get(path);
-
-    return (
-      res?.data?.data?.map((user) => ({
-        email: user.email,
-        firstName: user.firstName,
-        mobileno: user.mobile,
-        aisheId: user.aisheId,
-        orgType: user.orgType,
-      })) ?? []
-    );
-  } catch (error) {
-    console.error("Error fetching users:", error);
-    throw error;
-  }
+// Payment Details By InstituteId
+export const getPaymentDatilsbyUserId = async (InstituteId) => {
+  const token = getAuthToken();
+  const path = `api/payment/getpaymentDatilsbyUserId/${InstituteId}`;
+  const res = await axiosInstance(PAYMENT_REPORT_URL, token).get(path);
+  return res?.data ?? null;
 };
+
+// Payment Receipt By OrderId
+export const getPaymentReceiptByOrderId = async (orderId) => {
+  const token = getAuthToken();
+  const path = `public/report/payment/jasperpdf/export/${orderId}`;
+  const res = await axiosInstance(PAYMENT_REPORT_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+// ***************** REPORTS END *********************** //
 
 export const submitCollegeStep1 = async (id, payload) => {
   const token = getAuthToken();
