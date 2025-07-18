@@ -148,7 +148,7 @@ const IRBAReport = () => {
     try {
       setReportLoading(true);
       setReportError(null);
-
+      // alert("getPaymentDetailsMediaId :: " + instituteId);
       const reportData = await getPaymentDetailsMediaId(instituteId);
       console.log("PaymentDetailsMediaId >> " + reportData);
       try {

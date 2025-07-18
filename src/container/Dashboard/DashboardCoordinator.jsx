@@ -311,7 +311,9 @@ const CoordinatorDashboard = () => {
             icon={<CheckCircleIcon />}
             color={theme.palette.success.main}
             description="Reviewed IRBAs"
-            secondaryValue={`${performanceData.completionRate}% completion`}
+            secondaryValue={`${performanceData.completionRate.toFixed(
+              2
+            )}% completion`}
           />
         </Grid>
 
@@ -396,7 +398,7 @@ const CoordinatorDashboard = () => {
                     data={[
                       {
                         name: "Completion",
-                        value: performanceData.completionRate,
+                        value: performanceData.completionRate.toFixed(2),
                         fill: theme.palette.primary.main,
                       },
                     ]}
@@ -415,7 +417,7 @@ const CoordinatorDashboard = () => {
                         fill: theme.palette.text.primary,
                       }}
                     >
-                      {performanceData.completionRate}%
+                      {performanceData.completionRate.toFixed(2)}%
                     </text>
                     <text
                       x="50%"
