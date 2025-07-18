@@ -20,6 +20,8 @@ import {
   TableHead,
   TableRow,
   Paper,
+  TableSortLabel,
+  TablePagination,
 } from "@mui/material";
 import {
   Tooltip as RechartsTooltip,
@@ -56,9 +58,14 @@ const CoordinatorDashboard = () => {
   const [activePriority, setActivePriority] = useState("ALL");
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-  const [viewAllAssignments, setViewAllAssignments] = useState(false);
   const { userInfo } = useAuth();
   const reviewerId = userInfo?.subId?.toLowerCase();
+
+  // Sorting and pagination state
+  const [order, setOrder] = useState("asc");
+  const [orderBy, setOrderBy] = useState("assignmentId");
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(5);
 
   const transformPriorityLabels = (data) => {
     if (!data?.recentAssignments) return data;
@@ -110,7 +117,7 @@ const CoordinatorDashboard = () => {
 
   const handlePriorityFilter = (priority) => {
     setActivePriority(priority);
-    setViewAllAssignments(false);
+    setPage(0); // Reset to first page when filter changes
   };
 
   const filteredAssignments =
@@ -146,6 +153,47 @@ const CoordinatorDashboard = () => {
     if (days === 1) return "1 day ago";
     return `${days} days ago`;
   };
+
+  // Sorting functions
+  const handleRequestSort = (property) => {
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
+    setOrderBy(property);
+  };
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
+  const getComparator = (order, orderBy) => {
+    return order === "desc"
+      ? (a, b) => descendingComparator(a, b, orderBy)
+      : (a, b) => -descendingComparator(a, b, orderBy);
+  };
+
+  const descendingComparator = (a, b, orderBy) => {
+    if (b[orderBy] < a[orderBy]) {
+      return -1;
+    }
+    if (b[orderBy] > a[orderBy]) {
+      return 1;
+    }
+    return 0;
+  };
+
+  const sortedAssignments = filteredAssignments
+    .slice()
+    .sort(getComparator(order, orderBy));
+
+  const displayedAssignments = sortedAssignments.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage
+  );
 
   if (loading && !refreshing) {
     return (
@@ -562,177 +610,246 @@ const CoordinatorDashboard = () => {
         </Grid>
       </Grid>
 
+      {/* Recent Assignments Table */}
       <Grid item xs={12}>
-        {/* Recent Assignments Table */}
-        <Grid item xs={12}>
-          <TableContainer
-            component={Paper}
+        <TableContainer
+          component={Paper}
+          sx={{
+            borderRadius: 2,
+            boxShadow: theme.shadows[1],
+            background: `linear-gradient(135deg, ${alpha(
+              theme.palette.background.paper,
+              0.9
+            )} 0%, ${alpha(theme.palette.background.paper, 0.95)} 100%)`,
+            border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+          }}
+        >
+          {/* Combined Title and Filter Row */}
+          <Box
             sx={{
-              borderRadius: 2,
-              boxShadow: theme.shadows[1],
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              p: 2,
+              flexDirection: isSmallScreen ? "column" : "row",
+              gap: isSmallScreen ? 2 : 0,
+              borderBottom: `1px solid ${theme.palette.divider}`,
               background: `linear-gradient(135deg, ${alpha(
-                theme.palette.background.paper,
-                0.9
-              )} 0%, ${alpha(theme.palette.background.paper, 0.95)} 100%)`,
-              border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+                theme.palette.primary.main,
+                0.03
+              )} 0%, ${alpha(theme.palette.primary.main, 0.01)} 100%)`,
             }}
           >
-            {/* Combined Title and Filter Row */}
+            <Typography variant="h6" fontWeight="bold">
+              Recent Assignments
+            </Typography>
+
             <Box
               sx={{
                 display: "flex",
-                justifyContent: "space-between",
                 alignItems: "center",
-                p: 2,
-                flexDirection: isSmallScreen ? "column" : "row",
-                gap: isSmallScreen ? 2 : 0,
-                borderBottom: `1px solid ${theme.palette.divider}`,
-                background: `linear-gradient(135deg, ${alpha(
-                  theme.palette.primary.main,
-                  0.03
-                )} 0%, ${alpha(theme.palette.primary.main, 0.01)} 100%)`,
+                gap: 1,
+                flexWrap: "wrap",
               }}
             >
-              <Typography variant="h6" fontWeight="bold">
-                Recent Assignments
-              </Typography>
-
               <Box
                 sx={{
                   display: "flex",
-                  alignItems: "center",
                   gap: 1,
                   flexWrap: "wrap",
+                  mr: isSmallScreen ? 0 : 2,
                 }}
               >
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: 1,
-                    flexWrap: "wrap",
-                    mr: isSmallScreen ? 0 : 2,
-                  }}
-                >
-                  {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map(
-                    (priority) => (
-                      <Chip
-                        key={priority}
-                        label={`${priority} (${priorityCounts[priority]})`}
-                        onClick={() => handlePriorityFilter(priority)}
-                        variant={
-                          activePriority === priority ? "filled" : "outlined"
-                        }
-                        color={
-                          priority === "ASSIGNED"
-                            ? "error"
-                            : priority === "COMPLETE"
-                            ? "success"
-                            : "warning"
-                        }
-                        sx={{
-                          fontWeight:
-                            activePriority === priority ? "bold" : "normal",
-                          cursor: "pointer",
-                          borderRadius: 1,
-                          px: 1,
-                          fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
-                        }}
-                      />
-                    )
-                  )}
-                </Box>
-
-                <Button
-                  variant="text"
-                  size="small"
-                  onClick={() => setViewAllAssignments(!viewAllAssignments)}
-                  sx={{
-                    textTransform: "none",
-                    color: theme.palette.text.secondary,
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {viewAllAssignments ? "View Less" : "View All"}
-                </Button>
+                {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map((priority) => (
+                  <Chip
+                    key={priority}
+                    label={`${priority} (${priorityCounts[priority]})`}
+                    onClick={() => handlePriorityFilter(priority)}
+                    variant={
+                      activePriority === priority ? "filled" : "outlined"
+                    }
+                    color={
+                      priority === "ASSIGNED"
+                        ? "error"
+                        : priority === "COMPLETE"
+                        ? "success"
+                        : "warning"
+                    }
+                    sx={{
+                      fontWeight:
+                        activePriority === priority ? "bold" : "normal",
+                      cursor: "pointer",
+                      borderRadius: 1,
+                      px: 1,
+                      fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                    }}
+                  />
+                ))}
               </Box>
             </Box>
+          </Box>
 
-            {/* Table Content */}
-            {filteredAssignments.length > 0 ? (
-              <>
-                <Table sx={{ minWidth: 650 }} aria-label="assignments table">
-                  <TableHead>
+          {/* Table Content */}
+          {filteredAssignments.length > 0 ? (
+            <>
+              <Table sx={{ minWidth: 650 }} aria-label="assignments table">
+                <TableHead>
+                  <TableRow
+                    sx={{
+                      background: `linear-gradient(135deg, ${alpha(
+                        theme.palette.primary.main,
+                        0.05
+                      )} 0%, ${alpha(theme.palette.primary.main, 0.03)} 100%)`,
+                    }}
+                  >
+                    <TableCell
+                      sx={{ fontWeight: "bold" }}
+                      sortDirection={orderBy === "assignmentId" ? order : false}
+                    >
+                      <TableSortLabel
+                        active={orderBy === "assignmentId"}
+                        direction={orderBy === "assignmentId" ? order : "asc"}
+                        onClick={() => handleRequestSort("assignmentId")}
+                      >
+                        ID
+                      </TableSortLabel>
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "bold" }}
+                      sortDirection={
+                        orderBy === "instituteName" ? order : false
+                      }
+                    >
+                      <TableSortLabel
+                        active={orderBy === "instituteName"}
+                        direction={orderBy === "instituteName" ? order : "asc"}
+                        onClick={() => handleRequestSort("instituteName")}
+                      >
+                        Institute
+                      </TableSortLabel>
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "bold" }}
+                      sortDirection={orderBy === "status" ? order : false}
+                    >
+                      <TableSortLabel
+                        active={orderBy === "status"}
+                        direction={orderBy === "status" ? order : "asc"}
+                        onClick={() => handleRequestSort("status")}
+                      >
+                        Status
+                      </TableSortLabel>
+                    </TableCell>
+                    {!isSmallScreen && (
+                      <>
+                        <TableCell
+                          sx={{ fontWeight: "bold" }}
+                          sortDirection={orderBy === "priority" ? order : false}
+                        >
+                          <TableSortLabel
+                            active={orderBy === "priority"}
+                            direction={orderBy === "priority" ? order : "asc"}
+                            onClick={() => handleRequestSort("priority")}
+                          >
+                            Priority
+                          </TableSortLabel>
+                        </TableCell>
+                        <TableCell
+                          sx={{ fontWeight: "bold" }}
+                          sortDirection={
+                            orderBy === "daysPending" ? order : false
+                          }
+                        >
+                          <TableSortLabel
+                            active={orderBy === "daysPending"}
+                            direction={
+                              orderBy === "daysPending" ? order : "asc"
+                            }
+                            onClick={() => handleRequestSort("daysPending")}
+                          >
+                            Days Pending
+                          </TableSortLabel>
+                        </TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {displayedAssignments.map((assignment) => (
                     <TableRow
+                      key={assignment.assignmentId}
+                      hover
                       sx={{
-                        background: `linear-gradient(135deg, ${alpha(
-                          theme.palette.primary.main,
-                          0.05
-                        )} 0%, ${alpha(
-                          theme.palette.primary.main,
-                          0.03
-                        )} 100%)`,
+                        "&:last-child td, &:last-child th": { border: 0 },
+                        "&:hover": {
+                          background: `linear-gradient(135deg, ${alpha(
+                            theme.palette.primary.main,
+                            0.03
+                          )} 0%, ${alpha(
+                            theme.palette.primary.main,
+                            0.01
+                          )} 100%)`,
+                        },
                       }}
                     >
-                      <TableCell sx={{ fontWeight: "bold" }}>ID</TableCell>
-                      <TableCell sx={{ fontWeight: "bold" }}>
-                        Institute
+                      <TableCell component="th" scope="row">
+                        <Typography variant="body2" fontWeight={500}>
+                          {assignment.assignmentId}
+                        </Typography>
                       </TableCell>
-                      <TableCell sx={{ fontWeight: "bold" }}>Status</TableCell>
-                      {!isSmallScreen && (
-                        <>
-                          <TableCell sx={{ fontWeight: "bold" }}>
-                            Priority
-                          </TableCell>
-                          <TableCell sx={{ fontWeight: "bold" }}>
-                            Days Pending
-                          </TableCell>
-                        </>
-                      )}
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {filteredAssignments
-                      .slice(
-                        0,
-                        viewAllAssignments ? filteredAssignments.length : 5
-                      )
-                      .map((assignment) => (
-                        <TableRow
-                          key={assignment.assignmentId}
-                          hover
+                      <TableCell>
+                        <Tooltip title={assignment.instituteName}>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              fontWeight: 500,
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              maxWidth: 150,
+                            }}
+                          >
+                            {assignment.instituteName}
+                          </Typography>
+                        </Tooltip>
+                      </TableCell>
+                      <TableCell>
+                        <Box
                           sx={{
-                            "&:last-child td, &:last-child th": { border: 0 },
-                            "&:hover": {
-                              background: `linear-gradient(135deg, ${alpha(
-                                theme.palette.primary.main,
-                                0.03
-                              )} 0%, ${alpha(
-                                theme.palette.primary.main,
-                                0.01
-                              )} 100%)`,
-                            },
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
                           }}
                         >
-                          <TableCell component="th" scope="row">
-                            <Typography variant="body2" fontWeight={500}>
-                              {assignment.assignmentId}
-                            </Typography>
-                          </TableCell>
+                          {assignment.status === "COMPLETED" ? (
+                            <CheckCircleIcon color="success" fontSize="small" />
+                          ) : (
+                            <PendingIcon color="info" fontSize="small" />
+                          )}
+                          <Typography variant="body2" fontWeight={500}>
+                            {assignment.status}
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                      {!isSmallScreen && (
+                        <>
                           <TableCell>
-                            <Tooltip title={assignment.instituteName}>
-                              <Typography
-                                variant="body2"
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1,
+                              }}
+                            >
+                              <PriorityIcon
                                 sx={{
-                                  fontWeight: 500,
-                                  whiteSpace: "nowrap",
-                                  overflow: "hidden",
-                                  textOverflow: "ellipsis",
-                                  maxWidth: 150,
+                                  color: getPriorityColor(assignment.priority),
                                 }}
-                              >
-                                {assignment.instituteName}
+                              />
+                              <Typography variant="body2" fontWeight={500}>
+                                {assignment.priority}
                               </Typography>
-                            </Tooltip>
+                            </Box>
                           </TableCell>
                           <TableCell>
                             <Box
@@ -742,105 +859,58 @@ const CoordinatorDashboard = () => {
                                 gap: 1,
                               }}
                             >
-                              {assignment.status === "COMPLETED" ? (
-                                <CheckCircleIcon
-                                  color="success"
-                                  fontSize="small"
-                                />
-                              ) : (
-                                <PendingIcon color="info" fontSize="small" />
-                              )}
+                              <HourglassIcon
+                                fontSize="small"
+                                color="action"
+                                sx={{ opacity: 0.7 }}
+                              />
                               <Typography variant="body2" fontWeight={500}>
-                                {assignment.status}
+                                {formatDaysPending(assignment.daysPending)}
                               </Typography>
                             </Box>
                           </TableCell>
-                          {!isSmallScreen && (
-                            <>
-                              <TableCell>
-                                <Box
-                                  sx={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: 1,
-                                  }}
-                                >
-                                  <PriorityIcon
-                                    sx={{
-                                      color: getPriorityColor(
-                                        assignment.priority
-                                      ),
-                                    }}
-                                  />
-                                  <Typography variant="body2" fontWeight={500}>
-                                    {assignment.priority}
-                                  </Typography>
-                                </Box>
-                              </TableCell>
-                              <TableCell>
-                                <Box
-                                  sx={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: 1,
-                                  }}
-                                >
-                                  <HourglassIcon
-                                    fontSize="small"
-                                    color="action"
-                                    sx={{ opacity: 0.7 }}
-                                  />
-                                  <Typography variant="body2" fontWeight={500}>
-                                    {formatDaysPending(assignment.daysPending)}
-                                  </Typography>
-                                </Box>
-                              </TableCell>
-                            </>
-                          )}
-                        </TableRow>
-                      ))}
-                  </TableBody>
-                </Table>
-                {filteredAssignments.length > 5 && !viewAllAssignments && (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      p: 2,
-                      background: `linear-gradient(135deg, ${alpha(
-                        theme.palette.action.hover,
-                        0.3
-                      )} 0%, ${alpha(theme.palette.action.hover, 0.2)} 100%)`,
-                      borderTop: `1px dashed ${theme.palette.divider}`,
-                    }}
-                  >
-                    <Typography variant="body2" color="text.secondary">
-                      Showing 5 of {filteredAssignments.length} assignments
-                    </Typography>
-                  </Box>
-                )}
-              </>
-            ) : (
-              <Box
+                        </>
+                      )}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <TablePagination
+                rowsPerPageOptions={[5, 10, 25]}
+                component="div"
+                count={filteredAssignments.length}
+                rowsPerPage={rowsPerPage}
+                page={page}
+                onPageChange={handleChangePage}
+                onRowsPerPageChange={handleChangeRowsPerPage}
                 sx={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  minHeight: 200,
+                  borderTop: `1px dashed ${theme.palette.divider}`,
                   background: `linear-gradient(135deg, ${alpha(
                     theme.palette.action.hover,
                     0.3
                   )} 0%, ${alpha(theme.palette.action.hover, 0.2)} 100%)`,
                 }}
-              >
-                <Typography color="text.secondary">
-                  No assignments found for this priority
-                </Typography>
-              </Box>
-            )}
-          </TableContainer>
-        </Grid>
+              />
+            </>
+          ) : (
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                minHeight: 200,
+                background: `linear-gradient(135deg, ${alpha(
+                  theme.palette.action.hover,
+                  0.3
+                )} 0%, ${alpha(theme.palette.action.hover, 0.2)} 100%)`,
+              }}
+            >
+              <Typography color="text.secondary">
+                No assignments found for this priority
+              </Typography>
+            </Box>
+          )}
+        </TableContainer>
       </Grid>
     </Box>
   );
