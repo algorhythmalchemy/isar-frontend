@@ -789,20 +789,19 @@ export const PreviewFilePdf = async (mediaId) => {
   return res?.data ?? null;
 };
 
-// export const previewMedia = async (mediaVersionId) => {
-//   const token = getAuthToken();
-//   const path = `preview-file/${mediaVersionId}`;
-//   const res = await axiosInstance(MEDIA_VIEW_URL, token).get(path);
-//   return res?.data ?? null;
-// };
-
-// // Download Media
-// export const downloadMedia = async (mediaVersionId) => {
-//   const token = getAuthToken();
-//   const path = `download/${mediaVersionId}`;
-//   const res = await axiosInstance(REPORT_URL, token).get(path);
-//   return res?.data ?? null;
-// };
+// Download Media
+export const DownloadMedia = async (mediaId) => {
+  const token = getAuthToken();
+  const path = `media/download/${mediaId}`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).get(path, {
+    responseType: "blob",
+  });
+  return res?.data ?? null;
+};
 
 // ***************** REPORTS END *********************** //
 
@@ -812,8 +811,6 @@ export const getAllInstitutes = async () => {
     const path = "user/institute";
     const res = await axiosInstance(BASE_URL_UM, token).get(path);
 
-    console.log();
-    // Make sure the API returns the required fields
     return (
       res?.data?.data?.map((user) => ({
         email: user.email,

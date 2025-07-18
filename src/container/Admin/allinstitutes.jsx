@@ -68,18 +68,30 @@ const AllInstitutes = () => {
     ...new Set(institutes.map((item) => item.orgType)),
   ].filter(Boolean);
 
-  useEffect(() => {
-    const fetchInstitutes = async () => {
-      try {
-        const data = await getAllInstitutes();
-        setInstitutes(data);
-      } catch (err) {
-        setError(err.message || "Failed to fetch institutes");
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchInstitutes = async () => {
+    try {
+      setLoading(true);
+      const response = await getAllInstitutes();
 
+      if (response) {
+        setInstitutes(response);
+        setFilteredData(response);
+      } else {
+        setError("No data received from server");
+      }
+    } catch (err) {
+      console.error("Fetch error:", err);
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to fetch institutes"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     fetchInstitutes();
   }, []);
 
