@@ -23,7 +23,7 @@ export const sidebarItems = [
     text: "Manage IRBA",
     type: "accordion",
     roles: [ROLES?.COORDINATOR],
-    children: [{ text: "IRBA Table", path: routes?.IRBATABLE }],
+    children: [{ text: "Asssigned Institutes", path: routes?.IRBATABLE }],
   },
   {
     text: "Settings",
