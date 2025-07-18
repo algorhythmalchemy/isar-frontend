@@ -279,11 +279,11 @@ const Header = () => {
             {/* Left Section */}
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
               <img src={redLogoUrl} alt="Red Logo" style={{ height: "50px" }} />
-              <img
+              {/* <img
                 src={emblemUrl}
                 alt="National Emblem"
                 style={{ height: "50px" }}
-              />
+              /> */}
             </Box>
 
             {/* Center Section */}
