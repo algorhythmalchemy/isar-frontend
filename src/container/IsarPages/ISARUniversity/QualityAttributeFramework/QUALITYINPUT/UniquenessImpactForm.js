@@ -29,7 +29,10 @@ const UniquenessImpactForm = ({ setCountValue }) => {
   const [form11IUPartA2, errorform11IUPartA2] = useField("form11IUPartA2");
   const [form11IUPartA3, errorform11IUPartA3] = useField("form11IUPartA3");
   const [form11IUPartA4, errorform11IUPartA4] = useField("form11IUPartA4");
-  const [form11IUPartA5, errorform11IUPartA5] = useField("form11IUPartA5");
+  const [form11IUPartA5, errorform11IUPartA5StarDate] =
+    useField("form11IUPartA5");
+  const [form11IUPartA6, errorform11IUPartA5EndDate] =
+    useField("form11IUPartA6");
   const [form11IUPartASD, errorform11IUPartASD] = useField("form11IUPartASD");
 
   const [form11IUPartB1, errorform11IUPartB1] = useField("form11IUPartB1");
@@ -107,7 +110,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
             setFieldValue("form11IUPartA2", A?.briefNote || "");
             setFieldValue("form11IUPartA3", A?.contextOrLimitations || "");
             setFieldValue("form11IUPartA4", A?.conceptualization || "");
-            setFieldValue("form11IUPartA5", A?.implementationPeriod || "");
+            setFieldValue("form11IUPartA5", A?.implementationPeriodFrom || "");
+            setFieldValue("form11IUPartA6", A?.implementationPeriodTo || "");
             setFieldValue("form11IUPartASD", A?.supportingDocuments || []);
             // Part B
             setFieldValue("form11IUPartB1", B?.stakeholderOrSituatedness || "");
@@ -257,20 +261,70 @@ const UniquenessImpactForm = ({ setCountValue }) => {
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
-        <TextField
-          name={form11IUPartA5.name}
-          value={form11IUPartA5.value}
-          fullWidth
-          multiline
-          minRows={3}
-          label="5. Period of implementation"
-          variant="outlined"
-          onChange={(e) => handleTextFieldChange(e, form11IUPartA5)}
-          error={Boolean(
-            errorform11IUPartA5.touched && errorform11IUPartA5.error
-          )}
-          helperText={errorform11IUPartA5.error}
-        />
+        <Box
+          sx={{
+            border: 1,
+            borderColor: "grey.300",
+            borderRadius: 1,
+            p: 2,
+          }}
+        >
+          <Typography variant="subtitle1" gutterBottom>
+            5. Period of implementation
+          </Typography>
+
+          <Grid container spacing={2} mt={5}>
+            <Grid container spacing={2} alignItems="center">
+              {/* Start Date */}
+              <Grid item xs={12} sm={5}>
+                <TextField
+                  label="Start Date"
+                  type="date"
+                  fullWidth
+                  InputLabelProps={{ shrink: true }}
+                  name="form11IUPartA5"
+                  value={values.form11IUPartA5}
+                  onChange={(e) =>
+                    setFieldValue("form11IUPartA5", e.target.value)
+                  }
+                />
+              </Grid>
+
+              {/* “to” text in the middle */}
+              <Grid item xs={12} sm={2}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Typography variant="h6">to</Typography>
+                </Box>
+              </Grid>
+
+              {/* End Date */}
+              <Grid item xs={12} sm={5}>
+                <TextField
+                  label="End Date"
+                  type="date"
+                  fullWidth
+                  InputLabelProps={{ shrink: true }}
+                  name="form11IUPartA6"
+                  disabled={!values.form11IUPartA5}
+                  inputProps={{
+                    min: values.form11IUPartA5 || undefined,
+                  }}
+                  value={values.form11IUPartA6}
+                  onChange={(e) =>
+                    setFieldValue("form11IUPartA6", e.target.value)
+                  }
+                />
+              </Grid>
+            </Grid>
+          </Grid>
+        </Box>
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>

@@ -317,6 +317,7 @@ const initialState = {
     form11IUPartA3: "",
     form11IUPartA4: "",
     form11IUPartA5: "",
+    form11IUPartA6: "",
     form11IUPartASD: [
       {
         purpose: "",

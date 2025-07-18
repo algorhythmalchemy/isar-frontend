@@ -2513,7 +2513,8 @@ export default function QualityFormContainer() {
           briefNote: stepValues?.[`${prefix}PartA2`] || "",
           contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
           conceptualization: stepValues?.[`${prefix}PartA4`] || "",
-          implementationPeriod: stepValues?.[`${prefix}PartA5`] || "",
+          implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
+          implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
           supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
         },
         entryB: {
