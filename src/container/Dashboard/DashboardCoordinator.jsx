@@ -13,7 +13,15 @@ import {
   CircularProgress,
   Tooltip,
   alpha,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
 } from "@mui/material";
+
 import {
   Tooltip as RechartsTooltip,
   Legend,
@@ -44,7 +52,8 @@ const CoordinatorDashboard = () => {
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("md"));
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMediumScreen = useMediaQuery(theme.breakpoints.between("sm", "md"));
   const [activePriority, setActivePriority] = useState("ALL");
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -245,12 +254,12 @@ const CoordinatorDashboard = () => {
   return (
     <Box
       sx={{
-        p: isSmallScreen ? 2 : 3,
+        p: isSmallScreen ? 2 : isMediumScreen ? 3 : 4,
         width: "100%",
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        gap: 3,
+        gap: isSmallScreen ? 2 : 3,
         backgroundColor: theme.palette.background.default,
       }}
     >
@@ -260,7 +269,7 @@ const CoordinatorDashboard = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mb: 2,
+          mb: isSmallScreen ? 1 : 2,
         }}
       >
         <Box>
@@ -270,18 +279,26 @@ const CoordinatorDashboard = () => {
         </Box>
       </Box>
 
-      {/* First Cards */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      {/* First Cards - Stats */}
+      <Grid
+        container
+        spacing={isSmallScreen ? 1 : 2}
+        sx={{
+          mb: isSmallScreen ? 2 : 3,
+          flexGrow: 1,
+          display: "flex",
+          flexWrap: "wrap",
+        }}
+      >
         {/* Total Assigned */}
         <Grid
-          item
-          xs={12}
-          sm={6}
-          md={3}
+          container
+          spacing={isSmallScreen ? 1 : 2}
           sx={{
+            flexGrow: 1,
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "20%",
+            gap: isSmallScreen ? 2 : 3,
           }}
         >
           <StatCard
@@ -295,14 +312,13 @@ const CoordinatorDashboard = () => {
 
         {/* Completed */}
         <Grid
-          item
-          xs={12}
-          sm={6}
-          md={3}
+          container
+          spacing={isSmallScreen ? 1 : 2}
           sx={{
+            flexGrow: 1,
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "20%",
+            gap: isSmallScreen ? 2 : 3,
           }}
         >
           <StatCard
@@ -319,14 +335,13 @@ const CoordinatorDashboard = () => {
 
         {/* Pending */}
         <Grid
-          item
-          xs={12}
-          sm={6}
-          md={3}
+          container
+          spacing={isSmallScreen ? 1 : 2}
           sx={{
+            flexGrow: 1,
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "20%",
+            gap: isSmallScreen ? 2 : 3,
           }}
         >
           <StatCard
@@ -341,14 +356,13 @@ const CoordinatorDashboard = () => {
 
         {/* Performance */}
         <Grid
-          item
-          xs={12}
-          sm={6}
-          md={3}
+          container
+          spacing={isSmallScreen ? 1 : 2}
           sx={{
+            flexGrow: 1,
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "20%",
+            gap: isSmallScreen ? 2 : 3,
           }}
         >
           <StatCard
@@ -362,24 +376,34 @@ const CoordinatorDashboard = () => {
         </Grid>
       </Grid>
 
-      {/* Second Row */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      {/* Second Row - Charts and Assignments */}
+      <Grid
+        container
+        spacing={isSmallScreen ? 1 : 2}
+        sx={{
+          mb: isSmallScreen ? 2 : 3,
+          flexGrow: 1,
+          display: "flex",
+          flexWrap: "wrap",
+        }}
+      >
         {/* Performance Summary */}
         <Grid
-          item
-          xs={12}
-          md={3}
+          container
+          spacing={isSmallScreen ? 1 : 2}
           sx={{
+            flexGrow: 1,
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "15%",
+            gap: isSmallScreen ? 2 : 3,
           }}
         >
           <Card
             sx={{
-              borderRadius: 4,
-              boxShadow: theme.shadows[2],
+              borderRadius: 2,
+              boxShadow: theme.shadows[1],
               height: "100%",
+              minHeight: 400, // Set a minimum height to match
               display: "flex",
               flexDirection: "column",
             }}
@@ -390,7 +414,7 @@ const CoordinatorDashboard = () => {
               </Typography>
 
               {/* Radial Progress */}
-              <Box sx={{ height: 200, mt: 2 }}>
+              <Box sx={{ height: 200, mt: 1 }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <RadialBarChart
                     innerRadius="70%"
@@ -436,7 +460,7 @@ const CoordinatorDashboard = () => {
               </Box>
 
               {/* Performance Metrics */}
-              <Box sx={{ mt: 3 }}>
+              <Box sx={{ mt: 2 }}>
                 <PerformanceMetric
                   label="Review Speed"
                   value={`${performanceData.avgReviewTimeHours}h`}
@@ -456,19 +480,19 @@ const CoordinatorDashboard = () => {
 
         {/* Completion Progress */}
         <Grid
-          item
-          xs={12}
-          md={3}
+          container
+          spacing={isSmallScreen ? 1 : 2}
           sx={{
+            flexGrow: 1,
             display: "flex",
             flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "15%",
+            gap: isSmallScreen ? 2 : 3,
           }}
         >
           <Card
             sx={{
-              borderRadius: 4,
-              boxShadow: theme.shadows[2],
+              borderRadius: 2,
+              boxShadow: theme.shadows[1],
               height: "100%",
               display: "flex",
               flexDirection: "column",
@@ -521,239 +545,266 @@ const CoordinatorDashboard = () => {
             </CardContent>
           </Card>
         </Grid>
+      </Grid>
 
-        {/* Recent Assignments */}
-        <Grid
-          item
-          xs={12}
-          md={6}
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            minWidth: isSmallScreen ? "100%" : "60%",
-          }}
-        >
-          <Card
+      <Grid item xs={12}>
+        {/* Recent Assignments Table */}
+        <Grid item xs={12}>
+          <TableContainer
+            component={Paper}
             sx={{
-              borderRadius: 4,
-              boxShadow: theme.shadows[2],
+              borderRadius: 2,
+              boxShadow: theme.shadows[1],
             }}
           >
-            <CardContent>
+            {/* Combined Title and Filter Row */}
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                p: 2,
+                flexDirection: isSmallScreen ? "column" : "row",
+                gap: isSmallScreen ? 2 : 0,
+                borderBottom: `1px solid ${theme.palette.divider}`,
+                backgroundColor: theme.palette.background.paper,
+              }}
+            >
+              <Typography variant="h6" fontWeight="bold">
+                Recent Assignments
+              </Typography>
+
               <Box
                 sx={{
                   display: "flex",
-                  justifyContent: "space-between",
                   alignItems: "center",
-                  mb: 3,
+                  gap: 1,
+                  flexWrap: "wrap",
                 }}
               >
-                <Typography variant="h6" fontWeight="bold">
-                  Recent Assignments
-                </Typography>
-                <Box sx={{ display: "flex", gap: 1 }}>
-                  <Button
-                    variant="text"
-                    size="small"
-                    onClick={() => setViewAllAssignments(!viewAllAssignments)}
-                    sx={{
-                      textTransform: "none",
-                      color: theme.palette.text.secondary,
-                    }}
-                  >
-                    {viewAllAssignments ? "View Less" : "View All"}
-                  </Button>
-                </Box>
-              </Box>
-
-              <Box sx={{ mb: 3, display: "flex", gap: 1, flexWrap: "wrap" }}>
-                {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map((priority) => (
-                  <Chip
-                    key={priority}
-                    label={`${priority} (${priorityCounts[priority]})`}
-                    onClick={() => handlePriorityFilter(priority)}
-                    variant={
-                      activePriority === priority ? "filled" : "outlined"
-                    }
-                    color={
-                      priority === "ASSIGNED"
-                        ? "error"
-                        : priority === "COMPLETE"
-                        ? "success"
-                        : "warning"
-                    }
-                    sx={{
-                      fontWeight:
-                        activePriority === priority ? "bold" : "normal",
-                      cursor: "pointer",
-                      borderRadius: 2,
-                      px: 1,
-                    }}
-                  />
-                ))}
-              </Box>
-
-              {/* Assignments Table */}
-              {filteredAssignments.length > 0 ? (
-                <Box
-                  sx={{
-                    overflow: "auto",
-                    borderRadius: 3,
-                    border: `1px solid ${theme.palette.divider}`,
-                    backgroundColor: theme.palette.background.paper,
-                  }}
-                >
-                  <Box
-                    sx={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr 1fr 1fr 1fr",
-                      p: 1,
-                      backgroundColor: alpha(theme.palette.primary.main, 0.05),
-                      borderBottom: `1px solid ${theme.palette.divider}`,
-                      fontWeight: "bold",
-                      minWidth: 700,
-                    }}
-                  >
-                    <Typography variant="subtitle2">ID</Typography>
-                    <Typography variant="subtitle2">Institute</Typography>
-                    <Typography variant="subtitle2">Status</Typography>
-                    <Typography
-                      variant="subtitle2"
-                      sx={{ display: { xs: "none", sm: "block" } }}
-                    >
-                      Priority
-                    </Typography>
-                    <Typography variant="subtitle2">Days Pending</Typography>
-                  </Box>
-
-                  {filteredAssignments
-                    .slice(
-                      0,
-                      viewAllAssignments ? filteredAssignments.length : 5
-                    )
-                    .map((assignment) => (
-                      <Box
-                        key={assignment.assignmentId}
-                        sx={{
-                          display: "grid",
-                          gridTemplateColumns: "1fr 1fr 1fr 1fr 1fr",
-                          p: 2,
-                          borderBottom: `1px solid ${theme.palette.divider}`,
-                          "&:last-child": { borderBottom: "none" },
-                          "&:hover": {
-                            backgroundColor: alpha(
-                              theme.palette.primary.main,
-                              0.03
-                            ),
-                          },
-                          minWidth: 700,
-                        }}
-                      >
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            fontWeight: 500,
-                            display: "flex",
-                            alignItems: "center",
-                          }}
-                        >
-                          {assignment.assignmentId}
-                        </Typography>
-                        <Tooltip title={assignment.instituteName}>
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontWeight: 500,
-                              whiteSpace: "nowrap",
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              display: "flex",
-                              alignItems: "center",
-                            }}
-                          >
-                            {assignment.instituteName}
-                          </Typography>
-                        </Tooltip>
-                        <Box sx={{ display: "flex", alignItems: "center" }}>
-                          <Typography
-                            variant="body2"
-                            fontWeight={500}
-                            color={
-                              assignment.status === "COMPLETED"
-                                ? "success"
-                                : "info"
-                            }
-                          >
-                            {assignment.status}
-                          </Typography>
-                        </Box>
-                        <Box
-                          sx={{
-                            display: { xs: "none", sm: "flex" },
-                            alignItems: "center",
-                            gap: 1,
-                          }}
-                        >
-                          <PriorityIcon
-                            sx={{
-                              color: getPriorityColor(assignment.priority),
-                            }}
-                          />
-                          <Typography variant="body2" fontWeight={500}>
-                            {assignment.priority}
-                          </Typography>
-                        </Box>
-                        <Box
-                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                        >
-                          <HourglassIcon
-                            fontSize="small"
-                            color="action"
-                            sx={{ opacity: 0.7 }}
-                          />
-                          <Typography variant="body2" fontWeight={500}>
-                            {formatDaysPending(assignment.daysPending)}
-                          </Typography>
-                        </Box>
-                      </Box>
-                    ))}
-
-                  {filteredAssignments.length > 5 && !viewAllAssignments && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        p: 2,
-                        backgroundColor: alpha(theme.palette.action.hover, 0.3),
-                        borderBottom: `1px dashed ${theme.palette.divider}`,
-                      }}
-                    >
-                      <Typography variant="body2" color="text.secondary">
-                        Showing 5 of {filteredAssignments.length} assignments
-                      </Typography>
-                    </Box>
-                  )}
-                </Box>
-              ) : (
                 <Box
                   sx={{
                     display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    minHeight: 200,
-                    backgroundColor: alpha(theme.palette.action.hover, 0.3),
-                    borderRadius: 3,
-                    border: `1px dashed ${theme.palette.divider}`,
+                    gap: 1,
+                    flexWrap: "wrap",
+                    mr: isSmallScreen ? 0 : 2,
                   }}
                 >
-                  <Typography color="text.secondary">
-                    No assignments found for this priority
-                  </Typography>
+                  {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map(
+                    (priority) => (
+                      <Chip
+                        key={priority}
+                        label={`${priority} (${priorityCounts[priority]})`}
+                        onClick={() => handlePriorityFilter(priority)}
+                        variant={
+                          activePriority === priority ? "filled" : "outlined"
+                        }
+                        color={
+                          priority === "ASSIGNED"
+                            ? "error"
+                            : priority === "COMPLETE"
+                            ? "success"
+                            : "warning"
+                        }
+                        sx={{
+                          fontWeight:
+                            activePriority === priority ? "bold" : "normal",
+                          cursor: "pointer",
+                          borderRadius: 1,
+                          px: 1,
+                          fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                        }}
+                      />
+                    )
+                  )}
                 </Box>
-              )}
-            </CardContent>
-          </Card>
+
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => setViewAllAssignments(!viewAllAssignments)}
+                  sx={{
+                    textTransform: "none",
+                    color: theme.palette.text.secondary,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {viewAllAssignments ? "View Less" : "View All"}
+                </Button>
+              </Box>
+            </Box>
+
+            {/* Table Content */}
+            {filteredAssignments.length > 0 ? (
+              <>
+                <Table sx={{ minWidth: 650 }} aria-label="assignments table">
+                  <TableHead>
+                    <TableRow
+                      sx={{
+                        backgroundColor: alpha(
+                          theme.palette.primary.main,
+                          0.05
+                        ),
+                      }}
+                    >
+                      <TableCell sx={{ fontWeight: "bold" }}>ID</TableCell>
+                      <TableCell sx={{ fontWeight: "bold" }}>
+                        Institute
+                      </TableCell>
+                      <TableCell sx={{ fontWeight: "bold" }}>Status</TableCell>
+                      {!isSmallScreen && (
+                        <>
+                          <TableCell sx={{ fontWeight: "bold" }}>
+                            Priority
+                          </TableCell>
+                          <TableCell sx={{ fontWeight: "bold" }}>
+                            Days Pending
+                          </TableCell>
+                        </>
+                      )}
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {filteredAssignments
+                      .slice(
+                        0,
+                        viewAllAssignments ? filteredAssignments.length : 5
+                      )
+                      .map((assignment) => (
+                        <TableRow
+                          key={assignment.assignmentId}
+                          hover
+                          sx={{
+                            "&:last-child td, &:last-child th": { border: 0 },
+                            "&:hover": {
+                              backgroundColor: alpha(
+                                theme.palette.primary.main,
+                                0.03
+                              ),
+                            },
+                          }}
+                        >
+                          <TableCell component="th" scope="row">
+                            <Typography variant="body2" fontWeight={500}>
+                              {assignment.assignmentId}
+                            </Typography>
+                          </TableCell>
+                          <TableCell>
+                            <Tooltip title={assignment.instituteName}>
+                              <Typography
+                                variant="body2"
+                                sx={{
+                                  fontWeight: 500,
+                                  whiteSpace: "nowrap",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  maxWidth: 150,
+                                }}
+                              >
+                                {assignment.instituteName}
+                              </Typography>
+                            </Tooltip>
+                          </TableCell>
+                          <TableCell>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1,
+                              }}
+                            >
+                              {assignment.status === "COMPLETED" ? (
+                                <CheckCircleIcon
+                                  color="success"
+                                  fontSize="small"
+                                />
+                              ) : (
+                                <PendingIcon color="info" fontSize="small" />
+                              )}
+                              <Typography variant="body2" fontWeight={500}>
+                                {assignment.status}
+                              </Typography>
+                            </Box>
+                          </TableCell>
+                          {!isSmallScreen && (
+                            <>
+                              <TableCell>
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                  }}
+                                >
+                                  <PriorityIcon
+                                    sx={{
+                                      color: getPriorityColor(
+                                        assignment.priority
+                                      ),
+                                    }}
+                                  />
+                                  <Typography variant="body2" fontWeight={500}>
+                                    {assignment.priority}
+                                  </Typography>
+                                </Box>
+                              </TableCell>
+                              <TableCell>
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                  }}
+                                >
+                                  <HourglassIcon
+                                    fontSize="small"
+                                    color="action"
+                                    sx={{ opacity: 0.7 }}
+                                  />
+                                  <Typography variant="body2" fontWeight={500}>
+                                    {formatDaysPending(assignment.daysPending)}
+                                  </Typography>
+                                </Box>
+                              </TableCell>
+                            </>
+                          )}
+                        </TableRow>
+                      ))}
+                  </TableBody>
+                </Table>
+                {filteredAssignments.length > 5 && !viewAllAssignments && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      p: 2,
+                      backgroundColor: alpha(theme.palette.action.hover, 0.3),
+                      borderTop: `1px dashed ${theme.palette.divider}`,
+                    }}
+                  >
+                    <Typography variant="body2" color="text.secondary">
+                      Showing 5 of {filteredAssignments.length} assignments
+                    </Typography>
+                  </Box>
+                )}
+              </>
+            ) : (
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  minHeight: 200,
+                  backgroundColor: alpha(theme.palette.action.hover, 0.3),
+                }}
+              >
+                <Typography color="text.secondary">
+                  No assignments found for this priority
+                </Typography>
+              </Box>
+            )}
+          </TableContainer>
         </Grid>
       </Grid>
     </Box>
@@ -771,17 +822,18 @@ const StatCard = ({
   trendValue,
 }) => {
   const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <Card
       sx={{
         height: "100%",
-        borderRadius: 3,
+        borderRadius: 2,
         boxShadow: theme.shadows[1],
         transition: "all 0.3s ease",
         "&:hover": {
-          transform: "translateY(-5px)",
-          boxShadow: theme.shadows[4],
+          transform: "translateY(-2px)",
+          boxShadow: theme.shadows[2],
         },
         position: "relative",
         overflow: "hidden",
@@ -796,7 +848,7 @@ const StatCard = ({
         },
       }}
     >
-      <CardContent>
+      <CardContent sx={{ p: isSmallScreen ? 1.5 : 2 }}>
         <Box
           sx={{
             display: "flex",
@@ -810,15 +862,29 @@ const StatCard = ({
               variant="subtitle2"
               color="text.secondary"
               gutterBottom
-              sx={{ fontWeight: 600 }}
+              sx={{
+                fontWeight: 600,
+                fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+              }}
             >
               {title}
             </Typography>
-            <Typography variant="h4" component="div" sx={{ fontWeight: 700 }}>
+            <Typography
+              variant="h4"
+              component="div"
+              sx={{
+                fontWeight: 700,
+                fontSize: isSmallScreen ? "1.5rem" : "2rem",
+              }}
+            >
               {value}
             </Typography>
             {secondaryValue && (
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ fontSize: isSmallScreen ? "0.65rem" : "0.75rem" }}
+              >
                 {secondaryValue}
               </Typography>
             )}
@@ -827,11 +893,13 @@ const StatCard = ({
             sx={{
               bgcolor: alpha(color, 0.1),
               color: color,
-              width: 48,
-              height: 48,
+              width: isSmallScreen ? 40 : 48,
+              height: isSmallScreen ? 40 : 48,
             }}
           >
-            {icon}
+            {React.cloneElement(icon, {
+              fontSize: isSmallScreen ? "small" : "medium",
+            })}
           </Avatar>
         </Box>
 
@@ -844,9 +912,19 @@ const StatCard = ({
             }}
           >
             {trend === "up" ? (
-              <ArrowDropUpIcon sx={{ color: theme.palette.success.main }} />
+              <ArrowDropUpIcon
+                sx={{
+                  color: theme.palette.success.main,
+                  fontSize: isSmallScreen ? "1rem" : "1.25rem",
+                }}
+              />
             ) : (
-              <ArrowDropDownIcon sx={{ color: theme.palette.error.main }} />
+              <ArrowDropDownIcon
+                sx={{
+                  color: theme.palette.error.main,
+                  fontSize: isSmallScreen ? "1rem" : "1.25rem",
+                }}
+              />
             )}
             <Typography
               variant="caption"
@@ -856,6 +934,7 @@ const StatCard = ({
                     ? theme.palette.success.main
                     : theme.palette.error.main,
                 fontWeight: "bold",
+                fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
               }}
             >
               {trendValue} {trend === "up" ? "increase" : "decrease"}
@@ -866,7 +945,10 @@ const StatCard = ({
         <Typography
           variant="body2"
           color="text.secondary"
-          sx={{ mt: 1, fontSize: "0.75rem" }}
+          sx={{
+            mt: 1,
+            fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
+          }}
         >
           {description}
         </Typography>
@@ -877,6 +959,7 @@ const StatCard = ({
 
 const PerformanceMetric = ({ label, value, trend, trendValue }) => {
   const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <Box
@@ -884,24 +967,42 @@ const PerformanceMetric = ({ label, value, trend, trendValue }) => {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        py: 1.5,
+        py: 1,
         borderBottom: `1px solid ${theme.palette.divider}`,
         "&:last-child": {
           borderBottom: "none",
         },
       }}
     >
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        color="text.secondary"
+        sx={{ fontSize: isSmallScreen ? "0.75rem" : "0.875rem" }}
+      >
         {label}
       </Typography>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <Typography variant="body2" fontWeight="bold">
+      <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+        <Typography
+          variant="body2"
+          fontWeight="bold"
+          sx={{ fontSize: isSmallScreen ? "0.75rem" : "0.875rem" }}
+        >
           {value}
         </Typography>
         {trend === "up" ? (
-          <ArrowDropUpIcon sx={{ color: theme.palette.success.main }} />
+          <ArrowDropUpIcon
+            sx={{
+              color: theme.palette.success.main,
+              fontSize: isSmallScreen ? "1rem" : "1.25rem",
+            }}
+          />
         ) : (
-          <ArrowDropDownIcon sx={{ color: theme.palette.error.main }} />
+          <ArrowDropDownIcon
+            sx={{
+              color: theme.palette.error.main,
+              fontSize: isSmallScreen ? "1rem" : "1.25rem",
+            }}
+          />
         )}
         <Typography
           variant="caption"
@@ -910,6 +1011,7 @@ const PerformanceMetric = ({ label, value, trend, trendValue }) => {
               trend === "up"
                 ? theme.palette.success.main
                 : theme.palette.error.main,
+            fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
           }}
         >
           {trendValue}
