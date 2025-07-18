@@ -92,13 +92,9 @@ const ClarificationTableHei = ({
               <TableBody>
                 {clarificationHistData?.data?.map((row, idx) => (
                   <TableRow key={idx} hover>
-                    <TableCell>{row.status}</TableCell>
-                    <TableCell>
-                      {new Date(row.createdAt).toLocaleString()}
-                    </TableCell>
-                    <TableCell>
-                      {new Date(row.updatedAt).toLocaleString()}
-                    </TableCell>
+                    <TableCell>{row.status.split("_").join(" ")}</TableCell>
+                    <TableCell>{row.createdAt}</TableCell>
+                    <TableCell>{row.updatedAt}</TableCell>
                     <TableCell align="center">
                       <Button
                         variant="contained"
@@ -110,17 +106,16 @@ const ClarificationTableHei = ({
                           })
                         }
                         disabled={
-                          row?.status == STATUS_CLARIFICATIONS?.CLOSED ||
-                          row?.status == STATUS_CLARIFICATIONS?.SUBMITTED
-                            ? true
-                            : false
+                          row?.status == STATUS_CLARIFICATIONS?.CREATE
+                            ? false
+                            : true
                         }
                       >
-                        {row?.status == STATUS_CLARIFICATIONS?.CLOSED
-                          ? "closed"
+                        {row?.status == STATUS_CLARIFICATIONS?.CREATE
+                          ? "open"
                           : row?.status == STATUS_CLARIFICATIONS?.SUBMITTED
                           ? "submitted"
-                          : "Open"}
+                          : "closed"}
                       </Button>
                     </TableCell>
                   </TableRow>
