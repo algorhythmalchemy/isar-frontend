@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Head from "next/head";
-import StudentDetailsATC from "@/container/IsarPages/ISARAutonomousCollege/StudentDetails/StudentDetailsAC";
+import StudentDetailsATC from "@/container/IsarPages/ISARAutonomousCollege/StudentDetails/StudentDetailsATC";
 
 export default function StudentDetailsAutonomousCollege() {
   return (

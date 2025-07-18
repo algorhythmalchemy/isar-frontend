@@ -431,8 +431,15 @@ export const getAssignedInstitutes = async (username) => {
 
 export const getSummaryData = async (clarificationId) => {
   const token = getAuthToken();
-  const path = `/features/clarification/common/get-all-steps-summary?clarificationId=${clarificationId}`;
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const path = `clarification/common/get-all-steps-summary?clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res?.data?.data ?? [];
+};
+
+export const getInstituteDataByVersion = async (institutionId, version) => {
+  const token = getAuthToken();
+  const path = `versioning/get-version-data?institutionId=${institutionId}&version=${version}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res?.data?.data ?? [];
 };
 
