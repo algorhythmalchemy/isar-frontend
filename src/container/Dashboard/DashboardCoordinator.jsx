@@ -21,7 +21,6 @@ import {
   TableRow,
   Paper,
 } from "@mui/material";
-
 import {
   Tooltip as RechartsTooltip,
   Legend,
@@ -403,9 +402,17 @@ const CoordinatorDashboard = () => {
               borderRadius: 2,
               boxShadow: theme.shadows[1],
               height: "100%",
-              minHeight: 400, // Set a minimum height to match
+              minHeight: 400,
               display: "flex",
               flexDirection: "column",
+              background: `linear-gradient(135deg, ${alpha(
+                theme.palette.primary.main,
+                0.03
+              )} 0%, ${alpha(theme.palette.primary.main, 0.01)} 100%)`,
+              border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+              "&:hover": {
+                boxShadow: theme.shadows[3],
+              },
             }}
           >
             <CardContent sx={{ flexGrow: 1 }}>
@@ -496,6 +503,14 @@ const CoordinatorDashboard = () => {
               height: "100%",
               display: "flex",
               flexDirection: "column",
+              background: `linear-gradient(135deg, ${alpha(
+                theme.palette.secondary.main,
+                0.03
+              )} 0%, ${alpha(theme.palette.secondary.main, 0.01)} 100%)`,
+              border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+              "&:hover": {
+                boxShadow: theme.shadows[3],
+              },
             }}
           >
             <CardContent sx={{ flexGrow: 1 }}>
@@ -555,6 +570,11 @@ const CoordinatorDashboard = () => {
             sx={{
               borderRadius: 2,
               boxShadow: theme.shadows[1],
+              background: `linear-gradient(135deg, ${alpha(
+                theme.palette.background.paper,
+                0.9
+              )} 0%, ${alpha(theme.palette.background.paper, 0.95)} 100%)`,
+              border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
             }}
           >
             {/* Combined Title and Filter Row */}
@@ -567,7 +587,10 @@ const CoordinatorDashboard = () => {
                 flexDirection: isSmallScreen ? "column" : "row",
                 gap: isSmallScreen ? 2 : 0,
                 borderBottom: `1px solid ${theme.palette.divider}`,
-                backgroundColor: theme.palette.background.paper,
+                background: `linear-gradient(135deg, ${alpha(
+                  theme.palette.primary.main,
+                  0.03
+                )} 0%, ${alpha(theme.palette.primary.main, 0.01)} 100%)`,
               }}
             >
               <Typography variant="h6" fontWeight="bold">
@@ -641,10 +664,13 @@ const CoordinatorDashboard = () => {
                   <TableHead>
                     <TableRow
                       sx={{
-                        backgroundColor: alpha(
+                        background: `linear-gradient(135deg, ${alpha(
                           theme.palette.primary.main,
                           0.05
-                        ),
+                        )} 0%, ${alpha(
+                          theme.palette.primary.main,
+                          0.03
+                        )} 100%)`,
                       }}
                     >
                       <TableCell sx={{ fontWeight: "bold" }}>ID</TableCell>
@@ -677,10 +703,13 @@ const CoordinatorDashboard = () => {
                           sx={{
                             "&:last-child td, &:last-child th": { border: 0 },
                             "&:hover": {
-                              backgroundColor: alpha(
+                              background: `linear-gradient(135deg, ${alpha(
                                 theme.palette.primary.main,
                                 0.03
-                              ),
+                              )} 0%, ${alpha(
+                                theme.palette.primary.main,
+                                0.01
+                              )} 100%)`,
                             },
                           }}
                         >
@@ -779,7 +808,10 @@ const CoordinatorDashboard = () => {
                       justifyContent: "center",
                       alignItems: "center",
                       p: 2,
-                      backgroundColor: alpha(theme.palette.action.hover, 0.3),
+                      background: `linear-gradient(135deg, ${alpha(
+                        theme.palette.action.hover,
+                        0.3
+                      )} 0%, ${alpha(theme.palette.action.hover, 0.2)} 100%)`,
                       borderTop: `1px dashed ${theme.palette.divider}`,
                     }}
                   >
@@ -796,7 +828,10 @@ const CoordinatorDashboard = () => {
                   justifyContent: "center",
                   alignItems: "center",
                   minHeight: 200,
-                  backgroundColor: alpha(theme.palette.action.hover, 0.3),
+                  background: `linear-gradient(135deg, ${alpha(
+                    theme.palette.action.hover,
+                    0.3
+                  )} 0%, ${alpha(theme.palette.action.hover, 0.2)} 100%)`,
                 }}
               >
                 <Typography color="text.secondary">
@@ -824,6 +859,42 @@ const StatCard = ({
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
+  // Define gradient colors based on the card's main color
+  const getGradient = (color) => {
+    switch (color) {
+      case theme.palette.primary.main:
+        return `linear-gradient(135deg, ${alpha(color, 0.2)} 0%, ${alpha(
+          color,
+          0.05
+        )} 100%)`;
+      case theme.palette.success.main:
+        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
+          color,
+          0.03
+        )} 100%)`;
+      case theme.palette.warning.main:
+        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
+          color,
+          0.03
+        )} 100%)`;
+      case theme.palette.error.main:
+        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
+          color,
+          0.03
+        )} 100%)`;
+      case theme.palette.info.main:
+        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
+          color,
+          0.03
+        )} 100%)`;
+      default:
+        return `linear-gradient(135deg, ${alpha(
+          theme.palette.primary.main,
+          0.1
+        )} 0%, ${alpha(theme.palette.primary.main, 0.03)} 100%)`;
+    }
+  };
+
   return (
     <Card
       sx={{
@@ -833,10 +904,12 @@ const StatCard = ({
         transition: "all 0.3s ease",
         "&:hover": {
           transform: "translateY(-2px)",
-          boxShadow: theme.shadows[2],
+          boxShadow: theme.shadows[4],
         },
         position: "relative",
         overflow: "hidden",
+        background: getGradient(color),
+        border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
         "&:before": {
           content: '""',
           position: "absolute",
@@ -846,9 +919,23 @@ const StatCard = ({
           height: 4,
           backgroundColor: color,
         },
+        "&:after": {
+          content: '""',
+          position: "absolute",
+          top: -50,
+          right: -50,
+          width: 100,
+          height: 100,
+          borderRadius: "50%",
+          background: alpha(color, 0.1),
+          filter: "blur(10px)",
+          zIndex: 0,
+        },
       }}
     >
-      <CardContent sx={{ p: isSmallScreen ? 1.5 : 2 }}>
+      <CardContent
+        sx={{ p: isSmallScreen ? 1.5 : 2, position: "relative", zIndex: 1 }}
+      >
         <Box
           sx={{
             display: "flex",
@@ -895,6 +982,8 @@ const StatCard = ({
               color: color,
               width: isSmallScreen ? 40 : 48,
               height: isSmallScreen ? 40 : 48,
+              backdropFilter: "blur(5px)",
+              border: `1px solid ${alpha(color, 0.2)}`,
             }}
           >
             {React.cloneElement(icon, {

@@ -236,7 +236,7 @@ const Header = () => {
                 variant="subtitle1"
                 sx={{ ml: 1, fontWeight: "bold" }}
               >
-                NMSM GC
+                NAAC
               </Typography>
             </Box>
 

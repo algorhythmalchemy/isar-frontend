@@ -339,8 +339,8 @@ const AdminDashboard = () => {
           spacing={isSmallScreen ? 2 : 3}
           sx={{
             mb: isSmallScreen ? 2 : 3,
-            // justifyContent: "center",
-            // alignItems: "center",
+            justifyContent: "center",
+            alignItems: "center",
             width: "100%",
           }}
         >
