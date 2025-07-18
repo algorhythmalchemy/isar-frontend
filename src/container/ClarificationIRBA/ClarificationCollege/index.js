@@ -13,6 +13,7 @@ import {
   createClarification,
   getAllClarification,
   getClarificationStepAll,
+  getInstituteDataByVersion,
   getInstituteDetails,
   getSummaryData,
   PreviewFile,
@@ -38,6 +39,11 @@ import ClarificationActions from "../ClarificationActions";
 import Paper from "@mui/material/Paper";
 import Divider from "@mui/material/Divider";
 import SummaryTable from "../SummaryTable";
+import DynamicStepsUI from "../DynamicStepsUI";
+import PropTypes from "prop-types";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import { getOrdinalSuffix } from "@/utils/helper";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -136,6 +142,8 @@ const ClarificationCollege = () => {
   const [showDetails, setShowDetails] = useState(false);
   const [summaryData, setSummaryData] = useState(null);
   const [targetField, setTargetField] = useState(null);
+  const [versionData, setVersionData] = useState(null);
+  const [tabvalue, setTabValue] = useState(0);
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -151,6 +159,36 @@ const ClarificationCollege = () => {
     STATUS_CLARIFICATIONS?.SUBMITTED,
     STATUS_CLARIFICATIONS?.REVIEW,
   ];
+
+  const handleTabsChange = (event, newValue) => {
+    if (clarificationHistData?.data?.length === newValue) {
+      setTabValue(newValue);
+      return;
+    }
+    setVersionData(null);
+    dispatch(setLoader(true));
+
+    getInstituteDataByVersion(institutionData.instituteId, newValue)
+      .then((res) => {
+        if (res) {
+          setVersionData(res);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message:
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred.",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
+      })
+      .finally(() => {
+        dispatch(setLoader(false));
+        setTabValue(newValue);
+      });
+  };
 
   const sectionKeyToIndexMap = useMemo(
     () => ({
@@ -1292,6 +1330,7 @@ const ClarificationCollege = () => {
     if (institutionData?.instituteId) {
       dispatch(setLoader(true));
       getInitData();
+      handleTabsChange(null, 0);
       getInstituteDetails(institutionData?.instituteId)
         .then((res) => {
           if (res) {
@@ -1347,6 +1386,35 @@ const ClarificationCollege = () => {
     "Declaration & Payment": renderDeclarationPayment,
   };
 
+  function CustomTabPanel(props) {
+    const { children, value, index, ...other } = props;
+
+    return (
+      <div
+        role="tabpanel"
+        hidden={value !== index}
+        id={`simple-tabpanel-${index}`}
+        aria-labelledby={`simple-tab-${index}`}
+        {...other}
+      >
+        {value === index && <Box sx={{ p: children && 3 }}>{children}</Box>}
+      </div>
+    );
+  }
+
+  CustomTabPanel.propTypes = {
+    children: PropTypes.node,
+    index: PropTypes.number.isRequired,
+    value: PropTypes.number.isRequired,
+  };
+
+  function a11yProps(index) {
+    return {
+      id: `simple-tab-${index}`,
+      "aria-controls": `simple-tabpanel-${index}`,
+    };
+  }
+
   return (
     <Box>
       <Grid container spacing={2}>
@@ -1397,16 +1465,65 @@ const ClarificationCollege = () => {
           )}
         </Grid>
 
-        {showSummary && summaryData !== null && (
-          <Grid size={12} mt={5}>
-            <SummaryTable
-              onViewDetails={handleViewDetailsFromSummary}
-              summaryData={summaryData}
-            />
-          </Grid>
-        )}
+        <Grid size={12}>
+          <Box sx={{ width: "100%" }}>
+            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+              <Tabs
+                value={tabvalue}
+                onChange={handleTabsChange}
+                aria-label="basic tabs example"
+              >
+                {clarificationHistData &&
+                  clarificationHistData?.data?.length > 0 &&
+                  clarificationHistData?.data?.map((ele, index) => {
+                    return (
+                      <Tab
+                        label={
+                          index === 0
+                            ? `Orignal Submisstion`
+                            : `After ${getOrdinalSuffix(index)} Clarification`
+                        }
+                        {...a11yProps(index)}
+                        key={index}
+                      />
+                    );
+                  })}
+                <Tab
+                  label="Current Data"
+                  {...a11yProps(clarificationHistData?.data?.length)}
+                />
+              </Tabs>
+            </Box>
+            {clarificationHistData &&
+              clarificationHistData?.data?.length > 0 &&
+              clarificationHistData?.data?.map((ele, idx) => {
+                return (
+                  <CustomTabPanel value={tabvalue} index={idx} key={idx}>
+                    <DynamicStepsUI
+                      previewData={versionData}
+                      type={institutionData?.orgType}
+                    />
+                  </CustomTabPanel>
+                );
+              })}
+            <CustomTabPanel
+              value={tabvalue}
+              index={clarificationHistData?.data?.length}
+            >
+              {showSummary && summaryData !== null && (
+                <Grid size={12} mt={5}>
+                  <SummaryTable
+                    onViewDetails={handleViewDetailsFromSummary}
+                    summaryData={summaryData}
+                  />
+                </Grid>
+              )}
+            </CustomTabPanel>
+          </Box>
+        </Grid>
+
         {showDetails && (
-          <>
+          <Grid container spacing={2}>
             <Grid size={12}>
               <Divider variant="middle">
                 <Typography variant="h6" color="info">
@@ -1522,7 +1639,7 @@ const ClarificationCollege = () => {
                 hasUnsavedChanges={hasUnsavedChanges}
               />
             </Grid>
-          </>
+          </Grid>
         )}
       </Grid>
     </Box>
