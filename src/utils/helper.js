@@ -22,3 +22,10 @@ export const countWords = (str) => {
   const textOnly = str.replace(/<[^>]*>/g, " ");
   return textOnly.trim().split(/\s+/).filter(Boolean).length;
 };
+
+// To convert a number like 1, 2, 3, 4 into 1st, 2nd, 3rd, 4th and so on (ordinal numbers),
+export const getOrdinalSuffix = (n) => {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+};
