@@ -9,12 +9,13 @@ export const sidebarItems = [
     roles: [ROLES?.ALL],
   },
   {
-    text: "Registration",
+    text: "IRBA",
     type: "accordion",
     roles: [ROLES?.HEI],
     children: [
-      { text: "Form", path: routes?.MAINCONTENT },
+      { text: "Preview", path: routes?.MAINCONTENT },
       { text: "Clarification", path: routes?.CLARIFICATION },
+      { text: "IRBA Report", path: routes?.IRBAREPORT },
     ],
   },
 

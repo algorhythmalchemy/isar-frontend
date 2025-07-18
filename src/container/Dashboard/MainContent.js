@@ -134,7 +134,7 @@ const MainContent = ({ activeView, clarificationData }) => {
           Home
         </Link>
         <Link underline="hover" color="inherit" href="#">
-          Registration
+          IRBA
         </Link>
         <Typography color="text.primary" fontWeight="bold">
           {activeView}
