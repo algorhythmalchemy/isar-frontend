@@ -308,7 +308,7 @@ export default function AcademicInformationCollege({
         })),
 
         programDisciplinesByLevel: formik.values?.programmes?.map((item) => ({
-          [item.level]: item.disciplines.map((discipline) => ({
+          [item?.level]: item?.disciplines.map((discipline) => ({
             degreeName: {
               clarificationResponse: discipline?.degreeClarificationResponse,
             },
@@ -323,6 +323,14 @@ export default function AcademicInformationCollege({
             sraRecognitionStatus: {
               clarificationResponse:
                 discipline?.sRARecognitionClarificationResponse,
+            },
+            universityAffiliated: {
+              clarificationResponse:
+                discipline?.universityAffiliatedClarificationResponse,
+            },
+            affiliationStatus: {
+              clarificationResponse:
+                discipline?.statusOfAffilationClarificationResponse,
             },
           })),
         }))[0],
@@ -436,18 +444,18 @@ export default function AcademicInformationCollege({
           totalProgramsByLevel:
             formik.values.programmes.length > 0
               ? formik.values.programmes.every(
-                  (prog) => prog.level && prog.numberOfProgrammes
+                  (prog) => prog?.level && prog.numberOfProgrammes
                 )
                 ? formik.values.programmes.map((prog) => ({
-                    level: prog.level,
+                    level: prog?.level,
                     numberOfPrograms: prog.numberOfProgrammes,
                   }))
                 : []
               : [],
           programDisciplinesByLevel: formik.values.programmes.reduce(
             (acc, prog) => {
-              if (prog.level) {
-                acc[prog.level] = prog.disciplines.map((disc) => ({
+              if (prog?.level) {
+                acc[prog?.level] = prog.disciplines.map((disc) => ({
                   degreeName: disc.degree || "",
                   specializationName: disc.specialization || "",
                   departmentName: disc.department || "",
@@ -466,7 +474,6 @@ export default function AcademicInformationCollege({
         userRegId,
         academicInformationForCollege
       );
-
       UpdateMeassageResponse();
 
       onUpdate();
@@ -1275,7 +1282,18 @@ export default function AcademicInformationCollege({
                           {isSraCompliance?.[index]?.selectedSra
                             ?.isClarificationRequired && (
                             <>
-                              <FormControl>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  isSraCompliance?.[index].selectedSra
+                                    ?.clarificationMessage
+                                }
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
                                   label="clarification message"
@@ -1291,15 +1309,26 @@ export default function AcademicInformationCollege({
                                       `sraRecognitions[${index}].sraRecognitionClarificationResponse`,
                                       value
                                     );
+                                    const updated = [
+                                      ...formik.values.sraRecognitions,
+                                    ];
+                                    const oldValue =
+                                      updated[index][
+                                        "sraRecognitionClarificationResponse"
+                                      ]; // previous srs vale
+                                    updated[index][
+                                      "sraRecognitionClarificationResponse"
+                                    ] = value;
+
+                                    setSelectedSrs((prev) => {
+                                      const filtered = prev.filter(
+                                        (v) => v !== oldValue
+                                      ); // remove old
+                                      return [...filtered, value]; // add new
+                                    });
                                   }}
                                 />
                               </FormControl>
-                              <Typography color="error" variant="body2" mt={1}>
-                                {
-                                  isSraCompliance?.[index].selectedSra
-                                    ?.clarificationMessage
-                                }
-                              </Typography>
                             </>
                           )}
                         </Grid>
@@ -1739,21 +1768,6 @@ export default function AcademicInformationCollege({
             {isCollegeAffiliationDetails.collegeDiscipline
               ?.isClarificationRequired &&
               (<>
-                {" "}
-                <TextField
-                  sx={textAreaStyle}
-                  label="clarification message"
-                  name="specTypeOfCollegeClarificationResponse"
-                  multiline
-                  rows={2} // You can adjust this number based on the desired height
-                  value={formik.values.specTypeOfCollegeClarificationResponse}
-                  onChange={(e) => {
-                    formik.setFieldValue(
-                      "specTypeOfCollegeClarificationResponse",
-                      e.target.value
-                    );
-                  }}
-                />
                 <Typography
                   component="div"
                   color="error"
@@ -1761,10 +1775,27 @@ export default function AcademicInformationCollege({
                   sx={{ wordBreak: "break-word" }}
                 >
                   {
-                    isCollegeAffiliationDetails.collegeDiscipline
+                    isCollegeAffiliationDetails?.collegeDiscipline
                       .clarificationMessage
                   }
                 </Typography>
+
+                <FormControl>
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="specTypeOfCollegeClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.specTypeOfCollegeClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "specTypeOfCollegeClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                  />
+                </FormControl>
               </>)()}
           </Grid>
           {/*3.5 Recognition Details  */}
@@ -1813,6 +1844,41 @@ export default function AcademicInformationCollege({
                       />
                     ))}
                   </RadioGroup>
+
+                  {isSection?.[section?.label]?.recognitionStatus
+                    ?.clarificationMessage && (
+                    <>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
+                        {
+                          isSection[section?.label]?.recognitionStatus
+                            ?.clarificationMessage
+                        }
+                      </Typography>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          name={`${section.name}ClarificationResponse`}
+                          value={
+                            values?.[`${section.name}ClarificationResponse`]
+                          }
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              `${section.name}ClarificationResponse`,
+                              e.target.value
+                            );
+                          }}
+                        />
+                      </FormControl>
+                    </>
+                  )}
                   {touched?.[section.name] && errors?.[section.name] && (
                     <Typography color="error">
                       {errors[section.name]}
@@ -1860,6 +1926,42 @@ export default function AcademicInformationCollege({
                         formik={formik}
                       />
                     </Box>
+                    {isSection?.[section?.label]?.recognitionDocument
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            isSection[section?.label]?.recognitionDocument
+                              ?.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="clarification message"
+                            multiline
+                            rows={2} // You can adjust this number based on the desired height
+                            name={`${section.name}FileClarificationResponse`}
+                            value={
+                              values?.[
+                                `${section.name}FileClarificationResponse`
+                              ]
+                            }
+                            onChange={(e) => {
+                              formik.setFieldValue(
+                                `${section.name}FileClarificationResponse`,
+                                e.target.value
+                              );
+                            }}
+                          />
+                        </FormControl>
+                      </>
+                    )}
 
                     {/* Date Picker */}
                     <Box>
@@ -1891,20 +1993,45 @@ export default function AcademicInformationCollege({
                         sx={textField}
                         fullWidth
                       />
+                      {isSection?.[section?.label]?.dateOfRecognition
+                        ?.isClarificationRequired && (
+                        <>
+                          <Typography
+                            component="div"
+                            color="error"
+                            variant="body2"
+                            sx={{ wordBreak: "break-word" }}
+                          >
+                            {
+                              isSection?.[section?.label]?.dateOfRecognition
+                                ?.clarificationMessage
+                            }
+                          </Typography>
+                          <FormControl component="fieldset" fullWidth>
+                            <TextField
+                              sx={textAreaStyle}
+                              label="clarification message"
+                              multiline
+                              rows={2} // You can adjust this number based on the desired height
+                              name={`${section.name}DateClarificationResponse`}
+                              value={
+                                values?.[
+                                  `${section.name}DateClarificationResponse`
+                                ]
+                              }
+                              onChange={(e) => {
+                                formik.setFieldValue(
+                                  `${section.name}DateClarificationResponse`,
+                                  e.target.value
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </>
+                      )}
                     </Box>
                   </>
                 )}
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    isSection[section?.label]?.recognitionDocument
-                      ?.clarificationMessage
-                  }
-                </Typography>
               </Grid>
             );
           })}
@@ -1942,8 +2069,8 @@ export default function AcademicInformationCollege({
                           autoComplete="off"
                           fullWidth
                           // label="Level"
-                          name={`programmes[${pIndex}].level`}
-                          value={prog.level}
+                          name={`programmes?.[${pIndex}]?.level`}
+                          value={prog?.level}
                           onChange={(e) =>
                             handleProgrammeChange(
                               pIndex,
@@ -1965,7 +2092,7 @@ export default function AcademicInformationCollege({
                           options={levelOption.filter(
                             (opt) =>
                               !selectedLevels.includes(opt.value) ||
-                              opt.value === prog.level
+                              opt.value === prog?.level
                           )}
                           sx={styeleTextDropdwon}
                         />
@@ -1973,24 +2100,6 @@ export default function AcademicInformationCollege({
                           pIndex
                         ]?.level?.isClarificationRequired && (
                           <>
-                            {" "}
-                            <TextField
-                              sx={textAreaStyle}
-                              label="clarification message"
-                              name={`programmes[${pIndex}].levelClarificationResponse`}
-                              multiline
-                              rows={2} // You can adjust this number based on the desired height
-                              value={
-                                formik.values
-                                  .nameofministryClarificationResponse
-                              }
-                              onChange={(e) => {
-                                formik.setFieldValue(
-                                  `programmes[${pIndex}].levelClarificationResponse`,
-                                  e.target.value
-                                );
-                              }}
-                            />
                             <Typography
                               component="div"
                               color="error"
@@ -2003,6 +2112,25 @@ export default function AcademicInformationCollege({
                                   ?.clarificationMessage
                               }
                             </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`programmes[${pIndex}].levelClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                value={
+                                  formik.values
+                                    .nameofministryClarificationResponse
+                                }
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `programmes[${pIndex}].levelClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
                           </>
                         )}
                       </Grid>
@@ -2058,18 +2186,35 @@ export default function AcademicInformationCollege({
                         {isAcademicProgramDetails?.totalProgramsByLevel?.[
                           pIndex
                         ]?.numberOfPrograms?.isClarificationRequired && (
-                          <Typography
-                            component="div"
-                            color="error"
-                            variant="body2"
-                            sx={{ wordBreak: "break-word" }}
-                          >
-                            {
-                              isAcademicProgramDetails?.totalProgramsByLevel?.[
-                                pIndex
-                              ].numberOfPrograms?.clarificationMessage
-                            }
-                          </Typography>
+                          <>
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
+                              {
+                                isAcademicProgramDetails
+                                  ?.totalProgramsByLevel?.[pIndex]
+                                  .numberOfPrograms?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`programmes[${pIndex}].numberOfProgrammesClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `programmes[${pIndex}].numberOfProgrammesClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+                          </>
                         )}
                       </Grid>
                       {/* <Grid size={2}>
@@ -2143,7 +2288,7 @@ export default function AcademicInformationCollege({
                                       disabled={
                                         !isAcademicProgramDetails
                                           .programDisciplinesByLevel?.[
-                                          prog.level
+                                          prog?.level
                                         ]?.[dIndex]?.degreeName
                                           ?.isClarificationRequired
                                       }
@@ -2192,17 +2337,10 @@ export default function AcademicInformationCollege({
                                     />
                                     {isAcademicProgramDetails
                                       .programDisciplinesByLevel?.[
-                                      prog.level
+                                      prog?.level
                                     ]?.[dIndex]?.degreeName
                                       ?.isClarificationRequired && (
-                                      <Box
-                                        sx={{
-                                          width: "100%", // force full width
-                                          mt: 1, // margin-top to separate from the input
-                                          display: "block", // ensure it’s block-level
-                                          clear: "both",
-                                        }}
-                                      >
+                                      <>
                                         <Typography
                                           component="div"
                                           color="error"
@@ -2212,12 +2350,30 @@ export default function AcademicInformationCollege({
                                           {
                                             isAcademicProgramDetails
                                               .programDisciplinesByLevel?.[
-                                              prog.level
+                                              prog?.level
                                             ]?.[dIndex]?.degreeName
                                               ?.clarificationMessage
                                           }
                                         </Typography>
-                                      </Box>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            name={`programmes[${pIndex}]?.disciplines[${dIndex}]?.degreeClarificationResponse`}
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            onChange={(e) => {
+                                              formik.setFieldValue(
+                                                `programmes[${pIndex}].disciplines[${dIndex}].degreeClarificationResponse`,
+                                                e.target.value
+                                              );
+                                            }}
+                                          />
+                                        </FormControl>
+                                      </>
                                     )}
                                   </Grid>
                                   {/* Specialization (Text) */}
@@ -2237,7 +2393,7 @@ export default function AcademicInformationCollege({
                                       disabled={
                                         !isAcademicProgramDetails
                                           .programDisciplinesByLevel?.[
-                                          prog.level
+                                          prog?.level
                                         ]?.[dIndex]?.specializationName
                                           ?.isClarificationRequired
                                       }
@@ -2277,23 +2433,43 @@ export default function AcademicInformationCollege({
                                     />
                                     {isAcademicProgramDetails
                                       .programDisciplinesByLevel?.[
-                                      prog.level
+                                      prog?.level
                                     ]?.[dIndex]?.specializationName
                                       ?.isClarificationRequired && (
-                                      <Typography
-                                        component="div" // render as block-level <div>
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }} // wrap long messages
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.specializationName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            isAcademicProgramDetails
+                                              .programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.specializationName
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            name={`programmes[${pIndex}]?.disciplines[${dIndex}]?.specializationClarificationResponse`}
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            onChange={(e) => {
+                                              formik.setFieldValue(
+                                                `programmes[${pIndex}].disciplines[${dIndex}].specializationClarificationResponse`,
+                                                e.target.value
+                                              );
+                                            }}
+                                          />
+                                        </FormControl>
+                                      </>
                                     )}
                                   </Grid>
 
@@ -2314,7 +2490,7 @@ export default function AcademicInformationCollege({
                                       disabled={
                                         !isAcademicProgramDetails
                                           .programDisciplinesByLevel?.[
-                                          prog.level
+                                          prog?.level
                                         ]?.[dIndex]?.departmentName
                                           ?.isClarificationRequired
                                       }
@@ -2350,23 +2526,43 @@ export default function AcademicInformationCollege({
                                     />
                                     {isAcademicProgramDetails
                                       .programDisciplinesByLevel?.[
-                                      prog.level
+                                      prog?.level
                                     ]?.[dIndex]?.departmentName
                                       ?.isClarificationRequired && (
-                                      <Typography
-                                        component="div" // render as block-level <div>
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }} // wrap long messages
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.departmentName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            isAcademicProgramDetails
+                                              .programDisciplinesByLevel?.[
+                                              prog.level
+                                            ]?.[dIndex]?.departmentName
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            name={`programmes[${pIndex}]?.disciplines?.[${dIndex}]?.departmentClarificationResponse`}
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            onChange={(e) => {
+                                              formik.setFieldValue(
+                                                `programmes[${pIndex}].disciplines[${dIndex}].departmentClarificationResponse`,
+                                                e.target.value
+                                              );
+                                            }}
+                                          />
+                                        </FormControl>
+                                      </>
                                     )}
                                   </Grid>
 
@@ -2436,20 +2632,41 @@ export default function AcademicInformationCollege({
                                       prog.level
                                     ]?.[dIndex]?.universityAffiliated
                                       ?.isClarificationRequired && (
-                                      <Typography
-                                        component="div" // render as block-level <div>
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }} // wrap long messages
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.universityAffiliated
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
+                                      <>
+                                        <Typography
+                                          component="div" // render as block-level <div>
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }} // wrap long messages
+                                        >
+                                          {
+                                            isAcademicProgramDetails
+                                              .programDisciplinesByLevel?.[
+                                              prog.level
+                                            ]?.[dIndex]?.universityAffiliated
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliatedClarificationResponse`}
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            onChange={(e) => {
+                                              formik.setFieldValue(
+                                                `programmes[${pIndex}].disciplines[${dIndex}].universityAffiliatedClarificationResponse`,
+                                                e.target.value
+                                              );
+                                            }}
+                                          />
+                                        </FormControl>
+                                      </>
                                     )}
                                   </Grid>
 
@@ -2469,8 +2686,8 @@ export default function AcademicInformationCollege({
                                     <SelectDropdown
                                       disabled={
                                         !isAcademicProgramDetails
-                                          .programDisciplinesByLevel?.[
-                                          prog.level
+                                          ?.programDisciplinesByLevel?.[
+                                          prog?.level
                                         ]?.[dIndex]?.sraRecognitionStatus
                                           ?.isClarificationRequired
                                       }
@@ -2530,20 +2747,40 @@ export default function AcademicInformationCollege({
                                       prog.level
                                     ]?.[dIndex]?.sraRecognitionStatus
                                       ?.isClarificationRequired && (
-                                      <Typography
-                                        component="div"
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.sraRecognitionStatus
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            isAcademicProgramDetails
+                                              .programDisciplinesByLevel?.[
+                                              prog.level
+                                            ]?.[dIndex]?.sraRecognitionStatus
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognitionClarificationResponse`}
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            onChange={(e) => {
+                                              formik.setFieldValue(
+                                                `programmes[${pIndex}].disciplines[${dIndex}].sRARecognitionClarificationResponse`,
+                                                e.target.value
+                                              );
+                                            }}
+                                          />
+                                        </FormControl>
+                                      </>
                                     )}
                                   </Grid>
 
@@ -2561,7 +2798,13 @@ export default function AcademicInformationCollege({
                                       Status of Affiliation
                                     </Typography>
                                     <SelectDropdown
-                                      disabled={true}
+                                      disabled={
+                                        !isAcademicProgramDetails
+                                          .programDisciplinesByLevel?.[
+                                          prog.level
+                                        ]?.[dIndex]?.affiliationStatus
+                                          ?.clarificationMessage
+                                      }
                                       autoComplete="off"
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
@@ -2602,6 +2845,47 @@ export default function AcademicInformationCollege({
                                       options={statusOfAffilation}
                                       sx={styeleTextDropdwon}
                                     />
+
+                                    {isAcademicProgramDetails
+                                      .programDisciplinesByLevel?.[
+                                      prog.level
+                                    ]?.[dIndex]?.affiliationStatus
+                                      ?.isClarificationRequired && (
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            isAcademicProgramDetails
+                                              .programDisciplinesByLevel?.[
+                                              prog.level
+                                            ]?.[dIndex]?.affiliationStatus
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilationClarificationResponse`}
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            onChange={(e) => {
+                                              formik.setFieldValue(
+                                                `programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilationClarificationResponse`,
+                                                e.target.value
+                                              );
+                                            }}
+                                          />
+                                        </FormControl>
+                                      </>
+                                    )}
                                   </Grid>
                                 </Grid>
                               </Box>
