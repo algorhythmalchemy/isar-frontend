@@ -823,7 +823,7 @@ export default function AcademicInformationCollege({
             </Typography>
           </Grid>
           <Grid size={12}>
-            <Box ref={(el) => (fieldRefs.current["isSRA"] = el)}>
+            <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="isSRA"
@@ -1065,9 +1065,7 @@ export default function AcademicInformationCollege({
                       }}
                     >
                       <Typography variant="h6">State</Typography>
-                      <Box
-                        ref={(el) => (fieldRefs.current[`state-${index}`] = el)}
-                      >
+                      <Box ref={(el) => (fieldRefs.current[`state`] = el)}>
                         <ClarifiableField
                           viewOnly={viewOnly}
                           fieldName={`affiliations[${index}].state`}
@@ -1101,9 +1099,7 @@ export default function AcademicInformationCollege({
                     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                       <Typography variant="h6">University Name</Typography>
                       <Box
-                        ref={(el) =>
-                          (fieldRefs.current[`universityName-${index}`] = el)
-                        }
+                        ref={(el) => (fieldRefs.current[`universityName`] = el)}
                       >
                         <ClarifiableField
                           viewOnly={viewOnly}
@@ -1143,9 +1139,7 @@ export default function AcademicInformationCollege({
                       </Typography>
                       <Box
                         ref={(el) =>
-                          (fieldRefs.current[
-                            `affiliationLetterDocument-${index}`
-                          ] = el)
+                          (fieldRefs.current[`affiliationLetterDocument`] = el)
                         }
                       >
                         <ClarifiableField
@@ -1430,11 +1424,7 @@ export default function AcademicInformationCollege({
                       <Grid size={6}>
                         <Typography variant="subtitle1">Level</Typography>
 
-                        <Box
-                          ref={(el) =>
-                            (fieldRefs.current[`level-${pIndex}`] = el)
-                          }
-                        >
+                        <Box ref={(el) => (fieldRefs.current[`level`] = el)}>
                           <ClarifiableField
                             viewOnly={viewOnly}
                             fieldName={`programmes[${pIndex}].level`}
@@ -1486,8 +1476,7 @@ export default function AcademicInformationCollege({
                         </Typography>
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`numberOfPrograms-${pIndex}`] =
-                              el)
+                            (fieldRefs.current[`numberOfPrograms`] = el)
                           }
                         >
                           <ClarifiableField

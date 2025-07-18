@@ -39,7 +39,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
 import { sidebarItems } from "@/container/Dashboard/data";
 import Sidebar from "@/container/Dashboard/Sidebar";
-import { getInstitutestatusByType } from "@/lib/axiosApiServices";
+import { getUserInfo } from "@/lib/axiosApiServices";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -47,6 +47,11 @@ const emblemUrl = "/logos/nationalemblem.png";
 const collegeLogoUrl = "/logos/college.png";
 
 const drawerWidth = 240;
+
+const mockUser = {
+  name: "N.M.S.M. GOVERNMENT COLLEGE, KALPETTA",
+  email: "college@example.com",
+};
 
 const Header = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -66,24 +71,21 @@ const Header = () => {
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
   const sidebarItemsData = sidebarItems;
 
-  const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
-    useState({});
-  const InstId = userInfo?.instituteId;
-
-  const getInstitutestatusType = async () => {
-    try {
-      const res = await getInstitutestatusByType(InstId);
-      setDashboardInstitutionDetails(res);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   useEffect(() => {
-    if (InstId !== undefined) {
-      getInstitutestatusType();
+    if (authenticated) {
+      getUserInfo()
+        .then((res) => {
+          if (res?.data) {
+            setUser(res?.data);
+          }
+        })
+        .catch((err) => {
+          console.error("Error fetching user info:", err);
+        });
     }
-  }, [InstId]);
+  }, [authenticated]);
+
+  console.log("userrrrr777", user?.firstName);
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -201,13 +203,16 @@ const Header = () => {
       <DialogTitle>User Profile</DialogTitle>
       <DialogContent>
         {/* We check if user exists before trying to access its properties */}
-        {userInfo && (
+        {user && (
           <Box sx={{ minWidth: 400 }}>
-            <Typography variant="h6" component="div" gutterBottom>
-              {dashboardInstitutionDetails?.nameOfInstitute}
+            <Typography variant="h6" gutterBottom>
+              {user?.firstName}
             </Typography>
             <DialogContentText>
-              <strong>Email:</strong> {userInfo?.email}
+              <strong>Email:</strong> {user?.email}
+            </DialogContentText>
+            <DialogContentText>
+              <strong>Mobile:</strong> {user?.mobile}
             </DialogContentText>
           </Box>
         )}
@@ -251,7 +256,7 @@ const Header = () => {
                 variant="subtitle1"
                 sx={{ ml: 1, fontWeight: "bold" }}
               >
-                {dashboardInstitutionDetails?.nameOfInstitute}
+                NMSM GC
               </Typography>
             </Box>
 
@@ -325,7 +330,7 @@ const Header = () => {
                 alt="College Logo"
                 style={{ height: "25px" }}
               />
-              {authenticated && userInfo ? (
+              {authenticated && user ? (
                 <>
                   <Button
                     onClick={handleProfileMenuOpen} // Open menu on click
@@ -336,7 +341,7 @@ const Header = () => {
                       fontWeight: "bold",
                     }}
                   >
-                    {dashboardInstitutionDetails?.nameOfInstitute}{" "}
+                    {user?.firstName}
                   </Button>
                 </>
               ) : (
