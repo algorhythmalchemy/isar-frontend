@@ -17,10 +17,10 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getSustainabilityOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import { getSustainabilityOutcomes } from "../ISARAffiliateCollegeAPIServices";
 
 function SustainabilityOutcomesAC() {
   const { userInfo } = useAuth();
@@ -369,6 +369,7 @@ function SustainabilityOutcomesAC() {
                   resources and manage waste through:
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
@@ -420,6 +421,7 @@ function SustainabilityOutcomesAC() {
                   conservation measures in the institution includes:
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.3"
                   name="form10Field12"
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
@@ -458,6 +460,7 @@ function SustainabilityOutcomesAC() {
                   is regularly monitored by:
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[

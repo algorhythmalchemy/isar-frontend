@@ -14,12 +14,12 @@ import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { getStudentOutcomes } from "../../ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { getStudentOutcomes } from "../ISARAffiliateCollegeAPIServices";
 
 function StudentOutcomesAC() {
   const { userInfo } = useAuth();
@@ -49,6 +49,28 @@ function StudentOutcomesAC() {
       setFieldValue(
         "form8Student4Doc",
         res?.studentEnrollment?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form8Student6",
+
+        res?.passPercentage?.studentsPassed != null
+          ? [res?.passPercentage?.studentsPassed]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form8Student7",
+        res?.passPercentage?.studentsGraduated != null
+          ? [res?.passPercentage?.studentsGraduated]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form8Student8Doc",
+        res?.passPercentage?.supportingDocuments || [
           { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
         ]
       );

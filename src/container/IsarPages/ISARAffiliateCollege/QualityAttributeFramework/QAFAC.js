@@ -615,10 +615,10 @@ const QAFAC = () => {
             supportingDocuments: stepValues?.form8Student4Doc,
           },
 
-          studentEnrollment: {
+          passPercentage: {
             id: "8.2",
-            studentsAdmitted: stepValues?.form8Student6[0],
-            sanctionedSeats: stepValues?.form8Student7[0],
+            studentsPassed: stepValues?.form8Student6[0],
+            studentsGraduated: stepValues?.form8Student7[0],
             supportingDocuments: stepValues?.form8Student8Doc,
           },
           graduateProgression: {
@@ -642,7 +642,7 @@ const QAFAC = () => {
             supportingDocuments: stepValues?.form8Student16Doc,
           },
         };
-        // submitStudentOutcomesForm8(form8Payload);
+        submitStudentOutcomesForm8(form8Payload);
       } else if (CollegeAfCurrentStep == 8) {
         // Research & Innovation Outcomes Form
         const form9Payload = {
@@ -658,7 +658,7 @@ const QAFAC = () => {
             supportingDocuments: stepValues?.form9External5Doc,
           },
         };
-        // submitResearchInnovationOutcomesForm9(form9Payload);
+        submitResearchInnovationOutcomesForm9(form9Payload);
       } else if (CollegeAfCurrentStep == 9) {
         const form10Payload = {
           communityActivities: {
@@ -702,7 +702,7 @@ const QAFAC = () => {
             ),
           },
         };
-        // submitSustainabilityOutcomesForm10(form10Payload);
+        submitSustainabilityOutcomesForm10(form10Payload);
       } else if (CollegeAfCurrentStep == 10) {
         // Uniqueness & Impact Form
         const isInstitutional =
