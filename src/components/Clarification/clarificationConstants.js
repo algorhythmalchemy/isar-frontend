@@ -18,6 +18,21 @@ export const STATUS_INSTITUTE = {
   REASSIGNED: "REASSIGNED",
 };
 
+const fallbackFormat = (key) =>
+  key.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase()); // Title Case
+
+export const getClarificationStatusLabel = (key) => {
+  const statusMap = {
+    clarification_created: "Clarification Created",
+    clarification_required: "Submitted to HEI",
+    clarification_submitted: "Response Received",
+    clarification_under_review: "Under Review",
+    clarification_closed: "Clarification Closed",
+  };
+
+  return statusMap[key] || fallbackFormat(key);
+};
+
 export const deepMerge = (target, source) => {
   // If target is null or undefined, use source entirely
   if (target === null || target === undefined) {

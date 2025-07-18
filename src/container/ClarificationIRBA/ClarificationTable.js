@@ -18,10 +18,12 @@ import { createClarification } from "@/lib/axiosApiServices";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
+  getClarificationStatusLabel,
   STATUS_CLARIFICATIONS,
   STATUS_INSTITUTE,
 } from "@/components/Clarification/clarificationConstants";
-
+import InstitutionActionButtons from "./InstitutionActionButtons";
+import HistoryIcon from "@mui/icons-material/History";
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.common.black,
@@ -51,6 +53,7 @@ const ClarificationTable = ({
   onSubmitted = () => {},
   onReview = () => {},
   getInitData = () => {},
+  onCheckHistory = () => {},
 }) => {
   const [isCreatedRequired, setIsCreatedRequired] = useState(false);
   const dispatch = useDispatch();
@@ -146,22 +149,24 @@ const ClarificationTable = ({
             size="small"
             onClick={() => onClarify(row)}
           >
-            Clarify
+            Add
           </Button>
         );
         break;
-      case STATUS_CLARIFICATIONS?.CLOSED:
-        primaryButton = (
+      case STATUS_CLARIFICATIONS?.REQUIRED:
+        /*  primaryButton = (
           <Button
-            variant="outlined"
-            color="info"
+            variant="contained"
+            color="success"
             size="small"
-            onClick={() => onView(row)}
+            onClick={() => onSubmitted(row)}
           >
-            View
+            Submited
           </Button>
-        );
+        ); */
+        primaryButton = null;
         break;
+
       case STATUS_CLARIFICATIONS?.SUBMITTED:
         primaryButton = (
           <Button
@@ -175,7 +180,7 @@ const ClarificationTable = ({
         );
         break;
       case STATUS_CLARIFICATIONS?.REVIEW:
-        primaryButton = (
+        /*  primaryButton = (
           <Button
             variant="contained"
             color="success"
@@ -184,19 +189,21 @@ const ClarificationTable = ({
           >
             RE-CHECK
           </Button>
-        );
+        ); */
+        primaryButton = null;
         break;
-      case STATUS_CLARIFICATIONS?.REQUIRED:
-        primaryButton = (
-          <Button
-            variant="contained"
-            color="success"
-            size="small"
-            onClick={() => onSubmitted(row)}
-          >
-            Submited
-          </Button>
-        );
+      case STATUS_CLARIFICATIONS?.CLOSED:
+        // primaryButton = (
+        //   <Button
+        //     variant="outlined"
+        //     color="info"
+        //     size="small"
+        //     onClick={() => onView(row)}
+        //   >
+        //     View
+        //   </Button>
+        // );
+        primaryButton = null;
         break;
       default:
         primaryButton = <Typography variant="body2">-NA—</Typography>;
@@ -307,13 +314,32 @@ const ClarificationTable = ({
         </TableHead>
         <TableBody>
           {data?.length > 0 &&
-            data.map((row) => (
+            data.map((row, index) => (
               <StyledTableRow key={row.id}>
                 <StyledTableCell>{row.number}</StyledTableCell>
-                <StyledTableCell>{row.status}</StyledTableCell>
+                <StyledTableCell>
+                  {getClarificationStatusLabel(row.status)}
+                </StyledTableCell>
                 <StyledTableCell>{row.createdAt}</StyledTableCell>
                 <StyledTableCell>{row.updatedAt}</StyledTableCell>
-                <StyledTableCell>{renderActionButton(row)}</StyledTableCell>
+                <StyledTableCell>
+                  {renderActionButton(row)}{" "}
+                  {data?.length - 1 === index &&
+                    (row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
+                      row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
+                      row?.status === STATUS_CLARIFICATIONS?.CLOSED) && (
+                      <Button
+                        variant="outlined"
+                        color="primary"
+                        size="small"
+                        sx={{ m: 1 }}
+                        onClick={() => onCheckHistory(row)}
+                        startIcon={<HistoryIcon />}
+                      >
+                        Change Log
+                      </Button>
+                    )}
+                </StyledTableCell>
               </StyledTableRow>
             ))}
         </TableBody>
@@ -325,12 +351,18 @@ const ClarificationTable = ({
               <Box display={"flex"} justifyContent={"center"} my={2}>
                 <Button
                   variant="contained"
+                  size="small"
                   onClick={handleCreateClarification}
                   color="warning"
-                  sx={{ textTransform: "capitalize" }}
+                  sx={{ textTransform: "capitalize", mx: 2 }}
                 >
                   Start Clarification
                 </Button>
+
+                <InstitutionActionButtons
+                  institution={institutionData}
+                  getInitData={getInitData}
+                />
               </Box>
             )}
           </Box>

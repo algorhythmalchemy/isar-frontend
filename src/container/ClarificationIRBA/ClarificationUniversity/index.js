@@ -147,6 +147,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const [summaryData, setSummaryData] = useState(null);
   const [versionData, setVersionData] = useState(null);
   const [tabvalue, setTabValue] = useState(0);
+  const [loadHistory, setLoadHistory] = useState(false);
 
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
@@ -260,6 +261,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       [stepName]: hasChanges,
     }));
   };
+
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
 
@@ -355,6 +357,19 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     setShowDetails(true);
   };
 
+  const handleViewHistory = (row) => {
+    if (!row?.id) return;
+    const { id: clarificationId, status } = row;
+    const viewOnly = isViewOnlyStatus.includes(status);
+    dispatch(
+      setClarificationData({ clarificationId, viewOnly, status, ...row })
+    );
+    handleTabsChange(null, 0);
+    setShowSummary(false);
+    setShowDetails(false);
+    setLoadHistory(true);
+  };
+
   const handleReopen = (row) => {
     if (!row?.id) return;
     const { id: clarificationId, status } = row;
@@ -443,6 +458,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           setTargetField(null);
           setShowSummary(true);
           setShowDetails(false);
+          setLoadHistory(false);
         }
       })
       .catch((err) => {
@@ -536,7 +552,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     if (institutionData?.instituteId) {
       dispatch(setLoader(true));
       getInitData();
-      handleTabsChange(null, 0);
       getInstituteDetails(institutionData?.instituteId)
         .then((res) => {
           if (res) {
@@ -1283,6 +1298,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
               onSubmitted={handleOnSubmitted}
               onReview={handleReview}
               onViewSummary={handleViewSummary}
+              onCheckHistory={handleViewHistory}
             />
           ) : (
             <Paper
@@ -1303,62 +1319,59 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             </Paper>
           )}
         </Grid>
-        <Grid size={12}>
-          <Box sx={{ width: "100%" }}>
-            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-              <Tabs
-                value={tabvalue}
-                onChange={handleTabsChange}
-                aria-label="basic tabs example"
-              >
-                {clarificationHistData &&
-                  clarificationHistData?.data?.length > 0 &&
-                  clarificationHistData?.data?.map((ele, index) => {
-                    return (
-                      <Tab
-                        label={
-                          index === 0
-                            ? `Orignal Submisstion`
-                            : `After ${getOrdinalSuffix(index)} Clarification`
-                        }
-                        {...a11yProps(index)}
-                        key={index}
-                      />
-                    );
-                  })}
-                <Tab
+        {loadHistory && (
+          <Grid size={12}>
+            <Box sx={{ width: "100%" }}>
+              <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                <Tabs
+                  value={tabvalue}
+                  onChange={handleTabsChange}
+                  aria-label="basic tabs example"
+                >
+                  {clarificationHistData &&
+                    clarificationHistData?.data?.length > 0 &&
+                    clarificationHistData?.data?.map((ele, index) => {
+                      return (
+                        <Tab
+                          label={
+                            index === 0
+                              ? `Orignal Submisstion`
+                              : `After ${getOrdinalSuffix(index)} Clarification`
+                          }
+                          {...a11yProps(index)}
+                          key={index}
+                        />
+                      );
+                    })}
+                  {/* <Tab
                   label="Current Data"
                   {...a11yProps(clarificationHistData?.data?.length)}
-                />
-              </Tabs>
+                /> */}
+                </Tabs>
+              </Box>
+              {clarificationHistData &&
+                clarificationHistData?.data?.length > 0 &&
+                clarificationHistData?.data?.map((ele, idx) => {
+                  return (
+                    <CustomTabPanel value={tabvalue} index={idx} key={idx}>
+                      <DynamicStepsUI
+                        previewData={versionData}
+                        type={institutionData?.orgType}
+                      />
+                    </CustomTabPanel>
+                  );
+                })}
             </Box>
-            {clarificationHistData &&
-              clarificationHistData?.data?.length > 0 &&
-              clarificationHistData?.data?.map((ele, idx) => {
-                return (
-                  <CustomTabPanel value={tabvalue} index={idx} key={idx}>
-                    <DynamicStepsUI
-                      previewData={versionData}
-                      type={institutionData?.orgType}
-                    />
-                  </CustomTabPanel>
-                );
-              })}
-            <CustomTabPanel
-              value={tabvalue}
-              index={clarificationHistData?.data?.length}
-            >
-              {showSummary && summaryData !== null && (
-                <Grid size={12} mt={5}>
-                  <SummaryTable
-                    onViewDetails={handleViewDetailsFromSummary}
-                    summaryData={summaryData}
-                  />
-                </Grid>
-              )}
-            </CustomTabPanel>
-          </Box>
-        </Grid>
+          </Grid>
+        )}
+        {showSummary && summaryData !== null && (
+          <Grid size={12} mt={5}>
+            <SummaryTable
+              onViewDetails={handleViewDetailsFromSummary}
+              summaryData={summaryData}
+            />
+          </Grid>
+        )}
         {showDetails && (
           <>
             <Grid size={12}>

@@ -30,7 +30,6 @@ import {
   setIrbainstitutionData,
 } from "@/store/irbaClarificationSlice";
 import { STATUS_INSTITUTE } from "@/components/Clarification/clarificationConstants";
-import InstitutionActionButtons from "./InstitutionActionButtons";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -128,46 +127,6 @@ const ManageIrbaTable = () => {
     }
   };
 
-  const handleAction = (data, type, message) => {
-    dispatch(setLoader(true));
-    const payload = {
-      rejectionMessage: message || "",
-    };
-    if (data?.status === STATUS_INSTITUTE?.INPROGRESS) {
-      statusForAssignedInstitutes(data?.instituteId, type, payload)
-        .then((res) => {
-          if (res) {
-            notify({
-              message: `${res?.message}`,
-              variant: "success",
-              anchorOrigin: {
-                vertical: "top",
-                horizontal: "center",
-              },
-            });
-            initFetch();
-          }
-        })
-        .catch((err) => {
-          notify({
-            message: ` ${
-              err?.response?.data?.message ||
-              err?.message ||
-              "An unexpected server error occurred."
-            }`,
-            variant: "error",
-            anchorOrigin: {
-              vertical: "top",
-              horizontal: "center",
-            },
-          });
-        })
-        .finally(() => {
-          dispatch(setLoader(false));
-        });
-    }
-  };
-
   const initFetch = () => {
     getAssignedInstitutes(userInfo?.subId)
       .then((res) => {
@@ -222,34 +181,38 @@ const ManageIrbaTable = () => {
           {institutesData &&
             institutesData?.data?.length > 0 &&
             institutesData?.data.map((institution, index) => (
-              <StyledTableRow key={institution.instituteId}>
+              <StyledTableRow key={institution?.instituteId}>
                 <StyledTableCell>{index + 1}</StyledTableCell>
-                <StyledTableCell>{institution.aisheId}</StyledTableCell>
-                <StyledTableCell>{institution.firstName}</StyledTableCell>
-                <StyledTableCell>{institution.orgType}</StyledTableCell>
+                <StyledTableCell>{institution?.aisheId}</StyledTableCell>
+                <StyledTableCell>{institution?.firstName}</StyledTableCell>
+                <StyledTableCell>{institution?.orgType}</StyledTableCell>
                 <StyledTableCell>
-                  {dayjs(institution.assigned_date).format(
+                  {dayjs(institution?.assigned_date).format(
                     "DD/MM/YYYY, hh:mm A"
                   )}
                 </StyledTableCell>
                 <StyledTableCell>
-                  {dayjs(institution.due_date).format("DD/MM/YYYY, hh:mm A")}
+                  {dayjs(institution?.due_date).format("DD/MM/YYYY, hh:mm A")}
                 </StyledTableCell>
-                <StyledTableCell>{institution.status}</StyledTableCell>
+                <StyledTableCell>
+                  {institution?.status === "IN_PROGRESS"
+                    ? "IN PROGRESS"
+                    : institution?.status}
+                </StyledTableCell>
                 <StyledTableCell>
                   <Grid container spacing={1}>
                     <Grid size={12}>
                       <Button
                         variant={
-                          institution.status !== STATUS_INSTITUTE?.ASSIGNED
+                          institution?.status !== STATUS_INSTITUTE?.ASSIGNED
                             ? "contained"
                             : "outlined"
                         }
                         size="small"
                         color={
-                          institution.status === STATUS_INSTITUTE?.ASSIGNED
+                          institution?.status === STATUS_INSTITUTE?.ASSIGNED
                             ? "info"
-                            : institution.status ===
+                            : institution?.status ===
                               STATUS_INSTITUTE?.INPROGRESS
                             ? "warning"
                             : "success"
@@ -258,18 +221,12 @@ const ManageIrbaTable = () => {
                           handleView(institution);
                         }}
                       >
-                        {institution.status === STATUS_INSTITUTE?.ASSIGNED
+                        {institution?.status === STATUS_INSTITUTE?.ASSIGNED
                           ? "Review"
-                          : institution.status === STATUS_INSTITUTE?.INPROGRESS
+                          : institution?.status === STATUS_INSTITUTE?.INPROGRESS
                           ? "Check"
                           : "View"}
                       </Button>
-                    </Grid>
-                    <Grid size={12}>
-                      <InstitutionActionButtons
-                        institution={institution}
-                        handleAction={handleAction}
-                      />
                     </Grid>
                   </Grid>
                 </StyledTableCell>
