@@ -1013,7 +1013,18 @@ export default function AcademicInformationCollege({
                 row
                 name="typeOfCollege"
                 value={values.typeOfCollege}
-                onChange={handleChange}
+                onChange={(e) => {
+                  const selectedType = e.target.value;
+                  setFieldValue("typeOfCollege", selectedType);
+
+                  if (selectedType === "Stand-alone Institution") {
+                    setFieldValue("isSRA", "yes");
+                    setFieldValue("affiliations", []);
+                  } else {
+                    setFieldValue("isSRA", "no");
+                    setFieldValue("programmes", []);
+                  }
+                }}
                 onBlur={handleBlur}
               >
                 <FormControlLabel
@@ -1175,9 +1186,33 @@ export default function AcademicInformationCollege({
                 row
                 name="isSRA"
                 value={values.isSRA}
-                onChange={(e) =>
-                  handleRadioChange(e, "sraRecognition", "isSRA", "")
-                }
+                // onChange={(e) =>
+                //   handleRadioChange(e, "sraRecognition", "isSRA", "")
+                // }
+                onChange={(e) => {
+                  const selectedValue = e.target.value;
+                  setFieldValue("isSRA", selectedValue);
+                  if (selectedValue === "no") {
+                    setFieldValue("sraRecognitions", []);
+                  } else if (
+                    selectedValue === "yes" &&
+                    values.typeOfCollege !== "Stand-alone Institution"
+                  ) {
+                    setFieldValue(
+                      "sraRecognitions",
+                      values.sraRecognitions.length
+                        ? values.sraRecognitions
+                        : [
+                            {
+                              sraRecognition: "",
+                              isSRAFile: "",
+                              isSRAFileId: null,
+                              isSRAFileUrl: null,
+                            },
+                          ]
+                    );
+                  }
+                }}
               >
                 <FormControlLabel
                   disabled={true}
@@ -2737,8 +2772,15 @@ export default function AcademicInformationCollege({
                                       //     ) || sraOpt.value === d.sRARecognition,
                                       // )}
                                       options={
-                                        values.programmes[pIndex]
-                                          .SRARecognitionOptions || []
+                                        values.isSRA === "no"
+                                          ? [
+                                              {
+                                                label: "Not Applicable",
+                                                value: "NA",
+                                              },
+                                            ]
+                                          : values.programmes[pIndex]
+                                              .SRARecognitionOptions || []
                                       }
                                       sx={styeleTextDropdwon}
                                     />

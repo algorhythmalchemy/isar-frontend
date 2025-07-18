@@ -186,7 +186,6 @@ export const handleAcademicInfo = async (
   formik.setFieldValue("step2", data);
 
   const collegeType = data.collegeAffiliationDetails?.collegeType?.trim() || "";
-  console.log("collegeType", collegeType);
   const validTypes = [
     "Affiliated College",
     "Autonomous College",
@@ -261,7 +260,7 @@ export const handleAcademicInfo = async (
       degree: ele?.degreeName?.programId || "",
       department: ele?.departmentName || "",
       specialization: ele?.specializationName || "",
-      sRARecognition: ele?.sraRecognitionStatus?.sraId || "",
+      sRARecognition: ele?.sraRecognitionStatus?.sraId || "NA",
       universityAffiliated: ele?.universityAffiliated?.universityId || "",
       statusOfAffilation: ele?.affiliationStatus?.affiliationStatusId || "",
     }));
