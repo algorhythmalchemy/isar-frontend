@@ -1929,8 +1929,15 @@ export default function AcademicInformationCollege({
                                               ]
                                             }
                                             options={
-                                              values.programmes[pIndex]
-                                                .SRARecognitionOptions || []
+                                              values.isSRA === "no"
+                                                ? [
+                                                    {
+                                                      label: "Not Applicable",
+                                                      value: "NA",
+                                                    },
+                                                  ]
+                                                : values.programmes[pIndex]
+                                                    .SRARecognitionOptions || []
                                             }
                                             sx={styeleTextDropdwon}
                                           />

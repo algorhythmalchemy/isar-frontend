@@ -249,7 +249,7 @@ export const handleAcademicInfo = async (
       degree: ele?.degreeName?.programId || "",
       department: ele?.departmentName || "",
       specialization: ele?.specializationName || "",
-      sRARecognition: ele?.sraRecognitionStatus?.sraId || "",
+      sRARecognition: ele?.sraRecognitionStatus?.sraId || "NA",
       universityAffiliated: ele?.universityAffiliated?.universityId || "",
       statusOfAffilation: ele?.affiliationStatus?.affiliationStatusId || "",
     }));
@@ -572,7 +572,7 @@ export const handleAcademicInfoUni = async (
       degree: ele?.degreeName?.programId || "",
       department: ele?.departmentName || "",
       specialization: ele?.specializationName || "",
-      sRARecognition: ele?.sraRecognitionStatus?.sraId || "",
+      sRARecognition: ele?.sraRecognitionStatus?.sraId || "NA",
       universityAffiliated: ele?.universityAffiliated?.universityId || "",
       statusOfAffilation: ele?.affiliationStatus?.affiliationStatusId || "",
     }));
