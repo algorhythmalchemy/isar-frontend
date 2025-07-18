@@ -98,11 +98,11 @@ export const sidebarItems = [
     type: "accordion",
     roles: [ROLES?.ALL],
     children: [
-      {
-        text: "Transaction",
-        path: routes?.TRANSACTIONREPORT,
-        roles: [ROLES?.ADMIN],
-      },
+      // {
+      //   text: "Transaction",
+      //   path: routes?.TRANSACTIONREPORT,
+      //   roles: [ROLES?.ADMIN],
+      // },
       {
         text: "IRBA",
         path: routes?.IRBAREPORT,
