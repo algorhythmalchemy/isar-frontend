@@ -39,7 +39,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
 import { sidebarItems } from "@/container/Dashboard/data";
 import Sidebar from "@/container/Dashboard/Sidebar";
-import { getUserInfo } from "@/lib/axiosApiServices";
+import { getInstitutestatusByType, getUserInfo } from "@/lib/axiosApiServices";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -70,22 +70,40 @@ const Header = () => {
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
   const sidebarItemsData = sidebarItems;
+  const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
+    useState({});
+  const InstId = userInfo?.instituteId;
+
+  const getInstitutestatusType = async () => {
+    try {
+      const res = await getInstitutestatusByType(InstId);
+      setDashboardInstitutionDetails(res);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getCordinatedetails = () => {
+    getUserInfo()
+      .then((res) => {
+        if (res?.data) {
+          setUser(res?.data);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching user info:", err);
+      });
+  };
 
   useEffect(() => {
-    if (authenticated) {
-      getUserInfo()
-        .then((res) => {
-          if (res?.data) {
-            setUser(res?.data);
-          }
-        })
-        .catch((err) => {
-          console.error("Error fetching user info:", err);
-        });
+    if (InstId !== undefined) {
+      if (userInfo?.instRole == "hei") {
+        getInstitutestatusType();
+      } else {
+        getCordinatedetails();
+      }
     }
-  }, [authenticated]);
-
-  console.log("userrrrr777", user?.firstName);
+  }, [InstId]);
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -206,7 +224,9 @@ const Header = () => {
         {user && (
           <Box sx={{ minWidth: 400 }}>
             <Typography variant="h6" gutterBottom>
-              {user?.firstName}
+              {userInfo?.instRole !== "hei"
+                ? user?.firstName
+                : dashboardInstitutionDetails?.nameOfInstitute}
             </Typography>
             <DialogContentText>
               <strong>Email:</strong> {user?.email}
@@ -256,7 +276,9 @@ const Header = () => {
                 variant="subtitle1"
                 sx={{ ml: 1, fontWeight: "bold" }}
               >
-                NMSM GC
+                {userInfo?.instRole !== "hei"
+                  ? user?.firstName
+                  : dashboardInstitutionDetails?.nameOfInstitute}
               </Typography>
             </Box>
 
@@ -330,7 +352,7 @@ const Header = () => {
                 alt="College Logo"
                 style={{ height: "25px" }}
               />
-              {authenticated && user ? (
+              {(authenticated && userInfo) || user ? (
                 <>
                   <Button
                     onClick={handleProfileMenuOpen} // Open menu on click
@@ -341,7 +363,9 @@ const Header = () => {
                       fontWeight: "bold",
                     }}
                   >
-                    {user?.firstName}
+                    {userInfo?.instRole !== "hei"
+                      ? user?.firstName
+                      : dashboardInstitutionDetails?.nameOfInstitute}
                   </Button>
                 </>
               ) : (
