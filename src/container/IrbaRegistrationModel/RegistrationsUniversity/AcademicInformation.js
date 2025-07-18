@@ -293,7 +293,7 @@ export default function AcademicInformation({
           },
           recognitionDocument: {
             clarificationResponse:
-              formik?.values?.section12BFileClarificationResponse,
+              formik?.values?.section2fFileClarificationResponse,
           },
           dateOfRecognition: {
             clarificationResponse:
@@ -325,7 +325,7 @@ export default function AcademicInformation({
           },
           dateOfRecognition: {
             clarificationResponse:
-              formik?.values?.section12BDateClarificationResponse,
+              formik?.values?.section3DateClarificationResponse,
           },
         },
       },
@@ -2089,13 +2089,19 @@ export default function AcademicInformation({
                     value="State"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="State"
-                    disabled="true"
+                    disabled={
+                      !isParentMinistryJurisdiction?.jurisdictionType
+                        ?.isClarificationRequired
+                    }
                   />
                   <FormControlLabel
                     value="Central"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Central"
-                    disabled="true"
+                    disabled={
+                      !isParentMinistryJurisdiction?.jurisdictionType
+                        ?.isClarificationRequired
+                    }
                   />
                 </RadioGroup>
                 {touched.isUniversitystatecentral &&
@@ -2380,10 +2386,7 @@ export default function AcademicInformation({
                                 name={`programmes[${pIndex}].levelClarificationResponse`}
                                 multiline
                                 rows={2} // You can adjust this number based on the desired height
-                                value={
-                                  formik.values
-                                    .nameofministryClarificationResponse
-                                }
+                                value={formik.values.levelClarificationResponse}
                                 onChange={(e) => {
                                   formik.setFieldValue(
                                     `programmes[${pIndex}].levelClarificationResponse`,
@@ -2476,7 +2479,7 @@ export default function AcademicInformation({
                         )}
                       </Grid>
 
-                      <Grid size={2} mt={4}>
+                      {/* <Grid size={2} mt={4}>
                         {pIndex === values.programmes.length - 1 &&
                           values.programmes?.[pIndex]?.level && (
                             <>
@@ -2504,7 +2507,7 @@ export default function AcademicInformation({
                               )}
                             </>
                           )}
-                      </Grid>
+                      </Grid> */}
 
                       {/* Discipline Section */}
 
@@ -2636,7 +2639,7 @@ export default function AcademicInformation({
                                       !isAcademicProgramDetails
                                         .programDisciplinesByLevel?.[
                                         prog.level
-                                      ]?.[dIndex]?.specialization
+                                      ]?.[dIndex]?.specializationName
                                         ?.isClarificationRequired
                                     }
                                     fullWidth
