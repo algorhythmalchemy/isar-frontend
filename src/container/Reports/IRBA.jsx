@@ -546,9 +546,45 @@ const IRBAReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              {visibleColumns.type && <TableCell>Type</TableCell>}
+              {visibleColumns.type && (
+                <TableCell
+                  sortDirection={orderBy === "institutionType" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "institutionType"}
+                    direction={orderBy === "institutionType" ? order : "asc"}
+                    onClick={() => handleRequestSort("institutionType")}
+                  >
+                    Type
+                    {orderBy === "institutionType" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
               {visibleColumns.subCategory && (
-                <TableCell>Sub Category</TableCell>
+                <TableCell
+                  sortDirection={orderBy === "subCategory" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "subCategory"}
+                    direction={orderBy === "subCategory" ? order : "asc"}
+                    onClick={() => handleRequestSort("subCategory")}
+                  >
+                    Sub Category
+                    {orderBy === "subCategory" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
               )}
               {visibleColumns.aisheId && (
                 <TableCell
@@ -570,9 +606,72 @@ const IRBAReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              {visibleColumns.trackingId && <TableCell>Tracking ID</TableCell>}
-              {visibleColumns.email && <TableCell>Email</TableCell>}
-              {visibleColumns.mobile && <TableCell>Mobile</TableCell>}
+              {visibleColumns.trackingId && (
+                <TableCell
+                  sortDirection={
+                    orderBy === "instituteTrackingId" ? order : false
+                  }
+                >
+                  <TableSortLabel
+                    active={orderBy === "instituteTrackingId"}
+                    direction={
+                      orderBy === "instituteTrackingId" ? order : "asc"
+                    }
+                    onClick={() => handleRequestSort("instituteTrackingId")}
+                  >
+                    Tracking ID
+                    {orderBy === "instituteTrackingId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.email && (
+                <TableCell
+                  sortDirection={
+                    orderBy === "institutionEmailId" ? order : false
+                  }
+                >
+                  <TableSortLabel
+                    active={orderBy === "institutionEmailId"}
+                    direction={orderBy === "institutionEmailId" ? order : "asc"}
+                    onClick={() => handleRequestSort("institutionEmailId")}
+                  >
+                    Email
+                    {orderBy === "institutionEmailId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.mobile && (
+                <TableCell
+                  sortDirection={orderBy === "mobileNo" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "mobileNo"}
+                    direction={orderBy === "mobileNo" ? order : "asc"}
+                    onClick={() => handleRequestSort("mobileNo")}
+                  >
+                    Mobile
+                    {orderBy === "mobileNo" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
               {visibleColumns.status && (
                 <TableCell sortDirection={orderBy === "status" ? order : false}>
                   <TableSortLabel

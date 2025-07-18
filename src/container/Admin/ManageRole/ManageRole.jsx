@@ -56,10 +56,6 @@ const RoleManagement = () => {
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
           Role Management
         </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Manage role groups and roles for user access control
-        </Typography>
-
         <Tabs
           value={activeTab}
           onChange={(e, newValue) => setActiveTab(newValue)}
