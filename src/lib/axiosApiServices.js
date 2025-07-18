@@ -794,17 +794,17 @@ export const getInstituteStatusList = async () => {
 };
 
 // Institute Status List By InstituteId
-export const getInstituteStatusByInstituteId = async (instituteId) => {
-  try {
-    const token = getAuthToken();
-    const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
-    const res = await axiosInstance(AUTH_URL, token).get(path);
-    return res?.data ?? null;
-  } catch (error) {
-    console.error("Error fetching user institute by institute Id:", error);
-    throw error;
-  }
-};
+// export const getInstituteStatusByInstituteId = async (instituteId) => {
+//   try {
+//     const token = getAuthToken();
+//     const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
+//     const res = await axiosInstance(AUTH_URL, token).get(path);
+//     return res?.data ?? null;
+//   } catch (error) {
+//     console.error("Error fetching user institute by institute Id:", error);
+//     throw error;
+//   }
+// };
 
 // All Institute IRBA Report
 export const getInstituteIRBAReport = async (instituteId) => {

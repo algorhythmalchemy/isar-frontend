@@ -71,6 +71,7 @@ const IRBAReport = () => {
     name: true,
     type: true,
     subCategory: true,
+    instituteDiscipline: true,
     aisheId: true,
     trackingId: true,
     email: true,
@@ -194,24 +195,24 @@ const IRBAReport = () => {
     }
   };
 
-  const handleStatusAction = (instituteId, status) => {
-    if (status === "accepted") {
-      handleViewReport(instituteId);
-    } else if (
-      [
-        "paid",
-        "assigned",
-        "under_review",
-        "clarification_created",
-        "clarification_required",
-        "clarification_submitted",
-        "clarification_under_review",
-        "clarification_closed",
-      ].includes(status)
-    ) {
-      handleViewReceipt(instituteId);
-    }
-  };
+  // const handleStatusAction = (instituteId, status) => {
+  //   if (status === "accepted") {
+  //     handleViewReport(instituteId);
+  //   } else if (
+  //     [
+  //       "paid",
+  //       "assigned",
+  //       "under_review",
+  //       "clarification_created",
+  //       "clarification_required",
+  //       "clarification_submitted",
+  //       "clarification_under_review",
+  //       "clarification_closed",
+  //     ].includes(status)
+  //   ) {
+  //     handleViewReceipt(instituteId);
+  //   }
+  // };
 
   const handleRequestSort = (property) => {
     const isAsc = orderBy === property && order === "asc";
@@ -535,6 +536,8 @@ const IRBAReport = () => {
                 ? "Type"
                 : key === "subCategory"
                 ? "SubCategory"
+                : key === "instituteDiscipline"
+                ? "Institute Discipline"
                 : key}
             </Typography>
           </MenuItem>
@@ -600,6 +603,30 @@ const IRBAReport = () => {
                   >
                     Sub Category
                     {orderBy === "subCategory" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.instituteDiscipline && (
+                <TableCell
+                  sortDirection={
+                    orderBy === "instituteDiscipline" ? order : false
+                  }
+                >
+                  <TableSortLabel
+                    active={orderBy === "instituteDiscipline"}
+                    direction={
+                      orderBy === "instituteDiscipline" ? order : "asc"
+                    }
+                    onClick={() => handleRequestSort("instituteDiscipline")}
+                  >
+                    Institute Discipline
+                    {orderBy === "instituteDiscipline" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
                           ? "sorted descending"
@@ -764,6 +791,11 @@ const IRBAReport = () => {
                     )}
                     {visibleColumns.subCategory && (
                       <TableCell>{institute.subCategory || "N/A"}</TableCell>
+                    )}
+                    {visibleColumns.instituteDiscipline && (
+                      <TableCell>
+                        {institute.instituteDiscipline || "N/A"}
+                      </TableCell>
                     )}
                     {visibleColumns.aisheId && (
                       <TableCell>{institute.mhrdAisheId || "N/A"}</TableCell>
