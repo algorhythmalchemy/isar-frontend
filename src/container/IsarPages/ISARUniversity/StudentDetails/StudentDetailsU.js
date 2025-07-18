@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import ButtonGroup from "@mui/material/ButtonGroup";
+import Grid from "@mui/system/Grid";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import List from "@mui/material/List";
@@ -9,9 +11,14 @@ import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Paper from "@mui/material/Paper";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import Grid from "@mui/system/Grid";
 
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import DownloadIcon from "@mui/icons-material/Download";
@@ -21,36 +28,51 @@ import { useFormik, FormikProvider, FieldArray } from "formik";
 import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
 
-import { uploadExcelFile } from "../ISARUniversityAPIServices";
+import { PreviewFilePdf, uploadSurveyFile } from "../ISARUniversityAPIServices";
 
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 
 import {
-  SAMPLE_SURVEY_FILE_ALUMNI,
-  SAMPLE_SURVEY_FILE_STUDENT,
+  SAMPLE_SURVEY_FILE_ALUMNI_XLS,
+  SAMPLE_SURVEY_FILE_ALUMNI_XLSX,
+  SAMPLE_SURVEY_FILE_STUDENT_XLS,
+  SAMPLE_SURVEY_FILE_STUDENT_XLSX,
 } from "@/lib/apiConstant";
 
 const noteItems = [
-  "Please use only xls format for uploading.",
+  "Please use only .xls OR .xlsx format for uploading.",
   "Please Upload Maximum 500 entries per one Excel File.",
   "Please Ensure that Excel File contain only 1 Sheet.",
   "Sample images of Excel File: Correct ✅ Wrong ❌",
   "All fields are Mandatory",
-  '"Email ID" and "Enrolment ID" must be unique',
+  '"Email ID" and "Enrollment ID" must be unique',
   "Do not use formulas in excel sheet.",
   "Do not use single quotes or special characters in excel sheet.",
   "Please enter Year of joining in yyyy format.",
 ];
 
-const surveyDownloads = [
+const studentDownloads = [
   {
-    label: "Student Survey",
-    filePath: SAMPLE_SURVEY_FILE_STUDENT,
+    label: "(.xlsx)",
+    filePath: SAMPLE_SURVEY_FILE_STUDENT_XLSX,
     fileName: "studentfile.xlsx",
   },
   {
-    label: "Alumni Survey",
-    filePath: SAMPLE_SURVEY_FILE_ALUMNI,
+    label: "(.xls)",
+    filePath: SAMPLE_SURVEY_FILE_STUDENT_XLS,
+    fileName: "studentfile.xlsx",
+  },
+];
+
+const alumniDownloads = [
+  {
+    label: "(.xlsx)",
+    filePath: SAMPLE_SURVEY_FILE_ALUMNI_XLSX,
+    fileName: "alumnifile.xlsx",
+  },
+  {
+    label: "(.xls)",
+    filePath: SAMPLE_SURVEY_FILE_ALUMNI_XLS,
     fileName: "alumnifile.xlsx",
   },
 ];
@@ -60,7 +82,7 @@ const StudentDetailsU = () => {
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
 
-  const handleDownload = (filePath, fileName) => {
+  const handleDownloadSample = (filePath, fileName) => {
     const link = document.createElement("a");
     link.href = filePath;
     link.setAttribute("download", fileName);
@@ -100,6 +122,17 @@ const StudentDetailsU = () => {
     const file = e.target.files[0];
 
     if (file) {
+      // Clear previous upload status errors when new file is selected
+      setUploadStatus((prev) => ({
+        ...prev,
+        [index]: {
+          ...prev[index],
+          success: false,
+          errorMessages: [],
+          errorMessagesRaw: {},
+        },
+      }));
+
       // Just update Formik state, don't upload immediately
       formik.setFieldValue(`uploads.${index}.file`, file);
       formik.setFieldTouched(`uploads.${index}.file`, true);
@@ -129,8 +162,7 @@ const StudentDetailsU = () => {
     formData.append("mediaPurpose", formik.values.uploads[index].purpose);
 
     try {
-      const response = await uploadExcelFile(formData);
-      console.log("File uploaded successfully:", response);
+      const response = await uploadSurveyFile(formData);
 
       setUploadStatus((prev) => ({
         ...prev,
@@ -138,10 +170,44 @@ const StudentDetailsU = () => {
           success: true,
           mediaId: response.data.mediaId,
           previewUrl: response.data.previewUrl,
+          errorMessages: [],
         },
       }));
     } catch (error) {
-      console.error("Upload failed:", error);
+      const apiResponse = error.response?.data;
+      const rawErrors = apiResponse?.errors || {};
+      const errorMessages = Object.values(rawErrors).length
+        ? Object.values(rawErrors)
+        : [apiResponse?.message || "Upload failed. Try again."];
+
+      setUploadStatus((prev) => ({
+        ...prev,
+        [index]: {
+          success: false,
+          mediaId: null,
+          previewUrl: null,
+          errorMessages,
+          errorMessagesRaw: rawErrors, // Needed for table rendering
+        },
+      }));
+    }
+  };
+
+  const handleViewFile = async (mediaId, filename = "downloaded_file.xlsx") => {
+    try {
+      const blob = await PreviewFilePdf(mediaId);
+      if (!blob) throw new Error("No file data returned");
+
+      const url = window.URL.createObjectURL(new Blob([blob]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading file", error);
     }
   };
 
@@ -178,26 +244,79 @@ const StudentDetailsU = () => {
             {t("Please Download the prescribed excel format")}
           </Typography>
           <Grid container spacing={2}>
-            {surveyDownloads.map(({ label, filePath, fileName }, index) => (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
-                <Button
-                  fullWidth
-                  variant="contained"
-                  startIcon={<DownloadIcon />}
-                  onClick={() => handleDownload(filePath, fileName)}
-                  sx={{
-                    backgroundColor: "#dbeafe",
-                    color: "#1e3a8a",
-                    textTransform: "none",
-                    "&:hover": {
-                      backgroundColor: "#bfdbfe",
-                    },
-                  }}
-                >
-                  {t(label)}
-                </Button>
-              </Grid>
-            ))}
+            {/* Student Downloads */}
+            <Grid size={{ xs: 12 }}>
+              <Typography
+                variant="subtitle1"
+                sx={{ fontWeight: 600 }}
+                gutterBottom
+              >
+                {t("Student File Downloads")}
+              </Typography>
+              <ButtonGroup
+                orientation="horizontal"
+                variant="contained"
+                sx={{
+                  flexWrap: "wrap",
+                }}
+              >
+                {studentDownloads.map(
+                  ({ label, filePath, fileName }, index) => (
+                    <Button
+                      key={`student-${index}`}
+                      startIcon={<DownloadIcon />}
+                      onClick={() => handleDownloadSample(filePath, fileName)}
+                      sx={{
+                        backgroundColor: "#dbeafe",
+                        color: "#1e3a8a",
+                        textTransform: "none",
+                        "&:hover": {
+                          backgroundColor: "#bfdbfe",
+                        },
+                      }}
+                    >
+                      {t(label)}
+                    </Button>
+                  )
+                )}
+              </ButtonGroup>
+            </Grid>
+
+            {/* Alumni Downloads */}
+            <Grid size={{ xs: 12 }}>
+              <Typography
+                variant="subtitle1"
+                sx={{ fontWeight: 600 }}
+                gutterBottom
+              >
+                {t("Alumni File Downloads")}
+              </Typography>
+              <ButtonGroup
+                orientation="horizontal"
+                variant="contained"
+                sx={{
+                  flexWrap: "wrap",
+                }}
+              >
+                {alumniDownloads.map(({ label, filePath, fileName }, index) => (
+                  <Button
+                    key={`alumni-${index}`}
+                    startIcon={<DownloadIcon />}
+                    onClick={() => handleDownloadSample(filePath, fileName)}
+                    sx={{
+                      backgroundColor: "#dbeafe",
+                      color: "#1e3a8a",
+                      textTransform: "none",
+                      "&:hover": {
+                        backgroundColor: "#bfdbfe",
+                      },
+                    }}
+                  >
+                    {t(label)}
+                  </Button>
+                ))}
+              </ButtonGroup>
+            </Grid>
           </Grid>
         </Paper>
       </Box>
@@ -284,12 +403,87 @@ const StudentDetailsU = () => {
                           helperText={
                             uploadStatus[index]?.success
                               ? "File uploaded successfully"
-                              : upload.file
+                              : !uploadStatus[index]?.success &&
+                                !uploadStatus[index]?.errorMessages?.length &&
+                                upload.file
                               ? "Click the upload icon to upload the file"
                               : formik.touched.uploads?.[index]?.file &&
                                 formik.errors.uploads?.[index]?.file
                           }
                         />
+                        {uploadStatus[index]?.errorMessages?.length > 0 && (
+                          <Box mt={2}>
+                            {/* Check if all keys in errorMessages come from numbered keys like '7', '12' */}
+                            {uploadStatus[index].errorMessages.every((msg) =>
+                              msg.startsWith("Not Valid:")
+                            ) ? (
+                              <Box
+                                sx={{
+                                  maxHeight: 200,
+                                  overflow: "auto",
+                                  borderRadius: 1,
+                                  border: "1px solid #ccc",
+                                  mt: 1,
+                                  borderColor: "red",
+                                }}
+                              >
+                                <TableContainer
+                                  component={Paper}
+                                  variant="outlined"
+                                >
+                                  <Table size="small">
+                                    <TableHead>
+                                      <TableRow>
+                                        <TableCell>
+                                          <strong>Row No</strong>
+                                        </TableCell>
+                                        <TableCell>
+                                          <strong>Record ID</strong>
+                                        </TableCell>
+                                        <TableCell>
+                                          <strong>Error</strong>
+                                        </TableCell>
+                                      </TableRow>
+                                    </TableHead>
+                                    <TableBody>
+                                      {Object.entries(
+                                        uploadStatus[index].errorMessagesRaw ||
+                                          {}
+                                      ).map(([rowNo, msg], i) => {
+                                        const match = msg.match(
+                                          /^Not Valid:\s*(.+?)\s*:\s*(.+)$/
+                                        );
+                                        const recordId = match?.[1] || "—";
+                                        const errorMsg = match?.[2] || msg;
+                                        return (
+                                          <TableRow key={i}>
+                                            <TableCell>{rowNo}</TableCell>
+                                            <TableCell>{recordId}</TableCell>
+                                            <TableCell>{errorMsg}</TableCell>
+                                          </TableRow>
+                                        );
+                                      })}
+                                    </TableBody>
+                                  </Table>
+                                </TableContainer>
+                              </Box>
+                            ) : (
+                              // Default fallback: simple text error list
+                              uploadStatus[index].errorMessages.map(
+                                (err, i) => (
+                                  <Typography
+                                    key={i}
+                                    variant="caption"
+                                    color="error"
+                                    display="block"
+                                  >
+                                    {err}
+                                  </Typography>
+                                )
+                              )
+                            )}
+                          </Box>
+                        )}
                       </Grid>
 
                       {/* Conditional rendering of buttons */}
@@ -300,14 +494,12 @@ const StudentDetailsU = () => {
                               size="small"
                               variant="contained"
                               onClick={() =>
-                                window.open(
-                                  uploadStatus[index]?.previewUrl,
-                                  "_blank"
-                                )
+                                handleViewFile(uploadStatus[index]?.mediaId)
                               }
                             >
                               {t("View File")}
                             </Button>
+
                             <Button
                               size="small"
                               variant="contained"
