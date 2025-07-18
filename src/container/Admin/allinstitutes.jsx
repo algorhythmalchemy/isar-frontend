@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
 import {
-  Box,
-  Typography,
   Table,
   TableBody,
   TableCell,
@@ -9,44 +7,72 @@ import {
   TableHead,
   TableRow,
   Paper,
+  Typography,
+  Box,
+  Chip,
   CircularProgress,
-  Button,
   TablePagination,
-  TableSortLabel,
   TextField,
   InputAdornment,
-  Toolbar,
+  IconButton,
+  Tooltip,
+  Menu,
+  MenuItem,
+  Checkbox,
+  FormControlLabel,
+  Switch,
+  Avatar,
+  useTheme,
+  useMediaQuery,
+  TableSortLabel,
+  Badge,
+  Fade,
+  Button,
 } from "@mui/material";
 import {
   Search as SearchIcon,
   FilterList as FilterListIcon,
+  Refresh as RefreshIcon,
+  ViewColumn as ViewColumnIcon,
+  Close as CloseIcon,
+  Info as InfoIcon,
 } from "@mui/icons-material";
 import { getAllInstitutes } from "@/lib/axiosApiServices";
+import { visuallyHidden } from "@mui/utils";
 
 const AllInstitutes = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [institutes, setInstitutes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterAnchorEl, setFilterAnchorEl] = useState(null);
+  const [columnAnchorEl, setColumnAnchorEl] = useState(null);
+  const [dense, setDense] = useState(false);
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("aisheId");
-  const [searchText, setSearchText] = useState("");
-  const [filteredData, setFilteredData] = useState([]);
-  const [columnFilters, setColumnFilters] = useState({
-    aisheId: "",
-    email: "",
-    orgType: "", // <-- Added
-    firstName: "",
-    mobileno: "",
+  const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
+  const [visibleColumns, setVisibleColumns] = useState({
+    aisheId: true,
+    email: true,
+    orgType: true,
+    firstName: true,
+    mobileno: true,
   });
+
+  // Get unique organization types from data
+  const orgTypeOptions = [
+    ...new Set(institutes.map((item) => item.orgType)),
+  ].filter(Boolean);
 
   useEffect(() => {
     const fetchInstitutes = async () => {
       try {
         const data = await getAllInstitutes();
         setInstitutes(data);
-        setFilteredData(data);
       } catch (err) {
         setError(err.message || "Failed to fetch institutes");
       } finally {
@@ -60,35 +86,52 @@ const AllInstitutes = () => {
   useEffect(() => {
     let result = institutes;
 
-    if (searchText) {
+    if (searchTerm) {
       result = result.filter((item) =>
         Object.values(item).some(
           (val) =>
             val &&
-            val.toString().toLowerCase().includes(searchText.toLowerCase())
+            val.toString().toLowerCase().includes(searchTerm.toLowerCase())
         )
       );
     }
 
-    Object.keys(columnFilters).forEach((key) => {
-      if (columnFilters[key]) {
-        result = result.filter((item) =>
-          item[key]
-            ?.toString()
-            .toLowerCase()
-            .includes(columnFilters[key].toLowerCase())
-        );
-      }
-    });
+    if (selectedOrgTypes.length > 0) {
+      result = result.filter((item) => selectedOrgTypes.includes(item.orgType));
+    }
 
     setFilteredData(result);
     setPage(0);
-  }, [searchText, columnFilters, institutes]);
+  }, [searchTerm, selectedOrgTypes, institutes]);
+
+  const [filteredData, setFilteredData] = useState([]);
 
   const handleRequestSort = (property) => {
     const isAsc = orderBy === property && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
+  };
+
+  const stableSort = (array, comparator) => {
+    const stabilizedThis = array.map((el, index) => [el, index]);
+    stabilizedThis.sort((a, b) => {
+      const order = comparator(a[0], b[0]);
+      if (order !== 0) return order;
+      return a[1] - b[1];
+    });
+    return stabilizedThis.map((el) => el[0]);
+  };
+
+  const getComparator = (order, orderBy) => {
+    return order === "desc"
+      ? (a, b) => descendingComparator(a, b, orderBy)
+      : (a, b) => -descendingComparator(a, b, orderBy);
+  };
+
+  const descendingComparator = (a, b, orderBy) => {
+    if (b[orderBy] < a[orderBy]) return -1;
+    if (b[orderBy] > a[orderBy]) return 1;
+    return 0;
   };
 
   const handleChangePage = (event, newPage) => setPage(newPage);
@@ -97,237 +140,490 @@ const AllInstitutes = () => {
     setPage(0);
   };
 
-  const handleSearchChange = (event) => setSearchText(event.target.value);
-  const handleColumnFilterChange = (columnName, value) =>
-    setColumnFilters({ ...columnFilters, [columnName]: value });
-
-  const stableSort = (array, comparator) => {
-    const stabilized = array.map((el, index) => [el, index]);
-    stabilized.sort((a, b) => {
-      const order = comparator(a[0], b[0]);
-      return order !== 0 ? order : a[1] - b[1];
-    });
-    return stabilized.map((el) => el[0]);
+  const handleSearch = (event) => {
+    setSearchTerm(event.target.value);
+    setPage(0);
   };
 
-  const getComparator = (order, orderBy) =>
-    order === "desc"
-      ? (a, b) => descendingComparator(a, b, orderBy)
-      : (a, b) => -descendingComparator(a, b, orderBy);
-
-  const descendingComparator = (a, b, orderBy) => {
-    if (b[orderBy] < a[orderBy]) return -1;
-    if (b[orderBy] > a[orderBy]) return 1;
-    return 0;
+  const handleFilterClick = (event) => {
+    setFilterAnchorEl(event.currentTarget);
   };
 
-  if (loading)
+  const handleColumnClick = (event) => {
+    setColumnAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setFilterAnchorEl(null);
+    setColumnAnchorEl(null);
+  };
+
+  const handleColumnVisibilityChange = (column) => {
+    setVisibleColumns((prev) => ({
+      ...prev,
+      [column]: !prev[column],
+    }));
+  };
+
+  const handleOrgTypeFilterChange = (orgType) => {
+    setSelectedOrgTypes((prev) =>
+      prev.includes(orgType)
+        ? prev.filter((type) => type !== orgType)
+        : [...prev, orgType]
+    );
+  };
+
+  const handleResetFilters = () => {
+    setSelectedOrgTypes([]);
+    setSearchTerm("");
+    setPage(0);
+    handleMenuClose();
+  };
+
+  const handleDenseChange = () => {
+    setDense(!dense);
+  };
+
+  const handleRefresh = () => {
+    window.location.reload();
+  };
+
+  const sortedInstitutes = stableSort(
+    filteredData,
+    getComparator(order, orderBy)
+  );
+
+  if (loading) {
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", height: "100vh" }}>
+      <Box sx={{ display: "flex", justifyContent: "center", p: 4 }}>
         <CircularProgress />
       </Box>
     );
+  }
 
-  if (error)
+  if (error) {
     return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-          flexDirection: "column",
-        }}
-      >
-        <Typography color="error" variant="h6">
-          {error}
-        </Typography>
-        <Button variant="contained" onClick={() => window.location.reload()}>
+      <Box sx={{ p: 4 }}>
+        <Typography color="error">{error}</Typography>
+        <Button
+          variant="outlined"
+          color="primary"
+          onClick={() => window.location.reload()}
+          sx={{ mt: 2 }}
+        >
           Retry
         </Button>
       </Box>
     );
+  }
 
   return (
-    <Box sx={{ p: 3 }}>
-      <Typography variant="h4" gutterBottom>
-        All Institutions
-      </Typography>
-
-      <Toolbar
+    <Paper
+      sx={{ width: "100%", overflow: "hidden", borderRadius: 2, boxShadow: 3 }}
+    >
+      <Box
         sx={{
+          p: 2,
           display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
+          flexDirection: isMobile ? "column" : "row",
           justifyContent: "space-between",
-          mb: 2,
-          gap: 2,
+          alignItems: isMobile ? "flex-start" : "center",
+          gap: isMobile ? 2 : 0,
+          backgroundColor: theme.palette.background.paper,
         }}
       >
-        <TextField
-          variant="outlined"
-          size="small"
-          placeholder="Search..."
-          value={searchText}
-          onChange={handleSearchChange}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
-          }}
-          sx={{ width: { xs: "100%", sm: 300 } }}
-        />
-        <Button
-          variant="outlined"
-          startIcon={<FilterListIcon />}
-          onClick={() => {
-            setColumnFilters({
-              aisheId: "",
-              email: "",
-              orgType: "",
-              firstName: "",
-              mobileno: "",
-            });
-            setSearchText("");
-          }}
+        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+          All Institutions
+        </Typography>
+        <Box sx={{ display: "flex", gap: 1 }}>
+          <TextField
+            variant="outlined"
+            size="small"
+            placeholder="Search institutes..."
+            value={searchTerm}
+            onChange={handleSearch}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+              endAdornment: searchTerm && (
+                <InputAdornment position="end">
+                  <IconButton size="small" onClick={() => setSearchTerm("")}>
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+            sx={{ width: isMobile ? "100%" : 300 }}
+          />
+
+          <Tooltip title="Filter by Organization Type">
+            <IconButton
+              onClick={handleFilterClick}
+              color={selectedOrgTypes.length > 0 ? "primary" : "default"}
+            >
+              <Badge badgeContent={selectedOrgTypes.length} color="primary">
+                <FilterListIcon />
+              </Badge>
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Columns">
+            <IconButton onClick={handleColumnClick}>
+              <ViewColumnIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Refresh">
+            <IconButton onClick={handleRefresh}>
+              <RefreshIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Dense padding">
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={dense}
+                  onChange={handleDenseChange}
+                  size="small"
+                />
+              }
+              label="Dense"
+              labelPlacement="start"
+              sx={{ ml: 1, mr: 0 }}
+            />
+          </Tooltip>
+        </Box>
+      </Box>
+
+      {/* Organization Type Filter Menu */}
+      <Menu
+        anchorEl={filterAnchorEl}
+        open={Boolean(filterAnchorEl)}
+        onClose={handleMenuClose}
+        TransitionComponent={Fade}
+      >
+        <MenuItem disabled>
+          <Typography variant="subtitle2">
+            Filter by Organization Type
+          </Typography>
+        </MenuItem>
+        {orgTypeOptions.map((orgType) => (
+          <MenuItem key={orgType}>
+            <Checkbox
+              checked={selectedOrgTypes.includes(orgType)}
+              onChange={() => handleOrgTypeFilterChange(orgType)}
+              color="primary"
+              size="small"
+            />
+            <Chip
+              label={orgType}
+              size="small"
+              color={orgType === "University" ? "primary" : "secondary"}
+              variant="outlined"
+              sx={{ ml: 1 }}
+              onClick={() => {}}
+            />
+          </MenuItem>
+        ))}
+        <MenuItem>
+          <Button
+            variant="text"
+            color="primary"
+            size="small"
+            onClick={handleResetFilters}
+            fullWidth
+          >
+            Reset Filters
+          </Button>
+        </MenuItem>
+      </Menu>
+
+      {/* Column Visibility Menu */}
+      <Menu
+        anchorEl={columnAnchorEl}
+        open={Boolean(columnAnchorEl)}
+        onClose={handleMenuClose}
+        TransitionComponent={Fade}
+      >
+        <MenuItem disabled>
+          <Typography variant="subtitle2">Visible Columns</Typography>
+        </MenuItem>
+        {Object.entries(visibleColumns).map(([key, visible]) => (
+          <MenuItem key={key}>
+            <Checkbox
+              checked={visible}
+              onChange={() => handleColumnVisibilityChange(key)}
+              color="primary"
+              size="small"
+            />
+            <Typography variant="body2">
+              {key === "aisheId"
+                ? "AISHE ID"
+                : key === "email"
+                ? "Email"
+                : key === "orgType"
+                ? "Organization Type"
+                : key === "firstName"
+                ? "Name"
+                : key === "mobileno"
+                ? "Mobile Number"
+                : key}
+            </Typography>
+          </MenuItem>
+        ))}
+      </Menu>
+
+      <TableContainer sx={{ maxHeight: 600 }}>
+        <Table
+          stickyHeader
+          aria-label="institutes table"
+          size={dense ? "small" : "medium"}
         >
-          Clear Filters
-        </Button>
-      </Toolbar>
-
-      <TableContainer component={Paper}>
-        <Table>
           <TableHead>
-            <TableRow>
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "aisheId"}
-                  direction={orderBy === "aisheId" ? order : "asc"}
-                  onClick={() => handleRequestSort("aisheId")}
+            <TableRow sx={{ backgroundColor: theme.palette.primary.main }}>
+              {visibleColumns.aisheId && (
+                <TableCell
+                  sortDirection={orderBy === "aisheId" ? order : false}
+                  sx={{ color: "dark", fontWeight: 600 }}
                 >
-                  AISHE ID
-                </TableSortLabel>
-                <TextField
-                  size="small"
-                  variant="standard"
-                  placeholder="Filter"
-                  value={columnFilters.aisheId}
-                  onChange={(e) =>
-                    handleColumnFilterChange("aisheId", e.target.value)
-                  }
-                  sx={{ mt: 1, width: "100%" }}
-                />
-              </TableCell>
-
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "email"}
-                  direction={orderBy === "email" ? order : "asc"}
-                  onClick={() => handleRequestSort("email")}
+                  <TableSortLabel
+                    active={orderBy === "aisheId"}
+                    direction={orderBy === "aisheId" ? order : "asc"}
+                    onClick={() => handleRequestSort("aisheId")}
+                    sx={{ color: "dark !important" }}
+                  >
+                    AISHE ID
+                    {orderBy === "aisheId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.email && (
+                <TableCell
+                  sortDirection={orderBy === "email" ? order : false}
+                  sx={{ color: "dark", fontWeight: 600 }}
                 >
-                  Email
-                </TableSortLabel>
-                <TextField
-                  size="small"
-                  variant="standard"
-                  placeholder="Filter"
-                  value={columnFilters.email}
-                  onChange={(e) =>
-                    handleColumnFilterChange("email", e.target.value)
-                  }
-                  sx={{ mt: 1, width: "100%" }}
-                />
-              </TableCell>
-
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "orgType"}
-                  direction={orderBy === "orgType" ? order : "asc"}
-                  onClick={() => handleRequestSort("orgType")}
+                  <TableSortLabel
+                    active={orderBy === "email"}
+                    direction={orderBy === "email" ? order : "asc"}
+                    onClick={() => handleRequestSort("email")}
+                    sx={{ color: "dark !important" }}
+                  >
+                    Email
+                    {orderBy === "email" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.orgType && (
+                <TableCell
+                  sortDirection={orderBy === "orgType" ? order : false}
+                  sx={{ color: "dark", fontWeight: 600 }}
                 >
-                  Org Type
-                </TableSortLabel>
-                <TextField
-                  size="small"
-                  variant="standard"
-                  placeholder="Filter"
-                  value={columnFilters.orgType}
-                  onChange={(e) =>
-                    handleColumnFilterChange("orgType", e.target.value)
-                  }
-                  sx={{ mt: 1, width: "100%" }}
-                />
-              </TableCell>
-
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "firstName"}
-                  direction={orderBy === "firstName" ? order : "asc"}
-                  onClick={() => handleRequestSort("firstName")}
+                  <TableSortLabel
+                    active={orderBy === "orgType"}
+                    direction={orderBy === "orgType" ? order : "asc"}
+                    onClick={() => handleRequestSort("orgType")}
+                    sx={{ color: "dark !important" }}
+                  >
+                    Organization Type
+                    {orderBy === "orgType" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.firstName && (
+                <TableCell
+                  sortDirection={orderBy === "firstName" ? order : false}
+                  sx={{ color: "dark", fontWeight: 600 }}
                 >
-                  First Name
-                </TableSortLabel>
-                <TextField
-                  size="small"
-                  variant="standard"
-                  placeholder="Filter"
-                  value={columnFilters.firstName}
-                  onChange={(e) =>
-                    handleColumnFilterChange("firstName", e.target.value)
-                  }
-                  sx={{ mt: 1, width: "100%" }}
-                />
-              </TableCell>
-
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "mobileno"}
-                  direction={orderBy === "mobileno" ? order : "asc"}
-                  onClick={() => handleRequestSort("mobileno")}
+                  <TableSortLabel
+                    active={orderBy === "firstName"}
+                    direction={orderBy === "firstName" ? order : "asc"}
+                    onClick={() => handleRequestSort("firstName")}
+                    sx={{ color: "dark !important" }}
+                  >
+                    Name
+                    {orderBy === "firstName" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.mobileno && (
+                <TableCell
+                  sortDirection={orderBy === "mobileno" ? order : false}
+                  sx={{ color: "dark", fontWeight: 600 }}
                 >
-                  Mobile No
-                </TableSortLabel>
-                <TextField
-                  size="small"
-                  variant="standard"
-                  placeholder="Filter"
-                  value={columnFilters.mobileno}
-                  onChange={(e) =>
-                    handleColumnFilterChange("mobileno", e.target.value)
-                  }
-                  sx={{ mt: 1, width: "100%" }}
-                />
-              </TableCell>
+                  <TableSortLabel
+                    active={orderBy === "mobileno"}
+                    direction={orderBy === "mobileno" ? order : "asc"}
+                    onClick={() => handleRequestSort("mobileno")}
+                    sx={{ color: "dark !important" }}
+                  >
+                    Mobile Number
+                    {orderBy === "mobileno" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
             </TableRow>
           </TableHead>
           <TableBody>
-            {stableSort(filteredData, getComparator(order, orderBy))
-              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-              .map((institute) => (
-                <TableRow key={institute.aisheId} hover>
-                  <TableCell>{institute.aisheId}</TableCell>
-                  <TableCell>{institute.email}</TableCell>
-                  <TableCell>{institute.orgType}</TableCell>
-                  <TableCell>{institute.firstName}</TableCell>
-                  <TableCell>{institute.mobileno}</TableCell>
-                </TableRow>
-              ))}
+            {sortedInstitutes.length > 0 ? (
+              sortedInstitutes
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((institute, index) => (
+                  <TableRow
+                    key={index}
+                    hover
+                    sx={{
+                      "&:last-child td, &:last-child th": { border: 0 },
+                      "&:nth-of-type(even)": {
+                        backgroundColor: theme.palette.action.hover,
+                      },
+                    }}
+                  >
+                    {visibleColumns.aisheId && (
+                      <TableCell>
+                        <Chip
+                          label={institute.aisheId}
+                          color="primary"
+                          size="small"
+                          onClick={() => {}}
+                        />
+                      </TableCell>
+                    )}
+                    {visibleColumns.email && (
+                      <TableCell>
+                        <Typography variant="body2">
+                          {institute.email}
+                        </Typography>
+                      </TableCell>
+                    )}
+                    {visibleColumns.orgType && (
+                      <TableCell>
+                        <Chip
+                          label={institute.orgType}
+                          color={
+                            institute.orgType === "University"
+                              ? "primary"
+                              : "secondary"
+                          }
+                          size="small"
+                          onClick={() => {}}
+                        />
+                      </TableCell>
+                    )}
+                    {visibleColumns.firstName && (
+                      <TableCell>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                          }}
+                        >
+                          <Avatar
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              bgcolor: theme.palette.secondary.main,
+                            }}
+                          >
+                            {institute.firstName?.charAt(0) || "?"}
+                          </Avatar>
+                          <Typography variant="body2">
+                            {institute.firstName}
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                    )}
+                    {visibleColumns.mobileno && (
+                      <TableCell>
+                        <Typography variant="body2">
+                          {institute.mobileno}
+                        </Typography>
+                      </TableCell>
+                    )}
+                  </TableRow>
+                ))
+            ) : (
+              <TableRow>
+                <TableCell
+                  colSpan={Object.keys(visibleColumns).length}
+                  align="center"
+                  sx={{ py: 4 }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 1,
+                    }}
+                  >
+                    <InfoIcon color="disabled" fontSize="large" />
+                    <Typography variant="body1" color="textSecondary">
+                      No institutes found
+                    </Typography>
+                    {(selectedOrgTypes.length > 0 || searchTerm) && (
+                      <Button
+                        variant="text"
+                        color="primary"
+                        size="small"
+                        onClick={handleResetFilters}
+                      >
+                        Clear filters
+                      </Button>
+                    )}
+                  </Box>
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </TableContainer>
 
       <TablePagination
-        rowsPerPageOptions={[5, 10, 25, 50]}
+        rowsPerPageOptions={[5, 10, 25]}
         component="div"
-        count={filteredData.length}
+        count={sortedInstitutes.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}
         onRowsPerPageChange={handleChangeRowsPerPage}
-        sx={{ mt: 2 }}
+        sx={{ borderTop: `1px solid ${theme.palette.divider}` }}
       />
-    </Box>
+    </Paper>
   );
 };
 

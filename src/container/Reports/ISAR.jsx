@@ -70,6 +70,7 @@ const ISARReport = () => {
   const [visibleColumns, setVisibleColumns] = useState({
     name: true,
     type: true,
+    subCategory: true,
     aisheId: true,
     trackingId: true,
     email: true,
@@ -455,6 +456,7 @@ const ISARReport = () => {
               color={getStatusColor(status)}
               variant="outlined"
               sx={{ ml: 1 }}
+              onClick={() => {}}
             />
           </MenuItem>
         ))}
@@ -504,6 +506,8 @@ const ISARReport = () => {
                 ? "Status"
                 : key === "type"
                 ? "Type"
+                : key === "subCategory"
+                ? "Sub Category"
                 : key}
             </Typography>
           </MenuItem>
@@ -539,6 +543,9 @@ const ISARReport = () => {
                 </TableCell>
               )}
               {visibleColumns.type && <TableCell>Type</TableCell>}
+              {visibleColumns.subCategory && (
+                <TableCell>Sub Category</TableCell>
+              )}
               {visibleColumns.aisheId && (
                 <TableCell
                   sortDirection={orderBy === "mhrdAisheId" ? order : false}
@@ -625,8 +632,12 @@ const ISARReport = () => {
                               ? "primary"
                               : "secondary"
                           }
+                          onClick={() => {}}
                         />
                       </TableCell>
+                    )}
+                    {visibleColumns.subCategory && (
+                      <TableCell>{institute.subCategory || "N/A"}</TableCell>
                     )}
                     {visibleColumns.aisheId && (
                       <TableCell>{institute.mhrdAisheId || "N/A"}</TableCell>
@@ -646,20 +657,12 @@ const ISARReport = () => {
                     )}
                     {visibleColumns.status && (
                       <TableCell>
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            padding: "2px 8px",
-                            borderColor: getStatusColor(institute.status),
-                            borderRadius: "16px",
-                            display: "inline-block",
-                            color: getStatusColor(institute.status),
-                            boxShadow: "0 1px 3px rgba(0,0,0,0.15)",
-                            fontWeight: 600,
-                          }}
-                        >
-                          {formatStatus(institute.status)}
-                        </Typography>
+                        <Chip
+                          label={formatStatus(institute.status) || "N/A"}
+                          size="small"
+                          color={getStatusColor(institute.status)}
+                          onClick={() => {}}
+                        />
                       </TableCell>
                     )}
                     <TableCell>
