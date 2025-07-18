@@ -27,6 +27,110 @@ function StudentOutcomesAC() {
 
   const { values, setFieldValue } = useFormikContext();
 
+  const getDetailsgetStudentOutcomes = async () => {
+    try {
+      const res = await getStudentOutcomes(InstId);
+
+      setFieldValue(
+        "form8Student2",
+
+        res?.studentEnrollment?.studentsAdmitted != null
+          ? [res?.studentEnrollment?.studentsAdmitted]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form8Student3",
+        res?.studentEnrollment?.sanctionedSeats != null
+          ? [res?.studentEnrollment?.sanctionedSeats]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form8Student4Doc",
+        res?.studentEnrollment?.supportingDocuments || [
+          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+        ]
+      );
+
+      setFieldValue(
+        "form8Student10",
+        res?.graduateProgression?.progressionData != null
+          ? [
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
+          : [
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
+      );
+
+      setFieldValue(
+        "form8Student11",
+        res?.graduateProgression?.studentsGraduated != null
+          ? [res?.graduateProgression?.studentsGraduated]
+          : [{ year1: "", year2: "", year3: "" }]
+      );
+
+      setFieldValue(
+        "form8Student12Doc",
+        res?.graduateProgression?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.3",
+            previewUrl: "",
+          },
+        ]
+      );
+
+      setFieldValue(
+        "form8Student13",
+        ...res?.awardsAndRecognitions?.academicAwardsCount
+      );
+
+      setFieldValue(
+        "form8Student14",
+        ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+      );
+
+      setFieldValue(
+        "form8Student15Doc",
+        res?.awardsAndRecognitions?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.4",
+            previewUrl: "",
+          },
+        ]
+      );
+
+      setFieldValue(
+        "form8Student16Doc",
+        res?.learningExperienceSurvey?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "8.5",
+            previewUrl: "",
+          },
+        ]
+      );
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId != undefined) {
+      getDetailsgetStudentOutcomes();
+    }
+  }, [InstId]);
+
   const [form8Student1Auto, errorForm8Student1Auto] =
     useField("form8Student1Auto");
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
@@ -217,7 +321,7 @@ function StudentOutcomesAC() {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.1 Student Enrollment</Typography>
+              <Typography variant="h6">8.2 Pass Percentage</Typography>
               <HelpTooltip
                 title={
                   <ul>
@@ -241,8 +345,8 @@ function StudentOutcomesAC() {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.1 Total number students admitted in the first year of
-                various programmes year-wise, during the last three years
+                8.2.1 Number of final year students who passed the university
+                examination year-wise during the last three years
               </Typography>
               <FinancialYearField
                 name={form8Student6.name}
@@ -255,8 +359,8 @@ function StudentOutcomesAC() {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.2 Total number of sanctioned seats in the first year of
-                various programmes year-wise, during the last three years
+                8.2.2 Number of final year students who appeared for the
+                university examination year-wise during the last three years
               </Typography>
               <FinancialYearField
                 name={form8Student7.name}
@@ -352,7 +456,7 @@ function StudentOutcomesAC() {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.2 Graduate Progression</Typography>
+              <Typography variant="h6">8.3 Graduate Progression</Typography>
               <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
             </Box>
             {/* % progressing */}
@@ -365,7 +469,7 @@ function StudentOutcomesAC() {
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.1 Number of graduates progressing to higher education/
+                8.3.1 Number of graduates progressing to higher education/
                 placement/ employment, self-employment /entrepreneur/ research
                 and social work during the last three years
               </Typography>
@@ -383,7 +487,7 @@ function StudentOutcomesAC() {
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.2 Number of students graduated year-wise, during the last
+                8.3.2 Number of students graduated year-wise, during the last
                 three years
               </Typography>
               <FinancialYearField
@@ -480,7 +584,7 @@ function StudentOutcomesAC() {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                8.3 Awards/Prizes/Recognitions in curricular and extended
+                8.4 Awards/Prizes/Recognitions in curricular and extended
                 curricular areas.
               </Typography>
               <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
@@ -489,7 +593,7 @@ function StudentOutcomesAC() {
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  8.3.1 Number of external academic awards and recognitions
+                  8.4.1 Number of external academic awards and recognitions
                   received by the students during the last three years
                 </Typography>
                 {/* 8.3.1 academic awards */}
@@ -503,7 +607,7 @@ function StudentOutcomesAC() {
               </Grid>
               <Grid>
                 <Typography>
-                  8.3.2 Number of external awards/ medals for extended
+                  8.4.2 Number of external awards/ medals for extended
                   curricular activities and sports at
                   Inter-University/State/National events for students during the
                   last three years
@@ -598,7 +702,7 @@ function StudentOutcomesAC() {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                8.4 Learning Experience (Student and Alumni Feedback survey)
+                8.5 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
               {/* <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" /> */}
             </Box>
