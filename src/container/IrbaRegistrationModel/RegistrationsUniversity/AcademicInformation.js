@@ -620,7 +620,7 @@ export default function AcademicInformation({
         return [...filtered, value]; // add new
       });
 
-      const filteredSRA = sraFirstOption.filter((opt) =>
+      const filteredSRA = sraFirstOption?.filter((opt) =>
         values?.sraRecognitions.some((rec) => rec.sraRecognition === opt.value)
       );
       updated[index].SRARecognitionOptions = filteredSRA || [];
@@ -1172,7 +1172,7 @@ export default function AcademicInformation({
                           </Typography>
                           <SelectDropdown
                             disabled={
-                              !isSraCompliance[index]?.selectedSra
+                              !isSraCompliance?.[index]?.selectedSra
                                 ?.isClarificationRequired
                             }
                             fullWidth
@@ -1216,7 +1216,7 @@ export default function AcademicInformation({
                                 "sraRecognition"
                               ]
                             }
-                            options={sraFirstOption.filter(
+                            options={sraFirstOption?.filter(
                               (opt) =>
                                 !selectedSrs.includes(opt.value) ||
                                 opt.value === sra?.["sraRecognition"]
@@ -1238,7 +1238,7 @@ export default function AcademicInformation({
                             }}
                           />
 
-                          {isSraCompliance[index]?.selectedSra
+                          {isSraCompliance?.[index]?.selectedSra
                             ?.isClarificationRequired && (
                             <>
                               <Typography
@@ -1248,7 +1248,7 @@ export default function AcademicInformation({
                                 sx={{ wordBreak: "break-word" }}
                               >
                                 {
-                                  isSraCompliance[index].selectedSra
+                                  isSraCompliance?.[index].selectedSra
                                     ?.clarificationMessage
                                 }
                               </Typography>
@@ -1300,7 +1300,7 @@ export default function AcademicInformation({
                           >
                             <MuiFileUploadComponent
                               disabled={
-                                !isSraCompliance[index]?.recognitionDocument
+                                !isSraCompliance?.[index]?.recognitionDocument
                                   ?.isClarificationRequired
                               }
                               name={`sraRecognitions[${index}].isSRAFile`}
@@ -1353,7 +1353,7 @@ export default function AcademicInformation({
                               formik={formik}
                             />
                           </Box>
-                          {isSraCompliance[index]?.recognitionDocument
+                          {isSraCompliance?.[index]?.recognitionDocument
                             ?.isClarificationRequired && (
                             <>
                               <Typography
@@ -1363,7 +1363,7 @@ export default function AcademicInformation({
                                 sx={{ wordBreak: "break-word" }}
                               >
                                 {
-                                  isSraCompliance[index].recognitionDocument
+                                  isSraCompliance?.[index].recognitionDocument
                                     ?.clarificationMessage
                                 }
                               </Typography>
@@ -1759,7 +1759,7 @@ export default function AcademicInformation({
                       return (
                         <FormControlLabel
                           disabled={
-                            !isSection[section?.label]?.recognitionStatus
+                            !isSection?.[section?.label]?.recognitionStatus
                               ?.isClarificationRequired
                           }
                           key={option}
@@ -1776,7 +1776,7 @@ export default function AcademicInformation({
                     })}
                   </RadioGroup>
 
-                  {isSection[section?.label]?.recognitionStatus
+                  {isSection?.[section?.label]?.recognitionStatus
                     ?.clarificationMessage && (
                     <>
                       <Typography
@@ -1786,7 +1786,7 @@ export default function AcademicInformation({
                         sx={{ wordBreak: "break-word" }}
                       >
                         {
-                          isSection[section?.label]?.recognitionStatus
+                          isSection?.[section?.label]?.recognitionStatus
                             ?.clarificationMessage
                         }
                       </Typography>
@@ -1824,7 +1824,7 @@ export default function AcademicInformation({
                       <Box display="flex" mt={1}>
                         <MuiFileUploadComponent
                           disabled={
-                            !isSection[section?.label]?.recognitionDocument
+                            !isSection?.[section?.label]?.recognitionDocument
                               ?.isClarificationRequired
                           }
                           name={`${section.name}File`}
@@ -1870,7 +1870,7 @@ export default function AcademicInformation({
                         />
                       </Box>
 
-                      {isSection[section?.label]?.recognitionDocument
+                      {isSection?.[section?.label]?.recognitionDocument
                         ?.isClarificationRequired && (
                         <>
                           <Typography
@@ -1880,7 +1880,7 @@ export default function AcademicInformation({
                             sx={{ wordBreak: "break-word" }}
                           >
                             {
-                              isSection[section?.label]?.recognitionDocument
+                              isSection?.[section?.label]?.recognitionDocument
                                 ?.clarificationMessage
                             }
                           </Typography>
@@ -1927,7 +1927,7 @@ export default function AcademicInformation({
 
                         <DatePicker
                           disabled={
-                            !isSection[section?.label]?.recognitionDocument
+                            !isSection?.[section?.label]?.recognitionDocument
                               ?.isClarificationRequired
                           }
                           fullWidth
@@ -1961,7 +1961,7 @@ export default function AcademicInformation({
                           }}
                         />
 
-                        {isSection[section?.label]?.dateOfRecognition
+                        {isSection?.[section?.label]?.dateOfRecognition
                           ?.isClarificationRequired && (
                           <>
                             <Typography
@@ -1971,7 +1971,7 @@ export default function AcademicInformation({
                               sx={{ wordBreak: "break-word" }}
                             >
                               {
-                                isSection[section?.label]?.dateOfRecognition
+                                isSection?.[section?.label]?.dateOfRecognition
                                   ?.clarificationMessage
                               }
                             </Typography>
@@ -2375,7 +2375,7 @@ export default function AcademicInformation({
                             >
                               {
                                 isAcademicProgramDetails
-                                  ?.totalProgramsByLevel?.[pIndex].level
+                                  ?.totalProgramsByLevel?.[pIndex]?.level
                                   ?.clarificationMessage
                               }
                             </Typography>
@@ -2407,7 +2407,7 @@ export default function AcademicInformation({
                           disabled={
                             !isAcademicProgramDetails?.totalProgramsByLevel?.[
                               pIndex
-                            ].numberOfPrograms?.isClarificationRequired
+                            ]?.numberOfPrograms?.isClarificationRequired
                           }
                           autoComplete="off"
                           fullWidth
@@ -2446,7 +2446,7 @@ export default function AcademicInformation({
                         />
                         {isAcademicProgramDetails?.totalProgramsByLevel?.[
                           pIndex
-                        ].numberOfPrograms?.isClarificationRequired && (
+                        ]?.numberOfPrograms?.isClarificationRequired && (
                           <>
                             <Typography
                               component="div"
@@ -2457,7 +2457,7 @@ export default function AcademicInformation({
                               {
                                 isAcademicProgramDetails
                                   ?.totalProgramsByLevel?.[pIndex]
-                                  .numberOfPrograms?.clarificationMessage
+                                  ?.numberOfPrograms?.clarificationMessage
                               }
                             </Typography>
                             <FormControl component="fieldset" fullWidth>
@@ -2538,7 +2538,7 @@ export default function AcademicInformation({
                                     disabled={
                                       !isAcademicProgramDetails
                                         .programDisciplinesByLevel?.[
-                                        prog.level
+                                        prog?.level
                                       ]?.[dIndex]?.degreeName
                                         ?.isClarificationRequired
                                     }
@@ -2588,7 +2588,7 @@ export default function AcademicInformation({
                                   />
 
                                   {isAcademicProgramDetails
-                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    .programDisciplinesByLevel?.[prog?.level]?.[
                                     dIndex
                                   ]?.degreeName?.isClarificationRequired && (
                                     <>
@@ -2601,7 +2601,7 @@ export default function AcademicInformation({
                                         {
                                           isAcademicProgramDetails
                                             .programDisciplinesByLevel?.[
-                                            prog.level
+                                            prog?.level
                                           ]?.[dIndex]?.degreeName
                                             ?.clarificationMessage
                                         }
@@ -2638,7 +2638,7 @@ export default function AcademicInformation({
                                     disabled={
                                       !isAcademicProgramDetails
                                         .programDisciplinesByLevel?.[
-                                        prog.level
+                                        prog?.level
                                       ]?.[dIndex]?.specializationName
                                         ?.isClarificationRequired
                                     }
@@ -2690,8 +2690,8 @@ export default function AcademicInformation({
                                       >
                                         {
                                           isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
+                                            ?.programDisciplinesByLevel?.[
+                                            prog?.level
                                           ]?.[dIndex]?.specializationName
                                             ?.clarificationMessage
                                         }
@@ -2728,7 +2728,7 @@ export default function AcademicInformation({
                                   <TextField
                                     disabled={
                                       !isAcademicProgramDetails
-                                        .programDisciplinesByLevel?.[
+                                        ?.programDisciplinesByLevel?.[
                                         prog.level
                                       ]?.[dIndex]?.departmentName
                                         ?.isClarificationRequired
@@ -2765,7 +2765,7 @@ export default function AcademicInformation({
                                   />
 
                                   {isAcademicProgramDetails
-                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    ?.programDisciplinesByLevel?.[prog.level]?.[
                                     dIndex
                                   ]?.departmentName
                                     ?.isClarificationRequired && (
@@ -2778,8 +2778,8 @@ export default function AcademicInformation({
                                       >
                                         {
                                           isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
+                                            ?.programDisciplinesByLevel?.[
+                                            prog?.level
                                           ]?.[dIndex]?.departmentName
                                             ?.clarificationMessage
                                         }
@@ -2814,8 +2814,8 @@ export default function AcademicInformation({
                                   <SelectDropdown
                                     disabled={
                                       !isAcademicProgramDetails
-                                        .programDisciplinesByLevel?.[
-                                        prog.level
+                                        ?.programDisciplinesByLevel?.[
+                                        prog?.level
                                       ]?.[dIndex]?.sraRecognitionStatus
                                         ?.isClarificationRequired
                                     }
@@ -2866,7 +2866,7 @@ export default function AcademicInformation({
                                   />
 
                                   {isAcademicProgramDetails
-                                    .programDisciplinesByLevel?.[prog.level]?.[
+                                    ?.programDisciplinesByLevel?.[prog.level]?.[
                                     dIndex
                                   ]?.sraRecognitionStatus
                                     ?.isClarificationRequired && (
