@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Typography,
   Box,
@@ -18,6 +18,8 @@ import {
 } from "@mui/icons-material";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { useSelector } from "react-redux";
+import { getInstitutestatusByType } from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
 
 const StatusCard = ({ title, status, date, progress }) => {
   const isPending = status === "Pending";
@@ -103,6 +105,10 @@ const StatusCard = ({ title, status, date, progress }) => {
 
 // --- Main Dashboard Component ---
 const DashboardView = () => {
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+  const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
+    useState({});
   const cardData = [
     { title: "Registration", status: "Submitted", date: "09 June 2025" },
     { title: "Manage ISAR", status: "Pending", progress: 50 },
@@ -120,6 +126,21 @@ const DashboardView = () => {
     { name: "Issues Closed", value: 30 },
   ];
   const CHART_COLORS = ["#1E40AF", "#60A5FA"];
+
+  const getInstitutestatusType = async () => {
+    try {
+      const res = await getInstitutestatusByType(InstId);
+      setDashboardInstitutionDetails(res);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (InstId !== undefined) {
+      getInstitutestatusType();
+    }
+  }, [InstId]);
 
   return (
     <Box
@@ -216,7 +237,7 @@ const DashboardView = () => {
                     fontWeight="500"
                     color="text.secondary"
                   >
-                    TRACK ID: ---
+                    TRACK ID: {dashboardInstitutionDetails?.instituteTrackingId}
                   </Typography>
                 </Box>
 
@@ -224,11 +245,21 @@ const DashboardView = () => {
                   {[
                     {
                       label: "Institution Type",
-                      value: institutionData?.instituteType || "-",
+                      value:
+                        dashboardInstitutionDetails?.institutionType || "-",
                     },
-                    { label: "Current Cycle", value: "-" },
-                    { label: "Previous Cycle", value: "-" },
-                    { label: "Previous Grade", value: "-" },
+                    {
+                      label: "Current Cycle",
+                      value: "-",
+                    },
+                    {
+                      label: "Previous Cycle",
+                      value: "-",
+                    },
+                    {
+                      label: "Previous Grade",
+                      value: "-",
+                    },
                   ].map((item) => (
                     <Box
                       key={item.label}

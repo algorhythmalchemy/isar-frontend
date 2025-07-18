@@ -965,3 +965,10 @@ export const submitStep3CollegeStatus = async (
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
+
+export const getInstitutestatusByType = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
+  const res = await axiosInstance(AUTH_URL, token).get(path);
+  return res?.data ?? null;
+};
