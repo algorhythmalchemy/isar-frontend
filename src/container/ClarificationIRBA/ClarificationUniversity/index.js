@@ -32,7 +32,10 @@ import {
   setClarificationData,
 } from "@/store/irbaClarificationSlice";
 import ClarificationTable from "../ClarificationTable";
-import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import {
+  STATUS_CLARIFICATIONS,
+  STATUS_INSTITUTE,
+} from "@/components/Clarification/clarificationConstants";
 import Badge from "@mui/material/Badge";
 import Tooltip from "@mui/material/Tooltip";
 import Chip from "@mui/material/Chip";
@@ -1288,6 +1291,24 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           </Paper>
         </Grid>
         <Grid size={12}>
+          {clarificationHistData?.additionalData?.institutionStatus && (
+            <Typography
+              align="center"
+              variant="h6"
+              color={
+                clarificationHistData?.additionalData?.institutionStatus ===
+                STATUS_INSTITUTE?.ACCEPT
+                  ? "success"
+                  : "error"
+              }
+            >
+              IRBA &nbsp;
+              {clarificationHistData?.additionalData?.institutionStatus?.toUpperCase()}
+              {clarificationHistData?.additionalData?.institutionStatus ===
+                STATUS_INSTITUTE?.REJECT &&
+                clarificationHistData?.additionalData?.rejectionMessage}
+            </Typography>
+          )}
           {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
             <ClarificationTable
               data={clarificationHistData?.data}

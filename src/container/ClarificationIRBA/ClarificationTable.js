@@ -364,13 +364,13 @@ const ClarificationTable = ({
             />
           </Box>
         )}
-      {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
+      {/* {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           <Typography color="success">
             Clarification is &quot;{institutionData?.status}&quot;
           </Typography>
         </Box>
-      )}
+      )} */}
     </TableContainer>
   );
 };

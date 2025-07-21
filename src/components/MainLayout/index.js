@@ -72,7 +72,8 @@ export default function MainLayout({ children }) {
                 </Grid>
               )}
               <Grid size={{ xs: 12, md: 10 }}>
-                {authenticated && <AuthGuard>{children}</AuthGuard>}
+                {/* {authenticated && <AuthGuard>{children}</AuthGuard>} */}
+                {children}
               </Grid>
             </Grid>
           </Box>
