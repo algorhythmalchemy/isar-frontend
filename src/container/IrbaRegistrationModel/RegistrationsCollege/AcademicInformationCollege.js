@@ -398,14 +398,18 @@ export default function AcademicInformationCollege({
           },
           collegeDiscipline: formik.values.specTypeOfCollege,
         },
-        affiliatingUniversities: formik.values.affiliations.map((item) => ({
-          state: item.state,
-          universityName: item.university,
-          affiliationLetterDocument: {
-            fileId: item?.fileId || "",
-            purpose: "affiliationLetterDocument",
-          },
-        })),
+        affiliatingUniversities:
+          formik.values.typeOfCollege === "Stand-alone Institution"
+            ? []
+            : formik.values.affiliations.map((item) => ({
+                state: item.state,
+                universityName: item.university,
+                affiliationLetterDocument: {
+                  fileId: item.fileId || "",
+                  purpose: "affiliationLetterDocument",
+                },
+              })),
+
         ugcRecognitionDetails: {
           section2f: {
             recognitionStatus: getStatusLabel(formik.values.section2f),
@@ -1529,251 +1533,255 @@ export default function AcademicInformationCollege({
               })}
           </Grid>
           {/* Name of the affiliating University */}
-          <Grid item xs={12}>
-            <Box>
-              <Typography variant="h6">
-                3.3 Name of the affiliating University(ies) and the state(s) in
-                which the University(ies) is located (Not applicable to
-                Stand-alone Institutions)
-                {requireSpan()}
-              </Typography>
+          {values?.typeOfCollege !== "Stand-alone Institution" && (
+            <Grid item xs={12}>
+              <Box>
+                <Typography variant="h6">
+                  3.3 Name of the affiliating University(ies) and the state(s)
+                  in which the University(ies) is located (Not applicable to
+                  Stand-alone Institutions)
+                  {requireSpan()}
+                </Typography>
 
-              {Array.isArray(values.affiliations) &&
-                values.affiliations.map((item, index) => (
-                  <Grid
-                    key={index}
-                    container
-                    spacing={2}
-                    alignItems="center"
-                    sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
-                  >
+                {Array.isArray(values.affiliations) &&
+                  values.affiliations.map((item, index) => (
                     <Grid
-                      size={{
-                        xs: 12,
-                        sm: 6,
-                        md:
-                          values.affiliations.length > 1 &&
-                          index === values.affiliations.length - 1
-                            ? 3
-                            : 4,
-                      }}
+                      key={index}
+                      container
+                      spacing={2}
+                      alignItems="center"
+                      sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
                     >
-                      <Typography variant="h6">State</Typography>
-                      <SelectDropdown
-                        disabled={
-                          !isAffiliatingUniversities[index]?.state
-                            ?.isClarificationRequired
-                        }
-                        fullWidth
-                        label="Select"
-                        name={`affiliations[${index}].state`}
-                        value={item?.state}
-                        onChange={(e) => handleChangeState(e, index)}
-                        onBlur={handleBlur}
-                        error={Boolean(
-                          touched.affiliations?.[index]?.state &&
-                            errors.affiliations?.[index]?.state
-                        )}
-                        helperText={
-                          touched.affiliations?.[index]?.state &&
-                          errors.affiliations?.[index]?.state
-                        }
-                        options={sateOp}
-                        sx={textField}
-                      />
-
-                      {isAffiliatingUniversities[index]?.state
-                        ?.isClarificationRequired && (
-                        <>
-                          <Typography color="error">
-                            {
-                              isAffiliatingUniversities[index]?.state
-                                ?.clarificationMessage
-                            }
-                          </Typography>
-                          <FormControl component="fieldset" fullWidth>
-                            <TextField
-                              sx={textAreaStyle}
-                              label="clarification message"
-                              name={`affiliations[${index}].stateClarificationResponse`}
-                              multiline
-                              rows={2} // You can adjust this number based on the desired height
-                              onChange={(e) => {
-                                formik.setFieldValue(
-                                  `affiliations[${index}].stateClarificationResponse`,
-                                  e.target.value
-                                );
-                              }}
-                            />
-                          </FormControl>
-                        </>
-                      )}
-                    </Grid>
-
-                    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                      <Typography variant="h6">University Name</Typography>
-                      <SelectDropdown
-                        disabled={
-                          !isAffiliatingUniversities[index]?.universityName
-                            ?.isClarificationRequired
-                        }
-                        fullWidth
-                        label="Select"
-                        name={`affiliations[${index}].university`}
-                        value={item.university}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        error={Boolean(
-                          touched.affiliations?.[index]?.university &&
-                            errors.affiliations?.[index]?.university
-                        )}
-                        helperText={
-                          touched.affiliations?.[index]?.university &&
-                          errors.affiliations?.[index]?.university
-                        }
-                        options={values.affiliations[index].universityOption}
-                        sx={styeleTextDropdwon}
-                      />
-
-                      {isAffiliatingUniversities[index]?.universityName
-                        ?.isClarificationRequired && (
-                        <>
-                          <Typography
-                            component="div" // render as block-level <div>
-                            color="error"
-                            variant="body2"
-                            sx={{ wordBreak: "break-word" }}
-                          >
-                            {
-                              isAffiliatingUniversities[index]?.universityName
-                                ?.clarificationMessage
-                            }
-                          </Typography>
-                          <FormControl component="fieldset" fullWidth>
-                            <TextField
-                              sx={textAreaStyle}
-                              label="clarification message"
-                              name={`affiliations[${index}].universityClarificationResponse`}
-                              multiline
-                              rows={2} // You can adjust this number based on the desired height
-                              onChange={(e) => {
-                                formik.setFieldValue(
-                                  `affiliations[${index}].universityClarificationResponse`,
-                                  e.target.value
-                                );
-                              }}
-                            />
-                          </FormControl>
-                        </>
-                      )}
-                    </Grid>
-
-                    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                      <Typography variant="h6">
-                        Latest Affiliation letter to be uploaded
-                      </Typography>
-                      <MuiFileUploadComponent
-                        name={`affiliations[${index}].file`}
-                        disabled={
-                          !isAffiliatingUniversities[index]
-                            ?.affiliationLetterDocument?.isClarificationRequired
-                        }
-                        value={item.file}
-                        onClear={() =>
-                          handleFileClear(`affiliations[${index}].file`)
-                        }
-                        acceptedFileTypes=".pdf"
-                        onFileSelect={(file, error) => {
-                          handleFileSelect(
-                            file,
-                            error,
-                            `affiliations[${index}].file`
-                          );
-                          if (file != null) {
-                            dispatch(setUploadFileTitle(true));
-                          }
+                      <Grid
+                        size={{
+                          xs: 12,
+                          sm: 6,
+                          md:
+                            values.affiliations.length > 1 &&
+                            index === values.affiliations.length - 1
+                              ? 3
+                              : 4,
                         }}
-                        onUpload={async (file) => {
-                          const response = await handleUpload(
-                            file,
-                            `affiliations[${index}].file`
-                          );
-                          if (response?.success) {
-                            handleUploadSuccess(
-                              response,
+                      >
+                        <Typography variant="h6">State</Typography>
+                        <SelectDropdown
+                          disabled={
+                            !isAffiliatingUniversities[index]?.state
+                              ?.isClarificationRequired
+                          }
+                          fullWidth
+                          label="Select"
+                          name={`affiliations[${index}].state`}
+                          value={item?.state}
+                          onChange={(e) => handleChangeState(e, index)}
+                          onBlur={handleBlur}
+                          error={Boolean(
+                            touched.affiliations?.[index]?.state &&
+                              errors.affiliations?.[index]?.state
+                          )}
+                          helperText={
+                            touched.affiliations?.[index]?.state &&
+                            errors.affiliations?.[index]?.state
+                          }
+                          options={sateOp}
+                          sx={textField}
+                        />
+
+                        {isAffiliatingUniversities[index]?.state
+                          ?.isClarificationRequired && (
+                          <>
+                            <Typography color="error">
+                              {
+                                isAffiliatingUniversities[index]?.state
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`affiliations[${index}].stateClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `affiliations[${index}].stateClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+                          </>
+                        )}
+                      </Grid>
+
+                      <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                        <Typography variant="h6">University Name</Typography>
+                        <SelectDropdown
+                          disabled={
+                            !isAffiliatingUniversities[index]?.universityName
+                              ?.isClarificationRequired
+                          }
+                          fullWidth
+                          label="Select"
+                          name={`affiliations[${index}].university`}
+                          value={item.university}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          error={Boolean(
+                            touched.affiliations?.[index]?.university &&
+                              errors.affiliations?.[index]?.university
+                          )}
+                          helperText={
+                            touched.affiliations?.[index]?.university &&
+                            errors.affiliations?.[index]?.university
+                          }
+                          options={values.affiliations[index].universityOption}
+                          sx={styeleTextDropdwon}
+                        />
+
+                        {isAffiliatingUniversities[index]?.universityName
+                          ?.isClarificationRequired && (
+                          <>
+                            <Typography
+                              component="div" // render as block-level <div>
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
+                              {
+                                isAffiliatingUniversities[index]?.universityName
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`affiliations[${index}].universityClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `affiliations[${index}].universityClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+                          </>
+                        )}
+                      </Grid>
+
+                      <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                        <Typography variant="h6">
+                          Latest Affiliation letter to be uploaded
+                        </Typography>
+                        <MuiFileUploadComponent
+                          name={`affiliations[${index}].file`}
+                          disabled={
+                            !isAffiliatingUniversities[index]
+                              ?.affiliationLetterDocument
+                              ?.isClarificationRequired
+                          }
+                          value={item.file}
+                          onClear={() =>
+                            handleFileClear(`affiliations[${index}].file`)
+                          }
+                          acceptedFileTypes=".pdf"
+                          onFileSelect={(file, error) => {
+                            handleFileSelect(
+                              file,
+                              error,
                               `affiliations[${index}].file`
                             );
-                            await formik.setFieldValue(
-                              `affiliations[${index}].fileId`,
-                              response?.data?.mediaId || ""
-                            );
-                            dispatch(setUploadFileTitle(false));
-                            return response;
-                          }
-                        }}
-                        fullWidth
-                        fError={errors?.affiliations?.[index]?.fileId}
-                        onBlur={handleBlur}
-                        title="Choose File"
-                        mediaId={values?.affiliations?.[index]?.fileId || ""}
-                        formik={formik}
-                      />
-
-                      {isAffiliatingUniversities[index]
-                        ?.affiliationLetterDocument
-                        ?.isClarificationRequired && (
-                        <>
-                          <Typography
-                            component="div"
-                            color="error"
-                            variant="body2"
-                            sx={{ wordBreak: "break-word" }}
-                          >
-                            {
-                              isAffiliatingUniversities[index]
-                                ?.affiliationLetterDocument
-                                ?.clarificationMessage
+                            if (file != null) {
+                              dispatch(setUploadFileTitle(true));
                             }
-                          </Typography>
-                          <FormControl component="fieldset" fullWidth>
-                            <TextField
-                              sx={textAreaStyle}
-                              label="clarification message"
-                              name={`affiliations[${index}].fileClarificationResponse`}
-                              multiline
-                              rows={2} // You can adjust this number based on the desired height
-                              onChange={(e) => {
-                                formik.setFieldValue(
-                                  `affiliations[${index}].fileClarificationResponse`,
-                                  e.target.value
-                                );
-                              }}
-                            />
-                          </FormControl>
-                        </>
-                      )}
-                    </Grid>
+                          }}
+                          onUpload={async (file) => {
+                            const response = await handleUpload(
+                              file,
+                              `affiliations[${index}].file`
+                            );
+                            if (response?.success) {
+                              handleUploadSuccess(
+                                response,
+                                `affiliations[${index}].file`
+                              );
+                              await formik.setFieldValue(
+                                `affiliations[${index}].fileId`,
+                                response?.data?.mediaId || ""
+                              );
+                              dispatch(setUploadFileTitle(false));
+                              return response;
+                            }
+                          }}
+                          fullWidth
+                          fError={errors?.affiliations?.[index]?.fileId}
+                          onBlur={handleBlur}
+                          title="Choose File"
+                          mediaId={values?.affiliations?.[index]?.fileId || ""}
+                          formik={formik}
+                        />
 
-                    <Grid size={{ xs: 12, sm: 6, md: 1 }} textAlign="right">
-                      {values.affiliations.length > 1 &&
-                        index === values.affiliations.length - 1 && (
-                          <IconButton
-                            onClick={() => handleRemoveAffiliation(index)}
-                          >
-                            <DeleteIcon color="error" />
-                          </IconButton>
+                        {isAffiliatingUniversities[index]
+                          ?.affiliationLetterDocument
+                          ?.isClarificationRequired && (
+                          <>
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
+                              {
+                                isAffiliatingUniversities[index]
+                                  ?.affiliationLetterDocument
+                                  ?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                name={`affiliations[${index}].fileClarificationResponse`}
+                                multiline
+                                rows={2} // You can adjust this number based on the desired height
+                                onChange={(e) => {
+                                  formik.setFieldValue(
+                                    `affiliations[${index}].fileClarificationResponse`,
+                                    e.target.value
+                                  );
+                                }}
+                              />
+                            </FormControl>
+                          </>
                         )}
-                    </Grid>
-                  </Grid>
-                ))}
+                      </Grid>
 
-              {/* <Box textAlign="center" mt={2}>
+                      <Grid size={{ xs: 12, sm: 6, md: 1 }} textAlign="right">
+                        {values.affiliations.length > 1 &&
+                          index === values.affiliations.length - 1 && (
+                            <IconButton
+                              onClick={() => handleRemoveAffiliation(index)}
+                            >
+                              <DeleteIcon color="error" />
+                            </IconButton>
+                          )}
+                      </Grid>
+                    </Grid>
+                  ))}
+
+                {/* <Box textAlign="center" mt={2}>
                 <IconButton onClick={handleAddAffiliation} color="primary">
                   <AddIcon />
                 </IconButton>
               </Box> */}
-            </Box>
-          </Grid>
+              </Box>
+            </Grid>
+          )}
+
           <Grid size={6}>
             <Typography variant="h6">
               3.4 Specific Type of College(Discipline){requireSpan()}
@@ -2618,109 +2626,112 @@ export default function AcademicInformationCollege({
                                   </Grid>
 
                                   {/*University Affliated to*/}
-                                  <Grid
-                                    size={{
-                                      xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
-                                    }}
-                                  >
-                                    <Typography variant="subtitle1">
-                                      University affiliated to
-                                    </Typography>
-                                    <SelectDropdown
-                                      disabled={
-                                        !isAcademicProgramDetails
-                                          .programDisciplinesByLevel?.[
-                                          prog.level
-                                        ]?.[dIndex]?.universityAffiliated
-                                          ?.isClarificationRequired
-                                      }
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
-                                      value={d["universityAffiliated"]}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "universityAffiliated",
-                                          e.target.value
-                                        )
-                                      }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+
+                                  {values.typeOfCollege !==
+                                    "Stand-alone Institution" && (
+                                    <Grid
+                                      size={{
+                                        xs: 12,
+                                        md: 4,
+                                        xl: 2,
+                                        lg: 4,
+                                        sm: 4,
+                                      }}
+                                    >
+                                      <Typography variant="subtitle1">
+                                        University affiliated to
+                                      </Typography>
+                                      <SelectDropdown
+                                        disabled={
+                                          !isAcademicProgramDetails
+                                            .programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.universityAffiliated
+                                            ?.isClarificationRequired
+                                        }
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
+                                        value={d["universityAffiliated"]}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "universityAffiliated",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "universityAffiliated"
+                                            ]
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "universityAffiliated"
+                                            ]
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "universityAffiliated"
+                                          ] &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.[
                                             "universityAffiliated"
                                           ]
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.[
-                                            "universityAffiliated"
-                                          ]
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "universityAffiliated"
-                                        ] &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "universityAffiliated"
-                                        ]
-                                      }
-                                      options={universityAllData}
-                                      sx={styeleTextDropdwon}
-                                    />
-                                    {isAcademicProgramDetails
-                                      .programDisciplinesByLevel?.[
-                                      prog.level
-                                    ]?.[dIndex]?.universityAffiliated
-                                      ?.isClarificationRequired && (
-                                      <>
-                                        <Typography
-                                          component="div" // render as block-level <div>
-                                          color="error"
-                                          variant="body2"
-                                          sx={{ wordBreak: "break-word" }} // wrap long messages
-                                        >
-                                          {
-                                            isAcademicProgramDetails
-                                              .programDisciplinesByLevel?.[
-                                              prog.level
-                                            ]?.[dIndex]?.universityAffiliated
-                                              ?.clarificationMessage
-                                          }
-                                        </Typography>
+                                        }
+                                        options={universityAllData}
+                                        sx={styeleTextDropdwon}
+                                      />
+                                      {isAcademicProgramDetails
+                                        .programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.universityAffiliated
+                                        ?.isClarificationRequired && (
+                                        <>
+                                          <Typography
+                                            component="div" // render as block-level <div>
+                                            color="error"
+                                            variant="body2"
+                                            sx={{ wordBreak: "break-word" }} // wrap long messages
+                                          >
+                                            {
+                                              isAcademicProgramDetails
+                                                .programDisciplinesByLevel?.[
+                                                prog.level
+                                              ]?.[dIndex]?.universityAffiliated
+                                                ?.clarificationMessage
+                                            }
+                                          </Typography>
 
-                                        <FormControl
-                                          component="fieldset"
-                                          fullWidth
-                                        >
-                                          <TextField
-                                            sx={textAreaStyle}
-                                            label="clarification message"
-                                            name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliatedClarificationResponse`}
-                                            multiline
-                                            rows={2} // You can adjust this number based on the desired height
-                                            onChange={(e) => {
-                                              formik.setFieldValue(
-                                                `programmes[${pIndex}].disciplines[${dIndex}].universityAffiliatedClarificationResponse`,
-                                                e.target.value
-                                              );
-                                            }}
-                                          />
-                                        </FormControl>
-                                      </>
-                                    )}
-                                  </Grid>
-
+                                          <FormControl
+                                            component="fieldset"
+                                            fullWidth
+                                          >
+                                            <TextField
+                                              sx={textAreaStyle}
+                                              label="clarification message"
+                                              name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliatedClarificationResponse`}
+                                              multiline
+                                              rows={2} // You can adjust this number based on the desired height
+                                              onChange={(e) => {
+                                                formik.setFieldValue(
+                                                  `programmes[${pIndex}].disciplines[${dIndex}].universityAffiliatedClarificationResponse`,
+                                                  e.target.value
+                                                );
+                                              }}
+                                            />
+                                          </FormControl>
+                                        </>
+                                      )}
+                                    </Grid>
+                                  )}
                                   {/* SRA Recognition (Text) */}
                                   <Grid
                                     size={{
@@ -2843,108 +2854,111 @@ export default function AcademicInformationCollege({
                                   </Grid>
 
                                   {/* Status of Affiliation (Select) */}
-                                  <Grid
-                                    size={{
-                                      xs: 12,
-                                      md: 4,
-                                      xl: 2,
-                                      lg: 4,
-                                      sm: 4,
-                                    }}
-                                  >
-                                    <Typography variant="subtitle1">
-                                      Status of Affiliation
-                                    </Typography>
-                                    <SelectDropdown
-                                      disabled={
-                                        !isAcademicProgramDetails
-                                          .programDisciplinesByLevel?.[
-                                          prog.level
-                                        ]?.[dIndex]?.affiliationStatus
-                                          ?.clarificationMessage
-                                      }
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
-                                      value={d["statusOfAffilation"]}
-                                      onChange={(e) =>
-                                        handleDisciplineChange(
-                                          pIndex,
-                                          dIndex,
-                                          "statusOfAffilation",
-                                          e.target.value
-                                        )
-                                      }
-                                      onBlur={formik.handleBlur}
-                                      error={
-                                        Boolean(
+                                  {values.typeOfCollege !==
+                                    "Stand-alone Institution" && (
+                                    <Grid
+                                      size={{
+                                        xs: 12,
+                                        md: 4,
+                                        xl: 2,
+                                        lg: 4,
+                                        sm: 4,
+                                      }}
+                                    >
+                                      <Typography variant="subtitle1">
+                                        Status of Affiliation
+                                      </Typography>
+                                      <SelectDropdown
+                                        disabled={
+                                          !isAcademicProgramDetails
+                                            .programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.affiliationStatus
+                                            ?.clarificationMessage
+                                        }
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
+                                        value={d["statusOfAffilation"]}
+                                        onChange={(e) =>
+                                          handleDisciplineChange(
+                                            pIndex,
+                                            dIndex,
+                                            "statusOfAffilation",
+                                            e.target.value
+                                          )
+                                        }
+                                        onBlur={formik.handleBlur}
+                                        error={
+                                          Boolean(
+                                            formik.errors.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "statusOfAffilation"
+                                            ]
+                                          ) &&
+                                          Boolean(
+                                            formik.touched.programmes?.[pIndex]
+                                              ?.disciplines?.[dIndex]?.[
+                                              "statusOfAffilation"
+                                            ]
+                                          )
+                                        }
+                                        helperText={
+                                          formik.touched.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.[
+                                            "statusOfAffilation"
+                                          ] &&
                                           formik.errors.programmes?.[pIndex]
                                             ?.disciplines?.[dIndex]?.[
                                             "statusOfAffilation"
                                           ]
-                                        ) &&
-                                        Boolean(
-                                          formik.touched.programmes?.[pIndex]
-                                            ?.disciplines?.[dIndex]?.[
-                                            "statusOfAffilation"
-                                          ]
-                                        )
-                                      }
-                                      helperText={
-                                        formik.touched.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "statusOfAffilation"
-                                        ] &&
-                                        formik.errors.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.[
-                                          "statusOfAffilation"
-                                        ]
-                                      }
-                                      options={statusOfAffilation}
-                                      sx={styeleTextDropdwon}
-                                    />
+                                        }
+                                        options={statusOfAffilation}
+                                        sx={styeleTextDropdwon}
+                                      />
 
-                                    {isAcademicProgramDetails
-                                      .programDisciplinesByLevel?.[
-                                      prog.level
-                                    ]?.[dIndex]?.affiliationStatus
-                                      ?.isClarificationRequired && (
-                                      <>
-                                        <Typography
-                                          component="div"
-                                          color="error"
-                                          variant="body2"
-                                          sx={{ wordBreak: "break-word" }}
-                                        >
-                                          {
-                                            isAcademicProgramDetails
-                                              .programDisciplinesByLevel?.[
-                                              prog.level
-                                            ]?.[dIndex]?.affiliationStatus
-                                              ?.clarificationMessage
-                                          }
-                                        </Typography>
-                                        <FormControl
-                                          component="fieldset"
-                                          fullWidth
-                                        >
-                                          <TextField
-                                            sx={textAreaStyle}
-                                            label="clarification message"
-                                            name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilationClarificationResponse`}
-                                            multiline
-                                            rows={2} // You can adjust this number based on the desired height
-                                            onChange={(e) => {
-                                              formik.setFieldValue(
-                                                `programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilationClarificationResponse`,
-                                                e.target.value
-                                              );
-                                            }}
-                                          />
-                                        </FormControl>
-                                      </>
-                                    )}
-                                  </Grid>
+                                      {isAcademicProgramDetails
+                                        .programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.affiliationStatus
+                                        ?.isClarificationRequired && (
+                                        <>
+                                          <Typography
+                                            component="div"
+                                            color="error"
+                                            variant="body2"
+                                            sx={{ wordBreak: "break-word" }}
+                                          >
+                                            {
+                                              isAcademicProgramDetails
+                                                .programDisciplinesByLevel?.[
+                                                prog.level
+                                              ]?.[dIndex]?.affiliationStatus
+                                                ?.clarificationMessage
+                                            }
+                                          </Typography>
+                                          <FormControl
+                                            component="fieldset"
+                                            fullWidth
+                                          >
+                                            <TextField
+                                              sx={textAreaStyle}
+                                              label="clarification message"
+                                              name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilationClarificationResponse`}
+                                              multiline
+                                              rows={2} // You can adjust this number based on the desired height
+                                              onChange={(e) => {
+                                                formik.setFieldValue(
+                                                  `programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilationClarificationResponse`,
+                                                  e.target.value
+                                                );
+                                              }}
+                                            />
+                                          </FormControl>
+                                        </>
+                                      )}
+                                    </Grid>
+                                  )}
                                 </Grid>
                               </Box>
                             ))}

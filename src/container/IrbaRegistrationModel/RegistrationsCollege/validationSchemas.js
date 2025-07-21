@@ -572,45 +572,69 @@ const validationSchemas = [
     programmes: Yup.array()
       .of(
         Yup.object().shape({
-          level: Yup.string().required("Level is required"),
-          numberOfProgrammes: Yup.string()
-            .required("No. of Programmes is required")
-            .matches(/^\d+$/, "Only digits are allowed")
-            .test(
-              "max-programmes",
-              "Maximum 10 programmes allowed",
-              (value) => !value || parseInt(value, 10) <= 10
-            ),
+          level: Yup.string(), // Optional
+          numberOfProgrammes: Yup.string().when("level", {
+            is: (val) => !!val,
+            then: (schema) =>
+              schema
+                .required("No. of Programmes is required")
+                .matches(/^\d+$/, "Only digits are allowed")
+                .test(
+                  "max-programmes",
+                  "Maximum 10 programmes allowed",
+                  (value) => !value || parseInt(value, 10) <= 10
+                ),
+            otherwise: (schema) => schema.notRequired(),
+          }),
 
-          disciplines: Yup.array()
-            .test(
-              "disciplines-required",
-              "At least one discipline is required",
-              function (value) {
-                const { shouldValidateProgrammes } = this.options.context || {};
-                return shouldValidateProgrammes
-                  ? Array.isArray(value) && value.length > 0
-                  : true;
-              }
-            )
-            .of(
-              Yup.object().shape({
-                degree: Yup.string().required("Degree is required"),
-                specialization: Yup.string().required(
-                  "Specialization is required"
+          disciplines: Yup.array().when("numberOfProgrammes", {
+            is: (val) => !!val && parseInt(val, 10) >= 1,
+            then: () =>
+              Yup.array()
+                .min(1, "At least one discipline is required")
+                .of(
+                  Yup.object().shape({
+                    degree: Yup.string().required("Degree is required"),
+
+                    specialization: Yup.string()
+                      .required("Specialization is required")
+                      .min(2, "Minimum 2 characters required")
+                      .max(100, "Maximum 100 characters allowed")
+                      .matches(
+                        /^[A-Za-z.\s]+$/,
+                        "Specialization can only contain letters, spaces, and dots."
+                      ),
+
+                    department: Yup.string()
+                      .required("Department is required")
+                      .min(2, "Minimum 2 characters required")
+                      .max(100, "Maximum 100 characters allowed")
+                      .matches(
+                        /^[A-Za-z.\s]+$/,
+                        "Department can only contain letters, spaces, and dots."
+                      ),
+
+                    universityAffiliated: Yup.string().when("$typeOfCollege", {
+                      is: (val) => val !== "Stand-alone Institution",
+                      then: (schema) =>
+                        schema.required("University affiliated to is required"),
+                      otherwise: (schema) => schema.notRequired(),
+                    }),
+
+                    sRARecognition: Yup.string().required(
+                      "SRA Recognition is required"
+                    ),
+
+                    statusOfAffilation: Yup.string().when("$typeOfCollege", {
+                      is: (val) => val !== "Stand-alone Institution",
+                      then: (schema) =>
+                        schema.required("Status of Affiliation is required"),
+                      otherwise: (schema) => schema.notRequired(),
+                    }),
+                  })
                 ),
-                department: Yup.string().required("Department is required"),
-                universityAffiliated: Yup.string().required(
-                  "University affiliated to is required"
-                ),
-                SRARecognition: Yup.string().required(
-                  "SRA Recognition is required"
-                ),
-                StatusOfAffilation: Yup.string().required(
-                  "Status of Affiliation is required"
-                ),
-              })
-            ),
+            otherwise: () => Yup.array().notRequired(),
+          }),
         })
       )
       .min(1, "At least one programme is required"),
