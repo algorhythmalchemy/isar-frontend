@@ -352,14 +352,6 @@ export default function BasicEligibility({
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4";
-
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-
-        return () => clearTimeout(timer);
       }
     }
   }, [targetField, formik.values.bostugrad]);
