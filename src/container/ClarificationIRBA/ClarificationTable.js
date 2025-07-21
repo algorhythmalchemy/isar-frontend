@@ -353,29 +353,26 @@ const ClarificationTable = ({
             ))}
         </TableBody>
       </Table>
-      {data?.length < 3 &&
-        institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
-          <Box>
-            {isCreatedRequired && (
-              <Box display={"flex"} justifyContent={"center"} my={2}>
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={handleCreateClarification}
-                  color="warning"
-                  sx={{ textTransform: "capitalize", mx: 2 }}
-                >
-                  Start Clarification
-                </Button>
+      {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS && (
+        <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
+          {data?.length < 3 && isCreatedRequired && (
+            <Button
+              variant="contained"
+              size="small"
+              onClick={handleCreateClarification}
+              color="warning"
+              sx={{ textTransform: "capitalize", mx: 2 }}
+            >
+              Start Clarification
+            </Button>
+          )}
 
-                <InstitutionActionButtons
-                  institution={institutionData}
-                  getInitData={getInitData}
-                />
-              </Box>
-            )}
-          </Box>
-        )}
+          <InstitutionActionButtons
+            institution={institutionData}
+            getInitData={getInitData}
+          />
+        </Box>
+      )}
       {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           <Typography color="success">

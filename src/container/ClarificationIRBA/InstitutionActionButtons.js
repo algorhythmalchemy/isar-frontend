@@ -20,6 +20,8 @@ import { statusForAssignedInstitutes } from "@/lib/axiosApiServices";
 import { useDispatch, useSelector } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useRouter } from "next/router";
+import routes from "@/utils/routes";
 
 const RejectionDialogSchema = Yup.object().shape({
   rejectionMessage: Yup.string()
@@ -34,6 +36,8 @@ const InstitutionActionButtons = ({ institution, getInitData }) => {
   );
   const dispatch = useDispatch();
   const { notify } = useNotifier();
+  const router = useRouter();
+
   const formik = useFormik({
     initialValues: {
       rejectionMessage: "",
@@ -72,7 +76,7 @@ const InstitutionActionButtons = ({ institution, getInitData }) => {
                 horizontal: "center",
               },
             });
-            getInitData();
+            router.push(`${routes.IRBATABLE}`);
           }
         })
         .catch((err) => {
