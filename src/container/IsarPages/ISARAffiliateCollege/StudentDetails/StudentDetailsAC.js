@@ -212,14 +212,16 @@ const StudentDetailsAC = () => {
 
   // Handle file removal and reset input value
   const handleRemoveFile = (index) => {
-    // Reset the file input value by manually clearing the file input
-    inputRefs.current[index].value = null;
+    // Check if the inputRef exists before setting value
+    if (inputRefs.current[index]) {
+      inputRefs.current[index].value = null;
+    }
 
     // Clear the file from Formik and uploadStatus
-    setUploadStatus({
-      ...uploadStatus,
+    setUploadStatus((prev) => ({
+      ...prev,
       [index]: { success: false, mediaId: null, previewUrl: null },
-    });
+    }));
     formik.setFieldValue(`uploads.${index}.file`, null); // Clear file in Formik state
     formik.setFieldTouched(`uploads.${index}.file`, false);
   };
@@ -294,15 +296,54 @@ const StudentDetailsAC = () => {
     getStudentDetails(InstId)
       .then((res) => {
         if (res) {
-          console.log(res);
+          const { studentData = [], alumniData = [] } = res;
+
+          const uploads = [
+            {
+              label: "Upload for Student",
+              file: null, // no file selected since it's preloaded from server
+              purpose: "STUDENT_SURVEY",
+            },
+            {
+              label: "Upload for Alumni",
+              file: null,
+              purpose: "ALUMNI_SURVEY",
+            },
+          ];
+
+          // Set uploadStatus based on fetched file data
+          const newUploadStatus = {};
+
+          studentData.forEach((item) => {
+            newUploadStatus[0] = {
+              success: true,
+              mediaId: item.fileId,
+              previewUrl: item.previewUrl,
+              errorMessages: [],
+              errorMessagesRaw: {},
+            };
+          });
+
+          alumniData.forEach((item) => {
+            newUploadStatus[1] = {
+              success: true,
+              mediaId: item.fileId,
+              previewUrl: item.previewUrl,
+              errorMessages: [],
+              errorMessagesRaw: {},
+            };
+          });
+
+          // Update Formik and upload status
+          formik.setValues({ uploads });
+          setUploadStatus(newUploadStatus);
         } else {
           formik.setValues(initialValues);
         }
       })
       .catch((err) => {
         console.error(err);
-      })
-      .finally(() => {});
+      });
   };
 
   return (
@@ -445,140 +486,130 @@ const StudentDetailsAC = () => {
                         </Typography>
                       </Grid>
 
-                      <Grid size={{ xs: 12, md: 6 }} md={5.5}>
-                        <input
-                          hidden
-                          type="file"
-                          accept=".xls,.xlsx"
-                          onChange={(e) => handleFileChange(index, e)}
-                          ref={(el) => (inputRefs.current[index] = el)}
-                        />
-                        <TextField
-                          fullWidth
-                          placeholder="Choose a file"
-                          name={`uploads.${index}.file`}
-                          value={upload.file ? upload.file.name : ""}
-                          onClick={() => {
-                            if (!uploadStatus[index]?.success) {
+                      {!uploadStatus[index]?.success && (
+                        <Grid size={{ xs: 12, md: 6 }} md={5.5}>
+                          <input
+                            hidden
+                            type="file"
+                            accept=".xls,.xlsx"
+                            onChange={(e) => handleFileChange(index, e)}
+                            ref={(el) => (inputRefs.current[index] = el)}
+                          />
+                          <TextField
+                            fullWidth
+                            placeholder="Choose a file"
+                            name={`uploads.${index}.file`}
+                            value={upload.file ? upload.file.name : ""}
+                            onClick={() => {
                               inputRefs.current[index]?.click();
-                            }
-                          }}
-                          InputProps={{
-                            readOnly: true,
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <IconButton
-                                  onClick={(e) => {
-                                    // Prevent the click from bubbling up to the TextField
-                                    e.stopPropagation();
-
-                                    // Only upload if file is selected and not already uploaded
-                                    if (
-                                      upload.file &&
-                                      !uploadStatus[index]?.success
-                                    ) {
-                                      handleFileUpload(index);
-                                    }
-                                  }}
-                                  disabled={
-                                    !upload.file || uploadStatus[index]?.success
-                                  }
-                                >
-                                  <CloudUploadIcon />
-                                </IconButton>
-                              </InputAdornment>
-                            ),
-                          }}
-                          disabled={uploadStatus[index]?.success}
-                          error={
-                            !!formik.errors.uploads?.[index]?.file &&
-                            formik.touched.uploads?.[index]?.file
-                          }
-                          helperText={
-                            uploadStatus[index]?.success
-                              ? "File uploaded successfully"
-                              : !uploadStatus[index]?.success &&
-                                !uploadStatus[index]?.errorMessages?.length &&
-                                upload.file
-                              ? "Click the upload icon to upload the file"
-                              : formik.touched.uploads?.[index]?.file &&
-                                formik.errors.uploads?.[index]?.file
-                          }
-                        />
-                        {uploadStatus[index]?.errorMessages?.length > 0 && (
-                          <Box mt={2}>
-                            {/* Check if all keys in errorMessages come from numbered keys like '7', '12' */}
-                            {uploadStatus[index].errorMessages.every((msg) =>
-                              msg.startsWith("Not Valid:")
-                            ) ? (
-                              <Box
-                                sx={{
-                                  maxHeight: 200,
-                                  overflow: "auto",
-                                  borderRadius: 1,
-                                  border: "1px solid #ccc",
-                                  mt: 1,
-                                  borderColor: "red",
-                                }}
-                              >
-                                <TableContainer
-                                  component={Paper}
-                                  variant="outlined"
-                                >
-                                  <Table size="small">
-                                    <TableHead>
-                                      <TableRow>
-                                        <TableCell>
-                                          <strong>Row No</strong>
-                                        </TableCell>
-                                        <TableCell>
-                                          <strong>Record ID</strong>
-                                        </TableCell>
-                                        <TableCell>
-                                          <strong>Error</strong>
-                                        </TableCell>
-                                      </TableRow>
-                                    </TableHead>
-                                    <TableBody>
-                                      {Object.entries(
-                                        uploadStatus[index].errorMessagesRaw ||
-                                          {}
-                                      ).map(([rowNo, msg], i) => {
-                                        const match = msg.match(
-                                          /^Not Valid:\s*(.+?)\s*:\s*(.+)$/
-                                        );
-                                        const recordId = match?.[1] || "—";
-                                        const errorMsg = match?.[2] || msg;
-                                        return (
-                                          <TableRow key={i}>
-                                            <TableCell>{rowNo}</TableCell>
-                                            <TableCell>{recordId}</TableCell>
-                                            <TableCell>{errorMsg}</TableCell>
-                                          </TableRow>
-                                        );
-                                      })}
-                                    </TableBody>
-                                  </Table>
-                                </TableContainer>
-                              </Box>
-                            ) : (
-                              // Default fallback: simple text error list
-                              uploadStatus[index].errorMessages.map(
-                                (err, i) => (
-                                  <Typography
-                                    key={i}
-                                    variant="caption"
-                                    color="error"
-                                    display="block"
+                            }}
+                            InputProps={{
+                              readOnly: true,
+                              endAdornment: (
+                                <InputAdornment position="end">
+                                  <IconButton
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      if (upload.file) {
+                                        handleFileUpload(index);
+                                      }
+                                    }}
+                                    disabled={!upload.file}
                                   >
-                                    {err}
-                                  </Typography>
+                                    <CloudUploadIcon />
+                                  </IconButton>
+                                </InputAdornment>
+                              ),
+                            }}
+                            error={
+                              !!formik.errors.uploads?.[index]?.file &&
+                              formik.touched.uploads?.[index]?.file
+                            }
+                            helperText={
+                              !uploadStatus[index]?.success &&
+                              !uploadStatus[index]?.errorMessages?.length &&
+                              upload.file
+                                ? "Click the upload icon to upload the file"
+                                : formik.touched.uploads?.[index]?.file &&
+                                  formik.errors.uploads?.[index]?.file
+                            }
+                          />
+
+                          {uploadStatus[index]?.errorMessages?.length > 0 && (
+                            <Box mt={2}>
+                              {/* Check if all keys in errorMessages come from numbered keys like '7', '12' */}
+                              {uploadStatus[index].errorMessages.every((msg) =>
+                                msg.startsWith("Not Valid:")
+                              ) ? (
+                                <Box
+                                  sx={{
+                                    maxHeight: 200,
+                                    overflow: "auto",
+                                    borderRadius: 1,
+                                    border: "1px solid #ccc",
+                                    mt: 1,
+                                    borderColor: "red",
+                                  }}
+                                >
+                                  <TableContainer
+                                    component={Paper}
+                                    variant="outlined"
+                                  >
+                                    <Table size="small">
+                                      <TableHead>
+                                        <TableRow>
+                                          <TableCell>
+                                            <strong>Row No</strong>
+                                          </TableCell>
+                                          <TableCell>
+                                            <strong>Record ID</strong>
+                                          </TableCell>
+                                          <TableCell>
+                                            <strong>Error</strong>
+                                          </TableCell>
+                                        </TableRow>
+                                      </TableHead>
+                                      <TableBody>
+                                        {Object.entries(
+                                          uploadStatus[index]
+                                            .errorMessagesRaw || {}
+                                        ).map(([rowNo, msg], i) => {
+                                          const match = msg.match(
+                                            /^Not Valid:\s*(.+?)\s*:\s*(.+)$/
+                                          );
+                                          const recordId = match?.[1] || "—";
+                                          const errorMsg = match?.[2] || msg;
+                                          return (
+                                            <TableRow key={i}>
+                                              <TableCell>{rowNo}</TableCell>
+                                              <TableCell>{recordId}</TableCell>
+                                              <TableCell>{errorMsg}</TableCell>
+                                            </TableRow>
+                                          );
+                                        })}
+                                      </TableBody>
+                                    </Table>
+                                  </TableContainer>
+                                </Box>
+                              ) : (
+                                // Default fallback: simple text error list
+                                uploadStatus[index].errorMessages.map(
+                                  (err, i) => (
+                                    <Typography
+                                      key={i}
+                                      variant="caption"
+                                      color="error"
+                                      display="block"
+                                    >
+                                      {err}
+                                    </Typography>
+                                  )
                                 )
-                              )
-                            )}
-                          </Box>
-                        )}
-                      </Grid>
+                              )}
+                            </Box>
+                          )}
+                        </Grid>
+                      )}
 
                       {/* Conditional rendering of buttons */}
                       {uploadStatus[index]?.success && (
