@@ -107,7 +107,7 @@ const ExecutiveSummaryATC = () => {
           },
         });
         if (res) {
-          router.push(routes.isarAutoCollegeExtendedProfile);
+          router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -155,7 +155,7 @@ const ExecutiveSummaryATC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes.isarAutoCollegeProfileOfCollege);
+    router.push(routes?.ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE);
   };
 
   return (

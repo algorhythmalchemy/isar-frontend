@@ -28,31 +28,32 @@ const routes = {
   IRBAREPORT: "/reports/irbareport",
   ISARREPORT: "/reports/isarreport",
 
-  // ISAR - University (need to be used)
-  isarUniversityDashboard: "/isar/university/isardashboard",
-  isarUniversityProfileOfUniversity: "/isar/university/profileofuniversity",
-  isarUniversityExecutiveSummary: "/isar/university/executivesummary",
-  isarUniversityExtendedProfile: "/isar/university/extendedprofile",
-  isarUniversityQaf: "/isar/university/qaf",
-  isarUniversityStudentDetails: "/isar/university/studentdetails",
+  // ISAR - University
+  ISAR_UNIVERSITY_DASHBOARD: "/isar/university/isardashboard",
+  ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY: "/isar/university/profileofuniversity",
+  ISAR_UNIVERSITY_EXECUTIVE_SUMMARY: "/isar/university/executivesummary",
+  ISAR_UNIVERSITY_EXTENDED_PROFILE: "/isar/university/extendedprofile",
+  ISAR_UNIVERSITY_QAF: "/isar/university/qaf",
+  ISAR_UNIVERSITY_STUDENT_DETAILS: "/isar/university/studentdetails",
 
-  // ISAR - AffiliateCollege
-  isarCollegeDashboard: "/isar/affiliatecollege/isardashboard",
-  isarCollegeProfileOfCollege:
+  // ISAR - Affiliate College
+  ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
+  ISAR_COLLEGE_PROFILE_OF_COLLEGE:
     "/isar/affiliatecollege/profileofaffiliatecollege",
-  isarCollegeExecutiveSummary: "/isar/affiliatecollege/executivesummary",
-  isarCollegeExtendedProfile: "/isar/affiliatecollege/extendedprofile",
-  isarCollegeQaf: "/isar/affiliatecollege/qaf",
-  isarCollegeStudentDetails: "/isar/affiliatecollege/studentdetails",
+  ISAR_COLLEGE_EXECUTIVE_SUMMARY: "/isar/affiliatecollege/executivesummary",
+  ISAR_COLLEGE_EXTENDED_PROFILE: "/isar/affiliatecollege/extendedprofile",
+  ISAR_COLLEGE_QAF: "/isar/affiliatecollege/qaf",
+  ISAR_COLLEGE_STUDENT_DETAILS: "/isar/affiliatecollege/studentdetails",
 
-  // ISAR - AutonomousCollege
-  isarAutoCollegeDashboard: "/isar/autonomouscollege/isardashboard",
-  isarAutoCollegeProfileOfCollege:
+  // ISAR - Autonomous College
+  ISAR_AUTO_COLLEGE_DASHBOARD: "/isar/autonomouscollege/isardashboard",
+  ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
     "/isar/autonomouscollege/profileofautonomouscollege",
-  isarAutoCollegeExecutiveSummary: "/isar/autonomouscollege/executivesummary",
-  isarAutoCollegeExtendedProfile: "/isar/autonomouscollege/extendedprofile",
-  isarAutoCollegeQaf: "/isar/autonomouscollege/qaf",
-  isarAutoCollegeStudentDetails: "/isar/autonomouscollege/studentdetails",
+  ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/autonomouscollege/executivesummary",
+  ISAR_AUTO_COLLEGE_EXTENDED_PROFILE: "/isar/autonomouscollege/extendedprofile",
+  ISAR_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/qaf",
+  ISAR_AUTO_COLLEGE_STUDENT_DETAILS: "/isar/autonomouscollege/studentdetails",
 };
 
 export default routes;

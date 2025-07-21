@@ -129,7 +129,7 @@ const ExtendedProfileATC = () => {
           },
         });
         if (res) {
-          router.push(routes.isarAutoCollegeQaf);
+          router.push(routes?.ISAR_AUTO_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -233,7 +233,7 @@ const ExtendedProfileATC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes.isarAutoCollegeExecutiveSummary);
+    router.push(routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   return (

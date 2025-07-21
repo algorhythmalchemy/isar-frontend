@@ -164,7 +164,7 @@ const StudentDetailsATC = () => {
           },
         });
         if (res) {
-          router.push(routes?.isarAutoCollegeDashboard);
+          router.push(routes?.ISAR_AUTO_COLLEGE_DASHBOARD);
         }
       })
       .catch((err) => {

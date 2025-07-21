@@ -107,7 +107,7 @@ const ExecutiveSummaryU = () => {
           },
         });
         if (res) {
-          router.push(routes.isarUniversityExtendedProfile);
+          router.push(routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -155,7 +155,7 @@ const ExecutiveSummaryU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes.isarUniversityProfileOfUniversity);
+    router.push(routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY);
   };
 
   return (

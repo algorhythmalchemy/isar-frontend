@@ -129,7 +129,7 @@ const ExtendedProfileU = () => {
           },
         });
         if (res) {
-          router.push(routes.isarUniversityQaf);
+          router.push(routes?.ISAR_UNIVERSITY_QAF);
         }
       })
       .catch((err) => {
@@ -233,7 +233,7 @@ const ExtendedProfileU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes.isarUniversityExecutiveSummary);
+    router.push(routes?.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY);
   };
 
   return (

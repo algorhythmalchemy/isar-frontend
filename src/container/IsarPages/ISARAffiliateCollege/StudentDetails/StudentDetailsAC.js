@@ -164,7 +164,7 @@ const StudentDetailsAC = () => {
           },
         });
         if (res) {
-          router.push(routes?.isarCollegeDashboard);
+          router.push(routes?.ISAR_COLLEGE_DASHBOARD);
         }
       })
       .catch((err) => {
