@@ -414,7 +414,7 @@ export default function BasicEligibility({
                           : " ",
 
                       size: "small",
-                      style: textField,
+                      sx: textField,
                     },
                   }}
                   disabled={clarificationId}
@@ -543,8 +543,8 @@ export default function BasicEligibility({
                       onChange={(val) => {
                         setFieldValue("startYear1", val);
                       }}
-                      minYear={minStartYear1}
-                      maxYear={maxYear}
+                      minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
+                      maxYear={values?.startYear1}
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                       helperText={touched.startYear1 && errors.startYear1}
                       sx={textField}
@@ -574,8 +574,8 @@ export default function BasicEligibility({
                       onChange={(val) => {
                         setFieldValue("startYear2", val);
                       }}
-                      minYear={minStartYear2}
-                      maxYear={maxYear}
+                      minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
+                      maxYear={values?.startYear2}
                       error={touched.startYear2 && Boolean(errors.startYear2)}
                       helperText={touched.startYear2 && errors.startYear2}
                       sx={textField}

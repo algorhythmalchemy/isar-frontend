@@ -17,7 +17,9 @@ import {
   STATUS_INSTITUTE,
 } from "@/components/Clarification/clarificationConstants";
 import { statusForAssignedInstitutes } from "@/lib/axiosApiServices";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const RejectionDialogSchema = Yup.object().shape({
   rejectionMessage: Yup.string()
@@ -30,7 +32,8 @@ const InstitutionActionButtons = ({ institution, getInitData }) => {
   const { status, clarificationVer } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
   const formik = useFormik({
     initialValues: {
       rejectionMessage: "",

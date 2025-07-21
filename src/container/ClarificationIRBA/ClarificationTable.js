@@ -12,6 +12,7 @@ import {
   Box,
   tableCellClasses,
   styled,
+  Grid,
 } from "@mui/material";
 import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
@@ -307,7 +308,7 @@ const ClarificationTable = ({
             <StyledTableCell>
               <strong>Updated At</strong>
             </StyledTableCell>
-            <StyledTableCell>
+            <StyledTableCell align="center">
               <strong>Actions</strong>
             </StyledTableCell>
           </TableRow>
@@ -322,30 +323,38 @@ const ClarificationTable = ({
                 </StyledTableCell>
                 <StyledTableCell>{row.createdAt}</StyledTableCell>
                 <StyledTableCell>{row.updatedAt}</StyledTableCell>
-                <StyledTableCell>
-                  {renderActionButton(row)}{" "}
-                  {data?.length - 1 === index &&
-                    (row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
-                      row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
-                      row?.status === STATUS_CLARIFICATIONS?.CLOSED) && (
-                      <Button
-                        variant="outlined"
-                        color="primary"
-                        size="small"
-                        sx={{ m: 1 }}
-                        onClick={() => onCheckHistory(row)}
-                        startIcon={<HistoryIcon />}
-                      >
-                        Change Log
-                      </Button>
-                    )}
+                <StyledTableCell align="center">
+                  <Grid
+                    container
+                    spacing={2}
+                    alignItems={"center"}
+                    justifyContent={"center"}
+                  >
+                    <Grid size="auto"> {renderActionButton(row)}</Grid>
+                    <Grid size="auto">
+                      {" "}
+                      {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
+                        row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
+                        row?.status === STATUS_CLARIFICATIONS?.CLOSED) && (
+                        <Button
+                          variant="outlined"
+                          color="primary"
+                          size="small"
+                          onClick={() => onCheckHistory(row)}
+                          startIcon={<HistoryIcon />}
+                        >
+                          Change Log
+                        </Button>
+                      )}
+                    </Grid>
+                  </Grid>
                 </StyledTableCell>
               </StyledTableRow>
             ))}
         </TableBody>
       </Table>
       {data?.length < 3 &&
-        institutionData?.status !== STATUS_INSTITUTE?.COMPLETED && (
+        institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
           <Box>
             {isCreatedRequired && (
               <Box display={"flex"} justifyContent={"center"} my={2}>
