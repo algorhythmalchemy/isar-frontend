@@ -75,19 +75,100 @@ const routesConfig = {
     guestOnly: false,
     allowedRoles: [ROLES?.HEI],
   },
+  // ISAR - University
   [routes?.ISAR_UNIVERSITY_DASHBOARD]: {
-    protected: true,
     guestOnly: false,
+    protected: true,
     allowedRoles: [ROLES?.HEI],
   },
   [routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
-    protected: true,
     guestOnly: false,
-    allowedRoles: [
-      ROLES?.HEI,
-      // ROLES?.COORDINATOR
-      // can add required multiple roles
-    ],
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_UNIVERSITY_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_UNIVERSITY_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Affiliate College
+  [routes?.ISAR_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Autonomous College
+  [routes?.ISAR_AUTO_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_AUTO_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
   },
 };
 
