@@ -1039,168 +1039,173 @@ export default function AcademicInformationCollege({
               })}
           </Grid>
           {/* Name of the affiliating University */}
-          <Grid item xs={12}>
-            <Box>
-              <Typography variant="h6">
-                3.3 Name of the affiliating University(ies) and the state(s) in
-                which the University(ies) is located (Not applicable to
-                Stand-alone Institutions)
-                {requireSpan()}
-              </Typography>
+          {values?.typeOfCollege !== "Stand-alone Institution" && (
+            <Grid item xs={12}>
+              <Box>
+                <Typography variant="h6">
+                  3.3 Name of the affiliating University(ies) and the state(s)
+                  in which the University(ies) is located (Not applicable to
+                  Stand-alone Institutions)
+                  {requireSpan()}
+                </Typography>
 
-              {Array.isArray(values.affiliations) &&
-                values.affiliations.map((item, index) => (
-                  <Grid
-                    key={index}
-                    container
-                    spacing={2}
-                    alignItems="center"
-                    sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
-                  >
+                {Array.isArray(values.affiliations) &&
+                  values.affiliations.map((item, index) => (
                     <Grid
-                      size={{
-                        xs: 12,
-                        sm: 6,
-                        md: 4,
-                      }}
+                      key={index}
+                      container
+                      spacing={2}
+                      alignItems="center"
+                      sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
                     >
-                      <Typography variant="h6">State</Typography>
-                      <Box ref={(el) => (fieldRefs.current[`state`] = el)}>
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`affiliations[${index}].state`}
-                          fieldLabel="State"
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
-                        >
-                          <SelectDropdown
-                            disabled={clarificationId}
-                            fullWidth
-                            label="Select"
-                            name={`affiliations[${index}].state`}
-                            value={item?.state}
-                            onChange={(e) => handleChangeState(e, index)}
-                            onBlur={handleBlur}
-                            error={Boolean(
-                              touched.affiliations?.[index]?.state &&
+                      <Grid
+                        size={{
+                          xs: 12,
+                          sm: 6,
+                          md: 4,
+                        }}
+                      >
+                        <Typography variant="h6">State</Typography>
+                        <Box ref={(el) => (fieldRefs.current[`state`] = el)}>
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`affiliations[${index}].state`}
+                            fieldLabel="State"
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <SelectDropdown
+                              disabled={clarificationId}
+                              fullWidth
+                              label="Select"
+                              name={`affiliations[${index}].state`}
+                              value={item?.state}
+                              onChange={(e) => handleChangeState(e, index)}
+                              onBlur={handleBlur}
+                              error={Boolean(
+                                touched.affiliations?.[index]?.state &&
+                                  errors.affiliations?.[index]?.state
+                              )}
+                              helperText={
+                                touched.affiliations?.[index]?.state &&
                                 errors.affiliations?.[index]?.state
-                            )}
-                            helperText={
-                              touched.affiliations?.[index]?.state &&
-                              errors.affiliations?.[index]?.state
-                            }
-                            options={sateOp}
-                            sx={textField}
-                          />
-                        </ClarifiableField>
-                      </Box>
-                    </Grid>
-
-                    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                      <Typography variant="h6">University Name</Typography>
-                      <Box
-                        ref={(el) => (fieldRefs.current[`universityName`] = el)}
-                      >
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`affiliations[${index}].university`}
-                          fieldLabel="University Name"
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
-                        >
-                          <SelectDropdown
-                            disabled={clarificationId}
-                            fullWidth
-                            label="Select"
-                            name={`affiliations[${index}].university`}
-                            value={item.university}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            error={Boolean(
-                              touched.affiliations?.[index]?.university &&
-                                errors.affiliations?.[index]?.university
-                            )}
-                            helperText={
-                              touched.affiliations?.[index]?.university &&
-                              errors.affiliations?.[index]?.university
-                            }
-                            options={
-                              values.affiliations[index].universityOption
-                            }
-                            sx={styeleTextDropdwon}
-                          />
-                        </ClarifiableField>
-                      </Box>
-                    </Grid>
-
-                    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                      <Typography variant="h6">
-                        Latest Affiliation letter to be uploaded
-                      </Typography>
-                      <Box
-                        ref={(el) =>
-                          (fieldRefs.current[`affiliationLetterDocument`] = el)
-                        }
-                      >
-                        <ClarifiableField
-                          viewOnly={viewOnly}
-                          fieldName={`affiliations[${index}].file`}
-                          fieldLabel=" Latest Affiliation letter to be uploaded"
-                          values={values}
-                          openClarificationDialog={openClarificationDialog}
-                        >
-                          <MuiFileUploadComponent
-                            disabled={clarificationId}
-                            name={`affiliations[${index}].file`}
-                            value={item.file}
-                            onClear={() =>
-                              handleFileClear(`affiliations[${index}].file`)
-                            }
-                            acceptedFileTypes=".pdf"
-                            onFileSelect={(file, error) => {
-                              handleFileSelect(
-                                file,
-                                error,
-                                `affiliations[${index}].file`
-                              );
-                              if (file != null) {
-                                dispatch(setUploadFileTitle(true));
                               }
-                            }}
-                            onUpload={async (file) => {
-                              const response = await handleUpload(
-                                file,
-                                `affiliations[${index}].file`
-                              );
-                              if (response?.success) {
-                                handleUploadSuccess(
-                                  response,
+                              options={sateOp}
+                              sx={textField}
+                            />
+                          </ClarifiableField>
+                        </Box>
+                      </Grid>
+
+                      <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                        <Typography variant="h6">University Name</Typography>
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[`universityName`] = el)
+                          }
+                        >
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`affiliations[${index}].university`}
+                            fieldLabel="University Name"
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <SelectDropdown
+                              disabled={clarificationId}
+                              fullWidth
+                              label="Select"
+                              name={`affiliations[${index}].university`}
+                              value={item.university}
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              error={Boolean(
+                                touched.affiliations?.[index]?.university &&
+                                  errors.affiliations?.[index]?.university
+                              )}
+                              helperText={
+                                touched.affiliations?.[index]?.university &&
+                                errors.affiliations?.[index]?.university
+                              }
+                              options={
+                                values.affiliations[index].universityOption
+                              }
+                              sx={styeleTextDropdwon}
+                            />
+                          </ClarifiableField>
+                        </Box>
+                      </Grid>
+
+                      <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                        <Typography variant="h6">
+                          Latest Affiliation letter to be uploaded
+                        </Typography>
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[`affiliationLetterDocument`] =
+                              el)
+                          }
+                        >
+                          <ClarifiableField
+                            viewOnly={viewOnly}
+                            fieldName={`affiliations[${index}].file`}
+                            fieldLabel=" Latest Affiliation letter to be uploaded"
+                            values={values}
+                            openClarificationDialog={openClarificationDialog}
+                          >
+                            <MuiFileUploadComponent
+                              disabled={clarificationId}
+                              name={`affiliations[${index}].file`}
+                              value={item.file}
+                              onClear={() =>
+                                handleFileClear(`affiliations[${index}].file`)
+                              }
+                              acceptedFileTypes=".pdf"
+                              onFileSelect={(file, error) => {
+                                handleFileSelect(
+                                  file,
+                                  error,
                                   `affiliations[${index}].file`
                                 );
-                                await formik.setFieldValue(
-                                  `affiliations[${index}].fileId`,
-                                  response?.data?.mediaId || ""
+                                if (file != null) {
+                                  dispatch(setUploadFileTitle(true));
+                                }
+                              }}
+                              onUpload={async (file) => {
+                                const response = await handleUpload(
+                                  file,
+                                  `affiliations[${index}].file`
                                 );
-                                dispatch(setUploadFileTitle(false));
-                                return response;
+                                if (response?.success) {
+                                  handleUploadSuccess(
+                                    response,
+                                    `affiliations[${index}].file`
+                                  );
+                                  await formik.setFieldValue(
+                                    `affiliations[${index}].fileId`,
+                                    response?.data?.mediaId || ""
+                                  );
+                                  dispatch(setUploadFileTitle(false));
+                                  return response;
+                                }
+                              }}
+                              fullWidth
+                              fError={errors?.affiliations?.[index]?.fileId}
+                              onBlur={handleBlur}
+                              title="Choose File"
+                              mediaId={
+                                values?.affiliations?.[index]?.fileId || ""
                               }
-                            }}
-                            fullWidth
-                            fError={errors?.affiliations?.[index]?.fileId}
-                            onBlur={handleBlur}
-                            title="Choose File"
-                            mediaId={
-                              values?.affiliations?.[index]?.fileId || ""
-                            }
-                            formik={formik}
-                          />
-                        </ClarifiableField>
-                      </Box>
+                              formik={formik}
+                            />
+                          </ClarifiableField>
+                        </Box>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                ))}
-            </Box>
-          </Grid>
+                  ))}
+              </Box>
+            </Grid>
+          )}
           <Grid size={6}>
             <Typography variant="h6">
               3.4 Specific Type of College(Discipline){requireSpan()}
@@ -1772,80 +1777,84 @@ export default function AcademicInformationCollege({
                                     </Grid>
 
                                     {/*University Affliated to*/}
-                                    <Grid
-                                      size={{
-                                        xs: 12,
-                                        md: 6,
-                                        xl: 4,
-                                      }}
-                                    >
-                                      <Typography variant="subtitle1">
-                                        University affiliated to
-                                      </Typography>
-                                      <Box
-                                        ref={(el) =>
-                                          (fieldRefs.current[
-                                            `universityAffiliated-${levelId}-${dIndex}`
-                                          ] = el)
-                                        }
+                                    {values?.typeOfCollege !==
+                                      "Stand-alone Institution" && (
+                                      <Grid
+                                        size={{
+                                          xs: 12,
+                                          md: 6,
+                                          xl: 4,
+                                        }}
                                       >
-                                        <ClarifiableField
-                                          viewOnly={viewOnly}
-                                          fieldName={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
-                                          fieldLabel="University affiliated to"
-                                          values={values}
-                                          openClarificationDialog={
-                                            openClarificationDialog
+                                        <Typography variant="subtitle1">
+                                          University affiliated to
+                                        </Typography>
+                                        <Box
+                                          ref={(el) =>
+                                            (fieldRefs.current[
+                                              `universityAffiliated-${levelId}-${dIndex}`
+                                            ] = el)
                                           }
                                         >
-                                          <SelectDropdown
-                                            disabled={clarificationId}
-                                            autoComplete="off"
-                                            fullWidth
-                                            name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
-                                            value={d["universityAffiliated"]}
-                                            onChange={(e) =>
-                                              handleDisciplineChange(
-                                                pIndex,
-                                                dIndex,
-                                                "universityAffiliated",
-                                                e.target.value
-                                              )
+                                          <ClarifiableField
+                                            viewOnly={viewOnly}
+                                            fieldName={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
+                                            fieldLabel="University affiliated to"
+                                            values={values}
+                                            openClarificationDialog={
+                                              openClarificationDialog
                                             }
-                                            onBlur={formik.handleBlur}
-                                            error={
-                                              Boolean(
+                                          >
+                                            <SelectDropdown
+                                              disabled={clarificationId}
+                                              autoComplete="off"
+                                              fullWidth
+                                              name={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
+                                              value={d["universityAffiliated"]}
+                                              onChange={(e) =>
+                                                handleDisciplineChange(
+                                                  pIndex,
+                                                  dIndex,
+                                                  "universityAffiliated",
+                                                  e.target.value
+                                                )
+                                              }
+                                              onBlur={formik.handleBlur}
+                                              error={
+                                                Boolean(
+                                                  formik.errors.programmes?.[
+                                                    pIndex
+                                                  ]?.disciplines?.[dIndex]?.[
+                                                    "universityAffiliated"
+                                                  ]
+                                                ) &&
+                                                Boolean(
+                                                  formik.touched.programmes?.[
+                                                    pIndex
+                                                  ]?.disciplines?.[dIndex]?.[
+                                                    "universityAffiliated"
+                                                  ]
+                                                )
+                                              }
+                                              helperText={
+                                                formik.touched.programmes?.[
+                                                  pIndex
+                                                ]?.disciplines?.[dIndex]?.[
+                                                  "universityAffiliated"
+                                                ] &&
                                                 formik.errors.programmes?.[
                                                   pIndex
                                                 ]?.disciplines?.[dIndex]?.[
                                                   "universityAffiliated"
                                                 ]
-                                              ) &&
-                                              Boolean(
-                                                formik.touched.programmes?.[
-                                                  pIndex
-                                                ]?.disciplines?.[dIndex]?.[
-                                                  "universityAffiliated"
-                                                ]
-                                              )
-                                            }
-                                            helperText={
-                                              formik.touched.programmes?.[
-                                                pIndex
-                                              ]?.disciplines?.[dIndex]?.[
-                                                "universityAffiliated"
-                                              ] &&
-                                              formik.errors.programmes?.[pIndex]
-                                                ?.disciplines?.[dIndex]?.[
-                                                "universityAffiliated"
-                                              ]
-                                            }
-                                            options={universityAllData}
-                                            sx={styeleTextDropdwon}
-                                          />
-                                        </ClarifiableField>
-                                      </Box>
-                                    </Grid>
+                                              }
+                                              options={universityAllData}
+                                              sx={styeleTextDropdwon}
+                                            />
+                                          </ClarifiableField>
+                                        </Box>
+                                      </Grid>
+                                    )}
 
                                     {/* SRA Recognition (Text) */}
                                     <Grid
@@ -1934,80 +1943,84 @@ export default function AcademicInformationCollege({
                                     </Grid>
 
                                     {/* Status of Affiliation (Select) */}
-                                    <Grid
-                                      size={{
-                                        xs: 12,
-                                        md: 6,
-                                        xl: 4,
-                                      }}
-                                    >
-                                      <Typography variant="subtitle1">
-                                        Status of Affiliation
-                                      </Typography>
-                                      <Box
-                                        ref={(el) =>
-                                          (fieldRefs.current[
-                                            `affiliationStatus-${levelId}-${dIndex}`
-                                          ] = el)
-                                        }
+                                    {values?.typeOfCollege !==
+                                      "Stand-alone Institution" && (
+                                      <Grid
+                                        size={{
+                                          xs: 12,
+                                          md: 6,
+                                          xl: 4,
+                                        }}
                                       >
-                                        <ClarifiableField
-                                          viewOnly={viewOnly}
-                                          fieldName={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
-                                          fieldLabel="Status of Affiliation"
-                                          values={values}
-                                          openClarificationDialog={
-                                            openClarificationDialog
+                                        <Typography variant="subtitle1">
+                                          Status of Affiliation
+                                        </Typography>
+                                        <Box
+                                          ref={(el) =>
+                                            (fieldRefs.current[
+                                              `affiliationStatus-${levelId}-${dIndex}`
+                                            ] = el)
                                           }
                                         >
-                                          <SelectDropdown
-                                            disabled={clarificationId}
-                                            autoComplete="off"
-                                            fullWidth
-                                            name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
-                                            value={d["statusOfAffilation"]}
-                                            onChange={(e) =>
-                                              handleDisciplineChange(
-                                                pIndex,
-                                                dIndex,
-                                                "statusOfAffilation",
-                                                e.target.value
-                                              )
+                                          <ClarifiableField
+                                            viewOnly={viewOnly}
+                                            fieldName={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
+                                            fieldLabel="Status of Affiliation"
+                                            values={values}
+                                            openClarificationDialog={
+                                              openClarificationDialog
                                             }
-                                            onBlur={formik.handleBlur}
-                                            error={
-                                              Boolean(
+                                          >
+                                            <SelectDropdown
+                                              disabled={clarificationId}
+                                              autoComplete="off"
+                                              fullWidth
+                                              name={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
+                                              value={d["statusOfAffilation"]}
+                                              onChange={(e) =>
+                                                handleDisciplineChange(
+                                                  pIndex,
+                                                  dIndex,
+                                                  "statusOfAffilation",
+                                                  e.target.value
+                                                )
+                                              }
+                                              onBlur={formik.handleBlur}
+                                              error={
+                                                Boolean(
+                                                  formik.errors.programmes?.[
+                                                    pIndex
+                                                  ]?.disciplines?.[dIndex]?.[
+                                                    "statusOfAffilation"
+                                                  ]
+                                                ) &&
+                                                Boolean(
+                                                  formik.touched.programmes?.[
+                                                    pIndex
+                                                  ]?.disciplines?.[dIndex]?.[
+                                                    "statusOfAffilation"
+                                                  ]
+                                                )
+                                              }
+                                              helperText={
+                                                formik.touched.programmes?.[
+                                                  pIndex
+                                                ]?.disciplines?.[dIndex]?.[
+                                                  "statusOfAffilation"
+                                                ] &&
                                                 formik.errors.programmes?.[
                                                   pIndex
                                                 ]?.disciplines?.[dIndex]?.[
                                                   "statusOfAffilation"
                                                 ]
-                                              ) &&
-                                              Boolean(
-                                                formik.touched.programmes?.[
-                                                  pIndex
-                                                ]?.disciplines?.[dIndex]?.[
-                                                  "statusOfAffilation"
-                                                ]
-                                              )
-                                            }
-                                            helperText={
-                                              formik.touched.programmes?.[
-                                                pIndex
-                                              ]?.disciplines?.[dIndex]?.[
-                                                "statusOfAffilation"
-                                              ] &&
-                                              formik.errors.programmes?.[pIndex]
-                                                ?.disciplines?.[dIndex]?.[
-                                                "statusOfAffilation"
-                                              ]
-                                            }
-                                            options={statusOfAffilation}
-                                            sx={styeleTextDropdwon}
-                                          />
-                                        </ClarifiableField>
-                                      </Box>
-                                    </Grid>
+                                              }
+                                              options={statusOfAffilation}
+                                              sx={styeleTextDropdwon}
+                                            />
+                                          </ClarifiableField>
+                                        </Box>
+                                      </Grid>
+                                    )}
                                   </Grid>
                                 </Box>
                               );

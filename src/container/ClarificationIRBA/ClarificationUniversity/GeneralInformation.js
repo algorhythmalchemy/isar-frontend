@@ -1797,13 +1797,13 @@ export default function GeneralInformation({
                     disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="yes"
+                    label="Yes"
                   />
                   <FormControlLabel
                     disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="no"
+                    label="No"
                   />
                 </RadioGroup>
                 {touched.minorityStatus && errors.minorityStatus && (

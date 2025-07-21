@@ -471,47 +471,47 @@ export default function BasicEligibility({
           </Grid>
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["bostugrad"] = el)}>
-              <ClarifiableField
+              {/* <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="bostugrad"
                 fieldLabel="Whether the University has record of atleast two batches
                   of students graduated?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              >
-                <FormControl>
-                  <Typography id="demo-bostugrad" variant="h6">
-                    1.3 Whether the University has record of atleast two batches
-                    of students graduated?
-                    {requireSpan()}
-                  </Typography>
-                  <RadioGroup
-                    row
-                    name="bostugrad"
-                    value={values?.bostugrad}
-                    onChange={handleChangeForNo}
-                    onBlur={handleBlur}
-                    sx={{ mt: 2, color: "grey" }}
+              > */}
+              <FormControl>
+                <Typography id="demo-bostugrad" variant="h6">
+                  1.3 Whether the University has record of atleast two batches
+                  of students graduated?
+                  {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="bostugrad"
+                  value={values?.bostugrad}
+                  onChange={handleChangeForNo}
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                  disabled={clarificationId}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
                     disabled={clarificationId}
-                  >
-                    <FormControlLabel
-                      value="yes"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="Yes"
-                      disabled={clarificationId}
-                    />
-                    <FormControlLabel
-                      value="no"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="No"
-                      disabled={clarificationId}
-                    />
-                  </RadioGroup>
-                  {touched?.bostugrad && errors?.bostugrad && (
-                    <Typography color="error">{errors?.bostugrad}</Typography>
-                  )}
-                </FormControl>
-              </ClarifiableField>
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={clarificationId}
+                  />
+                </RadioGroup>
+                {touched?.bostugrad && errors?.bostugrad && (
+                  <Typography color="error">{errors?.bostugrad}</Typography>
+                )}
+              </FormControl>
+              {/* </ClarifiableField> */}
             </Box>
           </Grid>
           {values?.bostugrad === "yes" && (
