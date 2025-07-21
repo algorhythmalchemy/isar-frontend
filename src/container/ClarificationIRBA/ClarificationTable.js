@@ -155,16 +155,6 @@ const ClarificationTable = ({
         );
         break;
       case STATUS_CLARIFICATIONS?.REQUIRED:
-        /*  primaryButton = (
-          <Button
-            variant="contained"
-            color="success"
-            size="small"
-            onClick={() => onSubmitted(row)}
-          >
-            Submited
-          </Button>
-        ); */
         primaryButton = null;
         break;
 
@@ -353,26 +343,27 @@ const ClarificationTable = ({
             ))}
         </TableBody>
       </Table>
-      {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS && (
-        <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
-          {data?.length < 3 && isCreatedRequired && (
-            <Button
-              variant="contained"
-              size="small"
-              onClick={handleCreateClarification}
-              color="warning"
-              sx={{ textTransform: "capitalize", mx: 2 }}
-            >
-              Start Clarification
-            </Button>
-          )}
+      {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS &&
+        isCreatedRequired && (
+          <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
+            {data?.length < 3 && (
+              <Button
+                variant="contained"
+                size="small"
+                onClick={handleCreateClarification}
+                color="warning"
+                sx={{ textTransform: "capitalize", mx: 2 }}
+              >
+                Start Clarification
+              </Button>
+            )}
 
-          <InstitutionActionButtons
-            institution={institutionData}
-            getInitData={getInitData}
-          />
-        </Box>
-      )}
+            <InstitutionActionButtons
+              institution={institutionData}
+              getInitData={getInitData}
+            />
+          </Box>
+        )}
       {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           <Typography color="success">
