@@ -412,38 +412,36 @@ export default function AcademicInformationCollege({
 
         ugcRecognitionDetails: {
           section2f: {
-            recognitionStatus: getStatusLabel(formik.values.section2f),
-            recognitionDocument: {
-              fileId: formik.values?.section2fFileFileId || "",
-              purpose: ["no", "notapplicable"].includes(
-                formik.values?.section2f?.toLowerCase?.()
-              )
-                ? ""
-                : "affiliationLetterDocument",
-            },
-            dateOfRecognition: ["no", "notapplicable"].includes(
-              formik.values?.section2f?.toLowerCase?.()
-            )
-              ? ""
-              : dayjs(formik.values.section2fDate).format("DD-MM-YYYY"),
+            recognitionStatus: formik.values.section2f,
+
+            ...(formik.values.section2f === "Yes"
+              ? {
+                  recognitionDocument: {
+                    fileId: formik.values.section2fFileFileId,
+                    purpose: "section2f-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section2fDate
+                    ? dayjs(formik.values.section2fDate).format("DD-MM-YYYY")
+                    : "",
+                }
+              : { recognitionDocument: {}, dateOfRecognition: "" }),
           },
           section12b: {
-            recognitionStatus: getStatusLabel(formik.values.section12B),
-            recognitionDocument: {
-              fileId: formik.values?.section12BFileFileId || "",
-              purpose: ["no", "notapplicable"].includes(
-                formik.values?.section12B?.toLowerCase?.()
-              )
-                ? ""
-                : "affiliationLetterDocument",
-            },
-            dateOfRecognition: ["no", "notapplicable"].includes(
-              formik.values?.section12B?.toLowerCase?.()
-            )
-              ? ""
-              : dayjs(formik.values.section12BDate).format("DD-MM-YYYY"),
+            recognitionStatus: formik.values.section12B,
+            ...(formik.values.section12B === "Yes"
+              ? {
+                  recognitionDocument: {
+                    fileId: formik.values.section12BFileFileId,
+                    purpose: "section12b-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section12BDate
+                    ? dayjs(formik.values.section12BDate).format("DD-MM-YYYY")
+                    : "",
+                }
+              : { recognitionDocument: {}, dateOfRecognition: "" }),
           },
         },
+
         academicProgramDetails: {
           totalProgramsByLevel:
             formik.values.programmes.length > 0
