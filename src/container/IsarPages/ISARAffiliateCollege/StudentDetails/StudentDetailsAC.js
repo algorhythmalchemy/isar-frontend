@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -24,16 +24,21 @@ import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import DownloadIcon from "@mui/icons-material/Download";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 
-import { useFormik, FormikProvider, FieldArray } from "formik";
+import { useAuth } from "@/context/AuthContext";
+import { FieldArray, FormikProvider, useFormik } from "formik";
+import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
 
 import {
+  getStudentDetails,
   PreviewFilePdf,
+  submitStudentDetails,
   uploadSurveyFile,
 } from "../ISARAffiliateCollegeAPIServices";
 
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
   SAMPLE_SURVEY_FILE_ALUMNI_XLS,
@@ -41,6 +46,8 @@ import {
   SAMPLE_SURVEY_FILE_STUDENT_XLS,
   SAMPLE_SURVEY_FILE_STUDENT_XLSX,
 } from "@/lib/apiConstant";
+
+import routes from "@/utils/routes";
 
 const noteItems = [
   "Please use only .xls OR .xlsx format for uploading.",
@@ -82,17 +89,13 @@ const alumniDownloads = [
 
 const StudentDetailsAC = () => {
   const { t } = useTranslation();
+  const router = useRouter();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
+
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
-
-  const handleDownloadSample = (filePath, fileName) => {
-    const link = document.createElement("a");
-    link.href = filePath;
-    link.setAttribute("download", fileName);
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  };
 
   const initialValues = {
     uploads: [
@@ -117,9 +120,74 @@ const StudentDetailsAC = () => {
     initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log("Form submitted", values);
+      const payload = {
+        studentData: [],
+        alumniData: [],
+      };
+
+      values.uploads.forEach((upload, index) => {
+        const status = uploadStatus[index];
+        if (status?.success) {
+          if (upload.purpose === "STUDENT_SURVEY") {
+            payload.studentData.push({
+              purpose: upload.purpose,
+              fileId: status.mediaId,
+              previewUrl: status.previewUrl,
+              optionId: "0",
+              questionId: "0",
+            });
+          } else if (upload.purpose === "ALUMNI_SURVEY") {
+            payload.alumniData.push({
+              purpose: upload.purpose,
+              fileId: status.mediaId,
+              previewUrl: status.previewUrl,
+              optionId: "1",
+              questionId: "1",
+            });
+          }
+        }
+      });
+
+      handleSubmit(payload);
     },
   });
+
+  const handleSubmit = (payload) => {
+    submitStudentDetails(payload, InstId)
+      .then((res) => {
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        if (res) {
+          router.push(routes?.isarCollegeDashboard);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: err?.message || "Something went wrong",
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      })
+      .finally(() => {});
+  };
+
+  const handleDownloadSample = (filePath, fileName) => {
+    const link = document.createElement("a");
+    link.href = filePath;
+    link.setAttribute("download", fileName);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
 
   const handleFileChange = async (index, e) => {
     const file = e.target.files[0];
@@ -212,6 +280,29 @@ const StudentDetailsAC = () => {
     } catch (error) {
       console.error("Error downloading file", error);
     }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchStudentDetails();
+    }
+  }, [InstId]);
+
+  const fetchStudentDetails = () => {
+    getStudentDetails(InstId)
+      .then((res) => {
+        if (res) {
+          console.log(res);
+        } else {
+          formik.setValues(initialValues);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
