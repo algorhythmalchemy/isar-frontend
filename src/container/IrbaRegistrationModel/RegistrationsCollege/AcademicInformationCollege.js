@@ -1051,7 +1051,7 @@ export default function AcademicInformationCollege({
                 />
                 <FormControlLabel
                   disabled={
-                    !isCollegeAffiliationDetails.collegeType
+                    !isCollegeAffiliationDetails?.collegeType
                       ?.isClarificationRequired
                   }
                   value="Autonomous College"
@@ -1060,7 +1060,7 @@ export default function AcademicInformationCollege({
                 />
                 <FormControlLabel
                   disabled={
-                    !isCollegeAffiliationDetails.collegeType
+                    !isCollegeAffiliationDetails?.collegeType
                       ?.isClarificationRequired
                   }
                   value="Stand-alone Institution"
@@ -1072,7 +1072,7 @@ export default function AcademicInformationCollege({
                 <Typography color="error">{errors?.typeOfCollege}</Typography>
               )}
 
-              {isCollegeAffiliationDetails.collegeType
+              {isCollegeAffiliationDetails?.collegeType
                 ?.isClarificationRequired && (
                 <>
                   <FormControl>
@@ -1098,7 +1098,7 @@ export default function AcademicInformationCollege({
                     sx={{ wordBreak: "break-word" }}
                   >
                     {
-                      isCollegeAffiliationDetails.collegeType
+                      isCollegeAffiliationDetails?.collegeType
                         .clarificationMessage
                     }
                   </Typography>
@@ -1114,7 +1114,7 @@ export default function AcademicInformationCollege({
               >
                 <MuiFileUploadComponent
                   disabled={
-                    !isCollegeAffiliationDetails.universityAffiliationDocument
+                    !isCollegeAffiliationDetails?.universityAffiliationDocument
                       ?.isClarificationRequired
                   }
                   name={"typeOfCollegeFile"}
@@ -1150,7 +1150,7 @@ export default function AcademicInformationCollege({
                 />
               </Box>
             )}
-            {isCollegeAffiliationDetails.universityAffiliationDocument
+            {isCollegeAffiliationDetails?.universityAffiliationDocument
               ?.isClarificationRequired && (
               <>
                 <FormControl>
@@ -1176,7 +1176,7 @@ export default function AcademicInformationCollege({
                   sx={{ wordBreak: "break-word" }}
                 >
                   {
-                    isCollegeAffiliationDetails.universityAffiliationDocument
+                    isCollegeAffiliationDetails?.universityAffiliationDocument
                       .clarificationMessage
                   }
                 </Typography>
@@ -1783,7 +1783,7 @@ export default function AcademicInformationCollege({
               fullWidth
               label={"Select"}
               disabled={
-                !isCollegeAffiliationDetails.collegeDiscipline
+                !isCollegeAffiliationDetails?.collegeDiscipline
                   ?.isClarificationRequired
               }
               name={"specTypeOfCollege"}
@@ -1813,9 +1813,9 @@ export default function AcademicInformationCollege({
                 },
               }}
             />
-            {isCollegeAffiliationDetails.collegeDiscipline
-              ?.isClarificationRequired &&
-              (<>
+            {isCollegeAffiliationDetails?.collegeDiscipline
+              ?.isClarificationRequired && (
+              <>
                 <Typography
                   component="div"
                   color="error"
@@ -1828,14 +1828,16 @@ export default function AcademicInformationCollege({
                   }
                 </Typography>
 
-                <FormControl>
+                <FormControl fullWidth>
                   <TextField
                     sx={textAreaStyle}
                     label="clarification message"
                     name="specTypeOfCollegeClarificationResponse"
                     multiline
                     rows={2} // You can adjust this number based on the desired height
-                    value={formik.values.specTypeOfCollegeClarificationResponse}
+                    value={
+                      formik?.values?.specTypeOfCollegeClarificationResponse
+                    }
                     onChange={(e) => {
                       formik.setFieldValue(
                         "specTypeOfCollegeClarificationResponse",
@@ -1844,7 +1846,8 @@ export default function AcademicInformationCollege({
                     }}
                   />
                 </FormControl>
-              </>)()}
+              </>
+            )}
           </Grid>
           {/*3.5 Recognition Details  */}
           <Grid size={12}>
