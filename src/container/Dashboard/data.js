@@ -55,11 +55,11 @@ export const sidebarItems = [
     children: [
       {
         text: "ISAR Daashboard",
-        path: routes?.isarUniversityDashboard,
+        path: routes?.ISAR_UNIVERSITY_DASHBOARD,
       },
       {
         text: "Profile of Institution",
-        path: routes?.isarUniversityProfileOfUniversity,
+        path: routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY,
       },
       { text: "Executive Summary", path: routes?.ISAR },
       { text: "Extended Profile", path: "" },
@@ -123,7 +123,7 @@ export const sidebarItems = [
     type: "link",
     roles: [ROLES?.ALL],
   },
-  { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
+  // { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
   { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
   { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
 ];

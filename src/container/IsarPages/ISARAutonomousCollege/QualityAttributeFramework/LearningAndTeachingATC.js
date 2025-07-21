@@ -67,12 +67,6 @@ const LearningAndTeachingATC = () => {
   const [form5ExamToResultDays, errorform5ExamToResultDays] = useField(
     "form5ExamToResultDays"
   );
-  const [form2Learning74, errorform2Learning74] = useField("form2Learning74");
-  const [form5ResultToDegreeDays, errorform5ResultToDegreeDays] = useField(
-    "form5ResultToDegreeDays"
-  );
-  const [form5Learning7Doc, errorform5Learning7Doc] =
-    useField("form5Learning7Doc");
 
   useEffect(() => {
     if (InstId) {
@@ -163,13 +157,6 @@ const LearningAndTeachingATC = () => {
               : { year1: "", year2: "", year3: "" },
           ]);
 
-          // 5.7.3.1
-          setFieldValue("form5ResultToDegreeDays", [
-            res?.academicCalendarAdherence?.resultToDegreeDays != null
-              ? res.academicCalendarAdherence.resultToDegreeDays
-              : { year1: "", year2: "", year3: "" },
-          ]);
-
           //  5.7.1
           setFieldValue(
             "form2Learning7",
@@ -178,22 +165,6 @@ const LearningAndTeachingATC = () => {
           setFieldValue(
             "form2Learning72",
             res?.academicCalendarAdherence?.examToResultAvg
-          );
-          setFieldValue(
-            "form2Learning74",
-            res?.academicCalendarAdherence?.resultToDegreeAvg
-          );
-
-          setFieldValue(
-            "form5Learning7Doc",
-            res?.academicCalendarAdherence?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "5.7",
-                previewUrl: "",
-              },
-            ]
           );
         } else {
           console.error("No data found");
@@ -521,116 +492,6 @@ const LearningAndTeachingATC = () => {
                   label={t("handleRemove")}
                 />
               </Grid>
-
-              {/* 5.7.3 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  5.7.3 Average number of days taken from declaration of results
-                  to handing over the degree certificate to the student during
-                  the last three years
-                </Typography>
-                <FormControl>
-                  <AutoFieldText
-                    name={form2Learning74.name}
-                    value={form2Learning74.value}
-                  />
-                </FormControl>
-              </Grid> */}
-
-              {/* 5.7.3.1 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  5.7.3.1 . Number of days taken from declaration of results to
-                  handing over the degree certificate to the students’ year-wise
-                  during the last three years
-                </Typography>
-                <FinancialYearField
-                  name={form5ResultToDegreeDays.name}
-                  value={form5ResultToDegreeDays.value}
-                  option={["Number of days"]}
-                  label="Academic Year"
-                />
-              </Grid> */}
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Academic Calendar attested by the competent authority (Registrar)",
-                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
-                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
-                          "Examination timetable released by the Controller of Examination",
-                          "Notification/Invitation reflecting the date of Convocation held",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form5Learning7Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingExcelDocument
-                      QuestionId={"5.7"}
-                      namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
-                      namePurpose={`form5Learning7Doc[${idx}].purpose`}
-                      nameFile={`form5Learning7Doc[${idx}].fileId`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                    />
-
-                    {form5Learning7Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form5Learning7Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form5Learning7Doc.value.length - 1 &&
-                      form5Learning7Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

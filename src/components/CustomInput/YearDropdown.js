@@ -42,7 +42,7 @@ const YearDropdown = ({
   const currentYear = dayjs().year();
 
   const parsedMinYear = parseYear(minYear) || 1950;
-  const parsedMaxYear = parseYear(maxYear) || currentYear - 1;
+  const parsedMaxYear = parseYear(maxYear) || currentYear;
 
   // Generate year options
   const years = useMemo(() => {

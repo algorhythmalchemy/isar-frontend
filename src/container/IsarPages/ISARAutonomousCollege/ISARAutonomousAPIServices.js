@@ -10,7 +10,7 @@ import { axiosInstance } from "@/lib/axiosApiServices";
 
 import { getAuthToken } from "@/utils/authTokenManager";
 
-// const BASE_URL_ISAR = "http://10.244.3.138:8011/api/auth/isar/";
+// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
 // const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar/";
 // const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar/";
 
@@ -221,8 +221,15 @@ export const getUniquenessImpact = async (id) => {
 // AUTONOMOUS COLLEGE - Student Details
 export const submitStudentDetails = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous-college/{name}/${id}`;
+  const path = `autonomous-college/submitSurveyDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getStudentDetails = async (id) => {
+  const token = getAuthToken();
+  const path = `autonomous-college/getSurveyDetails/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
 
@@ -254,6 +261,17 @@ export const PreviewFilePdf = async (mediaId) => {
 export const uploadExcelFile = async (payload) => {
   const token = getAuthToken();
   const path = `/media/survey-upload`;
+  const res = await axiosInstance(
+    BASE_URL_MEDIA,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const uploadSurveyFile = async (payload) => {
+  const token = getAuthToken();
+  const path = `/media/upload-survey`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,

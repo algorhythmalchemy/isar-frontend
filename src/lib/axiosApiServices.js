@@ -910,7 +910,7 @@ export const updateUniversityStep3 = async (id, payload) => {
 
 export const submitStep1Status = async (clarificationId, payload, role) => {
   const token = getAuthToken();
-  const path = `/features/clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -921,7 +921,7 @@ export const submitStep2UniversityStatus = async (
   role
 ) => {
   const token = getAuthToken();
-  const path = `/features/clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };

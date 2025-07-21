@@ -12,7 +12,16 @@ import {
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { STATUS_INSTITUTE } from "@/components/Clarification/clarificationConstants";
+import {
+  STATUS_CLARIFICATIONS,
+  STATUS_INSTITUTE,
+} from "@/components/Clarification/clarificationConstants";
+import { statusForAssignedInstitutes } from "@/lib/axiosApiServices";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoader } from "@/store/uiHelperSlice";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useRouter } from "next/router";
+import routes from "@/utils/routes";
 
 const RejectionDialogSchema = Yup.object().shape({
   rejectionMessage: Yup.string()
@@ -20,8 +29,14 @@ const RejectionDialogSchema = Yup.object().shape({
     .required("Rejection reason is required"),
 });
 
-const InstitutionActionButtons = ({ institution, handleAction }) => {
+const InstitutionActionButtons = ({ institution, getInitData }) => {
   const [dialogType, setDialogType] = useState(null); // 'accept' | 'reject'
+  const { status, clarificationVer } = useSelector(
+    (state) => state.irbaClarification.clarificationData
+  );
+  const dispatch = useDispatch();
+  const { notify } = useNotifier();
+  const router = useRouter();
 
   const formik = useFormik({
     initialValues: {
@@ -44,6 +59,46 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
     setDialogType(null);
   };
 
+  const handleAction = (data, type, message) => {
+    dispatch(setLoader(true));
+    const payload = {
+      rejectionMessage: message || "",
+    };
+    if (data?.status === STATUS_INSTITUTE?.INPROGRESS) {
+      statusForAssignedInstitutes(data?.instituteId, type, payload)
+        .then((res) => {
+          if (res) {
+            notify({
+              message: `${res?.message}`,
+              variant: "success",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+            router.push(`${routes.IRBATABLE}`);
+          }
+        })
+        .catch((err) => {
+          notify({
+            message: ` ${
+              err?.response?.data?.message ||
+              err?.message ||
+              "An unexpected server error occurred."
+            }`,
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        })
+        .finally(() => {
+          dispatch(setLoader(false));
+        });
+    }
+  };
+
   return (
     <Box>
       {institution.status === STATUS_INSTITUTE?.INPROGRESS && (
@@ -58,16 +113,19 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
               Accept
             </Button>
           </Grid>
-          <Grid size="auto">
-            <Button
-              variant="contained"
-              size="small"
-              color="error"
-              onClick={() => setDialogType("reject")}
-            >
-              Reject
-            </Button>
-          </Grid>
+          {status === STATUS_CLARIFICATIONS?.CLOSED &&
+            clarificationVer === 3 && (
+              <Grid size="auto">
+                <Button
+                  variant="contained"
+                  size="small"
+                  color="error"
+                  onClick={() => setDialogType("reject")}
+                >
+                  Reject
+                </Button>
+              </Grid>
+            )}
         </Grid>
       )}
 
@@ -75,7 +133,7 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
       <Dialog open={dialogType === "reject"} fullWidth maxWidth="sm">
         <form onSubmit={formik.handleSubmit}>
           <DialogTitle>
-            Provide Rejection Reason - {institution?.name}
+            Provide Rejection Reason - {institution?.firstName}
           </DialogTitle>
           <DialogContent>
             <TextField
@@ -114,11 +172,11 @@ const InstitutionActionButtons = ({ institution, handleAction }) => {
         open={dialogType === "accept"}
         onClose={() => setDialogType(null)}
       >
-        <DialogTitle>Confirm Acceptance</DialogTitle>
+        <DialogTitle align="center">Confirm Acceptance</DialogTitle>
         <DialogContent>
           <Typography>
             Are you sure you want to <strong>accept</strong>{" "}
-            <em>{institution?.name}</em>?
+            <em>{institution?.firstName}</em>?
           </Typography>
         </DialogContent>
         <DialogActions>

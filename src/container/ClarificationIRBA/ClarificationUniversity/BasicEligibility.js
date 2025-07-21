@@ -352,14 +352,6 @@ export default function BasicEligibility({
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4";
-
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-
-        return () => clearTimeout(timer);
       }
     }
   }, [targetField, formik.values.bostugrad]);
@@ -414,7 +406,7 @@ export default function BasicEligibility({
                           : " ",
 
                       size: "small",
-                      style: textField,
+                      sx: textField,
                     },
                   }}
                   disabled={clarificationId}
@@ -479,47 +471,47 @@ export default function BasicEligibility({
           </Grid>
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["bostugrad"] = el)}>
-              <ClarifiableField
+              {/* <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="bostugrad"
                 fieldLabel="Whether the University has record of atleast two batches
                   of students graduated?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              >
-                <FormControl>
-                  <Typography id="demo-bostugrad" variant="h6">
-                    1.3 Whether the University has record of atleast two batches
-                    of students graduated?
-                    {requireSpan()}
-                  </Typography>
-                  <RadioGroup
-                    row
-                    name="bostugrad"
-                    value={values?.bostugrad}
-                    onChange={handleChangeForNo}
-                    onBlur={handleBlur}
-                    sx={{ mt: 2, color: "grey" }}
+              > */}
+              <FormControl>
+                <Typography id="demo-bostugrad" variant="h6">
+                  1.3 Whether the University has record of atleast two batches
+                  of students graduated?
+                  {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="bostugrad"
+                  value={values?.bostugrad}
+                  onChange={handleChangeForNo}
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                  disabled={clarificationId}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
                     disabled={clarificationId}
-                  >
-                    <FormControlLabel
-                      value="yes"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="Yes"
-                      disabled={clarificationId}
-                    />
-                    <FormControlLabel
-                      value="no"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="No"
-                      disabled={clarificationId}
-                    />
-                  </RadioGroup>
-                  {touched?.bostugrad && errors?.bostugrad && (
-                    <Typography color="error">{errors?.bostugrad}</Typography>
-                  )}
-                </FormControl>
-              </ClarifiableField>
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={clarificationId}
+                  />
+                </RadioGroup>
+                {touched?.bostugrad && errors?.bostugrad && (
+                  <Typography color="error">{errors?.bostugrad}</Typography>
+                )}
+              </FormControl>
+              {/* </ClarifiableField> */}
             </Box>
           </Grid>
           {values?.bostugrad === "yes" && (
@@ -543,8 +535,8 @@ export default function BasicEligibility({
                       onChange={(val) => {
                         setFieldValue("startYear1", val);
                       }}
-                      minYear={minStartYear1}
-                      maxYear={maxYear}
+                      minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
+                      maxYear={values?.startYear1}
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                       helperText={touched.startYear1 && errors.startYear1}
                       sx={textField}
@@ -574,8 +566,8 @@ export default function BasicEligibility({
                       onChange={(val) => {
                         setFieldValue("startYear2", val);
                       }}
-                      minYear={minStartYear2}
-                      maxYear={maxYear}
+                      minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
+                      maxYear={values?.startYear2}
                       error={touched.startYear2 && Boolean(errors.startYear2)}
                       helperText={touched.startYear2 && errors.startYear2}
                       sx={textField}

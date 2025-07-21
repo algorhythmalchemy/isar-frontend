@@ -110,7 +110,11 @@ const DashboardView = () => {
   const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
     useState({});
   const cardData = [
-    { title: "Registration", status: "Submitted", date: "09 June 2025" },
+    {
+      title: "Registration",
+      status: dashboardInstitutionDetails?.status?.split("_")?.join(" "),
+      date: "09 June 2025",
+    },
     { title: "Manage ISAR", status: "Pending", progress: 50 },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage Assessment", status: "Pending", progress: 40 },
@@ -237,7 +241,8 @@ const DashboardView = () => {
                     fontWeight="500"
                     color="text.secondary"
                   >
-                    TRACK ID: {dashboardInstitutionDetails?.instituteTrackingId}
+                    TRACKING ID:{" "}
+                    {dashboardInstitutionDetails?.instituteTrackingId}
                   </Typography>
                 </Box>
 

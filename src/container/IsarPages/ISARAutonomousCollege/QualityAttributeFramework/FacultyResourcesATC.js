@@ -70,7 +70,7 @@ const FacultyResourcesATC = () => {
 
   useEffect(() => {
     if (InstId) {
-      fetchCurriculum();
+      fetchFacultyResources();
     }
   }, [InstId]);
 

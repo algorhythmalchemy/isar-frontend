@@ -356,14 +356,6 @@ export default function BasicEligibilityCollege({
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4";
-
-        const timer = setTimeout(() => {
-          if (targetElement) {
-            targetElement.style.backgroundColor = "transparent";
-          }
-        }, 3000);
-
-        return () => clearTimeout(timer);
       }
     }
   }, [targetField, formik.values.bostugrad]);
@@ -428,9 +420,7 @@ export default function BasicEligibilityCollege({
             </Box>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Box
-              ref={(el) => (fieldRefs.current["establishmentDocument"] = el)}
-            >
+            <Box ref={(el) => (fieldRefs.current["doeotu"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotu"
@@ -537,8 +527,8 @@ export default function BasicEligibilityCollege({
                       onChange={(val) => {
                         setFieldValue("startYear1", val);
                       }}
-                      minYear={minStartYear1}
-                      maxYear={maxYear}
+                      minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
+                      maxYear={values?.startYear1}
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                       helperText={touched.startYear1 && errors.startYear1}
                       sx={textField}
@@ -568,8 +558,8 @@ export default function BasicEligibilityCollege({
                       onChange={(val) => {
                         setFieldValue("startYear2", val);
                       }}
-                      minYear={minStartYear2}
-                      maxYear={maxYear}
+                      minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
+                      maxYear={values?.startYear2}
                       error={touched.startYear2 && Boolean(errors.startYear2)}
                       helperText={touched.startYear2 && errors.startYear2}
                       sx={textField}
