@@ -113,9 +113,8 @@ const DashboardView = () => {
     {
       title: "Registration",
       status: dashboardInstitutionDetails?.status?.split("_")?.join(" "),
-      date: "09 June 2025",
     },
-    { title: "Manage ISAR", status: "Pending", progress: 50 },
+    { title: "Manage ISAR", status: "_" },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage Assessment", status: "Pending", progress: 40 },
     // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },
