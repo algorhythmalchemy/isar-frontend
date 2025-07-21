@@ -824,42 +824,42 @@ export default function AcademicInformationCollege({
           </Grid>
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
-              <ClarifiableField
+              {/* <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="isSRA"
                 fieldLabel="college offer any programmes recognized by Statutory
               Regulatory Authority (SRA)"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              >
-                <FormControl component="fieldset">
-                  <RadioGroup
-                    sx={{ mt: 1, color: "grey" }}
-                    row
-                    name="isSRA"
-                    value={values.isSRA}
-                    onChange={handleChange}
-                  >
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="yes"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="Yes"
-                    />
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="no"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="No"
-                    />
-                  </RadioGroup>
-                  {touched.isSRA && errors.isSRA && (
-                    <Typography color="error" variant="caption">
-                      {errors.isSRA}
-                    </Typography>
-                  )}
-                </FormControl>
-              </ClarifiableField>
+              > */}
+              <FormControl component="fieldset">
+                <RadioGroup
+                  sx={{ mt: 1, color: "grey" }}
+                  row
+                  name="isSRA"
+                  value={values.isSRA}
+                  onChange={handleChange}
+                >
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                  />
+                </RadioGroup>
+                {touched.isSRA && errors.isSRA && (
+                  <Typography color="error" variant="caption">
+                    {errors.isSRA}
+                  </Typography>
+                )}
+              </FormControl>
+              {/* </ClarifiableField> */}
             </Box>
           </Grid>
           <Grid size={12}>
@@ -1262,43 +1262,42 @@ export default function AcademicInformationCollege({
                   {section.label}
                 </Typography>
                 <Box ref={(el) => (fieldRefs.current[section.name] = el)}>
-                  <ClarifiableField
+                  {/* <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName={section.name}
                     fieldLabel={section.label}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
-                  >
-                    <FormControl component="fieldset">
-                      <RadioGroup
-                        row
-                        name={section.name}
-                        value={values[section.name]}
-                        onChange={handleChange}
-                        sx={{ color: "grey" }}
-                      >
-                        {["Yes", "No", "Not Applicable"].map((option) => (
-                          <FormControlLabel
-                            disabled={clarificationId}
-                            key={option}
-                            value={option}
-                            control={<Radio sx={{ color: "grey" }} />}
-                            label={
-                              option === "notapplicable"
-                                ? "Not applicable"
-                                : option.charAt(0).toUpperCase() +
-                                  option.slice(1)
-                            }
-                          />
-                        ))}
-                      </RadioGroup>
-                      {touched?.[section.name] && errors?.[section.name] && (
-                        <Typography color="error">
-                          {errors[section.name]}
-                        </Typography>
-                      )}
-                    </FormControl>
-                  </ClarifiableField>
+                  > */}
+                  <FormControl component="fieldset">
+                    <RadioGroup
+                      row
+                      name={section.name}
+                      value={values[section.name]}
+                      onChange={handleChange}
+                      sx={{ color: "grey" }}
+                    >
+                      {["Yes", "No", "Not Applicable"].map((option) => (
+                        <FormControlLabel
+                          disabled={clarificationId}
+                          key={option}
+                          value={option}
+                          control={<Radio sx={{ color: "grey" }} />}
+                          label={
+                            option === "notapplicable"
+                              ? "Not applicable"
+                              : option.charAt(0).toUpperCase() + option.slice(1)
+                          }
+                        />
+                      ))}
+                    </RadioGroup>
+                    {touched?.[section.name] && errors?.[section.name] && (
+                      <Typography color="error">
+                        {errors[section.name]}
+                      </Typography>
+                    )}
+                  </FormControl>
+                  {/* </ClarifiableField> */}
                 </Box>
                 {section.showFileAndDate && values[section.name] === "Yes" && (
                   <>

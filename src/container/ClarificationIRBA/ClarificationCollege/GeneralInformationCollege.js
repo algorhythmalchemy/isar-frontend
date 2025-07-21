@@ -435,17 +435,6 @@ export default function GeneralInformationCollege({
       });
   }, []);
 
-  // Automatically calculate total
-  useEffect(() => {
-    const male = Number(values?.maleStudents) || 0;
-    const female = Number(values?.femaleStudents) || 0;
-    const trans = Number(values?.transgenderStudents) || 0;
-    setFieldValue("totalStudents", male + female + trans);
-  }, [
-    values?.maleStudents,
-    values?.femaleStudents,
-    values?.transgenderStudents,
-  ]);
   const isPreviouslyAccreditedToggle =
     instituteDetails?.basicDetails?.isPreviouslyAccredited;
 
@@ -1567,41 +1556,41 @@ export default function GeneralInformationCollege({
                 (fieldRefs.current["minorityCertificateDocument"] = el)
               }
             >
-              <ClarifiableField
+              {/* <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="minorityStatus"
                 fieldLabel="Minority Status of the College"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              >
-                <FormControl>
-                  <Typography variant="h6">
-                    2.8 Minority Status of the College {requireSpan()}
-                  </Typography>
+              > */}
+              <FormControl>
+                <Typography variant="h6">
+                  2.8 Minority Status of the College {requireSpan()}
+                </Typography>
 
-                  <RadioGroup
-                    row
-                    name="minorityStatus"
-                    value={values?.minorityStatus}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    sx={{ mt: 2, color: "grey" }}
-                  >
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="yes"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="Yes"
-                    />
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="no"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="No"
-                    />
-                  </RadioGroup>
-                </FormControl>
-              </ClarifiableField>
+                <RadioGroup
+                  row
+                  name="minorityStatus"
+                  value={values?.minorityStatus}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                  />
+                </RadioGroup>
+              </FormControl>
+              {/* </ClarifiableField> */}
             </Box>
             <Box>
               <Grid container spacing={2}>
@@ -1838,7 +1827,7 @@ export default function GeneralInformationCollege({
                         fullWidth
                         name={name}
                         placeholder={placeholder}
-                        value={values[name]}
+                        value={values[name] || 0}
                         onChange={handleChange}
                         onBlur={handleBlur}
                         error={touched[name] && Boolean(errors[name])}
@@ -1855,40 +1844,40 @@ export default function GeneralInformationCollege({
           {/* Previously Accredited */}
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["previouslyAccredited"] = el)}>
-              <ClarifiableField
+              {/*  <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="previouslyAccredited"
                 fieldLabel="Are you previously accredited?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              >
-                <FormControl>
-                  <Typography variant="h6">
-                    2.12 Are you previously accredited? {requireSpan()}
-                    <HelpTooltip title="NAAC Accreditation Status" />
-                  </Typography>
-                  <RadioGroup
-                    row
-                    name="previouslyAccredited"
-                    value={values?.previouslyAccredited}
-                    onChange={handleChange}
-                    sx={{ mt: 2, color: "grey" }}
-                  >
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="yes"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="Yes"
-                    />
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="no"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label="No"
-                    />
-                  </RadioGroup>
-                </FormControl>
-              </ClarifiableField>
+              > */}
+              <FormControl>
+                <Typography variant="h6">
+                  2.12 Are you previously accredited? {requireSpan()}
+                  <HelpTooltip title="NAAC Accreditation Status" />
+                </Typography>
+                <RadioGroup
+                  row
+                  name="previouslyAccredited"
+                  value={values?.previouslyAccredited}
+                  onChange={handleChange}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                  />
+                </RadioGroup>
+              </FormControl>
+              {/* </ClarifiableField> */}
             </Box>
 
             {formik.values?.previouslyAccredited === "yes" && (
