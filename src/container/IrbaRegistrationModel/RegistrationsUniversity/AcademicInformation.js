@@ -358,7 +358,7 @@ export default function AcademicInformation({
 
       parentMinistryJurisdiction: formik?.values?.parentMinistryJurisdiction,
 
-      academicProgramDetails: formik?.values?.academicProgramDetails,
+      academicProgramDetails: formik?.values?.programDisciplinesByLevel,
     };
 
     try {

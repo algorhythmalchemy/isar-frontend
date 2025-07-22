@@ -313,16 +313,25 @@ export default function AcademicInformation({
       label: "Section 2(f) of the UGC Act",
       name: "section2f",
       showFileAndDate: true,
+      statusFieldId: "recognitionStatus",
+      docFieldId: "section2f.recognitionDocument",
+      dateFieldId: "dateOfRecognition",
     },
     {
       label: "Section 12B of the UGC Act",
       name: "section12B",
+      statusFieldId: "section12b.recognitionStatus",
+      docFieldId: "section12b.recognitionDocument",
+      dateFieldId: "section12b.dateOfRecognition",
       showFileAndDate: true,
     },
     {
       label: "Section 3 of the UGC Act",
       name: "section3",
       showFileAndDate: true,
+      statusFieldId: "section3.recognitionStatus",
+      docFieldId: "section3.recognitionDocument",
+      dateFieldId: "section3.dateOfRecognition",
     },
   ];
 
@@ -698,35 +707,71 @@ export default function AcademicInformation({
   };
 
   const fieldRefs = useRef({});
-
+  // +++ THIS IS THE NEW, CORRECTED CODE +++
   useEffect(() => {
     if (
-      targetField &&
-      targetField.sectionKey === "academicInformation" &&
-      targetField.fieldId
+      !targetField ||
+      targetField.sectionKey !== "academicInformation" ||
+      !targetField.fieldId
     ) {
-      let refKey;
-
-      if (targetField.levelId) {
-        refKey = `${targetField.fieldId}-${targetField.levelId}-${targetField.fieldIndex}`;
-      } else if (
-        targetField.fieldIndex !== undefined &&
-        targetField.fieldIndex !== null
-      ) {
-        refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
-      } else {
-        refKey = targetField.fieldId;
-      }
-
-      const targetElement = fieldRefs.current[refKey];
-
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-        targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-      }
+      return;
     }
-  }, [targetField]);
+
+    let refKey;
+    const { fieldId, fieldIndex, levelId } = targetField;
+
+    // This logic correctly handles all cases, including nested and simple fields.
+    if (levelId !== undefined && fieldIndex !== undefined) {
+      refKey = `${fieldId}-${levelId}-${fieldIndex}`;
+    } else if (fieldIndex !== undefined) {
+      refKey = `${fieldId}-${fieldIndex}`;
+    } else {
+      // The key is simply the fieldId from the JSON.
+      // e.g., 'section2f.recognitionDocument', 'section12b.recognitionStatus'
+      refKey = fieldId;
+    }
+
+    const targetElement = fieldRefs.current[refKey];
+
+    if (targetElement) {
+      console.log("🎯 Found target element for refKey:", refKey, targetElement);
+      targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Optional: Highlight the element
+      targetElement.style.transition = "background-color 0.5s ease-in-out";
+      targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
+    } else {
+      console.warn("Target element not found for ref key:", refKey);
+    }
+  }, [targetField, formik.values]); // formik.values is important to re-run when fields render
+  // useEffect(() => {
+  //   if (
+  //     targetField &&
+  //     targetField.sectionKey === "academicInformation" &&
+  //     targetField.fieldId
+  //   ) {
+  //     let refKey;
+
+  //     if (targetField.levelId) {
+  //       refKey = `${targetField.fieldId}-${targetField.levelId}-${targetField.fieldIndex}`;
+  //     } else if (
+  //       targetField.fieldIndex !== undefined &&
+  //       targetField.fieldIndex !== null
+  //     ) {
+  //       refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
+  //     } else {
+  //       refKey = targetField.fieldId;
+  //     }
+
+  //     const targetElement = fieldRefs.current[refKey];
+
+  //     if (targetElement) {
+  //       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+  //       targetElement.style.transition = "background-color 0.5s ease-in-out";
+  //       targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
+  //     }
+  //   }
+  // }, [targetField]);
 
   return (
     <Box>
@@ -1305,7 +1350,9 @@ export default function AcademicInformation({
             const dateKey = `${section.name}Date`;
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
-                <Box ref={(el) => (fieldRefs.current[section.name] = el)}>
+                <Box
+                  ref={(el) => (fieldRefs.current[section.statusFieldId] = el)}
+                >
                   {/* <ClarifiableField
                     viewOnly={viewOnly}
                     fieldName={section.name}
@@ -1355,9 +1402,7 @@ export default function AcademicInformation({
                     <Box
                       display="flex"
                       mt={1}
-                      ref={(el) =>
-                        (fieldRefs.current[`${section.name}File`] = el)
-                      }
+                      ref={(el) => (fieldRefs.current[section.docFieldId] = el)}
                     >
                       <ClarifiableField
                         viewOnly={viewOnly}
@@ -1413,7 +1458,11 @@ export default function AcademicInformation({
                     </Box>
 
                     {/* Date Picker */}
-                    <Box ref={(el) => (fieldRefs.current[dateKey] = el)}>
+                    <Box
+                      ref={(el) =>
+                        (fieldRefs.current[section.dateFieldId] = el)
+                      }
+                    >
                       <ClarifiableField
                         viewOnly={viewOnly}
                         fieldName={dateKey}

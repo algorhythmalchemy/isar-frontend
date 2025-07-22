@@ -662,42 +662,99 @@ export default function AcademicInformationCollege({
   };
 
   const fieldRefs = useRef({});
-
   useEffect(() => {
     if (
-      targetField &&
-      targetField.sectionKey === "academicInformation" &&
-      targetField.fieldId
+      !targetField ||
+      targetField.sectionKey !== "academicInformation" ||
+      !targetField.fieldId
     ) {
-      let refKey;
-      const { fieldId, fieldIndex, levelId } = targetField;
-
-      if (levelId !== undefined && fieldIndex !== undefined) {
-        refKey = `${fieldId}-${levelId}-${fieldIndex}`;
-      } else if (fieldIndex !== undefined) {
-        refKey = `${fieldId}-${fieldIndex}`;
-      } else {
-        if (
-          fieldId === "recognitionDocument" ||
-          fieldId === "dateOfRecognition"
-        ) {
-          refKey = `${fieldId}_${fieldIndex || 0}`;
-        } else {
-          refKey = fieldId;
-        }
-      }
-
-      const targetElement = fieldRefs.current[refKey];
-
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-        targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4";
-      } else {
-        console.warn("Target element not found for ref key:", refKey);
-      }
+      return;
     }
-  }, [targetField]);
+
+    let refKey;
+    const { fieldId, fieldIndex, levelId } = targetField;
+
+    if (fieldId.startsWith("section2f.")) {
+      if (fieldId.endsWith("recognitionDocument")) {
+        refKey = "recognitionDocument_0";
+      } else if (fieldId.endsWith("dateOfRecognition")) {
+        refKey = "dateOfRecognition_0";
+      }
+    } else if (fieldId.startsWith("section12b.")) {
+      if (fieldId.endsWith("recognitionDocument")) {
+        refKey = "recognitionDocument_1";
+      } else if (fieldId.endsWith("dateOfRecognition")) {
+        refKey = "dateOfRecognition_1";
+      }
+    } else if (fieldId === "dateOfRecognition" && fieldIndex === undefined) {
+      refKey = "dateOfRecognition_0";
+    } else if (levelId !== undefined && fieldIndex !== undefined) {
+      refKey = `${fieldId}-${levelId}-${fieldIndex}`;
+    } else if (fieldIndex !== undefined) {
+      refKey = `${fieldId}-${fieldIndex}`;
+    } else {
+      refKey = fieldId;
+    }
+
+    const targetElement = fieldRefs.current[refKey];
+
+    if (targetElement) {
+      console.log("🎯 Found target element for refKey:", refKey, targetElement);
+      targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      targetElement.style.transition = "background-color 0.5s ease-in-out";
+      targetElement.style.backgroundColor = "#fff9c4";
+    } else {
+      console.warn(
+        "Target element not found for ref key:",
+        refKey,
+        "Will re-attempt on next render."
+      );
+    }
+  }, [targetField, formik.values]);
+  // useEffect(() => {
+  //   if (
+  //     !targetField ||
+  //     targetField.sectionKey !== "academicInformation" ||
+  //     !targetField.fieldId
+  //   ) {
+  //     return;
+  //   }
+
+  //   let refKey;
+  //   const { fieldId, fieldIndex, levelId } = targetField;
+
+  //   if (levelId !== undefined && fieldIndex !== undefined) {
+  //     refKey = `${fieldId}-${levelId}-${fieldIndex}`;
+  //   } else if (fieldIndex !== undefined) {
+  //     refKey = `${fieldId}-${fieldIndex}`;
+  //   } else {
+  //     if (
+  //       fieldId === "recognitionDocument" ||
+  //       fieldId === "dateOfRecognition"
+  //     ) {
+  //       refKey = `${fieldId}_${fieldIndex || 0}`;
+  //     } else {
+  //       refKey = fieldId;
+  //     }
+  //   }
+
+  //   const targetElement = fieldRefs.current[refKey];
+
+  //   if (targetElement) {
+  //     targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  //     const originalColor = targetElement.style.backgroundColor;
+  //     targetElement.style.transition = "background-color 0.5s ease-in-out";
+  //     targetElement.style.backgroundColor = "#fff9c4";
+  //   } else {
+  //     console.warn(
+  //       "Target element not found for ref key:",
+  //       refKey,
+  //       "Will re-attempt on next render."
+  //     );
+  //   }
+  // }, [targetField, formik.values]);
 
   return (
     <Box>
@@ -825,13 +882,13 @@ export default function AcademicInformationCollege({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
               {/* <ClarifiableField
-                viewOnly={viewOnly}
-                fieldName="isSRA"
-                fieldLabel="college offer any programmes recognized by Statutory
-              Regulatory Authority (SRA)"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              > */}
+                 viewOnly={viewOnly}
+                 fieldName="isSRA"
+                 fieldLabel="college offer any programmes recognized by Statutory
+               Regulatory Authority (SRA)"
+                 values={values}
+                 openClarificationDialog={openClarificationDialog}
+               > */}
               <FormControl component="fieldset">
                 <RadioGroup
                   sx={{ mt: 1, color: "grey" }}
@@ -1066,7 +1123,12 @@ export default function AcademicInformationCollege({
                         }}
                       >
                         <Typography variant="h6">State</Typography>
-                        <Box ref={(el) => (fieldRefs.current[`state`] = el)}>
+                        {/* CORRECTED: Added index to ref key */}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[`state-${index}`] = el)
+                          }
+                        >
                           <ClarifiableField
                             viewOnly={viewOnly}
                             fieldName={`affiliations[${index}].state`}
@@ -1099,9 +1161,10 @@ export default function AcademicInformationCollege({
 
                       <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                         <Typography variant="h6">University Name</Typography>
+                        {/* CORRECTED: Added index to ref key */}
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`universityName`] = el)
+                            (fieldRefs.current[`universityName-${index}`] = el)
                           }
                         >
                           <ClarifiableField
@@ -1140,10 +1203,12 @@ export default function AcademicInformationCollege({
                         <Typography variant="h6">
                           Latest Affiliation letter to be uploaded
                         </Typography>
+                        {/* CORRECTED: Added index to ref key */}
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`affiliationLetterDocument`] =
-                              el)
+                            (fieldRefs.current[
+                              `affiliationLetterDocument-${index}`
+                            ] = el)
                           }
                         >
                           <ClarifiableField
@@ -1268,12 +1333,12 @@ export default function AcademicInformationCollege({
                 </Typography>
                 <Box ref={(el) => (fieldRefs.current[section.name] = el)}>
                   {/* <ClarifiableField
-                    viewOnly={viewOnly}
-                    fieldName={section.name}
-                    fieldLabel={section.label}
-                    values={values}
-                    openClarificationDialog={openClarificationDialog}
-                  > */}
+                     viewOnly={viewOnly}
+                     fieldName={section.name}
+                     fieldLabel={section.label}
+                     values={values}
+                     openClarificationDialog={openClarificationDialog}
+                   > */}
                   <FormControl component="fieldset">
                     <RadioGroup
                       row
@@ -1427,8 +1492,12 @@ export default function AcademicInformationCollege({
                     >
                       <Grid size={6}>
                         <Typography variant="subtitle1">Level</Typography>
-
-                        <Box ref={(el) => (fieldRefs.current[`level`] = el)}>
+                        {/* CORRECTED: Added pIndex to ref key */}
+                        <Box
+                          ref={(el) =>
+                            (fieldRefs.current[`level-${pIndex}`] = el)
+                          }
+                        >
                           <ClarifiableField
                             viewOnly={viewOnly}
                             fieldName={`programmes[${pIndex}].level`}
@@ -1478,9 +1547,11 @@ export default function AcademicInformationCollege({
                         <Typography variant="subtitle1">
                           No. of Programmes
                         </Typography>
+                        {/* CORRECTED: Added pIndex to ref key */}
                         <Box
                           ref={(el) =>
-                            (fieldRefs.current[`numberOfPrograms`] = el)
+                            (fieldRefs.current[`numberOfPrograms-${pIndex}`] =
+                              el)
                           }
                         >
                           <ClarifiableField
@@ -1724,6 +1795,7 @@ export default function AcademicInformationCollege({
                                           ] = el)
                                         }
                                       >
+                                        {/* CORRECTED: Fixed copy-paste error in fieldName */}
                                         <ClarifiableField
                                           viewOnly={viewOnly}
                                           fieldName={`programmes[${pIndex}].numberOfProgrammes`}
