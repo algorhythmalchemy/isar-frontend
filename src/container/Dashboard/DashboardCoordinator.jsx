@@ -301,7 +301,7 @@ const CoordinatorDashboard = () => {
   return (
     <Box
       sx={{
-        p: isSmallScreen ? 2 : isMediumScreen ? 3 : 4,
+        p: isSmallScreen ? 2 : isMediumScreen ? 2 : 2.5,
         width: "100%",
         minHeight: "100vh",
         display: "flex",
@@ -331,7 +331,7 @@ const CoordinatorDashboard = () => {
         container
         spacing={isSmallScreen ? 1 : 2}
         sx={{
-          mb: isSmallScreen ? 2 : 3,
+          // mb: isSmallScreen ? 2 : 3,
           flexGrow: 1,
           display: "flex",
           flexWrap: "wrap",
@@ -407,7 +407,7 @@ const CoordinatorDashboard = () => {
         container
         spacing={isSmallScreen ? 1 : 2}
         sx={{
-          mb: isSmallScreen ? 2 : 3,
+          // mb: isSmallScreen ? 2 : 3,
           flexGrow: 1,
           display: "flex",
           flexWrap: "wrap",
@@ -428,7 +428,8 @@ const CoordinatorDashboard = () => {
             sx={{
               borderRadius: 2,
               boxShadow: theme.shadows[1],
-              height: "100%",
+              height: "85%",
+              // maxHeight: "500px",
               display: "flex",
               flexDirection: "column",
               background: `linear-gradient(135deg, ${alpha(
@@ -445,7 +446,7 @@ const CoordinatorDashboard = () => {
               <Typography variant="h6" fontWeight="bold" gutterBottom>
                 Completion Progress
               </Typography>
-              <Box sx={{ height: 200 }}>
+              <Box sx={{ height: 300 }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
