@@ -47,10 +47,11 @@ import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch, useSelector } from "react-redux";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
-import { useFormik } from "formik";
+import { getIn, useFormik } from "formik";
 import { handleAcademicInfoUni } from "../formikHelpers";
 import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+import * as Yup from "yup";
 
 export default function AcademicInformation({
   previewData,
@@ -58,10 +59,6 @@ export default function AcademicInformation({
   requireToUpadte,
   onUpdate,
 }) {
-  const [isJurisdictionType, setIsJurisdictionType] = useState({});
-  const [isSraCompliance, setIsSraCompliance] = useState([]);
-  const [nameOfTheMinistry, setNameOfTheMinistry] = useState({});
-  const [isSection, setisSection] = useState({});
   const { userInfo } = useAuth();
 
   const userRegId = userInfo?.family_name;
@@ -76,9 +73,6 @@ export default function AcademicInformation({
   const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
-  const [isAcademicProgramDetails, setIsAcademicProgramDetails] = useState({});
-  const [isParentMinistryJurisdiction, setIsParentMinistryJurisdiction] =
-    useState({});
 
   const requiredFields = [
     "isSRA",
@@ -90,27 +84,113 @@ export default function AcademicInformation({
 
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
-      setIsParentMinistryJurisdiction(
-        requireToUpadte?.parentMinistryJurisdiction
+      setFieldValue(
+        "parentMinistryJurisdiction",
+        requireToUpadte?.parentMinistryJurisdiction || {}
       );
-      setIsJurisdictionType(
-        requireToUpadte?.parentMinistryJurisdiction?.jurisdictionType
-      ),
-        setNameOfTheMinistry(
-          requireToUpadte?.parentMinistryJurisdiction?.nameOfTheMinistry
-        );
-      setisSection(requireToUpadte?.ugcRecognitionDetails);
-      // setisSection3(requireToUpadte?.ugcRecognitionDetails?.section3);
-      // setisSection12b(requireToUpadte?.ugcRecognitionDetails?.section12b);
-
-      setIsSraCompliance(
+      setFieldValue(
+        "ugcRecognitionDetails",
+        requireToUpadte?.ugcRecognitionDetails
+      );
+      setFieldValue(
+        "sraCompliance.recognizedPrograms",
         requireToUpadte?.sraCompliance?.recognizedPrograms || []
       );
-      setIsAcademicProgramDetails(
-        requireToUpadte?.academicProgramDetails || {}
+
+      setFieldValue(
+        `totalProgramsByLevel`,
+        requireToUpadte?.academicProgramDetails?.totalProgramsByLevel || []
+      );
+      setFieldValue(
+        `programDisciplinesByLevel`,
+        requireToUpadte?.academicProgramDetails?.programDisciplinesByLevel || {}
       );
     }
   }, [requireToUpadte]);
+
+  const ClarificationSchema = Yup.lazy((value) => {
+    // if flag is true, require clarificationResponse
+    if (value && value.isClarificationRequired) {
+      return Yup.object({
+        isClarificationRequired: Yup.boolean().required(
+          "Must specify if clarification is required"
+        ),
+        clarificationResponse: Yup.string().required(
+          "Clarification message is required"
+        ),
+      });
+    }
+
+    // otherwise clarificationResponse is optional
+    return Yup.object({
+      isClarificationRequired: Yup.boolean().required(
+        "Must specify if clarification is required"
+      ),
+      clarificationResponse: Yup.string().notRequired(),
+    });
+  });
+
+  const ProgramDisciplinesByLevelSchema = Yup.lazy((value) => {
+    if (value == null || typeof value !== "object") {
+      // if it's missing or not an object, skip validation here
+      return Yup.mixed().notRequired();
+    }
+
+    // build a shape where each key maps to an array of your clarification objects
+    const shape = Object.keys(value).reduce((acc, levelKey) => {
+      acc[levelKey] = Yup.array().of(
+        Yup.object({
+          degreeName: ClarificationSchema,
+          departmentName: ClarificationSchema,
+          specializationName: ClarificationSchema,
+          sraRecognitionStatus: ClarificationSchema,
+        })
+      );
+      return acc;
+    }, {});
+
+    return Yup.object().shape(shape);
+  });
+
+  const validationSchema = Yup.object({
+    sraCompliance: Yup.object({
+      recognizedPrograms: Yup.array().of(
+        Yup.object({
+          selectedSra: ClarificationSchema,
+          recognitionDocument: ClarificationSchema,
+        })
+      ),
+    }),
+    ugcRecognitionDetails: Yup.object({
+      section2f: Yup.object({
+        recognitionDocument: ClarificationSchema,
+        dateOfRecognition: ClarificationSchema,
+      }),
+      section12b: Yup.object({
+        recognitionDocument: ClarificationSchema,
+        dateOfRecognition: ClarificationSchema,
+      }),
+      section3: Yup.object({
+        recognitionDocument: ClarificationSchema,
+        dateOfRecognition: ClarificationSchema,
+      }),
+    }),
+
+    totalProgramsByLevel: Yup.array().of(
+      Yup.object({
+        level: ClarificationSchema, // only runs your clarification logic
+        numberOfPrograms: ClarificationSchema, // same here
+      })
+    ),
+
+    programDisciplinesByLevel: ProgramDisciplinesByLevelSchema,
+
+    parentMinistryJurisdiction: Yup.object({
+      jurisdictionType: ClarificationSchema,
+      nameOfTheMinistry: ClarificationSchema,
+      jurisdictionDocument: ClarificationSchema,
+    }),
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -129,6 +209,10 @@ export default function AcademicInformation({
       isSRAFileSize: 2,
       isSRAFileType: ".pdf",
 
+      sraCompliance: {
+        recognizedPrograms: [],
+      },
+
       hasRegionalCentre: "",
 
       campuses: [
@@ -146,36 +230,28 @@ export default function AcademicInformation({
 
       uploadUGCFileSize: 2,
 
+      ugcRecognitionDetails: {},
+
       section2f: "",
-      section2fClarificationResponse: "",
       section2fFile: "",
-      section2fFileClarificationResponse: "",
       section2fFileSize: 2,
       section2fFileId: null,
       section2fFileUrl: null,
       section2fDate: null,
-      section2fDateClarificationResponse: "",
 
       section12B: "",
-      section12BClarificationResponse: "",
       section12BFile: "",
-      section12BFileClarificationResponse: "",
       section12BFileSize: 2,
       section12BFileId: null,
       section12BFileUrl: null,
       section12BDate: null,
-      section12BDateClarificationResponse: "",
 
       section3: "",
-      section3ClarificationResponse: "",
       section3File: "",
-      section3FileFileClarificationResponse: "",
       section3FileSize: 2,
       section3FileId: null,
       section3FileUrl: null,
       section3Date: null,
-      section3DateClarificationResponse: "",
-
       isUniversityministry: "",
       isUniversitystatecentral: "",
       isUniversitystatecentralClarificationResponse: "",
@@ -188,6 +264,8 @@ export default function AcademicInformation({
       isministryFileId: null,
       isministryFileUrl: null,
 
+      parentMinistryJurisdiction: {},
+
       programmeslevel: null,
       programmes: [
         {
@@ -198,17 +276,20 @@ export default function AcademicInformation({
           disciplines: [],
         },
       ],
+
       department: "",
       specialization: "",
       srarecongnization: "",
-
       degree: "",
+
+      totalProgramsByLevel: [],
+      programDisciplinesByLevel: {},
     },
     validateOnBlur: true,
     validateOnChange: true,
-    validationSchema: fallbackSchema,
+    validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+      saveAcademicInformationData();
     },
   });
 
@@ -237,21 +318,18 @@ export default function AcademicInformation({
       name: "section2f",
       showFileAndDate: true,
       label: "section2f",
-      nameClarificationResponse: "section2fClarificationResponse",
     },
     {
       label: "Section 12B of the UGC Act",
       name: "section12B",
       showFileAndDate: true,
       label: "section12b",
-      nameClarificationResponse: "section12BClarificationResponse",
     },
     {
       label: "Section 3 of the UGC Act",
       name: "section3",
       showFileAndDate: true,
       label: "section3",
-      nameClarificationResponse: "section3ClarificationResponse",
     },
   ];
 
@@ -271,112 +349,16 @@ export default function AcademicInformation({
 
   const UpdateMeassageResponse = async () => {
     const payload = {
-      sraCompliance: {
-        recognizedPrograms: formik?.values?.sraRecognitions.map((item) => ({
-          selectedSra: {
-            clarificationResponse: item?.isSRAFileClarificationResponse,
-          },
-          recognitionDocument: {
-            clarificationResponse: item?.sraRecognitionClarificationResponse,
-          },
-        })),
-      },
+      sraCompliance: formik?.values?.sraCompliance,
       recognizedRegionalUnits: {
         recognizedRegionalUnitsList: [],
       },
 
-      ugcRecognitionDetails: {
-        section2f: {
-          recognitionStatus: {
-            clarificationResponse:
-              formik?.values?.section2fClarificationResponse,
-          },
-          recognitionDocument: {
-            clarificationResponse:
-              formik?.values?.section2fFileClarificationResponse,
-          },
-          dateOfRecognition: {
-            clarificationResponse:
-              formik?.values?.section2fDateClarificationResponse,
-          },
-        },
-        section12b: {
-          recognitionStatus: {
-            clarificationResponse:
-              formik?.values?.section12BClarificationResponse,
-          },
-          recognitionDocument: {
-            clarificationResponse:
-              formik?.values?.section12BFileClarificationResponse,
-          },
-          dateOfRecognition: {
-            clarificationResponse:
-              formik?.values?.section12BDateClarificationResponse,
-          },
-        },
-        section3: {
-          recognitionStatus: {
-            clarificationResponse:
-              formik?.values?.section3ClarificationResponse,
-          },
-          recognitionDocument: {
-            clarificationResponse:
-              formik?.values?.section3FileFileClarificationResponse,
-          },
-          dateOfRecognition: {
-            clarificationResponse:
-              formik?.values?.section3DateClarificationResponse,
-          },
-        },
-      },
+      ugcRecognitionDetails: formik?.values?.ugcRecognitionDetails,
 
-      parentMinistryJurisdiction: {
-        jurisdictionType: {
-          clarificationResponse:
-            formik.values.isUniversitystatecentralClarificationResponse,
-        },
-        nameOfTheMinistry: {
-          clarificationResponse:
-            formik.values?.nameofministryClarificationResponse,
-        },
-        jurisdictionDocument: {
-          clarificationResponse:
-            formik.values?.isministryFileClarificationResponse,
-        },
-      },
+      parentMinistryJurisdiction: formik?.values?.parentMinistryJurisdiction,
 
-      academicProgramDetails: {
-        totalProgramsByLevel: formik.values?.programmes.map((item) => ({
-          level: {
-            clarificationResponse: item?.levelClarificationResponse,
-          },
-          numberOfPrograms: {
-            clarificationResponse:
-              item?.numberOfProgrammesClarificationResponse,
-          },
-        })),
-
-        programDisciplinesByLevel: formik.values?.programmes?.map((item) => ({
-          // use [ ] for dynamic key
-          [item.level]: item.disciplines.map((discipline) => ({
-            degreeName: {
-              clarificationResponse: discipline?.degreeClarificationResponse,
-            },
-            departmentName: {
-              clarificationResponse:
-                discipline?.departmentClarificationResponse,
-            },
-            specializationName: {
-              clarificationResponse:
-                discipline?.specializationClarificationResponse,
-            },
-            sraRecognitionStatus: {
-              clarificationResponse:
-                discipline?.sRARecognitionClarificationResponse,
-            },
-          })),
-        }))[0],
-      },
+      academicProgramDetails: formik?.values?.academicProgramDetails,
     };
 
     try {
@@ -490,50 +472,6 @@ export default function AcademicInformation({
             }),
           },
         },
-        // ugcRecognitionDetails: {
-        //   section2f: {
-        //     recognitionStatus: getStatusLabel(formik.values.section2f),
-        //     ...(formik.values.section2fFileId && {
-        //       recognitionDocument: {
-        //         fileId: formik.values.section2fFileId,
-        //         purpose: "section2f-recognitionDocument",
-        //       },
-        //     }),
-        //     ...(formik.values.section2fDate && {
-        //       dateOfRecognition: dayjs(formik.values.section2fDate).format(
-        //         "DD-MM-YYYY"
-        //       ),
-        //     }),
-        //   },
-        //   section12b: {
-        //     recognitionStatus: getStatusLabel(formik.values.section12B),
-        //     ...(formik.values.section12BFileId && {
-        //       recognitionDocument: {
-        //         fileId: formik.values.section12BFileId,
-        //         purpose: "section12b-recognitionDocument",
-        //       },
-        //     }),
-        //     ...(formik.values.section12BDate && {
-        //       dateOfRecognition: dayjs(formik.values.section12BDate).format(
-        //         "DD-MM-YYYY"
-        //       ),
-        //     }),
-        //   },
-        //   section3: {
-        //     recognitionStatus: getStatusLabel(formik.values.section3),
-        //     ...(formik.values.section3FileId && {
-        //       recognitionDocument: {
-        //         fileId: formik.values.section3FileId,
-        //         purpose: "section3-recognitionDocument",
-        //       },
-        //     }),
-        //     ...(formik.values.section3Date && {
-        //       dateOfRecognition: dayjs(formik.values.section3Date).format(
-        //         "DD-MM-YYYY"
-        //       ),
-        //     }),
-        //   },
-        // },
 
         parentMinistryJurisdiction: {
           isUnderJurisdiction: formik.values.isUniversityministry === "yes",
@@ -552,7 +490,7 @@ export default function AcademicInformation({
               ? formik.values.programmes.every(
                   (prog) => prog.level && prog.numberOfProgrammes
                 )
-                ? formik.values.programmes.map((prog) => ({
+                ? formik?.values?.programmes.map((prog) => ({
                     level: prog.level,
                     numberOfPrograms: prog.numberOfProgrammes,
                   }))
@@ -574,6 +512,7 @@ export default function AcademicInformation({
           ),
         },
       };
+      console.log(academicInformationForUniversity);
       const saveDataStep1 = await updateUniversityStep3(
         userRegId,
         academicInformationForUniversity
@@ -1117,276 +1056,326 @@ export default function AcademicInformation({
         answered={answered}
         total={total}
       />
-      <Container sx={{ mt: 3 }}>
-        <Grid container spacing={2}>
-          {/* 3.1 Does the university */}
+      <form onSubmit={formik.handleSubmit}>
+        <Container sx={{ mt: 3 }}>
+          <Grid container spacing={2}>
+            {/* 3.1 Does the university */}
 
-          <Grid size={12}>
-            <FormControl required>
-              <Typography variant="h6">
-                3.1 Does the university offer any programmes recognized by any
-                other Statutory Regulatory Authority (SRA)
-                {requireSpan()}
-              </Typography>
-              <RadioGroup
-                sx={{ mt: 1, color: "grey" }}
-                row
-                name="isSRA"
-                value={values.isSRA}
-                onChange={(e) =>
-                  handleRadioChange(e, "sraRecognition", "isSRA", "")
-                }
-                onBlur={handleBlur}
-              >
-                <FormControlLabel
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                  disabled={true}
-                />
-                <FormControlLabel
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                  disabled={true}
-                />
-              </RadioGroup>
-              {touched.isSRA && errors.isSRA && (
-                <Typography color="error" variant="caption">
-                  {errors.isSRA}
+            <Grid size={12}>
+              <FormControl required>
+                <Typography variant="h6">
+                  3.1 Does the university offer any programmes recognized by any
+                  other Statutory Regulatory Authority (SRA)
+                  {requireSpan()}
                 </Typography>
-              )}
-            </FormControl>
-          </Grid>
-          <Grid size={12}>
-            {values.isSRA === "yes" &&
-              values?.sraRecognitions?.map((sra, index) => {
-                return (
-                  <React.Fragment key={index}>
-                    <Box border={1} p={2} borderRadius={2} mt={2}>
-                      <Grid container spacing={2} rowGap={4}>
-                        <Grid size={{ xs: 12, md: 6 }}>
-                          <Typography variant="h6">
-                            SRA Recognition
-                            <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
-                          </Typography>
-                          <SelectDropdown
-                            disabled={
-                              !isSraCompliance?.[index]?.selectedSra
-                                ?.isClarificationRequired
-                            }
-                            fullWidth
-                            label={"Select"}
-                            name={`sraRecognitions[${index}].sraRecognition`}
-                            value={sra?.["sraRecognition"]}
-                            onChange={(e) => {
-                              const value = e.target.value;
-                              setFieldValue(
-                                `sraRecognitions[${index}].sraRecognition`,
-                                value
-                              );
-                              const updated = [
-                                ...formik.values.sraRecognitions,
-                              ];
-                              const oldValue = updated[index]["sraRecognition"]; // previous srs vale
-                              updated[index]["sraRecognition"] = value;
+                <RadioGroup
+                  sx={{ mt: 1, color: "grey" }}
+                  row
+                  name="isSRA"
+                  value={values.isSRA}
+                  onChange={(e) =>
+                    handleRadioChange(e, "sraRecognition", "isSRA", "")
+                  }
+                  onBlur={handleBlur}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                    disabled={true}
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={true}
+                  />
+                </RadioGroup>
+                {touched.isSRA && errors.isSRA && (
+                  <Typography color="error" variant="caption">
+                    {errors.isSRA}
+                  </Typography>
+                )}
+              </FormControl>
+            </Grid>
+            <Grid size={12}>
+              {values.isSRA === "yes" &&
+                values?.sraRecognitions?.map((sra, index) => {
+                  return (
+                    <React.Fragment key={index}>
+                      <Box border={1} p={2} borderRadius={2} mt={2}>
+                        <Grid container spacing={2} rowGap={4}>
+                          <Grid size={{ xs: 12, md: 6 }}>
+                            <Typography variant="h6">
+                              SRA Recognition
+                              <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
+                            </Typography>
+                            <SelectDropdown
+                              disabled={
+                                !formik?.values?.sraCompliance
+                                  ?.recognizedPrograms?.[index]?.selectedSra
+                                  ?.isClarificationRequired
+                              }
+                              fullWidth
+                              label={"Select"}
+                              name={`sraRecognitions[${index}].sraRecognition`}
+                              value={sra?.["sraRecognition"]}
+                              onChange={(e) => {
+                                const value = e.target.value;
+                                setFieldValue(
+                                  `sraRecognitions[${index}].sraRecognition`,
+                                  value
+                                );
+                                const updated = [
+                                  ...formik.values.sraRecognitions,
+                                ];
+                                const oldValue =
+                                  updated[index]["sraRecognition"]; // previous srs vale
+                                updated[index]["sraRecognition"] = value;
 
-                              setSelectedSrs((prev) => {
-                                const filtered = prev.filter(
-                                  (v) => v !== oldValue
-                                ); // remove old
-                                return [...filtered, value]; // add new
-                              });
-                            }}
-                            error={
-                              touched?.sraRecognitions?.[index]?.[
-                                "sraRecognition"
-                              ] &&
-                              Boolean(
+                                setSelectedSrs((prev) => {
+                                  const filtered = prev.filter(
+                                    (v) => v !== oldValue
+                                  ); // remove old
+                                  return [...filtered, value]; // add new
+                                });
+                              }}
+                              error={
+                                touched?.sraRecognitions?.[index]?.[
+                                  "sraRecognition"
+                                ] &&
+                                Boolean(
+                                  errors?.sraRecognitions?.[index]?.[
+                                    "sraRecognition"
+                                  ]
+                                )
+                              }
+                              helperText={
+                                touched?.sraRecognitions?.[index]?.[
+                                  "sraRecognition"
+                                ] &&
                                 errors?.sraRecognitions?.[index]?.[
                                   "sraRecognition"
                                 ]
-                              )
-                            }
-                            helperText={
-                              touched?.sraRecognitions?.[index]?.[
-                                "sraRecognition"
-                              ] &&
-                              errors?.sraRecognitions?.[index]?.[
-                                "sraRecognition"
-                              ]
-                            }
-                            options={sraFirstOption?.filter(
-                              (opt) =>
-                                !selectedSrs.includes(opt.value) ||
-                                opt.value === sra?.["sraRecognition"]
-                            )}
-                            sx={styeleTextDropdwon}
-                            MenuProps={{
-                              PaperProps: {
-                                sx: {
-                                  borderRadius: "10px",
-                                  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                                  mt: 1,
-                                  px: 14, // add horizontal padding
-                                  py: 5, // add vertical padding
-                                },
-                              },
-                              MenuListProps: {
-                                disablePadding: true, // remove default list padding
-                              },
-                            }}
-                          />
-
-                          {isSraCompliance?.[index]?.selectedSra
-                            ?.isClarificationRequired && (
-                            <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
-                                {
-                                  isSraCompliance?.[index].selectedSra
-                                    ?.clarificationMessage
-                                }
-                              </Typography>
-                              <FormControl component="fieldset" fullWidth>
-                                <TextField
-                                  sx={textAreaStyle}
-                                  label="clarification message"
-                                  multiline
-                                  rows={2} // You can adjust this number based on the desired height
-                                  name={`sraRecognitions[${index}].sraRecognitionClarificationResponse`}
-                                  value={
-                                    sra?.["sraRecognitionClarificationResponse"]
-                                  }
-                                  onChange={(e) => {
-                                    const value = e.target.value;
-                                    setFieldValue(
-                                      `sraRecognitions[${index}].sraRecognitionClarificationResponse`,
-                                      value
-                                    );
-                                    const updated = [
-                                      ...formik.values.sraRecognitions,
-                                    ];
-                                    const oldValue =
-                                      updated[index][
-                                        "sraRecognitionClarificationResponse"
-                                      ]; // previous srs vale
-                                    updated[index][
-                                      "sraRecognitionClarificationResponse"
-                                    ] = value;
-
-                                    setSelectedSrs((prev) => {
-                                      const filtered = prev.filter(
-                                        (v) => v !== oldValue
-                                      ); // remove old
-                                      return [...filtered, value]; // add new
-                                    });
-                                  }}
-                                />
-                              </FormControl>
-                            </>
-                          )}
-                        </Grid>
-                        <Grid size={{ xs: 12, md: 6 }}>
-                          <Box
-                            display={"flex"}
-                            alignItems="center"
-                            justifyContent={"flex-start"}
-                            mt={5}
-                          >
-                            <MuiFileUploadComponent
-                              disabled={
-                                !isSraCompliance?.[index]?.recognitionDocument
-                                  ?.isClarificationRequired
                               }
-                              name={`sraRecognitions[${index}].isSRAFile`}
-                              value={sra?.isSRAFile}
-                              onClear={() => {
-                                handleFileClear(
-                                  `sraRecognitions[${index}].isSRAFile`
-                                );
+                              options={sraFirstOption?.filter(
+                                (opt) =>
+                                  !selectedSrs.includes(opt.value) ||
+                                  opt.value === sra?.["sraRecognition"]
+                              )}
+                              sx={styeleTextDropdwon}
+                              MenuProps={{
+                                PaperProps: {
+                                  sx: {
+                                    borderRadius: "10px",
+                                    boxShadow:
+                                      "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                                    mt: 1,
+                                    px: 14, // add horizontal padding
+                                    py: 5, // add vertical padding
+                                  },
+                                },
+                                MenuListProps: {
+                                  disablePadding: true, // remove default list padding
+                                },
                               }}
-                              acceptedFileTypes={values?.isSRAFileType}
-                              onFileSelect={(file, error) => {
-                                handleFileSelect(
-                                  file,
-                                  error,
-                                  `sraRecognitions[${index}].isSRAFile`
-                                );
-                              }}
-                              onUpload={async (file) => {
-                                const response = await handleUpload(
-                                  file,
-                                  `sraRecognitions[${index}].isSRAFile`
-                                );
-                                if (response?.success) {
-                                  handleUploadSuccess(
-                                    response,
+                            />
+
+                            {formik?.values?.sraCompliance
+                              ?.recognizedPrograms?.[index]?.selectedSra
+                              ?.isClarificationRequired && (
+                              <>
+                                <Typography
+                                  component="div"
+                                  color="error"
+                                  variant="body2"
+                                  sx={{ wordBreak: "break-word" }}
+                                >
+                                  {
+                                    formik?.values?.sraCompliance
+                                      ?.recognizedPrograms?.[index].selectedSra
+                                      ?.clarificationMessage
+                                  }
+                                </Typography>
+                                <FormControl
+                                  component="fieldset"
+                                  fullWidth
+                                  error={
+                                    getIn(
+                                      formik.touched,
+                                      `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                    ) &&
+                                    Boolean(
+                                      getIn(
+                                        formik.errors,
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                      )
+                                    )
+                                  }
+                                >
+                                  <TextField
+                                    sx={textAreaStyle}
+                                    label="clarification message"
+                                    multiline
+                                    rows={2} // You can adjust this number based on the desired height
+                                    name={`sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      setFieldValue(
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
+                                        value
+                                      );
+                                    }}
+                                    error={
+                                      getIn(
+                                        formik.touched,
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                      ) &&
+                                      Boolean(
+                                        getIn(
+                                          formik.errors,
+                                          `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                        )
+                                      )
+                                    }
+                                    helperText={
+                                      getIn(
+                                        formik.touched,
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                      ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                      )
+                                    }
+                                  />
+                                </FormControl>
+                              </>
+                            )}
+                          </Grid>
+                          <Grid size={{ xs: 12, md: 6 }}>
+                            <Box
+                              display={"flex"}
+                              alignItems="center"
+                              justifyContent={"flex-start"}
+                              mt={5}
+                            >
+                              <MuiFileUploadComponent
+                                disabled={
+                                  !formik?.values?.sraCompliance
+                                    .recognizedPrograms[index]
+                                    ?.recognitionDocument
+                                    ?.isClarificationRequired
+                                }
+                                name={`sraRecognitions[${index}].isSRAFile`}
+                                value={sra?.isSRAFile}
+                                onClear={() => {
+                                  handleFileClear(
                                     `sraRecognitions[${index}].isSRAFile`
                                   );
-                                  dispatch(setUploadFileTitle(false));
-                                  await formik.setFieldValue(
-                                    `sraRecognitions[${index}].isSRAFileId`,
-                                    response?.data?.mediaId || ""
+                                }}
+                                acceptedFileTypes={values?.isSRAFileType}
+                                onFileSelect={(file, error) => {
+                                  handleFileSelect(
+                                    file,
+                                    error,
+                                    `sraRecognitions[${index}].isSRAFile`
                                   );
-                                  return response;
-                                }
-                              }}
-                              maxFileSizeMB={values.isSRAFileSize}
-                              fullWidth
-                              fError={
-                                errors?.sraRecognitions?.[index]?.isSRAFileId ||
-                                (sra?.isSRAFile &&
-                                  !sra?.isSRAFileId &&
-                                  `Click the upload icon to upload the PDF.`)
-                              }
-                              onBlur={handleBlur}
-                              title={"Choose a file"}
-                              mediaId={
-                                values?.sraRecognitions?.[index]?.isSRAFileId ||
-                                ""
-                              }
-                              formik={formik}
-                            />
-                          </Box>
-                          {isSraCompliance?.[index]?.recognitionDocument
-                            ?.isClarificationRequired && (
-                            <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
-                                {
-                                  isSraCompliance?.[index].recognitionDocument
-                                    ?.clarificationMessage
-                                }
-                              </Typography>
-                              <FormControl component="fieldset" fullWidth>
-                                <TextField
-                                  sx={textAreaStyle}
-                                  label="clarification message"
-                                  name={`sraRecognitions[${index}].isSRAFileClarificationResponse`}
-                                  multiline
-                                  rows={2} // You can adjust this number based on the desired height
-                                  value={sra?.isSRAFileClarificationResponse}
-                                  onChange={(e) => {
-                                    formik.setFieldValue(
-                                      `sraRecognitions[${index}].isSRAFileClarificationResponse`,
-                                      e.target.value
+                                }}
+                                onUpload={async (file) => {
+                                  const response = await handleUpload(
+                                    file,
+                                    `sraRecognitions[${index}].isSRAFile`
+                                  );
+                                  if (response?.success) {
+                                    handleUploadSuccess(
+                                      response,
+                                      `sraRecognitions[${index}].isSRAFile`
                                     );
-                                  }}
-                                />
-                              </FormControl>
-                            </>
-                          )}
-                        </Grid>
-                        {/* {index === values?.sraRecognitions.length - 1 && (
+                                    dispatch(setUploadFileTitle(false));
+                                    await formik.setFieldValue(
+                                      `sraRecognitions[${index}].isSRAFileId`,
+                                      response?.data?.mediaId || ""
+                                    );
+                                    return response;
+                                  }
+                                }}
+                                maxFileSizeMB={values.isSRAFileSize}
+                                fullWidth
+                                fError={
+                                  errors?.sraRecognitions?.[index]
+                                    ?.isSRAFileId ||
+                                  (sra?.isSRAFile &&
+                                    !sra?.isSRAFileId &&
+                                    `Click the upload icon to upload the PDF.`)
+                                }
+                                onBlur={handleBlur}
+                                title={"Choose a file"}
+                                mediaId={
+                                  values?.sraRecognitions?.[index]
+                                    ?.isSRAFileId || ""
+                                }
+                                formik={formik}
+                              />
+                            </Box>
+                            {formik?.values?.sraCompliance.recognizedPrograms[
+                              index
+                            ]?.recognitionDocument?.isClarificationRequired && (
+                              <>
+                                <Typography
+                                  component="div"
+                                  color="error"
+                                  variant="body2"
+                                  sx={{ wordBreak: "break-word" }}
+                                >
+                                  {
+                                    formik?.values?.sraCompliance
+                                      .recognizedPrograms[index]
+                                      ?.recognitionDocument
+                                      ?.clarificationMessage
+                                  }
+                                </Typography>
+                                <FormControl component="fieldset" fullWidth>
+                                  <TextField
+                                    sx={textAreaStyle}
+                                    label="clarification message"
+                                    name={`sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`}
+                                    multiline
+                                    rows={2} // You can adjust this number based on the desired height
+                                    onChange={(e) => {
+                                      formik.setFieldValue(
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
+                                        e.target.value
+                                      );
+                                    }}
+                                    error={
+                                      getIn(
+                                        formik.touched,
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                      ) &&
+                                      Boolean(
+                                        getIn(
+                                          formik.errors,
+                                          `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                        )
+                                      )
+                                    }
+                                    helperText={
+                                      getIn(
+                                        formik.touched,
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                      ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                      )
+                                    }
+                                  />
+                                </FormControl>
+                              </>
+                            )}
+                          </Grid>
+                          {/* {index === values?.sraRecognitions.length - 1 && (
                           <Grid
                             size={12}
                             display="flex"
@@ -1438,258 +1427,263 @@ export default function AcademicInformation({
                             )}
                           </Grid>
                         )} */}
-                      </Grid>
-                    </Box>
-                  </React.Fragment>
-                );
-              })}
-          </Grid>
-          {/* 3.2 Does the university have a duly recognized */}
-
-          <Grid size={12}>
-            <FormControl required>
-              <Typography variant="h6">
-                3.2 Does the university have a duly recognized Regional
-                Centre/Offshore/off campus/multiple campus/PG Center
-                {requireSpan()}
-              </Typography>
-              <RadioGroup
-                row
-                name="hasRegionalCentre"
-                value={values.hasRegionalCentre}
-                onChange={(e) =>
-                  handleRadioChange(e, "nameofcampus", "hasRegionalCentre", "")
-                }
-                onBlur={handleBlur}
-                sx={{ mt: 2, color: "grey" }}
-              >
-                <FormControlLabel
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                  disabled={true}
-                />
-                <FormControlLabel
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                  disabled={true}
-                />
-              </RadioGroup>
-              {touched.hasRegionalCentre && errors.hasRegionalCentre && (
-                <Typography color="error" variant="caption">
-                  {errors.hasRegionalCentre}
-                </Typography>
-              )}
-            </FormControl>
-          </Grid>
-
-          {values.hasRegionalCentre === "yes" &&
-            values.campuses.map((campus, index) => (
-              <React.Fragment key={index}>
-                <Box border={1} p={2} borderRadius={2}>
-                  <Grid container spacing={2} rowGap={4}>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                      <Typography variant="h6">
-                        Name of the Campus/Centre
-                      </Typography>
-                      <TextField
-                        disabled={true}
-                        autoComplete="off"
-                        fullWidth
-                        label="Name of the University"
-                        name={`campuses[${index}].nameofcampus`}
-                        value={campus.nameofcampus}
-                        onChange={handleChange}
-                        error={
-                          touched?.campuses?.[index]?.nameofcampus &&
-                          Boolean(errors?.campuses?.[index]?.nameofcampus)
-                        }
-                        helperText={
-                          touched?.campuses?.[index]?.nameofcampus &&
-                          errors?.campuses?.[index]?.nameofcampus
-                        }
-                        size="medium"
-                        sx={textField}
-                      />
-                    </Grid>
-
-                    <Grid size={{ xs: 12, md: 6 }}>
-                      <Typography variant="h6">
-                        Upload UGC/MoE approval letter/provision in the
-                        university act
-                      </Typography>
-                      <Box
-                        display="flex"
-                        alignItems="center"
-                        justifyContent="flex-start"
-                        mt={1}
-                      >
-                        <MuiFileUploadComponent
-                          disabled={true}
-                          name={`campuses[${index}].uploadUGC`}
-                          // value={values?.[`campuses[${index}].uploadUGC`]}
-                          value={campus.uploadUGC || null}
-                          onClear={() => {
-                            handleFileClear(`campuses[${index}].uploadUGC`);
-                          }}
-                          acceptedFileTypes=".pdf"
-                          onFileSelect={(file, error) => {
-                            handleFileSelect(
-                              file,
-                              error,
-                              `campuses[${index}].uploadUGC`
-                            );
-                            if (file != null) {
-                              dispatch(setUploadFileTitle(true));
-                            }
-                          }}
-                          onUpload={async (file) => {
-                            const response = await handleUpload(
-                              file,
-                              `campuses[${index}].uploadUGC`
-                            );
-                            if (response?.success) {
-                              handleUploadSuccess(
-                                response,
-                                `campuses[${index}].uploadUGC`
-                              );
-                              dispatch(setUploadFileTitle(false));
-                              await formik.setFieldValue(
-                                `campuses[${index}].uploadUGCFileId`,
-                                response?.data?.mediaId || ""
-                              );
-                              dispatch(setUploadFileTitle(false));
-                              return response;
-                            }
-                          }}
-                          maxFileSizeMB={values.uploadUGCFileSize}
-                          fullWidth
-                          fError={
-                            errors?.campuses?.[index]?.uploadUGCFileId ||
-                            (campus?.uploadUGC &&
-                              !campus?.uploadUGCFileId &&
-                              `Click the upload icon to upload the PDF.`)
-                          }
-                          onBlur={handleBlur}
-                          title={"Choose a file"}
-                          mediaId={
-                            values?.campuses?.[index]?.uploadUGCFileId || ""
-                          }
-                          formik={formik}
-                        />
+                        </Grid>
                       </Box>
-                    </Grid>
+                    </React.Fragment>
+                  );
+                })}
+            </Grid>
+            {/* 3.2 Does the university have a duly recognized */}
 
-                    <Grid size={{ xs: 12, md: 6 }}>
-                      <FormControl component="fieldset">
-                        <RadioGroup
-                          disabled={true}
-                          sx={{ color: "grey" }}
-                          row
-                          name={`campuses[${index}].country`}
-                          value={campus.country}
-                          onChange={handleChange}
-                        >
-                          <Typography
-                            variant="h6"
-                            mt={0.5}
-                            fontWeight={500}
-                            color="black"
-                            px={1}
-                          >
-                            Country
-                          </Typography>
-                          <FormControlLabel
-                            value="yes"
-                            control={<Radio sx={{ color: "grey" }} />}
-                            label="India"
-                            disabled={true}
-                          />
-                          <FormControlLabel
-                            value="no"
-                            control={<Radio sx={{ color: "grey" }} />}
-                            label="Other"
-                            disabled={true}
-                          />
-                        </RadioGroup>
-                      </FormControl>
-                      {campus.country === "yes" ? (
-                        <SelectDropdown
-                          disabled={true}
-                          fullWidth
-                          label="Select"
-                          name={`campuses[${index}].state`}
-                          value={campus.state}
-                          onChange={handleChange}
-                          error={
-                            touched?.campuses?.[index]?.state &&
-                            Boolean(errors?.campuses?.[index]?.state)
-                          }
-                          helperText={
-                            touched?.campuses?.[index]?.state &&
-                            errors?.campuses?.[index]?.state
-                          }
-                          options={sateOp}
-                          sx={styeleTextDropdwon}
-                          MenuProps={{
-                            PaperProps: {
-                              sx: {
-                                borderRadius: "10px",
-                                boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                                px: 14,
-                                py: 5,
-                              },
-                            },
-                            MenuListProps: {
-                              disablePadding: true,
-                            },
-                          }}
-                        />
-                      ) : (
+            <Grid size={12}>
+              <FormControl required>
+                <Typography variant="h6">
+                  3.2 Does the university have a duly recognized Regional
+                  Centre/Offshore/off campus/multiple campus/PG Center
+                  {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="hasRegionalCentre"
+                  value={values.hasRegionalCentre}
+                  onChange={(e) =>
+                    handleRadioChange(
+                      e,
+                      "nameofcampus",
+                      "hasRegionalCentre",
+                      ""
+                    )
+                  }
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                    disabled={true}
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={true}
+                  />
+                </RadioGroup>
+                {touched.hasRegionalCentre && errors.hasRegionalCentre && (
+                  <Typography color="error" variant="caption">
+                    {errors.hasRegionalCentre}
+                  </Typography>
+                )}
+              </FormControl>
+            </Grid>
+
+            {values.hasRegionalCentre === "yes" &&
+              values.campuses.map((campus, index) => (
+                <React.Fragment key={index}>
+                  <Box border={1} p={2} borderRadius={2}>
+                    <Grid container spacing={2} rowGap={4}>
+                      <Grid size={{ xs: 12, md: 6 }}>
+                        <Typography variant="h6">
+                          Name of the Campus/Centre
+                        </Typography>
                         <TextField
                           disabled={true}
+                          autoComplete="off"
                           fullWidth
-                          label="Enter Country Name"
-                          name={`campuses[${index}].state`}
-                          value={campus.state}
+                          label="Name of the University"
+                          name={`campuses[${index}].nameofcampus`}
+                          value={campus.nameofcampus}
                           onChange={handleChange}
                           error={
-                            touched?.campuses?.[index]?.state &&
-                            Boolean(errors?.campuses?.[index]?.state)
+                            touched?.campuses?.[index]?.nameofcampus &&
+                            Boolean(errors?.campuses?.[index]?.nameofcampus)
                           }
                           helperText={
-                            touched?.campuses?.[index]?.state &&
-                            errors?.campuses?.[index]?.state
+                            touched?.campuses?.[index]?.nameofcampus &&
+                            errors?.campuses?.[index]?.nameofcampus
                           }
+                          size="medium"
                           sx={textField}
                         />
-                      )}
-                    </Grid>
+                      </Grid>
 
-                    <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
-                      <Typography variant="h6">Address</Typography>
-                      <TextField
-                        disabled={true}
-                        autoComplete="off"
-                        fullWidth
-                        label="Address"
-                        name={`campuses[${index}].address`}
-                        value={campus.address}
-                        onChange={handleChange}
-                        error={
-                          touched?.campuses?.[index]?.address &&
-                          Boolean(errors?.campuses?.[index]?.address)
-                        }
-                        helperText={
-                          touched?.campuses?.[index]?.address &&
-                          errors?.campuses?.[index]?.address
-                        }
-                        size="medium"
-                        sx={textField}
-                      />
-                    </Grid>
-                    {/* {index === values?.campuses.length - 1 && (
+                      <Grid size={{ xs: 12, md: 6 }}>
+                        <Typography variant="h6">
+                          Upload UGC/MoE approval letter/provision in the
+                          university act
+                        </Typography>
+                        <Box
+                          display="flex"
+                          alignItems="center"
+                          justifyContent="flex-start"
+                          mt={1}
+                        >
+                          <MuiFileUploadComponent
+                            disabled={true}
+                            name={`campuses[${index}].uploadUGC`}
+                            // value={values?.[`campuses[${index}].uploadUGC`]}
+                            value={campus.uploadUGC || null}
+                            onClear={() => {
+                              handleFileClear(`campuses[${index}].uploadUGC`);
+                            }}
+                            acceptedFileTypes=".pdf"
+                            onFileSelect={(file, error) => {
+                              handleFileSelect(
+                                file,
+                                error,
+                                `campuses[${index}].uploadUGC`
+                              );
+                              if (file != null) {
+                                dispatch(setUploadFileTitle(true));
+                              }
+                            }}
+                            onUpload={async (file) => {
+                              const response = await handleUpload(
+                                file,
+                                `campuses[${index}].uploadUGC`
+                              );
+                              if (response?.success) {
+                                handleUploadSuccess(
+                                  response,
+                                  `campuses[${index}].uploadUGC`
+                                );
+                                dispatch(setUploadFileTitle(false));
+                                await formik.setFieldValue(
+                                  `campuses[${index}].uploadUGCFileId`,
+                                  response?.data?.mediaId || ""
+                                );
+                                dispatch(setUploadFileTitle(false));
+                                return response;
+                              }
+                            }}
+                            maxFileSizeMB={values.uploadUGCFileSize}
+                            fullWidth
+                            fError={
+                              errors?.campuses?.[index]?.uploadUGCFileId ||
+                              (campus?.uploadUGC &&
+                                !campus?.uploadUGCFileId &&
+                                `Click the upload icon to upload the PDF.`)
+                            }
+                            onBlur={handleBlur}
+                            title={"Choose a file"}
+                            mediaId={
+                              values?.campuses?.[index]?.uploadUGCFileId || ""
+                            }
+                            formik={formik}
+                          />
+                        </Box>
+                      </Grid>
+
+                      <Grid size={{ xs: 12, md: 6 }}>
+                        <FormControl component="fieldset">
+                          <RadioGroup
+                            disabled={true}
+                            sx={{ color: "grey" }}
+                            row
+                            name={`campuses[${index}].country`}
+                            value={campus.country}
+                            onChange={handleChange}
+                          >
+                            <Typography
+                              variant="h6"
+                              mt={0.5}
+                              fontWeight={500}
+                              color="black"
+                              px={1}
+                            >
+                              Country
+                            </Typography>
+                            <FormControlLabel
+                              value="yes"
+                              control={<Radio sx={{ color: "grey" }} />}
+                              label="India"
+                              disabled={true}
+                            />
+                            <FormControlLabel
+                              value="no"
+                              control={<Radio sx={{ color: "grey" }} />}
+                              label="Other"
+                              disabled={true}
+                            />
+                          </RadioGroup>
+                        </FormControl>
+                        {campus.country === "yes" ? (
+                          <SelectDropdown
+                            disabled={true}
+                            fullWidth
+                            label="Select"
+                            name={`campuses[${index}].state`}
+                            value={campus.state}
+                            onChange={handleChange}
+                            error={
+                              touched?.campuses?.[index]?.state &&
+                              Boolean(errors?.campuses?.[index]?.state)
+                            }
+                            helperText={
+                              touched?.campuses?.[index]?.state &&
+                              errors?.campuses?.[index]?.state
+                            }
+                            options={sateOp}
+                            sx={styeleTextDropdwon}
+                            MenuProps={{
+                              PaperProps: {
+                                sx: {
+                                  borderRadius: "10px",
+                                  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                                  px: 14,
+                                  py: 5,
+                                },
+                              },
+                              MenuListProps: {
+                                disablePadding: true,
+                              },
+                            }}
+                          />
+                        ) : (
+                          <TextField
+                            disabled={true}
+                            fullWidth
+                            label="Enter Country Name"
+                            name={`campuses[${index}].state`}
+                            value={campus.state}
+                            onChange={handleChange}
+                            error={
+                              touched?.campuses?.[index]?.state &&
+                              Boolean(errors?.campuses?.[index]?.state)
+                            }
+                            helperText={
+                              touched?.campuses?.[index]?.state &&
+                              errors?.campuses?.[index]?.state
+                            }
+                            sx={textField}
+                          />
+                        )}
+                      </Grid>
+
+                      <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
+                        <Typography variant="h6">Address</Typography>
+                        <TextField
+                          disabled={true}
+                          autoComplete="off"
+                          fullWidth
+                          label="Address"
+                          name={`campuses[${index}].address`}
+                          value={campus.address}
+                          onChange={handleChange}
+                          error={
+                            touched?.campuses?.[index]?.address &&
+                            Boolean(errors?.campuses?.[index]?.address)
+                          }
+                          helperText={
+                            touched?.campuses?.[index]?.address &&
+                            errors?.campuses?.[index]?.address
+                          }
+                          size="medium"
+                          sx={textField}
+                        />
+                      </Grid>
+                      {/* {index === values?.campuses.length - 1 && (
                       <Grid
                         size={12}
                         display="flex"
@@ -1720,64 +1714,434 @@ export default function AcademicInformation({
                         )}
                       </Grid>
                     )} */}
-                  </Grid>
-                </Box>
-              </React.Fragment>
-            ))}
+                    </Grid>
+                  </Box>
+                </React.Fragment>
+              ))}
 
-          {/*3.3 Recognition Details  */}
-          <Grid size={12}>
-            <Typography variant="h6">
-              3.3 Recognition Details
-              {requireSpan()}
-            </Typography>
-          </Grid>
-          {ugcSections?.map((section) => {
-            const dateKey = `${section.name}Date`;
-            return (
-              <Grid size={{ xs: 12, md: 4 }} key={section.name}>
-                <FormControl component="fieldset">
-                  <Typography variant="h6" mb={1}>
-                    {section.label}
-                  </Typography>
+            {/*3.3 Recognition Details  */}
+            <Grid size={12}>
+              <Typography variant="h6">
+                3.3 Recognition Details
+                {requireSpan()}
+              </Typography>
+            </Grid>
+            {ugcSections?.map((section) => {
+              const dateKey = `${section.name}Date`;
+              const basePath = `ugcRecognitionDetails.${section.label}`;
+              const statusPath = `${basePath}.recognitionStatus`;
+              const docPath = `${basePath}.recognitionDocument`;
+              const datePath = `${basePath}.dateOfRecognition`;
 
-                  <RadioGroup
-                    row
-                    name={section.name}
-                    value={values?.[section?.name] || ""}
-                    onChange={(e) =>
-                      handleRadioChange(
-                        e,
-                        `${section.name}File`,
-                        section.name,
-                        `${section.name}Date`
-                      )
-                    }
-                    sx={{ color: "grey" }}
-                  >
-                    {["Yes", "No", "Not Applicable"].map((option) => {
-                      return (
+              return (
+                <Grid size={{ xs: 12, md: 4 }} key={section.name}>
+                  <FormControl component="fieldset">
+                    <Typography variant="h6" mb={1}>
+                      {section.label}
+                    </Typography>
+
+                    <RadioGroup
+                      row
+                      name={section.name}
+                      value={values?.[section?.name] || ""}
+                      onChange={(e) =>
+                        handleRadioChange(
+                          e,
+                          `${section.name}File`,
+                          section.name,
+                          `${section.name}Date`
+                        )
+                      }
+                      sx={{ color: "grey" }}
+                    >
+                      {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
-                          disabled={
-                            !isSection?.[section?.label]?.recognitionStatus
-                              ?.isClarificationRequired
-                          }
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
-                          label={
-                            option === "notapplicable"
-                              ? "Not Applicable"
-                              : option?.charAt(0)?.toUpperCase() +
-                                option?.slice(1)
+                          disabled={
+                            !formik?.values?.ugcRecognitionDetails?.[
+                              section.label
+                            ]?.recognitionStatus?.isClarificationRequired
                           }
+                          label={option}
                         />
-                      );
-                    })}
-                  </RadioGroup>
+                      ))}
+                    </RadioGroup>
 
-                  {isSection?.[section?.label]?.recognitionStatus
-                    ?.clarificationMessage && (
+                    {/* Clarification message for status */}
+                    {formik?.values?.ugcRecognitionDetails?.[section.label]
+                      ?.recognitionStatus?.clarificationMessage && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.ugcRecognitionDetails?.[
+                              section.label
+                            ]?.recognitionStatus?.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="clarification message"
+                            multiline
+                            rows={2}
+                            name={`ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`}
+                            value={
+                              formik?.values?.ugcRecognitionDetails?.[
+                                section.label
+                              ]?.recognitionStatus?.clarificationResponse
+                            }
+                            onChange={(e) =>
+                              formik.setFieldValue(
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
+                                e.target.value
+                              )
+                            }
+                            error={
+                              getIn(
+                                formik.touched,
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                              ) &&
+                              Boolean(
+                                getIn(
+                                  formik.errors,
+                                  `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                                )
+                              )
+                            }
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+
+                    {touched?.[section.name] && errors?.[section.name] && (
+                      <Typography color="error" variant="caption">
+                        {errors?.[section.name]}
+                      </Typography>
+                    )}
+                  </FormControl>
+
+                  {/* Show file + date only if “Yes” */}
+                  {section.showFileAndDate &&
+                    values[section.name] === "Yes" && (
+                      <>
+                        {/* File Upload */}
+                        <Box display="flex" mt={1}>
+                          <MuiFileUploadComponent
+                            disabled={
+                              !formik?.values?.ugcRecognitionDetails?.[
+                                section.label
+                              ]?.recognitionDocument?.isClarificationRequired
+                            }
+                            name={`${section.name}File`}
+                            value={values[`${section.name}File`]}
+                            onClear={() =>
+                              handleFileClear(`${section.name}File`)
+                            }
+                            acceptedFileTypes=".pdf"
+                            onFileSelect={(file, error) =>
+                              handleFileSelect(
+                                file,
+                                error,
+                                `${section.name}File`
+                              )
+                            }
+                            onUpload={async (file) => {
+                              const response = await handleUpload(
+                                file,
+                                `${section.name}File`
+                              );
+                              if (response.success) {
+                                handleUploadSuccess(response, section.name);
+                                await formik.setFieldValue(
+                                  `${section.name}FileId`,
+                                  response.data.mediaId || ""
+                                );
+                                return response;
+                              }
+                            }}
+                            maxFileSizeMB={values.uploadUGCFileSize}
+                            fullWidth
+                            fError={
+                              errors?.[`${section.name}FileId`] ||
+                              errors?.[`${section.name}File`] ||
+                              (values[`${section.name}File`] &&
+                                !values[`${section.name}FileId`] &&
+                                `Click the upload icon to upload the PDF.`)
+                            }
+                            onBlur={handleBlur}
+                            title={section.label}
+                            mediaId={values[`${section.name}FileId`] || ""}
+                            formik={formik}
+                          />
+                        </Box>
+
+                        {/* Clarification on document */}
+                        {formik?.values?.ugcRecognitionDetails?.[section.label]
+                          ?.recognitionDocument?.isClarificationRequired && (
+                          <>
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
+                              {
+                                formik?.values?.ugcRecognitionDetails?.[
+                                  section.label
+                                ]?.recognitionDocument?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                multiline
+                                rows={2}
+                                name={`ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`}
+                                value={
+                                  values[
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                  ]
+                                }
+                                onChange={(e) =>
+                                  formik.setFieldValue(
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
+                                    e.target.value
+                                  )
+                                }
+                                error={Boolean(
+                                  getIn(
+                                    formik.touched,
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                  ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                    )
+                                )}
+                                helperText={
+                                  getIn(
+                                    formik.touched,
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                  ) &&
+                                  getIn(
+                                    formik.errors,
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                  )
+                                }
+                              />
+                            </FormControl>
+                          </>
+                        )}
+
+                        {/* Date Picker */}
+                        <Box>
+                          <DatePicker
+                            disabled={
+                              !formik?.values?.ugcRecognitionDetails?.[
+                                section.label
+                              ]?.recognitionDocument?.isClarificationRequired
+                            }
+                            fullWidth
+                            views={["year", "month", "day"]}
+                            label="Select date (DD-MM-YYYY)"
+                            name={dateKey}
+                            value={
+                              values[dateKey] ? dayjs(values[dateKey]) : null
+                            }
+                            onChange={(value) =>
+                              formik.setFieldValue(dateKey, value)
+                            }
+                            onBlur={() => formik.setFieldTouched(dateKey, true)}
+                            minDate={dayjs(minYear)}
+                            maxDate={dayjs(maxDate)}
+                            slotProps={{
+                              textField: {
+                                required: true,
+                                helperText:
+                                  formik.touched?.[dateKey] &&
+                                  formik.errors?.[dateKey]
+                                    ? formik.errors?.[dateKey]
+                                    : " ",
+                                error: Boolean(
+                                  formik.touched?.[dateKey] &&
+                                    formik.errors?.[dateKey]
+                                ),
+                                size: "small",
+                                style: textField,
+                              },
+                            }}
+                          />
+
+                          {/* Clarification on date */}
+                          {formik?.values?.ugcRecognitionDetails?.[
+                            section.label
+                          ]?.dateOfRecognition?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.ugcRecognitionDetails?.[
+                                    section.label
+                                  ]?.dateOfRecognition?.clarificationMessage
+                                }
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="clarification message"
+                                  multiline
+                                  rows={2}
+                                  name={`ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`}
+                                  value={
+                                    values[
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                    ]
+                                  }
+                                  onChange={(e) =>
+                                    formik.setFieldValue(
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
+                                      e.target.value
+                                    )
+                                  }
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                    ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                    )
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Box>
+                      </>
+                    )}
+                </Grid>
+              );
+            })}
+            {/*3.4 Is the university direct under the purview of the parent Ministry/Authority?*/}
+            <Grid size={12}>
+              <Typography variant="h6">
+                3.4 Is the university direct under the purview of the parent
+                Ministry/Authority?
+                {requireSpan()}
+              </Typography>
+              <FormControl component="fieldset">
+                <RadioGroup
+                  sx={{ color: "grey" }}
+                  row
+                  name="isUniversityministry"
+                  value={values.isUniversityministry}
+                  onChange={(e) => {
+                    handleChange(e);
+                    if (
+                      e.target.name === "isUniversityministry" &&
+                      e.target.value === "no"
+                    ) {
+                      setFieldValue("isUniversitystatecentral", "");
+                      setFieldValue("nameofministry", "");
+                      setFieldValue("isministryFile", null);
+                      setFieldValue("isministryFileId", "");
+                    }
+                  }}
+                >
+                  <FormControlLabel
+                    disabled="true"
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                  />
+                  <FormControlLabel
+                    disabled="true"
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                  />
+                </RadioGroup>
+                {touched.isUniversityministry &&
+                  errors.isUniversityministry && (
+                    <Typography color="error" variant="caption">
+                      {errors.isUniversityministry}
+                    </Typography>
+                  )}
+              </FormControl>
+            </Grid>
+
+            {values.isUniversityministry === "yes" && (
+              <Grid size={12}>
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    sx={{ color: "grey" }}
+                    row
+                    name="isUniversitystatecentral"
+                    value={values.isUniversitystatecentral}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  >
+                    <FormControlLabel
+                      value="State"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="State"
+                      disabled={
+                        !formik?.values?.parentMinistryJurisdiction
+                          ?.jurisdictionType?.isClarificationRequired
+                      }
+                    />
+                    <FormControlLabel
+                      value="Central"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label="Central"
+                      disabled={
+                        !formik?.values?.parentMinistryJurisdiction
+                          ?.jurisdictionType?.isClarificationRequired
+                      }
+                    />
+                  </RadioGroup>
+                  {touched.isUniversitystatecentral &&
+                    errors.isUniversitystatecentral && (
+                      <Typography color="error" variant="caption">
+                        {errors.isUniversitystatecentral}
+                      </Typography>
+                    )}
+
+                  {formik?.values?.parentMinistryJurisdiction?.jurisdictionType
+                    ?.isClarificationRequired && (
                     <>
                       <Typography
                         component="div"
@@ -1786,700 +2150,466 @@ export default function AcademicInformation({
                         sx={{ wordBreak: "break-word" }}
                       >
                         {
-                          isSection?.[section?.label]?.recognitionStatus
-                            ?.clarificationMessage
+                          formik?.values?.parentMinistryJurisdiction
+                            ?.jurisdictionType?.clarificationMessage
                         }
                       </Typography>
                       <FormControl component="fieldset" fullWidth>
                         <TextField
                           sx={textAreaStyle}
-                          label="clarification message"
+                          label="Clarification message"
                           multiline
-                          rows={2} // You can adjust this number based on the desired height
-                          name={`${section.name}ClarificationResponse`}
+                          rows={2}
+                          name="parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
                           value={
-                            values?.[`${section.name}ClarificationResponse`]
+                            getIn(
+                              formik.values,
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                            ) || ""
                           }
-                          onChange={(e) => {
-                            formik.setFieldValue(
-                              `${section.name}ClarificationResponse`,
-                              e.target.value
-                            );
-                          }}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={Boolean(
+                            getIn(
+                              formik.touched,
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                            ) &&
+                              getIn(
+                                formik.errors,
+                                "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                              )
+                          )}
+                          helperText={
+                            getIn(
+                              formik.touched,
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                            ) &&
+                            getIn(
+                              formik.errors,
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                            )
+                          }
                         />
                       </FormControl>
                     </>
                   )}
-
-                  {touched?.[section.name] && errors?.[section.name] && (
-                    <Typography color="error" variant="caption">
-                      {errors?.[section.name]}
-                    </Typography>
-                  )}
                 </FormControl>
-                {section?.showFileAndDate &&
-                  values?.[section.name] === "Yes" && (
+              </Grid>
+            )}
+
+            {["State", "Central"].includes(values.isUniversitystatecentral) && (
+              <>
+                <Grid size={{ xs: 12, md: 6 }}>
+                  <SelectDropdown
+                    disabled={
+                      !formik?.values?.parentMinistryJurisdiction
+                        .nameOfTheMinistry?.isClarificationRequired
+                    }
+                    fullWidth
+                    label="Select"
+                    name="nameofministry"
+                    value={values.nameofministry}
+                    onChange={handleChange}
+                    error={
+                      touched.nameofministry && Boolean(errors.nameofministry)
+                    }
+                    helperText={touched.nameofministry && errors.nameofministry}
+                    sx={styeleTextDropdwon}
+                    options={parentMinistryOption}
+                    MenuProps={{
+                      PaperProps: {
+                        sx: {
+                          borderRadius: "10px",
+                          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                          mt: 1,
+                          px: 14,
+                          py: 5,
+                        },
+                      },
+                      MenuListProps: {
+                        disablePadding: true,
+                      },
+                    }}
+                    placeholder="Name of the Ministry"
+                  />
+
+                  {formik?.values?.parentMinistryJurisdiction?.nameOfTheMinistry
+                    .isClarificationRequired && (
                     <>
-                      {/* File Upload */}
-                      <Box display="flex" mt={1}>
-                        <MuiFileUploadComponent
-                          disabled={
-                            !isSection?.[section?.label]?.recognitionDocument
-                              ?.isClarificationRequired
-                          }
-                          name={`${section.name}File`}
-                          value={values?.[`${section.name}File`]}
-                          onClear={() => {
-                            handleFileClear(`${section.name}File`);
-                          }}
-                          acceptedFileTypes=".pdf"
-                          onFileSelect={(file, error) => {
-                            handleFileSelect(
-                              file,
-                              error,
-                              `${section.name}File`
-                            );
-                          }}
-                          onUpload={async (file) => {
-                            const response = await handleUpload(
-                              file,
-                              `${section.name}File`
-                            );
-                            if (response?.success) {
-                              handleUploadSuccess(response, `${section.name}`);
-                              await formik.setFieldValue(
-                                `${section.name}FileId`,
-                                response?.data?.mediaId || ""
-                              );
-                              return response;
-                            }
-                          }}
-                          maxFileSizeMB={values.uploadUGCFileSize}
-                          fullWidth
-                          fError={
-                            errors?.[`${section.name}FileId`] ||
-                            errors?.[`${section.name}File`] ||
-                            (values?.[`${section.name}File`] &&
-                              !values?.[`${section.name}FileId`] &&
-                              `Click the upload icon to upload the PDF.`)
-                          }
-                          onBlur={handleBlur}
-                          title={section.label}
-                          mediaId={values?.[`${section.name}FileId`] || ""}
-                          formik={formik}
-                        />
-                      </Box>
-
-                      {isSection?.[section?.label]?.recognitionDocument
-                        ?.isClarificationRequired && (
-                        <>
-                          <Typography
-                            component="div"
-                            color="error"
-                            variant="body2"
-                            sx={{ wordBreak: "break-word" }}
-                          >
-                            {
-                              isSection?.[section?.label]?.recognitionDocument
-                                ?.clarificationMessage
-                            }
-                          </Typography>
-                          <FormControl component="fieldset" fullWidth>
-                            <TextField
-                              sx={textAreaStyle}
-                              label="clarification message"
-                              multiline
-                              rows={2} // You can adjust this number based on the desired height
-                              name={`${section.name}FileClarificationResponse`}
-                              value={
-                                values?.[
-                                  `${section.name}FileClarificationResponse`
-                                ]
-                              }
-                              onChange={(e) => {
-                                formik.setFieldValue(
-                                  `${section.name}FileClarificationResponse`,
-                                  e.target.value
-                                );
-                              }}
-                            />
-                          </FormControl>
-                        </>
-                      )}
-
-                      {/* Date Picker */}
-                      <Box>
-                        {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <Box mt={2}>
-                        <MonthYearPicker
-                          name={dateKey}
-                          label="Select date (MM-YYYY)"
-                          value={values?.[dateKey] || null}
-                          onChange={(field, newValue) => setFieldValue(field, newValue)}
-                          onBlur={handleBlur}
-                          error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                          helperText={touched?.[dateKey] && errors?.[dateKey]}
-                          minDate={values?.doeotuDate}
-                          maxDate={maxDate}
-                        />
-                      </Box>
-                    </LocalizationProvider> */}
-
-                        <DatePicker
-                          disabled={
-                            !isSection?.[section?.label]?.recognitionDocument
-                              ?.isClarificationRequired
-                          }
-                          fullWidth
-                          views={["year", "month", "day"]}
-                          label="Select date (DD-MM-YYYY)"
-                          name={dateKey}
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
+                        {
+                          formik?.values?.parentMinistryJurisdiction
+                            ?.nameOfTheMinistry?.clarificationMessage
+                        }
+                      </Typography>
+                      <FormControl component="fieldset" fullWidth>
+                        <TextField
+                          sx={textAreaStyle}
+                          label="Clarification message"
+                          multiline
+                          rows={2}
+                          name="parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
                           value={
-                            values?.[dateKey] ? dayjs(values?.[dateKey]) : null
+                            getIn(
+                              formik.values,
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                            ) || ""
                           }
-                          onChange={(value) => {
-                            formik.setFieldValue(dateKey, value);
-                          }}
-                          onBlur={() => formik.setFieldTouched(dateKey, true)}
-                          minDate={dayjs(minYear)}
-                          maxDate={dayjs(maxDate)}
-                          slotProps={{
-                            textField: {
-                              required: true,
-                              helperText:
-                                formik.touched?.[dateKey] &&
-                                formik.errors?.[dateKey]
-                                  ? formik.errors?.[dateKey]
-                                  : " ",
-                              error: Boolean(
-                                formik.touched?.[dateKey] &&
-                                  formik.errors?.[dateKey]
-                              ),
-                              size: "small",
-                              style: textField,
-                            },
-                          }}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={Boolean(
+                            getIn(
+                              formik.touched,
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                            ) &&
+                              getIn(
+                                formik.errors,
+                                "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                              )
+                          )}
+                          helperText={
+                            getIn(
+                              formik.touched,
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                            ) &&
+                            getIn(
+                              formik.errors,
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                            )
+                          }
                         />
-
-                        {isSection?.[section?.label]?.dateOfRecognition
-                          ?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                isSection?.[section?.label]?.dateOfRecognition
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="clarification message"
-                                multiline
-                                rows={2} // You can adjust this number based on the desired height
-                                name={`${section.name}DateClarificationResponse`}
-                                value={
-                                  values?.[
-                                    `${section.name}DateClarificationResponse`
-                                  ]
-                                }
-                                onChange={(e) => {
-                                  formik.setFieldValue(
-                                    `${section.name}DateClarificationResponse`,
-                                    e.target.value
-                                  );
-                                }}
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                        {/* <TextField
-                      autoComplete="off"
-                      required
-                      label="Select date (DD-MM-YYYY)"
-                      name={dateKey}
-                      type="date"
-                      value={values?.[dateKey] || null}
-                      onChange={handleChange}
-                      slotProps={{
-                        inputLabel: {
-                          shrink: true,
-                        },
-                        htmlInput: {
-                          max: maxYear,
-                          min: values?.[dateKey],
-                          placeholder: 'DD-MM-YYYY',
-                        },
-                      }}
-                      placeholder="DD-MM-YYYY"
-                      helperText={touched?.[dateKey] && errors?.[dateKey]}
-                      error={touched?.[dateKey] && Boolean(errors?.[dateKey])}
-                      sx={textField}
-                      fullWidth
-                    /> */}
-                      </Box>
+                      </FormControl>
                     </>
                   )}
-              </Grid>
-            );
-          })}
-          {/*3.4 Is the university direct under the purview of the parent Ministry/Authority?*/}
-          <Grid size={12}>
-            <Typography variant="h6">
-              3.4 Is the university direct under the purview of the parent
-              Ministry/Authority?
-              {requireSpan()}
-            </Typography>
-            <FormControl component="fieldset">
-              <RadioGroup
-                sx={{ color: "grey" }}
-                row
-                name="isUniversityministry"
-                value={values.isUniversityministry}
-                onChange={(e) => {
-                  handleChange(e);
-                  if (
-                    e.target.name === "isUniversityministry" &&
-                    e.target.value === "no"
-                  ) {
-                    setFieldValue("isUniversitystatecentral", "");
-                    setFieldValue("nameofministry", "");
-                    setFieldValue("isministryFile", null);
-                    setFieldValue("isministryFileId", "");
-                  }
-                }}
-              >
-                <FormControlLabel
-                  disabled="true"
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                />
-                <FormControlLabel
-                  disabled="true"
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                />
-              </RadioGroup>
-              {touched.isUniversityministry && errors.isUniversityministry && (
-                <Typography color="error" variant="caption">
-                  {errors.isUniversityministry}
-                </Typography>
-              )}
-            </FormControl>
-          </Grid>
+                </Grid>
 
-          {values.isUniversityministry === "yes" && (
-            <Grid size={12}>
-              <FormControl component="fieldset">
-                <RadioGroup
-                  sx={{ color: "grey" }}
-                  row
-                  name="isUniversitystatecentral"
-                  value={values.isUniversitystatecentral}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                >
-                  <FormControlLabel
-                    value="State"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="State"
-                    disabled={
-                      !isParentMinistryJurisdiction?.jurisdictionType
-                        ?.isClarificationRequired
-                    }
-                  />
-                  <FormControlLabel
-                    value="Central"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label="Central"
-                    disabled={
-                      !isParentMinistryJurisdiction?.jurisdictionType
-                        ?.isClarificationRequired
-                    }
-                  />
-                </RadioGroup>
-                {touched.isUniversitystatecentral &&
-                  errors.isUniversitystatecentral && (
-                    <Typography color="error" variant="caption">
-                      {errors.isUniversitystatecentral}
-                    </Typography>
-                  )}
-
-                {isParentMinistryJurisdiction?.jurisdictionType
-                  ?.isClarificationRequired && (
-                  <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
-                      {
-                        isParentMinistryJurisdiction?.jurisdictionType
-                          ?.clarificationMessage
+                <Grid size={{ xs: 12, md: 6 }}>
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="flex-start"
+                    mt={1}
+                  >
+                    <MuiFileUploadComponent
+                      disabled={
+                        !formik?.values?.parentMinistryJurisdiction
+                          ?.jurisdictionDocument?.isClarificationRequired
                       }
-                    </Typography>
-                    <FormControl component="fieldset" fullWidth>
-                      <TextField
-                        sx={textAreaStyle}
-                        label="clarification message"
-                        name="isUniversitystatecentralClarificationResponse"
-                        multiline
-                        rows={2} // You can adjust this number based on the desired height
-                        value={
-                          formik.values
-                            .isUniversitystatecentralClarificationResponse
+                      name="isministryFile"
+                      value={values?.isministryFile}
+                      onClear={() => {
+                        handleFileClear(`isministryFile`);
+                      }}
+                      acceptedFileTypes=".pdf"
+                      onFileSelect={(file, error) =>
+                        handleFileSelect(file, error, "isministryFile")
+                      }
+                      onUpload={async (file) => {
+                        const response = await handleUpload(
+                          file,
+                          "isministryFile"
+                        );
+                        if (response?.success) {
+                          handleUploadSuccess(response, "isministry");
+                          return response;
                         }
-                        onChange={(e) => {
-                          formik.setFieldValue(
-                            "isUniversitystatecentralClarificationResponse",
-                            e.target.value
-                          );
-                        }}
-                      />
-                    </FormControl>
-                  </>
-                )}
-              </FormControl>
-            </Grid>
-          )}
-
-          {["State", "Central"].includes(values.isUniversitystatecentral) && (
-            <>
-              <Grid size={{ xs: 12, md: 6 }}>
-                <SelectDropdown
-                  disabled={
-                    !isParentMinistryJurisdiction?.nameOfTheMinistry
-                      ?.isClarificationRequired
-                  }
-                  fullWidth
-                  label="Select"
-                  name="nameofministry"
-                  value={values.nameofministry}
-                  onChange={handleChange}
-                  error={
-                    touched.nameofministry && Boolean(errors.nameofministry)
-                  }
-                  helperText={touched.nameofministry && errors.nameofministry}
-                  sx={styeleTextDropdwon}
-                  options={parentMinistryOption}
-                  MenuProps={{
-                    PaperProps: {
-                      sx: {
-                        borderRadius: "10px",
-                        boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                        mt: 1,
-                        px: 14,
-                        py: 5,
-                      },
-                    },
-                    MenuListProps: {
-                      disablePadding: true,
-                    },
-                  }}
-                  placeholder="Name of the Ministry"
-                />
-
-                {isParentMinistryJurisdiction?.nameOfTheMinistry
-                  ?.isClarificationRequired && (
-                  <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
-                      {
-                        isParentMinistryJurisdiction?.nameOfTheMinistry
-                          ?.clarificationMessage
+                      }}
+                      maxFileSizeMB={values.isministryFileSize}
+                      fullWidth
+                      fError={
+                        errors?.isministryFileId ||
+                        (formik.values?.isministryFile &&
+                          !formik.values?.isministryFileId &&
+                          `Click the upload icon to upload the PDF.`)
                       }
-                    </Typography>
-                    <FormControl component="fieldset" fullWidth>
-                      <TextField
-                        sx={textAreaStyle}
-                        label="clarification message"
-                        name="nameofministryClarificationResponse"
-                        multiline
-                        rows={2} // You can adjust this number based on the desired height
-                        value={
-                          formik.values.nameofministryClarificationResponse
+                      onBlur={handleBlur}
+                      title="Upload proof of establishment"
+                      mediaId={values.isministryFileId || ""}
+                      formik={formik}
+                    />
+                  </Box>
+
+                  {formik?.values?.parentMinistryJurisdiction
+                    ?.jurisdictionDocument?.isClarificationRequired && (
+                    <>
+                      <Typography
+                        component="div"
+                        color="error"
+                        variant="body2"
+                        sx={{ wordBreak: "break-word" }}
+                      >
+                        {
+                          formik?.values?.parentMinistryJurisdiction
+                            ?.jurisdictionDocument?.clarificationMessage
                         }
-                        onChange={(e) => {
-                          formik.setFieldValue(
-                            "nameofministryClarificationResponse",
-                            e.target.value
-                          );
-                        }}
-                      />
-                    </FormControl>
-                  </>
-                )}
-              </Grid>
+                      </Typography>
 
-              <Grid size={{ xs: 12, md: 6 }}>
-                <Box
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="flex-start"
-                  mt={1}
-                >
-                  <MuiFileUploadComponent
-                    disabled={
-                      !isParentMinistryJurisdiction?.jurisdictionDocument
-                        ?.isClarificationRequired
-                    }
-                    name="isministryFile"
-                    value={values?.isministryFile}
-                    onClear={() => {
-                      handleFileClear(`isministryFile`);
-                    }}
-                    acceptedFileTypes=".pdf"
-                    onFileSelect={(file, error) =>
-                      handleFileSelect(file, error, "isministryFile")
-                    }
-                    onUpload={async (file) => {
-                      const response = await handleUpload(
-                        file,
-                        "isministryFile"
-                      );
-                      if (response?.success) {
-                        handleUploadSuccess(response, "isministry");
-                        return response;
-                      }
-                    }}
-                    maxFileSizeMB={values.isministryFileSize}
-                    fullWidth
-                    fError={
-                      errors?.isministryFileId ||
-                      (formik.values?.isministryFile &&
-                        !formik.values?.isministryFileId &&
-                        `Click the upload icon to upload the PDF.`)
-                    }
-                    onBlur={handleBlur}
-                    title="Upload proof of establishment"
-                    mediaId={values.isministryFileId || ""}
-                    formik={formik}
-                  />
-                </Box>
-
-                {isParentMinistryJurisdiction?.jurisdictionDocument
-                  ?.isClarificationRequired && (
-                  <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
-                      {
-                        isParentMinistryJurisdiction?.jurisdictionDocument
-                          ?.clarificationMessage
-                      }
-                    </Typography>
-                    <FormControl component="fieldset" fullWidth>
-                      <TextField
-                        sx={textAreaStyle}
-                        label="clarification message"
-                        name="isministryFileClarificationResponse"
-                        multiline
-                        rows={2} // You can adjust this number based on the desired height
-                        value={
-                          formik.values.isministryFileClarificationResponse
-                        }
-                        onChange={(e) => {
-                          formik.setFieldValue(
-                            "isministryFileClarificationResponse",
-                            e.target.value
-                          );
-                        }}
-                      />
-                    </FormControl>
-                  </>
-                )}
-              </Grid>
-            </>
-          )}
-          {/*   3.5 Programme Details?*/}
-
-          {values.isSRA === "yes" && (
-            <Grid size={12}>
-              <Typography variant="h6">
-                3.5 Programme Details?
-                {requireSpan()}
-              </Typography>
-            </Grid>
-          )}
-          {values.isSRA === "yes" && (
-            <Grid size={12}>
-              <Box sx={{ p: 1 }}>
-                <Typography variant="subtitle1" pb={2}>
-                  Number of programmes (level-wise).
-                </Typography>
-
-                {values.programmes.map((prog, pIndex) => (
-                  <Box key={`programme-${pIndex}`}>
-                    <Grid container spacing={2} alignItems="center">
-                      <Grid size={5}>
-                        <Typography variant="subtitle1">Level</Typography>
-                        <SelectDropdown
-                          disabled={
-                            !isAcademicProgramDetails?.totalProgramsByLevel?.[
-                              pIndex
-                            ].level?.isClarificationRequired
-                          }
-                          autoComplete="off"
-                          fullWidth
-                          // label="Level"
-                          name={`programmes[${pIndex}].level`}
-                          value={prog.level}
-                          onChange={(e) => {
-                            handleProgrammeChange(
-                              pIndex,
-                              "level",
-                              e.target.value
-                            );
-                          }}
-                          onBlur={handleBlur}
-                          error={
-                            Boolean(errors?.programmes?.[pIndex]?.level) &&
-                            Boolean(touched?.programmes?.[pIndex]?.level)
-                          }
-                          // options={programmelevel}
-                          helperText={
-                            touched?.programmes?.[pIndex]?.level &&
-                            errors?.programmes?.[pIndex]?.level
-                          }
-                          options={levelOption.filter(
-                            (opt) =>
-                              !selectedLevels.includes(opt.value) ||
-                              opt.value === prog.level
-                          )}
-                          sx={styeleTextDropdwon}
-                        />
-
-                        {isAcademicProgramDetails?.totalProgramsByLevel?.[
-                          pIndex
-                        ].level?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                isAcademicProgramDetails
-                                  ?.totalProgramsByLevel?.[pIndex]?.level
-                                  ?.clarificationMessage
-                              }
-                            </Typography>
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="clarification message"
-                                name={`programmes[${pIndex}].levelClarificationResponse`}
-                                multiline
-                                rows={2} // You can adjust this number based on the desired height
-                                value={formik.values.levelClarificationResponse}
-                                onChange={(e) => {
-                                  formik.setFieldValue(
-                                    `programmes[${pIndex}].levelClarificationResponse`,
-                                    e.target.value
-                                  );
-                                }}
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                      </Grid>
-
-                      <Grid size={5}>
-                        <Typography variant="subtitle1">
-                          No. of Programmes
-                        </Typography>
+                      <FormControl component="fieldset" fullWidth>
                         <TextField
-                          disabled={
-                            !isAcademicProgramDetails?.totalProgramsByLevel?.[
-                              pIndex
-                            ]?.numberOfPrograms?.isClarificationRequired
+                          sx={textAreaStyle}
+                          label="Clarification message"
+                          multiline
+                          rows={2}
+                          name="parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                          value={
+                            getIn(
+                              formik.values,
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                            ) || ""
                           }
-                          autoComplete="off"
-                          fullWidth
-                          // label="No. of Programmes"
-                          name={`programmes[${pIndex}].numberOfProgrammes`}
-                          value={prog.numberOfProgrammes}
-                          onChange={(e) =>
-                            handleProgrammeChange(
-                              pIndex,
-                              "numberOfProgrammes",
-                              e.target.value
-                            )
-                          }
-                          onInput={(e) => {
-                            const val = e.target.value.replace(/[^0-9]/g, "");
-                            if (parseInt(val, 10) > 10) {
-                              e.target.value = "10";
-                            } else {
-                              e.target.value = val;
-                            }
-                          }}
-                          onBlur={handleBlur}
-                          error={
-                            Boolean(
-                              errors?.programmes?.[pIndex]?.numberOfProgrammes
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={Boolean(
+                            getIn(
+                              formik.touched,
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
                             ) &&
-                            Boolean(
-                              touched?.programmes?.[pIndex]?.numberOfProgrammes
+                              getIn(
+                                formik.errors,
+                                "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                              )
+                          )}
+                          helperText={
+                            getIn(
+                              formik.touched,
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                            ) &&
+                            getIn(
+                              formik.errors,
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
                             )
                           }
-                          helperText={
-                            touched?.programmes?.[pIndex]?.numberOfProgrammes &&
-                            errors?.programmes?.[pIndex]?.numberOfProgrammes
-                          }
-                          sx={textField}
                         />
-                        {isAcademicProgramDetails?.totalProgramsByLevel?.[
-                          pIndex
-                        ]?.numberOfPrograms?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                isAcademicProgramDetails
-                                  ?.totalProgramsByLevel?.[pIndex]
-                                  ?.numberOfPrograms?.clarificationMessage
-                              }
-                            </Typography>
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="clarification message"
-                                name={`programmes[${pIndex}].numberOfProgrammesClarificationResponse`}
-                                multiline
-                                rows={2} // You can adjust this number based on the desired height
-                                onChange={(e) => {
-                                  formik.setFieldValue(
-                                    `programmes[${pIndex}].numberOfProgrammesClarificationResponse`,
-                                    e.target.value
-                                  );
-                                }}
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                      </Grid>
+                      </FormControl>
+                    </>
+                  )}
+                </Grid>
+              </>
+            )}
+            {/*   3.5 Programme Details?*/}
 
-                      {/* <Grid size={2} mt={4}>
+            {values.isSRA === "yes" && (
+              <Grid size={12}>
+                <Typography variant="h6">
+                  3.5 Programme Details?
+                  {requireSpan()}
+                </Typography>
+              </Grid>
+            )}
+            {values.isSRA === "yes" && (
+              <Grid size={12}>
+                <Box sx={{ p: 1 }}>
+                  <Typography variant="subtitle1" pb={2}>
+                    Number of programmes (level-wise).
+                  </Typography>
+
+                  {values.programmes?.map((prog, pIndex) => (
+                    <Box key={`programme-${pIndex}`}>
+                      <Grid container spacing={2} alignItems="center">
+                        <Grid size={5}>
+                          <Typography variant="subtitle1">Level</Typography>
+                          <SelectDropdown
+                            disabled={
+                              !formik?.values?.totalProgramsByLevel?.[pIndex]?.[
+                                "level"
+                              ]?.isClarificationRequired
+                            }
+                            autoComplete="off"
+                            fullWidth
+                            // label="Level"
+                            name={`programmes[${pIndex}].level`}
+                            value={prog.level}
+                            onChange={(e) => {
+                              handleProgrammeChange(
+                                pIndex,
+                                "level",
+                                e.target.value
+                              );
+                            }}
+                            onBlur={handleBlur}
+                            error={
+                              Boolean(errors?.programmes?.[pIndex]?.level) &&
+                              Boolean(touched?.programmes?.[pIndex]?.level)
+                            }
+                            // options={programmelevel}
+                            helperText={
+                              touched?.programmes?.[pIndex]?.level &&
+                              errors?.programmes?.[pIndex]?.level
+                            }
+                            options={levelOption.filter(
+                              (opt) =>
+                                !selectedLevels.includes(opt.value) ||
+                                opt.value === prog.level
+                            )}
+                            sx={styeleTextDropdwon}
+                          />
+
+                          {formik?.values?.totalProgramsByLevel?.[pIndex]?.level
+                            ?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.totalProgramsByLevel?.[pIndex]
+                                    ?.level?.clarificationMessage
+                                }
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  fullWidth
+                                  multiline
+                                  rows={2}
+                                  sx={textAreaStyle}
+                                  label="Clarification Response"
+                                  name={`totalProgramsByLevel[${pIndex}].level.clarificationResponse`}
+                                  value={
+                                    getIn(
+                                      formik.values,
+                                      `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    ) || ""
+                                  }
+                                  onChange={formik.handleChange} // or your setFieldValue, but see note below
+                                  onBlur={formik.handleBlur} // important to mark touched
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    )
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Grid>
+
+                        <Grid size={5}>
+                          <Typography variant="subtitle1">
+                            No. of Programmes
+                          </Typography>
+                          <TextField
+                            disabled={
+                              !formik?.values?.totalProgramsByLevel?.[pIndex]
+                                ?.numberOfPrograms?.isClarificationRequired
+                            }
+                            autoComplete="off"
+                            fullWidth
+                            // label="No. of Programmes"
+                            name={`programmes[${pIndex}].numberOfProgrammes`}
+                            value={prog.numberOfProgrammes}
+                            onChange={(e) =>
+                              handleProgrammeChange(
+                                pIndex,
+                                "numberOfProgrammes",
+                                e.target.value
+                              )
+                            }
+                            onInput={(e) => {
+                              const val = e.target.value.replace(/[^0-9]/g, "");
+                              if (parseInt(val, 10) > 10) {
+                                e.target.value = "10";
+                              } else {
+                                e.target.value = val;
+                              }
+                            }}
+                            onBlur={handleBlur}
+                            error={
+                              Boolean(
+                                errors?.programmes?.[pIndex]?.numberOfProgrammes
+                              ) &&
+                              Boolean(
+                                touched?.programmes?.[pIndex]
+                                  ?.numberOfProgrammes
+                              )
+                            }
+                            helperText={
+                              touched?.programmes?.[pIndex]
+                                ?.numberOfProgrammes &&
+                              errors?.programmes?.[pIndex]?.numberOfProgrammes
+                            }
+                            sx={textField}
+                          />
+                          {formik?.values?.totalProgramsByLevel?.[pIndex]
+                            ?.numberOfPrograms?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.totalProgramsByLevel?.[pIndex]
+                                    ?.numberOfPrograms?.clarificationMessage
+                                }
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="Clarification Response"
+                                  name={`totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`}
+                                  multiline
+                                  rows={2}
+                                  // 1) bind the value
+                                  value={
+                                    getIn(
+                                      formik.values,
+                                      `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    ) || ""
+                                  }
+                                  // 2) wire up change & blur
+                                  onChange={formik.handleChange}
+                                  onBlur={formik.handleBlur}
+                                  // 3) show errors from touched+errors
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    )
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Grid>
+
+                        {/* <Grid size={2} mt={4}>
                         {pIndex === values.programmes.length - 1 &&
                           values.programmes?.[pIndex]?.level && (
                             <>
@@ -2509,434 +2639,544 @@ export default function AcademicInformation({
                           )}
                       </Grid> */}
 
-                      {/* Discipline Section */}
+                        {/* Discipline Section */}
 
-                      <Grid size={12}>
-                        <Box>
-                          {prog.disciplines.map((d, dIndex) => (
-                            <Box
-                              border={1}
-                              p={2}
-                              borderRadius={2}
-                              mt={1}
-                              key={`disc-${pIndex}-${dIndex}`}
-                            >
-                              <Grid container spacing={2}>
-                                <Grid size={12}>
-                                  <Typography variant="subtitle1" mt={2}>
-                                    List of programmes {dIndex + 1}
-                                  </Typography>
-                                </Grid>
-                                {/* Degree (Select) */}
-                                <Grid
-                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                                >
-                                  <Typography variant="subtitle1">
-                                    Degree
-                                  </Typography>
-                                  <SelectDropdown
-                                    disabled={
-                                      !isAcademicProgramDetails
-                                        .programDisciplinesByLevel?.[
-                                        prog?.level
-                                      ]?.[dIndex]?.degreeName
-                                        ?.isClarificationRequired
-                                    }
-                                    autoComplete="off"
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                    value={d.degree}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "degree",
-                                        e.target.value
-                                      )
-                                    }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
-                                        errors?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.degree
-                                    }
-                                    // options={values.programmes[pIndex].degreeOptions || []}
-
-                                    options={(
-                                      values.programmes[pIndex].degreeOptions ||
-                                      []
-                                    ).filter(
-                                      (degOpt) =>
-                                        !getUsedDegrees(
+                        <Grid size={12}>
+                          <Box>
+                            {prog.disciplines.map((d, dIndex) => (
+                              <Box
+                                border={1}
+                                p={2}
+                                borderRadius={2}
+                                mt={1}
+                                key={`disc-${pIndex}-${dIndex}`}
+                              >
+                                <Grid container spacing={2}>
+                                  <Grid size={12}>
+                                    <Typography variant="subtitle1" mt={2}>
+                                      List of programmes {dIndex + 1}
+                                    </Typography>
+                                  </Grid>
+                                  {/* Degree (Select) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 3,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Degree
+                                    </Typography>
+                                    <SelectDropdown
+                                      disabled={
+                                        !formik?.values
+                                          ?.programDisciplinesByLevel?.[
+                                          prog?.level
+                                        ]?.[dIndex]?.degreeName
+                                          ?.isClarificationRequired
+                                      }
+                                      autoComplete="off"
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                      value={d.degree}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
                                           pIndex,
-                                          dIndex
-                                        ).includes(degOpt.value) ||
-                                        degOpt.value === d.degree
+                                          dIndex,
+                                          "degree",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.degree
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree &&
+                                        errors?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]?.degree
+                                      }
+                                      // options={values.programmes[pIndex].degreeOptions || []}
+
+                                      options={(
+                                        values?.programmes[pIndex]
+                                          .degreeOptions || []
+                                      ).filter(
+                                        (degOpt) =>
+                                          !getUsedDegrees(
+                                            pIndex,
+                                            dIndex
+                                          ).includes(degOpt.value) ||
+                                          degOpt.value === d.degree
+                                      )}
+                                      sx={styeleTextDropdwon}
+                                    />
+
+                                    {formik?.values
+                                      ?.programDisciplinesByLevel?.[
+                                      prog?.level
+                                    ]?.[dIndex]?.degreeName
+                                      ?.isClarificationRequired && (
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            formik?.values
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.degreeName
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            name={`programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`}
+                                            value={
+                                              getIn(
+                                                formik.values,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              ) || ""
+                                            }
+                                            onChange={formik.handleChange} // or your setFieldValue, but see note below
+                                            onBlur={formik.handleBlur} // important to mark touched
+                                            error={Boolean(
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              ) &&
+                                                getIn(
+                                                  formik.errors,
+                                                  `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                                )
+                                            )}
+                                            helperText={
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              ) &&
+                                              getIn(
+                                                formik.errors,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              )
+                                            }
+                                          />
+                                        </FormControl>
+                                      </>
                                     )}
-                                    sx={styeleTextDropdwon}
-                                  />
-
-                                  {isAcademicProgramDetails
-                                    .programDisciplinesByLevel?.[prog?.level]?.[
-                                    dIndex
-                                  ]?.degreeName?.isClarificationRequired && (
-                                    <>
-                                      <Typography
-                                        component="div"
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.degreeName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
-                                      <FormControl
-                                        component="fieldset"
-                                        fullWidth
-                                      >
-                                        <TextField
-                                          sx={textAreaStyle}
-                                          label="clarification message"
-                                          name={`programmes[${pIndex}].disciplines[${dIndex}].degreeClarificationResponse`}
-                                          multiline
-                                          rows={2} // You can adjust this number based on the desired height
-                                          onChange={(e) => {
-                                            formik.setFieldValue(
-                                              `programmes[${pIndex}].disciplines[${dIndex}].degreeClarificationResponse`,
-                                              e.target.value
-                                            );
-                                          }}
-                                        />
-                                      </FormControl>
-                                    </>
-                                  )}
-                                </Grid>
-                                {/* Specialization (Text) */}
-                                <Grid
-                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                                >
-                                  <Typography variant="subtitle1">
-                                    Specialization
-                                  </Typography>
-                                  <TextField
-                                    disabled={
-                                      !isAcademicProgramDetails
-                                        .programDisciplinesByLevel?.[
-                                        prog?.level
-                                      ]?.[dIndex]?.specializationName
-                                        ?.isClarificationRequired
-                                    }
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                    value={d.specialization}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "specialization",
-                                        e.target.value
-                                      )
-                                    }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                  </Grid>
+                                  {/* Specialization (Text) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 3,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Specialization
+                                    </Typography>
+                                    <TextField
+                                      disabled={
+                                        !formik?.values
+                                          ?.programDisciplinesByLevel?.[
+                                          prog?.level
+                                        ]?.[dIndex]?.specializationName
+                                          ?.isClarificationRequired
+                                      }
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                      value={d.specialization}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "specialization",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.specialization
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.specialization &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
                                           ?.specialization
-                                      ) &&
-                                      Boolean(
+                                      }
+                                      sx={textField}
+                                    />
+
+                                    {formik?.values
+                                      ?.programDisciplinesByLevel?.[
+                                      prog?.level
+                                    ]?.[dIndex]?.specializationName
+                                      ?.isClarificationRequired && (
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            formik?.values
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.specializationName
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            name={`programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`}
+                                            value={
+                                              getIn(
+                                                formik.values,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              ) || ""
+                                            }
+                                            onChange={formik.handleChange} // or your setFieldValue, but see note below
+                                            onBlur={formik.handleBlur} // important to mark touched
+                                            error={Boolean(
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              ) &&
+                                                getIn(
+                                                  formik.errors,
+                                                  `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                                )
+                                            )}
+                                            helperText={
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              ) &&
+                                              getIn(
+                                                formik.errors,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              )
+                                            }
+                                          />
+                                        </FormControl>
+                                      </>
+                                    )}
+                                  </Grid>
+
+                                  {/* Department (Text) */}
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 3,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      Department
+                                    </Typography>
+                                    <TextField
+                                      disabled={
+                                        !formik?.values
+                                          ?.programDisciplinesByLevel?.[
+                                          prog.level
+                                        ]?.[dIndex]?.departmentName
+                                          ?.isClarificationRequired
+                                      }
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                      value={d.department}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "department",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.department
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]?.department
+                                        )
+                                      }
+                                      helperText={
                                         touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]
-                                          ?.specialization
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]
-                                        ?.specialization &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.specialization
-                                    }
-                                    sx={textField}
-                                  />
-
-                                  {isAcademicProgramDetails
-                                    .programDisciplinesByLevel?.[prog.level]?.[
-                                    dIndex
-                                  ]?.specializationName
-                                    ?.isClarificationRequired && (
-                                    <>
-                                      <Typography
-                                        component="div"
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.specializationName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
-                                      <FormControl
-                                        component="fieldset"
-                                        fullWidth
-                                      >
-                                        <TextField
-                                          sx={textAreaStyle}
-                                          label="clarification message"
-                                          name={`programmes[${pIndex}].disciplines[${dIndex}].specializationClarificationResponse`}
-                                          multiline
-                                          rows={2} // You can adjust this number based on the desired height
-                                          onChange={(e) => {
-                                            formik.setFieldValue(
-                                              `programmes[${pIndex}].disciplines[${dIndex}].specializationClarificationResponse`,
-                                              e.target.value
-                                            );
-                                          }}
-                                        />
-                                      </FormControl>
-                                    </>
-                                  )}
-                                </Grid>
-
-                                {/* Department (Text) */}
-                                <Grid
-                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                                >
-                                  <Typography variant="subtitle1">
-                                    Department
-                                  </Typography>
-                                  <TextField
-                                    disabled={
-                                      !isAcademicProgramDetails
-                                        ?.programDisciplinesByLevel?.[
-                                        prog.level
-                                      ]?.[dIndex]?.departmentName
-                                        ?.isClarificationRequired
-                                    }
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                    value={d.department}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "department",
-                                        e.target.value
-                                      )
-                                    }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                          ?.disciplines?.[dIndex]?.department &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]?.department
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.department
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.department
-                                    }
-                                    sx={textField}
-                                  />
+                                      }
+                                      sx={textField}
+                                    />
 
-                                  {isAcademicProgramDetails
-                                    ?.programDisciplinesByLevel?.[prog.level]?.[
-                                    dIndex
-                                  ]?.departmentName
-                                    ?.isClarificationRequired && (
-                                    <>
-                                      <Typography
-                                        component="div"
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.departmentName
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
-                                      <FormControl
-                                        component="fieldset"
-                                        fullWidth
-                                      >
-                                        <TextField
-                                          sx={textAreaStyle}
-                                          label="clarification message"
-                                          name={`programmes[${pIndex}].disciplines[${dIndex}].departmentClarificationResponse`}
-                                          multiline
-                                          rows={2} // You can adjust this number based on the desired height
-                                          onChange={(e) => {
-                                            formik.setFieldValue(
-                                              `programmes[${pIndex}].disciplines[${dIndex}].departmentClarificationResponse`,
-                                              e.target.value
-                                            );
-                                          }}
-                                        />
-                                      </FormControl>
-                                    </>
-                                  )}
-                                </Grid>
-                                <Grid
-                                  size={{ xs: 12, md: 4, xl: 3, lg: 4, sm: 4 }}
-                                >
-                                  <Typography variant="subtitle1">
-                                    SRA Recognition
-                                  </Typography>
-                                  <SelectDropdown
-                                    disabled={
-                                      !isAcademicProgramDetails
-                                        ?.programDisciplinesByLevel?.[
-                                        prog?.level
-                                      ]?.[dIndex]?.sraRecognitionStatus
-                                        ?.isClarificationRequired
-                                    }
-                                    fullWidth
-                                    name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                    value={d.sRARecognition}
-                                    onChange={(e) =>
-                                      handleDisciplineChange(
-                                        pIndex,
-                                        dIndex,
-                                        "sRARecognition",
-                                        e.target.value
-                                      )
-                                    }
-                                    onBlur={handleBlur}
-                                    error={
-                                      Boolean(
+                                    {formik?.values
+                                      ?.programDisciplinesByLevel?.[
+                                      prog.level
+                                    ]?.[dIndex]?.departmentName
+                                      ?.isClarificationRequired && (
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            formik?.values
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.departmentName
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            name={`programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`}
+                                            value={
+                                              getIn(
+                                                formik.values,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              ) || ""
+                                            }
+                                            onChange={formik.handleChange} // or your setFieldValue, but see note below
+                                            onBlur={formik.handleBlur} // important to mark touched
+                                            error={Boolean(
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              ) &&
+                                                getIn(
+                                                  formik.errors,
+                                                  `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                                )
+                                            )}
+                                            helperText={
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              ) &&
+                                              getIn(
+                                                formik.errors,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              )
+                                            }
+                                          />
+                                        </FormControl>
+                                      </>
+                                    )}
+                                  </Grid>
+                                  <Grid
+                                    size={{
+                                      xs: 12,
+                                      md: 4,
+                                      xl: 3,
+                                      lg: 4,
+                                      sm: 4,
+                                    }}
+                                  >
+                                    <Typography variant="subtitle1">
+                                      SRA Recognition
+                                    </Typography>
+                                    <SelectDropdown
+                                      disabled={
+                                        !formik?.values
+                                          ?.programDisciplinesByLevel?.[
+                                          prog?.level
+                                        ]?.[dIndex]?.sraRecognitionStatus
+                                          ?.isClarificationRequired
+                                      }
+                                      fullWidth
+                                      name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                      value={d.sRARecognition}
+                                      onChange={(e) =>
+                                        handleDisciplineChange(
+                                          pIndex,
+                                          dIndex,
+                                          "sRARecognition",
+                                          e.target.value
+                                        )
+                                      }
+                                      onBlur={handleBlur}
+                                      error={
+                                        Boolean(
+                                          errors?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.sRARecognition
+                                        ) &&
+                                        Boolean(
+                                          touched?.programmes?.[pIndex]
+                                            ?.disciplines?.[dIndex]
+                                            ?.sRARecognition
+                                        )
+                                      }
+                                      helperText={
+                                        touched?.programmes?.[pIndex]
+                                          ?.disciplines?.[dIndex]
+                                          ?.sRARecognition &&
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
                                           ?.sRARecognition
-                                      ) &&
-                                      Boolean(
-                                        touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]
-                                          ?.sRARecognition
-                                      )
-                                    }
-                                    helperText={
-                                      touched?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]
-                                        ?.sRARecognition &&
-                                      errors?.programmes?.[pIndex]
-                                        ?.disciplines?.[dIndex]?.sRARecognition
-                                    }
-                                    options={
-                                      values.programmes[pIndex]
-                                        .SRARecognitionOptions || []
-                                    }
-                                    // options={(
-                                    //   values.programmes[pIndex].SRARecognitionOptions || []
-                                    // ).filter(
-                                    //   (sraOpt) =>
-                                    //     !getUsedSRARecognitions(pIndex, dIndex).includes(
-                                    //       sraOpt.value,
-                                    //     ) || sraOpt.value === d.sRARecognition,
-                                    // )}
-                                    sx={styeleTextDropdwon}
-                                  />
+                                      }
+                                      options={
+                                        values?.programmes[pIndex]
+                                          .SRARecognitionOptions || []
+                                      }
+                                      // options={(
+                                      //   values.programmes[pIndex].SRARecognitionOptions || []
+                                      // ).filter(
+                                      //   (sraOpt) =>
+                                      //     !getUsedSRARecognitions(pIndex, dIndex).includes(
+                                      //       sraOpt.value,
+                                      //     ) || sraOpt.value === d.sRARecognition,
+                                      // )}
+                                      sx={styeleTextDropdwon}
+                                    />
 
-                                  {isAcademicProgramDetails
-                                    ?.programDisciplinesByLevel?.[prog.level]?.[
-                                    dIndex
-                                  ]?.sraRecognitionStatus
-                                    ?.isClarificationRequired && (
-                                    <>
-                                      <Typography
-                                        component="div"
-                                        color="error"
-                                        variant="body2"
-                                        sx={{ wordBreak: "break-word" }}
-                                      >
-                                        {
-                                          isAcademicProgramDetails
-                                            .programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.sraRecognitionStatus
-                                            ?.clarificationMessage
-                                        }
-                                      </Typography>
-                                      <FormControl
-                                        component="fieldset"
-                                        fullWidth
-                                      >
-                                        <TextField
-                                          sx={textAreaStyle}
-                                          label="clarification message"
-                                          name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognitionClarificationResponse`}
-                                          multiline
-                                          rows={2} // You can adjust this number based on the desired height
-                                          onChange={(e) => {
-                                            formik.setFieldValue(
-                                              `programmes[${pIndex}].disciplines[${dIndex}].sRARecognitionClarificationResponse`,
-                                              e.target.value
-                                            );
-                                          }}
-                                        />
-                                      </FormControl>
-                                    </>
-                                  )}
+                                    {formik?.values
+                                      ?.programDisciplinesByLevel?.[
+                                      prog.level
+                                    ]?.[dIndex]?.sraRecognitionStatus
+                                      ?.isClarificationRequired && (
+                                      <>
+                                        <Typography
+                                          component="div"
+                                          color="error"
+                                          variant="body2"
+                                          sx={{ wordBreak: "break-word" }}
+                                        >
+                                          {
+                                            formik?.values
+                                              ?.programDisciplinesByLevel?.[
+                                              prog.level
+                                            ]?.[dIndex]?.sraRecognitionStatus
+                                              ?.clarificationMessage
+                                          }
+                                        </Typography>
+                                        <FormControl
+                                          component="fieldset"
+                                          fullWidth
+                                        >
+                                          <TextField
+                                            sx={textAreaStyle}
+                                            label="clarification message"
+                                            multiline
+                                            rows={2} // You can adjust this number based on the desired height
+                                            name={`programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`}
+                                            value={
+                                              getIn(
+                                                formik.values,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              ) || ""
+                                            }
+                                            onChange={formik.handleChange} // or your setFieldValue, but see note below
+                                            onBlur={formik.handleBlur} // important to mark touched
+                                            error={Boolean(
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              ) &&
+                                                getIn(
+                                                  formik.errors,
+                                                  `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                                )
+                                            )}
+                                            helperText={
+                                              getIn(
+                                                formik.touched,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              ) &&
+                                              getIn(
+                                                formik.errors,
+                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              )
+                                            }
+                                          />
+                                        </FormControl>
+                                      </>
+                                    )}
+                                  </Grid>
                                 </Grid>
-                              </Grid>
-                            </Box>
-                          ))}
-                        </Box>
+                              </Box>
+                            ))}
+                          </Box>
+                        </Grid>
                       </Grid>
-                    </Grid>
-                  </Box>
-                ))}
-              </Box>
-            </Grid>
-          )}
-        </Grid>
-        <Grid
-          container
-          justifyContent="center"
-          sx={{ mt: 2 }}
-          size={{ xs: 12 }}
-        >
-          <Grid item>
-            <Button
-              variant="contained"
-              color="warning"
-              onClick={() => {
-                saveAcademicInformationData();
-              }}
-            >
-              Update
-            </Button>
+                    </Box>
+                  ))}
+                </Box>
+              </Grid>
+            )}
           </Grid>
-        </Grid>
-      </Container>
+          <Grid
+            container
+            justifyContent="center"
+            sx={{ mt: 2 }}
+            size={{ xs: 12 }}
+          >
+            <Grid item>
+              <Button variant="contained" color="warning" type="submit">
+                Update
+              </Button>
+            </Grid>
+          </Grid>
+        </Container>
+      </form>
     </Box>
   );
 }
