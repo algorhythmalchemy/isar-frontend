@@ -61,6 +61,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.MAINCONTENT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
 
   // Manage Asssigned Institutes (CO-ORDINATOR)
   [routes?.IRBATABLE]: {
