@@ -12,10 +12,9 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -26,6 +25,8 @@ import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDoc
 import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getCurriculum } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const CurriculamATC = () => {
   const { t } = useTranslation();
@@ -79,7 +80,9 @@ const CurriculamATC = () => {
   };
 
   useEffect(() => {
-    if (InstId) {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
       fetchCurriculum();
     }
   }, [InstId]);

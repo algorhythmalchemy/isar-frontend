@@ -12,10 +12,9 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
+import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
@@ -25,8 +24,11 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import YearField from "@/components/InputFields/YearField";
+
 import { getInfrastructure } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
@@ -136,7 +138,15 @@ const InfrastructureATC = () => {
     }
   };
 
-  const fethDetailsOfData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchInfrastructure();
+    }
+  }, [InstId]);
+
+  const fetchInfrastructure = async () => {
     try {
       const res = await getInfrastructure(InstId);
 
@@ -244,12 +254,6 @@ const InfrastructureATC = () => {
       console.error(error);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fethDetailsOfData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

@@ -8,8 +8,8 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
+import { useTranslation } from "react-i18next";
 
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
@@ -125,8 +125,12 @@ const ExecutiveSummaryATC = () => {
   };
 
   useEffect(() => {
-    fetchExecutiveSummary();
-  }, []);
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExecutiveSummary();
+    }
+  }, [InstId]);
 
   const fetchExecutiveSummary = () => {
     getExecutiveSummary(InstId)

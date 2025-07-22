@@ -10,12 +10,12 @@ export default function ISARDashboardAutonomousCollege() {
         <title>ISAR Dashboard Autonomous College | NAAC</title>
         <meta
           name="description"
-          content="NAAC ISAR Dashboard Autonomous College Autonomous College"
+          content="NAAC ISAR Dashboard Autonomous College"
         />
         <meta property="og:title" content="ISAR Dashboard Autonomous College" />
         <meta
           property="og:description"
-          content="NAAC ISAR Dashboard Autonomous College Autonomous College"
+          content="NAAC ISAR Dashboard Autonomous College"
         />
       </Head>
       <ISARDashboardATC />

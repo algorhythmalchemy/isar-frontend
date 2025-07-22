@@ -10,16 +10,17 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFinancialResourcesManagement } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const FinancialResourcesATC = () => {
   const { t } = useTranslation();
@@ -54,7 +55,9 @@ const FinancialResourcesATC = () => {
   };
 
   useEffect(() => {
-    if (InstId) {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
       fetchFinancialResources();
     }
   }, [InstId]);

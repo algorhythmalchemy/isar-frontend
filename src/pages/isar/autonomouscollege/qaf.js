@@ -7,7 +7,7 @@ export default function QAFAutonomousCollege() {
   return (
     <Box>
       <Head>
-        <title>QAF Autonomous College| NAAC</title>
+        <title>QAF Autonomous College | NAAC</title>
         <meta name="description" content="NAAC QAF Autonomous College" />
         <meta property="og:title" content="QAF Autonomous College" />
         <meta property="og:description" content="NAAC QAF Autonomous College" />

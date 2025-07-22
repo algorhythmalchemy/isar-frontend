@@ -10,12 +10,13 @@ import Typography from "@mui/material/Typography";
 
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/context/AuthContext";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getUniquenessImpact } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const UniquenessImpactATC = () => {
   const { t } = useTranslation();
@@ -101,7 +102,9 @@ const UniquenessImpactATC = () => {
   };
 
   useEffect(() => {
-    if (InstId) {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
       fetchUniquenessImpact();
     }
   }, [InstId]);

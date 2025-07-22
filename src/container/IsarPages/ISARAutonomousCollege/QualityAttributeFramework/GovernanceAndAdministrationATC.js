@@ -6,15 +6,17 @@ import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+
 import { getGovernanceAdministration } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const GovernanceAndAdministrationATC = () => {
   const { t } = useTranslation();
@@ -48,7 +50,15 @@ const GovernanceAndAdministrationATC = () => {
   const [form7Field10, meta10] = useField("form7Field10");
   const [form7Field11, meta11] = useField("form7Field11");
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchGovernanceAndAdministration();
+    }
+  }, [InstId]);
+
+  const fetchGovernanceAndAdministration = async () => {
     try {
       const res = await getGovernanceAdministration(InstId);
 
@@ -132,12 +142,6 @@ const GovernanceAndAdministrationATC = () => {
       setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
     } catch (error) {}
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

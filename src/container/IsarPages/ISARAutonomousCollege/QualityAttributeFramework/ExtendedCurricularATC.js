@@ -11,10 +11,9 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -23,7 +22,10 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+
 import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const ExtendedCurricularATC = () => {
   const { t } = useTranslation();
@@ -69,7 +71,15 @@ const ExtendedCurricularATC = () => {
     }
   };
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedCurricular();
+    }
+  }, [InstId]);
+
+  const fetchExtendedCurricular = async () => {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
 
@@ -178,12 +188,6 @@ const ExtendedCurricularATC = () => {
       console.log(error);
     }
   };
-
-  useEffect(() => {
-    if (InstId !== undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

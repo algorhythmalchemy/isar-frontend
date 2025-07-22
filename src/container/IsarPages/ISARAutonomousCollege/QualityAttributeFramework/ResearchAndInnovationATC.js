@@ -11,16 +11,18 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+
 import { getResearchInnovationOutcomes } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const ResearchAndInnovationATC = () => {
   const { t } = useTranslation();
@@ -72,7 +74,15 @@ const ResearchAndInnovationATC = () => {
     }
   };
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchResearchAndInnovation();
+    }
+  }, [InstId]);
+
+  const fetchResearchAndInnovation = async () => {
     try {
       const res = await getResearchInnovationOutcomes(InstId);
       setFieldValue("form2External12", [
@@ -138,12 +148,6 @@ const ResearchAndInnovationATC = () => {
       console.error(error);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

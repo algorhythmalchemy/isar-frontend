@@ -8,7 +8,7 @@ export default function StudentDetailsAutonomousCollege() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Autonomous College| NAAC
+          Student Details for Satisfaction Survey Autonomous College | NAAC
         </title>
         <meta
           name="description"

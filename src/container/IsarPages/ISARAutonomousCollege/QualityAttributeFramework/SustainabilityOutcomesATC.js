@@ -11,17 +11,19 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+
 import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const SustainabilityOutcomesATC = () => {
   const { t } = useTranslation();
@@ -61,7 +63,15 @@ const SustainabilityOutcomesATC = () => {
     }
   };
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchSustainabilityOutcomes();
+    }
+  }, [InstId]);
+
+  const fetchSustainabilityOutcomes = async () => {
     try {
       const res = await getSustainabilityOutcomes(InstId);
 
@@ -123,12 +133,6 @@ const SustainabilityOutcomesATC = () => {
       console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

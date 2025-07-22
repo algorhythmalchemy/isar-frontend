@@ -9,7 +9,6 @@ import Typography from "@mui/material/Typography";
 
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -17,6 +16,8 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getLearningTeaching } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const LearningAndTeachingATC = () => {
   const { t } = useTranslation();
@@ -69,7 +70,9 @@ const LearningAndTeachingATC = () => {
   );
 
   useEffect(() => {
-    if (InstId) {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
       fetchLearningAndTeaching();
     }
   }, [InstId]);

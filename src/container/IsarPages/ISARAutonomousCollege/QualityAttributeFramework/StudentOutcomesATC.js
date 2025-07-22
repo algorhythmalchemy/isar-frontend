@@ -7,17 +7,19 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { useAuth } from "@/context/AuthContext";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getStudentOutcomes } from "../ISARAutonomousAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const StudentOutcomesATC = () => {
   const { t } = useTranslation();
@@ -43,7 +45,15 @@ const StudentOutcomesATC = () => {
 
   const [form2Student4Doc, metaDocs4] = useField("form2Student4Doc");
 
-  const getDetailsgetStudentOutcomes = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchStudentOutcomes();
+    }
+  }, [InstId]);
+
+  const fetchStudentOutcomes = async () => {
     try {
       const res = await getStudentOutcomes(InstId);
 
@@ -155,12 +165,6 @@ const StudentOutcomesATC = () => {
       console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      getDetailsgetStudentOutcomes();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>
