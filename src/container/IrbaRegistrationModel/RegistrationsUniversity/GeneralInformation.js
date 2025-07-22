@@ -104,8 +104,6 @@ export default function GeneralInformation({
     "previouslyAccredited",
   ];
 
-  const [isPreviousAccreditation, setIsPreviousAccreditation] = useState([]);
-
   const formik = useFormik({
     initialValues: {
       institutionDetails: {},
@@ -394,10 +392,6 @@ export default function GeneralInformation({
       );
       setFieldValue("studentEnrollment", requireToUpadte?.studentEnrollment);
 
-      setIsPreviousAccreditation(
-        requireToUpadte?.previousAccreditation?.accreditationRecords
-      );
-
       setFieldValue(
         "accreditationRecords",
         requireToUpadte?.previousAccreditation?.accreditationRecords
@@ -433,28 +427,6 @@ export default function GeneralInformation({
     });
   });
 
-  const ProgramDisciplinesByLevelSchema = Yup.lazy((value) => {
-    if (value == null || typeof value !== "object") {
-      // if it's missing or not an object, skip validation here
-      return Yup.mixed().notRequired();
-    }
-
-    // build a shape where each key maps to an array of your clarification objects
-    const shape = Object.keys(value).reduce((acc, levelKey) => {
-      acc[levelKey] = Yup.array().of(
-        Yup.object({
-          degreeName: ClarificationSchema,
-          departmentName: ClarificationSchema,
-          specializationName: ClarificationSchema,
-          sraRecognitionStatus: ClarificationSchema,
-        })
-      );
-      return acc;
-    }, {});
-
-    return Yup.object().shape(shape);
-  });
-
   const validationSchema = Yup.object({
     institutionDetails: Yup.object({
       name: ClarificationSchema,
@@ -477,12 +449,17 @@ export default function GeneralInformation({
       alternateEmailId: ClarificationSchema,
     }),
 
+    communicationDetails: Yup.object({
+      headOfInstitution: ClarificationSchema,
+      headDesignation: ClarificationSchema,
+      alternateMobileNumber: ClarificationSchema,
+      alternateEmailId: ClarificationSchema,
+    }),
+
     classification: Yup.object({
-      natureByAct: ClarificationSchema,
+      natureByManagement: ClarificationSchema,
       specialStatus: ClarificationSchema,
       genderClassification: ClarificationSchema,
-      type: ClarificationSchema,
-      discipline: ClarificationSchema,
     }),
 
     minorityStatusObj: Yup.object({
@@ -504,13 +481,6 @@ export default function GeneralInformation({
         declarationDate: ClarificationSchema, // same here
       })
     ),
-
-    communicationDetails: Yup.object({
-      male: ClarificationSchema,
-      female: ClarificationSchema,
-      transgender: ClarificationSchema,
-      total: ClarificationSchema,
-    }),
   });
 
   const UpdateMeassageResponse = async () => {
