@@ -104,6 +104,113 @@ export default function GeneralInformation({
     "previouslyAccredited",
   ];
 
+  useEffect(() => {
+    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
+      setFieldValue(
+        "institutionDetails",
+        requireToUpadte?.institutionDetails || {}
+      );
+      setFieldValue(
+        "communicationDetails",
+        requireToUpadte?.communicationDetails || {}
+      );
+      setFieldValue("studentEnrollment", requireToUpadte?.studentEnrollment);
+
+      setFieldValue(
+        "accreditationRecords",
+        requireToUpadte?.previousAccreditation?.accreditationRecords
+      );
+      setFieldValue("classification", requireToUpadte?.classification);
+      setFieldValue(
+        "qualityAssuranceDetails",
+        requireToUpadte?.qualityAssuranceDetails
+      );
+      setFieldValue("minorityStatusObj", requireToUpadte?.minorityStatus);
+    }
+  }, [requireToUpadte]);
+
+  const ClarificationSchema = Yup.lazy((value) => {
+    // if flag is true, require clarificationResponse
+    if (value && value?.isClarificationRequired) {
+      return Yup.object({
+        isClarificationRequired: Yup.boolean().required(
+          "Must specify if clarification is required"
+        ),
+        clarificationResponse: Yup.string().required(
+          "Clarification message is required"
+        ),
+      });
+    }
+
+    // otherwise clarificationResponse is optional
+    return Yup.object({
+      isClarificationRequired: Yup.boolean().required(
+        "Must specify if clarification is required"
+      ),
+      clarificationResponse: Yup.string().notRequired(),
+    });
+  });
+
+  const validationSchema = Yup.object({
+    institutionDetails: Yup.object({
+      name: ClarificationSchema,
+      aisheCertificateDocument: ClarificationSchema,
+      addressLine1: ClarificationSchema,
+      addressLine2: ClarificationSchema,
+      townOrCity: ClarificationSchema,
+      district: ClarificationSchema,
+      state: ClarificationSchema,
+      pincode: ClarificationSchema,
+      locationType: ClarificationSchema,
+      websiteUrl: ClarificationSchema,
+    }),
+    qualityAssuranceDetails: Yup.object({
+      iqacDirectorName: ClarificationSchema,
+      directorDesignation: ClarificationSchema,
+      primaryMobileNumber: ClarificationSchema,
+      alternateMobileNumber: ClarificationSchema,
+      officialEmailId: ClarificationSchema,
+      alternateEmailId: ClarificationSchema,
+    }),
+
+    communicationDetails: Yup.object({
+      headOfInstitution: ClarificationSchema,
+      headDesignation: ClarificationSchema,
+      alternateMobileNumber: ClarificationSchema,
+      alternateEmailId: ClarificationSchema,
+    }),
+
+    classification: Yup.object({
+      natureByAct: ClarificationSchema,
+      specialStatus: ClarificationSchema,
+      natureByManagement: ClarificationSchema,
+
+      genderClassification: ClarificationSchema,
+      type: ClarificationSchema,
+      discipline: ClarificationSchema,
+    }),
+
+    minorityStatusObj: Yup.object({
+      minorityCertificateDocument: ClarificationSchema,
+    }),
+
+    studentEnrollment: Yup.object({
+      male: ClarificationSchema,
+      female: ClarificationSchema,
+      transgender: ClarificationSchema,
+      total: ClarificationSchema,
+    }),
+
+    accreditationRecords: Yup.array().of(
+      Yup.object({
+        cycle: ClarificationSchema, // only runs your clarification logic
+        grade: ClarificationSchema, // same here
+        cgpa: ClarificationSchema, // same here
+        declarationDate: ClarificationSchema, // same here
+      })
+    ),
+  });
+
   const formik = useFormik({
     initialValues: {
       institutionDetails: {},
@@ -201,9 +308,9 @@ export default function GeneralInformation({
     },
     validateOnBlur: true,
     validateOnChange: true,
-    validationSchema: fallbackSchema,
+    validationSchema: validationSchema,
     onSubmit: (values) => {
-      // console.log(values);
+      saveBasicEligibilityData();
     },
   });
 
@@ -380,109 +487,6 @@ export default function GeneralInformation({
     values?.transgenderStudents,
   ]);
 
-  useEffect(() => {
-    if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
-      setFieldValue(
-        "institutionDetails",
-        requireToUpadte?.institutionDetails || {}
-      );
-      setFieldValue(
-        "communicationDetails",
-        requireToUpadte?.communicationDetails || {}
-      );
-      setFieldValue("studentEnrollment", requireToUpadte?.studentEnrollment);
-
-      setFieldValue(
-        "accreditationRecords",
-        requireToUpadte?.previousAccreditation?.accreditationRecords
-      );
-      setFieldValue("classification", requireToUpadte?.classification);
-      setFieldValue(
-        "qualityAssuranceDetails",
-        requireToUpadte?.qualityAssuranceDetails
-      );
-      setFieldValue("minorityStatusObj", requireToUpadte?.minorityStatus);
-    }
-  }, [requireToUpadte]);
-
-  const ClarificationSchema = Yup.lazy((value) => {
-    // if flag is true, require clarificationResponse
-    if (value && value?.isClarificationRequired) {
-      return Yup.object({
-        isClarificationRequired: Yup.boolean().required(
-          "Must specify if clarification is required"
-        ),
-        clarificationResponse: Yup.string().required(
-          "Clarification message is required"
-        ),
-      });
-    }
-
-    // otherwise clarificationResponse is optional
-    return Yup.object({
-      isClarificationRequired: Yup.boolean().required(
-        "Must specify if clarification is required"
-      ),
-      clarificationResponse: Yup.string().notRequired(),
-    });
-  });
-
-  const validationSchema = Yup.object({
-    institutionDetails: Yup.object({
-      name: ClarificationSchema,
-      aisheCertificateDocument: ClarificationSchema,
-      addressLine1: ClarificationSchema,
-      addressLine2: ClarificationSchema,
-      townOrCity: ClarificationSchema,
-      district: ClarificationSchema,
-      state: ClarificationSchema,
-      pincode: ClarificationSchema,
-      locationType: ClarificationSchema,
-      websiteUrl: ClarificationSchema,
-    }),
-    qualityAssuranceDetails: Yup.object({
-      iqacDirectorName: ClarificationSchema,
-      directorDesignation: ClarificationSchema,
-      primaryMobileNumber: ClarificationSchema,
-      alternateMobileNumber: ClarificationSchema,
-      officialEmailId: ClarificationSchema,
-      alternateEmailId: ClarificationSchema,
-    }),
-
-    communicationDetails: Yup.object({
-      headOfInstitution: ClarificationSchema,
-      headDesignation: ClarificationSchema,
-      alternateMobileNumber: ClarificationSchema,
-      alternateEmailId: ClarificationSchema,
-    }),
-
-    classification: Yup.object({
-      natureByManagement: ClarificationSchema,
-      specialStatus: ClarificationSchema,
-      genderClassification: ClarificationSchema,
-    }),
-
-    minorityStatusObj: Yup.object({
-      minorityCertificateDocument: ClarificationSchema,
-    }),
-
-    studentEnrollment: Yup.object({
-      male: ClarificationSchema,
-      female: ClarificationSchema,
-      transgender: ClarificationSchema,
-      total: ClarificationSchema,
-    }),
-
-    accreditationRecords: Yup.array().of(
-      Yup.object({
-        cycle: ClarificationSchema, // only runs your clarification logic
-        grade: ClarificationSchema, // same here
-        cgpa: ClarificationSchema, // same here
-        declarationDate: ClarificationSchema, // same here
-      })
-    ),
-  });
-
   const UpdateMeassageResponse = async () => {
     const payload = {
       institutionDetails: formik?.values?.institutionDetails,
@@ -607,6 +611,7 @@ export default function GeneralInformation({
       );
 
       UpdateMeassageResponse();
+
       onUpdate();
 
       notify({
@@ -852,702 +857,39 @@ export default function GeneralInformation({
         answered={answered}
         total={total}
       />
-      <Container sx={{ mt: 3 }}>
-        <Grid container spacing={2} rowGap={3}>
-          <Grid size={12}>
-            <Typography variant="h6">
-              2.1 Name of the University {requireSpan()}
-              <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
-            </Typography>
-            <TextField
-              autoComplete="off"
-              disabled={
-                !formik?.values?.institutionDetails?.name
-                  ?.isClarificationRequired
-              }
-              // required
-              fullWidth
-              placeholder="Enter Name of the University"
-              name="universityName"
-              value={values?.universityName}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.universityName && Boolean(errors.universityName)}
-              helperText={touched.universityName && errors.universityName}
-              size="medium"
-              sx={textField}
-            />
-            {formik?.values?.institutionDetails?.name
-              ?.isClarificationRequired && (
-              <>
-                <Typography color="error" variant="body2" mt={1}>
-                  {
-                    formik?.values?.institutionDetails?.name
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.name.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.name.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.name.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.name.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.name.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.name.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Typography variant="h6">2.2 AISHE ID</Typography>
-            <TextField
-              autoComplete="off"
-              // required
-              fullWidth
-              value={values?.aisheId}
-              error={touched.aisheId && Boolean(errors.aisheId)}
-              helperText={touched.aisheId && errors.aisheId}
-              size="small"
-              sx={textField}
-              disabled={true}
-            />
-          </Grid>
 
-          <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
-            <MuiFileUploadComponent
-              // disabled={true}
-              disabled={
-                !formik?.values?.institutionDetails?.aisheCertificateDocument
-                  ?.isClarificationRequired
-              }
-              name={"aisheCertificate"}
-              value={values?.aisheCertificate}
-              onClear={() => {
-                handleFileClear(`aisheCertificate`);
-              }}
-              onFileSelect={async (file, error) => {
-                await handleFileSelect(file, error, "aisheCertificate");
-              }}
-              onUpload={async (file) => {
-                const response = await handleUpload(file, "aisheCertificate");
-                if (response?.success) {
-                  handleUploadSuccess(response, "aisheCertificate");
-                  await formik.setFieldValue(
-                    "aisheCertificateFileId",
-                    response?.data?.mediaId || ""
-                  );
-                  return response;
-                }
-              }}
-              acceptedFileTypes=".pdf"
-              maxFileSizeMB={values?.aisheCertificateFileSize}
-              fullWidth
-              fError={
-                (formik.values?.aisheCertificate &&
-                  !formik.values?.aisheCertificateFileId &&
-                  `Click the upload icon to upload the PDF.`) ||
-                errors?.aisheCertificateFileId ||
-                errors?.aisheCertificate
-              }
-              onBlur={formik.handleBlur}
-              placeholder={"Upload AISHE certificate"}
-              // required
-              mediaId={values?.aisheCertificateFileId || ""}
-              formik={formik}
-            />
-
-            {formik?.values?.institutionDetails?.aisheCertificateDocument
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    !formik?.values?.institutionDetails
-                      ?.aisheCertificateDocument.clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.aisheCertificateDocument.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.aisheCertificateDocument.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.aisheCertificateDocument.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.aisheCertificateDocument.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.aisheCertificateDocument.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.aisheCertificateDocument.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6">2.3 Address Line 1</Typography>
-            <TextField
-              // disabled={true}
-              disabled={
-                !formik?.values?.institutionDetails?.addressLine1
-                  ?.isClarificationRequired
-              }
-              autoComplete="off"
-              // required
-              fullWidth
-              placeholder="Enter Address Line 1"
-              name="addressLine1"
-              value={values?.addressLine1}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.addressLine1 && Boolean(errors.addressLine1)}
-              helperText={touched.addressLine1 && errors.addressLine1}
-              sx={textField}
-            />
-            {formik?.values?.institutionDetails?.addressLine1
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.addressLine1
-                      .clarificationMessage
-                  }
-                </Typography>
-
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.addressLine1.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.addressLine1.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.addressLine1.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.addressLine1.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.addressLine1.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.addressLine1.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* Address Line 2 */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6">
-              Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
-            </Typography>
-            <TextField
-              // disabled={true}
-              disabled={
-                !formik?.values?.institutionDetails?.addressLine2
-                  ?.isClarificationRequired
-              }
-              autoComplete="off"
-              fullWidth
-              placeholder="Enter Address Line 2"
-              name="addressLine2"
-              value={values?.addressLine2}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.addressLine2 && Boolean(errors.addressLine2)}
-              helperText={touched.addressLine2 && errors.addressLine2}
-              sx={textField}
-            />
-            {formik?.values?.institutionDetails?.addressLine2
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.addressLine2
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.addressLine2.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.addressLine2.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.addressLine2.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.addressLine2.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.addressLine2.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.addressLine2.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* State/UT */}
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">State/UT</Typography>
-
-            <SelectDropdown
-              // disabled={true}
-              disabled={
-                !formik?.values?.institutionDetails?.state
-                  ?.isClarificationRequired
-              }
-              // required
-              fullWidth
-              label={`${!values?.state ? "Select" : ""}`}
-              name="state"
-              value={values?.state}
-              onChange={handleChangeState}
-              onBlur={handleBlur}
-              error={touched.state && Boolean(errors.state)}
-              helperText={touched.state && errors.state}
-              options={sateOp}
-              sx={styeleTextDropdwon}
-            />
-            {formik?.values?.institutionDetails?.state
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.state
-                      .clarificationMessage
-                  }
-                </Typography>
-
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.state.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.state.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.state.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.state.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.state.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.state.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* District */}
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">District</Typography>
-
-            <SelectDropdown
-              disabled={
-                !formik?.values?.institutionDetails?.district
-                  ?.isClarificationRequired
-              }
-              // required
-              fullWidth
-              label={`${!values?.district ? "Select" : ""}`}
-              name="district"
-              value={values?.district}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.district && Boolean(errors.district)}
-              helperText={touched.district && errors.district}
-              options={districtOp}
-              sx={styeleTextDropdwon}
-            />
-            {formik?.values?.institutionDetails?.district
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.district
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.district.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.district.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.district.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.district.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.district.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.district.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* Town/City */}
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">Town/City</Typography>
-            <TextField
-              autoComplete="off"
-              disabled={
-                !formik?.values?.institutionDetails?.townOrCity
-                  ?.isClarificationRequired
-              }
-              // required
-              fullWidth
-              name="city"
-              value={values?.city}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.city && Boolean(errors.city)}
-              helperText={touched.city && errors.city}
-              placeholder="Enter Town/City Name"
-              sx={textField}
-            />
-            {formik?.values?.institutionDetails?.townOrCity
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.townOrCity
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.townOrCity.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.townOrCity.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.townOrCity.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.townOrCity.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.townOrCity.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.townOrCity.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* Pincode */}
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">Pincode</Typography>
-            <TextField
-              disabled={
-                !formik?.values?.institutionDetails?.pincode
-                  ?.isClarificationRequired
-              }
-              autoComplete="off"
-              // required
-              fullWidth
-              name="pincode"
-              value={values.pincode}
-              onChange={(e) => {
-                // strip non‑digits & cap at 6
-                const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
-                formik.setFieldValue("pincode", digits);
-              }}
-              onBlur={handleBlur}
-              error={touched.pincode && Boolean(errors.pincode)}
-              helperText={touched.pincode && errors.pincode}
-              placeholder="Enter Pincode"
-              sx={textField}
-              slotProps={{
-                input: {
-                  maxLength: 6,
-                  inputMode: "numeric",
-                  pattern: "[0-9]*",
-                },
-              }}
-            />
-            {formik?.values?.institutionDetails?.pincode
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.pincode
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails?.pincode.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.pincode.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.pincode.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.pincode.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.pincode.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.pincode.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          <Grid size={12}>
-            <FormControl>
+      <form onSubmit={formik.handleSubmit}>
+        <Container sx={{ mt: 3 }}>
+          <Grid container spacing={2} rowGap={3}>
+            <Grid size={12}>
               <Typography variant="h6">
-                2.4 Location (Type) {requireSpan()}
+                2.1 Name of the University {requireSpan()}
+                <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
               </Typography>
-              <RadioGroup
-                row
-                name="location"
-                value={values?.location}
+              <TextField
+                autoComplete="off"
+                disabled={
+                  !formik?.values?.institutionDetails?.name
+                    ?.isClarificationRequired
+                }
+                // required
+                fullWidth
+                placeholder="Enter Name of the University"
+                name="universityName"
+                value={values?.universityName}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                sx={{ mt: 1, color: "grey" }}
-              >
-                {["Urban", "Semi-Urban", "Rural", "Tribal"].map((loc) => (
-                  <FormControlLabel
-                    key={loc}
-                    value={loc}
-                    control={
-                      <Radio
-                        disabled={
-                          !formik?.values?.institutionDetails?.locationType
-                            ?.isClarificationRequired
-                        }
-                        sx={{ color: "grey" }}
-                      />
-                    }
-                    label={loc}
-                  />
-                ))}
-              </RadioGroup>
-
-              {formik?.values?.institutionDetails?.locationType
+                error={touched.universityName && Boolean(errors.universityName)}
+                helperText={touched.universityName && errors.universityName}
+                size="medium"
+                sx={textField}
+              />
+              {formik?.values?.institutionDetails?.name
                 ?.isClarificationRequired && (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography color="error" variant="body2" mt={1}>
                     {
-                      formik?.values?.institutionDetails?.locationType
+                      formik?.values?.institutionDetails?.name
                         .clarificationMessage
                     }
                   </Typography>
@@ -1557,11 +899,11 @@ export default function GeneralInformation({
                       label="Clarification message"
                       multiline
                       rows={2}
-                      name="institutionDetails?.locationType.clarificationResponse"
+                      name={`institutionDetails.name.clarificationResponse`}
                       value={
                         getIn(
                           formik.values,
-                          "institutionDetails?.locationType.clarificationResponse"
+                          "institutionDetails.name.clarificationResponse"
                         ) || ""
                       }
                       onChange={formik.handleChange}
@@ -1569,1599 +911,87 @@ export default function GeneralInformation({
                       error={Boolean(
                         getIn(
                           formik.touched,
-                          "institutionDetails?.locationType.clarificationResponse"
+                          "institutionDetails.name.clarificationResponse"
                         ) &&
                           getIn(
                             formik.errors,
-                            "institutionDetails?.locationType.clarificationResponse"
+                            "institutionDetails.name.clarificationResponse"
                           )
                       )}
                       helperText={
                         getIn(
                           formik.touched,
-                          "institutionDetails?.locationType.clarificationResponse"
+                          "institutionDetails.name.clarificationResponse"
                         ) &&
                         getIn(
                           formik.errors,
-                          "institutionDetails?.locationType.clarificationResponse"
+                          "institutionDetails.name.clarificationResponse"
                         )
                       }
                     />
                   </FormControl>
                 </>
               )}
-            </FormControl>
-            <Grid size={12}>
-              {touched.location && errors.location && (
-                <Typography color="error" variant="caption">
-                  {errors.location}
-                </Typography>
-              )}
             </Grid>
-          </Grid>
-          {/* Website URL */}
-          <Grid size={{ xs: 12 }}>
-            <Typography variant="h6">
-              2.5 Website URL {requireSpan()}
-            </Typography>
-            <TextField
-              autoComplete="off"
-              disabled={
-                !formik?.values?.institutionDetails?.websiteUrl
-                  ?.isClarificationRequired
-              }
-              // required
-              fullWidth
-              placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
-              name="website"
-              value={values?.website}
-              onChange={handleChange}
-              onBlur={formik.handleBlur}
-              error={touched.website && Boolean(errors.website)}
-              helperText={touched.website && errors.website}
-              sx={textField}
-            />
-            {formik?.values?.institutionDetails?.websiteUrl
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.institutionDetails?.websiteUrl
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="institutionDetails.websiteUrl.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "institutionDetails?.websiteUrl.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.websiteUrl.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "institutionDetails?.websiteUrl.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "institutionDetails?.websiteUrl.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "institutionDetails?.websiteUrl.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          {/* Communication Details */}
-          <Grid size={12}>
-            <Box border={1} p={2} borderRadius={2}>
-              <Grid container spacing={2} rowGap={4}>
-                <Grid size={12}>
-                  <Typography variant="h6">
-                    2.6 Communication Details
-                  </Typography>
-                </Grid>
-                {/* Head Name */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" mb={1}>
-                    Name of the Head of the Institution
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.communicationDetails?.headOfInstitution
-                        ?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    // required
-                    fullWidth
-                    name="instiHeadName"
-                    value={formik.values?.instiHeadName}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      formik.touched.instiHeadName && errors.instiHeadName
-                    )}
-                    helperText={
-                      formik.touched.instiHeadName && errors.instiHeadName
-                    }
-                    placeholder="Institution Head Name"
-                    sx={textField}
-                  />
-
-                  {formik?.values?.communicationDetails?.headOfInstitution
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.communicationDetails
-                            ?.headOfInstitution?.clarificationMessage
-                        }
-                      </Typography>
-
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="communicationDetails?.headOfInstitution.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "communicationDetails?.headOfInstitution.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.headOfInstitution.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "communicationDetails?.headOfInstitution.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.headOfInstitution.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "communicationDetails?.headOfInstitution.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* Designation */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" mb={1}>
-                    Designation
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.communicationDetails?.headDesignation
-                        ?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    // required
-                    fullWidth
-                    name="instiDesignation"
-                    value={formik.values?.instiDesignation}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      touched.instiDesignation && errors.instiDesignation
-                    )}
-                    helperText={
-                      formik.touched.instiDesignation && errors.instiDesignation
-                    }
-                    placeholder="Enter the Designation"
-                    sx={textField}
-                  />
-                  {formik?.values?.communicationDetails?.headDesignation
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.communicationDetails?.headDesignation
-                            ?.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="communicationDetails?.headDesignation.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "communicationDetails?.headDesignation.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.headDesignation.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "communicationDetails?.headDesignation.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.headDesignation.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "communicationDetails?.headDesignation.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* Registered Mobile Number (with +91 and divider) */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" mb={1}>
-                    Registered Mobile Number
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    name="instiRegisteredMobile"
-                    disabled
-                    autoComplete="off"
-                    value={formik.values?.instiRegisteredMobile}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      touched.instiRegisteredMobile &&
-                        errors.instiRegisteredMobile
-                    )}
-                    helperText={
-                      touched.instiRegisteredMobile &&
-                      errors.instiRegisteredMobile
-                    }
-                    sx={textField}
-                    slotProps={{
-                      maxLength: 10,
-                      input: {
-                        inputMode: "numeric",
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <span
-                              style={{
-                                display: "flex",
-                                alignItems: "center",
-                                fontWeight: 500,
-                              }}
-                            >
-                              +91
-                              <Divider
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                  mx: 1,
-                                  height: 28,
-                                  bgcolor: theme.palette.divider,
-                                }}
-                              />
-                            </span>
-                          </InputAdornment>
-                        ),
-                      },
-                    }}
-                  />
-                </Grid>
-
-                {/* Alternate Mobile Number (with +91 and divider) */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" mb={1}>
-                    Alternate Number (Optional)
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    name="instiAlternateMobile"
-                    autoComplete="off"
-                    value={formik.values?.instiAlternateMobile}
-                    onChange={(e) => {
-                      const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
-                      if (onlyNums.length <= 10) {
-                        formik.setFieldValue("instiAlternateMobile", onlyNums);
-                      }
-                    }}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      touched.instiAlternateMobile &&
-                        errors.instiAlternateMobile
-                    )}
-                    helperText={
-                      touched.instiAlternateMobile &&
-                      errors.instiAlternateMobile
-                    }
-                    placeholder="Enter alternate mobile Number"
-                    sx={textField}
-                    slotProps={{
-                      maxLength: 10,
-                      input: {
-                        inputMode: "numeric",
-                        pattern: "[0-9]*",
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <span
-                              style={{
-                                display: "flex",
-                                alignItems: "center",
-                                fontWeight: 500,
-                              }}
-                            >
-                              +91
-                              <Divider
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                  mx: 1,
-                                  height: 28,
-                                  bgcolor: theme.palette.divider,
-                                }}
-                              />
-                            </span>
-                          </InputAdornment>
-                        ),
-                      },
-                    }}
-                    disabled={
-                      !formik?.values?.communicationDetails
-                        ?.alternateMobileNumber?.isClarificationRequired
-                    }
-                  />
-                  {formik?.values?.communicationDetails?.alternateMobileNumber
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.communicationDetails
-                            ?.alternateMobileNumber?.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="communicationDetails?.alternateMobileNumber.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "communicationDetails?.alternateMobileNumber.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.alternateMobileNumber.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "communicationDetails?.alternateMobileNumber.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.alternateMobileNumber.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "communicationDetails?.alternateMobileNumber.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* Registered Email */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" mb={1}>
-                    Registered Official e-mail
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    // required
-                    name="instiRegisteredEmail"
-                    disabled
-                    autoComplete="off"
-                    value={formik.values?.instiRegisteredEmail}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      touched.instiRegisteredEmail &&
-                        errors.instiRegisteredEmail
-                    )}
-                    helperText={
-                      touched.instiRegisteredEmail &&
-                      errors.instiRegisteredEmail
-                    }
-                    sx={textField}
-                  />
-                </Grid>
-
-                {/* Alternate Email */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" mb={1}>
-                    Alternate e-mail (Optional)
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.communicationDetails?.alternateEmailId
-                        ?.isClarificationRequired
-                    }
-                    fullWidth
-                    name="instiAlternateEmail"
-                    autoComplete="off"
-                    value={formik.values?.instiAlternateEmail}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      touched.instiAlternateEmail && errors.instiAlternateEmail
-                    )}
-                    helperText={
-                      touched.instiAlternateEmail && errors.instiAlternateEmail
-                    }
-                    placeholder="Enter alternate Email-id"
-                    sx={textField}
-                  />
-                  {formik?.values?.communicationDetails?.alternateEmailId
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.communicationDetails?.alternateEmailId
-                            .clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="communicationDetails?.alternateEmailId.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "communicationDetails?.alternateEmailId.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.alternateEmailId.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "communicationDetails?.alternateEmailId.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "communicationDetails?.alternateEmailId.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "communicationDetails?.alternateEmailId.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-              </Grid>
-            </Box>
-          </Grid>
-
-          {/* 1. IAQC */}
-          <Grid size={12}>
-            <Box border={1} p={2} borderRadius={2}>
-              <Grid container spacing={2} rowGap={4}>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" gutterBottom>
-                    2.7 Name of the IQAC Director {requireSpan()}
-                  </Typography>
-                  <TextField
-                    autoComplete="off"
-                    disabled={
-                      !formik?.values?.qualityAssuranceDetails?.iqacDirectorName
-                        ?.isClarificationRequired
-                    }
-                    // required
-                    fullWidth
-                    placeholder="Name of the IQAC Director"
-                    name="iqacName"
-                    value={formik.values?.iqacName}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={
-                      formik.touched.iqacName && Boolean(formik.errors.iqacName)
-                    }
-                    helperText={formik.touched.iqacName && errors.iqacName}
-                    sx={textField}
-                  />
-                  {formik?.values?.qualityAssuranceDetails?.iqacDirectorName
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.qualityAssuranceDetails
-                            ?.iqacDirectorName?.clarificationMessage
-                        }
-                      </Typography>
-
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* 2. Designation */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" gutterBottom>
-                    Designation {requireSpan()}
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.qualityAssuranceDetails
-                        ?.directorDesignation?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    // required
-                    fullWidth
-                    placeholder="Enter Designation"
-                    name="iqacDesignation"
-                    value={formik.values?.iqacDesignation}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={
-                      formik.touched.iqacDesignation &&
-                      Boolean(formik.errors.iqacDesignation)
-                    }
-                    helperText={
-                      formik.touched.iqacDesignation && errors.iqacDesignation
-                    }
-                    sx={textField}
-                  />
-                  {formik?.values?.qualityAssuranceDetails?.directorDesignation
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.qualityAssuranceDetails
-                            ?.directorDesignation.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="qualityAssuranceDetails.directorDesignation.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "qualityAssuranceDetails.directorDesignation.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.directorDesignation.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "qualityAssuranceDetails.directorDesignation.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.directorDesignation.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "qualityAssuranceDetails.directorDesignation.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* 3. Mobile Number */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" gutterBottom>
-                    Mobile Number {requireSpan()}
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.qualityAssuranceDetails
-                        ?.primaryMobileNumber?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    // required
-                    fullWidth
-                    name="iqacMobile"
-                    value={formik.values?.iqacMobile}
-                    placeholder="Enter your Mobile number"
-                    onChange={(e) => {
-                      const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
-                      if (onlyNums.length <= 10) {
-                        formik.setFieldValue("iqacMobile", onlyNums);
-                      }
-                    }}
-                    onBlur={formik.handleBlur}
-                    error={
-                      formik.touched.iqacMobile &&
-                      Boolean(formik.errors.iqacMobile)
-                    }
-                    helperText={formik.touched.iqacMobile && errors.iqacMobile}
-                    slotProps={{
-                      maxLength: 10,
-                      input: {
-                        inputMode: "numeric",
-                        pattern: "[0-9]*",
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <span
-                              style={{
-                                display: "flex",
-                                alignItems: "center",
-                                fontWeight: 500,
-                              }}
-                            >
-                              +91
-                              <Divider
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                  mx: 1,
-                                  height: 28,
-                                  bgcolor: theme.palette.divider,
-                                }}
-                              />
-                            </span>
-                          </InputAdornment>
-                        ),
-                      },
-                    }}
-                    sx={textField}
-                  />
-                  {formik?.values?.qualityAssuranceDetails?.primaryMobileNumber
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.qualityAssuranceDetails
-                            ?.primaryMobileNumber.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* 4. Alternate Mobile */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" gutterBottom>
-                    Alternate Number
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.qualityAssuranceDetails
-                        ?.alternateMobileNumber?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    fullWidth
-                    placeholder="Enter your mobile number"
-                    name="iqacAlternateMobile"
-                    value={formik.values?.iqacAlternateMobile}
-                    onChange={(e) => {
-                      const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
-                      if (onlyNums.length <= 10) {
-                        formik.setFieldValue("iqacAlternateMobile", onlyNums);
-                      }
-                    }}
-                    onBlur={formik.handleBlur}
-                    error={
-                      touched.iqacAlternateMobile &&
-                      Boolean(formik.errors.iqacAlternateMobile)
-                    }
-                    helperText={
-                      touched.iqacAlternateMobile && errors.iqacAlternateMobile
-                    }
-                    slotProps={{
-                      maxLength: 10,
-                      input: {
-                        inputMode: "numeric",
-                        pattern: "[0-9]*",
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <span
-                              style={{
-                                display: "flex",
-                                alignItems: "center",
-                                fontWeight: 500,
-                              }}
-                            >
-                              +91
-                              <Divider
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                  mx: 1,
-                                  height: 28,
-                                  bgcolor: theme.palette.divider,
-                                }}
-                              />
-                            </span>
-                          </InputAdornment>
-                        ),
-                      },
-                    }}
-                    sx={textField}
-                  />
-                  {formik?.values?.qualityAssuranceDetails
-                    ?.alternateMobileNumber?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.qualityAssuranceDetails
-                            ?.alternateMobileNumber.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* 5. Official Email */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" gutterBottom>
-                    Official e-mail {requireSpan()}
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.qualityAssuranceDetails?.officialEmailId
-                        ?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    // required
-                    fullWidth
-                    placeholder="Enter Email-id"
-                    name="iqacEmail"
-                    value={formik.values?.iqacEmail}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={
-                      formik.touched.iqacEmail &&
-                      Boolean(formik.errors.iqacEmail)
-                    }
-                    helperText={formik.touched.iqacEmail && errors.iqacEmail}
-                    sx={textField}
-                  />
-                  {formik?.values?.qualityAssuranceDetails?.officialEmailId
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.qualityAssuranceDetails
-                            ?.officialEmailId.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="qualityAssuranceDetails.officialEmailId.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "qualityAssuranceDetails.officialEmailId.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.officialEmailId.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "qualityAssuranceDetails.officialEmailId.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.officialEmailId.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "qualityAssuranceDetails.officialEmailId.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-
-                {/* 6. Alternate Email */}
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Typography variant="h6" gutterBottom>
-                    Alternate e-mail
-                  </Typography>
-                  <TextField
-                    disabled={
-                      !formik?.values?.qualityAssuranceDetails?.alternateEmailId
-                        ?.isClarificationRequired
-                    }
-                    autoComplete="off"
-                    fullWidth
-                    placeholder="Enter Email-id"
-                    name="iqacAlternateEmail"
-                    value={formik.values?.iqacAlternateEmail}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={
-                      touched.iqacAlternateEmail &&
-                      Boolean(formik.errors.iqacAlternateEmail)
-                    }
-                    helperText={
-                      touched.iqacAlternateEmail && errors.iqacAlternateEmail
-                    }
-                    sx={textField}
-                  />
-                  {formik?.values?.qualityAssuranceDetails?.alternateEmailId
-                    ?.isClarificationRequired && (
-                    <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
-                        {
-                          formik?.values?.qualityAssuranceDetails
-                            ?.alternateEmailId.clarificationMessage
-                        }
-                      </Typography>
-                      <FormControl component="fieldset" fullWidth>
-                        <TextField
-                          sx={textAreaStyle}
-                          label="Clarification message"
-                          multiline
-                          rows={2}
-                          name="qualityAssuranceDetails.alternateEmailId.clarificationResponse"
-                          value={
-                            getIn(
-                              formik.values,
-                              "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
-                            ) || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
-                            ) &&
-                              getIn(
-                                formik.errors,
-                                "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
-                              )
-                          )}
-                          helperText={
-                            getIn(
-                              formik.touched,
-                              "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
-                            ) &&
-                            getIn(
-                              formik.errors,
-                              "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
-                            )
-                          }
-                        />
-                      </FormControl>
-                    </>
-                  )}
-                </Grid>
-              </Grid>
-            </Box>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6">
-              2.8 Nature of the University (Established as per Act){" "}
-              {requireSpan()}
-            </Typography>
-            <SelectDropdown
-              fullWidth
-              // required
-              disabled={
-                !formik?.values?.classification?.natureByAct
-                  ?.isClarificationRequired
-              }
-              label={"Select"}
-              name={"natureOfUniversityAct"}
-              value={values["natureOfUniversityAct"]}
-              onChange={handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                touched["natureOfUniversityAct"] &&
-                Boolean(errors["natureOfUniversityAct"])
-              }
-              helperText={
-                touched["natureOfUniversityAct"] &&
-                errors["natureOfUniversityAct"]
-              }
-              options={UniversityActoptions}
-              sx={styeleTextDropdwon}
-              MenuProps={{
-                PaperProps: {
-                  sx: {
-                    borderRadius: "10px",
-                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-                    mt: 1,
-                    px: 14, // add horizontal padding
-                    py: 5, // add vertical padding
-                  },
-                },
-                MenuListProps: {
-                  disablePadding: true, // remove default list padding
-                },
-              }}
-            />
-            {formik?.values?.classification?.natureByAct
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.classification?.natureByAct
-                      .clarificationMessage
-                  }
-                </Typography>
-
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="classification.natureByAct.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "classification.natureByAct.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "classification.natureByAct.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "classification.natureByAct.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "classification.natureByAct.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "classification.natureByAct.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6">2.9 Special Status (If any) </Typography>
-            <SelectDropdown
-              disabled={
-                !formik?.values?.classification?.specialStatus
-                  ?.isClarificationRequired
-              }
-              fullWidth
-              label={"Select"}
-              name={"specialStatus"}
-              value={values["specialStatus"]}
-              onChange={handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                touched["specialStatus"] && Boolean(errors["specialStatus"])
-              }
-              helperText={touched["specialStatus"] && errors["specialStatus"]}
-              options={specialStatus}
-              sx={styeleTextDropdwon}
-            />
-            {formik?.values?.classification?.specialStatus
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.classification?.specialStatus
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="classification.specialStatus.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "classification.specialStatus.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "classification.specialStatus.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "classification.specialStatus.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "classification.specialStatus.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "classification.specialStatus.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" gutterBottom>
-              2.10 Nature of the University (by Management) {requireSpan()}
-            </Typography>
-            <SelectDropdown
-              disabled={
-                !formik?.values?.classification?.natureByManagement
-                  ?.isClarificationRequired
-              }
-              fullWidth
-              // required
-              label={"Select"}
-              name={"natureByManagement"}
-              value={values["natureByManagement"]}
-              onChange={handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                touched["natureByManagement"] &&
-                Boolean(errors["natureByManagement"])
-              }
-              helperText={
-                touched["natureByManagement"] && errors["natureByManagement"]
-              }
-              options={UniversityManagementoptions}
-              sx={styeleTextDropdwon}
-            />
-            {formik?.values?.classification?.natureByManagement
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.classification?.natureByManagement
-                      ?.clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="classification.natureByManagement.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "classification.natureByManagement.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "classification.natureByManagement.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "classification.natureByManagement.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "classification.natureByManagement.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "classification.natureByManagement.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" gutterBottom>
-              2.11 Specify the University by Gender {requireSpan()}
-            </Typography>
-            <SelectDropdown
-              disabled={
-                !formik?.values?.classification?.genderClassification
-                  ?.isClarificationRequired
-              }
-              fullWidth
-              // required
-              label={"Select"}
-              name={"genderSpecific"}
-              value={values["genderSpecific"]}
-              onChange={handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                touched["genderSpecific"] && Boolean(errors["genderSpecific"])
-              }
-              helperText={touched["genderSpecific"] && errors["genderSpecific"]}
-              options={genderTypeforUniversity}
-              sx={styeleTextDropdwon}
-            />
-            {formik?.values?.classification?.genderClassification
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.classification?.genderClassification
-                      .clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="classification.genderClassification.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "classification.genderClassification.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "classification.genderClassification.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "classification.genderClassification.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "classification.genderClassification.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "classification.genderClassification.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* Minority Status */}
-          <Grid size={12}>
-            <FormControl>
-              <Typography variant="h6">
-                2.12 Minority Status of the University {requireSpan()}
-              </Typography>
-              <RadioGroup
-                row
-                name="minorityStatus"
-                value={values?.minorityStatus}
-                onChange={(e) =>
-                  handleRadioChange(
-                    e,
-                    "minorityStatusYes",
-                    "minorityStatus",
-                    ""
-                  )
-                }
-                onBlur={handleBlur}
-                sx={{ mt: 2, color: "grey" }}
-              >
-                <FormControlLabel
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                  disabled={
-                    !formik?.values?.minorityStatusObj?.minorityInstitution
-                      ?.isClarificationRequired
-                  }
-                />
-                <FormControlLabel
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                  disabled={
-                    !formik?.values?.minorityStatusObj?.minorityInstitution
-                      ?.isClarificationRequired
-                  }
-                />
-              </RadioGroup>
-              {formik?.values?.minorityStatusObj?.minorityInstitution
-                ?.isClarificationRequired && (
-                <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
-                    {
-                      formik?.values?.minorityStatusObj?.minorityInstitution
-                        .clarificationMessage
-                    }
-                  </Typography>
-
-                  <FormControl component="fieldset" fullWidth>
-                    <TextField
-                      sx={textAreaStyle}
-                      label="Clarification message"
-                      multiline
-                      rows={2}
-                      name="minorityStatusObj.minorityInstitution.clarificationResponse"
-                      value={
-                        getIn(
-                          formik.values,
-                          "minorityStatusObj.minorityInstitution.clarificationResponse"
-                        ) || ""
-                      }
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={Boolean(
-                        getIn(
-                          formik.touched,
-                          "minorityStatusObj.minorityInstitution.clarificationResponse"
-                        ) &&
-                          getIn(
-                            formik.errors,
-                            "minorityStatusObj.minorityInstitution.clarificationResponse"
-                          )
-                      )}
-                      helperText={
-                        getIn(
-                          formik.touched,
-                          "minorityStatusObj.minorityInstitution.clarificationResponse"
-                        ) &&
-                        getIn(
-                          formik.errors,
-                          "minorityStatusObj.minorityInstitution.clarificationResponse"
-                        )
-                      }
-                    />
-                  </FormControl>
-                </>
-              )}
-            </FormControl>
-            <Grid>
-              {touched.minorityStatus && errors.minorityStatus && (
-                <>
-                  <Typography color="error" variant="caption">
-                    {errors.minorityStatus}
-                  </Typography>
-                </>
-              )}
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <Typography variant="h6">2.2 AISHE ID</Typography>
+              <TextField
+                autoComplete="off"
+                // required
+                fullWidth
+                value={values?.aisheId}
+                error={touched.aisheId && Boolean(errors.aisheId)}
+                helperText={touched.aisheId && errors.aisheId}
+                size="small"
+                sx={textField}
+                disabled={true}
+              />
             </Grid>
-          </Grid>
-          {values?.minorityStatus === "yes" && (
-            <Grid size={12}>
+
+            <Grid size={{ xs: 12, sm: 6 }} mt={4.5}>
               <MuiFileUploadComponent
+                // disabled={true}
                 disabled={
-                  !formik?.values?.minorityStatusObj
-                    ?.minorityCertificateDocument?.isClarificationRequired
+                  !formik?.values?.institutionDetails?.aisheCertificateDocument
+                    ?.isClarificationRequired
                 }
-                name={"minorityStatusYes"}
-                value={values?.minorityStatusYes}
+                name={"aisheCertificate"}
+                value={values?.aisheCertificate}
                 onClear={() => {
-                  handleFileClear(`minorityStatusYes`);
+                  handleFileClear(`aisheCertificate`);
                 }}
                 onFileSelect={async (file, error) => {
-                  await handleFileSelect(file, error, "minorityStatusYes");
+                  await handleFileSelect(file, error, "aisheCertificate");
                 }}
                 onUpload={async (file) => {
-                  const response = await handleUpload(
-                    file,
-                    "minorityStatusYes"
-                  );
+                  const response = await handleUpload(file, "aisheCertificate");
                   if (response?.success) {
-                    handleUploadSuccess(response, "minorityStatusYes");
+                    handleUploadSuccess(response, "aisheCertificate");
                     await formik.setFieldValue(
-                      "minorityStatusYesFileId",
+                      "aisheCertificateFileId",
                       response?.data?.mediaId || ""
                     );
                     return response;
                   }
                 }}
                 acceptedFileTypes=".pdf"
-                maxFileSizeMB={values?.minorityStatusFileSize}
+                maxFileSizeMB={values?.aisheCertificateFileSize}
                 fullWidth
                 fError={
-                  errors?.minorityStatusYes ||
-                  errors?.minorityStatusYesFileId ||
-                  (values?.minorityStatusYes &&
-                    !values?.minorityStatusYesFileId &&
-                    `Click the upload icon to upload the PDF.`)
+                  (formik.values?.aisheCertificate &&
+                    !formik.values?.aisheCertificateFileId &&
+                    `Click the upload icon to upload the PDF.`) ||
+                  errors?.aisheCertificateFileId ||
+                  errors?.aisheCertificate
                 }
                 onBlur={formik.handleBlur}
-                placeholder="Upload file"
-                mediaId={values.minorityStatusYesFileId || ""}
+                placeholder={"Upload AISHE certificate"}
+                // required
+                mediaId={values?.aisheCertificateFileId || ""}
                 formik={formik}
               />
-              {formik?.values?.minorityStatusObj?.minorityCertificateDocument
+
+              {formik?.values?.institutionDetails?.aisheCertificateDocument
                 ?.isClarificationRequired && (
                 <>
                   <Typography
@@ -3171,8 +1001,8 @@ export default function GeneralInformation({
                     sx={{ wordBreak: "break-word" }}
                   >
                     {
-                      formik?.values?.minorityStatusObj
-                        ?.minorityCertificateDocument?.clarificationMessage
+                      !formik?.values?.institutionDetails
+                        ?.aisheCertificateDocument.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -3181,11 +1011,11 @@ export default function GeneralInformation({
                       label="Clarification message"
                       multiline
                       rows={2}
-                      name="minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                      name="institutionDetails.aisheCertificateDocument.clarificationResponse"
                       value={
                         getIn(
                           formik.values,
-                          "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          "institutionDetails.aisheCertificateDocument.clarificationResponse"
                         ) || ""
                       }
                       onChange={formik.handleChange}
@@ -3193,21 +1023,21 @@ export default function GeneralInformation({
                       error={Boolean(
                         getIn(
                           formik.touched,
-                          "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          "institutionDetails.aisheCertificateDocument.clarificationResponse"
                         ) &&
                           getIn(
                             formik.errors,
-                            "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                            "institutionDetails.aisheCertificateDocument.clarificationResponse"
                           )
                       )}
                       helperText={
                         getIn(
                           formik.touched,
-                          "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          "institutionDetails.aisheCertificateDocument.clarificationResponse"
                         ) &&
                         getIn(
                           formik.errors,
-                          "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          "institutionDetails.aisheCertificateDocument.clarificationResponse"
                         )
                       }
                     />
@@ -3215,261 +1045,680 @@ export default function GeneralInformation({
                 </>
               )}
             </Grid>
-          )}
-
-          {/* Type of University */}
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <FormControl required>
-              <Typography variant="h6">
-                2.13 Type of University {requireSpan()}
-              </Typography>
-              <RadioGroup
-                row
-                name="typeOfUniversity"
-                value={values?.typeOfUniversity}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6">2.3 Address Line 1</Typography>
+              <TextField
+                // disabled={true}
+                disabled={
+                  !formik?.values?.institutionDetails?.addressLine1
+                    ?.isClarificationRequired
+                }
+                autoComplete="off"
+                // required
+                fullWidth
+                placeholder="Enter Address Line 1"
+                name="addressLine1"
+                value={values?.addressLine1}
                 onChange={handleChange}
-                sx={{ mt: 2, color: "grey" }}
-              >
-                <FormControlLabel
-                  value="Affiliating"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Affiliating"
-                  disabled={
-                    !formik?.values?.classification?.type
-                      ?.isClarificationRequired
-                  }
-                />
-                <FormControlLabel
-                  value="Unitary"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Unitary"
-                  disabled={
-                    !formik?.values?.classification?.type
-                      ?.isClarificationRequired
-                  }
-                />
-              </RadioGroup>
-              {touched.typeOfUniversity && errors.typeOfUniversity && (
-                <Typography color="error" variant="caption">
-                  {errors.typeOfUniversity}
-                </Typography>
-              )}
-            </FormControl>
-
-            {formik?.values?.classification?.type?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {formik?.values?.classification?.type?.clarificationMessage}
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="classification.type.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "classification.type.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "classification.type.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "classification.type.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "classification.type.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "classification.type.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-
-          {/* Specify Specific Type (Discipline) */}
-
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" gutterBottom>
-              2.14 Specify Specific Type (Discipline) {requireSpan()}
-              <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
-            </Typography>
-            <SelectDropdown
-              fullWidth
-              // required
-              disabled={
-                !formik?.values?.classification?.discipline
-                  ?.isClarificationRequired
-              }
-              label="Select"
-              name="specificType"
-              value={values?.specificType}
-              onChange={handleChange}
-              error={touched.specificType && Boolean(errors.specificType)}
-              helperText={touched.specificType && errors.specificType}
-              options={programTypesforUniversity}
-              sx={styeleTextDropdwon}
-            />
-
-            {formik?.values?.classification?.discipline
-              ?.isClarificationRequired && (
-              <>
-                <Typography
-                  component="div"
-                  color="error"
-                  variant="body2"
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {
-                    formik?.values?.classification?.discipline
-                      ?.clarificationMessage
-                  }
-                </Typography>
-                <FormControl component="fieldset" fullWidth>
-                  <TextField
-                    sx={textAreaStyle}
-                    label="Clarification message"
-                    multiline
-                    rows={2}
-                    name="classification.discipline.clarificationResponse"
-                    value={
-                      getIn(
-                        formik.values,
-                        "classification.discipline.clarificationResponse"
-                      ) || ""
-                    }
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={Boolean(
-                      getIn(
-                        formik.touched,
-                        "classification.discipline.clarificationResponse"
-                      ) &&
-                        getIn(
-                          formik.errors,
-                          "classification.discipline.clarificationResponse"
-                        )
-                    )}
-                    helperText={
-                      getIn(
-                        formik.touched,
-                        "classification.discipline.clarificationResponse"
-                      ) &&
-                      getIn(
-                        formik.errors,
-                        "classification.discipline.clarificationResponse"
-                      )
-                    }
-                  />
-                </FormControl>
-              </>
-            )}
-          </Grid>
-          {/* 12-15 Student counts */}
-
-          <Grid size={12}>
-            <Typography variant="h6" gutterBottom>
-              2.15 Number of students on roll by gender {requireSpan()}
-            </Typography>
-
-            <Box display="flex" gap={2} flexWrap="wrap">
-              {[
-                {
-                  label: "Male",
-                  name: "maleStudents",
-                  placeholder: "Enter the male count",
-                  label1: "male",
-                  calrificationName: "maleStudentsClarificationResponse",
-                },
-                {
-                  label: "Female",
-                  name: "femaleStudents",
-                  placeholder: "Enter the Female count",
-                  label1: "female",
-                  calrificationName: "femaleStudentsClarificationResponse",
-                },
-                {
-                  label: "Transgender",
-                  name: "transgenderStudents",
-                  placeholder: "Enter the Transgender count",
-                  label1: "transgender",
-                  calrificationName: "transgenderStudentsClarificationResponse",
-                },
-                {
-                  label: "Total",
-                  name: "totalStudents",
-                  label1: "total",
-                  disabled: true,
-                  calrificationName: "totalStudentsClarificationResponse",
-                },
-              ].map(
-                ({
-                  label,
-                  name,
-                  label1,
-                  disabled,
-                  placeholder,
-                  calrificationName,
-                }) => (
-                  <Grid
-                    size={{ xs: 6, sm: 3, md: 3 }}
-                    key={name}
-                    display="flex"
-                    flexDirection="column"
+                onBlur={handleBlur}
+                error={touched.addressLine1 && Boolean(errors.addressLine1)}
+                helperText={touched.addressLine1 && errors.addressLine1}
+                sx={textField}
+              />
+              {formik?.values?.institutionDetails?.addressLine1
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
                   >
-                    <Typography variant="body1" fontWeight={500} mb={0.5}>
-                      {label}
-                    </Typography>
+                    {
+                      formik?.values?.institutionDetails?.addressLine1
+                        .clarificationMessage
+                    }
+                  </Typography>
+
+                  <FormControl component="fieldset" fullWidth>
                     <TextField
-                      autoComplete="off"
-                      // required
-                      type="number"
-                      fullWidth
-                      name={name}
-                      placeholder={placeholder}
-                      value={values[name]}
-                      onChange={(e) => {
-                        const value = e.target.value;
-                        if (Number(value) < 0) return;
-                        handleChange(e);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "-" || e.key === "e" || e.key === "+") {
-                          e.preventDefault(); // block "-", "e", "+"
-                        }
-                      }}
-                      // inputProps={{ min: 0 }}
-                      onBlur={handleBlur}
-                      error={touched[name] && Boolean(errors[name])}
-                      helperText={touched[name] && errors[name]}
-                      sx={textField}
-                      disabled={
-                        !formik?.values?.studentEnrollment?.[label1]
-                          ?.isClarificationRequired
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.addressLine1.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.addressLine1.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.addressLine1.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.addressLine1.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.addressLine1.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.addressLine1.clarificationResponse"
+                        )
                       }
                     />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
 
-                    {formik?.values?.studentEnrollment?.[label1]
+            {/* Address Line 2 */}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6">
+                Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
+              </Typography>
+              <TextField
+                // disabled={true}
+                disabled={
+                  !formik?.values?.institutionDetails?.addressLine2
+                    ?.isClarificationRequired
+                }
+                autoComplete="off"
+                fullWidth
+                placeholder="Enter Address Line 2"
+                name="addressLine2"
+                value={values?.addressLine2}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.addressLine2 && Boolean(errors.addressLine2)}
+                helperText={touched.addressLine2 && errors.addressLine2}
+                sx={textField}
+              />
+              {formik?.values?.institutionDetails?.addressLine2
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.institutionDetails?.addressLine2
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.addressLine2.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.addressLine2.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.addressLine2.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.addressLine2.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.addressLine2.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.addressLine2.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            {/* State/UT */}
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <Typography variant="h6">State/UT</Typography>
+
+              <SelectDropdown
+                // disabled={true}
+                disabled={
+                  !formik?.values?.institutionDetails?.state
+                    ?.isClarificationRequired
+                }
+                // required
+                fullWidth
+                label={`${!values?.state ? "Select" : ""}`}
+                name="state"
+                value={values?.state}
+                onChange={handleChangeState}
+                onBlur={handleBlur}
+                error={touched.state && Boolean(errors.state)}
+                helperText={touched.state && errors.state}
+                options={sateOp}
+                sx={styeleTextDropdwon}
+              />
+              {formik?.values?.institutionDetails?.state
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.institutionDetails?.state
+                        .clarificationMessage
+                    }
+                  </Typography>
+
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.state.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.state.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.state.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.state.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.state.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.state.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            {/* District */}
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <Typography variant="h6">District</Typography>
+
+              <SelectDropdown
+                disabled={
+                  !formik?.values?.institutionDetails?.district
+                    ?.isClarificationRequired
+                }
+                // required
+                fullWidth
+                label={`${!values?.district ? "Select" : ""}`}
+                name="district"
+                value={values?.district}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.district && Boolean(errors.district)}
+                helperText={touched.district && errors.district}
+                options={districtOp}
+                sx={styeleTextDropdwon}
+              />
+              {formik?.values?.institutionDetails?.district
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.institutionDetails?.district
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.district.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.district.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.district.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.district.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.district.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.district.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            {/* Town/City */}
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <Typography variant="h6">Town/City</Typography>
+              <TextField
+                autoComplete="off"
+                disabled={
+                  !formik?.values?.institutionDetails?.townOrCity
+                    ?.isClarificationRequired
+                }
+                // required
+                fullWidth
+                name="city"
+                value={values?.city}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.city && Boolean(errors.city)}
+                helperText={touched.city && errors.city}
+                placeholder="Enter Town/City Name"
+                sx={textField}
+              />
+              {formik?.values?.institutionDetails?.townOrCity
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.institutionDetails?.townOrCity
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.townOrCity.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.townOrCity.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.townOrCity.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.townOrCity.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.townOrCity.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.townOrCity.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            {/* Pincode */}
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <Typography variant="h6">Pincode</Typography>
+              <TextField
+                disabled={
+                  !formik?.values?.institutionDetails?.pincode
+                    ?.isClarificationRequired
+                }
+                autoComplete="off"
+                // required
+                fullWidth
+                name="pincode"
+                value={values.pincode}
+                onChange={(e) => {
+                  // strip non‑digits & cap at 6
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+                  formik.setFieldValue("pincode", digits);
+                }}
+                onBlur={handleBlur}
+                error={touched.pincode && Boolean(errors.pincode)}
+                helperText={touched.pincode && errors.pincode}
+                placeholder="Enter Pincode"
+                sx={textField}
+                slotProps={{
+                  input: {
+                    maxLength: 6,
+                    inputMode: "numeric",
+                    pattern: "[0-9]*",
+                  },
+                }}
+              />
+              {formik?.values?.institutionDetails?.pincode
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.institutionDetails?.pincode
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.pincode.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.pincode.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.pincode.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.pincode.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.pincode.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.pincode.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            <Grid size={12}>
+              <FormControl>
+                <Typography variant="h6">
+                  2.4 Location (Type) {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="location"
+                  value={values?.location}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  sx={{ mt: 1, color: "grey" }}
+                >
+                  {["Urban", "Semi-Urban", "Rural", "Tribal"].map((loc) => (
+                    <FormControlLabel
+                      key={loc}
+                      value={loc}
+                      control={
+                        <Radio
+                          disabled={
+                            !formik?.values?.institutionDetails?.locationType
+                              ?.isClarificationRequired
+                          }
+                          sx={{ color: "grey" }}
+                        />
+                      }
+                      label={loc}
+                    />
+                  ))}
+                </RadioGroup>
+
+                {formik?.values?.institutionDetails?.locationType
+                  ?.isClarificationRequired && (
+                  <>
+                    <Typography
+                      component="div"
+                      color="error"
+                      variant="body2"
+                      sx={{ wordBreak: "break-word" }}
+                    >
+                      {
+                        formik?.values?.institutionDetails?.locationType
+                          .clarificationMessage
+                      }
+                    </Typography>
+                    <FormControl component="fieldset" fullWidth>
+                      <TextField
+                        sx={textAreaStyle}
+                        label="Clarification message"
+                        multiline
+                        rows={2}
+                        name="institutionDetails.locationType.clarificationResponse"
+                        value={
+                          getIn(
+                            formik.values,
+                            "institutionDetails.locationType.clarificationResponse"
+                          ) || ""
+                        }
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          getIn(
+                            formik.touched,
+                            "institutionDetails.locationType.clarificationResponse"
+                          ) &&
+                            getIn(
+                              formik.errors,
+                              "institutionDetails.locationType.clarificationResponse"
+                            )
+                        )}
+                        helperText={
+                          getIn(
+                            formik.touched,
+                            "institutionDetails.locationType.clarificationResponse"
+                          ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.locationType.clarificationResponse"
+                          )
+                        }
+                      />
+                    </FormControl>
+                  </>
+                )}
+              </FormControl>
+              <Grid size={12}>
+                {touched.location && errors.location && (
+                  <Typography color="error" variant="caption">
+                    {errors.location}
+                  </Typography>
+                )}
+              </Grid>
+            </Grid>
+            {/* Website URL */}
+            <Grid size={{ xs: 12 }}>
+              <Typography variant="h6">
+                2.5 Website URL {requireSpan()}
+              </Typography>
+              <TextField
+                autoComplete="off"
+                disabled={
+                  !formik?.values?.institutionDetails?.websiteUrl
+                    ?.isClarificationRequired
+                }
+                // required
+                fullWidth
+                placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
+                name="website"
+                value={values?.website}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={touched.website && Boolean(errors.website)}
+                helperText={touched.website && errors.website}
+                sx={textField}
+              />
+              {formik?.values?.institutionDetails?.websiteUrl
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.institutionDetails?.websiteUrl
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="institutionDetails.websiteUrl.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "institutionDetails.websiteUrl.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.websiteUrl.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "institutionDetails.websiteUrl.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "institutionDetails.websiteUrl.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "institutionDetails.websiteUrl.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+            {/* Communication Details */}
+            <Grid size={12}>
+              <Box border={1} p={2} borderRadius={2}>
+                <Grid container spacing={2} rowGap={4}>
+                  <Grid size={12}>
+                    <Typography variant="h6">
+                      2.6 Communication Details
+                    </Typography>
+                  </Grid>
+                  {/* Head Name */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" mb={1}>
+                      Name of the Head of the Institution
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.communicationDetails?.headOfInstitution
+                          ?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      // required
+                      fullWidth
+                      name="instiHeadName"
+                      value={formik.values?.instiHeadName}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        formik.touched.instiHeadName && errors.instiHeadName
+                      )}
+                      helperText={
+                        formik.touched.instiHeadName && errors.instiHeadName
+                      }
+                      placeholder="Institution Head Name"
+                      sx={textField}
+                    />
+
+                    {formik?.values?.communicationDetails?.headOfInstitution
                       ?.isClarificationRequired && (
                       <>
                         <Typography
@@ -3479,8 +1728,91 @@ export default function GeneralInformation({
                           sx={{ wordBreak: "break-word" }}
                         >
                           {
-                            formik?.values?.studentEnrollment?.[label1]
-                              ?.clarificationMessage
+                            formik?.values?.communicationDetails
+                              ?.headOfInstitution?.clarificationMessage
+                          }
+                        </Typography>
+
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="communicationDetails.headOfInstitution.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "communicationDetails.headOfInstitution.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "communicationDetails.headOfInstitution.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "communicationDetails.headOfInstitution.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "communicationDetails.headOfInstitution.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "communicationDetails.headOfInstitution.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* Designation */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" mb={1}>
+                      Designation
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.communicationDetails?.headDesignation
+                          ?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      // required
+                      fullWidth
+                      name="instiDesignation"
+                      value={formik.values?.instiDesignation}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        touched.instiDesignation && errors.instiDesignation
+                      )}
+                      helperText={
+                        formik.touched.instiDesignation &&
+                        errors.instiDesignation
+                      }
+                      placeholder="Enter the Designation"
+                      sx={textField}
+                    />
+                    {formik?.values?.communicationDetails?.headDesignation
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.communicationDetails
+                              ?.headDesignation?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -3489,11 +1821,11 @@ export default function GeneralInformation({
                             label="Clarification message"
                             multiline
                             rows={2}
-                            name={`studentEnrollment[${label1}]?.clarificationResponse`}
+                            name="communicationDetails.headDesignation.clarificationResponse"
                             value={
                               getIn(
                                 formik.values,
-                                `studentEnrollment[${label1}]?.clarificationResponse`
+                                "communicationDetails.headDesignation.clarificationResponse"
                               ) || ""
                             }
                             onChange={formik.handleChange}
@@ -3501,21 +1833,21 @@ export default function GeneralInformation({
                             error={Boolean(
                               getIn(
                                 formik.touched,
-                                `studentEnrollment[${label1}]?.clarificationResponse`
+                                "communicationDetails.headDesignation.clarificationResponse"
                               ) &&
                                 getIn(
                                   formik.errors,
-                                  `studentEnrollment[${label1}]?.clarificationResponse`
+                                  "communicationDetails.headDesignation.clarificationResponse"
                                 )
                             )}
                             helperText={
                               getIn(
                                 formik.touched,
-                                `studentEnrollment[${label1}]?.clarificationResponse`
+                                "communicationDetails.headDesignation.clarificationResponse"
                               ) &&
                               getIn(
                                 formik.errors,
-                                `studentEnrollment[${label1}]?.clarificationResponse`
+                                "communicationDetails.headDesignation.clarificationResponse"
                               )
                             }
                           />
@@ -3523,145 +1855,1834 @@ export default function GeneralInformation({
                       </>
                     )}
                   </Grid>
-                )
-              )}
-            </Box>
-          </Grid>
 
-          {/* Previously Accredited */}
-          <Grid size={12}>
-            <FormControl
-              error={
-                touched.previouslyAccredited &&
-                Boolean(errors.previouslyAccredited)
-              }
-            >
-              <Typography variant="h6">
-                2.16 Are you previously accredited or not ? &nbsp;
-                <HelpTooltip title="NAAC Accreditation Status" />
-              </Typography>
-              <RadioGroup
-                disabled={true}
-                row
-                name="previouslyAccredited"
-                value={values?.previouslyAccredited}
-                onChange={handleChange}
-                sx={{ mt: 2, color: "grey" }}
-              >
-                <FormControlLabel
-                  disabled={true}
-                  value="yes"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="Yes"
-                />
-                <FormControlLabel
-                  value="no"
-                  control={<Radio sx={{ color: "grey" }} />}
-                  label="No"
-                  disabled={isPreviouslyAccreditedToggle}
-                />
-              </RadioGroup>
-              <Grid size={12}>
-                {touched.previouslyAccredited &&
-                  errors.previouslyAccredited && (
-                    <Typography color="error" variant="caption">
-                      {errors.previouslyAccredited}
+                  {/* Registered Mobile Number (with +91 and divider) */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" mb={1}>
+                      Registered Mobile Number
                     </Typography>
-                  )}
+                    <TextField
+                      fullWidth
+                      name="instiRegisteredMobile"
+                      disabled
+                      autoComplete="off"
+                      value={formik.values?.instiRegisteredMobile}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        touched.instiRegisteredMobile &&
+                          errors.instiRegisteredMobile
+                      )}
+                      helperText={
+                        touched.instiRegisteredMobile &&
+                        errors.instiRegisteredMobile
+                      }
+                      sx={textField}
+                      slotProps={{
+                        maxLength: 10,
+                        input: {
+                          inputMode: "numeric",
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <span
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  fontWeight: 500,
+                                }}
+                              >
+                                +91
+                                <Divider
+                                  orientation="vertical"
+                                  flexItem
+                                  sx={{
+                                    mx: 1,
+                                    height: 28,
+                                    bgcolor: theme.palette.divider,
+                                  }}
+                                />
+                              </span>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
+                    />
+                  </Grid>
+
+                  {/* Alternate Mobile Number (with +91 and divider) */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" mb={1}>
+                      Alternate Number (Optional)
+                    </Typography>
+                    <TextField
+                      fullWidth
+                      name="instiAlternateMobile"
+                      autoComplete="off"
+                      value={formik.values?.instiAlternateMobile}
+                      onChange={(e) => {
+                        const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
+                        if (onlyNums.length <= 10) {
+                          formik.setFieldValue(
+                            "instiAlternateMobile",
+                            onlyNums
+                          );
+                        }
+                      }}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        touched.instiAlternateMobile &&
+                          errors.instiAlternateMobile
+                      )}
+                      helperText={
+                        touched.instiAlternateMobile &&
+                        errors.instiAlternateMobile
+                      }
+                      placeholder="Enter alternate mobile Number"
+                      sx={textField}
+                      slotProps={{
+                        maxLength: 10,
+                        input: {
+                          inputMode: "numeric",
+                          pattern: "[0-9]*",
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <span
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  fontWeight: 500,
+                                }}
+                              >
+                                +91
+                                <Divider
+                                  orientation="vertical"
+                                  flexItem
+                                  sx={{
+                                    mx: 1,
+                                    height: 28,
+                                    bgcolor: theme.palette.divider,
+                                  }}
+                                />
+                              </span>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
+                      disabled={
+                        !formik?.values?.communicationDetails
+                          ?.alternateMobileNumber?.isClarificationRequired
+                      }
+                    />
+                    {formik?.values?.communicationDetails?.alternateMobileNumber
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.communicationDetails
+                              ?.alternateMobileNumber?.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="communicationDetails.alternateMobileNumber.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "communicationDetails.alternateMobileNumber.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "communicationDetails.alternateMobileNumber.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "communicationDetails.alternateMobileNumber.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "communicationDetails.alternateMobileNumber.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "communicationDetails.alternateMobileNumber.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* Registered Email */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" mb={1}>
+                      Registered Official e-mail
+                    </Typography>
+                    <TextField
+                      fullWidth
+                      // required
+                      name="instiRegisteredEmail"
+                      disabled
+                      autoComplete="off"
+                      value={formik.values?.instiRegisteredEmail}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        touched.instiRegisteredEmail &&
+                          errors.instiRegisteredEmail
+                      )}
+                      helperText={
+                        touched.instiRegisteredEmail &&
+                        errors.instiRegisteredEmail
+                      }
+                      sx={textField}
+                    />
+                  </Grid>
+
+                  {/* Alternate Email */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" mb={1}>
+                      Alternate e-mail (Optional)
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.communicationDetails?.alternateEmailId
+                          ?.isClarificationRequired
+                      }
+                      fullWidth
+                      name="instiAlternateEmail"
+                      autoComplete="off"
+                      value={formik.values?.instiAlternateEmail}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        touched.instiAlternateEmail &&
+                          errors.instiAlternateEmail
+                      )}
+                      helperText={
+                        touched.instiAlternateEmail &&
+                        errors.instiAlternateEmail
+                      }
+                      placeholder="Enter alternate Email-id"
+                      sx={textField}
+                    />
+                    {formik?.values?.communicationDetails?.alternateEmailId
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.communicationDetails
+                              ?.alternateEmailId.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="communicationDetails.alternateEmailId.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "communicationDetails.alternateEmailId.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "communicationDetails.alternateEmailId.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "communicationDetails.alternateEmailId.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "communicationDetails.alternateEmailId.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "communicationDetails.alternateEmailId.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+                </Grid>
+              </Box>
+            </Grid>
+
+            {/* 1. IAQC */}
+            <Grid size={12}>
+              <Box border={1} p={2} borderRadius={2}>
+                <Grid container spacing={2} rowGap={4}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" gutterBottom>
+                      2.7 Name of the IQAC Director {requireSpan()}
+                    </Typography>
+                    <TextField
+                      autoComplete="off"
+                      disabled={
+                        !formik?.values?.qualityAssuranceDetails
+                          ?.iqacDirectorName?.isClarificationRequired
+                      }
+                      // required
+                      fullWidth
+                      placeholder="Name of the IQAC Director"
+                      name="iqacName"
+                      value={formik.values?.iqacName}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.iqacName &&
+                        Boolean(formik.errors.iqacName)
+                      }
+                      helperText={formik.touched.iqacName && errors.iqacName}
+                      sx={textField}
+                    />
+                    {formik?.values?.qualityAssuranceDetails?.iqacDirectorName
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.qualityAssuranceDetails
+                              ?.iqacDirectorName?.clarificationMessage
+                          }
+                        </Typography>
+
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* 2. Designation */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" gutterBottom>
+                      Designation {requireSpan()}
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.qualityAssuranceDetails
+                          ?.directorDesignation?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      // required
+                      fullWidth
+                      placeholder="Enter Designation"
+                      name="iqacDesignation"
+                      value={formik.values?.iqacDesignation}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.iqacDesignation &&
+                        Boolean(formik.errors.iqacDesignation)
+                      }
+                      helperText={
+                        formik.touched.iqacDesignation && errors.iqacDesignation
+                      }
+                      sx={textField}
+                    />
+                    {formik?.values?.qualityAssuranceDetails
+                      ?.directorDesignation?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.qualityAssuranceDetails
+                              ?.directorDesignation.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* 3. Mobile Number */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" gutterBottom>
+                      Mobile Number {requireSpan()}
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.qualityAssuranceDetails
+                          ?.primaryMobileNumber?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      // required
+                      fullWidth
+                      name="iqacMobile"
+                      value={formik.values?.iqacMobile}
+                      placeholder="Enter your Mobile number"
+                      onChange={(e) => {
+                        const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
+                        if (onlyNums.length <= 10) {
+                          formik.setFieldValue("iqacMobile", onlyNums);
+                        }
+                      }}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.iqacMobile &&
+                        Boolean(formik.errors.iqacMobile)
+                      }
+                      helperText={
+                        formik.touched.iqacMobile && errors.iqacMobile
+                      }
+                      slotProps={{
+                        maxLength: 10,
+                        input: {
+                          inputMode: "numeric",
+                          pattern: "[0-9]*",
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <span
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  fontWeight: 500,
+                                }}
+                              >
+                                +91
+                                <Divider
+                                  orientation="vertical"
+                                  flexItem
+                                  sx={{
+                                    mx: 1,
+                                    height: 28,
+                                    bgcolor: theme.palette.divider,
+                                  }}
+                                />
+                              </span>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
+                      sx={textField}
+                    />
+                    {formik?.values?.qualityAssuranceDetails
+                      ?.primaryMobileNumber?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.qualityAssuranceDetails
+                              ?.primaryMobileNumber.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* 4. Alternate Mobile */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" gutterBottom>
+                      Alternate Number
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.qualityAssuranceDetails
+                          ?.alternateMobileNumber?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      fullWidth
+                      placeholder="Enter your mobile number"
+                      name="iqacAlternateMobile"
+                      value={formik.values?.iqacAlternateMobile}
+                      onChange={(e) => {
+                        const onlyNums = e.target.value.replace(/\D/g, ""); // remove non-digits
+                        if (onlyNums.length <= 10) {
+                          formik.setFieldValue("iqacAlternateMobile", onlyNums);
+                        }
+                      }}
+                      onBlur={formik.handleBlur}
+                      error={
+                        touched.iqacAlternateMobile &&
+                        Boolean(formik.errors.iqacAlternateMobile)
+                      }
+                      helperText={
+                        touched.iqacAlternateMobile &&
+                        errors.iqacAlternateMobile
+                      }
+                      slotProps={{
+                        maxLength: 10,
+                        input: {
+                          inputMode: "numeric",
+                          pattern: "[0-9]*",
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <span
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  fontWeight: 500,
+                                }}
+                              >
+                                +91
+                                <Divider
+                                  orientation="vertical"
+                                  flexItem
+                                  sx={{
+                                    mx: 1,
+                                    height: 28,
+                                    bgcolor: theme.palette.divider,
+                                  }}
+                                />
+                              </span>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
+                      sx={textField}
+                    />
+                    {formik?.values?.qualityAssuranceDetails
+                      ?.alternateMobileNumber?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.qualityAssuranceDetails
+                              ?.alternateMobileNumber.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* 5. Official Email */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" gutterBottom>
+                      Official e-mail {requireSpan()}
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.qualityAssuranceDetails
+                          ?.officialEmailId?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      // required
+                      fullWidth
+                      placeholder="Enter Email-id"
+                      name="iqacEmail"
+                      value={formik.values?.iqacEmail}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.iqacEmail &&
+                        Boolean(formik.errors.iqacEmail)
+                      }
+                      helperText={formik.touched.iqacEmail && errors.iqacEmail}
+                      sx={textField}
+                    />
+                    {formik?.values?.qualityAssuranceDetails?.officialEmailId
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.qualityAssuranceDetails
+                              ?.officialEmailId.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+
+                  {/* 6. Alternate Email */}
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Typography variant="h6" gutterBottom>
+                      Alternate e-mail
+                    </Typography>
+                    <TextField
+                      disabled={
+                        !formik?.values?.qualityAssuranceDetails
+                          ?.alternateEmailId?.isClarificationRequired
+                      }
+                      autoComplete="off"
+                      fullWidth
+                      placeholder="Enter Email-id"
+                      name="iqacAlternateEmail"
+                      value={formik.values?.iqacAlternateEmail}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        touched.iqacAlternateEmail &&
+                        Boolean(formik.errors.iqacAlternateEmail)
+                      }
+                      helperText={
+                        touched.iqacAlternateEmail && errors.iqacAlternateEmail
+                      }
+                      sx={textField}
+                    />
+                    {formik?.values?.qualityAssuranceDetails?.alternateEmailId
+                      ?.isClarificationRequired && (
+                      <>
+                        <Typography
+                          component="div"
+                          color="error"
+                          variant="body2"
+                          sx={{ wordBreak: "break-word" }}
+                        >
+                          {
+                            formik?.values?.qualityAssuranceDetails
+                              ?.alternateEmailId.clarificationMessage
+                          }
+                        </Typography>
+                        <FormControl component="fieldset" fullWidth>
+                          <TextField
+                            sx={textAreaStyle}
+                            label="Clarification message"
+                            multiline
+                            rows={2}
+                            name="qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                            value={
+                              getIn(
+                                formik.values,
+                                "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                              ) || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                              ) &&
+                                getIn(
+                                  formik.errors,
+                                  "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                                )
+                            )}
+                            helperText={
+                              getIn(
+                                formik.touched,
+                                "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                              ) &&
+                              getIn(
+                                formik.errors,
+                                "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                              )
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    )}
+                  </Grid>
+                </Grid>
+              </Box>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6">
+                2.8 Nature of the University (Established as per Act){" "}
+                {requireSpan()}
+              </Typography>
+              <SelectDropdown
+                fullWidth
+                // required
+                disabled={
+                  !formik?.values?.classification?.natureByAct
+                    ?.isClarificationRequired
+                }
+                label={"Select"}
+                name={"natureOfUniversityAct"}
+                value={values["natureOfUniversityAct"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["natureOfUniversityAct"] &&
+                  Boolean(errors["natureOfUniversityAct"])
+                }
+                helperText={
+                  touched["natureOfUniversityAct"] &&
+                  errors["natureOfUniversityAct"]
+                }
+                options={UniversityActoptions}
+                sx={styeleTextDropdwon}
+                MenuProps={{
+                  PaperProps: {
+                    sx: {
+                      borderRadius: "10px",
+                      boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                      mt: 1,
+                      px: 14, // add horizontal padding
+                      py: 5, // add vertical padding
+                    },
+                  },
+                  MenuListProps: {
+                    disablePadding: true, // remove default list padding
+                  },
+                }}
+              />
+              {formik?.values?.classification?.natureByAct
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.classification?.natureByAct
+                        .clarificationMessage
+                    }
+                  </Typography>
+
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="classification.natureByAct.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "classification.natureByAct.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "classification.natureByAct.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "classification.natureByAct.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "classification.natureByAct.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "classification.natureByAct.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6">2.9 Special Status (If any) </Typography>
+              <SelectDropdown
+                disabled={
+                  !formik?.values?.classification?.specialStatus
+                    ?.isClarificationRequired
+                }
+                fullWidth
+                label={"Select"}
+                name={"specialStatus"}
+                value={values["specialStatus"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["specialStatus"] && Boolean(errors["specialStatus"])
+                }
+                helperText={touched["specialStatus"] && errors["specialStatus"]}
+                options={specialStatus}
+                sx={styeleTextDropdwon}
+              />
+              {formik?.values?.classification?.specialStatus
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.classification?.specialStatus
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="classification.specialStatus.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "classification.specialStatus.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "classification.specialStatus.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "classification.specialStatus.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "classification.specialStatus.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "classification.specialStatus.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6" gutterBottom>
+                2.10 Nature of the University (by Management) {requireSpan()}
+              </Typography>
+              <SelectDropdown
+                disabled={
+                  !formik?.values?.classification?.natureByManagement
+                    ?.isClarificationRequired
+                }
+                fullWidth
+                // required
+                label={"Select"}
+                name={"natureByManagement"}
+                value={values["natureByManagement"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["natureByManagement"] &&
+                  Boolean(errors["natureByManagement"])
+                }
+                helperText={
+                  touched["natureByManagement"] && errors["natureByManagement"]
+                }
+                options={UniversityManagementoptions}
+                sx={styeleTextDropdwon}
+              />
+              {formik?.values?.classification?.natureByManagement
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.classification?.natureByManagement
+                        ?.clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="classification.natureByManagement.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "classification.natureByManagement.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "classification.natureByManagement.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "classification.natureByManagement.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "classification.natureByManagement.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "classification.natureByManagement.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6" gutterBottom>
+                2.11 Specify the University by Gender {requireSpan()}
+              </Typography>
+              <SelectDropdown
+                disabled={
+                  !formik?.values?.classification?.genderClassification
+                    ?.isClarificationRequired
+                }
+                fullWidth
+                // required
+                label={"Select"}
+                name={"genderSpecific"}
+                value={values["genderSpecific"]}
+                onChange={handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  touched["genderSpecific"] && Boolean(errors["genderSpecific"])
+                }
+                helperText={
+                  touched["genderSpecific"] && errors["genderSpecific"]
+                }
+                options={genderTypeforUniversity}
+                sx={styeleTextDropdwon}
+              />
+              {formik?.values?.classification?.genderClassification
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.classification?.genderClassification
+                        .clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="classification.genderClassification.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "classification.genderClassification.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "classification.genderClassification.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "classification.genderClassification.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "classification.genderClassification.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "classification.genderClassification.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            {/* Minority Status */}
+            <Grid size={12}>
+              <FormControl>
+                <Typography variant="h6">
+                  2.12 Minority Status of the University {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="minorityStatus"
+                  value={values?.minorityStatus}
+                  onChange={(e) =>
+                    handleRadioChange(
+                      e,
+                      "minorityStatusYes",
+                      "minorityStatus",
+                      ""
+                    )
+                  }
+                  onBlur={handleBlur}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                    disabled={
+                      !formik?.values?.minorityStatusObj?.minorityInstitution
+                        ?.isClarificationRequired
+                    }
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={
+                      !formik?.values?.minorityStatusObj?.minorityInstitution
+                        ?.isClarificationRequired
+                    }
+                  />
+                </RadioGroup>
+                {formik?.values?.minorityStatusObj?.minorityInstitution
+                  ?.isClarificationRequired && (
+                  <>
+                    <Typography
+                      component="div"
+                      color="error"
+                      variant="body2"
+                      sx={{ wordBreak: "break-word" }}
+                    >
+                      {
+                        formik?.values?.minorityStatusObj?.minorityInstitution
+                          .clarificationMessage
+                      }
+                    </Typography>
+
+                    <FormControl component="fieldset" fullWidth>
+                      <TextField
+                        sx={textAreaStyle}
+                        label="Clarification message"
+                        multiline
+                        rows={2}
+                        name="minorityStatusObj.minorityInstitution.clarificationResponse"
+                        value={
+                          getIn(
+                            formik.values,
+                            "minorityStatusObj.minorityInstitution.clarificationResponse"
+                          ) || ""
+                        }
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          getIn(
+                            formik.touched,
+                            "minorityStatusObj.minorityInstitution.clarificationResponse"
+                          ) &&
+                            getIn(
+                              formik.errors,
+                              "minorityStatusObj.minorityInstitution.clarificationResponse"
+                            )
+                        )}
+                        helperText={
+                          getIn(
+                            formik.touched,
+                            "minorityStatusObj.minorityInstitution.clarificationResponse"
+                          ) &&
+                          getIn(
+                            formik.errors,
+                            "minorityStatusObj.minorityInstitution.clarificationResponse"
+                          )
+                        }
+                      />
+                    </FormControl>
+                  </>
+                )}
+              </FormControl>
+              <Grid>
+                {touched.minorityStatus && errors.minorityStatus && (
+                  <>
+                    <Typography color="error" variant="caption">
+                      {errors.minorityStatus}
+                    </Typography>
+                  </>
+                )}
               </Grid>
-            </FormControl>
+            </Grid>
+            {values?.minorityStatus === "yes" && (
+              <Grid size={12}>
+                <MuiFileUploadComponent
+                  disabled={
+                    !formik?.values?.minorityStatusObj
+                      ?.minorityCertificateDocument?.isClarificationRequired
+                  }
+                  name={"minorityStatusYes"}
+                  value={values?.minorityStatusYes}
+                  onClear={() => {
+                    handleFileClear(`minorityStatusYes`);
+                  }}
+                  onFileSelect={async (file, error) => {
+                    await handleFileSelect(file, error, "minorityStatusYes");
+                  }}
+                  onUpload={async (file) => {
+                    const response = await handleUpload(
+                      file,
+                      "minorityStatusYes"
+                    );
+                    if (response?.success) {
+                      handleUploadSuccess(response, "minorityStatusYes");
+                      await formik.setFieldValue(
+                        "minorityStatusYesFileId",
+                        response?.data?.mediaId || ""
+                      );
+                      return response;
+                    }
+                  }}
+                  acceptedFileTypes=".pdf"
+                  maxFileSizeMB={values?.minorityStatusFileSize}
+                  fullWidth
+                  fError={
+                    errors?.minorityStatusYes ||
+                    errors?.minorityStatusYesFileId ||
+                    (values?.minorityStatusYes &&
+                      !values?.minorityStatusYesFileId &&
+                      `Click the upload icon to upload the PDF.`)
+                  }
+                  onBlur={formik.handleBlur}
+                  placeholder="Upload file"
+                  mediaId={values.minorityStatusYesFileId || ""}
+                  formik={formik}
+                />
+                {formik?.values?.minorityStatusObj?.minorityCertificateDocument
+                  ?.isClarificationRequired && (
+                  <>
+                    <Typography
+                      component="div"
+                      color="error"
+                      variant="body2"
+                      sx={{ wordBreak: "break-word" }}
+                    >
+                      {
+                        formik?.values?.minorityStatusObj
+                          ?.minorityCertificateDocument?.clarificationMessage
+                      }
+                    </Typography>
+                    <FormControl component="fieldset" fullWidth>
+                      <TextField
+                        sx={textAreaStyle}
+                        label="Clarification message"
+                        multiline
+                        rows={2}
+                        name="minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                        value={
+                          getIn(
+                            formik.values,
+                            "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          ) || ""
+                        }
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={Boolean(
+                          getIn(
+                            formik.touched,
+                            "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          ) &&
+                            getIn(
+                              formik.errors,
+                              "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                            )
+                        )}
+                        helperText={
+                          getIn(
+                            formik.touched,
+                            "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          ) &&
+                          getIn(
+                            formik.errors,
+                            "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          )
+                        }
+                      />
+                    </FormControl>
+                  </>
+                )}
+              </Grid>
+            )}
 
-            {formik.values?.previouslyAccredited === "yes" && (
-              <Box>
-                {formik.values?.previouslyAccreditedYes.map((item, index) => (
-                  <Box key={index}>
-                    <Grid container spacing={2} alignItems="center">
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <TextField
-                          disabled={
-                            !formik?.values?.accreditationRecords?.[index]
-                              ?.cycle?.isClarificationRequired
-                          }
-                          autoComplete="off"
-                          // required
-                          placeholder="Enter Cycle details"
-                          fullWidth
-                          name={`previouslyAccreditedYes[${index}].cycle`}
-                          value={item.cycle}
-                          onInput={(e) => {
-                            e.target.value = e.target.value
-                              .replace(/[^0-9]/g, "")
-                              .slice(0, 5);
-                          }}
-                          onChange={formik.handleChange}
-                          error={
-                            !!formik.errors.previouslyAccreditedYes?.[index]
-                              ?.cycle
-                          }
-                          helperText={
-                            formik.errors.previouslyAccreditedYes?.[index]
-                              ?.cycle
-                          }
-                          sx={textField}
-                        />
+            {/* Type of University */}
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <FormControl required>
+                <Typography variant="h6">
+                  2.13 Type of University {requireSpan()}
+                </Typography>
+                <RadioGroup
+                  row
+                  name="typeOfUniversity"
+                  value={values?.typeOfUniversity}
+                  onChange={handleChange}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    value="Affiliating"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Affiliating"
+                    disabled={
+                      !formik?.values?.classification?.type
+                        ?.isClarificationRequired
+                    }
+                  />
+                  <FormControlLabel
+                    value="Unitary"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Unitary"
+                    disabled={
+                      !formik?.values?.classification?.type
+                        ?.isClarificationRequired
+                    }
+                  />
+                </RadioGroup>
+                {touched.typeOfUniversity && errors.typeOfUniversity && (
+                  <Typography color="error" variant="caption">
+                    {errors.typeOfUniversity}
+                  </Typography>
+                )}
+              </FormControl>
 
-                        {formik?.values?.accreditationRecords?.[index]?.cycle
-                          ?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                formik?.values?.accreditationRecords?.[index]
-                                  ?.cycle?.clarificationMessage
+              {formik?.values?.classification?.type
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {formik?.values?.classification?.type?.clarificationMessage}
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="classification.type.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "classification.type.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "classification.type.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "classification.type.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "classification.type.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "classification.type.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+
+            {/* Specify Specific Type (Discipline) */}
+
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography variant="h6" gutterBottom>
+                2.14 Specify Specific Type (Discipline) {requireSpan()}
+                <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
+              </Typography>
+              <SelectDropdown
+                fullWidth
+                // required
+                disabled={
+                  !formik?.values?.classification?.discipline
+                    ?.isClarificationRequired
+                }
+                label="Select"
+                name="specificType"
+                value={values?.specificType}
+                onChange={handleChange}
+                error={touched.specificType && Boolean(errors.specificType)}
+                helperText={touched.specificType && errors.specificType}
+                options={programTypesforUniversity}
+                sx={styeleTextDropdwon}
+              />
+
+              {formik?.values?.classification?.discipline
+                ?.isClarificationRequired && (
+                <>
+                  <Typography
+                    component="div"
+                    color="error"
+                    variant="body2"
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {
+                      formik?.values?.classification?.discipline
+                        ?.clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl component="fieldset" fullWidth>
+                    <TextField
+                      sx={textAreaStyle}
+                      label="Clarification message"
+                      multiline
+                      rows={2}
+                      name="classification.discipline.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "classification.discipline.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={Boolean(
+                        getIn(
+                          formik.touched,
+                          "classification.discipline.clarificationResponse"
+                        ) &&
+                          getIn(
+                            formik.errors,
+                            "classification.discipline.clarificationResponse"
+                          )
+                      )}
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "classification.discipline.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "classification.discipline.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              )}
+            </Grid>
+            {/* 12-15 Student counts */}
+
+            <Grid size={12}>
+              <Typography variant="h6" gutterBottom>
+                2.15 Number of students on roll by gender {requireSpan()}
+              </Typography>
+
+              <Box display="flex" gap={2} flexWrap="wrap">
+                {[
+                  {
+                    label: "Male",
+                    name: "maleStudents",
+                    placeholder: "Enter the male count",
+                    label1: "male",
+                    calrificationName: "maleStudentsClarificationResponse",
+                  },
+                  {
+                    label: "Female",
+                    name: "femaleStudents",
+                    placeholder: "Enter the Female count",
+                    label1: "female",
+                    calrificationName: "femaleStudentsClarificationResponse",
+                  },
+                  {
+                    label: "Transgender",
+                    name: "transgenderStudents",
+                    placeholder: "Enter the Transgender count",
+                    label1: "transgender",
+                    calrificationName:
+                      "transgenderStudentsClarificationResponse",
+                  },
+                  {
+                    label: "Total",
+                    name: "totalStudents",
+                    label1: "total",
+                    disabled: true,
+                    calrificationName: "totalStudentsClarificationResponse",
+                  },
+                ].map(
+                  ({
+                    label,
+                    name,
+                    label1,
+                    disabled,
+                    placeholder,
+                    calrificationName,
+                  }) => (
+                    <Grid
+                      size={{ xs: 6, sm: 3, md: 3 }}
+                      key={name}
+                      display="flex"
+                      flexDirection="column"
+                    >
+                      <Typography variant="body1" fontWeight={500} mb={0.5}>
+                        {label}
+                      </Typography>
+                      <TextField
+                        autoComplete="off"
+                        // required
+                        type="number"
+                        fullWidth
+                        name={name}
+                        placeholder={placeholder}
+                        value={values[name]}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          if (Number(value) < 0) return;
+                          handleChange(e);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "-" || e.key === "e" || e.key === "+") {
+                            e.preventDefault(); // block "-", "e", "+"
+                          }
+                        }}
+                        // inputProps={{ min: 0 }}
+                        onBlur={handleBlur}
+                        error={touched[name] && Boolean(errors[name])}
+                        helperText={touched[name] && errors[name]}
+                        sx={textField}
+                        disabled={
+                          !formik?.values?.studentEnrollment?.[label1]
+                            ?.isClarificationRequired
+                        }
+                      />
+
+                      {formik?.values?.studentEnrollment?.[label1]
+                        ?.isClarificationRequired && (
+                        <>
+                          <Typography
+                            component="div"
+                            color="error"
+                            variant="body2"
+                            sx={{ wordBreak: "break-word" }}
+                          >
+                            {
+                              formik?.values?.studentEnrollment?.[label1]
+                                ?.clarificationMessage
+                            }
+                          </Typography>
+                          <FormControl component="fieldset" fullWidth>
+                            <TextField
+                              sx={textAreaStyle}
+                              label="Clarification message"
+                              multiline
+                              rows={2}
+                              name={`studentEnrollment[${label1}].clarificationResponse`}
+                              value={
+                                getIn(
+                                  formik.values,
+                                  `studentEnrollment[${label1}].clarificationResponse`
+                                ) || ""
                               }
-                            </Typography>
-
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="Clarification message"
-                                multiline
-                                rows={2}
-                                name={`accreditationRecords[${index}]?.cycle?.clarificationResponse`}
-                                value={
-                                  getIn(
-                                    formik.values,
-                                    `accreditationRecords[${index}]?.cycle?.clarificationResponse`
-                                  ) || ""
-                                }
-                                onChange={formik.handleChange}
-                                onBlur={formik.handleBlur}
-                                error={Boolean(
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.cycle?.clarificationResponse`
-                                  ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `accreditationRecords[${index}]?.cycle?.clarificationResponse`
-                                    )
-                                )}
-                                helperText={
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.cycle?.clarificationResponse`
-                                  ) &&
+                              onChange={formik.handleChange}
+                              onBlur={formik.handleBlur}
+                              error={Boolean(
+                                getIn(
+                                  formik.touched,
+                                  `studentEnrollment[${label1}].clarificationResponse`
+                                ) &&
                                   getIn(
                                     formik.errors,
-                                    `accreditationRecords[${index}]?.cycle?.clarificationResponse`
+                                    `studentEnrollment[${label1}].clarificationResponse`
                                   )
+                              )}
+                              helperText={
+                                getIn(
+                                  formik.touched,
+                                  `studentEnrollment[${label1}].clarificationResponse`
+                                ) &&
+                                getIn(
+                                  formik.errors,
+                                  `studentEnrollment[${label1}].clarificationResponse`
+                                )
+                              }
+                            />
+                          </FormControl>
+                        </>
+                      )}
+                    </Grid>
+                  )
+                )}
+              </Box>
+            </Grid>
+
+            {/* Previously Accredited */}
+            <Grid size={12}>
+              <FormControl
+                error={
+                  touched.previouslyAccredited &&
+                  Boolean(errors.previouslyAccredited)
+                }
+              >
+                <Typography variant="h6">
+                  2.16 Are you previously accredited or not ? &nbsp;
+                  <HelpTooltip title="NAAC Accreditation Status" />
+                </Typography>
+                <RadioGroup
+                  disabled={true}
+                  row
+                  name="previouslyAccredited"
+                  value={values?.previouslyAccredited}
+                  onChange={handleChange}
+                  sx={{ mt: 2, color: "grey" }}
+                >
+                  <FormControlLabel
+                    disabled={true}
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="Yes"
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label="No"
+                    disabled={isPreviouslyAccreditedToggle}
+                  />
+                </RadioGroup>
+                <Grid size={12}>
+                  {touched.previouslyAccredited &&
+                    errors.previouslyAccredited && (
+                      <Typography color="error" variant="caption">
+                        {errors.previouslyAccredited}
+                      </Typography>
+                    )}
+                </Grid>
+              </FormControl>
+
+              {formik.values?.previouslyAccredited === "yes" && (
+                <Box>
+                  {formik.values?.previouslyAccreditedYes.map((item, index) => (
+                    <Box key={index}>
+                      <Grid container spacing={2} alignItems="center">
+                        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                          <TextField
+                            disabled={
+                              !formik?.values?.accreditationRecords?.[index]
+                                ?.cycle?.isClarificationRequired
+                            }
+                            autoComplete="off"
+                            // required
+                            placeholder="Enter Cycle details"
+                            fullWidth
+                            name={`previouslyAccreditedYes[${index}].cycle`}
+                            value={item.cycle}
+                            onInput={(e) => {
+                              e.target.value = e.target.value
+                                .replace(/[^0-9]/g, "")
+                                .slice(0, 5);
+                            }}
+                            onChange={formik.handleChange}
+                            error={
+                              !!formik.errors.previouslyAccreditedYes?.[index]
+                                ?.cycle
+                            }
+                            helperText={
+                              formik.errors.previouslyAccreditedYes?.[index]
+                                ?.cycle
+                            }
+                            sx={textField}
+                          />
+
+                          {formik?.values?.accreditationRecords?.[index]?.cycle
+                            ?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.accreditationRecords?.[index]
+                                    ?.cycle?.clarificationMessage
                                 }
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                      </Grid>
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        {/* <TextField
+                              </Typography>
+
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="Clarification message"
+                                  multiline
+                                  rows={2}
+                                  name={`accreditationRecords[${index}].cycle.clarificationResponse`}
+                                  value={
+                                    getIn(
+                                      formik.values,
+                                      `accreditationRecords[${index}].cycle.clarificationResponse`
+                                    ) || ""
+                                  }
+                                  onChange={formik.handleChange}
+                                  onBlur={formik.handleBlur}
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].cycle.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `accreditationRecords[${index}].cycle.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].cycle.clarificationResponse`
+                                    ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `accreditationRecords[${index}].cycle.clarificationResponse`
+                                    )
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Grid>
+                        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                          {/* <TextField
                         autoComplete="off"
                         // required
                         placeholder="Enter Grade"
@@ -3673,285 +3694,290 @@ export default function GeneralInformation({
                         helperText={formik.errors.previouslyAccreditedYes?.[index]?.grade}
                         sx={textField}
                       /> */}
-                        <SelectDropdown
-                          disabled={
-                            !formik?.values?.accreditationRecords?.[index]
-                              ?.grade?.isClarificationRequired
-                          }
-                          fullWidth
-                          // required
-                          label="Select Grade"
-                          name={`previouslyAccreditedYes[${index}].grade`}
-                          value={
-                            formik.values.previouslyAccreditedYes?.[index]
-                              ?.grade || ""
-                          }
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={Boolean(
-                            formik.touched.previouslyAccreditedYes?.[index]
-                              ?.grade &&
+                          <SelectDropdown
+                            disabled={
+                              !formik?.values?.accreditationRecords?.[index]
+                                ?.grade?.isClarificationRequired
+                            }
+                            fullWidth
+                            // required
+                            label="Select Grade"
+                            name={`previouslyAccreditedYes[${index}].grade`}
+                            value={
+                              formik.values.previouslyAccreditedYes?.[index]
+                                ?.grade || ""
+                            }
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={Boolean(
+                              formik.touched.previouslyAccreditedYes?.[index]
+                                ?.grade &&
+                                formik.errors.previouslyAccreditedYes?.[index]
+                                  ?.grade
+                            )}
+                            helperText={
+                              formik.touched.previouslyAccreditedYes?.[index]
+                                ?.grade &&
                               formik.errors.previouslyAccreditedYes?.[index]
                                 ?.grade
-                          )}
-                          helperText={
-                            formik.touched.previouslyAccreditedYes?.[index]
-                              ?.grade &&
-                            formik.errors.previouslyAccreditedYes?.[index]
-                              ?.grade
-                          }
-                          options={[
-                            { label: "A++", value: "1" },
-                            { label: "A+", value: "2" },
-                            { label: "A", value: "3" },
-                            { label: "B++", value: "4" },
-                            { label: "B+", value: "5" },
-                            { label: "B", value: "6" },
-                            { label: "C", value: "7" },
-                            { label: "D", value: "8" },
-                          ]}
-                          sx={styeleTextDropdwon}
-                        />
-
-                        {formik?.values?.accreditationRecords?.[index]?.grade
-                          ?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                formik?.values?.accreditationRecords?.[index]
-                                  ?.grade?.clarificationMessage
-                              }
-                            </Typography>
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="Clarification message"
-                                multiline
-                                rows={2}
-                                name={`accreditationRecords[${index}]?.grade?.clarificationResponse`}
-                                value={
-                                  getIn(
-                                    formik.values,
-                                    `accreditationRecords[${index}]?.grade?.clarificationResponse`
-                                  ) || ""
-                                }
-                                onChange={formik.handleChange}
-                                onBlur={formik.handleBlur}
-                                error={Boolean(
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.grade?.clarificationResponse`
-                                  ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `accreditationRecords[${index}]?.grade?.clarificationResponse`
-                                    )
-                                )}
-                                helperText={
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.grade?.clarificationResponse`
-                                  ) &&
-                                  getIn(
-                                    formik.errors,
-                                    `accreditationRecords[${index}]?.grade?.clarificationResponse`
-                                  )
-                                }
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                      </Grid>
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                        <TextField
-                          disabled={
-                            !formik?.values?.accreditationRecords?.[index]?.cgpa
-                              ?.isClarificationRequired
-                          }
-                          autoComplete="off"
-                          // required
-                          placeholder="Enter CGPA"
-                          fullWidth
-                          name={`previouslyAccreditedYes[${index}].cgpa`}
-                          value={item.cgpa}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
-                              formik.setFieldValue(
-                                `previouslyAccreditedYes[${index}].cgpa`,
-                                val
-                              );
                             }
-                          }}
-                          error={
-                            !!formik.errors.previouslyAccreditedYes?.[index]
-                              ?.cgpa
-                          }
-                          helperText={
-                            formik.errors.previouslyAccreditedYes?.[index]?.cgpa
-                          }
-                          sx={textField}
-                        />
+                            options={[
+                              { label: "A++", value: "1" },
+                              { label: "A+", value: "2" },
+                              { label: "A", value: "3" },
+                              { label: "B++", value: "4" },
+                              { label: "B+", value: "5" },
+                              { label: "B", value: "6" },
+                              { label: "C", value: "7" },
+                              { label: "D", value: "8" },
+                            ]}
+                            sx={styeleTextDropdwon}
+                          />
 
-                        {formik?.values?.accreditationRecords?.[index]?.cgpa
-                          ?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                formik?.values?.accreditationRecords?.[index]
-                                  ?.cgpa?.clarificationMessage
-                              }
-                            </Typography>
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="Clarification message"
-                                multiline
-                                rows={2}
-                                name={`accreditationRecords[${index}]?.cgpa?.clarificationResponse`}
-                                value={
-                                  getIn(
-                                    formik.values,
-                                    `accreditationRecords[${index}]?.cgpa?.clarificationResponse`
-                                  ) || ""
+                          {formik?.values?.accreditationRecords?.[index]?.grade
+                            ?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.accreditationRecords?.[index]
+                                    ?.grade?.clarificationMessage
                                 }
-                                onChange={formik.handleChange}
-                                onBlur={formik.handleBlur}
-                                error={Boolean(
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.cgpa?.clarificationResponse`
-                                  ) &&
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="Clarification message"
+                                  multiline
+                                  rows={2}
+                                  name={`accreditationRecords[${index}].grade.clarificationResponse`}
+                                  value={
+                                    getIn(
+                                      formik.values,
+                                      `accreditationRecords[${index}].grade.clarificationResponse`
+                                    ) || ""
+                                  }
+                                  onChange={formik.handleChange}
+                                  onBlur={formik.handleBlur}
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].grade.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `accreditationRecords[${index}].grade.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].grade.clarificationResponse`
+                                    ) &&
                                     getIn(
                                       formik.errors,
-                                      `accreditationRecords[${index}]?.cgpa?.clarificationResponse`
+                                      `accreditationRecords[${index}].grade.clarificationResponse`
                                     )
-                                )}
-                                helperText={
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.cgpa?.clarificationResponse`
-                                  ) &&
-                                  getIn(
-                                    formik.errors,
-                                    `accreditationRecords[${index}]?.cgpa?.clarificationResponse`
-                                  )
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Grid>
+                        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                          <TextField
+                            disabled={
+                              !formik?.values?.accreditationRecords?.[index]
+                                ?.cgpa?.isClarificationRequired
+                            }
+                            autoComplete="off"
+                            // required
+                            placeholder="Enter CGPA"
+                            fullWidth
+                            name={`previouslyAccreditedYes[${index}].cgpa`}
+                            value={item.cgpa}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
+                                formik.setFieldValue(
+                                  `previouslyAccreditedYes[${index}].cgpa`,
+                                  val
+                                );
+                              }
+                            }}
+                            error={
+                              !!formik.errors.previouslyAccreditedYes?.[index]
+                                ?.cgpa
+                            }
+                            helperText={
+                              formik.errors.previouslyAccreditedYes?.[index]
+                                ?.cgpa
+                            }
+                            sx={textField}
+                          />
+
+                          {formik?.values?.accreditationRecords?.[index]?.cgpa
+                            ?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.accreditationRecords?.[index]
+                                    ?.cgpa?.clarificationMessage
                                 }
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                      </Grid>
-                      <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
-                        <DatePicker
-                          disabled={
-                            !formik?.values?.accreditationRecords?.[index]
-                              ?.declarationDate?.isClarificationRequired
-                          }
-                          label="Date of Declaration"
-                          name={`previouslyAccreditedYes[${index}].declarationDate`}
-                          value={
-                            item.declarationDate
-                              ? dayjs(item.declarationDate)
-                              : null
-                          }
-                          onChange={(value) => {
-                            const field = `previouslyAccreditedYes[${index}].declarationDate`;
-                            setFieldValue(field, value);
-                            setFieldTouched(field, true, true); // mark as touched
-                          }}
-                          slotProps={{
-                            textField: {
-                              require: true,
-                              helperText:
-                                formik.touched.previouslyAccreditedYes?.[index]
-                                  ?.declarationDate &&
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.declarationDate
-                                  ? formik.errors.previouslyAccreditedYes[index]
-                                      .declarationDate
-                                  : " ",
-                              error: Boolean(
-                                formik.touched.previouslyAccreditedYes?.[index]
-                                  ?.declarationDate &&
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="Clarification message"
+                                  multiline
+                                  rows={2}
+                                  name={`accreditationRecords[${index}].cgpa.clarificationResponse`}
+                                  value={
+                                    getIn(
+                                      formik.values,
+                                      `accreditationRecords[${index}].cgpa.clarificationResponse`
+                                    ) || ""
+                                  }
+                                  onChange={formik.handleChange}
+                                  onBlur={formik.handleBlur}
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].cgpa.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `accreditationRecords[${index}].cgpa.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].cgpa.clarificationResponse`
+                                    ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `accreditationRecords[${index}].cgpa.clarificationResponse`
+                                    )
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Grid>
+                        <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
+                          <DatePicker
+                            disabled={
+                              !formik?.values?.accreditationRecords?.[index]
+                                ?.declarationDate?.isClarificationRequired
+                            }
+                            label="Date of Declaration"
+                            name={`previouslyAccreditedYes[${index}].declarationDate`}
+                            value={
+                              item.declarationDate
+                                ? dayjs(item.declarationDate)
+                                : null
+                            }
+                            onChange={(value) => {
+                              const field = `previouslyAccreditedYes[${index}].declarationDate`;
+                              setFieldValue(field, value);
+                              setFieldTouched(field, true, true); // mark as touched
+                            }}
+                            slotProps={{
+                              textField: {
+                                require: true,
+                                helperText:
+                                  formik.touched.previouslyAccreditedYes?.[
+                                    index
+                                  ]?.declarationDate &&
                                   formik.errors.previouslyAccreditedYes?.[index]
                                     ?.declarationDate
-                              ),
-                              onblur: handleBlur,
-                              size: "small",
-                              style: textField,
-                            },
-                          }}
-                          minDate={minYear}
-                          maxDate={maxDate}
-                        />
+                                    ? formik.errors.previouslyAccreditedYes[
+                                        index
+                                      ].declarationDate
+                                    : " ",
+                                error: Boolean(
+                                  formik.touched.previouslyAccreditedYes?.[
+                                    index
+                                  ]?.declarationDate &&
+                                    formik.errors.previouslyAccreditedYes?.[
+                                      index
+                                    ]?.declarationDate
+                                ),
+                                onblur: handleBlur,
+                                size: "small",
+                                style: textField,
+                              },
+                            }}
+                            minDate={minYear}
+                            maxDate={maxDate}
+                          />
 
-                        {formik?.values?.accreditationRecords?.[index]
-                          ?.declarationDate?.isClarificationRequired && (
-                          <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
-                              {
-                                formik?.values?.accreditationRecords?.[index]
-                                  ?.declarationDate?.clarificationMessage
-                              }
-                            </Typography>
-                            <FormControl component="fieldset" fullWidth>
-                              <TextField
-                                sx={textAreaStyle}
-                                label="Clarification message"
-                                multiline
-                                rows={2}
-                                name={`accreditationRecords[${index}]?.declarationDate?.clarificationResponse`}
-                                value={
-                                  getIn(
-                                    formik.values,
-                                    `accreditationRecords[${index}]?.declarationDate?.clarificationResponse`
-                                  ) || ""
+                          {formik?.values?.accreditationRecords?.[index]
+                            ?.declarationDate?.isClarificationRequired && (
+                            <>
+                              <Typography
+                                component="div"
+                                color="error"
+                                variant="body2"
+                                sx={{ wordBreak: "break-word" }}
+                              >
+                                {
+                                  formik?.values?.accreditationRecords?.[index]
+                                    ?.declarationDate?.clarificationMessage
                                 }
-                                onChange={formik.handleChange}
-                                onBlur={formik.handleBlur}
-                                error={Boolean(
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.declarationDate?.clarificationResponse`
-                                  ) &&
+                              </Typography>
+                              <FormControl component="fieldset" fullWidth>
+                                <TextField
+                                  sx={textAreaStyle}
+                                  label="Clarification message"
+                                  multiline
+                                  rows={2}
+                                  name={`accreditationRecords[${index}].declarationDate.clarificationResponse`}
+                                  value={
+                                    getIn(
+                                      formik.values,
+                                      `accreditationRecords[${index}].declarationDate.clarificationResponse`
+                                    ) || ""
+                                  }
+                                  onChange={formik.handleChange}
+                                  onBlur={formik.handleBlur}
+                                  error={Boolean(
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].declarationDate.clarificationResponse`
+                                    ) &&
+                                      getIn(
+                                        formik.errors,
+                                        `accreditationRecords[${index}].declarationDate.clarificationResponse`
+                                      )
+                                  )}
+                                  helperText={
+                                    getIn(
+                                      formik.touched,
+                                      `accreditationRecords[${index}].declarationDate.clarificationResponse`
+                                    ) &&
                                     getIn(
                                       formik.errors,
-                                      `accreditationRecords[${index}]?.declarationDate?.clarificationResponse`
+                                      `accreditationRecords[${index}].declarationDate.clarificationResponse`
                                     )
-                                )}
-                                helperText={
-                                  getIn(
-                                    formik.touched,
-                                    `accreditationRecords[${index}]?.declarationDate?.clarificationResponse`
-                                  ) &&
-                                  getIn(
-                                    formik.errors,
-                                    `accreditationRecords[${index}]?.declarationDate?.clarificationResponse`
-                                  )
-                                }
-                              />
-                            </FormControl>
-                          </>
-                        )}
-                      </Grid>
+                                  }
+                                />
+                              </FormControl>
+                            </>
+                          )}
+                        </Grid>
 
-                      {/* <Grid size={12}>
+                        {/* <Grid size={12}>
                         {index ===
                           values?.previouslyAccreditedYes.length - 1 && (
                           <Box>
@@ -3985,32 +4011,27 @@ export default function GeneralInformation({
                           </Box>
                         )}
                       </Grid> */}
-                    </Grid>
-                  </Box>
-                ))}
-              </Box>
-            )}
-          </Grid>
-          <Grid
-            container
-            justifyContent="center"
-            sx={{ mt: 2 }}
-            size={{ xs: 12 }}
-          >
-            <Grid item>
-              <Button
-                variant="contained"
-                color="warning"
-                onClick={() => {
-                  saveBasicEligibilityData();
-                }}
-              >
-                Update
-              </Button>
+                      </Grid>
+                    </Box>
+                  ))}
+                </Box>
+              )}
+            </Grid>
+            <Grid
+              container
+              justifyContent="center"
+              sx={{ mt: 2 }}
+              size={{ xs: 12 }}
+            >
+              <Grid item>
+                <Button variant="contained" color="warning" type="submit">
+                  Update
+                </Button>
+              </Grid>
             </Grid>
           </Grid>
-        </Grid>
-      </Container>
+        </Container>
+      </form>
     </Box>
   );
 }
