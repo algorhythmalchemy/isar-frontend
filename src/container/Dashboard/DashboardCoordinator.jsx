@@ -30,15 +30,11 @@ import {
   PieChart,
   Pie,
   Cell,
-  RadialBarChart,
-  RadialBar,
 } from "recharts";
 import {
   CheckCircle as CheckCircleIcon,
   Pending as PendingIcon,
   Assignment as AssignmentIcon,
-  Speed as SpeedIcon,
-  PriorityHigh as PriorityIcon,
   HourglassEmpty as HourglassIcon,
   Refresh as RefreshIcon,
   ArrowDropUp as ArrowDropUpIcon,
@@ -56,8 +52,6 @@ const CoordinatorDashboard = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const isMediumScreen = useMediaQuery(theme.breakpoints.between("sm", "md"));
   const [activePriority, setActivePriority] = useState("ALL");
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
   const { userInfo } = useAuth();
   const reviewerId = userInfo?.subId?.toLowerCase();
 
@@ -330,7 +324,6 @@ const CoordinatorDashboard = () => {
         container
         spacing={isSmallScreen ? 1 : 2}
         sx={{
-          // mb: isSmallScreen ? 2 : 3,
           flexGrow: 1,
           display: "flex",
           flexWrap: "wrap",
@@ -406,7 +399,6 @@ const CoordinatorDashboard = () => {
         container
         spacing={isSmallScreen ? 1 : 2}
         sx={{
-          // mb: isSmallScreen ? 2 : 3,
           flexGrow: 1,
           display: "flex",
           flexWrap: "wrap",
@@ -428,7 +420,6 @@ const CoordinatorDashboard = () => {
               borderRadius: 2,
               boxShadow: theme.shadows[1],
               height: "85%",
-              // maxHeight: "500px",
               display: "flex",
               flexDirection: "column",
               background: `linear-gradient(135deg, ${alpha(
@@ -509,9 +500,9 @@ const CoordinatorDashboard = () => {
                 0.9
               )} 0%, ${alpha(theme.palette.background.paper, 0.95)} 100%)`,
               border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
-              width: "100%", // Ensure it takes full width of its container
-              minWidth: "100%", // Prevent shrinking
-              overflow: "auto", // Add scroll if content is too wide
+              width: "100%",
+              minWidth: "100%",
+              overflow: "auto",
             }}
           >
             {/* Combined Title and Filter Row */}
@@ -584,11 +575,10 @@ const CoordinatorDashboard = () => {
             {/* Table Content */}
             {filteredAssignments.length > 0 ? (
               <>
-                {/* <Table sx={{ minWidth: 650 }} aria-label="assignments table"> */}
                 <Table
                   sx={{
                     minWidth: 650,
-                    width: "100%", // Ensure table takes full width of container
+                    width: "100%",
                   }}
                   aria-label="assignments table"
                 >
@@ -647,24 +637,22 @@ const CoordinatorDashboard = () => {
                         </TableSortLabel>
                       </TableCell>
                       {!isSmallScreen && (
-                        <>
-                          <TableCell
-                            sx={{ fontWeight: "bold" }}
-                            sortDirection={
-                              orderBy === "daysPending" ? order : false
+                        <TableCell
+                          sx={{ fontWeight: "bold" }}
+                          sortDirection={
+                            orderBy === "daysPending" ? order : false
+                          }
+                        >
+                          <TableSortLabel
+                            active={orderBy === "daysPending"}
+                            direction={
+                              orderBy === "daysPending" ? order : "asc"
                             }
+                            onClick={() => handleRequestSort("daysPending")}
                           >
-                            <TableSortLabel
-                              active={orderBy === "daysPending"}
-                              direction={
-                                orderBy === "daysPending" ? order : "asc"
-                              }
-                              onClick={() => handleRequestSort("daysPending")}
-                            >
-                              Days Pending
-                            </TableSortLabel>
-                          </TableCell>
-                        </>
+                            Days Pending
+                          </TableSortLabel>
+                        </TableCell>
                       )}
                     </TableRow>
                   </TableHead>
@@ -729,26 +717,24 @@ const CoordinatorDashboard = () => {
                           </Box>
                         </TableCell>
                         {!isSmallScreen && (
-                          <>
-                            <TableCell>
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  gap: 1,
-                                }}
-                              >
-                                <HourglassIcon
-                                  fontSize="small"
-                                  color="action"
-                                  sx={{ opacity: 0.7 }}
-                                />
-                                <Typography variant="body2" fontWeight={500}>
-                                  {formatDaysPending(assignment.daysPending)}
-                                </Typography>
-                              </Box>
-                            </TableCell>
-                          </>
+                          <TableCell>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1,
+                              }}
+                            >
+                              <HourglassIcon
+                                fontSize="small"
+                                color="action"
+                                sx={{ opacity: 0.7 }}
+                              />
+                              <Typography variant="body2" fontWeight={500}>
+                                {formatDaysPending(assignment.daysPending)}
+                              </Typography>
+                            </Box>
+                          </TableCell>
                         )}
                       </TableRow>
                     ))}
@@ -993,70 +979,6 @@ const StatCard = ({
         </Typography>
       </CardContent>
     </Card>
-  );
-};
-
-const PerformanceMetric = ({ label, value, trend, trendValue }) => {
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
-
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        py: 1,
-        borderBottom: `1px solid ${theme.palette.divider}`,
-        "&:last-child": {
-          borderBottom: "none",
-        },
-      }}
-    >
-      <Typography
-        variant="body2"
-        color="text.secondary"
-        sx={{ fontSize: isSmallScreen ? "0.75rem" : "0.875rem" }}
-      >
-        {label}
-      </Typography>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-        <Typography
-          variant="body2"
-          fontWeight="bold"
-          sx={{ fontSize: isSmallScreen ? "0.75rem" : "0.875rem" }}
-        >
-          {value}
-        </Typography>
-        {trend === "up" ? (
-          <ArrowDropUpIcon
-            sx={{
-              color: theme.palette.success.main,
-              fontSize: isSmallScreen ? "1rem" : "1.25rem",
-            }}
-          />
-        ) : (
-          <ArrowDropDownIcon
-            sx={{
-              color: theme.palette.error.main,
-              fontSize: isSmallScreen ? "1rem" : "1.25rem",
-            }}
-          />
-        )}
-        <Typography
-          variant="caption"
-          sx={{
-            color:
-              trend === "up"
-                ? theme.palette.success.main
-                : theme.palette.error.main,
-            fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
-          }}
-        >
-          {trendValue}
-        </Typography>
-      </Box>
-    </Box>
   );
 };
 
