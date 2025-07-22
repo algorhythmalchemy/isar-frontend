@@ -1526,6 +1526,10 @@ const ClarificationCollege = () => {
                         />
                       );
                     })}
+                  <Tab
+                    label="Current Data"
+                    {...a11yProps(clarificationHistData?.data?.length)}
+                  />
                 </Tabs>
               </Box>
               {clarificationHistData &&
@@ -1540,6 +1544,19 @@ const ClarificationCollege = () => {
                     </CustomTabPanel>
                   );
                 })}
+              <CustomTabPanel
+                value={tabvalue}
+                index={clarificationHistData?.data?.length}
+              >
+                <DynamicStepsUI
+                  previewData={{
+                    ...previewData,
+                    generalInformation: previewData?.generalInformationForClg,
+                    academicInformation: previewData?.academicInformationForClg,
+                  }}
+                  type={institutionData?.orgType}
+                />
+              </CustomTabPanel>
             </Box>
           </Grid>
         )}
