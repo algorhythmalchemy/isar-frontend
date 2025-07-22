@@ -158,7 +158,7 @@ const stepSchemas = [
 
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
+      .length(9, "You must add exactly 9 items Essential form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -168,7 +168,7 @@ const stepSchemas = [
       ),
 
     form3InfrastructureAuxilliary2: Yup.array()
-      .length(10, "You must add exactly 11 items in Auxilliary form.")
+      .length(5, "You must add exactly 5 items in Auxilliary form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
