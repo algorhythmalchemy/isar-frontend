@@ -1,5 +1,6 @@
 // routes.js
 const routes = {
+  TEST: "/test",
   HOME: "/",
   DASHBOARD: "/dashboard",
   REGISTER: "/registration",

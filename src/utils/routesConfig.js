@@ -3,6 +3,18 @@ import { ROLES } from "./roles";
 import routes from "./routes";
 
 const routesConfig = {
+  // Test Route
+  [routes?.TEST]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [
+      ROLES?.ADMIN,
+      ROLES?.DIRECTOR,
+      ROLES?.COORDINATOR,
+      ROLES?.HEI,
+    ],
+  },
+
   // Home Route
   [routes?.HOME]: {
     protected: true,
