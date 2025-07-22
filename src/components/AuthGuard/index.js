@@ -13,8 +13,8 @@ export default function AuthGuard({ children }) {
   const hasLoginAttempted = useRef(false);
 
   const normalizedPath = useMemo(
-    () => normalizePath(router.pathname),
-    [router.pathname]
+    () => normalizePath(router.route),
+    [router.route]
   );
 
   const routeConfig = useMemo(() => {
@@ -25,19 +25,14 @@ export default function AuthGuard({ children }) {
     process.env.NEXT_PUBLIC_KEYCLOAK_CLIENT_ID || "default-client";
 
   const hasAccess = useMemo(() => {
-    if (!routeConfig) return true;
+    // 🚫 Treat undefined routes as restricted (no access)
+    if (!routeConfig) return false;
 
-    if (routeConfig.guestOnly && authenticated) {
-      return false;
-    }
-
-    if (routeConfig.protected && !authenticated) {
-      return false;
-    }
+    if (routeConfig.guestOnly && authenticated) return false;
+    if (routeConfig.protected && !authenticated) return false;
 
     if (routeConfig.protected && routeConfig.allowedRoles?.length > 0) {
       const roles = keycloak?.tokenParsed?.resource_access?.[clientId]?.roles;
-
       if (!roles || !Array.isArray(roles)) return false;
 
       const match = routeConfig.allowedRoles.some((role) =>
@@ -57,7 +52,13 @@ export default function AuthGuard({ children }) {
   }, [routeConfig, authenticated, keycloak, clientId]);
 
   useEffect(() => {
-    if (loading || !routeConfig) return;
+    if (loading) return;
+
+    if (!routeConfig) {
+      console.warn(`[AuthGuard] No route config found for: ${router.pathname}`);
+      router.replace(routes.UNAUTHORIZED);
+      return;
+    }
 
     if (routeConfig.guestOnly && authenticated) {
       router.replace(routes.HOME);
@@ -78,7 +79,8 @@ export default function AuthGuard({ children }) {
       !hasAccess &&
       router.pathname !== routes.UNAUTHORIZED
     ) {
-      router.replace(routes.UNAUTHORIZED || "/unauthorized");
+      router.replace(routes.UNAUTHORIZED);
+      return;
     }
   }, [loading, authenticated, hasAccess, routeConfig, router, login]);
 
@@ -88,19 +90,20 @@ export default function AuthGuard({ children }) {
         display="flex"
         justifyContent="center"
         alignItems="center"
-        height="100vh"
+        minHeight="100dvh"
       >
         <CircularProgress />
       </Box>
     );
   }
 
-  if (routeConfig?.protected && !authenticated) return null;
-  if (
-    routeConfig?.protected &&
-    routeConfig.allowedRoles?.length > 0 &&
-    !hasAccess
-  )
+  // 🚫 Hide children for:
+  // - Not authenticated
+  // - Not authorized
+  // - Not configured route
+  if (!routeConfig || !hasAccess || (routeConfig.protected && !authenticated)) {
     return null;
+  }
+
   return children || null;
 }
