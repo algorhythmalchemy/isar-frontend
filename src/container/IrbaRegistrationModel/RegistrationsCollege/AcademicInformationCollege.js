@@ -1044,7 +1044,7 @@ export default function AcademicInformationCollege({
               >
                 <FormControlLabel
                   disabled={
-                    !isCollegeAffiliationDetails.collegeType
+                    !isCollegeAffiliationDetails?.collegeType
                       ?.isClarificationRequired
                   }
                   value="Affiliated College"
@@ -1564,7 +1564,7 @@ export default function AcademicInformationCollege({
                         <Typography variant="h6">State</Typography>
                         <SelectDropdown
                           disabled={
-                            !isAffiliatingUniversities[index]?.state
+                            !isAffiliatingUniversities?.[index]?.state
                               ?.isClarificationRequired
                           }
                           fullWidth
@@ -1585,12 +1585,12 @@ export default function AcademicInformationCollege({
                           sx={textField}
                         />
 
-                        {isAffiliatingUniversities[index]?.state
+                        {isAffiliatingUniversities?.[index]?.state
                           ?.isClarificationRequired && (
                           <>
                             <Typography color="error">
                               {
-                                isAffiliatingUniversities[index]?.state
+                                isAffiliatingUniversities?.[index]?.state
                                   ?.clarificationMessage
                               }
                             </Typography>
@@ -1617,7 +1617,7 @@ export default function AcademicInformationCollege({
                         <Typography variant="h6">University Name</Typography>
                         <SelectDropdown
                           disabled={
-                            !isAffiliatingUniversities[index]?.universityName
+                            !isAffiliatingUniversities?.[index]?.universityName
                               ?.isClarificationRequired
                           }
                           fullWidth
@@ -1638,7 +1638,7 @@ export default function AcademicInformationCollege({
                           sx={styeleTextDropdwon}
                         />
 
-                        {isAffiliatingUniversities[index]?.universityName
+                        {isAffiliatingUniversities?.[index]?.universityName
                           ?.isClarificationRequired && (
                           <>
                             <Typography
@@ -1648,8 +1648,8 @@ export default function AcademicInformationCollege({
                               sx={{ wordBreak: "break-word" }}
                             >
                               {
-                                isAffiliatingUniversities[index]?.universityName
-                                  ?.clarificationMessage
+                                isAffiliatingUniversities?.[index]
+                                  ?.universityName?.clarificationMessage
                               }
                             </Typography>
                             <FormControl component="fieldset" fullWidth>
@@ -1678,7 +1678,7 @@ export default function AcademicInformationCollege({
                         <MuiFileUploadComponent
                           name={`affiliations[${index}].file`}
                           disabled={
-                            !isAffiliatingUniversities[index]
+                            !isAffiliatingUniversities?.[index]
                               ?.affiliationLetterDocument
                               ?.isClarificationRequired
                           }
@@ -1723,7 +1723,7 @@ export default function AcademicInformationCollege({
                           formik={formik}
                         />
 
-                        {isAffiliatingUniversities[index]
+                        {isAffiliatingUniversities?.[index]
                           ?.affiliationLetterDocument
                           ?.isClarificationRequired && (
                           <>
@@ -1734,7 +1734,7 @@ export default function AcademicInformationCollege({
                               sx={{ wordBreak: "break-word" }}
                             >
                               {
-                                isAffiliatingUniversities[index]
+                                isAffiliatingUniversities?.[index]
                                   ?.affiliationLetterDocument
                                   ?.clarificationMessage
                               }
@@ -1949,7 +1949,7 @@ export default function AcademicInformationCollege({
                     <Box display="flex" mt={1}>
                       <MuiFileUploadComponent
                         disabled={
-                          !isSection[section?.label]?.recognitionDocument
+                          !isSection?.[section?.label]?.recognitionDocument
                             ?.isClarificationRequired
                         }
                         name={`${section.name}File`}
@@ -2024,7 +2024,7 @@ export default function AcademicInformationCollege({
                     <Box>
                       <TextField
                         disabled={
-                          !isSection[section?.label]?.recognitionDocument
+                          !isSection?.[section?.label]?.recognitionDocument
                             ?.isClarificationRequired
                         }
                         autoComplete="off"
@@ -2689,7 +2689,7 @@ export default function AcademicInformationCollege({
                                       />
                                       {isAcademicProgramDetails
                                         .programDisciplinesByLevel?.[
-                                        prog.level
+                                        prog?.level
                                       ]?.[dIndex]?.universityAffiliated
                                         ?.isClarificationRequired && (
                                         <>
@@ -2811,7 +2811,7 @@ export default function AcademicInformationCollege({
                                     />
                                     {isAcademicProgramDetails
                                       .programDisciplinesByLevel?.[
-                                      prog.level
+                                      prog?.level
                                     ]?.[dIndex]?.sraRecognitionStatus
                                       ?.isClarificationRequired && (
                                       <>
@@ -2917,7 +2917,7 @@ export default function AcademicInformationCollege({
 
                                       {isAcademicProgramDetails
                                         .programDisciplinesByLevel?.[
-                                        prog.level
+                                        prog?.level
                                       ]?.[dIndex]?.affiliationStatus
                                         ?.isClarificationRequired && (
                                         <>
