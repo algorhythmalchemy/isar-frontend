@@ -495,7 +495,9 @@ export default function GeneralInformation({
       classification: formik?.values?.classification,
       minorityStatus: formik?.values?.minorityStatusObj,
       studentEnrollment: formik?.values?.studentEnrollment,
-      previousAccreditation: formik?.values?.accreditationRecords,
+      previousAccreditation: {
+        accreditationRecords: formik?.values?.accreditationRecords,
+      },
     };
     try {
       if (clarificationId === undefined) {
@@ -506,6 +508,7 @@ export default function GeneralInformation({
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
       );
+      onUpdate();
 
       notify({
         message: `Successfully Updated`,
@@ -611,8 +614,6 @@ export default function GeneralInformation({
       );
 
       UpdateMeassageResponse();
-
-      onUpdate();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
