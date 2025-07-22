@@ -54,7 +54,7 @@ export const sidebarItems = [
     roles: [ROLES?.HEI],
     children: [
       {
-        text: "ISAR Daashboard",
+        text: "ISAR Dashboard",
         path: routes?.ISAR_UNIVERSITY_DASHBOARD,
       },
       {
