@@ -187,6 +187,37 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  // Admin
+  [routes?.MANAGEROLE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.MANAGEUSER]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.MANAGEORGANIZATION]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.ALLINSTITUTES]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.IRBAREPORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN, ROLES?.HEI],
+  },
+  [routes?.ISARREPORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
 };
 
 export default routesConfig;
