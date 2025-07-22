@@ -316,7 +316,6 @@ const CoordinatorDashboard = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mb: 2,
         }}
       >
         <Box>
@@ -510,6 +509,9 @@ const CoordinatorDashboard = () => {
                 0.9
               )} 0%, ${alpha(theme.palette.background.paper, 0.95)} 100%)`,
               border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+              width: "100%", // Ensure it takes full width of its container
+              minWidth: "100%", // Prevent shrinking
+              overflow: "auto", // Add scroll if content is too wide
             }}
           >
             {/* Combined Title and Filter Row */}
@@ -568,7 +570,7 @@ const CoordinatorDashboard = () => {
                           fontWeight:
                             activePriority === priority ? "bold" : "normal",
                           cursor: "pointer",
-                          borderRadius: 1,
+                          borderRadius: 6,
                           px: 1,
                           fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
                         }}
@@ -582,7 +584,14 @@ const CoordinatorDashboard = () => {
             {/* Table Content */}
             {filteredAssignments.length > 0 ? (
               <>
-                <Table sx={{ minWidth: 650 }} aria-label="assignments table">
+                {/* <Table sx={{ minWidth: 650 }} aria-label="assignments table"> */}
+                <Table
+                  sx={{
+                    minWidth: 650,
+                    width: "100%", // Ensure table takes full width of container
+                  }}
+                  aria-label="assignments table"
+                >
                   <TableHead>
                     <TableRow
                       sx={{
