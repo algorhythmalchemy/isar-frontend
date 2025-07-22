@@ -346,6 +346,7 @@ const CoordinatorDashboard = () => {
             icon={<AssignmentIcon />}
             color={theme.palette.primary.main}
             description="Total IRBAs assigned"
+            fixedHeight
           />
         </Grid>
 
@@ -366,6 +367,7 @@ const CoordinatorDashboard = () => {
             icon={<CheckCircleIcon />}
             color={theme.palette.success.main}
             description="Reviewed IRBAs"
+            fixedHeight
             secondaryValue={`${performanceData.completionRate.toFixed(
               2
             )}% completion`}
@@ -389,6 +391,7 @@ const CoordinatorDashboard = () => {
             icon={<PendingIcon />}
             color={theme.palette.warning.main}
             description="Awaiting review"
+            fixedHeight
             secondaryValue={`Current load: ${performanceData.currentLoad}`}
           />
         </Grid>
@@ -791,6 +794,7 @@ const StatCard = ({
   secondaryValue,
   trend,
   trendValue,
+  fixedHeight = false,
 }) => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
@@ -834,7 +838,7 @@ const StatCard = ({
   return (
     <Card
       sx={{
-        height: "100%",
+        height: fixedHeight ? (isSmallScreen ? 200 : 250) : "80%",
         borderRadius: 2,
         boxShadow: theme.shadows[1],
         transition: "all 0.3s ease",
