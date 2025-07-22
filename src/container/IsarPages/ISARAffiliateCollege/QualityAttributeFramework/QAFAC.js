@@ -1732,7 +1732,7 @@ const QAFAC = () => {
             ))}
 
             {/* 🔽 JSON Preview Output */}
-            {submittedData && (
+            {/* {submittedData && (
               <Box mt={4}>
                 <Typography variant="h6">Submitted JSON:</Typography>
                 <pre
@@ -1748,7 +1748,7 @@ const QAFAC = () => {
                   {JSON.stringify(submittedData, null, 2)}
                 </pre>
               </Box>
-            )}
+            )} */}
           </Form>
         )}
       </Formik>
