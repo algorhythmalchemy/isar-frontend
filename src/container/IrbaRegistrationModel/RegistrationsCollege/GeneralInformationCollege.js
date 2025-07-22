@@ -353,6 +353,7 @@ export default function GeneralInformationCollege({
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
       );
+      onUpdate();
 
       notify({
         message: `Successfully Updated`,
@@ -457,7 +458,6 @@ export default function GeneralInformationCollege({
       );
 
       UpdateMeassageResponse();
-      onUpdate();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,

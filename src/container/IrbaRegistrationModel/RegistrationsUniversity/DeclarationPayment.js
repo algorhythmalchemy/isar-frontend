@@ -214,6 +214,7 @@ export default function DeclarationPayment({
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
       );
+      onUpdate();
 
       notify({
         message: `Successfully Updated`,
@@ -246,7 +247,7 @@ export default function DeclarationPayment({
       }
       const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
       UpdateMeassageResponse();
-      onUpdate();
+
       notify({ message: saveDataStep4?.message, variant: "success" });
     } catch (err) {
       notify({

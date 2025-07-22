@@ -205,6 +205,7 @@ export default function BasicEligibilityCollege({
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
       );
+      onUpdate();
 
       notify({
         message: `Successfully Updated`,
@@ -246,7 +247,6 @@ export default function BasicEligibilityCollege({
         },
       });
       UpdateMeassageResponse();
-      onUpdate();
     } catch (err) {
       notify({
         message: `${

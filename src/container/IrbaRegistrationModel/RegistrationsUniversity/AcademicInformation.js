@@ -358,7 +358,10 @@ export default function AcademicInformation({
 
       parentMinistryJurisdiction: formik?.values?.parentMinistryJurisdiction,
 
-      academicProgramDetails: formik?.values?.programDisciplinesByLevel,
+      academicProgramDetails: {
+        totalProgramsByLevel: formik?.values?.totalProgramsByLevel,
+        programDisciplinesByLevel: formik?.values?.programDisciplinesByLevel,
+      },
     };
 
     try {
@@ -370,6 +373,7 @@ export default function AcademicInformation({
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
       );
+      onUpdate?.();
 
       notify({
         message: `Successfully Updated`,
@@ -558,14 +562,12 @@ export default function AcademicInformation({
           ),
         },
       };
-      console.log(academicInformationForUniversity);
       const saveDataStep1 = await updateUniversityStep3(
         userRegId,
         academicInformationForUniversity
       );
 
       UpdateMeassageResponse();
-      onUpdate?.();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,
@@ -991,7 +993,6 @@ export default function AcademicInformation({
     formik.setFieldValue(sectionName, value);
 
     if (value !== "yes") {
-      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
       formik.setFieldValue(`${fieldName}`, null);
       formik.setFieldValue(`${fieldName}File`, null);
       formik.setFieldValue(`${fieldName}FileId`, null);
@@ -1079,11 +1080,6 @@ export default function AcademicInformation({
       .finally(() => {});
   };
   useEffect(() => {
-    console.log("formik values in acadamic infromation", formik.values);
-    console.log(
-      "previewData?.academicInformation",
-      previewData?.academicInformation
-    );
     if (previewData) {
       if (previewData?.academicInformation)
         handleAcademicInfoUni(

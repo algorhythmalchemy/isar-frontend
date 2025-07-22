@@ -205,6 +205,7 @@ export default function BasicEligibilityCollege({
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
       );
+      onUpdate();
 
       notify({
         message: `Successfully Updated`,
@@ -246,7 +247,6 @@ export default function BasicEligibilityCollege({
         },
       });
       UpdateMeassageResponse();
-      onUpdate();
     } catch (err) {
       notify({
         message: `${
@@ -279,16 +279,40 @@ export default function BasicEligibilityCollege({
         requireToUpadte?.establishmentInfo?.establishmentDate
       );
 
+      setFieldValue(
+        "doeotuDateClarificationResponse",
+        requireToUpadte?.establishmentInfo?.establishmentDate
+          ?.clarificationResponse
+      );
+
       setFieldEstablishmentInfoDocument(
         requireToUpadte?.establishmentInfo?.establishmentDocument
+      );
+
+      setFieldValue(
+        "doeotuClarificationResponse",
+        requireToUpadte?.establishmentInfo?.establishmentDocument
+          ?.clarificationResponse
       );
 
       setFieldEstablishmentInfoYear1(
         requireToUpadte?.graduationRecord?.latestGraduationYear
       );
 
+      setFieldValue(
+        "startYear1ClarificationResponse",
+        requireToUpadte?.graduationRecord?.latestGraduationYear
+          ?.clarificationResponse
+      );
+
       setfieldEstablishmentInfoYear2(
         requireToUpadte?.graduationRecord?.secondLatestGraduationYear
+      );
+
+      setFieldValue(
+        "startYear2ClarificationResponse",
+        requireToUpadte?.graduationRecord?.secondLatestGraduationYear
+          ?.clarificationResponse
       );
     }
   }, [requireToUpadte]);
