@@ -31,7 +31,10 @@ import {
   clearClarificationData,
   setClarificationData,
 } from "@/store/irbaClarificationSlice";
-import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import {
+  STATUS_CLARIFICATIONS,
+  STATUS_INSTITUTE,
+} from "@/components/Clarification/clarificationConstants";
 import Tooltip from "@mui/material/Tooltip";
 import Badge from "@mui/material/Badge";
 import Chip from "@mui/material/Chip";
@@ -1449,6 +1452,24 @@ const ClarificationCollege = () => {
           </Paper>
         </Grid>
         <Grid size={12}>
+          {clarificationHistData?.additionalData?.institutionStatus && (
+            <Typography
+              align="center"
+              variant="h6"
+              color={
+                clarificationHistData?.additionalData?.institutionStatus ===
+                STATUS_INSTITUTE?.ACCEPT
+                  ? "success"
+                  : "error"
+              }
+            >
+              IRBA &nbsp;
+              {clarificationHistData?.additionalData?.institutionStatus?.toUpperCase()}
+              {clarificationHistData?.additionalData?.institutionStatus ===
+                STATUS_INSTITUTE?.REJECT &&
+                clarificationHistData?.additionalData?.rejectionMessage}
+            </Typography>
+          )}
           {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
             <ClarificationTable
               data={clarificationHistData?.data}
@@ -1505,6 +1526,10 @@ const ClarificationCollege = () => {
                         />
                       );
                     })}
+                  <Tab
+                    label="Current Data"
+                    {...a11yProps(clarificationHistData?.data?.length)}
+                  />
                 </Tabs>
               </Box>
               {clarificationHistData &&
@@ -1519,6 +1544,19 @@ const ClarificationCollege = () => {
                     </CustomTabPanel>
                   );
                 })}
+              <CustomTabPanel
+                value={tabvalue}
+                index={clarificationHistData?.data?.length}
+              >
+                <DynamicStepsUI
+                  previewData={{
+                    ...previewData,
+                    generalInformation: previewData?.generalInformationForClg,
+                    academicInformation: previewData?.academicInformationForClg,
+                  }}
+                  type={institutionData?.orgType}
+                />
+              </CustomTabPanel>
             </Box>
           </Grid>
         )}

@@ -10,6 +10,8 @@ import TextField from "@mui/material/TextField";
 import { textAreaStyle, textField } from "../TextFieldStyle";
 import { useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
+import * as Yup from "yup";
+
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
@@ -22,7 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import FormControl from "@mui/material/FormControl";
 
-export default function DeclarationPaymentCollege({
+export default function DeclarationPayment({
   previewData,
   clarificationId,
   requireToUpadte,
@@ -34,12 +36,35 @@ export default function DeclarationPaymentCollege({
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
+
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
       setFileUplodItems(requireToUpadte?.affidavitDocument);
+      formik.setFieldValue(
+        "affidavitUgcOthrClarificationResponse",
+        requireToUpadte?.affidavitDocument?.clarificationResponse
+      );
       setgstNumber(requireToUpadte?.gstNumber);
+      formik.setFieldValue(
+        "gstNumberClarificationResponse",
+        requireToUpadte?.gstNumber?.clarificationResponse
+      );
     }
   }, [requireToUpadte]);
+
+  const dynamicSchema = Yup.object({
+    affidavitUgcOthrClarificationResponse: Yup.string().when([], {
+      is: () => fileUplodItems.isClarificationRequired,
+      then: () => Yup.string().required("This field is required"),
+      otherwise: () => Yup.string().notRequired(),
+    }),
+
+    gstNumberClarificationResponse: Yup.string().when([], {
+      is: () => gstNumber.isClarificationRequired,
+      then: () => Yup.string().required("This field is required"),
+      otherwise: () => Yup.string().notRequired(),
+    }),
+  });
 
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
 
@@ -56,8 +81,17 @@ export default function DeclarationPaymentCollege({
     },
     validateOnBlur: true,
     validateOnChange: true,
-    validationSchema: fallbackSchema,
-    onSubmit: (values) => {},
+    validationSchema: dynamicSchema,
+    onSubmit: (values) => {
+      const declarationAndPayment = {
+        affidavitDocument: {
+          fileId: formik.values.affidavitUgcOthrFileId,
+          purpose: "affidavitDocument",
+        },
+        gstNumber: formik.values.gstNumber || "",
+      };
+      saveDeclationPaymentData(declarationAndPayment);
+    },
   });
 
   const {
@@ -120,8 +154,6 @@ export default function DeclarationPaymentCollege({
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
-    // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
@@ -132,6 +164,7 @@ export default function DeclarationPaymentCollege({
       const res = existingMediaId
         ? await UpdateNewFile(UpdatedFormData) // update existing file
         : await UploadFile(formData);
+      // const res = await UploadFile(formData); // <- actual API call
       if (res?.status === 200 || res?.success) {
         return res;
       } else {
@@ -253,148 +286,182 @@ export default function DeclarationPaymentCollege({
         answered={answered}
         total={total}
       />
-      <Container sx={{ mt: 3 }}>
-        <Grid container spacing={2}>
-          <Grid size={12}>
-            <Typography variant="h6">
-              4.1 Upload filled and signed Affidavit as per the template
-              provided
-              {requireSpan()}{" "}
-            </Typography>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Box
-              display={"flex"}
-              alignItems="center"
-              justifyContent={"flex-start"}
-            >
-              <MuiFileUploadComponent
-                disabled={!fileUplodItems?.isClarificationRequired}
-                name={"affidavitUgcOthr"}
-                value={values?.affidavitUgcOthr}
-                onClear={() => {
-                  handleFileClear(`affidavitUgcOthr`);
-                }}
-                acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                onFileSelect={(file, error) =>
-                  handleFileSelect(file, error, "affidavitUgcOthr")
-                }
-                onUpload={async (file) => {
-                  const response = await handleUpload(file, "affidavitUgcOthr");
-                  if (response?.success) {
-                    handleUploadSuccess(response, "affidavitUgcOthr");
-                    return response;
+      <form onSubmit={formik.handleSubmit} noValidate>
+        <Container sx={{ mt: 3 }}>
+          <Grid container spacing={2}>
+            <Grid size={12}>
+              <Typography variant="h6">
+                4.1 Upload filled and signed Affidavit as per the template
+                provided
+                {requireSpan()}{" "}
+              </Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Box
+                display={"flex"}
+                alignItems="center"
+                justifyContent={"flex-start"}
+              >
+                <MuiFileUploadComponent
+                  disabled={!fileUplodItems?.isClarificationRequired}
+                  name={"affidavitUgcOthr"}
+                  value={values?.affidavitUgcOthr}
+                  onClear={() => {
+                    handleFileClear(`affidavitUgcOthr`);
+                  }}
+                  acceptedFileTypes={values?.affidavitUgcOthrFileType}
+                  onFileSelect={(file, error) =>
+                    handleFileSelect(file, error, "affidavitUgcOthr")
                   }
-                }}
-                maxFileSizeMB={values?.affidavitUgcOthrFileSize}
-                fullWidth
-                fError={formik.errors.affidavitUgcOthrFileId}
-                onBlur={formik.handleBlur}
-                title={"Choose a file"}
-                mediaId={values.affidavitUgcOthrFileId || ""}
-                formik={formik}
-              />
-            </Box>
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {fileUplodItems?.clarificationMessage}
-            </Typography>
-            {fileUplodItems?.isClarificationRequired && (
-              <FormControl component="fieldset" fullWidth>
-                <TextField
-                  sx={textAreaStyle}
-                  label="clarification message"
-                  name="affidavitUgcOthrClarificationResponse"
-                  multiline
-                  rows={2} // You can adjust this number based on the desired height
-                  value={formik.values.affidavitUgcOthrClarificationResponse}
-                  onChange={(e) => {
-                    formik.setFieldValue(
-                      "affidavitUgcOthrClarificationResponse",
-                      e.target.value
+                  onUpload={async (file) => {
+                    const response = await handleUpload(
+                      file,
+                      "affidavitUgcOthr"
                     );
+                    if (response?.success) {
+                      handleUploadSuccess(response, "affidavitUgcOthr");
+                      return response;
+                    }
                   }}
+                  maxFileSizeMB={values?.affidavitUgcOthrFileSize}
+                  fullWidth
+                  fError={
+                    formik.errors.affidavitUgcOthrFileId ||
+                    (formik.values?.affidavitUgcOthr &&
+                      !formik.values?.affidavitUgcOthrFileId &&
+                      `Click the upload icon to upload the PDF.`)
+                  }
+                  onBlur={formik.handleBlur}
+                  title={"Choose a file"}
+                  mediaId={values.affidavitUgcOthrFileId || ""}
+                  formik={formik}
                 />
-              </FormControl>
-            )}
-          </Grid>
+              </Box>
 
-          <Grid size={12}>
-            <Typography variant="h6">4.2 GST Number (if applicable)</Typography>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <TextField
-              disabled={!gstNumber?.isClarificationRequired}
-              autoComplete="off"
-              fullWidth
-              placeholder="Enter GST number"
-              name="gstNumber"
-              value={values.gstNumber}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={touched.gstNumber && Boolean(errors.gstNumber)}
-              helperText={touched.gstNumber && errors.gstNumber}
-              size="medium"
-              sx={textField}
-            />
-
-            <Typography
-              sx={{
-                color: "red",
-              }}
-            >
-              {gstNumber?.clarificationMessage}
-            </Typography>
-            {gstNumber?.isClarificationRequired && (
-              <FormControl component="fieldset" fullWidth>
-                <TextField
-                  sx={textAreaStyle}
-                  label="clarification message"
-                  name="gstNumberClarificationResponse"
-                  multiline
-                  rows={2} // You can adjust this number based on the desired height
-                  value={formik.values.gstNumberClarificationResponse}
-                  onChange={(e) => {
-                    formik.setFieldValue(
-                      "gstNumberClarificationResponse",
-                      e.target.value
-                    );
-                  }}
-                />
-              </FormControl>
-            )}
-          </Grid>
-
-          <Grid
-            container
-            justifyContent="center"
-            sx={{ mt: 2 }}
-            size={{ xs: 12 }}
-          >
-            <Grid item>
-              <Button
-                variant="contained"
-                color="warning"
-                onClick={() => {
-                  const declarationAndPayment = {
-                    affidavitDocument: {
-                      fileId: formik.values.affidavitUgcOthrFileId,
-                      purpose: "affidavitDocument",
-                    },
-                    gstNumber: formik.values.gstNumber || "",
-                  };
-                  saveDeclationPaymentData(declarationAndPayment);
+              <Typography
+                sx={{
+                  color: "red",
                 }}
               >
-                Update
-              </Button>
+                {fileUplodItems?.clarificationMessage}
+              </Typography>
+              {fileUplodItems?.isClarificationRequired && (
+                <FormControl
+                  component="fieldset"
+                  fullWidth
+                  error={
+                    touched.affidavitUgcOthrClarificationResponse &&
+                    Boolean(errors.affidavitUgcOthrClarificationResponse)
+                  }
+                >
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="affidavitUgcOthrClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.affidavitUgcOthrClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "affidavitUgcOthrClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                    error={
+                      touched.affidavitUgcOthrClarificationResponse &&
+                      Boolean(errors.affidavitUgcOthrClarificationResponse)
+                    }
+                    helperText={
+                      touched.affidavitUgcOthrClarificationResponse &&
+                      errors.affidavitUgcOthrClarificationResponse
+                    }
+                  />
+                </FormControl>
+              )}
+            </Grid>
+
+            <Grid size={12}>
+              <Typography variant="h6">
+                4.2 GST Number (if applicable)
+              </Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <TextField
+                disabled={!gstNumber?.isClarificationRequired}
+                autoComplete="off"
+                fullWidth
+                placeholder="Enter GST number"
+                name="gstNumber"
+                value={values.gstNumber}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.gstNumber && Boolean(errors.gstNumber)}
+                helperText={touched.gstNumber && errors.gstNumber}
+                size="medium"
+                sx={textField}
+              />
+              <Typography
+                sx={{
+                  color: "red",
+                }}
+              >
+                {gstNumber?.clarificationMessage}
+              </Typography>
+              {gstNumber?.isClarificationRequired && (
+                <FormControl
+                  component="fieldset"
+                  fullWidth
+                  error={
+                    touched.gstNumberClarificationResponse &&
+                    Boolean(errors.gstNumberClarificationResponse)
+                  }
+                >
+                  <TextField
+                    sx={textAreaStyle}
+                    label="clarification message"
+                    name="gstNumberClarificationResponse"
+                    multiline
+                    rows={2} // You can adjust this number based on the desired height
+                    value={formik.values.gstNumberClarificationResponse}
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        "gstNumberClarificationResponse",
+                        e.target.value
+                      );
+                    }}
+                    error={
+                      touched.gstNumberClarificationResponse &&
+                      Boolean(errors.gstNumberClarificationResponse)
+                    }
+                    helperText={
+                      touched.gstNumberClarificationResponse &&
+                      errors.gstNumberClarificationResponse
+                    }
+                  />
+                </FormControl>
+              )}
+            </Grid>
+
+            <Grid
+              container
+              justifyContent="center"
+              sx={{ mt: 2 }}
+              size={{ xs: 12 }}
+            >
+              <Grid item>
+                <Button
+                  disabled={clarificationId === undefined ? true : false}
+                  variant="contained"
+                  color="warning"
+                  type="submit"
+                >
+                  Update
+                </Button>
+              </Grid>
             </Grid>
           </Grid>
-        </Grid>
-      </Container>
+        </Container>
+      </form>
     </Box>
   );
 }

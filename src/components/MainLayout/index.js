@@ -31,7 +31,7 @@ export default function MainLayout({ children }) {
   const [activeView, setActiveView] = useState("Form");
   const themeValue = useSelector((state) => state.ui.themeValues);
   const themeMode = useSelector((state) => state.ui.themeMode);
-  const { keycloak, authenticated, loading, profile, roles, userInfo } =
+  const { keycloak, authenticated, loading, profile, roles, userInfo, login } =
     useAuth();
   const [theme, setTheme] = useState(createTheme(themeValue));
   const loader = useSelector((state) => state.ui.loader);
@@ -72,7 +72,15 @@ export default function MainLayout({ children }) {
                 </Grid>
               )}
               <Grid size={{ xs: 12, md: 10 }}>
-                {authenticated && <AuthGuard>{children}</AuthGuard>}
+                {authenticated ? (
+                  <AuthGuard>{children}</AuthGuard>
+                ) : (
+                  <>
+                    <NaaCLoader />
+                    {login()}
+                  </>
+                )}
+                {/* {children} */}
               </Grid>
             </Grid>
           </Box>
