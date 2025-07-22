@@ -1431,11 +1431,11 @@ const QAFAC = () => {
           },
           effortsForEmployability: {
             id: "7.5",
-            selectedEmployabilityIds: stepValues?.form7Field8.map(
+            selectedEmployabilityIds: stepValues?.form7Field5.map(
               (item) => item?.optionId
             ),
             otherEmployabilityDetails: stepValues?.form7Field5OtherDetails,
-            supportingDocuments: stepValues?.form7Field8.map(
+            supportingDocuments: stepValues?.form7Field5.map(
               (item) => item?.documents
             ),
           },
