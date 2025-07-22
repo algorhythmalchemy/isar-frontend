@@ -96,11 +96,15 @@ export default function AcademicInformationCollege({
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
       setisSection(requireToUpadte?.ugcRecognitionDetails);
 
-      setIsSraCompliance(requireToUpadte?.sraCompliance?.recognizedPrograms);
+      setIsSraCompliance(
+        requireToUpadte?.sraCompliance?.recognizedPrograms || []
+      );
       setIsAcademicProgramDetails(requireToUpadte?.academicProgramDetails);
-      setIsAffiliatingUniversities(requireToUpadte?.affiliatingUniversities);
+      setIsAffiliatingUniversities(
+        requireToUpadte?.affiliatingUniversities || []
+      );
       setIsCollegeAffiliationDetails(
-        requireToUpadte?.collegeAffiliationDetails
+        requireToUpadte?.collegeAffiliationDetails || []
       );
     }
   }, [requireToUpadte]);
