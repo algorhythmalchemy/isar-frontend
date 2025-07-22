@@ -433,43 +433,89 @@ export default function AcademicInformation({
               : [],
         },
 
+        // ugcRecognitionDetails: {
+        //   section2f: {
+        //     recognitionStatus: getStatusLabel(formik.values.section2f),
+
+        //     ...(formik.values.section2f === "Yes" && {
+        //       recognitionDocument: {
+        //         fileId: formik.values.section2fFileId,
+        //         purpose: "section2f-recognitionDocument",
+        //       },
+        //       dateOfRecognition: formik.values.section2fDate
+        //         ? dayjs(formik.values.section2fDate).format("DD-MM-YYYY")
+        //         : "",
+        //     }),
+        //   },
+        //   section12b: {
+        //     recognitionStatus: getStatusLabel(formik.values.section12B),
+        //     ...(formik.values.section12B === "Yes" && {
+        //       recognitionDocument: {
+        //         fileId: formik.values.section12BFileId,
+        //         purpose: "section12b-recognitionDocument",
+        //       },
+        //       dateOfRecognition: formik.values.section12BDate
+        //         ? dayjs(formik.values.section12BDate).format("DD-MM-YYYY")
+        //         : "",
+        //     }),
+        //   },
+        //   section3: {
+        //     recognitionStatus: getStatusLabel(formik.values.section3),
+        //     ...(formik.values.section3 === "Yes" && {
+        //       recognitionDocument: {
+        //         fileId: formik.values.section3FileId,
+        //         purpose: "section3-recognitionDocument",
+        //       },
+        //       dateOfRecognition: formik.values.section3Date
+        //         ? dayjs(formik.values.section3Date).format("DD-MM-YYYY")
+        //         : "",
+        //     }),
+        //   },
+        // },
+
         ugcRecognitionDetails: {
           section2f: {
-            recognitionStatus: getStatusLabel(formik.values.section2f),
+            recognitionStatus: formik.values.section2f,
 
-            ...(formik.values.section2f === "Yes" && {
-              recognitionDocument: {
-                fileId: formik.values.section2fFileId,
-                purpose: "section2f-recognitionDocument",
-              },
-              dateOfRecognition: formik.values.section2fDate
-                ? dayjs(formik.values.section2fDate).format("DD-MM-YYYY")
-                : "",
-            }),
+            ...(formik.values.section2f === "Yes"
+              ? {
+                  recognitionDocument: {
+                    fileId: formik.values.section2fFileFileId,
+                    purpose: "section2f-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section2fDate
+                    ? dayjs(formik.values.section2fDate).format("DD-MM-YYYY")
+                    : "",
+                }
+              : { recognitionDocument: {}, dateOfRecognition: "" }),
           },
           section12b: {
-            recognitionStatus: getStatusLabel(formik.values.section12B),
-            ...(formik.values.section12B === "Yes" && {
-              recognitionDocument: {
-                fileId: formik.values.section12BFileId,
-                purpose: "section12b-recognitionDocument",
-              },
-              dateOfRecognition: formik.values.section12BDate
-                ? dayjs(formik.values.section12BDate).format("DD-MM-YYYY")
-                : "",
-            }),
+            recognitionStatus: formik.values.section12B,
+            ...(formik.values.section12B === "Yes"
+              ? {
+                  recognitionDocument: {
+                    fileId: formik.values.section12BFileFileId,
+                    purpose: "section12b-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section12BDate
+                    ? dayjs(formik.values.section12BDate).format("DD-MM-YYYY")
+                    : "",
+                }
+              : { recognitionDocument: {}, dateOfRecognition: "" }),
           },
           section3: {
-            recognitionStatus: getStatusLabel(formik.values.section3),
-            ...(formik.values.section3 === "Yes" && {
-              recognitionDocument: {
-                fileId: formik.values.section3FileId,
-                purpose: "section3-recognitionDocument",
-              },
-              dateOfRecognition: formik.values.section3Date
-                ? dayjs(formik.values.section3Date).format("DD-MM-YYYY")
-                : "",
-            }),
+            recognitionStatus: formik.values.section3,
+            ...(formik.values.section3 === "Yes"
+              ? {
+                  recognitionDocument: {
+                    fileId: formik.values.section3FileId,
+                    purpose: "section3-recognitionDocument",
+                  },
+                  dateOfRecognition: formik.values.section3Date
+                    ? dayjs(formik.values.section3Date).format("DD-MM-YYYY")
+                    : "",
+                }
+              : { recognitionDocument: {}, dateOfRecognition: "" }),
           },
         },
 
