@@ -110,7 +110,7 @@ export default function AcademicInformation({
 
   const ClarificationSchema = Yup.lazy((value) => {
     // if flag is true, require clarificationResponse
-    if (value && value.isClarificationRequired) {
+    if (value && value?.isClarificationRequired) {
       return Yup.object({
         isClarificationRequired: Yup.boolean().required(
           "Must specify if clarification is required"
@@ -2234,7 +2234,7 @@ export default function AcademicInformation({
                   />
 
                   {formik?.values?.parentMinistryJurisdiction?.nameOfTheMinistry
-                    .isClarificationRequired && (
+                    ?.isClarificationRequired && (
                     <>
                       <Typography
                         component="div"
