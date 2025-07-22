@@ -495,6 +495,22 @@ export default function GeneralInformation({
       transgender: ClarificationSchema,
       total: ClarificationSchema,
     }),
+
+    accreditationRecords: Yup.array().of(
+      Yup.object({
+        cycle: ClarificationSchema, // only runs your clarification logic
+        grade: ClarificationSchema, // same here
+        cgpa: ClarificationSchema, // same here
+        declarationDate: ClarificationSchema, // same here
+      })
+    ),
+
+    communicationDetails: Yup.object({
+      male: ClarificationSchema,
+      female: ClarificationSchema,
+      transgender: ClarificationSchema,
+      total: ClarificationSchema,
+    }),
   });
 
   const UpdateMeassageResponse = async () => {
@@ -505,22 +521,7 @@ export default function GeneralInformation({
       classification: formik?.values?.classification,
       minorityStatus: formik?.values?.minorityStatusObj,
       studentEnrollment: formik?.values?.studentEnrollment,
-      previousAccreditation: {
-        accreditationRecords: isPreviousAccreditation?.map((item, index) => ({
-          cycle: {
-            clarificationResponse: item?.cycleClarificationResponse,
-          },
-          grade: {
-            clarificationResponse: item?.gradeClarificationResponse,
-          },
-          cgpa: {
-            clarificationResponse: item?.cgpaClarificationResponse,
-          },
-          declarationDate: {
-            clarificationResponse: item?.declarationDateClarificationResponse,
-          },
-        })),
-      },
+      previousAccreditation: formik?.values?.accreditationRecords,
     };
     try {
       if (clarificationId === undefined) {
