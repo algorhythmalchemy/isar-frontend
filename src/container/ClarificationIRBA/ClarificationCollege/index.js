@@ -1570,7 +1570,7 @@ const ClarificationCollege = () => {
           </Grid>
         )}
 
-        {showDetails && (
+        {!showSummary && !loadHistory && (
           <>
             <Grid size={12}>
               <Divider variant="middle">
