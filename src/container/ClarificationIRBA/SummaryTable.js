@@ -51,6 +51,7 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
             heiResponse: field.clarificationResponse || "NA",
             sectionKey: sectionKey,
             fieldId: field.fieldId,
+            ...field,
           }));
 
         // If there are any fields with clarifications for this section, add them to our object
@@ -65,6 +66,7 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
 
   // To keep a running count for the serial number across all sections
   let serialNumber = 0;
+  console.log("groupedTableData", groupedTableData);
 
   return (
     <Grid container spacing={2} justifyContent={"center"}>
