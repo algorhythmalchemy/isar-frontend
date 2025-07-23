@@ -46,6 +46,8 @@ const SustainabilityOutcomesForm = lazy(() =>
 );
 const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
 import CheckIcon from "@mui/icons-material/Check";
+import { useRouter } from "next/router";
+import routes from "@/utils/routes";
 
 // Define per-step validation schemas
 const stepSchemas = [
@@ -1359,7 +1361,7 @@ const stepSchemas = [
 ];
 
 export default function QualityFormContainer() {
-  // const [submittedData, setSubmittedData] = useState(null);
+  const router = useRouter();
   const { notify } = useNotifier();
 
   const dispatch = useDispatch();
@@ -1821,6 +1823,7 @@ export default function QualityFormContainer() {
           horizontal: "right",
         },
       });
+      router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
     } catch (error) {
       notify({
         message: `${
@@ -2546,7 +2549,6 @@ export default function QualityFormContainer() {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
     } else {
       // console.log("Final payload:", { ...valuesA, ...stepValues });
-      // setSubmittedData(stepValues);
       // dispatch(setStep(currentStep + 1));
     }
   };
