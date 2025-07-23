@@ -5,7 +5,6 @@ import {
   Typography,
   Box,
   CircularProgress,
-  IconButton,
   useTheme,
   Divider,
   Grid,
@@ -73,60 +72,6 @@ const StatusIndicator = ({ status }) => {
 
   const getStatusConfig = () => {
     switch (status?.toLowerCase()) {
-      case "accepted":
-        return {
-          color: theme.palette.success.main,
-          icon: <CheckCircleIcon fontSize="small" />,
-          label: "Accepted",
-        };
-      case "paid":
-        return {
-          color: theme.palette.success.main,
-          icon: <CheckCircleIcon fontSize="small" />,
-          label: "Paid",
-        };
-      case "clarification_closed":
-        return {
-          color: theme.palette.success.main,
-          icon: <CheckCircleIcon fontSize="small" />,
-          label: "Clarification Closed",
-        };
-      case "rejected":
-        return {
-          color: theme.palette.error.main,
-          icon: <ErrorIcon fontSize="small" />,
-          label: "Rejected",
-        };
-      case "under_review":
-        return {
-          color: theme.palette.warning.main,
-          icon: <InfoIcon fontSize="small" />,
-          label: "Under Review",
-        };
-      case "clarification_required":
-        return {
-          color: theme.palette.warning.main,
-          icon: <InfoIcon fontSize="small" />,
-          label: "Clarification Required",
-        };
-      case "clarification_created":
-        return {
-          color: theme.palette.warning.main,
-          icon: <InfoIcon fontSize="small" />,
-          label: "Clarification Created",
-        };
-      case "clarification_submitted":
-        return {
-          color: theme.palette.warning.main,
-          icon: <InfoIcon fontSize="small" />,
-          label: "Clarification Submitted",
-        };
-      case "clarification_under_review":
-        return {
-          color: theme.palette.warning.main,
-          icon: <InfoIcon fontSize="small" />,
-          label: "Clarification Under Review",
-        };
       case "new":
         return {
           color: theme.palette.info.main,
@@ -139,16 +84,71 @@ const StatusIndicator = ({ status }) => {
           icon: <SaveIcon fontSize="small" />,
           label: "Saved",
         };
-      default:
+      case "paid":
         return {
-          color: theme.palette.grey[500],
+          color: theme.palette.success.main,
+          icon: <CheckCircleIcon fontSize="small" />,
+          label: "Paid",
+        };
+      case "assigned":
+        return {
+          color: theme.palette.success.main,
+          icon: <CheckCircleIcon fontSize="small" />,
+          label: "Assigned",
+        };
+      case "under_review":
+        return {
+          color: theme.palette.warning.main,
           icon: <InfoIcon fontSize="small" />,
-          label: "Unknown",
+          label: "Under Review",
+        };
+      case "accepted":
+        return {
+          color: theme.palette.success.main,
+          icon: <CheckCircleIcon fontSize="small" />,
+          label: "Accepted",
+        };
+      case "rejected":
+        return {
+          color: theme.palette.error.main,
+          icon: <ErrorIcon fontSize="small" />,
+          label: "Rejected",
+        };
+      case "clarification_created":
+        return {
+          color: theme.palette.warning.main,
+          icon: <InfoIcon fontSize="small" />,
+          label: "Clarification Created",
+        };
+      case "clarification_required":
+        return {
+          color: theme.palette.warning.main,
+          icon: <InfoIcon fontSize="small" />,
+          label: "Clarification Required",
+        };
+
+      case "clarification_submitted":
+        return {
+          color: theme.palette.warning.main,
+          icon: <InfoIcon fontSize="small" />,
+          label: "Clarification Submitted",
+        };
+      case "clarification_under_review":
+        return {
+          color: theme.palette.warning.main,
+          icon: <InfoIcon fontSize="small" />,
+          label: "Clarification Under Review",
+        };
+      case "clarification_closed":
+        return {
+          color: theme.palette.success.main,
+          icon: <CheckCircleIcon fontSize="small" />,
+          label: "Clarification Closed",
         };
     }
   };
 
-  const { color, icon, label } = getStatusConfig();
+  const { color, label } = getStatusConfig();
 
   return (
     <Box sx={{ display: "flex", alignItems: "center" }}>
