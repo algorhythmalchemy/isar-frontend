@@ -1602,7 +1602,7 @@ const ChatBot = () => {
           </Box>
         )}
 
-        <Tooltip title={"Hello! I'm Info Vikas. How can I help you?"}>
+        <Tooltip title={"Hello! I'm Pragati. How can I help you?"}>
           <Box
             onClick={ChatBotOpen}
             sx={{
