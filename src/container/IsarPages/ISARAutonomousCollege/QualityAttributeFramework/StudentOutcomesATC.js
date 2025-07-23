@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
@@ -288,7 +289,7 @@ const StudentOutcomesATC = () => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t("8.2 Graduate Progression")}
               </Typography>
@@ -297,6 +298,24 @@ const StudentOutcomesATC = () => {
                   "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
                 )}
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("8.2 Graduate Progression")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
+                  )}
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.2"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Typography gutterBottom>
               {t(
@@ -494,13 +513,29 @@ const StudentOutcomesATC = () => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
                   "8.4 Learning Experience (Student and Alumni Feedback survey)"
                 )}
               </Typography>
               <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t(
+                    "8.4 Learning Experience (Student and Alumni Feedback survey)"
+                  )}
+                </Typography>
+                <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.4"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container>
               <Grid>

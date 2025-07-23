@@ -1,25 +1,30 @@
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
 import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { useAuth } from "@/context/AuthContext";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getStudentOutcomes } from "../../ISARUniversityAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 function StudentOutcomesForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -281,9 +286,21 @@ function StudentOutcomesForm({ setCountValue }) {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.2 Graduate Progression</Typography>
               <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">8.2 Graduate Progression</Typography>
+                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.2"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -475,11 +492,23 @@ function StudentOutcomesForm({ setCountValue }) {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 8.4 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
-              {/* <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" /> */}
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  8.4 Learning Experience (Student and Alumni Feedback survey)
+                </Typography>
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.4"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
             <Grid container>
               <Grid>

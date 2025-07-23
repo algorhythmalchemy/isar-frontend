@@ -1,32 +1,37 @@
 import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
+import AddIcon from "@mui/icons-material/Add";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import {
-  Grid,
-  Typography,
-  FormControl,
-  FormHelperText,
-  Card,
-  CardContent,
-  Paper,
-  Box,
-  TextField,
-  IconButton,
-} from "@mui/material";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import AddIcon from "@mui/icons-material/Add";
-import { useDispatch } from "react-redux";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
-import { setCollegeAfStep } from "@/store/isarAFCSlice";
+
 import { getFacultyResources } from "../ISARAffiliateCollegeAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 const FacultyResourcesAC = () => {
-  const { setFieldValue, values } = useFormikContext();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const { setFieldValue, values } = useFormikContext();
 
   const [facultyRatio, errorFacultyRatio] = useField("facultyRatio");
   const [
@@ -197,7 +202,7 @@ const FacultyResourcesAC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">2.2 Faculty Quality</Typography>
               <HelpTooltip
                 title={
@@ -214,6 +219,32 @@ const FacultyResourcesAC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">2.2 Faculty Quality</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
+                        "Previous experience of the teachers may be considered",
+                        "Honorary Doctorate Degrees are not to be included",
+                        "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
+                        "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"2.2"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -471,7 +502,7 @@ const FacultyResourcesAC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">2.3 Faculty Development</Typography>
               <HelpTooltip
                 title={
@@ -485,6 +516,29 @@ const FacultyResourcesAC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">2.3 Faculty Development</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
+                        "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"2.3"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>

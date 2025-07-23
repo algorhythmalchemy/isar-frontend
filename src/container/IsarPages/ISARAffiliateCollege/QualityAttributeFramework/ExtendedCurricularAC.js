@@ -1,31 +1,41 @@
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
 import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { useField, useFormikContext } from "formik";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import LevelTableField from "@/components/InputFields/LevelTableField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
-import LevelTableField from "../../../../components/InputFields/LevelTableField";
+
 import { getExtendedCurricularEngagements } from "../ISARAffiliateCollegeAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 const ExtendedCurricularAC = () => {
-  const { values, setFieldValue } = useFormikContext();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue } = useFormikContext();
 
   const [form6Field1, errorform6Field1] = useField("form6Field1");
   const [form6Field2, errorform6Field2] = useField("form6Field2");
@@ -419,11 +429,25 @@ const ExtendedCurricularAC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 6.5 Sports Clubs/Teams and Activities
               </Typography>
               <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  6.5 Sports Clubs/Teams and Activities
+                </Typography>
+                <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"6.5"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>

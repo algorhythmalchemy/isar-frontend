@@ -16,6 +16,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
@@ -158,7 +159,7 @@ const ResearchAndInnovationATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("9.1 External Research Grants")}
               </Typography>
@@ -175,6 +176,32 @@ const ResearchAndInnovationATC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("9.1 External Research Grants")}
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Grants other than research projects not to be considered",
+                        "Sponsorship to conferences / seminars, etc. to be avoided",
+                        "The duration of the grant period should fall within the assessment period",
+                      ].map((item, index) => (
+                        <li key={index}>{t(item)}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.1"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -289,13 +316,33 @@ const ResearchAndInnovationATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.2 Research Publications</Typography>
+            {/* <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("9.2 Research Publications")}
+              </Typography>
               <HelpTooltip
                 title={t(
                   "Calendar year publications to be considered (Jan-Dec)"
                 )}
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("9.2 Research Publications")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Calendar year publications to be considered (Jan-Dec)"
+                  )}
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.2"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -468,7 +515,7 @@ const ResearchAndInnovationATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("9.4 Consultancy and Training")}
               </Typography>
@@ -485,6 +532,32 @@ const ResearchAndInnovationATC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("9.4 Consultancy and Training")}
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Grants received for research projects are not to be included.",
+                        "Consultancy fee from any sister institution / same Trust will not be considered.",
+                        "Corporate training is inclusive of all monetized training",
+                      ].map((item, index) => (
+                        <li key={index}>{t(item)}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.4"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 9.4.1 */}

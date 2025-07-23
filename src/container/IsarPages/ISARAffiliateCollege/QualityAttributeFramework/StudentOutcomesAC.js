@@ -1,27 +1,33 @@
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
 import React, { useEffect } from "react";
-import { useField, useFormikContext } from "formik";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import FinancialYearField from "@/components/InputFields/FincialYearField";
-import { useAuth } from "@/context/AuthContext";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getStudentOutcomes } from "../ISARAffiliateCollegeAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 function StudentOutcomesAC() {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -342,7 +348,7 @@ function StudentOutcomesAC() {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.2 Pass Percentage</Typography>
               <HelpTooltip
                 title={
@@ -356,6 +362,29 @@ function StudentOutcomesAC() {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">8.2 Pass Percentage</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.2"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -477,9 +506,21 @@ function StudentOutcomesAC() {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.3 Graduate Progression</Typography>
               <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">8.3 Graduate Progression</Typography>
+                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.3"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
             </Box>
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -722,11 +763,23 @@ function StudentOutcomesAC() {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 8.5 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
-              {/* <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" /> */}
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  8.5 Learning Experience (Student and Alumni Feedback survey)
+                </Typography>
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.5"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
             </Box>
             <Grid container>
               <Grid>
