@@ -1,4 +1,4 @@
-import ManageRole from "@/container/Admin/ManageRole/ManageRole";
+import ManageRole from "@/container/Admin/ManageRole";
 import Box from "@mui/material/Box";
 import Head from "next/head";
 import React from "react";

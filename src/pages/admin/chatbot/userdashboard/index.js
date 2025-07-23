@@ -1,0 +1,19 @@
+import UserDashboard from "@/container/Admin/Chatbot/UserDashboard";
+
+import Box from "@mui/material/Box";
+import Head from "next/head";
+import React from "react";
+
+export default function userdashboard() {
+  return (
+    <Box>
+      <Head>
+        <title>Chatbot User Dashboard | NAAC</title>
+        <meta name="description" content="NAAC Chatbot User Dashboard" />
+        <meta property="og:title" content="Chatbot User Dashboard" />
+        <meta property="og:description" content="NAAC Chatbot User Dashboard" />
+      </Head>
+      <UserDashboard />
+    </Box>
+  );
+}

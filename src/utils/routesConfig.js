@@ -218,6 +218,31 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
+  [routes?.VIEWCOORDINATOR]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.CHATBOTOVERVIEW]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.CHATBOTANALYTICS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.CHATBOTADMINSUPPORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.CHATBOTUSERSDASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
 };
 
 export default routesConfig;

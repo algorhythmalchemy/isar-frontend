@@ -609,6 +609,7 @@ const ManageUser = () => {
                       User
                     </TableSortLabel>
                   </TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>Email</TableCell>
                   <TableCell sx={{ fontWeight: 600 }}>Contact</TableCell>
                   <TableCell sx={{ fontWeight: 600 }}>
                     <TableSortLabel
@@ -662,6 +663,14 @@ const ManageUser = () => {
                             <Typography variant="subtitle2">
                               {user.firstName} {user.lastName}
                             </Typography>
+                          </Box>
+                        </Box>
+                      </TableCell>
+                      <TableCell>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 2 }}
+                        >
+                          <Box>
                             <Typography variant="body2" color="text.secondary">
                               {user.email}
                             </Typography>

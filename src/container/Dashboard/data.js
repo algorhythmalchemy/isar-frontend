@@ -114,6 +114,38 @@ export const sidebarItems = [
         path: routes?.ISARREPORT,
         roles: [ROLES?.ADMIN],
       },
+      {
+        text: "View Coordinator",
+        path: routes?.VIEWCOORDINATOR,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
+  },
+  {
+    text: "Chatbot",
+    roles: [ROLES?.ADMIN],
+    type: "accordion",
+    children: [
+      {
+        text: "Overview",
+        path: routes?.CHATBOTOVERVIEW,
+        roles: [ROLES?.ADMIN],
+      },
+      // {
+      //   text: "Analytics",
+      //   path: routes?.CHATBOTANALYTICS,
+      //   roles: [ROLES?.ADMIN],
+      // },
+      // {
+      //   text: "Admin Support",
+      //   path: routes?.CHATBOTADMINSUPPORT,
+      //   roles: [ROLES?.ADMIN],
+      // },
+      // {
+      //   text: "User Dashboard",
+      //   path: routes?.CHATBOTUSERSDASHBOARD,
+      //   roles: [ROLES?.ADMIN],
+      // },
     ],
   },
 

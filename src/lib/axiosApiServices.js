@@ -731,6 +731,22 @@ export const getDashboardStatistics = async () => {
   }
 };
 
+// Performance All Coordinator
+export const getPerformanceAllCoordinator = async () => {
+  try {
+    const token = getAuthToken();
+    const path = `irba/performance/all`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
+};
+
 // Coordinator Dashboard
 export const getReviewerPerformance = async (reviewerId) => {
   try {

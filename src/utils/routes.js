@@ -26,8 +26,13 @@ const routes = {
   MANAGEORGANIZATION: "/admin/manageorganization",
   ALLINSTITUTES: "/admin/allinstitutes",
   TRANSACTIONREPORT: "/reports/transactionreport",
+  VIEWCOORDINATOR: "/reports/coordinator",
   IRBAREPORT: "/reports/irbareport",
   ISARREPORT: "/reports/isarreport",
+  CHATBOTOVERVIEW: "/admin/chatbot/overview",
+  CHATBOTADMINSUPPORT: "/admin/chatbot/adminsupport",
+  CHATBOTANALYTICS: "/admin/chatbot/analytics",
+  CHATBOTUSERSDASHBOARD: "/admin/chatbot/userdashboard",
 
   // ISAR - University
   ISAR_UNIVERSITY_DASHBOARD: "/isar/university/isardashboard",
