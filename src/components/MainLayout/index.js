@@ -20,6 +20,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import Sidebar from "@/container/Dashboard/Sidebar";
 import { sidebarItems } from "@/container/Dashboard/data";
 import NaaCLoader from "../NaaCLoader";
+import ChatBot from "@/container/Chatbot";
 
 export default function MainLayout({ children }) {
   const [activeView, setActiveView] = useState("Form");
@@ -77,6 +78,8 @@ export default function MainLayout({ children }) {
                 {/* {children} */}
               </Grid>
             </Grid>
+
+            <ChatBot />
           </Box>
         </LocalizationProvider>
       </NotifierProvider>
