@@ -43,5 +43,7 @@ export const REPORT_URL = BASE_URL + "/api/report/";
 export const MEDIA_VIEW_URL = BASE_URL;
 export const BASE_URL_ISAR = BASE_URL + "/api/auth/isar/";
 export const PAYMENT_REPORT_URL = BASE_URL + "/";
+export const BASE_URL_DOWNLOAD_TEMPLATES =
+  BASE_URL + "/downloads/data-templates/";
 
 // **************************** MODULE-WISE ************************ //

@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
@@ -425,7 +426,7 @@ const LearningAndTeachingATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("5.7 Adherence to Academic Calendar")}
               </Typography>
@@ -434,6 +435,24 @@ const LearningAndTeachingATC = () => {
                   "Relevant proof showing timely handing over of degree certificates"
                 )}
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("5.7 Adherence to Academic Calendar")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Relevant proof showing timely handing over of degree certificates"
+                  )}
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"5.7"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 5.7.1 */}

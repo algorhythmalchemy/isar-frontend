@@ -16,6 +16,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
@@ -435,7 +436,7 @@ const ExtendedCurricularATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("6.5 Sports Clubs/Teams and Activities")}
               </Typography>
@@ -444,6 +445,24 @@ const ExtendedCurricularATC = () => {
                   "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
                 )}
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("6.5 Sports Clubs/Teams and Activities")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
+                  )}
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"6.5"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

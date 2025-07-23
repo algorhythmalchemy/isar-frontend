@@ -16,6 +16,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
@@ -218,7 +219,7 @@ const FacultyResourcesATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
               <HelpTooltip
                 title={
@@ -235,6 +236,32 @@ const FacultyResourcesATC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
+                        "Previous experience of the teachers may be considered",
+                        "Honorary Doctorate Degrees are not to be included",
+                        "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
+                        "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
+                      ].map((item, index) => (
+                        <li key={index}>{t(item)}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"2.2"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -463,7 +490,7 @@ const FacultyResourcesATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("2.3 Faculty Development")}
               </Typography>
@@ -479,6 +506,31 @@ const FacultyResourcesATC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("2.3 Faculty Development")}
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
+                        "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
+                      ].map((item, index) => (
+                        <li key={index}>{t(item)}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"2.3"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>

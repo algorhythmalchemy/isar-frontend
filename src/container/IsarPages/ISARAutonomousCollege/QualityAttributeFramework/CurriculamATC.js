@@ -17,6 +17,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -375,11 +376,24 @@ const CurriculamATC = () => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography gutterBottom>
                   {t(
                     "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                  <Typography>
+                    {t(
+                      "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
+                    )}
+                  </Typography>
+                  <Box>
+                    <GlobalTemplateDownload
+                      questionId={"1.4.1"}
+                      attributeType={"autonomous"}
+                    />
+                  </Box>
+                </Box>
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum41.name}
@@ -402,11 +416,24 @@ const CurriculamATC = () => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography gutterBottom>
                   {t(
                     "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
                   )}
-                </Typography>
+                </Typography> */}
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                  <Typography>
+                    {t(
+                      "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
+                    )}
+                  </Typography>
+                  <Box>
+                    <GlobalTemplateDownload
+                      questionId={"1.4.2"}
+                      attributeType={"autonomous"}
+                    />
+                  </Box>
+                </Box>
                 <FormControl>
                   <AutoFieldText
                     name={form1Curriculum43.name}
@@ -612,7 +639,7 @@ const CurriculamATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("1.7 Online and Blended Learning")}
               </Typography>
@@ -621,6 +648,24 @@ const CurriculamATC = () => {
                   "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
                 )}
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("1.7 Online and Blended Learning")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
+                  )}
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"1.7"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -737,7 +782,7 @@ const CurriculamATC = () => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t("1.8 Curriculum Revision")}
               </Typography>
@@ -753,6 +798,31 @@ const CurriculamATC = () => {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t("1.8 Curriculum Revision")}
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Random 5% sample (system generated) will be asked",
+                        "Renaming/minor changes in the course content not to be claimed",
+                      ].map((item, index) => (
+                        <li key={index}>{t(item)}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"1.7"}
+                  attributeType={"autonomous"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
