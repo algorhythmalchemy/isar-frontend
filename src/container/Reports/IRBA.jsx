@@ -65,8 +65,8 @@ const IRBAReport = () => {
   const [dense, setDense] = useState(false);
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("nameOfInstitute");
-  const [reportLoading, setReportLoading] = useState(false);
-  const [reportError, setReportError] = useState(null);
+  const [loadingStates, setLoadingStates] = useState({});
+  const [errorStates, setErrorStates] = useState({});
   const [visibleColumns, setVisibleColumns] = useState({
     name: true,
     type: true,
@@ -119,8 +119,11 @@ const IRBAReport = () => {
     if (!instituteId) return;
 
     try {
-      setReportLoading(true);
-      setReportError(null);
+      setLoadingStates((prev) => ({
+        ...prev,
+        [instituteId]: { report: true },
+      }));
+      setErrorStates((prev) => ({ ...prev, [instituteId]: { report: null } }));
 
       const reportData = await getInstituteIRBAReport(instituteId);
 
@@ -136,53 +139,31 @@ const IRBAReport = () => {
         console.error("Error previewing file:", err);
       }
     } catch (err) {
-      setReportError(err.message || "Failed to fetch report");
+      setErrorStates((prev) => ({
+        ...prev,
+        [instituteId]: { report: err.message || "Failed to fetch report" },
+      }));
     } finally {
-      setReportLoading(false);
+      setLoadingStates((prev) => ({
+        ...prev,
+        [instituteId]: { report: false },
+      }));
     }
   };
 
-  // const handleViewReceipt = async (instituteId) => {
-  //   console.log("Viewing receipt for institute:", instituteId);
-  //   if (!instituteId) return;
-
-  //   try {
-  //     setReportLoading(true);
-  //     setReportError(null);
-  //     const reportData = await getPaymentDetailsMediaId(instituteId);
-  //     console.log("PaymentDetailsMediaId >> " + reportData);
-  //     try {
-  //       const result = await PreviewFilePdf(reportData);
-  //       if (result instanceof Blob) {
-  //         const blobUrl = URL.createObjectURL(result);
-  //         window.open(blobUrl, "_blank", "noopener,noreferrer");
-  //       } else {
-  //         alert("File not available for preview.");
-  //       }
-  //     } catch (err) {
-  //       console.error("Error previewing file:", err);
-  //     }
-  //   } catch (err) {
-  //     setReportError(err.message || "Failed to fetch report");
-  //   } finally {
-  //     setReportLoading(false);
-  //   }
-  // };
-
   const handleViewReceipt = async (instituteId) => {
-    console.log("Viewing receipt for institute:", instituteId);
     if (!instituteId) return;
 
     try {
-      setReportLoading(true);
-      setReportError(null);
+      setLoadingStates((prev) => ({
+        ...prev,
+        [instituteId]: { receipt: true },
+      }));
+      setErrorStates((prev) => ({ ...prev, [instituteId]: { receipt: null } }));
 
-      // Show loading for payment details fetch
       const reportData = await getPaymentDetailsMediaId(instituteId);
-      console.log("PaymentDetailsMediaId >> " + reportData);
 
       try {
-        // Show loading for PDF preview
         const result = await PreviewFilePdf(reportData);
         if (result instanceof Blob) {
           const blobUrl = URL.createObjectURL(result);
@@ -192,13 +173,22 @@ const IRBAReport = () => {
         }
       } catch (err) {
         console.error("Error previewing file:", err);
-        setReportError("Failed to preview receipt file");
+        setErrorStates((prev) => ({
+          ...prev,
+          [instituteId]: { receipt: "Failed to preview receipt file" },
+        }));
       }
     } catch (err) {
       console.error("Error fetching payment details:", err);
-      setReportError(err.message || "Failed to fetch receipt");
+      setErrorStates((prev) => ({
+        ...prev,
+        [instituteId]: { receipt: err.message || "Failed to fetch receipt" },
+      }));
     } finally {
-      setReportLoading(false);
+      setLoadingStates((prev) => ({
+        ...prev,
+        [instituteId]: { receipt: false },
+      }));
     }
   };
 
@@ -227,25 +217,6 @@ const IRBAReport = () => {
         return "";
     }
   };
-
-  // const handleStatusAction = (instituteId, status) => {
-  //   if (status === "accepted") {
-  //     handleViewReport(instituteId);
-  //   } else if (
-  //     [
-  //       "paid",
-  //       "assigned",
-  //       "under_review",
-  //       "clarification_created",
-  //       "clarification_required",
-  //       "clarification_submitted",
-  //       "clarification_under_review",
-  //       "clarification_closed",
-  //     ].includes(status)
-  //   ) {
-  //     handleViewReceipt(instituteId);
-  //   }
-  // };
 
   const handleRequestSort = (property) => {
     const isAsc = orderBy === property && order === "asc";
@@ -861,18 +832,6 @@ const IRBAReport = () => {
                         {/* For accepted status - show both receipt and report icons */}
                         {institute.status === "accepted" && (
                           <>
-                            {/* <Tooltip title="View Payment Receipt">
-                              <IconButton
-                                size="small"
-                                onClick={() =>
-                                  handleViewReceipt(institute.instituteId)
-                                }
-                                color="primary"
-                              >
-                                <ReceiptIcon fontSize="small" color="primary" />
-                              </IconButton>
-                            </Tooltip> */}
-
                             <Tooltip title="View Payment Receipt">
                               <IconButton
                                 size="small"
@@ -880,9 +839,12 @@ const IRBAReport = () => {
                                   handleViewReceipt(institute.instituteId)
                                 }
                                 color="primary"
-                                disabled={reportLoading}
+                                disabled={
+                                  loadingStates[institute.instituteId]?.receipt
+                                }
                               >
-                                {reportLoading ? (
+                                {loadingStates[institute.instituteId]
+                                  ?.receipt ? (
                                   <CircularProgress size={20} color="inherit" />
                                 ) : (
                                   <ReceiptIcon
@@ -892,18 +854,6 @@ const IRBAReport = () => {
                                 )}
                               </IconButton>
                             </Tooltip>
-                            {/* <Tooltip title="View IRBA Report">
-                              <IconButton
-                                size="small"
-                                onClick={() =>
-                                  handleViewReport(institute.instituteId)
-                                }
-                                color="success"
-                                disabled={reportLoading}
-                              >
-                                <PdfIcon fontSize="small" color="success" />
-                              </IconButton>
-                            </Tooltip> */}
 
                             <Tooltip title="View IRBA Report">
                               <IconButton
@@ -912,9 +862,12 @@ const IRBAReport = () => {
                                   handleViewReport(institute.instituteId)
                                 }
                                 color="success"
-                                disabled={reportLoading}
+                                disabled={
+                                  loadingStates[institute.instituteId]?.report
+                                }
                               >
-                                {reportLoading ? (
+                                {loadingStates[institute.instituteId]
+                                  ?.report ? (
                                   <CircularProgress size={20} color="inherit" />
                                 ) : (
                                   <PdfIcon fontSize="small" color="success" />
@@ -942,8 +895,15 @@ const IRBAReport = () => {
                                 handleViewReceipt(institute.instituteId)
                               }
                               color="primary"
+                              disabled={
+                                loadingStates[institute.instituteId]?.receipt
+                              }
                             >
-                              <ReceiptIcon fontSize="small" color="primary" />
+                              {loadingStates[institute.instituteId]?.receipt ? (
+                                <CircularProgress size={20} color="inherit" />
+                              ) : (
+                                <ReceiptIcon fontSize="small" color="primary" />
+                              )}
                             </IconButton>
                           </Tooltip>
                         )}
