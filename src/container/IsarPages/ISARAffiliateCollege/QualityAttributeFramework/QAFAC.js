@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 
 import { Formik, Form } from "formik";
 import { useSelector, useDispatch } from "react-redux";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
 
@@ -31,6 +31,9 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 import { setCollegeAfStep } from "@/store/isarAFCSlice";
+
+import routes from "@/utils/routes";
+import { useRouter } from "next/router";
 
 // Section A Forms
 const CurriculumForm = lazy(() => import("./CurriculamAC"));
@@ -916,13 +919,13 @@ const stepSchemas = [
 ];
 
 const QAFAC = () => {
-  const [submittedData, setSubmittedData] = useState(null);
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { CollegeAfCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
-
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const router = useRouter();
+
+  const { CollegeAfCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
 
   // Group sections under headings
   const sectionGroups = [
@@ -1118,6 +1121,7 @@ const QAFAC = () => {
     try {
       const response = await submitUniquenessImpact(payload, InstId);
       console.log("Uniqueness & Impact Response:", response);
+      router.push(routes?.ISAR_COLLEGE_STUDENT_DETAILS);
     } catch (error) {
       console.error("Error submitting form:", error);
     }
@@ -1599,7 +1603,6 @@ const QAFAC = () => {
         };
         submitUniquenessImpactForm11(form11Payload);
       }
-      setSubmittedData(stepValues);
     }
     setSubmitting(false);
   };
@@ -1730,25 +1733,6 @@ const QAFAC = () => {
                 })}
               </Box>
             ))}
-
-            {/* 🔽 JSON Preview Output */}
-            {/* {submittedData && (
-              <Box mt={4}>
-                <Typography variant="h6">Submitted JSON:</Typography>
-                <pre
-                  style={{
-                    background: "#1e1e1e",
-                    color: "#f1f1f1",
-                    padding: "16px",
-                    borderRadius: "8px",
-                    overflow: "auto",
-                    maxHeight: "400px",
-                  }}
-                >
-                  {JSON.stringify(submittedData, null, 2)}
-                </pre>
-              </Box>
-            )} */}
           </Form>
         )}
       </Formik>
