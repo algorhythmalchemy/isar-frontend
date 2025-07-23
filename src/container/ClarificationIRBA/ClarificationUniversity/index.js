@@ -48,6 +48,7 @@ import DynamicStepsUI from "../DynamicStepsUI";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import { getOrdinalSuffix } from "@/utils/helper";
+import InstitutionActionButtons from "../InstitutionActionButtons";
 
 const DataRow = ({ label, value }) => (
   <Grid
@@ -1291,24 +1292,28 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           </Paper>
         </Grid>
         <Grid size={12}>
-          {clarificationHistData?.additionalData?.institutionStatus && (
-            <Typography
-              align="center"
-              variant="h6"
-              color={
-                clarificationHistData?.additionalData?.institutionStatus ===
-                STATUS_INSTITUTE?.ACCEPT
-                  ? "success"
-                  : "error"
-              }
-            >
-              IRBA &nbsp;
-              {clarificationHistData?.additionalData?.institutionStatus?.toUpperCase()}
-              {clarificationHistData?.additionalData?.institutionStatus ===
-                STATUS_INSTITUTE?.REJECT &&
-                clarificationHistData?.additionalData?.rejectionMessage}
-            </Typography>
-          )}
+          {clarificationHistData?.additionalData?.institutionStatus &&
+            (clarificationHistData?.additionalData?.institutionStatus ===
+              STATUS_INSTITUTE?.ACCEPT ||
+              clarificationHistData?.additionalData?.institutionStatus ===
+                STATUS_INSTITUTE?.REJECT) && (
+              <Typography
+                align="center"
+                variant="h6"
+                color={
+                  clarificationHistData?.additionalData?.institutionStatus ===
+                  STATUS_INSTITUTE?.ACCEPT
+                    ? "success"
+                    : "error"
+                }
+              >
+                IRBA &nbsp;
+                {clarificationHistData?.additionalData?.institutionStatus?.toUpperCase()}
+                {clarificationHistData?.additionalData?.institutionStatus ===
+                  STATUS_INSTITUTE?.REJECT &&
+                  clarificationHistData?.additionalData?.rejectionMessage}
+              </Typography>
+            )}
           {clarificationHistData && clarificationHistData?.data?.length > 0 ? (
             <ClarificationTable
               data={clarificationHistData?.data}
@@ -1329,14 +1334,21 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
               <Typography variant="h6" color="info">
                 No Clarification Found
               </Typography>
-              <Button
-                variant="contained"
-                onClick={handleCreateClarification}
-                color="warning"
-                sx={{ textTransform: "capitalize" }}
-              >
-                Start Clarification
-              </Button>
+              <Box display={"flex"} gap={1}>
+                <InstitutionActionButtons
+                  institution={institutionData}
+                  getInitData={getInitData}
+                />
+                <Button
+                  size="small"
+                  variant="contained"
+                  onClick={handleCreateClarification}
+                  color="warning"
+                  sx={{ textTransform: "capitalize" }}
+                >
+                  Start Clarification
+                </Button>
+              </Box>
             </Paper>
           )}
         </Grid>

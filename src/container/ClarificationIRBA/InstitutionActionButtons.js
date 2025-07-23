@@ -31,7 +31,7 @@ const RejectionDialogSchema = Yup.object().shape({
 
 const InstitutionActionButtons = ({ institution, getInitData }) => {
   const [dialogType, setDialogType] = useState(null); // 'accept' | 'reject'
-  const { status, clarificationVer } = useSelector(
+  const { status, number: clarificationVer } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
   const dispatch = useDispatch();
@@ -101,20 +101,20 @@ const InstitutionActionButtons = ({ institution, getInitData }) => {
 
   return (
     <Box>
-      {institution.status === STATUS_INSTITUTE?.INPROGRESS && (
-        <Grid container spacing={1}>
-          <Grid size="auto">
-            <Button
-              variant="contained"
-              size="small"
-              color="success"
-              onClick={() => setDialogType("accept")}
-            >
-              Accept
-            </Button>
-          </Grid>
-          {status === STATUS_CLARIFICATIONS?.CLOSED &&
-            clarificationVer === 3 && (
+      {institution.status === STATUS_INSTITUTE?.INPROGRESS &&
+        status === STATUS_CLARIFICATIONS?.CLOSED && (
+          <Grid container spacing={1}>
+            <Grid size="auto">
+              <Button
+                variant="contained"
+                size="small"
+                color="success"
+                onClick={() => setDialogType("accept")}
+              >
+                Accept
+              </Button>
+            </Grid>
+            {clarificationVer === 3 && (
               <Grid size="auto">
                 <Button
                   variant="contained"
@@ -126,8 +126,8 @@ const InstitutionActionButtons = ({ institution, getInitData }) => {
                 </Button>
               </Grid>
             )}
-        </Grid>
-      )}
+          </Grid>
+        )}
 
       {/* Reject Dialog (Formik) */}
       <Dialog open={dialogType === "reject"} fullWidth maxWidth="sm">
