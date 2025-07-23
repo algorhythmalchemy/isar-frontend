@@ -12,6 +12,7 @@ import CheckIcon from "@mui/icons-material/Check";
 
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
 
@@ -34,6 +35,8 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 import { setCollegeATCStep } from "@/store/isarATCSlice";
+
+import routes from "@/utils/routes";
 
 // Section A Forms
 const CurriculamATC = lazy(() => import("./CurriculamATC"));
@@ -1095,6 +1098,7 @@ const QAFATC = () => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const router = useRouter();
 
   const { CollegATCCurrentStep, valuesA } = useSelector((s) => s.isaratcform);
 
@@ -1536,6 +1540,7 @@ const QAFATC = () => {
             horizontal: "right",
           },
         });
+        router.push(routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS);
       }
     } catch (err) {
       console.error("Error submitting form:", err);
