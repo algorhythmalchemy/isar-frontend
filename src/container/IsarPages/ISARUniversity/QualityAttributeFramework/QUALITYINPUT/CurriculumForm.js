@@ -1,33 +1,37 @@
 import React, { useEffect } from "react";
-import { useField, useFormikContext } from "formik";
-import {
-  Grid,
-  Typography,
-  FormControl,
-  FormHelperText,
-  Card,
-  CardContent,
-  Paper,
-  Box,
-  TextField,
-  IconButton,
-} from "@mui/material";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
 
 import AddIcon from "@mui/icons-material/Add";
-import { useDispatch } from "react-redux";
-import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import YesNoField from "@/components/InputFields/YesNoField";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+import YesNoField from "@/components/InputFields/YesNoField";
+
 import { getCurriculum } from "../../ISARUniversityAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 export default function CurriculumForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -202,7 +206,6 @@ export default function CurriculumForm({ setCountValue }) {
       setFieldValue(fieldName, updated);
     }
   };
-  const dispatch = useDispatch();
 
   return (
     <Grid container direction="column" spacing={3}>
@@ -369,10 +372,22 @@ export default function CurriculumForm({ setCountValue }) {
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   1.4.1.1 Number of courses with emphasis on skill-based
                   training, and/or field work during the last three years
-                </Typography>
+                </Typography> */}
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                  <Typography>
+                    1.4.1.1 Number of courses with emphasis on skill-based
+                    training, and/or field work during the last three years
+                  </Typography>
+                  <Box>
+                    <GlobalTemplateDownload
+                      questionId={"1.4.1"}
+                      attributeType={"university"}
+                    />
+                  </Box>
+                </Box>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum42.name}
@@ -382,11 +397,24 @@ export default function CurriculumForm({ setCountValue }) {
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   1.4.2 Percentage of programmes with projects / internships,
                   (semester-long, summer, winter, etc.) credited into the
                   curriculum during the latest completed academic year
-                </Typography>
+                </Typography> */}
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                  <Typography>
+                    1.4.2 Percentage of programmes with projects / internships,
+                    (semester-long, summer, winter, etc.) credited into the
+                    curriculum during the latest completed academic year
+                  </Typography>
+                  <Box>
+                    <GlobalTemplateDownload
+                      questionId={"1.4.2"}
+                      attributeType={"university"}
+                    />
+                  </Box>
+                </Box>
                 <FormControl>
                   <AutoFieldText
                     name={form1Curriculum43.name}
@@ -577,11 +605,25 @@ export default function CurriculumForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 1.7 Online and Blended Learning
               </Typography>
               <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  1.7 Online and Blended Learning
+                </Typography>
+                <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"1.7"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
@@ -702,7 +744,7 @@ export default function CurriculumForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.8 Curriculum Revision</Typography>
               <HelpTooltip
                 title={
@@ -716,6 +758,29 @@ export default function CurriculumForm({ setCountValue }) {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">1.8 Curriculum Revision</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Random 5% sample (system generated) will be asked",
+                        "Renaming/minor changes in the course content not to be claimed",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"1.8"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>

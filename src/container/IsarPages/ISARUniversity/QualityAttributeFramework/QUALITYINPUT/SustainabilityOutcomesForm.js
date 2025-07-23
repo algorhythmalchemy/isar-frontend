@@ -1,28 +1,34 @@
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
 import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { useField, useFormikContext } from "formik";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import FinancialYearField from "@/components/InputFields/FincialYearField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+
 import { getSustainabilityOutcomes } from "../../ISARUniversityAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 function SustainabilityOutcomesForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -137,7 +143,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">10.1 Community Activities</Typography>
               <HelpTooltip
                 title={
@@ -152,6 +158,30 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">10.1 Community Activities</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "May be supplemented with newspaper reports of events",
+                        "Only extension activities for the benefit of the community will be considered",
+                        "Exclude national festivals",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"10.1"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>

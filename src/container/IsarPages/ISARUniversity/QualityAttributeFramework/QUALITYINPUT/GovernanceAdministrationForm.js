@@ -1,24 +1,29 @@
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
-import { useField, useFormikContext } from "formik";
-import React, { useEffect } from "react";
-import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
-import { useAuth } from "@/context/AuthContext";
 import { getGovernanceAdministration } from "../../ISARUniversityAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 function GovernanceAdministrationForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -576,7 +581,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid item>
-                <Box sx={{ display: "flex" }}>
+                {/* <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.10 Faculty Retention</Typography>
                   <HelpTooltip
                     title={
@@ -590,6 +595,29 @@ function GovernanceAdministrationForm({ setCountValue }) {
                       </ul>
                     }
                   />
+                </Box> */}
+                <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <Typography variant="h6">7.10 Faculty Retention</Typography>
+                    <HelpTooltip
+                      title={
+                        <ul>
+                          {[
+                            "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                            "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                          ].map((item, index) => (
+                            <li key={index}>{item}</li>
+                          ))}
+                        </ul>
+                      }
+                    />
+                  </Box>
+                  <Box mb={2}>
+                    <GlobalTemplateDownload
+                      questionId={"7.10"}
+                      attributeType={"university"}
+                    />
+                  </Box>
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   Percentage of full-time teachers retained during the last

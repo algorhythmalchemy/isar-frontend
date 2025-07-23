@@ -1,27 +1,33 @@
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
 import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { useField, useFormikContext } from "formik";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import FinancialYearField from "@/components/InputFields/FincialYearField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+
 import { getResearchInnovationOutcomes } from "../../ISARUniversityAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 function ResearchInnovationOutcomesForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -210,7 +216,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">9.1 External Research Grants</Typography>
               <HelpTooltip
                 title={
@@ -225,6 +231,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  9.1 External Research Grants
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Grants other than research projects not to be considered",
+                        "Sponsorship to conferences / seminars, etc. to be avoided",
+                        "The duration of the grant period should fall within the assessment period",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.1"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -344,9 +376,21 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">9.2 Research Publications</Typography>
               <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">9.2 Research Publications</Typography>
+                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.2"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -525,9 +569,19 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">9.4 PhDs Awarded</Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">9.4 PhDs Awarded</Typography>
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.4"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -550,9 +604,22 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                {/* <Typography>
                   9.4.2 Number of full-time teachers recognized as guides
-                </Typography>
+                </Typography> */}
+                <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <Typography>
+                      9.4.2 Number of full-time teachers recognized as guides
+                    </Typography>
+                  </Box>
+                  <Box mb={2}>
+                    <GlobalTemplateDownload
+                      questionId={"9.4b"}
+                      attributeType={"university"}
+                    />
+                  </Box>
+                </Box>
 
                 <FormControl component="fieldset">
                   <InputTextField
@@ -650,7 +717,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">9.5 Research Fellowships</Typography>
               <HelpTooltip
                 title={
@@ -664,6 +731,29 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">9.5 Research Fellowships</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Random 5% sample (system generated) of ecopies of fellowship award letters may be sought during verification",
+                        "Research fellowships provided by the institution equivalent to UGC norms will be considered",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.5"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -776,9 +866,21 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">9.6 Intellectual Property</Typography>
               <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">9.6 Intellectual Property</Typography>
+                <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.6"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -870,7 +972,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">9.7 Consultancy and Training</Typography>
               <HelpTooltip
                 title={
@@ -885,6 +987,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   </ul>
                 }
               />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  9.7 Consultancy and Training
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Grants received for research projects are not to be included.",
+                        "Consultancy fee from any sister institution / same Trust will not be considered.",
+                        "Corporate training is inclusive of all monetized training",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"9.7"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}

@@ -1,31 +1,35 @@
 import React, { useEffect } from "react";
-import { useField, useFormikContext } from "formik";
-import {
-  Grid,
-  Card,
-  CardContent,
-  Box,
-  Typography,
-  FormControl,
-  FormHelperText,
-  IconButton,
-} from "@mui/material";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+
 import { useDispatch } from "react-redux";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
+import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
+
 import { getLearningTeaching } from "../../ISARUniversityAPIServices";
 
+import { useAuth } from "@/context/AuthContext";
+
 export default function LearningSectionForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
-  const dispatch = useDispatch();
   const { values, setFieldValue } = useFormikContext();
 
   const fetchData = async () => {
@@ -435,11 +439,25 @@ export default function LearningSectionForm({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            {/* <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 5.7 Adherence to Academic Calendar
               </Typography>
               <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  5.7 Adherence to Academic Calendar
+                </Typography>
+                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"5.7"}
+                  attributeType={"university"}
+                />
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 5.7.1 */}
