@@ -141,11 +141,11 @@ export const sidebarItems = [
         path: routes?.CHATBOTADMINSUPPORT,
         roles: [ROLES?.ADMIN],
       },
-      // {
-      //   text: "User Dashboard",
-      //   path: routes?.CHATBOTUSERSDASHBOARD,
-      //   roles: [ROLES?.ADMIN],
-      // },
+      {
+        text: "User Dashboard",
+        path: routes?.CHATBOTUSERSDASHBOARD,
+        roles: [ROLES?.ADMIN],
+      },
     ],
   },
 

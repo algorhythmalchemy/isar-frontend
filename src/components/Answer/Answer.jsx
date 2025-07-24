@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import {
   Box,
@@ -12,9 +11,8 @@ import {
   List,
   ListItem,
   ListItemText,
-  Chip,
-  Divider,
   useTheme,
+  Stack,
 } from "@mui/material";
 import { ExpandMore, OpenInNew } from "@mui/icons-material";
 
@@ -33,13 +31,10 @@ export default function Answer({ className, chatMessage }) {
     if (typeof chatMessage !== "string") {
       return Array.isArray(chatMessage) ? chatMessage : [chatMessage];
     }
-
     try {
       const parsedJson = JSON.parse(chatMessage);
-      console.log("Using JSON parsing for messages:", parsedJson);
       return Array.isArray(parsedJson) ? parsedJson : [parsedJson];
     } catch (initialError) {
-      console.log("JSON parsing failed, using manual parsing:", chatMessage);
       return parseManually(chatMessage);
     }
   };
@@ -49,7 +44,6 @@ export default function Answer({ className, chatMessage }) {
     let currentItem = "";
     let inQuote = false;
     let bracketCount = 0;
-
     for (let i = 0; i < content.length; i++) {
       const char = content[i];
       if (char === "'" && (i === 0 || content[i - 1] !== "\\")) {
@@ -68,11 +62,9 @@ export default function Answer({ className, chatMessage }) {
         currentItem += char;
       }
     }
-
     if (currentItem.trim()) {
       items.push(currentItem.trim());
     }
-
     return items;
   };
 
@@ -80,29 +72,24 @@ export default function Answer({ className, chatMessage }) {
     const sections = [];
     const remainingContent = content;
     let position = 0;
-
     while (position < remainingContent.length) {
       const listStart = remainingContent.indexOf("{list=[", position);
       if (listStart === -1) break;
-
       let bracketCount = 1;
       let currentPos = listStart + 7;
       let contentEnd = currentPos;
-
       while (currentPos < remainingContent.length && bracketCount > 0) {
         const char = remainingContent[currentPos];
         if (char === "[") bracketCount++;
         if (char === "]") bracketCount--;
         currentPos++;
       }
-
       if (bracketCount === 0) {
         contentEnd = currentPos - 1;
         const listContent = remainingContent.substring(
           listStart + 7,
           contentEnd
         );
-
         let title;
         const titleMatch = remainingContent
           .substring(contentEnd + 1)
@@ -111,7 +98,6 @@ export default function Answer({ className, chatMessage }) {
           title = titleMatch[1].replace(/['"]/g, "").trim();
           currentPos += titleMatch[0].length;
         }
-
         const listItems = parseListContent(listContent);
         sections.push({ title, list: listItems });
         position = currentPos;
@@ -119,7 +105,6 @@ export default function Answer({ className, chatMessage }) {
         position = listStart + 1;
       }
     }
-
     return sections;
   };
 
@@ -160,7 +145,6 @@ export default function Answer({ className, chatMessage }) {
       const title = titleMatch
         ? titleMatch[1].trim().replace(/['"]/g, "")
         : undefined;
-
       if (
         structuredMessages.length > 0 &&
         structuredMessages[0].type === "text"
@@ -168,7 +152,6 @@ export default function Answer({ className, chatMessage }) {
         const listOfTextIndex = structuredMessages.findIndex(
           (msg) => msg.type === "listOfText"
         );
-
         if (listOfTextIndex >= 0) {
           structuredMessages[listOfTextIndex].listOfText.push({
             title: title,
@@ -205,11 +188,9 @@ export default function Answer({ className, chatMessage }) {
     if (listItemsMatches && listItemsMatches[1]) {
       const listItemsContent = listItemsMatches[1];
       const listItemsObjects = [];
-
       const items = listItemsContent.split(/(?<=})\s*,\s*(?={)/);
       for (const item of items) {
         if (!item.trim()) continue;
-
         const titleMatch = item.match(/title\s*[:=]\s*['"]?([^'",}]+)/);
         const descriptionMatch = item.match(
           /description\s*[:=]\s*['"]?([^'",}]+)/
@@ -220,7 +201,6 @@ export default function Answer({ className, chatMessage }) {
         const contentIdMatch = item.match(
           /content_id\s*[:=]\s*['"]?([^'",}]+)/
         );
-
         listItemsObjects.push({
           title: titleMatch
             ? titleMatch[1].trim().replace(/['"]$/, "")
@@ -236,7 +216,6 @@ export default function Answer({ className, chatMessage }) {
             : undefined,
         });
       }
-
       const titleMatch = messageStr.match(/title=([^,}]+)/);
       structuredMessages.push({
         type: "listItems",
@@ -249,11 +228,9 @@ export default function Answer({ className, chatMessage }) {
     if (structuredMessages.length === 0) {
       const typeMatch = messageStr.match(/type=(\w+)/);
       const messageType = typeMatch ? typeMatch[1] : "";
-
       if (messageType === "buttons") {
         const openBracketIndex = messageStr.indexOf("[");
         const closeBracketIndex = messageStr.lastIndexOf("]");
-
         if (openBracketIndex !== -1 && closeBracketIndex !== -1) {
           const fullContent = messageStr.substring(
             openBracketIndex + 1,
@@ -263,7 +240,6 @@ export default function Answer({ className, chatMessage }) {
             .split(",")
             .map((btn) => btn.trim())
             .filter((btn) => btn.length > 0 && !btn.includes("type="));
-
           if (buttons.length > 0) {
             structuredMessages.push({
               type: "buttons",
@@ -282,7 +258,6 @@ export default function Answer({ className, chatMessage }) {
       });
     }
 
-    console.log("Created manual structure:", structuredMessages);
     return structuredMessages;
   };
 
@@ -299,15 +274,23 @@ export default function Answer({ className, chatMessage }) {
           .map((text, i) => (
             <Paper
               key={i}
+              elevation={0}
               sx={{
-                p: 2,
-                mb: 1,
+                p: 2.5,
+                mb: 1.5,
                 bgcolor: "background.paper",
-                borderLeft: "4px solid",
-                borderLeftColor: "white.main",
+                borderRadius: 2,
+                border: "1px solid",
+                borderColor: "divider",
               }}
             >
-              <Typography variant="body2" fontWeight="600" color="text.primary">
+              <Typography
+                variant="body2"
+                sx={{
+                  lineHeight: 1.6,
+                  color: "text.primary",
+                }}
+              >
                 {text}
               </Typography>
             </Paper>
@@ -320,27 +303,30 @@ export default function Answer({ className, chatMessage }) {
         {message.listOfText.map((section, sectionIndex) => (
           <Paper
             key={sectionIndex}
+            elevation={1}
             sx={{
-              p: 2,
               mb: 2,
-              bgcolor: "background.paper",
-              borderTop: "2px solid",
-              borderTopColor: "white.200",
+              borderRadius: 2,
+              overflow: "hidden",
+              border: "1px solid",
+              borderColor: "divider",
             }}
           >
             {section.title && (
-              <Paper sx={{ p: 1.5, mb: 2, bgcolor: "white", borderRadius: 1 }}>
-                <Typography
-                  variant="subtitle2"
-                  fontWeight="600"
-                  color="white.700"
-                >
+              <Box
+                sx={{
+                  p: 2,
+                  bgcolor: "primary.main",
+                  color: "primary.contrastText",
+                }}
+              >
+                <Typography variant="subtitle1" fontWeight={600}>
                   {section.title}
                 </Typography>
-              </Paper>
+              </Box>
             )}
             {Array.isArray(section.list) && (
-              <List dense>
+              <List dense sx={{ p: 1 }}>
                 {section.list
                   .filter(
                     (item) => item && item !== "-1" && !item.includes("--")
@@ -366,22 +352,29 @@ export default function Answer({ className, chatMessage }) {
     list: (message, key) => (
       <Paper
         key={key}
+        elevation={1}
         sx={{
-          p: 2,
           mb: 2,
-          bgcolor: "background.paper",
-          borderTop: "2px solid",
-          borderTopColor: "white.200",
+          borderRadius: 2,
+          overflow: "hidden",
+          border: "1px solid",
+          borderColor: "divider",
         }}
       >
         {message.title && (
-          <Paper sx={{ p: 1.5, mb: 2, bgcolor: "white", borderRadius: 1 }}>
-            <Typography variant="subtitle2" fontWeight="600" color="white.700">
+          <Box
+            sx={{
+              p: 2,
+              bgcolor: "primary.main",
+              color: "primary.contrastText",
+            }}
+          >
+            <Typography variant="subtitle1" fontWeight={600}>
               {message.title}
             </Typography>
-          </Paper>
+          </Box>
         )}
-        <List dense>
+        <List dense sx={{ p: 1 }}>
           {message.list
             .filter((item) => item && item !== "-1" && !item.includes("--"))
             .map((item, itemIndex) => (
@@ -400,10 +393,7 @@ export default function Answer({ className, chatMessage }) {
     ),
 
     buttons: (message, key) => (
-      <Box
-        key={key}
-        sx={{ display: "flex", flexDirection: "column", gap: 1, my: 2 }}
-      >
+      <Stack key={key} spacing={1} sx={{ my: 2 }}>
         {message.buttons.map((buttonText, btnIndex) => (
           <Button
             key={btnIndex}
@@ -411,45 +401,53 @@ export default function Answer({ className, chatMessage }) {
             sx={{
               justifyContent: "flex-start",
               textAlign: "left",
-              borderColor: "white.main",
-              color: "white.700",
+              borderRadius: 2,
+              py: 1.5,
+              px: 2,
+              textTransform: "none",
               "&:hover": {
-                bgcolor: "white.main",
-                color: "white",
+                bgcolor: "primary.main",
+                color: "primary.contrastText",
               },
             }}
           >
             {buttonText}
           </Button>
         ))}
-      </Box>
+      </Stack>
     ),
 
     listItems: (message, key) => (
       <Box key={key} sx={{ mb: 3 }}>
         {message.listItems.map((item, index) => (
-          <Accordion key={index} sx={{ mb: 1, bgcolor: "background.paper" }}>
+          <Accordion
+            key={index}
+            sx={{
+              mb: 1.5,
+              borderRadius: 2,
+              "&:before": { display: "none" },
+              border: "1px solid",
+              borderColor: "divider",
+            }}
+          >
             <AccordionSummary
               expandIcon={<ExpandMore />}
               sx={{
-                bgcolor: "white",
+                bgcolor: "background.paper",
+                borderRadius: "8px 8px 0 0",
                 "&:hover": { bgcolor: "grey.50" },
               }}
             >
-              <Typography
-                variant="subtitle2"
-                fontWeight="600"
-                color="white.700"
-              >
+              <Typography variant="subtitle2" fontWeight={600}>
                 {item.title}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails sx={{ bgcolor: "background.default" }}>
+            <AccordionDetails sx={{ bgcolor: "grey.50" }}>
               {item.description && (
                 <Typography
                   variant="body2"
                   color="text.secondary"
-                  sx={{ mb: 2 }}
+                  sx={{ mb: 2, lineHeight: 1.6 }}
                 >
                   {item.description}
                 </Typography>
@@ -458,13 +456,17 @@ export default function Answer({ className, chatMessage }) {
                 <Button
                   variant="contained"
                   size="small"
-                  sx={{ bgcolor: "white.main" }}
+                  endIcon={<OpenInNew />}
+                  sx={{
+                    borderRadius: 2,
+                    textTransform: "none",
+                  }}
                   onClick={(e) => {
                     e.stopPropagation();
                     window.open(item.contextPath, "_blank");
                   }}
                 >
-                  VIEW SUMMARY
+                  View Summary
                 </Button>
               )}
             </AccordionDetails>
@@ -476,7 +478,6 @@ export default function Answer({ className, chatMessage }) {
 
   const renderMessage = (message, index) => {
     if (!message) return null;
-
     const renderer = renderers[message.type];
     if (
       renderer &&
@@ -491,7 +492,17 @@ export default function Answer({ className, chatMessage }) {
 
     // Fallback renderer
     return (
-      <Paper key={index} sx={{ p: 2, mb: 1, bgcolor: "background.paper" }}>
+      <Paper
+        key={index}
+        sx={{
+          p: 2,
+          mb: 1,
+          bgcolor: "background.paper",
+          borderRadius: 2,
+          border: "1px solid",
+          borderColor: "divider",
+        }}
+      >
         <Typography variant="body2" color="text.primary">
           Message type: {message.type}, Content: {typeof message}
           {typeof message === "object"
@@ -504,9 +515,5 @@ export default function Answer({ className, chatMessage }) {
 
   const messages = parseMessages();
 
-  return (
-    <Box className={className} sx={{ bgcolor: "white", p: 2, borderRadius: 2 }}>
-      {messages.map(renderMessage)}
-    </Box>
-  );
+  return <Box className={className}>{messages.map(renderMessage)}</Box>;
 }

@@ -5,14 +5,13 @@ import {
   Person,
   AccessTime,
   CalendarToday,
-  MoreHoriz,
   FilterList,
-  Close,
   SmartToy,
   Refresh,
   Download,
   Share,
   ExpandMore,
+  ChevronRight,
 } from "@mui/icons-material";
 import {
   Box,
@@ -26,21 +25,16 @@ import {
   CardContent,
   Avatar,
   Chip,
-  IconButton,
-  Grid,
   CircularProgress,
   Collapse,
   useMediaQuery,
   useTheme,
   Divider,
-  Tooltip,
   Badge,
   Skeleton,
   Accordion,
   AccordionSummary,
   AccordionDetails,
-  List,
-  ListItem,
   ListItemText,
   ListItemAvatar,
   Menu,
@@ -50,6 +44,9 @@ import {
   DialogContent,
   DialogActions,
   Pagination,
+  Container,
+  Stack,
+  Fade,
 } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -60,9 +57,10 @@ import Answer from "@/components/Answer/Answer";
 
 const AdminUserDashboard = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
-  const isSmallMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isTablet = useMediaQuery(theme.breakpoints.down("lg"));
 
+  // State management
   const [activeTab, setActiveTab] = useState(0);
   const [users, setUsers] = useState([]);
   const [chatHistory, setChatHistory] = useState({});
@@ -78,14 +76,13 @@ const AdminUserDashboard = () => {
   const [exportDialogOpen, setExportDialogOpen] = useState(false);
   const [selectedSession, setSelectedSession] = useState(null);
   const [page, setPage] = useState(1);
-  const [usersPerPage] = useState(10);
+  const [usersPerPage] = useState(12);
 
   // Fetch users with error handling and loading states
   const fetchUsers = useCallback(async () => {
     try {
       setIsLoading(true);
       const response = await getChatbotAllUsers();
-
       if (response?.success && Array.isArray(response.data)) {
         const usersData = response.data
           .filter((user) => {
@@ -93,19 +90,16 @@ const AdminUserDashboard = () => {
               user.currentSession &&
               Array.isArray(user.currentSession.messages) &&
               user.currentSession.messages.length > 0;
-
             const hasValidSessionHistory =
               user.sessionHistory &&
               Array.isArray(user.sessionHistory.messages) &&
               user.sessionHistory.messages.length > 0;
-
             return hasValidCurrentSession || hasValidSessionHistory;
           })
           .map((user) => ({
             ...user,
             lastActiveAt: user.lastActiveAt || user.createdAt,
           }));
-
         setUsers(usersData);
       } else {
         console.error("API response is not in the expected format:", response);
@@ -136,25 +130,21 @@ const AdminUserDashboard = () => {
       setSelectedSession(null);
       return;
     }
-
     try {
       setIsLoading(true);
       setSelectedUser(userId);
       setSelectedSession(null);
       const data = await getUserChatHistory(userId);
-
       if (data) {
         const currentSessionMessages = data.currentSession?.messages || [];
         const sessionHistoryMessages =
           data.sessionHistory?.flatMap((session) => session.messages) || [];
-
         setCurrentChat(
           currentSessionMessages.map((message) => ({
             ...message,
             isCurrentSession: true,
           }))
         );
-
         const groupedMessages = sessionHistoryMessages.reduce(
           (acc, message) => {
             const sessionId = message.chatSessionId;
@@ -169,7 +159,6 @@ const AdminUserDashboard = () => {
           },
           {}
         );
-
         setChatHistory(groupedMessages);
       } else {
         console.error("No data received from API");
@@ -212,7 +201,6 @@ const AdminUserDashboard = () => {
   };
 
   const handleShareClick = () => {
-    // Implement share functionality
     handleMenuClose();
   };
 
@@ -221,17 +209,14 @@ const AdminUserDashboard = () => {
         const matchesTab =
           (activeTab === 0 && user.userType === "guest") ||
           (activeTab === 1 && user.userType !== "guest");
-
         const matchesSearch =
           user.userName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
           user.userId?.toLowerCase().includes(searchTerm.toLowerCase());
-
         const userCreatedAt = dayjs(user.createdAt);
         const matchesDateRange =
           (!startDate ||
             userCreatedAt.isAfter(dayjs(startDate).subtract(1, "day"))) &&
           (!endDate || userCreatedAt.isBefore(dayjs(endDate).add(1, "day")));
-
         return (
           matchesTab && (searchTerm === "" || matchesSearch) && matchesDateRange
         );
@@ -256,7 +241,6 @@ const AdminUserDashboard = () => {
     const now = dayjs();
     const date = dayjs(dateString);
     const diffMinutes = now.diff(date, "minute");
-
     if (diffMinutes < 1) return "Just now";
     if (diffMinutes < 60) return `${diffMinutes}m ago`;
     if (diffMinutes < 1440) return `${Math.floor(diffMinutes / 60)}h ago`;
@@ -276,16 +260,105 @@ const AdminUserDashboard = () => {
     setSelectedSession(selectedSession === sessionId ? null : sessionId);
   };
 
+  const renderUserCard = (user) => (
+    <Card
+      key={user.userId}
+      sx={{
+        cursor: "pointer",
+        transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+        borderRadius: 3,
+        border: "2px solid",
+        borderColor:
+          selectedUser === user.userId ? "primary.main" : "transparent",
+        bgcolor:
+          selectedUser === user.userId ? "primary.50" : "background.paper",
+        "&:hover": {
+          transform: "translateY(-2px)",
+          boxShadow: theme.shadows[8],
+          borderColor: "primary.light",
+        },
+        mb: 2,
+        overflow: "hidden",
+      }}
+      onClick={() => handleUserSelection(user.userId)}
+    >
+      <CardContent sx={{ p: 2 }}>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <Badge
+            overlap="circular"
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+            badgeContent={
+              <Box
+                sx={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: "50%",
+                  bgcolor: user.active ? "success.main" : "grey.400",
+                  border: "2px solid white",
+                }}
+              />
+            }
+          >
+            <Avatar
+              sx={{
+                bgcolor: user.active ? "success.main" : "primary.main",
+                width: 48,
+                height: 48,
+                fontSize: "1.2rem",
+                fontWeight: 600,
+              }}
+            >
+              <Person />
+            </Avatar>
+          </Badge>
+          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+            <Typography
+              variant="subtitle1"
+              fontWeight={600}
+              noWrap
+              sx={{ color: "text.primary", mb: 0.5 }}
+            >
+              {user.userType === "guest" ? "Guest User" : user.userName}
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Chip
+                label={user.userType}
+                size="small"
+                variant="outlined"
+                sx={{
+                  fontSize: "0.7rem",
+                  height: 20,
+                  borderRadius: 2,
+                  textTransform: "capitalize",
+                }}
+              />
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ fontSize: "0.75rem" }}
+              >
+                {formatRelativeTime(user.lastActiveAt)}
+              </Typography>
+            </Stack>
+          </Box>
+          {selectedUser === user.userId && <ChevronRight color="primary" />}
+        </Stack>
+      </CardContent>
+    </Card>
+  );
+
   const renderUserList = () => {
     if (isLoading && users.length === 0) {
-      return Array.from({ length: 5 }).map((_, index) => (
-        <Card key={index} sx={{ mb: 1, bgcolor: "background.paper" }}>
-          <CardContent sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <Skeleton variant="circular" width={40} height={40} />
-            <Box sx={{ flexGrow: 1 }}>
-              <Skeleton variant="text" width="60%" />
-              <Skeleton variant="text" width="40%" />
-            </Box>
+      return Array.from({ length: 6 }).map((_, index) => (
+        <Card key={index} sx={{ mb: 2, borderRadius: 3 }}>
+          <CardContent sx={{ p: 2 }}>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Skeleton variant="circular" width={48} height={48} />
+              <Box sx={{ flexGrow: 1 }}>
+                <Skeleton variant="text" width="70%" height={24} />
+                <Skeleton variant="text" width="50%" height={20} />
+              </Box>
+            </Stack>
           </CardContent>
         </Card>
       ));
@@ -293,208 +366,125 @@ const AdminUserDashboard = () => {
 
     if (currentUsers.length === 0) {
       return (
-        <Box
+        <Paper
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            p: 4,
+            p: 6,
             textAlign: "center",
+            borderRadius: 3,
             bgcolor: "background.paper",
-            borderRadius: 1,
           }}
         >
           <Avatar
             sx={{
               bgcolor: "grey.100",
-              width: 64,
-              height: 64,
-              mb: 2,
+              width: 80,
+              height: 80,
+              mx: "auto",
+              mb: 3,
             }}
           >
-            <Person sx={{ color: "grey.400", fontSize: 32 }} />
+            <Person sx={{ color: "grey.400", fontSize: 40 }} />
           </Avatar>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            fontWeight="medium"
-          >
+          <Typography variant="h6" color="text.secondary" fontWeight={500}>
             No users found
           </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             Try adjusting your search or date range
           </Typography>
-        </Box>
+        </Paper>
       );
     }
 
-    return currentUsers.map((user) => (
-      <Card
-        key={user.userId}
-        sx={{
-          cursor: "pointer",
-          transition: "all 0.2s",
-          borderLeft: "4px solid",
-          borderLeftColor:
-            selectedUser === user.userId ? "primary.main" : "transparent",
-          bgcolor:
-            selectedUser === user.userId ? "action.hover" : "background.paper",
-          "&:hover": { bgcolor: "action.hover" },
-          mb: 1,
-        }}
-        onClick={() => handleUserSelection(user.userId)}
-      >
-        <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            <Badge
-              overlap="circular"
-              anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-              variant="dot"
-              color={user.active ? "success" : "default"}
+    return currentUsers.map(renderUserCard);
+  };
+
+  const renderChatMessage = (chat, index) => {
+    const isUserMessage = chat.answer === undefined;
+    return (
+      <Fade in timeout={300} key={index}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: isUserMessage ? "flex-start" : "flex-end",
+            mb: 3,
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 2,
+              maxWidth: "85%",
+              flexDirection: isUserMessage ? "row" : "row-reverse",
+            }}
+          >
+            <Avatar
+              sx={{
+                bgcolor: isUserMessage ? "primary.main" : "secondary.main",
+                width: 36,
+                height: 36,
+                mt: 0.5,
+              }}
             >
-              <Avatar
-                sx={{
-                  bgcolor: "primary.main",
-                  width: 36,
-                  height: 36,
-                }}
-              >
+              {isUserMessage ? (
                 <Person fontSize="small" />
-              </Avatar>
-            </Badge>
-            <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-              <Box
+              ) : (
+                <SmartToy fontSize="small" />
+              )}
+            </Avatar>
+            <Box sx={{ flexGrow: 1 }}>
+              <Paper
+                elevation={2}
                 sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
+                  p: 2.5,
+                  bgcolor: isUserMessage ? "primary.main" : "background.paper",
+                  color: isUserMessage
+                    ? "primary.contrastText"
+                    : "text.primary",
+                  borderRadius: 3,
+                  borderTopLeftRadius: isUserMessage ? 1 : 3,
+                  borderTopRightRadius: isUserMessage ? 3 : 1,
+                  boxShadow: theme.shadows[4],
                 }}
               >
-                <Typography
-                  variant="subtitle2"
-                  fontWeight="medium"
-                  noWrap
-                  sx={{ color: "text.primary" }}
-                >
-                  {user.userType === "guest" ? "Guest User" : user.userName}
-                </Typography>
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{ fontSize: "0.65rem" }}
-                >
-                  {formatRelativeTime(user.lastActiveAt)}
-                </Typography>
-              </Box>
-              <Typography
-                variant="caption"
-                color="text.secondary"
+                {isUserMessage ? (
+                  <Typography
+                    variant="body2"
+                    sx={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}
+                  >
+                    {chat.question}
+                  </Typography>
+                ) : (
+                  <Answer chatMessage={chat.answer} />
+                )}
+              </Paper>
+              <Box
                 sx={{
                   display: "flex",
                   alignItems: "center",
                   gap: 0.5,
-                  mt: 0.25,
-                  fontSize: "0.65rem",
+                  mt: 1,
+                  ml: isUserMessage ? 0.5 : 0,
+                  justifyContent: isUserMessage ? "flex-start" : "flex-end",
                 }}
               >
-                <Box
-                  component="span"
+                <AccessTime
                   sx={{
-                    width: 6,
-                    height: 6,
-                    borderRadius: "50%",
-                    bgcolor: user.active ? "success.main" : "grey.500",
+                    fontSize: 14,
+                    color: "text.secondary",
                   }}
                 />
-                {user.active ? "Active" : "Inactive"} • {user.userType}
-              </Typography>
-            </Box>
-          </Box>
-        </CardContent>
-      </Card>
-    ));
-  };
-  const renderChatMessage = (chat, index) => {
-    const isUserMessage = chat.answer === undefined;
-
-    return (
-      <Box
-        key={index}
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: isUserMessage ? "flex-start" : "flex-end",
-          mb: 3,
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "flex-start",
-            gap: 1,
-            maxWidth: "90%",
-            flexDirection: isUserMessage ? "row" : "row-reverse",
-          }}
-        >
-          <Avatar
-            sx={{
-              bgcolor: isUserMessage ? "primary.main" : "secondary.main",
-              width: 32,
-              height: 32,
-              mt: 0.5,
-            }}
-          >
-            {isUserMessage ? (
-              <Person fontSize="small" />
-            ) : (
-              <SmartToy fontSize="small" />
-            )}
-          </Avatar>
-          <Box sx={{ flexGrow: 1 }}>
-            <Paper
-              sx={{
-                p: 2,
-                bgcolor: isUserMessage ? "primary.light" : "secondary.light",
-                borderRadius: 2,
-                borderTopLeftRadius: isUserMessage ? 0 : 8,
-                borderTopRightRadius: isUserMessage ? 8 : 0,
-                boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-              }}
-            >
-              {isUserMessage ? (
-                <Typography
-                  variant="body2"
-                  sx={{ whiteSpace: "pre-wrap", color: "primary.contrastText" }}
-                >
-                  {chat.question}
+                <Typography variant="caption" color="text.secondary">
+                  {formatTime(
+                    isUserMessage ? chat.askedTime : chat.answeredTime
+                  )}
                 </Typography>
-              ) : (
-                <Answer chatMessage={chat.answer} />
-              )}
-            </Paper>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 0.5,
-                mt: 0.5,
-                ml: isUserMessage ? 0.5 : 0,
-                justifyContent: isUserMessage ? "flex-start" : "flex-end",
-              }}
-            >
-              <AccessTime
-                sx={{
-                  fontSize: 12,
-                  color: "text.secondary",
-                }}
-              />
-              <Typography variant="caption" color="text.secondary">
-                {formatTime(isUserMessage ? chat.askedTime : chat.answeredTime)}
-              </Typography>
+              </Box>
             </Box>
           </Box>
         </Box>
-      </Box>
+      </Fade>
     );
   };
 
@@ -506,7 +496,7 @@ const AdminUserDashboard = () => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: 400,
+            height: "100%",
           }}
         >
           <CircularProgress size={48} color="primary" />
@@ -530,22 +520,18 @@ const AdminUserDashboard = () => {
           <Avatar
             sx={{
               bgcolor: "primary.main",
-              width: 64,
-              height: 64,
-              mb: 2,
+              width: 80,
+              height: 80,
+              mb: 3,
             }}
           >
-            <Person />
+            <Person sx={{ fontSize: 40 }} />
           </Avatar>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            fontWeight="medium"
-          >
-            No user selected
+          <Typography variant="h6" color="text.secondary" fontWeight={500}>
+            Select a user to view chat history
           </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
-            Select a user from the list to view their chat history
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            Choose from the user list to see their conversations
           </Typography>
         </Box>
       );
@@ -557,101 +543,108 @@ const AdminUserDashboard = () => {
 
     return (
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <Box
+        {/* User Header */}
+        <Paper
+          elevation={2}
           sx={{
-            p: 2,
+            p: 3,
+            borderRadius: 0,
             borderBottom: "1px solid",
             borderColor: "divider",
             bgcolor: "background.paper",
           }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
           >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-              <Avatar sx={{ bgcolor: "primary.main", width: 48, height: 48 }}>
-                <Person />
+            <Stack direction="row" spacing={3} alignItems="center">
+              <Avatar
+                sx={{
+                  bgcolor: "primary.main",
+                  width: 56,
+                  height: 56,
+                }}
+              >
+                <Person sx={{ fontSize: 28 }} />
               </Avatar>
               <Box>
-                <Typography variant="h6" fontWeight="600">
+                <Typography variant="h5" fontWeight={600} gutterBottom>
                   {getSelectedUserName()}
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {user?.userEmail && `${user.userEmail} • `}
-                  Last active: {formatDateTime(user?.lastActiveAt)}
-                </Typography>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  {user?.userEmail && (
+                    <Typography variant="body2" color="text.secondary">
+                      {user.userEmail}
+                    </Typography>
+                  )}
+                  <Typography variant="body2" color="text.secondary">
+                    Last active: {formatDateTime(user?.lastActiveAt)}
+                  </Typography>
+                </Stack>
               </Box>
-            </Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            </Stack>
+            <Stack direction="row" spacing={1}>
               <Chip
                 label={user?.active ? "Active" : "Inactive"}
-                size="small"
+                size="medium"
                 color={user?.active ? "success" : "default"}
-                variant="outlined"
+                variant="filled"
                 onClick={() => {}}
               />
-              <Tooltip title="More options">
-                <IconButton size="small" onClick={handleMenuClick}>
-                  <MoreHoriz />
-                </IconButton>
-              </Tooltip>
-            </Box>
-          </Box>
-        </Box>
+            </Stack>
+          </Stack>
+        </Paper>
 
+        {/* Chat Content */}
         <Box
           sx={{
             flexGrow: 1,
             overflowY: "auto",
-            p: 2,
-            bgcolor: "background.default",
+            p: 3,
+            bgcolor: "grey.50",
           }}
         >
           {hasCurrentChat && (
             <Accordion
               defaultExpanded
               sx={{
-                mb: 2,
-                boxShadow: "none",
-                border: "1px solid",
-                borderColor: "divider",
+                mb: 3,
+                borderRadius: 3,
                 "&:before": { display: "none" },
+                boxShadow: theme.shadows[4],
               }}
             >
               <AccordionSummary
                 expandIcon={<ExpandMore />}
                 sx={{
-                  bgcolor: "primary.light",
-                  borderRadius: 1,
+                  bgcolor: "success.main",
+                  color: "success.contrastText",
+                  borderRadius: "12px 12px 0 0",
                   "&.Mui-expanded": {
-                    borderBottomLeftRadius: 0,
-                    borderBottomRightRadius: 0,
+                    borderRadius: "12px 12px 0 0",
                   },
                 }}
               >
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <Stack direction="row" alignItems="center" spacing={2}>
                   <Box
                     sx={{
-                      width: 8,
-                      height: 8,
+                      width: 10,
+                      height: 10,
                       borderRadius: "50%",
-                      bgcolor: "success.main",
+                      bgcolor: "success.contrastText",
                     }}
                   />
-                  <Typography fontWeight="medium">
+                  <Typography fontWeight={600}>
                     Active Session • {currentChat.length} messages
                   </Typography>
-                </Box>
+                </Stack>
               </AccordionSummary>
               <AccordionDetails
                 sx={{
                   bgcolor: "background.paper",
-                  borderTop: "1px solid",
-                  borderColor: "divider",
+                  p: 3,
                 }}
               >
                 {currentChat.map((chat, index) =>
@@ -662,11 +655,11 @@ const AdminUserDashboard = () => {
           )}
 
           {hasSessionHistory && (
-            <Box sx={{ mb: 2 }}>
+            <Box>
               <Typography
-                variant="subtitle1"
-                fontWeight="medium"
-                sx={{ mb: 2 }}
+                variant="h6"
+                fontWeight={600}
+                sx={{ mb: 3, color: "text.primary" }}
               >
                 Past Conversations
               </Typography>
@@ -677,55 +670,44 @@ const AdminUserDashboard = () => {
                   onChange={() => handleSessionSelect(sessionId)}
                   sx={{
                     mb: 2,
-                    boxShadow: "none",
-                    border: "1px solid",
-                    borderColor: "divider",
+                    borderRadius: 3,
                     "&:before": { display: "none" },
+                    boxShadow: theme.shadows[2],
                   }}
                 >
                   <AccordionSummary
                     expandIcon={<ExpandMore />}
                     sx={{
                       bgcolor: "background.paper",
-                      borderRadius: 1,
+                      borderRadius: "12px 12px 0 0",
                       "&.Mui-expanded": {
-                        borderBottomLeftRadius: 0,
-                        borderBottomRightRadius: 0,
+                        borderRadius: "12px 12px 0 0",
                       },
                     }}
                   >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        width: "100%",
-                      }}
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      sx={{ width: "100%" }}
                     >
-                      <Box
-                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                      >
-                        <CalendarToday
-                          fontSize="small"
-                          color="action"
-                          sx={{ opacity: 0.6 }}
-                        />
-                        <Typography variant="body2">
+                      <Stack direction="row" alignItems="center" spacing={2}>
+                        <CalendarToday fontSize="small" color="action" />
+                        <Typography variant="body1" fontWeight={500}>
                           {formatDateTime(messages[0]?.askedTime)}
                         </Typography>
-                      </Box>
+                      </Stack>
                       <Chip
                         label={`${messages.length} messages`}
                         size="small"
                         variant="outlined"
                       />
-                    </Box>
+                    </Stack>
                   </AccordionSummary>
                   <AccordionDetails
                     sx={{
                       bgcolor: "background.paper",
-                      borderTop: "1px solid",
-                      borderColor: "divider",
+                      p: 3,
                     }}
                   >
                     {messages.map((chat, index) =>
@@ -738,41 +720,32 @@ const AdminUserDashboard = () => {
           )}
 
           {!hasCurrentChat && !hasSessionHistory && (
-            <Box
+            <Paper
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                height: 300,
+                p: 6,
                 textAlign: "center",
+                borderRadius: 3,
+                bgcolor: "background.paper",
               }}
             >
               <Avatar
                 sx={{
                   bgcolor: "grey.100",
-                  width: 64,
-                  height: 64,
-                  mb: 2,
+                  width: 80,
+                  height: 80,
+                  mx: "auto",
+                  mb: 3,
                 }}
               >
-                <Search sx={{ color: "grey.400", fontSize: 32 }} />
+                <Search sx={{ color: "grey.400", fontSize: 40 }} />
               </Avatar>
-              <Typography
-                variant="body2"
-                color="text.secondary"
-                fontWeight="medium"
-              >
+              <Typography variant="h6" color="text.secondary" fontWeight={500}>
                 No chat history found
               </Typography>
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ mt: 0.5 }}
-              >
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                 This user hasn't started any conversations yet
               </Typography>
-            </Box>
+            </Paper>
           )}
         </Box>
       </Box>
@@ -783,25 +756,35 @@ const AdminUserDashboard = () => {
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box
         sx={{
-          bgcolor: "background.default",
+          bgcolor: "grey.0",
           minHeight: "100vh",
+          overflow: "hidden",
         }}
       >
-        <Grid container spacing={1}>
-          {/* Users List Column */}
-          <Grid item xs={12} md={4} lg={3}>
+        <Container maxWidth={false} sx={{ height: "100vh", p: 1 }}>
+          <Box
+            sx={{
+              display: "flex",
+              height: "100%",
+              gap: 2,
+              position: "relative",
+            }}
+          >
+            {/* Left Sidebar - Users List */}
             <Paper
-              elevation={0}
+              elevation={4}
               sx={{
-                borderRadius: 2,
-                border: "1px solid",
-                borderColor: "divider",
-                height: "calc(100vh - 180px)",
+                width: isMobile ? "100%" : isTablet ? 380 : 420,
+                borderRadius: 3,
                 display: "flex",
                 flexDirection: "column",
-                bgcolor: "background.paper",
+                overflow: "hidden",
+                position: isMobile ? "absolute" : "relative",
+                zIndex: isMobile ? 1000 : 1,
+                height: "100%",
               }}
             >
+              {/* Tabs */}
               <Tabs
                 value={activeTab}
                 onChange={handleTabChange}
@@ -809,26 +792,26 @@ const AdminUserDashboard = () => {
                 sx={{
                   "& .MuiTab-root": {
                     textTransform: "none",
-                    fontWeight: 500,
+                    fontWeight: 600,
+                    fontSize: "0.95rem",
+                    py: 2,
+                  },
+                  "& .MuiTabs-indicator": {
+                    height: 3,
+                    borderRadius: "3px 3px 0 0",
                   },
                   borderBottom: "1px solid",
                   borderColor: "divider",
+                  bgcolor: "background.paper",
                 }}
               >
                 <Tab label="Guest Users" />
                 <Tab label="Registered Users" />
               </Tabs>
 
-              <Box
-                sx={{
-                  p: 1,
-                  flexGrow: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                {/* Search and Filters */}
-                <Box sx={{ mb: 1 }}>
+              {/* Search and Controls */}
+              <Box sx={{ p: 2, bgcolor: "background.paper" }}>
+                <Stack spacing={2}>
                   <TextField
                     fullWidth
                     size="small"
@@ -840,78 +823,40 @@ const AdminUserDashboard = () => {
                         <Search sx={{ color: "grey.400", mr: 1 }} />
                       ),
                       sx: {
-                        bgcolor: "background.paper",
-                        borderRadius: 5,
+                        borderRadius: 3,
+                        bgcolor: "grey.50",
                       },
                     }}
                   />
 
-                  {/* Mobile Filters */}
-                  <Collapse in={showFilters && isMobile}>
-                    <Paper
-                      sx={{
-                        p: 1,
-                        mt: 1,
-                        bgcolor: "background.paper",
-                        borderRadius: 1,
-                      }}
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Button
+                      size="small"
+                      startIcon={<FilterList />}
+                      onClick={() => setShowFilters(!showFilters)}
+                      variant={showFilters ? "contained" : "outlined"}
+                      sx={{ borderRadius: 2 }}
                     >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          gap: 1,
-                          alignItems: "center",
-                        }}
-                      >
-                        <DatePicker
-                          label="Start Date"
-                          value={startDate}
-                          onChange={setStartDate}
-                          slotProps={{
-                            textField: {
-                              size: "small",
-                              fullWidth: true,
-                            },
-                          }}
-                          sx={{ flex: 1 }}
-                        />
-                        <DatePicker
-                          label="End Date"
-                          value={endDate}
-                          onChange={setEndDate}
-                          minDate={startDate}
-                          slotProps={{
-                            textField: {
-                              size: "small",
-                              fullWidth: true,
-                            },
-                          }}
-                          sx={{ flex: 1 }}
-                        />
-                        <Button
-                          size="small"
-                          onClick={() => {
-                            setStartDate(null);
-                            setEndDate(null);
-                          }}
-                          sx={{ height: "40px" }}
-                        >
-                          Clear
-                        </Button>
-                      </Box>
-                    </Paper>
-                  </Collapse>
+                      Filters
+                    </Button>
+                    <Button
+                      size="small"
+                      startIcon={<Refresh />}
+                      onClick={handleRefresh}
+                      disabled={isRefreshing}
+                      variant="outlined"
+                      sx={{ borderRadius: 2 }}
+                    >
+                      {isRefreshing ? (
+                        <CircularProgress size={16} />
+                      ) : (
+                        "Refresh"
+                      )}
+                    </Button>
+                  </Stack>
 
-                  {/* Desktop Filters */}
-                  <Box sx={{ display: { xs: "none", lg: "block" } }}>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        gap: 1,
-                        alignItems: "center",
-                        mt: 2,
-                      }}
-                    >
+                  <Collapse in={showFilters}>
+                    <Stack spacing={2}>
                       <DatePicker
                         label="Start Date"
                         value={startDate}
@@ -922,7 +867,6 @@ const AdminUserDashboard = () => {
                             fullWidth: true,
                           },
                         }}
-                        sx={{ flex: 1 }}
                       />
                       <DatePicker
                         label="End Date"
@@ -935,144 +879,145 @@ const AdminUserDashboard = () => {
                             fullWidth: true,
                           },
                         }}
-                        sx={{ flex: 1 }}
                       />
                       <Button
-                        variant="outlined"
                         size="small"
                         onClick={() => {
                           setStartDate(null);
                           setEndDate(null);
                         }}
-                        sx={{ height: "40px", borderRadius: 3 }}
+                        variant="text"
+                        sx={{ alignSelf: "flex-start" }}
                       >
-                        Clear
+                        Clear Dates
                       </Button>
-                    </Box>
-                  </Box>
-                </Box>
+                    </Stack>
+                  </Collapse>
+                </Stack>
+              </Box>
 
-                {/* Users List */}
+              <Divider />
+
+              {/* Users List */}
+              <Box
+                sx={{
+                  flexGrow: 1,
+                  overflowY: "auto",
+                  p: 2,
+                  bgcolor: "grey.50",
+                }}
+              >
+                {renderUserList()}
+              </Box>
+
+              {/* Pagination */}
+              {filteredUsers.length > usersPerPage && (
                 <Box
                   sx={{
-                    flexGrow: 1,
-                    overflowY: "auto",
-                    borderRadius: 1,
-                    mb: 2,
+                    p: 2,
+                    bgcolor: "background.paper",
+                    borderTop: "1px solid",
+                    borderColor: "divider",
                   }}
                 >
-                  {renderUserList()}
+                  <Pagination
+                    count={totalPages}
+                    page={page}
+                    onChange={(event, value) => setPage(value)}
+                    size="small"
+                    color="primary"
+                    sx={{ display: "flex", justifyContent: "center" }}
+                  />
                 </Box>
-
-                {/* Pagination */}
-                {filteredUsers.length > usersPerPage && (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "center",
-                      mt: "auto",
-                    }}
-                  >
-                    <Pagination
-                      count={totalPages}
-                      page={page}
-                      onChange={(event, value) => setPage(value)}
-                      size="small"
-                      color="primary"
-                    />
-                  </Box>
-                )}
-              </Box>
+              )}
             </Paper>
-          </Grid>
 
-          {/* Chat Display Column */}
-          <Grid item xs={12} md={8} lg={9}>
+            {/* Right Content - Chat History */}
             <Paper
-              elevation={0}
+              elevation={4}
               sx={{
-                borderRadius: 2,
-                border: "1px solid",
-                borderColor: "divider",
+                flexGrow: 1,
+                borderRadius: 3,
                 display: "flex",
                 flexDirection: "column",
-                height: "calc(100vh - 180px)",
                 overflow: "hidden",
-                bgcolor: "background.paper",
+                position: "relative",
               }}
             >
               {renderSessionHistory()}
             </Paper>
-          </Grid>
-        </Grid>
-      </Box>
-
-      {/* Context Menu */}
-      <Menu
-        anchorEl={anchorEl}
-        open={Boolean(anchorEl)}
-        onClose={handleMenuClose}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "right",
-        }}
-        transformOrigin={{
-          vertical: "top",
-          horizontal: "right",
-        }}
-      >
-        <MenuItem onClick={handleExportClick}>
-          <ListItemAvatar>
-            <Download fontSize="small" />
-          </ListItemAvatar>
-          <ListItemText primary="Export Conversation" />
-        </MenuItem>
-        <MenuItem onClick={handleShareClick}>
-          <ListItemAvatar>
-            <Share fontSize="small" />
-          </ListItemAvatar>
-          <ListItemText primary="Share" />
-        </MenuItem>
-      </Menu>
-
-      {/* Export Dialog */}
-      <Dialog
-        open={exportDialogOpen}
-        onClose={() => setExportDialogOpen(false)}
-      >
-        <DialogTitle>Export Conversation</DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" sx={{ mb: 2 }}>
-            Choose format to export the conversation:
-          </Typography>
-          <Box sx={{ display: "flex", gap: 2 }}>
-            <Button
-              variant="outlined"
-              fullWidth
-              onClick={() => setExportDialogOpen(false)}
-            >
-              CSV
-            </Button>
-            <Button
-              variant="outlined"
-              fullWidth
-              onClick={() => setExportDialogOpen(false)}
-            >
-              JSON
-            </Button>
-            <Button
-              variant="outlined"
-              fullWidth
-              onClick={() => setExportDialogOpen(false)}
-            >
-              PDF
-            </Button>
           </Box>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setExportDialogOpen(false)}>Cancel</Button>
-        </DialogActions>
-      </Dialog>
+        </Container>
+
+        {/* Context Menu */}
+        <Menu
+          anchorEl={anchorEl}
+          open={Boolean(anchorEl)}
+          onClose={handleMenuClose}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "right",
+          }}
+          transformOrigin={{
+            vertical: "top",
+            horizontal: "right",
+          }}
+        >
+          <MenuItem onClick={handleExportClick}>
+            <ListItemAvatar>
+              <Download fontSize="small" />
+            </ListItemAvatar>
+            <ListItemText primary="Export Conversation" />
+          </MenuItem>
+          <MenuItem onClick={handleShareClick}>
+            <ListItemAvatar>
+              <Share fontSize="small" />
+            </ListItemAvatar>
+            <ListItemText primary="Share" />
+          </MenuItem>
+        </Menu>
+
+        {/* Export Dialog */}
+        <Dialog
+          open={exportDialogOpen}
+          onClose={() => setExportDialogOpen(false)}
+          maxWidth="sm"
+          fullWidth
+        >
+          <DialogTitle>Export Conversation</DialogTitle>
+          <DialogContent>
+            <Typography variant="body2" sx={{ mb: 3 }}>
+              Choose format to export the conversation:
+            </Typography>
+            <Stack direction="row" spacing={2}>
+              <Button
+                variant="outlined"
+                fullWidth
+                onClick={() => setExportDialogOpen(false)}
+              >
+                CSV
+              </Button>
+              <Button
+                variant="outlined"
+                fullWidth
+                onClick={() => setExportDialogOpen(false)}
+              >
+                JSON
+              </Button>
+              <Button
+                variant="outlined"
+                fullWidth
+                onClick={() => setExportDialogOpen(false)}
+              >
+                PDF
+              </Button>
+            </Stack>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setExportDialogOpen(false)}>Cancel</Button>
+          </DialogActions>
+        </Dialog>
+      </Box>
     </LocalizationProvider>
   );
 };
