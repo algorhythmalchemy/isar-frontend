@@ -253,6 +253,16 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.COORDINATOR],
   },
+  [routes?.TICKET_RAISING]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI, ROLES?.ADMIN, ROLES?.COORDINATOR],
+  },
+  [routes?.TICKET_RESLOVED]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.COORDINATOR, ROLES?.ADMIN],
+  },
 };
 
 export default routesConfig;

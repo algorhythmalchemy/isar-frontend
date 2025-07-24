@@ -163,6 +163,19 @@ export const sidebarItems = [
   // { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
   { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
   { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
+  {
+    text: "Raising Ticket",
+    type: "text",
+    roles: [ROLES?.HEI, ROLES?.ADMIN, ROLES?.COORDINATOR],
+    path: routes?.TICKET_RAISING,
+  },
+
+  {
+    text: "Tickets",
+    type: "text",
+    roles: [ROLES?.ADMIN, ROLES?.COORDINATOR],
+    path: routes?.TICKET_RESLOVED,
+  },
 ];
 
 export const registrationSteps = [
