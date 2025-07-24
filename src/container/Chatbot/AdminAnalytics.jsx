@@ -85,16 +85,16 @@ import {
 import Answer from "@/components/Answer/Answer";
 
 const COLORS = [
-  "#0088FE",
-  "#00C49F",
-  "#FFBB28",
-  "#FF8042",
-  "#8884D8",
-  "#82CA9D",
-  "#FF6B6B",
-  "#4ECDC4",
-  "#45B7D1",
-  "#A05195",
+  "primary.light",
+  "secondary.light",
+  "warning.light",
+  "error.light",
+  "info.light",
+  "success.light",
+  "primary.dark",
+  "secondary.dark",
+  "info.dark",
+  "success.dark",
 ];
 
 const Analytics = () => {
@@ -120,7 +120,6 @@ const Analytics = () => {
   const [sortField, setSortField] = useState("createdAt");
   const [sortDirection, setSortDirection] = useState("desc");
   const [filterType, setFilterType] = useState("all");
-  const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [filterAnchorEl, setFilterAnchorEl] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
   const [totalUsers, setTotalUsers] = useState(0);
@@ -401,13 +400,13 @@ const Analytics = () => {
           sx: {
             borderRadius: 4,
             overflow: "hidden",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
+            boxShadow: theme.shadows[10],
           },
         }}
       >
         <DialogTitle
           sx={{
-            background: "linear-gradient(135deg, #6B73FF 0%, #000DFF 100%)",
+            background: `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.dark} 100%)`,
             color: "white",
             display: "flex",
             alignItems: "center",
@@ -469,7 +468,7 @@ const Analytics = () => {
               flexDirection: "column",
               position: "relative",
               zIndex: 1,
-              boxShadow: "2px 0 10px rgba(0,0,0,0.05)",
+              boxShadow: theme.shadows[1],
             }}
           >
             <Box
@@ -541,7 +540,7 @@ const Analytics = () => {
                       "&:hover": {
                         borderColor: "primary.light",
                         transform: "translateY(-2px)",
-                        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                        boxShadow: theme.shadows[4],
                       },
                       transition: "all 0.2s ease-out",
                     }}
@@ -696,7 +695,7 @@ const Analytics = () => {
                                   bgcolor: "primary.main",
                                   width: 40,
                                   height: 40,
-                                  boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                                  boxShadow: theme.shadows[2],
                                 }}
                               >
                                 <Person fontSize="small" />
@@ -754,7 +753,7 @@ const Analytics = () => {
                                     bgcolor: "secondary.main",
                                     width: 40,
                                     height: 40,
-                                    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                                    boxShadow: theme.shadows[2],
                                   }}
                                 >
                                   <SmartToy fontSize="small" />
@@ -816,7 +815,7 @@ const Analytics = () => {
                       width: 80,
                       height: 80,
                       mb: 2,
-                      boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                      boxShadow: theme.shadows[4],
                     }}
                   >
                     <Inbox sx={{ color: "grey.400", fontSize: 40 }} />
@@ -904,7 +903,7 @@ const Analytics = () => {
               fontWeight: 600,
               boxShadow: "none",
               "&:hover": {
-                boxShadow: "0 4px 12px rgba(0,107,255,0.3)",
+                boxShadow: theme.shadows[4],
               },
             }}
           >
@@ -921,7 +920,7 @@ const Analytics = () => {
         p: isMobile ? 2 : 3,
         bgcolor: "grey.50",
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%)",
+        background: `linear-gradient(135deg, ${theme.palette.grey[100]} 0%, ${theme.palette.grey[200]} 100%)`,
       }}
     >
       {/* Header with Stats */}
@@ -931,8 +930,8 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
-                background: "linear-gradient(135deg, #6B73FF 0%, #000DFF 100%)",
+                boxShadow: theme.shadows[4],
+                background: `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.dark} 100%)`,
                 color: "white",
                 position: "relative",
                 overflow: "hidden",
@@ -979,8 +978,8 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
-                background: "linear-gradient(135deg, #00D2FF 0%, #3A7BD5 100%)",
+                boxShadow: theme.shadows[4],
+                background: `linear-gradient(135deg, ${theme.palette.secondary.light} 0%, ${theme.palette.secondary.dark} 100%)`,
                 color: "white",
                 position: "relative",
                 overflow: "hidden",
@@ -1027,8 +1026,8 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
-                background: "linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%)",
+                boxShadow: theme.shadows[4],
+                background: `linear-gradient(135deg, ${theme.palette.error.light} 0%, ${theme.palette.error.dark} 100%)`,
                 color: "white",
                 position: "relative",
                 overflow: "hidden",
@@ -1127,7 +1126,7 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                boxShadow: theme.shadows[2],
                 height: "100%",
               }}
             >
@@ -1153,7 +1152,7 @@ const Analytics = () => {
                           background:
                             count > 0
                               ? "linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%)"
-                              : "linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%)",
+                              : `linear-gradient(145deg, ${theme.palette.grey[50]} 0%, ${theme.palette.grey[100]} 100%)`,
                           borderRadius: 3,
                           transition: "all 0.3s",
                           height: "100%",
@@ -1244,7 +1243,7 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                boxShadow: theme.shadows[2],
                 height: "100%",
               }}
             >
@@ -1273,28 +1272,31 @@ const Analytics = () => {
                       )}
                       margin={{ top: 5, right: 30, left: 20, bottom: 60 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                      <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke={theme.palette.grey[200]}
+                      />
                       <XAxis
                         dataKey="name"
                         angle={-45}
                         textAnchor="end"
                         height={70}
                         fontSize={10}
-                        stroke="#666"
+                        stroke={theme.palette.grey[600]}
                       />
-                      <YAxis stroke="#666" />
+                      <YAxis stroke={theme.palette.grey[600]} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: "rgba(255, 255, 255, 0.98)",
-                          border: "1px solid #e2e8f0",
+                          backgroundColor: theme.palette.background.paper,
+                          border: `1px solid ${theme.palette.divider}`,
                           borderRadius: "8px",
-                          boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                          boxShadow: theme.shadows[2],
                           padding: "12px",
                         }}
                       />
                       <Bar
                         dataKey="value"
-                        fill="#3B82F6"
+                        fill={theme.palette.primary.main}
                         radius={[4, 4, 0, 0]}
                         animationDuration={1500}
                       />
@@ -1310,7 +1312,7 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                boxShadow: theme.shadows[2],
               }}
             >
               <CardHeader
@@ -1338,7 +1340,7 @@ const Analytics = () => {
                         cy="50%"
                         labelLine={false}
                         outerRadius={120}
-                        fill="#8884d8"
+                        fill={theme.palette.primary.main}
                         dataKey="value"
                         label={({ name, percent }) =>
                           `${name}: ${(percent * 100).toFixed(0)}%`
@@ -1352,16 +1354,20 @@ const Analytics = () => {
                           .map((_, index) => (
                             <Cell
                               key={`cell-${index}`}
-                              fill={COLORS[index % COLORS.length]}
+                              fill={
+                                theme.palette[
+                                  COLORS[index % COLORS.length].split(".")[0]
+                                ][COLORS[index % COLORS.length].split(".")[1]]
+                              }
                             />
                           ))}
                       </Pie>
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: "rgba(255, 255, 255, 0.98)",
-                          border: "1px solid #e2e8f0",
+                          backgroundColor: theme.palette.background.paper,
+                          border: `1px solid ${theme.palette.divider}`,
                           borderRadius: "8px",
-                          boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                          boxShadow: theme.shadows[2],
                           padding: "12px",
                         }}
                         formatter={(value, name, props) => [
@@ -1390,7 +1396,7 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                boxShadow: theme.shadows[2],
               }}
             >
               <CardHeader
@@ -1466,38 +1472,44 @@ const Analytics = () => {
                         data={activeTimesData}
                         margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                        <CartesianGrid
+                          strokeDasharray="3 3"
+                          stroke={theme.palette.grey[200]}
+                        />
                         <XAxis
                           dataKey="time"
-                          stroke="#666"
+                          stroke={theme.palette.grey[600]}
                           tick={{ fontSize: 12 }}
                         />
-                        <YAxis stroke="#666" tick={{ fontSize: 12 }} />
+                        <YAxis
+                          stroke={theme.palette.grey[600]}
+                          tick={{ fontSize: 12 }}
+                        />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "rgba(255, 255, 255, 0.98)",
-                            border: "1px solid #e2e8f0",
+                            backgroundColor: theme.palette.background.paper,
+                            border: `1px solid ${theme.palette.divider}`,
                             borderRadius: "8px",
-                            boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                            boxShadow: theme.shadows[2],
                             padding: "12px",
                           }}
                         />
                         <Line
                           type="monotone"
                           dataKey="value"
-                          stroke="#3B82F6"
+                          stroke={theme.palette.primary.main}
                           strokeWidth={3}
                           dot={{
-                            fill: "#3B82F6",
+                            fill: theme.palette.primary.main,
                             strokeWidth: 2,
                             r: 4,
-                            stroke: "#fff",
+                            stroke: theme.palette.background.paper,
                           }}
                           activeDot={{
                             r: 6,
-                            stroke: "#3B82F6",
+                            stroke: theme.palette.primary.main,
                             strokeWidth: 2,
-                            fill: "#fff",
+                            fill: theme.palette.background.paper,
                           }}
                           animationDuration={1500}
                         />
@@ -1531,7 +1543,7 @@ const Analytics = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                boxShadow: theme.shadows[2],
               }}
             >
               <CardHeader
@@ -1849,7 +1861,7 @@ const Analytics = () => {
                                           : "primary.main",
                                       width: 40,
                                       height: 40,
-                                      boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                                      boxShadow: theme.shadows[2],
                                     }}
                                   >
                                     <Person />
@@ -2017,7 +2029,7 @@ const Analytics = () => {
                           fontWeight: 600,
                         },
                         "& .Mui-selected": {
-                          boxShadow: "0 2px 6px rgba(0,107,255,0.3)",
+                          boxShadow: theme.shadows[2],
                         },
                       }}
                     />
@@ -2039,7 +2051,7 @@ const Analytics = () => {
         PaperProps={{
           sx: {
             borderRadius: 2,
-            boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
+            boxShadow: theme.shadows[4],
             mt: 1,
             minWidth: 180,
           },
