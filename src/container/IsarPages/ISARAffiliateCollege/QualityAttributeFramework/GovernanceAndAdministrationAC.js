@@ -1,24 +1,25 @@
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import InputTextField from "@/components/InputFields/InputTextField";
-
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
-import { useField, useFormikContext } from "formik";
 import React, { useEffect } from "react";
-import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+
+import { getGovernanceAdministration } from "../ISARAffiliateAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
-import { getGovernanceAdministration } from "../ISARAffiliateCollegeAPIServices";
 
 function GovernanceAndAdministrationAC() {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -26,7 +27,6 @@ function GovernanceAndAdministrationAC() {
 
   const [form7Field1, meta1] = useField("form7Field1");
   const [form7Field2, meta2] = useField("form7Field2");
-
   const [form7Field3, meta5] = useField("form7Field3");
   const [form7Field4, meta6] = useField("form7Field4");
   const [form7Field5, meta7] = useField("form7Field5");
@@ -34,7 +34,15 @@ function GovernanceAndAdministrationAC() {
   const [form7Field7, meta9] = useField("form7Field7");
   const [form7Field8, meta10] = useField("form7Field8");
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchGovernanceAndAdministration();
+    }
+  }, [InstId]);
+
+  const fetchGovernanceAndAdministration = async () => {
     try {
       const res = await getGovernanceAdministration(InstId);
 
@@ -112,14 +120,10 @@ function GovernanceAndAdministrationAC() {
         "form7Field7OtherDetails",
         res?.egovernance?.otherEgovDetails
       );
-    } catch (error) {}
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
+    } catch (err) {
+      console.error(err);
     }
-  }, [InstId]);
+  };
 
   return (
     <Grid container direction="column" spacing={3}>

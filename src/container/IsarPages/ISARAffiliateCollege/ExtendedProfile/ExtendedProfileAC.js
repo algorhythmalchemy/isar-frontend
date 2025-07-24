@@ -7,7 +7,6 @@ import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
-import AddIcon from "@mui/icons-material/Add";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useFormik, FormikProvider } from "formik";
@@ -27,14 +26,12 @@ import {
   section2SD,
   section3,
   section3SD,
-  // section4,
-  // section4SD,
   validationSchemaEPAC,
 } from "./dataAC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
-} from "../ISARAffiliateCollegeAPIServices";
+} from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -100,18 +97,6 @@ const ExtendedProfileAC = () => {
             previewUrl: values?.noRepeatTeacherPreviewUrl,
           },
         ],
-        // numberOfCoursesWithoutRepeatCount: Number(
-        //   values?.numberOfCoursesWithoutRepeatCount
-        // ),
-        // sd_numberOfCoursesWithoutRepeatCount: values?.noRepeatCourseFiles
-        //   .filter((file) => file.mediaId && file.description)
-        //   .map((file) => ({
-        //     purpose: file.description,
-        //     fileId: file.mediaId,
-        //     optionId: `opt-${file.mediaId}`,
-        //     questionId: `opt-${file.mediaId}`,
-        //     previewUrl: file.previewUrl,
-        //   })),
       };
       handleSubmit(payload);
     },
@@ -146,8 +131,12 @@ const ExtendedProfileAC = () => {
   };
 
   useEffect(() => {
-    fetchExtendedProfile();
-  }, []);
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedProfile();
+    }
+  }, [InstId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId)
@@ -431,86 +420,6 @@ const ExtendedProfileAC = () => {
               </Grid>
             </Grid>
           </Paper>
-
-          {/* Section 4 */}
-          {/* <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
-            <Typography variant="h6" fontWeight="bold" mb={2}>
-              {t(
-                "4. Number of courses (without repeat count) across all the programmes during the last three years."
-              )}
-              <HelpTooltip
-                title={
-                  <ul>
-                    {section4?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Typography>
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                <TextField
-                  fullWidth
-                  size="small"
-                  placeholder={t("Number of courses")}
-                  name="numberOfCoursesWithoutRepeatCount"
-                  value={formik.values.numberOfCoursesWithoutRepeatCount}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    formik.touched.numberOfCoursesWithoutRepeatCount &&
-                    Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
-                  }
-                  helperText={
-                    formik.touched.numberOfCoursesWithoutRepeatCount &&
-                    formik.errors.numberOfCoursesWithoutRepeatCount
-                  }
-                />
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
-                    {t("Supporting Document")}
-                  </Typography>
-                  <HelpTooltip title={t(section4SD)} />
-                </Box>
-                <Grid size={{ xs: 12, md: 3 }}>
-                  {formik.values.noRepeatCourseFiles.map((_, idx) => (
-                    <SupportingDocument
-                      key={idx}
-                      QuestionId={`course-${idx}`}
-                      namePurpose={`noRepeatCourseFiles[${idx}].description`}
-                      namepreviewUrl={`noRepeatCourseFiles[${idx}].previewUrl`}
-                      nameFile={`noRepeatCourseFiles[${idx}].mediaId`}
-                    />
-                  ))}
-                  <Button
-                    startIcon={<AddIcon />}
-                    onClick={() => {
-                      if (formik.values.noRepeatCourseFiles.length < 5) {
-                        formik.setFieldValue("noRepeatCourseFiles", [
-                          ...formik.values.noRepeatCourseFiles,
-                          { description: "", mediaId: "", file: null },
-                        ]);
-                      } else {
-                        notify({
-                          message: "You can upload a maximum of 5 files.",
-                          variant: "warning",
-                          anchorOrigin: {
-                            vertical: "top",
-                            horizontal: "right",
-                          },
-                        });
-                      }
-                    }}
-                  >
-                    {t("Add Document")}
-                  </Button>
-                </Grid>
-              </Grid>
-            </Grid>
-          </Paper> */}
 
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>

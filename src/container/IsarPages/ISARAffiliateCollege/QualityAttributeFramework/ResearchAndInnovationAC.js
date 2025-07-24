@@ -21,7 +21,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
-import { getResearchInnovationOutcomes } from "../ISARAffiliateCollegeAPIServices";
+import { getResearchInnovationOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -58,7 +58,15 @@ function ResearchAndInnovationAC() {
     }
   };
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchResearchAndInnovation();
+    }
+  }, [InstId]);
+
+  const fetchResearchAndInnovation = async () => {
     try {
       const res = await getResearchInnovationOutcomes(InstId);
       setFieldValue("form9External1", [
@@ -87,14 +95,10 @@ function ResearchAndInnovationAC() {
           { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
         ]
       );
-    } catch (error) {}
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
+    } catch (err) {
+      console.error(err);
     }
-  }, [InstId]);
+  };
 
   return (
     <Grid container direction="column" spacing={3}>

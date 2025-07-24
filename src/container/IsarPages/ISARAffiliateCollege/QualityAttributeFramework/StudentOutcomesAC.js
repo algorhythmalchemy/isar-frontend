@@ -22,7 +22,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getStudentOutcomes } from "../ISARAffiliateCollegeAPIServices";
+import { getStudentOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -34,7 +34,63 @@ function StudentOutcomesAC() {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const getDetailsgetStudentOutcomes = async () => {
+  const [form8Student1Auto, errorForm8Student1Auto] =
+    useField("form8Student1Auto");
+  const [form8Student2, errorForm8Student2] = useField("form8Student2");
+  const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student4Doc, errorForm2Student4Doc] =
+    useField("form8Student4Doc");
+
+  const [form8Student5Auto, errorForm8Student5Auto] =
+    useField("form8Student5Auto");
+  const [form8Student6, errorForm8Student6] = useField("form8Student6");
+  const [form8Student7, errorForm8Student7] = useField("form8Student7");
+  const [form8Student8Doc, errorForm8Student8Doc] =
+    useField("form8Student8Doc");
+
+  const [form8Student9Auto, errorForm8Student9Auto] =
+    useField("form8Student9Auto");
+  const [form8Student10, errorForm8Student10] = useField("form8Student10");
+  const [form8Student11, errorForm8Student11] = useField("form8Student11");
+  const [form8Student12Doc, errorForm8Student12Doc] =
+    useField("form8Student12Doc");
+
+  const [form8Student13, errorForm8Student13] = useField("form8Student13");
+  const [form8Student14, errorForm8Student14] = useField("form8Student14");
+  const [form8Student15Doc, errorForm8Student15Doc] =
+    useField("form8Student15Doc");
+
+  const [form8Student16Doc, errorForm8Student16Doc] =
+    useField("form8Student16Doc");
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchStudentOutcomes();
+    }
+  }, [InstId]);
+
+  const fetchStudentOutcomes = async () => {
     try {
       const res = await getStudentOutcomes(InstId);
 
@@ -151,60 +207,6 @@ function StudentOutcomesAC() {
       );
     } catch (err) {
       console.error(err);
-    }
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      getDetailsgetStudentOutcomes();
-    }
-  }, [InstId]);
-
-  const [form8Student1Auto, errorForm8Student1Auto] =
-    useField("form8Student1Auto");
-  const [form8Student2, errorForm8Student2] = useField("form8Student2");
-  const [form8Student3, errorForm8Student3] = useField("form8Student3");
-  const [form8Student4Doc, errorForm2Student4Doc] =
-    useField("form8Student4Doc");
-
-  const [form8Student5Auto, errorForm8Student5Auto] =
-    useField("form8Student5Auto");
-  const [form8Student6, errorForm8Student6] = useField("form8Student6");
-  const [form8Student7, errorForm8Student7] = useField("form8Student7");
-  const [form8Student8Doc, errorForm8Student8Doc] =
-    useField("form8Student8Doc");
-
-  const [form8Student9Auto, errorForm8Student9Auto] =
-    useField("form8Student9Auto");
-  const [form8Student10, errorForm8Student10] = useField("form8Student10");
-  const [form8Student11, errorForm8Student11] = useField("form8Student11");
-  const [form8Student12Doc, errorForm8Student12Doc] =
-    useField("form8Student12Doc");
-
-  const [form8Student13, errorForm8Student13] = useField("form8Student13");
-  const [form8Student14, errorForm8Student14] = useField("form8Student14");
-  const [form8Student15Doc, errorForm8Student15Doc] =
-    useField("form8Student15Doc");
-
-  const [form8Student16Doc, errorForm8Student16Doc] =
-    useField("form8Student16Doc");
-
-  const handleAdd = (fieldName, Id) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: Id },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
     }
   };
 

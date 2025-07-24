@@ -40,7 +40,7 @@ import {
   PreviewFilePdf,
   submitStudentDetails,
   uploadSurveyFile,
-} from "../ISARAffiliateCollegeAPIServices";
+} from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 

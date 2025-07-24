@@ -1,30 +1,49 @@
 import React, { useEffect } from "react";
-import {
-  Box,
-  Card,
-  CardContent,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  Typography,
-} from "@mui/material";
-import { useField, useFormikContext } from "formik";
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import YesNoField from "@/components/InputFields/YesNoField";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { getCurriculum } from "../ISARAffiliateCollegeAPIServices";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { getCurriculum } from "../ISARAffiliateAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
 
 const CurriculamAC = () => {
-  const { values, setFieldValue } = useFormikContext();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue } = useFormikContext();
+
+  const [form1CurriculumAcademic, errorform1CurriculumAcademic] = useField(
+    "form1CurriculumAcademic"
+  );
+  const [form1CurriculumAcademicDoc, errorform1CurriculumAcademicDoc] =
+    useField("form1CurriculumAcademicDoc");
+  const [form1CurriculumIndian, errorform1CurriculumIndian] = useField(
+    "form1CurriculumIndian"
+  );
+  const [form1CurriculumFeedback, errorform1CurriculumFeedback] = useField(
+    "form1CurriculumFeedback"
+  );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -45,17 +64,13 @@ const CurriculamAC = () => {
     }
   };
 
-  const [form1CurriculumAcademic, errorform1CurriculumAcademic] = useField(
-    "form1CurriculumAcademic"
-  );
-  const [form1CurriculumAcademicDoc, errorform1CurriculumAcademicDoc] =
-    useField("form1CurriculumAcademicDoc");
-  const [form1CurriculumIndian, errorform1CurriculumIndian] = useField(
-    "form1CurriculumIndian"
-  );
-  const [form1CurriculumFeedback, errorform1CurriculumFeedback] = useField(
-    "form1CurriculumFeedback"
-  );
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchCurriculum();
+    }
+  }, [InstId]);
 
   const fetchCurriculum = async () => {
     try {
@@ -91,18 +106,12 @@ const CurriculamAC = () => {
           )
         );
       } else {
-        console.error("No data received from the API.");
+        console.error("No data found");
       }
     } catch (err) {
       console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchCurriculum();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

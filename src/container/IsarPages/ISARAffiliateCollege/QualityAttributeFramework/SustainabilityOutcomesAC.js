@@ -23,7 +23,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
-import { getSustainabilityOutcomes } from "../ISARAffiliateCollegeAPIServices";
+import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -64,8 +64,15 @@ function SustainabilityOutcomesAC() {
       setFieldValue(fieldName, updated);
     }
   };
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchSustainabilityOutcomes();
+    }
+  }, [InstId]);
 
-  const fetchData = async () => {
+  const fetchSustainabilityOutcomes = async () => {
     try {
       const res = await getSustainabilityOutcomes(InstId);
 
@@ -137,12 +144,6 @@ function SustainabilityOutcomesAC() {
       console.log(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

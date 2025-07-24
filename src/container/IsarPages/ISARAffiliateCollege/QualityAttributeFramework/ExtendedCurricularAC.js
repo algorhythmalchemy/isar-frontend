@@ -25,7 +25,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
-import { getExtendedCurricularEngagements } from "../ISARAffiliateCollegeAPIServices";
+import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -58,7 +58,34 @@ const ExtendedCurricularAC = () => {
   const [form6Field11, errorform6Field11] = useField("form6Field11");
   const [form6Field12, errorform6Field12] = useField("form6Field12");
 
-  const fetchData = async () => {
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedCurricular();
+    }
+  }, [InstId]);
+
+  const fetchExtendedCurricular = async () => {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
 
@@ -162,35 +189,11 @@ const ExtendedCurricularAC = () => {
               })
             )
       );
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      console.error(err);
     }
   };
 
-  useEffect(() => {
-    if (InstId !== undefined) {
-      fetchData();
-    }
-  }, [InstId]);
-
-  const handleAdd = (fieldName, Id) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: Id },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
-    }
-  };
   return (
     <Grid container direction="column" spacing={3}>
       <Grid size={{ xs: 12 }}>

@@ -23,17 +23,6 @@ export const initalValuesEPAC = {
   noRepeatTeacherFileDesc: "",
   noRepeatTeacherMediaId: "",
   noRepeatTeacherPreviewUrl: "",
-
-  // numberOfCoursesWithoutRepeatCount: "",
-  // noRepeatCourseFiles: [
-  //   {
-  //     description: "",
-  //     mediaId: "",
-  //     file: null,
-  //     fileName: "",
-  //     previewUrl: "",
-  //   },
-  // ],
 };
 
 // formik ValidationSchema
@@ -86,21 +75,6 @@ export const validationSchemaEPAC = Yup.object().shape({
     "File description is required"
   ),
   noRepeatTeacherMediaId: Yup.string().required("File is required"),
-
-  // Section 4: Max 5 digits - Multiple files support
-  // numberOfCoursesWithoutRepeatCount: Yup.number()
-  //   .typeError("Course count must be a number")
-  //   .required("Number of courses is required")
-  //   .positive("Must be positive")
-  //   .max(99999, "Cannot be more than 5 digits"),
-  // noRepeatCourseFiles: Yup.array()
-  //   .of(
-  //     Yup.object().shape({
-  //       description: Yup.string().required("File description is required"),
-  //       mediaId: Yup.string().required("File is required"),
-  //     })
-  //   )
-  //   .min(1, "At least one File is required"),
 });
 
 // Section 1 Help Texts
@@ -132,14 +106,4 @@ export const section3 = [
 ];
 export const section3SD = [
   "List of all full-time teachers department-wise during the last three years (without repeat count) as certified by the Registrar.",
-];
-
-// Section 4 Help Texts
-export const section4 = [
-  "“Without repeat count” means one course to be counted only once during last three years.",
-  "Refer to the Glossary in the Manual to understand the terminologies: Programme, Course, etc.",
-];
-export const section4SD = [
-  "List of courses with course code under each programme as certified by the competent authority.",
-  "Brochure and syllabus of all courses to be uploaded for all the three years",
 ];

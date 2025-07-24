@@ -1,7 +1,6 @@
 import React from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
@@ -11,7 +10,7 @@ import Typography from "@mui/material/Typography";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
 const isarSections = [
-  "Profile of College",
+  "Profile of Affiliate College",
   "Executive Summary",
   "Extended Profile",
   "Quality Attribute Framework (QAF)",

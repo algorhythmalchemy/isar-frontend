@@ -21,7 +21,7 @@ const ProfileOfAC = () => {
     <Box p={2}>
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        Profile of College
+        Profile of Affiliate College
       </Typography>
 
       {/* Section List */}

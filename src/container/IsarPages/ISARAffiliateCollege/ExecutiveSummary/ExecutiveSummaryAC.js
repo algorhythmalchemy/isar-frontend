@@ -19,7 +19,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
-} from "../ISARAffiliateCollegeAPIServices";
+} from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -125,8 +125,12 @@ const ExecutiveSummaryAC = () => {
   };
 
   useEffect(() => {
-    fetchExecutiveSummary();
-  }, []);
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExecutiveSummary();
+    }
+  }, [InstId]);
 
   const fetchExecutiveSummary = () => {
     getExecutiveSummary(InstId)

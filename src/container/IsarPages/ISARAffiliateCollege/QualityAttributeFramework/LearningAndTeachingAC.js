@@ -19,7 +19,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
-import { getLearningTeaching } from "../ISARAffiliateCollegeAPIServices";
+import { getLearningTeaching } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -29,6 +29,22 @@ const LearningAndTeachingAC = () => {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
+
+  const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
+  const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
+    "form5OtherStrategyDetails"
+  );
+  const [form5effectiveUses, errorForm5effectiveUses] =
+    useField("form5effectiveUses");
+  const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
+    useField("form5LearningDiversitySupport");
+
+  const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
+    "form5ResultToDegreeDays"
+  );
+
+  const [form5Learning7Doc, errorForm5Learning7Doc] =
+    useField("form5Learning7Doc");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -49,23 +65,15 @@ const LearningAndTeachingAC = () => {
     }
   };
 
-  const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
-  const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
-    "form5OtherStrategyDetails"
-  );
-  const [form5effectiveUses, errorForm5effectiveUses] =
-    useField("form5effectiveUses");
-  const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
-    useField("form5LearningDiversitySupport");
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchLearningAndTeaching();
+    }
+  }, [InstId]);
 
-  const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
-    "form5ResultToDegreeDays"
-  );
-
-  const [form5Learning7Doc, errorForm5Learning7Doc] =
-    useField("form5Learning7Doc");
-
-  const fetchData = async () => {
+  const fetchLearningAndTeaching = async () => {
     try {
       const res = await getLearningTeaching(InstId);
 
@@ -113,16 +121,10 @@ const LearningAndTeachingAC = () => {
           },
         ]
       );
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

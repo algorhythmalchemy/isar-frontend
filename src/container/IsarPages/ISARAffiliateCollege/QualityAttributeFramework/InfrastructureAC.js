@@ -1,31 +1,33 @@
 import React, { useEffect } from "react";
-import { getIn, useField, useFormikContext } from "formik";
-import {
-  Grid,
-  Typography,
-  FormHelperText,
-  Card,
-  CardContent,
-  Paper,
-  Box,
-  IconButton,
-  Button,
-  FormControl,
-} from "@mui/material";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { useDispatch } from "react-redux";
-import YearField from "@/components/InputFields/YearField";
-import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
-import FinancialYearField from "@/components/InputFields/FincialYearField";
-import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import { useDispatch } from "react-redux";
+import { getIn, useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
+import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { getInfrastructure } from "../ISARAffiliateAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
-import { getInfrastructure } from "../ISARAffiliateCollegeAPIServices";
 
 const tabel1 = [
   { id: 1, label: "Classrooms" },
@@ -48,11 +50,84 @@ const tabel2 = [
 ];
 
 const InfrastructureAC = () => {
-  const { values, setFieldValue, touched, errors } = useFormikContext();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const fethDetailsOfData = async () => {
+  const { values, setFieldValue, touched, errors } = useFormikContext();
+
+  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+    "form3InfrastructureType"
+  );
+  const [form3Infrastructure1, errorForm3Infrastructure1] = useField(
+    "form3Infrastructure1"
+  );
+  const [form3InfrastructureAuxilliary2, errorForm3InfrastructureAuxilliary2] =
+    useField("form3InfrastructureAuxilliary2");
+
+  const [form3Infrastructure3Auto, errorForm3Infrastructure3Auto] = useField(
+    "form3Infrastructure3Auto"
+  );
+  const [form3Infrastructure4, errorform3Infrastructure4] = useField(
+    "form3Infrastructure4"
+  );
+
+  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
+    "form3Infrastructure5"
+  );
+  const [form3Infrastructure6Doc, errorForm3Infrastructure6Doc] = useField(
+    "form3Infrastructure6Doc"
+  );
+
+  const [form3Infrastructure7, errorForm3Infrastructure7] = useField(
+    "form3Infrastructure7"
+  );
+
+  const [form3Infrastructure8, errorForm3Infrastructure8] = useField(
+    "form3Infrastructure8"
+  );
+
+  const [form3Infrastructure9Auto, errorForm3Infrastructure9Auto] = useField(
+    "form3Infrastructure9Auto"
+  );
+
+  const [form3Infrastructure10, errorform3Infrastructure10] = useField(
+    "form3Infrastructure10"
+  );
+
+  const [form3Infrastructure11Doc, errorForm3Infrastructure11Doc] = useField(
+    "form3Infrastructure11Doc"
+  );
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchInfrastructure();
+    }
+  }, [InstId]);
+
+  const fetchInfrastructure = async () => {
     try {
       const res = await getInfrastructure(InstId);
 
@@ -135,76 +210,8 @@ const InfrastructureAC = () => {
           },
         ]
       );
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fethDetailsOfData();
-    }
-  }, [InstId]);
-
-  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-    "form3InfrastructureType"
-  );
-  const [form3Infrastructure1, errorForm3Infrastructure1] = useField(
-    "form3Infrastructure1"
-  );
-  const [form3InfrastructureAuxilliary2, errorForm3InfrastructureAuxilliary2] =
-    useField("form3InfrastructureAuxilliary2");
-
-  const [form3Infrastructure3Auto, errorForm3Infrastructure3Auto] = useField(
-    "form3Infrastructure3Auto"
-  );
-  const [form3Infrastructure4, errorform3Infrastructure4] = useField(
-    "form3Infrastructure4"
-  );
-
-  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
-    "form3Infrastructure5"
-  );
-  const [form3Infrastructure6Doc, errorForm3Infrastructure6Doc] = useField(
-    "form3Infrastructure6Doc"
-  );
-
-  const [form3Infrastructure7, errorForm3Infrastructure7] = useField(
-    "form3Infrastructure7"
-  );
-
-  const [form3Infrastructure8, errorForm3Infrastructure8] = useField(
-    "form3Infrastructure8"
-  );
-
-  const [form3Infrastructure9Auto, errorForm3Infrastructure9Auto] = useField(
-    "form3Infrastructure9Auto"
-  );
-
-  const [form3Infrastructure10, errorform3Infrastructure10] = useField(
-    "form3Infrastructure10"
-  );
-
-  const [form3Infrastructure11Doc, errorForm3Infrastructure11Doc] = useField(
-    "form3Infrastructure11Doc"
-  );
-
-  const handleAdd = (fieldName, Id) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: Id },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
+    } catch (err) {
+      console.error(err);
     }
   };
 

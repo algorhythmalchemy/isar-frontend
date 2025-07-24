@@ -21,7 +21,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getFacultyResources } from "../ISARAffiliateCollegeAPIServices";
+import { getFacultyResources } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -31,7 +31,7 @@ const FacultyResourcesAC = () => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const { setFieldValue, values } = useFormikContext();
+  const { values, setFieldValue } = useFormikContext();
 
   const [facultyRatio, errorFacultyRatio] = useField("facultyRatio");
   const [
@@ -94,6 +94,14 @@ const FacultyResourcesAC = () => {
       setFieldValue(fieldName, updated);
     }
   };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchFacultyResources();
+    }
+  }, [InstId]);
 
   const fetchFacultyResources = async () => {
     try {
@@ -159,18 +167,12 @@ const FacultyResourcesAC = () => {
           data?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
         );
       } else {
-        console.error("No data received from the API");
+        console.error("No data found");
       }
     } catch (err) {
-      console.error("Failed to fetch faculty data");
+      console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchFacultyResources();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

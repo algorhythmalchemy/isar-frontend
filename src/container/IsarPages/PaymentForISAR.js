@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-import { submitPaymentForISARAC } from "./ISARAffiliateCollege/ISARAffiliateCollegeAPIServices";
+import { submitPaymentForISARAC } from "./ISARAffiliateCollege/ISARAffiliateAPIServices";
 import { submitPaymentForISARATC } from "./ISARAutonomousCollege/ISARAutonomousAPIServices";
 import { submitPaymentForISARU } from "./ISARUniversity/ISARUniversityAPIServices";
 

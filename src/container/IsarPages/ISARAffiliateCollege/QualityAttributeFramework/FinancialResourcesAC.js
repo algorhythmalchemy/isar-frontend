@@ -1,34 +1,43 @@
 import React, { useEffect } from "react";
-import { useField, useFormikContext } from "formik";
-import {
-  Grid,
-  Typography,
-  FormControl,
-  FormHelperText,
-  Card,
-  CardContent,
-  Paper,
-  Box,
-  TextField,
-  IconButton,
-} from "@mui/material";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import YesNoField from "@/components/InputFields/YesNoField";
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { useDispatch } from "react-redux";
-import FinancialYearField from "@/components/InputFields/FincialYearField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
+import { useDispatch } from "react-redux";
+import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { getFinancialResourcesManagement } from "../ISARAffiliateAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
-import { getFinancialResourcesManagement } from "../ISARAffiliateCollegeAPIServices";
 
 const FinancialResourcesAC = () => {
-  const { values, setFieldValue } = useFormikContext();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue } = useFormikContext();
+
+  const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
+  const [form4Financial32Doc, errorForm4Financial32Doc] = useField(
+    "form4Financial32Doc"
+  );
+
+  const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
+  const [form4Financial6Doc, errorForm4Financial6Doc] =
+    useField("form4Financial6Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -49,16 +58,15 @@ const FinancialResourcesAC = () => {
     }
   };
 
-  const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
-  const [form4Financial32Doc, errorForm4Financial32Doc] = useField(
-    "form4Financial32Doc"
-  );
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchFinancialResources();
+    }
+  }, [InstId]);
 
-  const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
-  const [form4Financial6Doc, errorForm4Financial6Doc] =
-    useField("form4Financial6Doc");
-
-  const fetchData = async () => {
+  const fetchFinancialResources = async () => {
     try {
       const res = await getFinancialResourcesManagement(InstId);
       setFieldValue("form4Financial2", [
@@ -106,16 +114,10 @@ const FinancialResourcesAC = () => {
             ]
           : res?.revenueData?.revenueExpenditure?.supportingDocuments
       );
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>
