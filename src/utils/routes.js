@@ -29,10 +29,11 @@ const routes = {
   VIEWCOORDINATOR: "/reports/coordinator",
   IRBAREPORT: "/reports/irbareport",
   ISARREPORT: "/reports/isarreport",
-  CHATBOTOVERVIEW: "/admin/chatbot/overview",
-  CHATBOTADMINSUPPORT: "/admin/chatbot/adminsupport",
-  CHATBOTANALYTICS: "/admin/chatbot/analytics",
-  CHATBOTUSERSDASHBOARD: "/admin/chatbot/adminuserdashboard",
+  CHATBOTOVERVIEW: "/chatbot/overview",
+  CHATBOTADMINSUPPORT: "/chatbot/adminsupport",
+  CHATBOTANALYTICS: "/chatbot/analytics",
+  CHATBOTUSERSDASHBOARD: "/chatbot/adminuserdashboard",
+  CHATBOTAGENT: "/chatbot/agent",
 
   // ISAR - University
   ISAR_UNIVERSITY_DASHBOARD: "/isar/university/isardashboard",

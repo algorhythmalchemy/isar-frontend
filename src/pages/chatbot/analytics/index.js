@@ -1,4 +1,4 @@
-import Analytics from "@/container/Admin/Chatbot/Analytics";
+import Analytics from "@/container/Chatbot/AdminAnalytics";
 
 import Box from "@mui/material/Box";
 import Head from "next/head";

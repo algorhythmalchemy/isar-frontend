@@ -123,7 +123,7 @@ export const sidebarItems = [
   },
   {
     text: "Chatbot",
-    roles: [ROLES?.ADMIN],
+    roles: [ROLES?.ADMIN, ROLES?.COORDINATOR],
     type: "accordion",
     children: [
       {
@@ -131,11 +131,11 @@ export const sidebarItems = [
         path: routes?.CHATBOTOVERVIEW,
         roles: [ROLES?.ADMIN],
       },
-      // {
-      //   text: "Analytics",
-      //   path: routes?.CHATBOTANALYTICS,
-      //   roles: [ROLES?.ADMIN],
-      // },
+      {
+        text: "Analytics",
+        path: routes?.CHATBOTANALYTICS,
+        roles: [ROLES?.ADMIN],
+      },
       {
         text: "Admin Support",
         path: routes?.CHATBOTADMINSUPPORT,
@@ -145,6 +145,11 @@ export const sidebarItems = [
         text: "User Dashboard",
         path: routes?.CHATBOTUSERSDASHBOARD,
         roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Agent",
+        path: routes?.CHATBOTAGENT,
+        roles: [ROLES?.COORDINATOR],
       },
     ],
   },

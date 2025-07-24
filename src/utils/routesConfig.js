@@ -248,6 +248,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
+  [routes?.CHATBOTAGENT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.COORDINATOR],
+  },
 };
 
 export default routesConfig;

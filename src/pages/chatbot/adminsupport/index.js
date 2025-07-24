@@ -1,4 +1,4 @@
-import AdminSupport from "@/container/Admin/Chatbot/AdminSupport";
+import AdminSupport from "@/container/Chatbot/AdminSupport";
 
 import Box from "@mui/material/Box";
 import Head from "next/head";

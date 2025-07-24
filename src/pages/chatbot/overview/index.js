@@ -1,4 +1,4 @@
-import Overview from "@/container/Admin/Chatbot/Overview";
+import Overview from "@/container/Chatbot/AdminOverview";
 
 import Box from "@mui/material/Box";
 import Head from "next/head";

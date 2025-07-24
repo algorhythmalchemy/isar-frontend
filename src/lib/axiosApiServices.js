@@ -956,18 +956,25 @@ export const getActiveTimeByType = async (type) => {
 
 export const GetLiveChatQuery = async (status, page, perPage, domain) => {
   const token = getAuthToken();
-  const path = `/queries?status=${status}&page=${page}&perPage=${perPage}&domain=${domain}`;
+  const path = `queries?status=${status}&page=${page}&perPage=${perPage}&domain=${domain}`;
   const res = await axiosInstance(CHATBOT_BASE_URL_LIVECHAT, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const ReslovedQuery = async (Id, resolvedBy, agentId) => {
   const token = getAuthToken();
-  const path = `/queries/${Id}/resolve`;
+  const path = `queries/${Id}/resolve`;
   const res = await axiosInstance(CHATBOT_BASE_URL_LIVECHAT, token).post(path, {
     resolvedBy,
     agentId,
   });
+  return res && res.data ? res.data : null;
+};
+
+export const getPreviousChats = async (agentId, page, perPage) => {
+  const token = getAuthToken();
+  const path = `previous_chats?agent_id=${agentId}&page=${page}&per_page=${perPage}`;
+  const res = await axiosInstance(CHATBOT_BASE_URL_LIVECHAT, token).get(path);
   return res && res.data ? res.data : null;
 };
 
