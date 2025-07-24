@@ -529,7 +529,11 @@ const AgentScreen = () => {
                     "&:hover": {
                       boxShadow: theme.shadows[8],
                     },
-                    minWidth: isMobile ? "100%" : "140px",
+                    minWidth: isMobile ? "100%" : "auto", // Changed from "140px" to "auto"
+                    width: isMobile ? "100%" : "fit-content", // Added responsive width
+                    whiteSpace: "nowrap", // Prevent text wrapping
+                    paddingLeft: isMobile ? 4 : 6, // Adjust horizontal padding
+                    paddingRight: isMobile ? 4 : 6, // Adjust horizontal padding
                   }}
                 >
                   {isAgent ? "Registered" : "Go Online"}
