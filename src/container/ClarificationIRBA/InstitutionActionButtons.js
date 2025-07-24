@@ -29,11 +29,13 @@ const RejectionDialogSchema = Yup.object().shape({
     .required("Rejection reason is required"),
 });
 
-const InstitutionActionButtons = ({ institution, getInitData }) => {
+const InstitutionActionButtons = ({
+  institution,
+  getInitData,
+  clarificationVer = 0,
+}) => {
   const [dialogType, setDialogType] = useState(null); // 'accept' | 'reject'
-  const { status, number: clarificationVer } = useSelector(
-    (state) => state.irbaClarification.clarificationData
-  );
+
   const dispatch = useDispatch();
   const { notify } = useNotifier();
   const router = useRouter();
@@ -101,33 +103,32 @@ const InstitutionActionButtons = ({ institution, getInitData }) => {
 
   return (
     <Box>
-      {institution.status === STATUS_INSTITUTE?.INPROGRESS &&
-        status === STATUS_CLARIFICATIONS?.CLOSED && (
-          <Grid container spacing={1}>
+      {institution.status === STATUS_INSTITUTE?.INPROGRESS && (
+        <Grid container spacing={1}>
+          <Grid size="auto">
+            <Button
+              variant="contained"
+              size="small"
+              color="success"
+              onClick={() => setDialogType("accept")}
+            >
+              Accept
+            </Button>
+          </Grid>
+          {clarificationVer === 3 && (
             <Grid size="auto">
               <Button
                 variant="contained"
                 size="small"
-                color="success"
-                onClick={() => setDialogType("accept")}
+                color="error"
+                onClick={() => setDialogType("reject")}
               >
-                Accept
+                Reject
               </Button>
             </Grid>
-            {clarificationVer === 3 && (
-              <Grid size="auto">
-                <Button
-                  variant="contained"
-                  size="small"
-                  color="error"
-                  onClick={() => setDialogType("reject")}
-                >
-                  Reject
-                </Button>
-              </Grid>
-            )}
-          </Grid>
-        )}
+          )}
+        </Grid>
+      )}
 
       {/* Reject Dialog (Formik) */}
       <Dialog open={dialogType === "reject"} fullWidth maxWidth="sm">

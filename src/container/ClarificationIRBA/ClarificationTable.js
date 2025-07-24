@@ -325,18 +325,29 @@ const ClarificationTable = ({
                       {" "}
                       {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
                         row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
-                        row?.status === STATUS_CLARIFICATIONS?.CLOSED) && (
-                        <Button
-                          variant="outlined"
-                          color="primary"
-                          size="small"
-                          onClick={() => onCheckHistory(row)}
-                          startIcon={<HistoryIcon />}
-                        >
-                          Change Log
-                        </Button>
-                      )}
+                        row?.status === STATUS_CLARIFICATIONS?.CLOSED) &&
+                        index === data.length - 1 && (
+                          <Button
+                            variant="outlined"
+                            color="primary"
+                            size="small"
+                            onClick={() => onCheckHistory(row)}
+                            startIcon={<HistoryIcon />}
+                          >
+                            Change Log
+                          </Button>
+                        )}
                     </Grid>
+                    {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
+                      index === data.length - 1 && (
+                        <Grid size="auto">
+                          <InstitutionActionButtons
+                            institution={institutionData}
+                            getInitData={getInitData}
+                            clarificationVer={row?.number}
+                          />
+                        </Grid>
+                      )}
                   </Grid>
                 </StyledTableCell>
               </StyledTableRow>
@@ -357,11 +368,6 @@ const ClarificationTable = ({
                 Start Clarification
               </Button>
             )}
-
-            <InstitutionActionButtons
-              institution={institutionData}
-              getInitData={getInitData}
-            />
           </Box>
         )}
       {/* {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
