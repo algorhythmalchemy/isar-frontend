@@ -283,25 +283,6 @@ const Analytics = () => {
     setIsModalOpen(false);
   };
 
-  const exportToCSV = () => {
-    const headers = ["Name", "Chat Start on", "Type", "User ID"];
-    const data = filteredUsers.map((user) => [
-      user.userName.length === 0 ? "Guest user" : user.userName,
-      formatDateTime(user.createdAt.toString()),
-      user.userType === "guest" ? "Anonymous" : "Login",
-      user.userId,
-    ]);
-    const csvContent = [
-      headers.join(","),
-      ...data.map((row) => row.join(",")),
-    ].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `users-export-${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-  };
-
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
     setCurrentPage(1);
@@ -989,9 +970,6 @@ const Analytics = () => {
                 </Box>
                 <Box sx={{ mt: 2, display: "flex", alignItems: "center" }}>
                   <ArrowUpward sx={{ fontSize: 16, mr: 0.5 }} />
-                  <Typography variant="caption" sx={{ opacity: 0.8 }}>
-                    +12% from last week
-                  </Typography>
                 </Box>
               </CardContent>
             </Card>
@@ -1040,9 +1018,6 @@ const Analytics = () => {
                 </Box>
                 <Box sx={{ mt: 2, display: "flex", alignItems: "center" }}>
                   <ArrowUpward sx={{ fontSize: 16, mr: 0.5 }} />
-                  <Typography variant="caption" sx={{ opacity: 0.8 }}>
-                    +24% from last week
-                  </Typography>
                 </Box>
               </CardContent>
             </Card>
@@ -1091,9 +1066,6 @@ const Analytics = () => {
                 </Box>
                 <Box sx={{ mt: 2, display: "flex", alignItems: "center" }}>
                   <ArrowDownward sx={{ fontSize: 16, mr: 0.5 }} />
-                  <Typography variant="caption" sx={{ opacity: 0.8 }}>
-                    -3% from yesterday
-                  </Typography>
                 </Box>
               </CardContent>
             </Card>
@@ -1287,11 +1259,6 @@ const Analytics = () => {
                     <BarChartIcon color="primary" />
                     Categories Distribution
                   </Typography>
-                }
-                action={
-                  <IconButton size="small" sx={{ color: "primary.main" }}>
-                    <Download />
-                  </IconButton>
                 }
               />
               <CardContent>
@@ -1616,19 +1583,6 @@ const Analytics = () => {
                       }}
                     >
                       <Refresh />
-                    </IconButton>
-                    <IconButton
-                      onClick={exportToCSV}
-                      color="primary"
-                      title="Export CSV"
-                      sx={{
-                        bgcolor: "primary.50",
-                        "&:hover": {
-                          bgcolor: "primary.100",
-                        },
-                      }}
-                    >
-                      <Download />
                     </IconButton>
                     <IconButton
                       onClick={(e) => setFilterAnchorEl(e.currentTarget)}
