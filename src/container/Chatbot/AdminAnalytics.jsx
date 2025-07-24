@@ -945,19 +945,6 @@ const Analytics = () => {
     >
       {/* Header with Stats */}
       <Box sx={{ mb: 4 }}>
-        <Typography
-          variant="h4"
-          fontWeight={700}
-          color="primary.main"
-          gutterBottom
-        >
-          Chatbot Analytics Dashboard
-        </Typography>
-        {/* <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-          Insights and metrics about your chatbot's performance and user
-          interactions
-        </Typography> */}
-
         <Grid container spacing={3} sx={{ mb: 3 }}>
           <Grid item xs={12} sm={4}>
             <Card
