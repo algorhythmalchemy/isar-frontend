@@ -267,15 +267,25 @@ const AdminUserDashboard = () => {
         cursor: "pointer",
         transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
         borderRadius: 3,
-        border: "2px solid",
+        borderLeft: "4px solid",
         borderColor:
           selectedUser === user.userId ? "primary.main" : "transparent",
+        borderRight: "1px solid",
+        borderTop: "1px solid",
+        borderBottom: "1px solid",
+        borderRightColor: "divider",
+        borderTopColor: "divider",
+        borderBottomColor: "divider",
         bgcolor:
           selectedUser === user.userId ? "primary.50" : "background.paper",
         "&:hover": {
           transform: "translateY(-2px)",
           boxShadow: theme.shadows[8],
-          borderColor: "primary.light",
+          borderLeftColor: "primary.light",
+          // Keep other borders the same on hover
+          borderRightColor: "divider",
+          borderTopColor: "divider",
+          borderBottomColor: "divider",
         },
         mb: 2,
         overflow: "hidden",

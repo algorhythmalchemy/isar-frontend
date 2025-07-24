@@ -40,7 +40,6 @@ import { getDashboardStatistics } from "@/lib/axiosApiServices";
 
 const AdminDashboard = () => {
   const router = useRouter();
-  const { pathname } = router;
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -49,8 +48,6 @@ const AdminDashboard = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
-  const [showAllUsers, setShowAllUsers] = useState(false);
-
   // console.log("AdminDashboard Role", role);
 
   useEffect(() => {
@@ -314,7 +311,7 @@ const AdminDashboard = () => {
       sx={{
         p: isSmallScreen ? 2 : 3,
         width: "100%",
-        backgroundColor: "#F9FAFB",
+        backgroundColor: theme.palette.grey[50],
         overflowX: "hidden",
         height: "100vh",
         display: "flex",
