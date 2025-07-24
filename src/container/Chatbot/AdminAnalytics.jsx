@@ -953,10 +953,10 @@ const Analytics = () => {
         >
           Chatbot Analytics Dashboard
         </Typography>
-        <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
+        {/* <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
           Insights and metrics about your chatbot's performance and user
           interactions
-        </Typography>
+        </Typography> */}
 
         <Grid container spacing={3} sx={{ mb: 3 }}>
           <Grid item xs={12} sm={4}>

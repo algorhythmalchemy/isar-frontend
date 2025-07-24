@@ -455,11 +455,11 @@ const AgentScreen = () => {
           <Card
             elevation={8}
             sx={{
-              background: "rgba(255, 255, 255, 0.9)",
+              background: theme.palette.background.paper,
               backdropFilter: "blur(10px)",
               borderRadius: 4,
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              height: "100%", // Make height 100% to match
+              border: `1px solid ${theme.palette.divider}`,
+              height: "100%",
               display: "flex",
               flexDirection: "column",
             }}
@@ -473,8 +473,7 @@ const AgentScreen = () => {
               >
                 <Avatar
                   sx={{
-                    background:
-                      "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    background: theme.palette.primary.main,
                     width: 56,
                     height: 56,
                   }}
@@ -504,7 +503,7 @@ const AgentScreen = () => {
                     displayEmpty
                     sx={{
                       borderRadius: 3,
-                      bgcolor: "rgba(255, 255, 255, 0.7)",
+                      bgcolor: theme.palette.background.default,
                       backdropFilter: "blur(5px)",
                     }}
                   >
@@ -524,16 +523,20 @@ const AgentScreen = () => {
                     background:
                       !domain || isAgent
                         ? undefined
-                        : "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                        : theme.palette.primary.main,
                     boxShadow: theme.shadows[4],
                     "&:hover": {
                       boxShadow: theme.shadows[8],
+                      background:
+                        !domain || isAgent
+                          ? undefined
+                          : theme.palette.primary.dark,
                     },
-                    minWidth: isMobile ? "100%" : "auto", // Changed from "140px" to "auto"
-                    width: isMobile ? "100%" : "fit-content", // Added responsive width
-                    whiteSpace: "nowrap", // Prevent text wrapping
-                    paddingLeft: isMobile ? 4 : 6, // Adjust horizontal padding
-                    paddingRight: isMobile ? 4 : 6, // Adjust horizontal padding
+                    minWidth: isMobile ? "100%" : "auto",
+                    width: isMobile ? "100%" : "fit-content",
+                    whiteSpace: "nowrap",
+                    paddingLeft: isMobile ? 4 : 6,
+                    paddingRight: isMobile ? 4 : 6,
                   }}
                 >
                   {isAgent ? "Registered" : "Go Online"}
@@ -553,11 +556,11 @@ const AgentScreen = () => {
           <Card
             elevation={8}
             sx={{
-              background: "rgba(255, 255, 255, 0.9)",
+              background: theme.palette.background.paper,
               backdropFilter: "blur(10px)",
               borderRadius: 4,
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              height: "100%", // Make height 100% to match
+              border: `1px solid ${theme.palette.divider}`,
+              height: "100%",
               display: "flex",
               flexDirection: "column",
             }}
@@ -572,8 +575,7 @@ const AgentScreen = () => {
                 <Stack direction="row" spacing={2} alignItems="center">
                   <Avatar
                     sx={{
-                      background:
-                        "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                      background: theme.palette.success.main,
                       width: 56,
                       height: 56,
                     }}
@@ -640,8 +642,7 @@ const AgentScreen = () => {
                     sx={{
                       p: 2,
                       borderRadius: 3,
-                      background:
-                        "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+                      background: theme.palette.background.default,
                     }}
                   >
                     <Stack
@@ -698,7 +699,7 @@ const AgentScreen = () => {
                     sx={{
                       p: 3,
                       borderRadius: 3,
-                      bgcolor: "grey.50",
+                      bgcolor: theme.palette.grey[50],
                       textAlign: "center",
                     }}
                   >
@@ -732,10 +733,10 @@ const AgentScreen = () => {
           <Card
             elevation={8}
             sx={{
-              background: "rgba(255, 255, 255, 0.9)",
+              background: theme.palette.background.paper,
               backdropFilter: "blur(10px)",
               borderRadius: 4,
-              border: "1px solid rgba(255, 255, 255, 0.2)",
+              border: `1px solid ${theme.palette.divider}`,
               height: "100%",
               display: "flex",
               flexDirection: "column",
@@ -746,7 +747,7 @@ const AgentScreen = () => {
             <Box
               sx={{
                 p: 2,
-                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                background: theme.palette.primary.main,
                 color: "white",
               }}
             >
@@ -769,6 +770,7 @@ const AgentScreen = () => {
                     color: "white",
                     fontWeight: 500,
                   }}
+                  onClick={() => {}}
                 />
               </Stack>
             </Box>
@@ -799,10 +801,10 @@ const AgentScreen = () => {
                         borderColor: "divider",
                         bgcolor:
                           selectedChat === chatId
-                            ? "primary.50"
+                            ? theme.palette.primary.light
                             : "transparent",
                         "&:hover": {
-                          bgcolor: "grey.50",
+                          bgcolor: theme.palette.grey[50],
                         },
                         transition: "all 0.2s",
                       }}
@@ -859,6 +861,7 @@ const AgentScreen = () => {
                           size="small"
                           variant="outlined"
                           sx={{ fontSize: "0.7rem", height: 20 }}
+                          onClick={() => {}}
                         />
                       </Stack>
                     </Paper>
@@ -906,7 +909,7 @@ const AgentScreen = () => {
                 p: 2,
                 borderTop: "1px solid",
                 borderColor: "divider",
-                background: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                background: theme.palette.success.main,
                 color: "white",
               }}
             >
@@ -937,6 +940,7 @@ const AgentScreen = () => {
                     color: "white",
                     fontWeight: 500,
                   }}
+                  onClick={() => {}}
                 />
               </Stack>
             </Box>
@@ -963,10 +967,10 @@ const AgentScreen = () => {
                         borderColor: "divider",
                         bgcolor:
                           selectedChat === chatId
-                            ? "success.50"
+                            ? theme.palette.success.light
                             : "transparent",
                         "&:hover": {
-                          bgcolor: "grey.50",
+                          bgcolor: theme.palette.grey[50],
                         },
                         transition: "all 0.2s",
                       }}
@@ -1038,6 +1042,7 @@ const AgentScreen = () => {
                           color="success"
                           variant="filled"
                           sx={{ fontSize: "0.7rem", height: 20 }}
+                          onClick={() => {}}
                         />
                       </Stack>
                     </Paper>
@@ -1058,10 +1063,10 @@ const AgentScreen = () => {
           <Card
             elevation={8}
             sx={{
-              background: "rgba(255, 255, 255, 0.9)",
+              background: theme.palette.background.paper,
               backdropFilter: "blur(10px)",
               borderRadius: 4,
-              border: "1px solid rgba(255, 255, 255, 0.2)",
+              border: `1px solid ${theme.palette.divider}`,
               height: "100%",
               display: "flex",
               flexDirection: "column",
@@ -1076,8 +1081,7 @@ const AgentScreen = () => {
                     p: 2,
                     borderBottom: "1px solid",
                     borderColor: "divider",
-                    background:
-                      "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+                    background: theme.palette.background.default,
                   }}
                 >
                   <Stack
@@ -1088,8 +1092,7 @@ const AgentScreen = () => {
                     <Stack direction="row" spacing={2} alignItems="center">
                       <Avatar
                         sx={{
-                          background:
-                            "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                          background: theme.palette.primary.main,
                           width: 48,
                           height: 48,
                           fontSize: "1.2rem",
@@ -1143,13 +1146,13 @@ const AgentScreen = () => {
                       sx={{
                         mt: 2,
                         p: 2,
-                        bgcolor: "warning.50",
+                        bgcolor: "warning.light",
                         border: "1px solid",
-                        borderColor: "warning.200",
+                        borderColor: "warning.main",
                         borderRadius: 2,
                       }}
                     >
-                      <Typography variant="body2" color="warning.800">
+                      <Typography variant="body2" color="warning.dark">
                         This is a read-only conversation from your chat history.
                       </Typography>
                     </Paper>
@@ -1162,8 +1165,7 @@ const AgentScreen = () => {
                     flexGrow: 1,
                     overflowY: "auto",
                     p: 2,
-                    background:
-                      "linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%)",
+                    background: theme.palette.background.default,
                   }}
                 >
                   {currentConversation?.messages.length ? (
@@ -1185,8 +1187,8 @@ const AgentScreen = () => {
                               borderRadius: 3,
                               background:
                                 msg.from === "You"
-                                  ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-                                  : "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                                  ? theme.palette.primary.main
+                                  : theme.palette.success.main,
                               color: "white",
                               borderTopLeftRadius: msg.from === "You" ? 3 : 0.5,
                               borderTopRightRadius:
@@ -1319,7 +1321,7 @@ const AgentScreen = () => {
                         sx={{
                           "& .MuiOutlinedInput-root": {
                             borderRadius: 3,
-                            bgcolor: "rgba(255, 255, 255, 0.7)",
+                            bgcolor: theme.palette.background.default,
                             backdropFilter: "blur(5px)",
                           },
                         }}
@@ -1361,12 +1363,10 @@ const AgentScreen = () => {
                           onClick={sendMessage}
                           disabled={!message.trim() && !image}
                           sx={{
-                            background:
-                              "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                            background: theme.palette.success.main,
                             color: "white",
                             "&:hover": {
-                              background:
-                                "linear-gradient(135deg, #0d7377 0%, #2dd4bf 100%)",
+                              background: theme.palette.success.dark,
                             },
                             "&:disabled": {
                               bgcolor: "grey.300",
@@ -1406,27 +1406,24 @@ const AgentScreen = () => {
                   justifyContent: "center",
                   height: "100%",
                   textAlign: "center",
-                  p: 4, // Add padding here
+                  p: 4,
                 }}
               >
                 <Box sx={{ maxWidth: 500 }}>
-                  {" "}
-                  {/* Add maxWidth for better text flow */}
-                  <Chat sx={{ fontSize: 80, color: "grey.300", mb: 3 }} />{" "}
-                  {/* Increase mb */}
+                  <Chat sx={{ fontSize: 80, color: "grey.300", mb: 3 }} />
                   <Typography
                     variant="h5"
                     fontWeight={500}
                     color="text.secondary"
                     gutterBottom
-                    sx={{ mb: 2 }} // Add margin bottom
+                    sx={{ mb: 2 }}
                   >
                     Select a conversation
                   </Typography>
                   <Typography
                     variant="body1"
                     color="text.secondary"
-                    sx={{ px: 2 }} // Add horizontal padding
+                    sx={{ px: 2 }}
                   >
                     Choose from your active chats or chat history to get started
                   </Typography>
