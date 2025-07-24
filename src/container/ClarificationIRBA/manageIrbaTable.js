@@ -178,8 +178,7 @@ const ManageIrbaTable = () => {
           </TableRow>
         </TableHead>
         <TableBody>
-          {institutesData &&
-            institutesData?.data?.length > 0 &&
+          {institutesData && institutesData?.data?.length > 0 ? (
             institutesData?.data.map((institution, index) => (
               <StyledTableRow key={institution?.instituteId}>
                 <StyledTableCell>{index + 1}</StyledTableCell>
@@ -231,7 +230,14 @@ const ManageIrbaTable = () => {
                   </Grid>
                 </StyledTableCell>
               </StyledTableRow>
-            ))}
+            ))
+          ) : (
+            <TableRow>
+              <StyledTableCell colSpan={8} align="center">
+                Institutes are not yet assigned
+              </StyledTableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>
