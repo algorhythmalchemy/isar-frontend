@@ -42,6 +42,7 @@ import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import FormHelperText from "@mui/material/FormHelperText";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+import { formatToMonthInput } from "@/utils/helper";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -528,7 +529,7 @@ export default function BasicEligibilityCollege({
               </Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 4 }}>
-              <TextField
+              {/* <TextField
                 disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
                 autoComplete="off"
                 required
@@ -538,6 +539,40 @@ export default function BasicEligibilityCollege({
                 onChange={(value) => {
                   formik.setFieldValue("doeotuDate", value);
                 }}
+                onBlur={() => formik.setFieldTouched("doeotuDate", true)}
+                minDate={dayjs(minYear)}
+                maxDate={dayjs(maxDate)}
+                slotProps={{
+                  textField: {
+                    required: true,
+                    helperText:
+                      formik.touched.doeotuDate && formik.errors.doeotuDate
+                        ? formik.errors.doeotuDate
+                        : " ",
+                    error: Boolean(
+                      formik.touched.doeotuDate && formik.errors.doeotuDate
+                    ),
+                    size: "small",
+                    style: textField,
+                  },
+                }}
+              /> */}
+
+              <DatePicker
+                disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
+                views={["year", "month"]} // 👈 Allows only Month-Year selection
+                label="Select date (MM-YYYY)"
+                name="doeotuDate"
+                value={
+                  values.doeotuDate
+                    ? dayjs(formatToMonthInput(values.doeotuDate))
+                    : null
+                }
+                onChange={(value) => {
+                  const formatted = value ? dayjs(value).format("MM-YYYY") : "";
+                  formik.setFieldValue("doeotuDate", formatted);
+                }}
+                format="MM-YYYY"
                 onBlur={() => formik.setFieldTouched("doeotuDate", true)}
                 minDate={dayjs(minYear)}
                 maxDate={dayjs(maxDate)}

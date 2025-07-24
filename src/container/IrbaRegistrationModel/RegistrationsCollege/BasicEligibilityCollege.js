@@ -42,6 +42,7 @@ import InputLabel from "@mui/material/InputLabel";
 import Select from "@mui/material/Select";
 import FormHelperText from "@mui/material/FormHelperText";
 import MenuItem from "@mui/material/MenuItem";
+import { formatToMonthInput } from "@/utils/helper";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -547,6 +548,41 @@ export default function BasicEligibilityCollege({
                 sx={textField}
                 fullWidth
               />
+
+              <DatePicker
+                disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
+                views={["year", "month"]} // 👈 Allows only Month-Year selection
+                label="Select date (MM-YYYY)"
+                name="doeotuDate"
+                value={
+                  values.doeotuDate
+                    ? dayjs(formatToMonthInput(values.doeotuDate))
+                    : null
+                }
+                onChange={(value) => {
+                  const formatted = value ? dayjs(value).format("MM-YYYY") : "";
+                  formik.setFieldValue("doeotuDate", formatted);
+                }}
+                format="MM-YYYY"
+                onBlur={() => formik.setFieldTouched("doeotuDate", true)}
+                minDate={dayjs(minYear)}
+                maxDate={dayjs(maxDate)}
+                slotProps={{
+                  textField: {
+                    required: true,
+                    helperText:
+                      formik.touched.doeotuDate && formik.errors.doeotuDate
+                        ? formik.errors.doeotuDate
+                        : " ",
+                    error: Boolean(
+                      formik.touched.doeotuDate && formik.errors.doeotuDate
+                    ),
+                    size: "small",
+                    style: textField,
+                  },
+                }}
+              />
+
               <Typography
                 sx={{
                   color: "red",
