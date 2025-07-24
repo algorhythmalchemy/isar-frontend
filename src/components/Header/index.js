@@ -409,7 +409,7 @@ const Header = () => {
         {renderMobileDrawer}
       </Drawer>
 
-      <Box sx={{ flexGrow: 1, p: 3 }}>
+      <Box sx={{ flexGrow: 1, p: 0.5 }}>
         <Toolbar />
       </Box>
     </Box>
