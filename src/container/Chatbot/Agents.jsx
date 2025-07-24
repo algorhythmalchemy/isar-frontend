@@ -446,7 +446,12 @@ const AgentScreen = () => {
       {/* Top Cards */}
       <Grid container spacing={3} sx={{ mb: 3 }}>
         {/* Agent Registration Card */}
-        <Grid item xs={12} lg={6}>
+        <Grid
+          item
+          xs={12}
+          lg={6}
+          sx={{ flex: 1, display: "flex", flexDirection: "column" }}
+        >
           <Card
             elevation={8}
             sx={{
@@ -535,7 +540,12 @@ const AgentScreen = () => {
         </Grid>
 
         {/* Agent Status Card */}
-        <Grid item xs={12} lg={6}>
+        <Grid
+          item
+          xs={12}
+          lg={6}
+          sx={{ flex: 1, display: "flex", flexDirection: "column" }}
+        >
           <Card
             elevation={8}
             sx={{
@@ -1035,7 +1045,12 @@ const AgentScreen = () => {
         </Grid>
 
         {/* Chat Area */}
-        <Grid item xs={12} lg={8}>
+        <Grid
+          item
+          xs={12}
+          lg={8}
+          sx={{ flex: 1, display: "flex", flexDirection: "column" }}
+        >
           <Card
             elevation={8}
             sx={{
