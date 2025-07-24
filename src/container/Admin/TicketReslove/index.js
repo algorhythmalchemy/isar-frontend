@@ -28,6 +28,7 @@ import {
   ReslovedDataAdmin,
   ReslovedTicket,
   UploadImges,
+  PreviewFile,
 } from "@/lib/axiosApiServices";
 
 export default function TicketPage() {
@@ -36,11 +37,12 @@ export default function TicketPage() {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState(null);
-  const fileInputRef = useRef(null);
   const [ticketReslovdopen, setTicketReslovdopen] = useState(false);
   const [reslovedData, setReslovedData] = useState([]);
-
   const [ticketData, setTicketData] = useState([]);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [seeImage, setSeeImage] = useState("");
+  const fileInputRef = useRef(null);
 
   const handleOpenView = (data) => {
     setTicketReslovdopen(data);
@@ -50,6 +52,7 @@ export default function TicketPage() {
     try {
       const res = await ReslovedDataAdmin(ticketId);
       setReslovedData(res);
+      setTicketReslovdopen(true);
     } catch (error) {
       console.error(error);
     }
@@ -66,75 +69,75 @@ export default function TicketPage() {
 
   const ReplayMessage = async (payload) => {
     try {
-      const data = await ReslovedTicket(payload);
+      await ReslovedTicket(payload);
       fetchTickets();
-    } catch (error) {
-      console.error();
-    }
-  };
-
-  const formik = useFormik({
-    initialValues: { response: "" },
-    validationSchema: Yup.object({
-      response: Yup.string().required("Message is required"),
-    }),
-    onSubmit: (values, { resetForm }) => {
-      resetForm();
-      handleClose();
-
-      const payload = {
-        ticketId: selectedTicket?.ticketId,
-        userId: selectedTicket?.createdByUserId,
-        message: values?.response,
-        isInternal: false,
-        mediaIds: "",
-      };
-      ReplayMessage(payload);
-    },
-  });
-
-  const handleFilterChange = (event) => {
-    setFilter(event.target.value);
-  };
-
-  const handleReplyClick = (ticket) => {
-    setSelectedTicket(ticket);
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-    formik.resetForm();
-  };
-
-  const handleFileChange = async (event) => {
-    const file = event.currentTarget.files[0];
-
-    const formData = new FormData();
-
-    formData.append("file", file);
-    formData.append("mediaPurpose", `ticket raise`);
-
-    try {
-      const res = await UploadImges(formData);
-
-      formik.setFieldValue("image", res?.data?.mediaId);
-
-      setFileUpload(true);
     } catch (error) {
       console.error(error);
     }
   };
 
-  const filteredData =
-    filter === "All"
-      ? ticketData
-      : ticketData.filter((row) => row.message.includes(filter));
+  // New: Preview existing description image
+  const handlePreview = async (e, mediaId) => {
+    e.preventDefault();
+    try {
+      const result = await PreviewFile(String(mediaId));
+      if (result instanceof Blob) {
+        const url = URL.createObjectURL(result);
+        setSeeImage(url);
+        setPreviewOpen(true);
+      } else {
+        alert("File not available for preview.");
+      }
+    } catch (err) {
+      alert("Failed to preview file.");
+    }
+  };
+
+  // New: file upload for reply
+  const handleFileChange = async (event) => {
+    const file = event.currentTarget.files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("mediaPurpose", `ticket_response`);
+    try {
+      const res = await UploadImges(formData);
+      formik.setFieldValue("image", res?.data?.mediaId);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const formik = useFormik({
+    initialValues: { response: "", image: null },
+    validationSchema: Yup.object({
+      response: Yup.string().required("Message is required"),
+    }),
+    onSubmit: (values, { resetForm }) => {
+      const payload = {
+        ticketId: selectedTicket?.ticketId,
+        userId: selectedTicket?.createdByUserId,
+        message: values.response,
+        isInternal: false,
+        mediaIds: values.image ? [values.image] : [],
+      };
+      ReplayMessage(payload);
+      resetForm();
+      setOpen(false);
+    },
+  });
+
+  const handleFilterChange = (e) => setFilter(e.target.value);
+  const handleReplyClick = (ticket) => {
+    setSelectedTicket(ticket);
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+    formik.resetForm();
+  };
 
   useEffect(() => {
-    if (userInfo?.userId !== undefined) {
-      fetchTickets();
-    }
+    if (userInfo?.userId) fetchTickets();
   }, [userInfo?.userId]);
 
   return (
@@ -142,7 +145,6 @@ export default function TicketPage() {
       <Typography variant="h4" gutterBottom>
         Ticket Dashboard
       </Typography>
-
       <TableContainer
         component={Paper}
         sx={{ border: 1, borderColor: "divider" }}
@@ -150,51 +152,36 @@ export default function TicketPage() {
         <Table sx={{ minWidth: 650 }}>
           <TableHead>
             <TableRow sx={{ backgroundColor: "primary.main" }}>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                S.No
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Ticket Id
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Category Name
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Title
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Subject
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Description
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Priority
-              </TableCell>
-              <TableCell sx={{ color: "white" }}>Status</TableCell>
+              {[
+                "S.No",
+                "Ticket Id",
+                "Category",
+                "Title",
+                "Subject",
+                "Description",
+                "Priority",
+                "Status",
+                "Action",
+              ].map((h) => (
+                <TableCell
+                  key={h}
+                  sx={{
+                    color: "white",
+                    borderRight: 1,
+                    borderColor: "divider",
+                  }}
+                >
+                  {h}
+                </TableCell>
+              ))}
             </TableRow>
           </TableHead>
-
-          {ticketData?.length > 0 ? (
-            <TableBody>
-              {ticketData?.map((row, index) => (
+          <TableBody>
+            {ticketData.length > 0 ? (
+              ticketData.map((row, idx) => (
                 <TableRow key={row.id}>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {index + 1}
+                    {idx + 1}
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.ticketId}
@@ -210,104 +197,126 @@ export default function TicketPage() {
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.description}
+                    {row.mediaIds?.length > 0 && (
+                      <Button
+                        size="small"
+                        sx={{ ml: 1 }}
+                        onClick={(e) => handlePreview(e, row.mediaIds[0])}
+                      >
+                        View Image
+                      </Button>
+                    )}
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.priority}
                   </TableCell>
+                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                    {row.status}
+                  </TableCell>
                   <TableCell>
-                    {" "}
-                    {row.status == "OPEN" ? (
+                    {row.status === "OPEN" ? (
                       <Button
-                        variant="contained"
                         size="small"
                         onClick={() => handleReplyClick(row)}
                       >
                         Reply
                       </Button>
-                    ) : row.status == "CLOSED" ? (
+                    ) : (
                       <Button
-                        variant="contained"
-                        onClick={() => {
-                          handleOpenView(true);
-                          fetchReslovedDataAdmin(row.ticketId);
-                        }}
-                        sx={{
-                          marginLeft: "5px",
-                        }}
+                        size="small"
+                        onClick={() => fetchReslovedDataAdmin(row.ticketId)}
                       >
                         Resolved
                       </Button>
-                    ) : null}
+                    )}
                   </TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          ) : (
-            <TableBody>
-              <TableCell
-                colSpan={4} // set to number of columns in your table
-                align="center"
-                sx={{
-                  textAlign: "center",
-                  verticalAlign: "middle",
-                }}
-              >
-                No Data Found
-              </TableCell>
-            </TableBody>
-          )}
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={9} align="center">
+                  No Data Found
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
         </Table>
       </TableContainer>
 
+      {/* Reply Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
         <DialogTitle>Reply to {selectedTicket?.ticketId}</DialogTitle>
         <DialogContent>
-          <Box mt={1}>
-            <form id="reply-form" onSubmit={formik.handleSubmit}>
-              <TextField
-                id="response"
-                name="response"
-                label="Your Message"
-                multiline
-                rows={4}
-                fullWidth
-                value={formik.values.response}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={
-                  formik.touched.response && Boolean(formik.errors.response)
-                }
-                helperText={formik.touched.response && formik.errors.response}
-              />
-            </form>
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center", mt: 2 }}>
-            <Button variant="outlined" component="label">
-              Upload Image (optional)
-              <input
-                ref={fileInputRef}
-                type="file"
-                hidden
-                accept="image/*"
-                onChange={handleFileChange}
-              />
-            </Button>
-            {formik.values.image && (
-              <Button sx={{ ml: 2 }} variant="text" onClick={handlePreview}>
-                Preview Image
+          <Box
+            component="form"
+            onSubmit={formik.handleSubmit}
+            noValidate
+            sx={{ mt: 1 }}
+          >
+            <TextField
+              fullWidth
+              multiline
+              rows={4}
+              label="Your Message"
+              name="response"
+              value={formik.values.response}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.response && Boolean(formik.errors.response)}
+              helperText={formik.touched.response && formik.errors.response}
+              sx={{ mb: 2 }}
+            />
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <Button variant="outlined" component="label">
+                Upload Image (optional)
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  hidden
+                  accept="image/*"
+                  onChange={handleFileChange}
+                />
               </Button>
-            )}
+              {formik.values.image && (
+                <Button
+                  sx={{ ml: 2 }}
+                  onClick={(e) => handlePreview(e, formik.values.image)}
+                >
+                  Preview Image
+                </Button>
+              )}
+            </Box>
           </Box>
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose}>Cancel</Button>
-          <Button type="submit" form="reply-form" variant="contained">
+          <Button onClick={formik.handleSubmit} variant="contained">
             Send
           </Button>
         </DialogActions>
       </Dialog>
 
-      {/* resloved data */}
+      {/* Image Preview Dialog */}
+      <Dialog
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        maxWidth="xs"
+      >
+        <DialogTitle>Image Preview</DialogTitle>
+        <DialogContent>
+          <Box
+            component="img"
+            src={seeImage}
+            alt="Preview"
+            sx={{ width: "100%" }}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPreviewOpen(false)}>Close</Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Resolved Data Dialog */}
       <Dialog
         open={ticketReslovdopen}
         onClose={() => handleOpenView(false)}
@@ -317,65 +326,32 @@ export default function TicketPage() {
         <DialogContent>
           <TableContainer
             component={Paper}
-            sx={{ mb: 4, border: 1, borderColor: "divider" }}
+            sx={{ mt: 2, border: 1, borderColor: "divider" }}
           >
             <Table>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "primary.main" }}>
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    S.No
-                  </TableCell>
-
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    ticket Id
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    user Id
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    Resolved
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    Image
-                  </TableCell>
+                  {["S.No", "Ticket Id", "User Id", "Message", "Image"].map(
+                    (h) => (
+                      <TableCell
+                        key={h}
+                        sx={{
+                          color: "white",
+                          borderRight: 1,
+                          borderColor: "divider",
+                        }}
+                      >
+                        {h}
+                      </TableCell>
+                    )
+                  )}
                 </TableRow>
               </TableHead>
-
               <TableBody>
-                {reslovedData?.map((row, idx) => (
+                {reslovedData.map((row, i) => (
                   <TableRow key={row.id}>
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                      {idx + 1}
+                      {i + 1}
                     </TableCell>
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {row.ticketId}
@@ -387,7 +363,16 @@ export default function TicketPage() {
                       {row.message}
                     </TableCell>
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                      {row.mediaIds == "" ? "NA" : <></>}
+                      {row.mediaIds?.length ? (
+                        <Button
+                          size="small"
+                          onClick={(e) => handlePreview(e, row.mediaIds[0])}
+                        >
+                          View
+                        </Button>
+                      ) : (
+                        "NA"
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -396,7 +381,10 @@ export default function TicketPage() {
           </TableContainer>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => handleOpenView(false)} variant="contained">
+          <Button
+            onClick={() => setTicketReslovdopen(false)}
+            variant="contained"
+          >
             Close
           </Button>
         </DialogActions>

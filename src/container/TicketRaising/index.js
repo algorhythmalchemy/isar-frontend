@@ -27,6 +27,8 @@ import {
   getReslovedData,
   getTicketCategory,
   getUserTickets,
+  PreviewFile,
+  UploadImges,
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 
@@ -42,11 +44,18 @@ export default function TicketRaisingPage() {
   const [historyData, setHistoryData] = useState([]);
   const [reslovedData, setReslovedData] = useState();
   const fileInputRef = useRef(null);
+  const [imageUrl, setImageUrl] = useState("");
+  const [seeImage, setSeeImage] = useState("");
+  const [seeDiscrption, setSeeDiscrption] = useState("");
+  const [openDiscrption, setOpenDiscrption] = useState(false);
+
+  const handleToDiscrptionOpen = (data) => {
+    setOpenDiscrption(data);
+  };
 
   const getUserTicketsHistory = async () => {
     try {
       const res = await getUserTickets(userInfo?.userId);
-      console.log(res);
       setHistoryData(res?.data);
     } catch (error) {
       console.error(error);
@@ -56,7 +65,7 @@ export default function TicketRaisingPage() {
   const getTicketCategoryData = async () => {
     try {
       const res = await getTicketCategory("all");
-      console.log(res);
+
       setCategories(res?.data);
     } catch (error) {
       console.error(error);
@@ -66,10 +75,39 @@ export default function TicketRaisingPage() {
   const fetchReslovedDataUser = async (ticketId) => {
     try {
       const res = await getReslovedData(ticketId);
-      console.log(res);
       setReslovedData(res);
     } catch (error) {
       console.error(error);
+    }
+  };
+
+  const handleFileChange = async (event) => {
+    const file = event.currentTarget.files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("mediaPurpose", `ticket raise`);
+    try {
+      const res = await UploadImges(formData);
+      formik.setFieldValue("image", res?.data?.mediaId);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handlePreview = async (e, imageUrl) => {
+    e.preventDefault();
+
+    try {
+      const result = await PreviewFile(String(imageUrl));
+
+      if (result instanceof Blob) {
+        const blobUrl = URL.createObjectURL(result);
+        return blobUrl;
+      } else {
+        alert("File not available for preview.");
+      }
+    } catch (err) {
+      alert("Failed to preview file.");
     }
   };
 
@@ -96,16 +134,16 @@ export default function TicketRaisingPage() {
     initialValues: {
       category: "",
       title: "",
-      subject: "",
+      // subject: "",
       description: "",
-      image: null,
+      image: "",
       priority: "",
     },
     validationSchema: Yup.object({
       category: Yup.string().required("Category is required"),
       title: Yup.string().required("Title is required"),
       description: Yup.string().required("Description is required"),
-      subject: Yup.string().required("Subject is required"),
+      // subject: Yup.string().required("Subject is required"),
       priority: Yup.string().required("Priority is required"),
     }),
     onSubmit: (values) => {
@@ -113,11 +151,12 @@ export default function TicketRaisingPage() {
 
       const payload = {
         title: values?.title,
-        subject: values?.subject,
+        subject: "",
         description: values?.description,
         categoryId: values?.category, // clarification module
         priority: values?.priority,
         createdByUserId: userInfo?.userId, // ticketuser4
+        mediaIds: [values?.image],
       };
 
       NewCreateTicket(payload);
@@ -130,15 +169,6 @@ export default function TicketRaisingPage() {
     if (fileInputRef.current) fileInputRef.current.value = null;
     setOpen(false);
     setPreviewOpen(false);
-  };
-
-  const handleFileChange = (event) => {
-    const file = event.currentTarget.files[0];
-    formik.setFieldValue("image", file);
-  };
-
-  const handlePreview = () => {
-    setPreviewOpen(true);
   };
 
   const handleCancelImage = () => {
@@ -196,12 +226,7 @@ export default function TicketRaisingPage() {
               <TableCell
                 sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
               >
-                Subject
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Description
+                Description/Image
               </TableCell>
               <TableCell
                 sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
@@ -229,10 +254,32 @@ export default function TicketRaisingPage() {
                     {row.title}
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {row.subject}
-                  </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {row.description}
+                    <Box>
+                      {row.description?.slice(0, 5)}....
+                      <Button
+                        onClick={async (e) => {
+                          e.preventDefault();
+                          console.log(row?.mediaIds[0], "row?.mediaIds");
+
+                          if (row?.mediaIds.length > 0) {
+                            const blobUrl = await handlePreview(
+                              e,
+                              row?.mediaIds[0]
+                            );
+                            if (blobUrl) {
+                              setSeeImage(blobUrl);
+                              setSeeDiscrption(row?.description);
+                              setOpenDiscrption(true);
+                            }
+                          } else {
+                            setSeeDiscrption(row?.description);
+                            setOpenDiscrption(true);
+                          }
+                        }}
+                      >
+                        View More
+                      </Button>
+                    </Box>
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.priority}
@@ -366,7 +413,7 @@ export default function TicketRaisingPage() {
               sx={{ mb: 2 }}
             />
 
-            <TextField
+            {/* <TextField
               fullWidth
               id="subject"
               name="subject"
@@ -379,7 +426,7 @@ export default function TicketRaisingPage() {
               error={formik.touched.subject && Boolean(formik.errors.subject)}
               helperText={formik.touched.subject && formik.errors.subject}
               sx={{ mb: 2 }}
-            />
+            /> */}
 
             <TextField
               fullWidth
@@ -412,7 +459,18 @@ export default function TicketRaisingPage() {
                 />
               </Button>
               {formik.values.image && (
-                <Button sx={{ ml: 2 }} variant="text" onClick={handlePreview}>
+                <Button
+                  sx={{ ml: 2 }}
+                  variant="text"
+                  onClick={async (e) => {
+                    e.preventDefault();
+                    const blobUrl = await handlePreview(e, formik.values.image);
+                    if (blobUrl) {
+                      setSeeImage(blobUrl);
+                      setPreviewOpen(true);
+                    }
+                  }}
+                >
                   Preview Image
                 </Button>
               )}
@@ -436,11 +494,7 @@ export default function TicketRaisingPage() {
         <DialogTitle>Image Preview</DialogTitle>
         <DialogContent>
           {formik.values.image && (
-            <Box
-              component="img"
-              src={URL.createObjectURL(formik.values.image)}
-              alt="Preview"
-            />
+            <Box component="img" src={imageUrl} alt="Preview" />
           )}
         </DialogContent>
         <DialogActions>
@@ -518,6 +572,42 @@ export default function TicketRaisingPage() {
         </DialogContent>
         <DialogActions>
           <Button onClick={() => handleOpenView(false)} variant="contained">
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* description data */}
+      <Dialog
+        open={openDiscrption}
+        onClose={() => handleToDiscrptionOpen(false)}
+        maxWidth="md"
+      >
+        <DialogTitle>View More</DialogTitle>
+        <DialogContent>
+          <Typography variant="h6" gutterBottom>
+            Description
+          </Typography>
+          <Typography>{seeDiscrption}</Typography>
+
+          <Typography variant="h6" gutterBottom sx={{ marginTop: 2 }}>
+            Uploaded Image
+          </Typography>
+          <Box>
+            <img
+              src={seeImage}
+              alt="Preview"
+              height={100}
+              width={100}
+              style={{ marginTop: "10px" }}
+            />
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => handleToDiscrptionOpen(false)}
+            variant="contained"
+          >
             Close
           </Button>
         </DialogActions>
