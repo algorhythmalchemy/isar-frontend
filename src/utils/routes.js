@@ -62,6 +62,10 @@ const routes = {
   ISAR_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/qaf",
   ISAR_AUTO_COLLEGE_STUDENT_DETAILS: "/isar/autonomouscollege/studentdetails",
   ISAR_PAYMENT: "/isar/payment",
+
+  //tickets Rasing Routes
+  TICKET_RAISING: "/ticket/ticketraising",
+  TICKET_RESLOVED: "/ticket/ticketresloved",
 };
 
 export default routes;
