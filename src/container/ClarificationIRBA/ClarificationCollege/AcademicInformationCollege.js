@@ -1798,7 +1798,7 @@ export default function AcademicInformationCollege({
                                         {/* CORRECTED: Fixed copy-paste error in fieldName */}
                                         <ClarifiableField
                                           viewOnly={viewOnly}
-                                          fieldName={`programmes[${pIndex}].numberOfProgrammes`}
+                                          fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                           fieldLabel="Department"
                                           values={values}
                                           openClarificationDialog={
