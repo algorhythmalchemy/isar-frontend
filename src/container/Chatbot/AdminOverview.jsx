@@ -13,7 +13,7 @@ import {
   Legend,
   Filler,
 } from "chart.js";
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, Button, TextField, Typography, useTheme } from "@mui/material";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import ClearIcon from "@mui/icons-material/Clear";
 import {
@@ -45,21 +45,14 @@ ChartJS.register(
   Filler
 );
 
-// Function to generate the entire color palette
-
 const generateColorPalette = () => {
   return {
-    // Primary colors (teal)
     primary: teal[500],
     primaryLight: teal[300],
     primaryDark: teal[700],
-
-    // Secondary colors (indigo)
     secondary: indigo[600],
     secondaryLight: indigo[300],
     secondaryDark: indigo[700],
-
-    // Status colors
     success: green[600],
     successLight: green[300],
     danger: red[600],
@@ -68,14 +61,14 @@ const generateColorPalette = () => {
     warningLight: orange[300],
     info: lightBlue[600],
     infoLight: lightBlue[300],
-
-    // Chart colors
     barColors: [teal[500], indigo[600], orange[600], lightBlue[600]],
     pieColors: [teal[500], indigo[600], red[600], green[600], orange[600]],
   };
 };
 
 const MetricCard = ({ title, children }) => {
+  const theme = useTheme();
+
   return (
     <Box
       sx={{
@@ -105,8 +98,7 @@ const MetricCard = ({ title, children }) => {
           width: "100%",
           height: "40px",
           opacity: 0.4,
-          background:
-            "linear-gradient(90deg, rgba(56, 178, 172, 0.5) 0%, rgba(79, 70, 229, 0.5) 50%, rgba(6, 182, 212, 0.5) 100%)",
+          background: `linear-gradient(90deg, ${theme.palette.primary.light} 0%, ${theme.palette.secondary.main} 50%, ${theme.palette.info.main} 100%)`,
           clipPath:
             "polygon(0% 100%, 10% 65%, 25% 85%, 40% 55%, 55% 80%, 70% 60%, 85% 75%, 100% 60%, 100% 100%, 0% 100%)",
         }}
@@ -154,6 +146,7 @@ const MetricCard = ({ title, children }) => {
 };
 
 const Overview = () => {
+  const theme = useTheme();
   const [colors] = useState(generateColorPalette());
   const [visitorCounts, setVisitorCounts] = useState({
     today: 0,
@@ -191,7 +184,6 @@ const Overview = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Create an array of all the API calls
         const requests = [
           getChatbotVisitorCounts(),
           getChatbotChatCounts(),
@@ -199,7 +191,6 @@ const Overview = () => {
           getChatbotVisitorByDevice(),
         ];
 
-        // Add the typewise visitor count with date range if filter is applied
         if (isFilterApplied && dateRange.start && dateRange.end) {
           requests.push(
             getChatbotVisitorTypewise({
@@ -211,7 +202,6 @@ const Overview = () => {
           requests.push(getChatbotVisitorTypewise());
         }
 
-        // Execute all requests in parallel
         const [
           visitorsRes,
           chatCountsRes,
@@ -220,7 +210,6 @@ const Overview = () => {
           userCountsRes,
         ] = await Promise.all(requests);
 
-        // Update state with the responses
         if (visitorsRes?.success) setVisitorCounts(visitorsRes.data);
         if (chatCountsRes?.success) setChatCounts(chatCountsRes.data);
         if (visitsRes?.success) setVisitData(visitsRes.data);
@@ -247,14 +236,15 @@ const Overview = () => {
           },
           boxWidth: 15,
           padding: 15,
+          color: theme.palette.text.primary,
         },
       },
       tooltip: {
         enabled: true,
-        backgroundColor: "rgba(255,255,255,0.9)",
-        titleColor: "#111827",
-        bodyColor: "#374151",
-        borderColor: "rgba(0,0,0,0.1)",
+        backgroundColor: theme.palette.background.paper,
+        titleColor: theme.palette.text.primary,
+        bodyColor: theme.palette.text.secondary,
+        borderColor: theme.palette.divider,
         borderWidth: 1,
         padding: 10,
         boxWidth: 10,
@@ -274,18 +264,25 @@ const Overview = () => {
         grid: {
           display: false,
         },
+        ticks: {
+          color: theme.palette.text.secondary,
+        },
         title: {
           display: true,
           text: "Time Period",
           font: {
             size: 12,
           },
+          color: theme.palette.text.secondary,
         },
       },
       y: {
         beginAtZero: true,
         grid: {
-          color: "rgba(0,0,0,0.05)",
+          color: theme.palette.divider,
+        },
+        ticks: {
+          color: theme.palette.text.secondary,
         },
         title: {
           display: true,
@@ -293,6 +290,7 @@ const Overview = () => {
           font: {
             size: 12,
           },
+          color: theme.palette.text.secondary,
         },
       },
     },
@@ -311,7 +309,7 @@ const Overview = () => {
             : [1],
         backgroundColor: colors.pieColors,
         borderWidth: 2,
-        borderColor: "#ffffff",
+        borderColor: theme.palette.background.paper,
       },
     ],
   });
@@ -332,7 +330,7 @@ const Overview = () => {
         tension: 0.4,
         fill: true,
         pointBackgroundColor: colors.primary,
-        pointBorderColor: "#fff",
+        pointBorderColor: theme.palette.background.paper,
         pointBorderWidth: 2,
         pointRadius: 5,
         pointHoverRadius: 7,
@@ -544,7 +542,7 @@ const Overview = () => {
   };
 
   return (
-    <Box sx={{ p: 2, bgcolor: "grey.0", minHeight: "100vh" }}>
+    <Box sx={{ p: 2, bgcolor: "background.default", minHeight: "100vh" }}>
       {/* First row of cards - 4 cards */}
       <Box
         sx={{
@@ -574,7 +572,7 @@ const Overview = () => {
                   y: {
                     beginAtZero: true,
                     grid: {
-                      color: "rgba(0,0,0,0.05)",
+                      color: theme.palette.divider,
                     },
                   },
                 },
@@ -599,7 +597,7 @@ const Overview = () => {
                   y: {
                     beginAtZero: true,
                     grid: {
-                      color: "rgba(0,0,0,0.05)",
+                      color: theme.palette.divider,
                     },
                   },
                 },
@@ -620,7 +618,7 @@ const Overview = () => {
                   x: {
                     beginAtZero: true,
                     grid: {
-                      color: "rgba(0,0,0,0.05)",
+                      color: theme.palette.divider,
                     },
                   },
                   y: {
@@ -666,6 +664,7 @@ const Overview = () => {
                         },
                         boxWidth: 12,
                         padding: 10,
+                        color: theme.palette.text.primary,
                       },
                     },
                   },
@@ -755,11 +754,6 @@ const Overview = () => {
                   onClick={applyDateFilter}
                   disabled={!dateRange.start || !dateRange.end}
                   fullWidth
-                  sx={{
-                    bgcolor: "primary.main",
-                    "&:hover": { bgcolor: "primary.dark" },
-                    "&:disabled": { bgcolor: "primary.light" },
-                  }}
                 >
                   Apply Filter
                 </Button>
@@ -771,12 +765,6 @@ const Overview = () => {
                     !isFilterApplied && !dateRange.start && !dateRange.end
                   }
                   fullWidth
-                  sx={{
-                    color: "text.secondary",
-                    borderColor: "grey.300",
-                    "&:hover": { borderColor: "grey.400" },
-                    "&:disabled": { color: "grey.400" },
-                  }}
                 >
                   Clear
                 </Button>
@@ -832,7 +820,7 @@ const Overview = () => {
                       stacked: true,
                       beginAtZero: true,
                       grid: {
-                        color: "rgba(0,0,0,0.05)",
+                        color: theme.palette.divider,
                       },
                     },
                   },
@@ -866,7 +854,7 @@ const Overview = () => {
                   y: {
                     beginAtZero: true,
                     grid: {
-                      color: "rgba(0,0,0,0.05)",
+                      color: theme.palette.divider,
                     },
                     title: {
                       display: true,
