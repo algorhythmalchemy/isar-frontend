@@ -410,97 +410,129 @@ const AdminUserDashboard = () => {
 
   const renderChatMessage = (chat, index) => {
     const isUserMessage = chat.answer === undefined;
+
     return (
       <Fade in timeout={300} key={index}>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: isUserMessage ? "flex-start" : "flex-end",
-            mb: 3,
-          }}
-        >
+        <Box sx={{ display: "flex", flexDirection: "column", mb: 2 }}>
+          {/* Question - Left Aligned */}
           <Box
             sx={{
               display: "flex",
-              alignItems: "flex-start",
-              gap: 2,
-              maxWidth: "85%",
-              flexDirection: isUserMessage ? "row" : "row-reverse",
+              justifyContent: "flex-start",
+              mb: isUserMessage ? 0 : 1,
             }}
           >
-            <Avatar
+            <Box
               sx={{
-                bgcolor: isUserMessage ? "primary.main" : "secondary.main",
-                width: 36,
-                height: 36,
-                mt: 0.5,
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 1,
+                maxWidth: "80%",
               }}
             >
-              {isUserMessage ? (
-                <Person fontSize="small" />
-              ) : (
-                <SmartToy fontSize="small" />
-              )}
-            </Avatar>
-            <Box sx={{ flexGrow: 1 }}>
-              <Paper
-                elevation={2}
+              <Avatar
                 sx={{
-                  p: 2.5,
-                  bgcolor: isUserMessage ? "primary.main" : "background.paper",
-                  color: isUserMessage
-                    ? "primary.contrastText"
-                    : "text.primary",
-                  borderRadius: 3,
-                  borderTopLeftRadius: isUserMessage ? 1 : 3,
-                  borderTopRightRadius: isUserMessage ? 3 : 1,
-                  boxShadow: theme.shadows[4],
+                  bgcolor: "primary.main",
+                  width: 32,
+                  height: 32,
+                  mt: 0.5,
                 }}
               >
-                {isUserMessage ? (
-                  <Typography
-                    variant="body2"
-                    sx={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}
-                  >
-                    {chat.question}
-                  </Typography>
-                ) : (
-                  <>
-                    <Typography
-                      variant="body2"
-                      sx={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}
-                    >
-                      {chat.question}
-                    </Typography>
-                    <Answer chatMessage={chat.answer} />
-                  </>
-                )}
+                <Person fontSize="small" />
+              </Avatar>
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2,
+                  bgcolor: "primary.light",
+                  color: "white",
+                  borderRadius: 4,
+                  borderTopLeftRadius: 1,
+                }}
+              >
+                <Typography
+                  variant="body2"
+                  sx={{ whiteSpace: "pre-wrap", lineHeight: 1.5 }}
+                >
+                  {chat.question}
+                </Typography>
               </Paper>
               <Box
                 sx={{
                   display: "flex",
                   alignItems: "center",
                   gap: 0.5,
-                  mt: 1,
-                  ml: isUserMessage ? 0.5 : 0,
-                  justifyContent: isUserMessage ? "flex-start" : "flex-end",
+                  color: "text.secondary",
+                  minWidth: 60,
                 }}
               >
-                <AccessTime
-                  sx={{
-                    fontSize: 14,
-                    color: "text.secondary",
-                  }}
-                />
-                <Typography variant="caption" color="text.secondary">
-                  {formatTime(
-                    isUserMessage ? chat.askedTime : chat.answeredTime
-                  )}
+                <AccessTime sx={{ fontSize: 12 }} />
+                <Typography variant="caption">
+                  {formatTime(chat.askedTime)}
                 </Typography>
               </Box>
             </Box>
           </Box>
+
+          {/* Answer - Right Aligned (only if not user message) */}
+          {!isUserMessage && (
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: 1,
+                  maxWidth: "80%",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    color: "text.secondary",
+                    minWidth: 60,
+                    order: 1, // This moves the timestamp to the left of the message
+                  }}
+                >
+                  <AccessTime sx={{ fontSize: 12 }} />
+                  <Typography variant="caption">
+                    {formatTime(chat.answeredTime)}
+                  </Typography>
+                </Box>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    bgcolor: "background.paper",
+                    border: "1px solid",
+                    borderColor: "divider",
+                    borderRadius: 4,
+                    borderTopRightRadius: 1,
+                    order: 2, // This moves the message to the right of the timestamp
+                  }}
+                >
+                  <Answer chatMessage={chat.answer} />
+                </Paper>
+                <Avatar
+                  sx={{
+                    bgcolor: "secondary.main",
+                    width: 32,
+                    height: 32,
+                    mt: 0.5,
+                    order: 3, // This moves the avatar to the far right
+                  }}
+                >
+                  <SmartToy fontSize="small" />
+                </Avatar>
+              </Box>
+            </Box>
+          )}
         </Box>
       </Fade>
     );
