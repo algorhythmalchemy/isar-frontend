@@ -32,7 +32,7 @@ const routes = {
   CHATBOTOVERVIEW: "/admin/chatbot/overview",
   CHATBOTADMINSUPPORT: "/admin/chatbot/adminsupport",
   CHATBOTANALYTICS: "/admin/chatbot/analytics",
-  CHATBOTUSERSDASHBOARD: "/admin/chatbot/userdashboard",
+  CHATBOTUSERSDASHBOARD: "/admin/chatbot/adminuserdashboard",
 
   // ISAR - University
   ISAR_UNIVERSITY_DASHBOARD: "/isar/university/isardashboard",

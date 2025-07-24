@@ -14,6 +14,8 @@ import {
   DASHBOARD_BASE_URL,
   REPORT_URL,
   PAYMENT_REPORT_URL,
+  CHATBOT_BASE_URL,
+  CHATBOT_BASE_URL_LIVECHAT,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -872,6 +874,104 @@ export const getPaymentDetailsMediaId = async (InstituteId) => {
 };
 
 // ***************** REPORTS END *********************** //
+
+// ***************** START ADMIN CHATBOT ***************** //
+
+export const getChatbotVisitorCounts = async () => {
+  const token = getAuthToken();
+  const path = `visitors-count`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+  return res?.data ?? null;
+};
+export const getChatbotChatCounts = async () => {
+  const token = getAuthToken();
+  const path = `chat-counts`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+export const getChatbotUserGrowth = async () => {
+  const token = getAuthToken();
+  const path = `user-growth`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+export const getChatbotVisitorByDevice = async () => {
+  const token = getAuthToken();
+  const path = `visitors-by-device`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+// start and end date param need to be added
+export const getChatbotVisitorTypewise = async (params = {}) => {
+  const token = getAuthToken();
+  const path = `user-counts-typewise`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path, {
+    params,
+  });
+  return res?.data ?? null;
+};
+
+export const getChatbotAllUsers = async () => {
+  const token = getAuthToken();
+  const path = `all-users`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+export const getUserChatHistory = async (userId) => {
+  try {
+    const token = getAuthToken();
+    const path = `user-chat-history?userId=${userId}`;
+    const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error(`Error fetching active time by type ${userId}:`, error);
+    throw error;
+  }
+};
+
+export const getChatbotCategoryCount = async () => {
+  const token = getAuthToken();
+  const path = `category-counts`;
+  const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path, {
+    params,
+  });
+  return res?.data ?? null;
+};
+
+export const getActiveTimeByType = async (type) => {
+  try {
+    const token = getAuthToken();
+    const path = `active-times?type=${type}`;
+    const res = await axiosInstance(CHATBOT_BASE_URL, token).get(path);
+    return res?.data?.data ?? [];
+  } catch (error) {
+    console.error(`Error fetching active time by type ${type}:`, error);
+    throw error;
+  }
+};
+
+export const GetLiveChatQuery = async (status, page, perPage, domain) => {
+  const token = getAuthToken();
+  const path = `/queries?status=${status}&page=${page}&perPage=${perPage}&domain=${domain}`;
+  const res = await axiosInstance(CHATBOT_BASE_URL_LIVECHAT, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const ReslovedQuery = async (Id, resolvedBy, agentId) => {
+  const token = getAuthToken();
+  const path = `/queries/${Id}/resolve`;
+  const res = await axiosInstance(CHATBOT_BASE_URL_LIVECHAT, token).post(path, {
+    resolvedBy,
+    agentId,
+  });
+  return res && res.data ? res.data : null;
+};
+
+// ***************** START ADMIN CHATBOT ***************** //
 
 export const submitCollegeStep1 = async (id, payload) => {
   const token = getAuthToken();

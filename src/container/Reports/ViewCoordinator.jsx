@@ -927,8 +927,7 @@ const ViewCoordinator = () => {
                                       (assignment, index) => (
                                         <TableRow key={index} hover>
                                           <TableCell>
-                                            {assignment.instituteName ||
-                                              "Unknown Institute"}
+                                            {assignment.instituteName}
                                           </TableCell>
                                           <TableCell>
                                             <Chip

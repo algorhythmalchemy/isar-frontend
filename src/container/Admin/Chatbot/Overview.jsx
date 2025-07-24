@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { Bar, Line, Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -18,15 +17,21 @@ import { Box, Button, TextField, Typography } from "@mui/material";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import ClearIcon from "@mui/icons-material/Clear";
 import {
-  createOrganisation,
-  getAllOrganisations,
-  deleteOrganisation,
-  updateOrganisation,
-  getOrganisationById,
-  getAllRoleGroups,
+  getChatbotVisitorCounts,
+  getChatbotChatCounts,
+  getChatbotUserGrowth,
+  getChatbotVisitorByDevice,
+  getChatbotVisitorTypewise,
 } from "@/lib/axiosApiServices";
+import {
+  teal,
+  indigo,
+  green,
+  red,
+  orange,
+  lightBlue,
+} from "@mui/material/colors";
 
-// Register all required components
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -41,47 +46,32 @@ ChartJS.register(
 );
 
 // Function to generate the entire color palette
+
 const generateColorPalette = () => {
-  const primaryColor = {
-    main: "rgba(56, 178, 172, 1)",
-    light: "rgba(56, 178, 172, 0.2)",
-    dark: "rgba(44, 122, 123, 1)",
-  };
-
-  const secondaryColor = {
-    main: "rgba(79, 70, 229, 1)",
-    light: "rgba(79, 70, 229, 0.2)",
-    dark: "rgba(67, 56, 202, 1)",
-  };
-
   return {
-    primary: primaryColor.main,
-    primaryLight: primaryColor.light,
-    primaryDark: primaryColor.dark,
-    secondary: secondaryColor.main,
-    secondaryLight: secondaryColor.light,
-    secondaryDark: secondaryColor.dark,
-    success: "rgba(34, 197, 94, 1)",
-    successLight: "rgba(34, 197, 94, 0.2)",
-    danger: "rgba(239, 68, 68, 1)",
-    dangerLight: "rgba(239, 68, 68, 0.2)",
-    warning: "rgba(234, 179, 8, 1)",
-    warningLight: "rgba(234, 179, 8, 0.2)",
-    info: "rgba(6, 182, 212, 1)",
-    infoLight: "rgba(6, 182, 212, 0.2)",
-    barColors: [
-      "rgba(56, 178, 172, 1)",
-      "rgba(79, 70, 229, 1)",
-      "rgba(234, 179, 8, 1)",
-      "rgba(6, 182, 212, 1)",
-    ],
-    pieColors: [
-      "rgba(56, 178, 172, 1)",
-      "rgba(79, 70, 229, 1)",
-      "rgba(239, 68, 68, 1)",
-      "rgba(34, 197, 94, 1)",
-      "rgba(234, 179, 8, 1)",
-    ],
+    // Primary colors (teal)
+    primary: teal[500],
+    primaryLight: teal[300],
+    primaryDark: teal[700],
+
+    // Secondary colors (indigo)
+    secondary: indigo[600],
+    secondaryLight: indigo[300],
+    secondaryDark: indigo[700],
+
+    // Status colors
+    success: green[600],
+    successLight: green[300],
+    danger: red[600],
+    dangerLight: red[300],
+    warning: orange[600],
+    warningLight: orange[300],
+    info: lightBlue[600],
+    infoLight: lightBlue[300],
+
+    // Chart colors
+    barColors: [teal[500], indigo[600], orange[600], lightBlue[600]],
+    pieColors: [teal[500], indigo[600], red[600], green[600], orange[600]],
   };
 };
 
@@ -164,7 +154,6 @@ const MetricCard = ({ title, children }) => {
 };
 
 const Overview = () => {
-  const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/chatbot`;
   const [colors] = useState(generateColorPalette());
   const [visitorCounts, setVisitorCounts] = useState({
     today: 0,
@@ -202,26 +191,27 @@ const Overview = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // Create an array of all the API calls
         const requests = [
-          axios.get(`${API_BASE_URL}/visitors-count`),
-          axios.get(`${API_BASE_URL}/chat-counts`),
-          axios.get(`${API_BASE_URL}/user-growth`),
-          axios.get(`${API_BASE_URL}/visitors-by-device`),
+          getChatbotVisitorCounts(),
+          getChatbotChatCounts(),
+          getChatbotUserGrowth(),
+          getChatbotVisitorByDevice(),
         ];
 
+        // Add the typewise visitor count with date range if filter is applied
         if (isFilterApplied && dateRange.start && dateRange.end) {
           requests.push(
-            axios.get(`${API_BASE_URL}/user-counts-typewise`, {
-              params: {
-                startDate: formatDateForAPI(dateRange.start),
-                endDate: formatDateForAPI(dateRange.end),
-              },
+            getChatbotVisitorTypewise({
+              startDate: formatDateForAPI(dateRange.start),
+              endDate: formatDateForAPI(dateRange.end),
             })
           );
         } else {
-          requests.push(axios.get(`${API_BASE_URL}/user-counts-typewise`));
+          requests.push(getChatbotVisitorTypewise());
         }
 
+        // Execute all requests in parallel
         const [
           visitorsRes,
           chatCountsRes,
@@ -230,19 +220,19 @@ const Overview = () => {
           userCountsRes,
         ] = await Promise.all(requests);
 
-        if (visitorsRes.data?.success) setVisitorCounts(visitorsRes.data.data);
-        if (chatCountsRes.data?.success) setChatCounts(chatCountsRes.data.data);
-        if (visitsRes.data?.success) setVisitData(visitsRes.data.data);
-        if (devicesRes.data?.success) setVisitDevices(devicesRes.data.data);
-        if (userCountsRes?.data?.success)
-          setUserCountsTypeWise(userCountsRes.data);
+        // Update state with the responses
+        if (visitorsRes?.success) setVisitorCounts(visitorsRes.data);
+        if (chatCountsRes?.success) setChatCounts(chatCountsRes.data);
+        if (visitsRes?.success) setVisitData(visitsRes.data);
+        if (devicesRes?.success) setVisitDevices(devicesRes.data);
+        if (userCountsRes?.success) setUserCountsTypeWise(userCountsRes);
       } catch (error) {
         console.error("Failed to fetch data:", error);
       }
     };
 
     fetchData();
-  }, [API_BASE_URL, dateRange, isFilterApplied]);
+  }, [dateRange, isFilterApplied]);
 
   const commonChartOptions = {
     responsive: true,
@@ -554,7 +544,7 @@ const Overview = () => {
   };
 
   return (
-    <Box sx={{ p: 4, bgcolor: "grey.100", minHeight: "100vh" }}>
+    <Box sx={{ p: 2, bgcolor: "grey.0", minHeight: "100vh" }}>
       {/* First row of cards - 4 cards */}
       <Box
         sx={{

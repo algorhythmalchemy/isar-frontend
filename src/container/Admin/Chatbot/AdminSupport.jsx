@@ -1,27 +1,111 @@
-import React, { useEffect, useState, useCallback } from "react";
-// import { GetLiveChatQuery, ReslovedQuery } from "../ChatBotFrontend/chatbotapi";
+"use client";
+
+import { useEffect, useState, useCallback } from "react";
+import {
+  Box,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Tabs,
+  Tab,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Button,
+  CircularProgress,
+  Alert,
+  Chip,
+  Avatar,
+  Typography,
+  Pagination,
+  Stack,
+  Card,
+  CardContent,
+  Tooltip,
+  IconButton,
+  Skeleton,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import {
+  KeyboardArrowUp,
+  KeyboardArrowDown,
+  UnfoldMore,
+  Email,
+  CheckCircle,
+  Error as ErrorIcon,
+  SentimentDissatisfied,
+  Refresh,
+  FilterList,
+  ChatBubbleOutline,
+  DoneAll,
+} from "@mui/icons-material";
+import { styled } from "@mui/material/styles";
 import { GetLiveChatQuery, ReslovedQuery } from "@/lib/axiosApiServices";
+
+// Styled components
+const StyledTableHead = styled(TableHead)(({ theme }) => ({
+  background: theme.palette.primary.main,
+  "& .MuiTableCell-head": {
+    color: theme.palette.common.white,
+    fontWeight: 500,
+    fontSize: "0.75rem",
+    lineHeight: 1.5,
+    padding: theme.spacing(1, 2),
+    textTransform: "uppercase",
+    letterSpacing: "0.05em",
+    borderBottom: "none",
+  },
+}));
+
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  "&:hover": {
+    backgroundColor: theme.palette.action.hover,
+  },
+  "& .MuiTableCell-root": {
+    padding: theme.spacing(1.5, 2),
+  },
+  "&:last-child .MuiTableCell-root": {
+    borderBottom: "none",
+  },
+}));
+
+const StatusChip = styled(Chip)(({ theme }) => ({
+  fontSize: "0.6875rem",
+  height: 20,
+  fontWeight: 500,
+}));
 
 function AdminSupport() {
   const [userQuery, setUserQuery] = useState([]);
   const [totalItems, setTotalItems] = useState(0);
   const [tabIndex, setTabIndex] = useState(0);
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(1);
   const [rowsPerPage] = useState(10);
   const [domain, setDomain] = useState("");
-  const [sortField, setSortField] = useState("userName");
-  const [sortDirection, setSortDirection] = useState("asc");
+  const [sortField, setSortField] = useState("updatedAt");
+  const [sortDirection, setSortDirection] = useState("desc");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const fetchData = useCallback(async () => {
-    setIsLoading(true);
+    const loading = page === 1 ? setIsLoading : setIsRefreshing;
+    loading(true);
     setError(null);
     const status = tabIndex === 0 ? "pending" : "resolved";
-    const apiPage = page + 1; // Convert to 1-based index for API
 
     try {
-      const res = await GetLiveChatQuery(status, apiPage, rowsPerPage, domain);
+      const res = await GetLiveChatQuery(status, page, rowsPerPage, domain);
+
       if (!res || !Array.isArray(res.data)) {
         throw new Error("Invalid API response structure");
       }
@@ -35,7 +119,7 @@ function AdminSupport() {
       setUserQuery([]);
       setTotalItems(0);
     } finally {
-      setIsLoading(false);
+      loading(false);
     }
   }, [tabIndex, page, rowsPerPage, domain, sortField, sortDirection]);
 
@@ -48,7 +132,7 @@ function AdminSupport() {
       let valueA = a[sortField] || "";
       let valueB = b[sortField] || "";
 
-      if (sortField === "updatedAt") {
+      if (sortField === "updatedAt" || sortField === "createdAt") {
         const dateA = valueA ? new Date(valueA).getTime() : 0;
         const dateB = valueB ? new Date(valueB).getTime() : 0;
         return sortDirection === "asc" ? dateA - dateB : dateB - dateA;
@@ -73,9 +157,9 @@ function AdminSupport() {
     }
   };
 
-  const getResolvedQuery = async (Id) => {
+  const handleResolveQuery = async (id) => {
     try {
-      await ReslovedQuery(Id, "Admin Name", "admin-id");
+      await ReslovedQuery(id, "Admin Name", "admin-id");
       fetchData();
     } catch (error) {
       console.error("Failed to resolve query:", error);
@@ -83,530 +167,498 @@ function AdminSupport() {
     }
   };
 
-  const handleTabChange = (newIndex) => {
+  const handleTabChange = (event, newIndex) => {
     setTabIndex(newIndex);
-    setPage(0);
+    setPage(1);
   };
 
   const handleDomainChange = (event) => {
     setDomain(event.target.value);
-    setPage(0);
+    setPage(1);
   };
 
-  const SortIcon = ({ field }) => (
-    <span className="ml-1 transition-all duration-200">
-      {sortField === field ? (
-        sortDirection === "asc" ? (
-          <svg
-            className="w-3 h-3 text-white"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 15l7-7 7 7"
-            />
-          </svg>
-        ) : (
-          <svg
-            className="w-3 h-3 text-white"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        )
+  const handlePageChange = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleRefresh = () => {
+    fetchData();
+  };
+
+  const SortIcon = ({ field }) => {
+    if (sortField === field) {
+      return sortDirection === "asc" ? (
+        <KeyboardArrowUp fontSize="small" />
       ) : (
-        <svg
-          className="w-3 h-3 opacity-50 text-white group-hover:opacity-75"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
-          />
-        </svg>
-      )}
-    </span>
-  );
+        <KeyboardArrowDown fontSize="small" />
+      );
+    }
+    return <UnfoldMore fontSize="small" sx={{ opacity: 0.5 }} />;
+  };
 
   const totalPages = Math.ceil(totalItems / rowsPerPage);
-
-  const getVisiblePages = () => {
-    const current = page + 1;
-    const total = totalPages;
-    const delta = 2;
-    const range = [];
-    const rangeWithDots = [];
-
-    for (
-      let i = Math.max(2, current - delta);
-      i <= Math.min(total - 1, current + delta);
-      i++
-    ) {
-      range.push(i);
-    }
-
-    if (current - delta > 2) {
-      rangeWithDots.push(1, "...");
-    } else {
-      rangeWithDots.push(1);
-    }
-
-    rangeWithDots.push(...range);
-
-    if (current + delta < total - 1) {
-      rangeWithDots.push("...", total);
-    } else if (total > 1) {
-      rangeWithDots.push(total);
-    }
-
-    return rangeWithDots;
-  };
-
-  // Calculate the range of items being shown
-  const startItem = page * rowsPerPage + 1;
-  const endItem = Math.min((page + 1) * rowsPerPage, totalItems);
+  const startItem = (page - 1) * rowsPerPage + 1;
+  const endItem = Math.min(page * rowsPerPage, totalItems);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 sm:p-6">
-      <div className="max-w-9xl mx-auto">
-        <div className="bg-white shadow-2xl rounded-2xl overflow-hidden shadow-lg">
+    <Box
+      sx={{
+        minHeight: "100vh",
+        bgcolor: "background.default",
+        p: { xs: 1, sm: 2 },
+      }}
+    >
+      <Box sx={{ maxWidth: "100%", mx: "auto" }}>
+        <Paper elevation={2} sx={{ borderRadius: 2, overflow: "hidden" }}>
           {/* Header */}
-
-          <div className="px-4 sm:px-6 py-3 bg-gradient-to-r from-sky-800 to-slate-700 text-white">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <div className="text-slate-200 mt-1 opacity-90">
-                {tabIndex === 0 ? "Pending" : "Resolved"} queries: {totalItems}
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                <select
-                  value={domain}
-                  onChange={handleDomainChange}
-                  className="block w-full px-4 py-2.5 bg-white/20 backdrop-blur-sm text-white rounded-xl border border-white/30 focus:ring-2 focus:ring-white/50 focus:border-white/50 text-sm placeholder-dark/70 [&_option]:text-black"
-                >
-                  <option value="">All Domains</option>
-                  <option value="General">General</option>
-                  <option value="Tech Support">Tech Support</option>
-                </select>
-              </div>
-            </div>
-          </div>
+          <Card
+            sx={{ bgcolor: "primary.main", color: "white", borderRadius: 0 }}
+          >
+            <CardContent sx={{ p: { xs: 1.5, sm: 2 } }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "column", sm: "row" },
+                  justifyContent: "space-between",
+                  alignItems: { xs: "flex-start", sm: "center" },
+                  gap: 2,
+                }}
+              >
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Typography variant="h6" fontWeight={600}>
+                    Queries
+                  </Typography>
+                  <Tooltip title="Refresh">
+                    <IconButton
+                      color="inherit"
+                      onClick={handleRefresh}
+                      size="small"
+                      disabled={isRefreshing}
+                    >
+                      <Refresh fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                  {isRefreshing && (
+                    <CircularProgress size={20} color="inherit" />
+                  )}
+                </Box>
+                <FormControl size="small" sx={{ minWidth: 200 }}>
+                  <InputLabel sx={{ color: "white" }}>
+                    Filter by Domain
+                  </InputLabel>
+                  <Select
+                    value={domain}
+                    onChange={handleDomainChange}
+                    label="Filter by Domain"
+                    sx={{
+                      color: "white",
+                      "& .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "rgba(255,255,255,0.3)",
+                      },
+                      "& .MuiSvgIcon-root": {
+                        color: "white",
+                      },
+                    }}
+                    IconComponent={FilterList}
+                  >
+                    <MenuItem value="">All Domains</MenuItem>
+                    <MenuItem value="General">General</MenuItem>
+                    <MenuItem value="Tech Support">Tech Support</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+            </CardContent>
+          </Card>
 
           {/* Tabs */}
-          <div className="bg-white border-b border-gray-200">
-            <nav className="flex">
-              <button
-                onClick={() => handleTabChange(0)}
-                className={`flex-1 sm:flex-none py-4 px-6 text-center border-b-3 font-semibold text-sm transition-all duration-300 ${
-                  tabIndex === 0
-                    ? "border-b-rose-500 text-rose-600 bg-rose-50"
-                    : "border-b-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50"
-                }`}
-              >
-                <span className="flex items-center justify-center gap-2">
-                  <div
-                    className={`w-2 h-2 rounded-full ${
-                      tabIndex === 0 ? "bg-rose-500" : "bg-gray-400"
-                    }`}
-                  ></div>
+          <Tabs
+            value={tabIndex}
+            onChange={handleTabChange}
+            variant="fullWidth"
+            sx={{
+              "& .MuiTab-root": {
+                minHeight: 48,
+                py: 1,
+              },
+            }}
+          >
+            <Tab
+              icon={<ChatBubbleOutline fontSize="small" />}
+              iconPosition="start"
+              label={
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   Pending
-                </span>
-              </button>
-              <button
-                onClick={() => handleTabChange(1)}
-                className={`flex-1 sm:flex-none py-4 px-6 text-center border-b-3 font-semibold text-sm transition-all duration-300 ${
-                  tabIndex === 1
-                    ? "border-b-emerald-500 text-emerald-600 bg-emerald-50"
-                    : "border-b-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50"
-                }`}
-              >
-                <span className="flex items-center justify-center gap-2">
-                  <div
-                    className={`w-2 h-2 rounded-full ${
-                      tabIndex === 1 ? "bg-emerald-500" : "bg-gray-400"
-                    }`}
-                  ></div>
+                  <StatusChip
+                    label={tabIndex === 0 ? totalItems : ""}
+                    size="small"
+                    color="error"
+                  />
+                </Box>
+              }
+              sx={{
+                fontWeight: 600,
+                "&.Mui-selected": {
+                  color: "error.main",
+                  bgcolor: "error.50",
+                },
+              }}
+            />
+            <Tab
+              icon={<DoneAll fontSize="small" />}
+              iconPosition="start"
+              label={
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   Resolved
-                </span>
-              </button>
-            </nav>
-          </div>
-
-          {/* Error Message */}
-          {error && (
-            <div className="bg-red-50 border-l-4 border-red-500 p-4">
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <svg
-                    className="h-5 w-5 text-red-500"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-                <div className="ml-3">
-                  <p className="text-sm text-red-700">{error}</p>
-                </div>
-              </div>
-            </div>
-          )}
+                  <StatusChip
+                    label={tabIndex === 1 ? totalItems : ""}
+                    size="small"
+                    color="success"
+                  />
+                </Box>
+              }
+              sx={{
+                fontWeight: 600,
+                "&.Mui-selected": {
+                  color: "success.main",
+                  bgcolor: "success.50",
+                },
+              }}
+            />
+          </Tabs>
 
           {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="rounded-xl min-w-full divide-y divide-gray-200">
-              <thead className="shadow-lg rounded-xl bg-sky-600">
-                <tr>
-                  <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
-                    #
-                  </th>
-                  <th
-                    className="group px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider cursor-pointer hover:bg-white/10 transition-all duration-200"
-                    onClick={() => handleSort("userName")}
-                  >
-                    <div className="flex items-center">
-                      Name
-                      <SortIcon field="userName" />
-                    </div>
-                  </th>
-                  <th
-                    className="group px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider cursor-pointer hover:bg-white/10 transition-all duration-200"
-                    onClick={() => handleSort("emailId")}
-                  >
-                    <div className="flex items-center">
-                      Email
-                      <SortIcon field="emailId" />
-                    </div>
-                  </th>
-                  <th
-                    className="group px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider cursor-pointer hover:bg-white/10 transition-all duration-200"
-                    onClick={() => handleSort("domain")}
-                  >
-                    <div className="flex items-center">
-                      Domain
-                      <SortIcon field="domain" />
-                    </div>
-                  </th>
-                  <th
-                    className="group px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider cursor-pointer hover:bg-white/10 transition-all duration-200"
-                    onClick={() => handleSort("message")}
-                  >
-                    <div className="flex items-center">
-                      Question
-                      <SortIcon field="message" />
-                    </div>
-                  </th>
+          <TableContainer
+            sx={{ maxHeight: "calc(100vh - 280px)", overflow: "auto" }}
+          >
+            <Table stickyHeader size="small">
+              <StyledTableHead>
+                <TableRow>
+                  <TableCell>#</TableCell>
+                  <TableCell>
+                    <Tooltip title="Sort by name">
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          cursor: "pointer",
+                          "&:hover": { opacity: 0.8 },
+                        }}
+                        onClick={() => handleSort("userName")}
+                      >
+                        Name
+                        <SortIcon field="userName" />
+                      </Box>
+                    </Tooltip>
+                  </TableCell>
+                  <TableCell>
+                    <Tooltip title="Sort by email">
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          cursor: "pointer",
+                          "&:hover": { opacity: 0.8 },
+                        }}
+                        onClick={() => handleSort("emailId")}
+                      >
+                        Email
+                        <SortIcon field="emailId" />
+                      </Box>
+                    </Tooltip>
+                  </TableCell>
+                  <TableCell>
+                    <Tooltip title="Sort by domain">
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          cursor: "pointer",
+                          "&:hover": { opacity: 0.8 },
+                        }}
+                        onClick={() => handleSort("domain")}
+                      >
+                        Domain
+                        <SortIcon field="domain" />
+                      </Box>
+                    </Tooltip>
+                  </TableCell>
+                  <TableCell>Question</TableCell>
                   {tabIndex === 0 ? (
-                    <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
-                      Action
-                    </th>
+                    <TableCell align="center">Actions</TableCell>
                   ) : (
                     <>
-                      <th
-                        className="group px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider cursor-pointer hover:bg-white/10 transition-all duration-200"
-                        onClick={() => handleSort("resolvedBy")}
-                      >
-                        <div className="flex items-center">
-                          Resolved By
-                          <SortIcon field="resolvedBy" />
-                        </div>
-                      </th>
-                      <th
-                        className="group px-4 sm:px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider cursor-pointer hover:bg-white/10 transition-all duration-200"
-                        onClick={() => handleSort("updatedAt")}
-                      >
-                        <div className="flex items-center">
-                          Date
-                          <SortIcon field="updatedAt" />
-                        </div>
-                      </th>
+                      <TableCell>Resolved By</TableCell>
+                      <TableCell>
+                        <Tooltip title="Sort by date">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              cursor: "pointer",
+                              "&:hover": { opacity: 0.8 },
+                            }}
+                            onClick={() => handleSort("updatedAt")}
+                          >
+                            Date
+                            <SortIcon field="updatedAt" />
+                          </Box>
+                        </Tooltip>
+                      </TableCell>
                     </>
                   )}
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-100">
-                {isLoading ? (
-                  <tr>
-                    <td
-                      colSpan={tabIndex === 0 ? 6 : 8}
-                      className="px-6 py-16 text-center"
-                    >
-                      <div className="flex flex-col items-center justify-center">
-                        <div className="animate-spin rounded-full h-12 w-12 border-4 border-slate-200 border-t-slate-600 mb-4"></div>
-                        <p className="text-gray-500 font-medium">
-                          Loading queries...
-                        </p>
-                      </div>
-                    </td>
-                  </tr>
-                ) : error ? (
-                  <tr>
-                    <td
-                      colSpan={tabIndex === 0 ? 6 : 8}
-                      className="px-6 py-8 text-center"
-                    >
-                      <div className="flex flex-col items-center justify-center text-red-500">
-                        <svg
-                          className="w-12 h-12 mb-4"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
+                </TableRow>
+              </StyledTableHead>
+              <TableBody>
+                {isLoading && page === 1 ? (
+                  Array.from({ length: 5 }).map((_, index) => (
+                    <TableRow key={`skeleton-${index}`}>
+                      <TableCell>
+                        <Skeleton variant="text" width={20} />
+                      </TableCell>
+                      <TableCell>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                          />
-                        </svg>
-                        <h3 className="text-lg font-semibold mb-1">
-                          Error loading data
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          Please try again later
-                        </p>
-                      </div>
-                    </td>
-                  </tr>
-                ) : userQuery.length > 0 ? (
-                  userQuery.map((row, idx) => (
-                    <tr
-                      key={row.id}
-                      className="group hover:bg-gradient-to-r hover:from-slate-50 hover:to-blue-50/30 transition-all duration-300 hover:shadow-md border-l-4 border-transparent hover:border-l-slate-400"
-                    >
-                      <td className="px-4 sm:px-6 py-5 whitespace-nowrap text-sm font-bold text-slate-700 group-hover:text-slate-900">
-                        {startItem + idx}
-                      </td>
-                      <td className="px-4 sm:px-6 py-5 whitespace-nowrap text-sm font-medium text-gray-900 group-hover:text-slate-900">
-                        <div className="flex items-center">
-                          <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center text-white font-semibold text-xs mr-3">
-                            {row.userName.charAt(0).toUpperCase()}
-                          </div>
-                          {row.userName}
-                        </div>
-                      </td>
-                      <td className="px-4 sm:px-6 py-5 whitespace-nowrap text-sm text-gray-600 group-hover:text-slate-700">
-                        <a
-                          href={`mailto:${row.emailId}`}
-                          className="text-blue-600 hover:text-blue-800 hover:underline transition-colors duration-200 font-medium"
-                        >
-                          {row.emailId}
-                        </a>
-                      </td>
-                      <td className="px-4 sm:px-6 py-5 whitespace-nowrap">
-                        <span
-                          className={`inline-flex px-3 py-1.5 text-xs font-bold rounded-full shadow-sm ${
-                            row.domain === "Tech Support"
-                              ? "bg-gradient-to-r from-purple-100 to-purple-200 text-purple-800 border border-purple-300"
-                              : "bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 border border-blue-300"
-                          }`}
-                        >
-                          {row.domain || "N/A"}
-                        </span>
-                      </td>
-                      <td className="px-4 sm:px-6 py-5 text-sm text-gray-600 max-w-xs group-hover:text-slate-700">
-                        <div className="line-clamp-2 leading-relaxed">
-                          {row.message}
-                        </div>
-                      </td>
-
+                          <Skeleton variant="circular" width={32} height={32} />
+                          <Skeleton variant="text" width={100} />
+                        </Box>
+                      </TableCell>
+                      <TableCell>
+                        <Skeleton variant="text" width={150} />
+                      </TableCell>
+                      <TableCell>
+                        <Skeleton variant="text" width={80} />
+                      </TableCell>
+                      <TableCell>
+                        <Skeleton variant="text" width={200} />
+                      </TableCell>
                       {tabIndex === 0 ? (
-                        <td className="px-4 sm:px-6 py-5 whitespace-nowrap text-sm">
-                          <div className="flex flex-col sm:flex-row gap-2">
-                            <a
-                              href={`mailto:${
-                                row.emailId
-                              }?subject=Re: ${encodeURIComponent(row.message)}`}
-                              className="inline-flex justify-center items-center px-4 py-2 text-xs font-semibold rounded-lg shadow-lg text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-105"
-                            >
-                              Reply to mail
-                            </a>
-                            <button
-                              onClick={() => getResolvedQuery(row.id)}
-                              className="inline-flex justify-center items-center px-4 py-2 text-xs font-semibold rounded-lg shadow-lg text-white bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all duration-200 transform hover:scale-105"
-                            >
-                              Send Message
-                            </button>
-                          </div>
-                        </td>
+                        <TableCell>
+                          <Skeleton
+                            variant="rectangular"
+                            width={120}
+                            height={32}
+                          />
+                        </TableCell>
                       ) : (
                         <>
-                          <td className="px-4 sm:px-6 py-5 whitespace-nowrap text-sm text-gray-600 group-hover:text-slate-700 font-medium">
-                            {row.resolvedBy || "N/A"}
-                          </td>
-                          <td className="px-4 sm:px-6 py-5 whitespace-nowrap text-sm text-gray-600 group-hover:text-slate-700">
-                            {row.updatedAt
-                              ? new Date(row.updatedAt).toLocaleString()
-                              : "N/A"}
-                          </td>
+                          <TableCell>
+                            <Skeleton variant="text" width={100} />
+                          </TableCell>
+                          <TableCell>
+                            <Skeleton variant="text" width={120} />
+                          </TableCell>
                         </>
                       )}
-                    </tr>
+                    </TableRow>
+                  ))
+                ) : error ? (
+                  <TableRow>
+                    <TableCell
+                      colSpan={tabIndex === 0 ? 6 : 8}
+                      align="center"
+                      sx={{ py: 8 }}
+                    >
+                      <Stack alignItems="center" spacing={2}>
+                        <ErrorIcon color="error" sx={{ fontSize: 48 }} />
+                        <Typography variant="h6" color="error" fontWeight={600}>
+                          Error loading data
+                        </Typography>
+                        <Button
+                          variant="outlined"
+                          color="error"
+                          startIcon={<Refresh />}
+                          onClick={handleRefresh}
+                        >
+                          Retry
+                        </Button>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                ) : userQuery.length > 0 ? (
+                  userQuery.map((row, idx) => (
+                    <StyledTableRow key={row.id}>
+                      <TableCell>
+                        <Typography variant="body2" color="text.secondary">
+                          {startItem + idx}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                        >
+                          <Avatar
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              bgcolor: "primary.main",
+                              fontSize: "0.875rem",
+                              fontWeight: 600,
+                            }}
+                          >
+                            {row.userName?.charAt(0)?.toUpperCase() || "?"}
+                          </Avatar>
+                          <Typography variant="body2" fontWeight={500}>
+                            {row.userName || "N/A"}
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          href={`mailto:${row.emailId}`}
+                          startIcon={<Email fontSize="small" />}
+                          variant="text"
+                          size="small"
+                          sx={{ textTransform: "none" }}
+                        >
+                          {row.emailId}
+                        </Button>
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={row.domain || "N/A"}
+                          color={
+                            row.domain === "Tech Support"
+                              ? "secondary"
+                              : "default"
+                          }
+                          variant="outlined"
+                          size="small"
+                          onClick={() => {}}
+                        />
+                      </TableCell>
+                      <TableCell sx={{ maxWidth: 300 }}>
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{
+                            display: "-webkit-box",
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                            lineHeight: 1.5,
+                          }}
+                        >
+                          {row.message}
+                        </Typography>
+                      </TableCell>
+                      {tabIndex === 0 ? (
+                        <TableCell>
+                          <Stack
+                            direction="row"
+                            spacing={1}
+                            justifyContent="center"
+                          >
+                            <Tooltip title="Reply via email">
+                              <Button
+                                href={`mailto:${
+                                  row.emailId
+                                }?subject=Re: ${encodeURIComponent(
+                                  row.message
+                                )}`}
+                                variant="contained"
+                                size="small"
+                                startIcon={<Email fontSize="small" />}
+                                sx={{ textTransform: "none" }}
+                              >
+                                {isMobile ? "" : "Reply"}
+                              </Button>
+                            </Tooltip>
+                            <Tooltip title="Mark as resolved">
+                              <Button
+                                onClick={() => handleResolveQuery(row.id)}
+                                variant="contained"
+                                color="success"
+                                size="small"
+                                startIcon={<CheckCircle fontSize="small" />}
+                                sx={{ textTransform: "none" }}
+                              >
+                                {isMobile ? "" : "Resolve"}
+                              </Button>
+                            </Tooltip>
+                          </Stack>
+                        </TableCell>
+                      ) : (
+                        <>
+                          <TableCell>
+                            <Typography variant="body2" fontWeight={500}>
+                              {row.resolvedBy || "N/A"}
+                            </Typography>
+                          </TableCell>
+                          <TableCell>
+                            <Typography variant="body2" color="text.secondary">
+                              {row.updatedAt
+                                ? new Date(row.updatedAt).toLocaleString()
+                                : "N/A"}
+                            </Typography>
+                          </TableCell>
+                        </>
+                      )}
+                    </StyledTableRow>
                   ))
                 ) : (
-                  <tr>
-                    <td
+                  <TableRow>
+                    <TableCell
                       colSpan={tabIndex === 0 ? 6 : 8}
-                      className="px-6 py-16 text-center"
+                      align="center"
+                      sx={{ py: 8 }}
                     >
-                      <div className="flex flex-col items-center justify-center text-gray-500">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                          <svg
-                            className="w-8 h-8 text-gray-400"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.5}
-                              d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                            />
-                          </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-gray-700 mb-1">
+                      <Stack alignItems="center" spacing={2}>
+                        <SentimentDissatisfied
+                          sx={{ fontSize: 48, color: "grey.400" }}
+                        />
+                        <Typography
+                          variant="h6"
+                          color="text.secondary"
+                          fontWeight={600}
+                        >
                           No {tabIndex === 0 ? "pending" : "resolved"} queries
                           found
-                        </h3>
-                        <p className="text-sm text-gray-500">
-                          Try adjusting your filters or check back later.
-                        </p>
-                      </div>
-                    </td>
-                  </tr>
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {domain
+                            ? `Try changing your domain filter`
+                            : "Check back later for new queries"}
+                        </Typography>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
                 )}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </TableContainer>
 
-          {/* Pagination - Now shown when there's more than one item */}
+          {/* Pagination */}
           {totalItems > 0 && (
-            <div className="px-6 py-6 bg-gradient-to-r from-gray-50 to-gray-100 border-t border-gray-200">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                {/* Results Info */}
-                <div className="flex items-center text-sm text-gray-600 order-2 sm:order-1">
-                  <div className="flex items-center bg-white px-4 py-2 rounded-full shadow-sm border border-gray-200">
-                    <span className="font-semibold text-slate-700">
-                      {startItem}
-                    </span>
-                    <span className="mx-2 text-gray-400">–</span>
-                    <span className="font-semibold text-slate-700">
-                      {endItem}
-                    </span>
-                    <span className="mx-2 text-gray-400">of</span>
-                    <span className="font-semibold text-slate-700">
-                      {totalItems}
-                    </span>
-                    <span className="ml-1 text-gray-500">items</span>
-                  </div>
-                </div>
-
-                {/* Pagination Controls */}
-                <div className="flex items-center space-x-3 order-1 sm:order-2">
-                  {/* Previous Button */}
-                  <button
-                    onClick={() => setPage(Math.max(0, page - 1))}
-                    disabled={page === 0}
-                    className="group flex items-center px-5 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-50 hover:border-gray-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-300 shadow-sm hover:shadow-md disabled:hover:shadow-sm"
-                  >
-                    <svg
-                      className="w-4 h-4 mr-2 transition-transform duration-200 group-hover:-translate-x-0.5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M15 19l-7-7 7-7"
-                      />
-                    </svg>
-                    Previous
-                  </button>
-
-                  {/* Page Numbers */}
-                  <div className="flex items-center space-x-1.5">
-                    {getVisiblePages().map((pageNum, index) => (
-                      <React.Fragment key={index}>
-                        {pageNum === "..." ? (
-                          <div className="flex items-center justify-center w-10 h-10">
-                            <span className="text-gray-400 font-semibold">
-                              ⋯
-                            </span>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={() => setPage(Number(pageNum) - 1)}
-                            className={`relative w-11 h-11 flex items-center justify-center text-sm font-bold rounded-full transition-all duration-300 ${
-                              page === Number(pageNum) - 1
-                                ? "bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 text-white shadow-lg scale-110 ring-4 ring-slate-200"
-                                : "bg-white text-gray-700 border-2 border-gray-200 hover:bg-slate-50 hover:border-slate-300 hover:scale-105 hover:shadow-md"
-                            }`}
-                          >
-                            {page === Number(pageNum) - 1 && (
-                              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-full"></div>
-                            )}
-                            <span className="relative z-10">{pageNum}</span>
-                          </button>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-
-                  {/* Next Button */}
-                  <button
-                    onClick={() => setPage(Math.min(totalPages - 1, page + 1))}
-                    disabled={page >= totalPages - 1}
-                    className="group flex items-center px-5 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-50 hover:border-gray-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-300 shadow-sm hover:shadow-md disabled:hover:shadow-sm"
-                  >
-                    Next
-                    <svg
-                      className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-0.5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Rows per page info (mobile) */}
-                <div className="sm:hidden order-3 text-xs text-gray-500">
-                  Showing {rowsPerPage} items per page
-                </div>
-              </div>
-            </div>
+            <Box
+              sx={{
+                p: 2,
+                borderTop: 1,
+                borderColor: "divider",
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              <Typography variant="body2" color="text.secondary">
+                Showing {startItem}-{endItem} of {totalItems} items
+              </Typography>
+              <Pagination
+                count={totalPages}
+                page={page}
+                onChange={handlePageChange}
+                color="primary"
+                size={isMobile ? "small" : "medium"}
+                showFirstButton={!isMobile}
+                showLastButton={!isMobile}
+              />
+            </Box>
           )}
-        </div>
-      </div>
-    </div>
+        </Paper>
+      </Box>
+    </Box>
   );
 }
 

@@ -1,10 +1,10 @@
-import UserDashboard from "@/container/Admin/Chatbot/UserDashboard";
+import AdminUserDashboard from "@/container/Admin/Chatbot/AdminUserDashboard";
 
 import Box from "@mui/material/Box";
 import Head from "next/head";
 import React from "react";
 
-export default function userdashboard() {
+export default function adminuserdashboard() {
   return (
     <Box>
       <Head>
@@ -13,7 +13,7 @@ export default function userdashboard() {
         <meta property="og:title" content="Chatbot User Dashboard" />
         <meta property="og:description" content="NAAC Chatbot User Dashboard" />
       </Head>
-      <UserDashboard />
+      <AdminUserDashboard />
     </Box>
   );
 }
