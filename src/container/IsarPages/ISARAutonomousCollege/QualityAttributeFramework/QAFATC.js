@@ -51,7 +51,7 @@ const GovernanceAndAdministrationATC = lazy(() =>
 );
 // Section C Forms
 const StudentOutcomesATC = lazy(() => import("./StudentOutcomesATC"));
-const ResearchInnovationOutcomesATC = lazy(() =>
+const ResearchAndInnovationATC = lazy(() =>
   import("./ResearchAndInnovationATC")
 );
 const SustainabilityOutcomesATC = lazy(() =>
@@ -406,7 +406,6 @@ const stepSchemas = [
           }),
         })
       ),
-
     form5IndustryAcademiaLinkage: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -831,7 +830,6 @@ const stepSchemas = [
     form2External21: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2External3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -1126,7 +1124,7 @@ const QAFATC = () => {
           key: "curriculum",
           title: "1. Curriculum",
           questions: 8,
-          Form: CurriculamATC,
+          form: CurriculamATC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
         },
@@ -1134,23 +1132,23 @@ const QAFATC = () => {
           key: "faculty",
           title: "2. Faculty Resources",
           questions: 3,
-          Form: FacultyResourcesATC,
+          form: FacultyResourcesATC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
         },
         {
           key: "infrastructure",
           title: "3. Infrastructure",
-          questions: 6,
-          Form: InfrastructureATC,
+          questions: 5,
+          form: InfrastructureATC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
         },
         {
           key: "financial",
           title: "4. Financial Resources & Management",
-          questions: 3,
-          Form: FinancialResourcesATC,
+          questions: 1,
+          form: FinancialResourcesATC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
         },
@@ -1163,7 +1161,7 @@ const QAFATC = () => {
           key: "learningTeaching",
           title: "5. Learning & Teaching",
           questions: 7,
-          Form: LearningTeachingATC,
+          form: LearningTeachingATC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
         },
@@ -1171,15 +1169,15 @@ const QAFATC = () => {
           key: "extendedCurricular",
           title: "6. Extended Curricular Engagements",
           questions: 6,
-          Form: ExtendedCurricularATC,
+          form: ExtendedCurricularATC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
         },
         {
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 6,
-          Form: GovernanceAndAdministrationATC,
+          questions: 8,
+          form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
         },
@@ -1191,16 +1189,16 @@ const QAFATC = () => {
         {
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
-          Form: StudentOutcomesATC,
+          questions: 4,
+          form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
         },
         {
           key: "researchInnovationOutcomes",
           title: "9. Research & Innovation Outcomes",
-          questions: 7,
-          Form: ResearchInnovationOutcomesATC,
+          questions: 4,
+          form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
         },
@@ -1208,7 +1206,7 @@ const QAFATC = () => {
           key: "sustainabilityOutcomes",
           title: "10. Sustainability Outcomes",
           questions: 4,
-          Form: SustainabilityOutcomesATC,
+          form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
         },
@@ -1220,8 +1218,8 @@ const QAFATC = () => {
         {
           key: "uniquenessImpact",
           title: "11. Uniqueness & Impact",
-          questions: 4,
-          Form: UniquenessImpactATC,
+          questions: 1,
+          form: UniquenessImpactATC,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
         },
@@ -1306,7 +1304,7 @@ const QAFATC = () => {
     try {
       const res = await submitInfrastructure(payload, InstId);
       if (res) {
-        setInfrastructureFormCount(6);
+        setInfrastructureFormCount(5);
         dispatch(setCollegeATCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1334,7 +1332,7 @@ const QAFATC = () => {
     try {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
-        setFinancialFormCount(3);
+        setFinancialFormCount(1);
         dispatch(setCollegeATCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1418,7 +1416,7 @@ const QAFATC = () => {
     try {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
-        setGovernanceFormCount(6);
+        setGovernanceFormCount(8);
         dispatch(setCollegeATCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1446,7 +1444,7 @@ const QAFATC = () => {
     try {
       const res = await submitStudentOutcomes(payload, InstId);
       if (res) {
-        setStudentOutcomesFormCount(10);
+        setStudentOutcomesFormCount(4);
         dispatch(setCollegeATCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1474,7 +1472,7 @@ const QAFATC = () => {
     try {
       const res = await submitResearchInnovationOutcomes(payload, InstId);
       if (res) {
-        setResearchInnovationFormCount(7);
+        setResearchInnovationFormCount(4);
         dispatch(setCollegeATCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1530,7 +1528,7 @@ const QAFATC = () => {
     try {
       const res = await submitUniquenessImpact(payload, InstId);
       if (res) {
-        setUniquenessFormCount(4);
+        setUniquenessFormCount(1);
         dispatch(setCollegeATCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -2219,7 +2217,7 @@ const QAFATC = () => {
                       .slice(0, gi)
                       .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
                   const answered = getAnsweredCount(item.key);
-                  const FormComponent = item.Form;
+                  const FormComponent = item?.form;
                   return (
                     <Paper
                       key={item.key}
