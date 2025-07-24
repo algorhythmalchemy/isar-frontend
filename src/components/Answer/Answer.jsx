@@ -11,22 +11,12 @@ import {
   List,
   ListItem,
   ListItemText,
-  useTheme,
+  // useTheme,
   Stack,
 } from "@mui/material";
 import { ExpandMore, OpenInNew } from "@mui/icons-material";
 
 export default function Answer({ className, chatMessage }) {
-  const theme = useTheme();
-  const [expandedItems, setExpandedItems] = useState({});
-
-  const toggleItem = (index) => {
-    setExpandedItems((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
-  };
-
   const parseMessages = () => {
     if (typeof chatMessage !== "string") {
       return Array.isArray(chatMessage) ? chatMessage : [chatMessage];

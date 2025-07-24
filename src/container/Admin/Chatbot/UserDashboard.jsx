@@ -466,7 +466,15 @@ const AdminUserDashboard = () => {
                     {chat.question}
                   </Typography>
                 ) : (
-                  <Answer chatMessage={chat.answer} />
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}
+                    >
+                      {chat.question}
+                    </Typography>
+                    <Answer chatMessage={chat.answer} />
+                  </>
                 )}
               </Paper>
               <Box
