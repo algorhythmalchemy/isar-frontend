@@ -2843,13 +2843,23 @@ export default function GeneralInformationCollege({
                   onBlur={handleBlur}
                 >
                   <FormControlLabel
-                    disabled={true}
+                    disabled={
+                      !formik?.values?.classification.natureByManagement
+                        ?.ownership.isClarificationRequired ||
+                      !formik?.values?.classification?.natureByManagement
+                        ?.privateCategory?.isClarificationRequired
+                    }
                     value="Private"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Private"
                   />
                   <FormControlLabel
-                    disabled={true}
+                    disabled={
+                      !formik?.values?.classification.natureByManagement
+                        ?.ownership.isClarificationRequired ||
+                      !formik?.values?.classification?.natureByManagement
+                        ?.privateCategory?.isClarificationRequired
+                    }
                     value="Government"
                     control={<Radio sx={{ color: "grey" }} />}
                     label="Government"

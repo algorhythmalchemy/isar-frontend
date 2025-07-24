@@ -92,6 +92,11 @@ const routesConfig = {
     guestOnly: false,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.ISAR_PAYMENT]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.HEI],
+  },
   // ISAR - University
   [routes?.ISAR_UNIVERSITY_DASHBOARD]: {
     guestOnly: false,

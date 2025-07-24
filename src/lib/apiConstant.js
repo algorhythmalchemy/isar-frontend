@@ -1,6 +1,7 @@
 // --------------------- ALL LOCAL URLS ---------------------
 // export const BASE_URL = "http://10.244.3.37:8000";
 // export const PAYMENT_URL = "http://10.244.3.79:80/payment/api/";
+// export const BASE_URL_PAYMENT_ISAR = "http://10.244.2.154:8069/api/payment";
 
 // --------------------- ALL STAGING URLS ---------------------
 export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in";
@@ -17,6 +18,7 @@ export const BASE_URL_INSTITUTE = BASE_URL + "/public/";
 export const BASE_URL_ISAR = BASE_URL + "/api/auth/isar/";
 export const BASE_URL_MASTER = BASE_URL + "/public/masters/";
 export const BASE_URL_MEDIA = BASE_URL + "/api/";
+export const BASE_URL_PAYMENT_ISAR = BASE_URL + "/api/payment";
 export const BASE_URL_STG = BASE_URL + "/api/";
 export const BASE_URL_UM = BASE_URL + "/api/um/";
 export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";

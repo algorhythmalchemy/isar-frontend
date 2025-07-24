@@ -20,15 +20,20 @@ import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ClearIcon from "@mui/icons-material/Clear";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import DownloadIcon from "@mui/icons-material/Download";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import { useAuth } from "@/context/AuthContext";
 import { FieldArray, FormikProvider, useFormik } from "formik";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
+
+import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
   getStudentDetails,
@@ -37,8 +42,7 @@ import {
   uploadSurveyFile,
 } from "../ISARUniversityAPIServices";
 
-import GlobalSectionHeader from "@/components/GlobalSectionHeader";
-import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useAuth } from "@/context/AuthContext";
 
 import {
   SAMPLE_SURVEY_FILE_ALUMNI_XLS,
@@ -164,7 +168,10 @@ const StudentDetailsU = () => {
           },
         });
         if (res) {
-          router.push(routes?.isarUniversityDashboard);
+          router.push({
+            pathname: routes?.ISAR_PAYMENT,
+            query: { attributeType: "university" },
+          });
         }
       })
       .catch((err) => {
@@ -230,6 +237,22 @@ const StudentDetailsU = () => {
     const file = formik.values.uploads[index].file;
     if (!file) return;
 
+    // Skip upload if this is an existing file (already uploaded)
+    if (file.isExisting) {
+      // File is already uploaded, just update the upload status
+      setUploadStatus((prev) => ({
+        ...prev,
+        [index]: {
+          success: true,
+          mediaId: file.mediaId,
+          previewUrl: prev[index]?.previewUrl || null,
+          errorMessages: [],
+        },
+      }));
+      return;
+    }
+
+    // Proceed with normal upload for new files
     const formData = new FormData();
     formData.append("file", file);
     formData.append("mediaPurpose", formik.values.uploads[index].purpose);
@@ -298,15 +321,16 @@ const StudentDetailsU = () => {
         if (res) {
           const { studentData = [], alumniData = [] } = res;
 
+          // Create uploads array with existing data
           const uploads = [
             {
               label: "Upload for Student",
-              file: null, // no file selected since it's preloaded from server
+              file: null, // Will be set below if data exists
               purpose: "STUDENT_SURVEY",
             },
             {
               label: "Upload for Alumni",
-              file: null,
+              file: null, // Will be set below if data exists
               purpose: "ALUMNI_SURVEY",
             },
           ];
@@ -314,7 +338,9 @@ const StudentDetailsU = () => {
           // Set uploadStatus based on fetched file data
           const newUploadStatus = {};
 
-          studentData.forEach((item) => {
+          // Handle student data
+          if (studentData.length > 0) {
+            const item = studentData[0];
             newUploadStatus[0] = {
               success: true,
               mediaId: item.fileId,
@@ -322,9 +348,23 @@ const StudentDetailsU = () => {
               errorMessages: [],
               errorMessagesRaw: {},
             };
-          });
 
-          alumniData.forEach((item) => {
+            // Create a mock file object to represent the existing file
+            // This allows the form to be re-submitted
+            uploads[0].file = {
+              name: `existing_student_file_${item.fileId}.xlsx`,
+              type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              size: 0, // Unknown size for existing files
+              lastModified: Date.now(),
+              // Mark this as an existing file so we don't try to upload it again
+              isExisting: true,
+              mediaId: item.fileId,
+            };
+          }
+
+          // Handle alumni data
+          if (alumniData.length > 0) {
+            const item = alumniData[0];
             newUploadStatus[1] = {
               success: true,
               mediaId: item.fileId,
@@ -332,18 +372,37 @@ const StudentDetailsU = () => {
               errorMessages: [],
               errorMessagesRaw: {},
             };
-          });
+
+            // Create a mock file object to represent the existing file
+            uploads[1].file = {
+              name: `existing_alumni_file_${item.fileId}.xlsx`,
+              type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              size: 0,
+              lastModified: Date.now(),
+              isExisting: true,
+              mediaId: item.fileId,
+            };
+          }
 
           // Update Formik and upload status
           formik.setValues({ uploads });
           setUploadStatus(newUploadStatus);
         } else {
+          // No existing data, reset to initial values
           formik.setValues(initialValues);
+          setUploadStatus({});
         }
       })
       .catch((err) => {
         console.error(err);
+        // Reset to initial values on error
+        formik.setValues(initialValues);
+        setUploadStatus({});
       });
+  };
+
+  const handleBack = () => {
+    router.push(routes?.ISAR_UNIVERSITY_QAF);
   };
 
   return (
@@ -617,7 +676,8 @@ const StudentDetailsU = () => {
                           <Box display="flex" gap={2}>
                             <Button
                               size="small"
-                              variant="contained"
+                              variant="outlined"
+                              startIcon={<VisibilityIcon />}
                               onClick={() =>
                                 handleViewFile(uploadStatus[index]?.mediaId)
                               }
@@ -627,11 +687,12 @@ const StudentDetailsU = () => {
 
                             <Button
                               size="small"
-                              variant="contained"
+                              variant="text"
+                              startIcon={<ClearIcon />}
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {t("Remove File")}
+                              {t("clear")}
                             </Button>
                           </Box>
                         </Grid>
@@ -640,9 +701,18 @@ const StudentDetailsU = () => {
                   ))
                 }
               </FieldArray>
-              <Box textAlign="right">
-                <Button type="submit" variant="contained" sx={{ mt: 2 }}>
-                  {t("Submit")}
+
+              {/* Navigation Buttons */}
+              <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
+                <Button variant="outlined" onClick={handleBack}>
+                  {t("Back")}
+                </Button>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  endIcon={<ArrowForwardIcon />}
+                >
+                  {t("Save & Next")}
                 </Button>
               </Box>
             </form>

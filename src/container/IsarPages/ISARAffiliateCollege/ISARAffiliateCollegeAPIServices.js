@@ -3,6 +3,7 @@
 import {
   BASE_URL_ISAR,
   BASE_URL_MEDIA,
+  BASE_URL_PAYMENT_ISAR,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
 } from "@/lib/apiConstant";
 
@@ -277,5 +278,12 @@ export const uploadSurveyFile = async (payload) => {
     token,
     CONTENT_TYPE_MULTIPART_FORM_DATA
   ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const submitPaymentForISARAC = async () => {
+  const token = getAuthToken();
+  const path = `/saveNewDetailsISAR`;
+  const res = await axiosInstance(BASE_URL_PAYMENT_ISAR, token).post(path);
   return res && res.data ? res.data : null;
 };

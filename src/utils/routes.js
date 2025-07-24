@@ -60,6 +60,7 @@ const routes = {
   ISAR_AUTO_COLLEGE_EXTENDED_PROFILE: "/isar/autonomouscollege/extendedprofile",
   ISAR_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/qaf",
   ISAR_AUTO_COLLEGE_STUDENT_DETAILS: "/isar/autonomouscollege/studentdetails",
+  ISAR_PAYMENT: "/isar/payment",
 };
 
 export default routes;
