@@ -1,4 +1,4 @@
-import AdminUserDashboard from "@/container/Admin/Chatbot/AdminUserDashboard";
+import AdminUserDashboard from "@/container/Admin/Chatbot/UserDashboard";
 
 import Box from "@mui/material/Box";
 import Head from "next/head";

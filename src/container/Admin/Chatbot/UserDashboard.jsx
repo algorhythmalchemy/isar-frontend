@@ -311,7 +311,7 @@ const AdminUserDashboard = () => {
           >
             <Avatar
               sx={{
-                bgcolor: user.active ? "success.main" : "primary.main",
+                bgcolor: user.active ? "primary.main" : "primary.main",
                 width: 48,
                 height: 48,
                 fontSize: "1.2rem",
@@ -629,7 +629,7 @@ const AdminUserDashboard = () => {
               <AccordionSummary
                 expandIcon={<ExpandMore />}
                 sx={{
-                  bgcolor: "success.main",
+                  bgcolor: "primary.main",
                   color: "success.contrastText",
                   borderRadius: "12px 12px 0 0",
                   "&.Mui-expanded": {
@@ -747,7 +747,7 @@ const AdminUserDashboard = () => {
                   mb: 3,
                 }}
               >
-                <Search sx={{ color: "grey.400", fontSize: 40 }} />
+                <Search sx={{ color: "white", fontSize: 40 }} />
               </Avatar>
               <Typography variant="h6" color="text.secondary" fontWeight={500}>
                 No chat history found
@@ -834,7 +834,7 @@ const AdminUserDashboard = () => {
                       ),
                       sx: {
                         borderRadius: 3,
-                        bgcolor: "grey.50",
+                        bgcolor: "grey.0",
                       },
                     }}
                   />
