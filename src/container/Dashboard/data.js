@@ -149,7 +149,7 @@ export const sidebarItems = [
       {
         text: "Agent",
         path: routes?.CHATBOTAGENT,
-        roles: [ROLES?.COORDINATOR],
+        roles: [ROLES?.ADMIN],
       },
     ],
   },

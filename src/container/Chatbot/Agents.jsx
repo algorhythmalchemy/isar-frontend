@@ -455,9 +455,12 @@ const AgentScreen = () => {
                 backdropFilter: "blur(10px)",
                 borderRadius: 4,
                 border: "1px solid rgba(255, 255, 255, 0.2)",
+                height: "100%", // Make height 100% to match
+                display: "flex",
+                flexDirection: "column",
               }}
             >
-              <CardContent sx={{ p: 3 }}>
+              <CardContent sx={{ p: 3, flexGrow: 1 }}>
                 <Stack
                   direction="row"
                   spacing={2}
@@ -541,19 +544,12 @@ const AgentScreen = () => {
                 backdropFilter: "blur(10px)",
                 borderRadius: 4,
                 border: "1px solid rgba(255, 255, 255, 0.2)",
-                height: "100%",
+                height: "100%", // Make height 100% to match
                 display: "flex",
                 flexDirection: "column",
               }}
             >
-              <CardContent
-                sx={{
-                  p: 3,
-                  flexGrow: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
+              <CardContent sx={{ p: 3, flexGrow: 1 }}>
                 <Stack
                   direction="row"
                   justifyContent="space-between"
@@ -1234,6 +1230,7 @@ const AgentScreen = () => {
                           justifyContent: "center",
                           height: "100%",
                           textAlign: "center",
+                          p: 4,
                         }}
                       >
                         <Box>
@@ -1401,19 +1398,30 @@ const AgentScreen = () => {
                     justifyContent: "center",
                     height: "100%",
                     textAlign: "center",
+                    p: 4, // Add padding here
                   }}
                 >
-                  <Box>
-                    <Chat sx={{ fontSize: 80, color: "grey.300", mb: 2 }} />
+                  <Box sx={{ maxWidth: 500 }}>
+                    {" "}
+                    {/* Add maxWidth for better text flow */}
+                    <Chat
+                      sx={{ fontSize: 80, color: "grey.300", mb: 3 }}
+                    />{" "}
+                    {/* Increase mb */}
                     <Typography
                       variant="h5"
                       fontWeight={500}
                       color="text.secondary"
                       gutterBottom
+                      sx={{ mb: 2 }} // Add margin bottom
                     >
                       Select a conversation
                     </Typography>
-                    <Typography variant="body1" color="text.secondary">
+                    <Typography
+                      variant="body1"
+                      color="text.secondary"
+                      sx={{ px: 2 }} // Add horizontal padding
+                    >
                       Choose from your active chats or chat history to get
                       started
                     </Typography>

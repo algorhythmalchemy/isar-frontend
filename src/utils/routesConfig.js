@@ -251,7 +251,7 @@ const routesConfig = {
   [routes?.CHATBOTAGENT]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.COORDINATOR],
+    allowedRoles: [ROLES?.ADMIN],
   },
 };
 
