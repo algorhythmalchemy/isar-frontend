@@ -438,44 +438,133 @@ const AgentScreen = () => {
   return (
     <Box
       sx={{
+        px: 2,
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)",
-        p: 2,
+        mx: "auto",
       }}
     >
-      <Box sx={{ maxWidth: "1400px", mx: "auto" }}>
-        {/* Top Cards */}
-        <Grid container spacing={3} sx={{ mb: 3 }}>
-          {/* Agent Registration Card */}
-          <Grid item xs={12} lg={6}>
-            <Card
-              elevation={8}
-              sx={{
-                background: "rgba(255, 255, 255, 0.9)",
-                backdropFilter: "blur(10px)",
-                borderRadius: 4,
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                height: "100%", // Make height 100% to match
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <CardContent sx={{ p: 3, flexGrow: 1 }}>
-                <Stack
-                  direction="row"
-                  spacing={2}
-                  alignItems="center"
-                  sx={{ mb: 3 }}
+      {/* Top Cards */}
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        {/* Agent Registration Card */}
+        <Grid item xs={12} lg={6}>
+          <Card
+            elevation={8}
+            sx={{
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(10px)",
+              borderRadius: 4,
+              border: "1px solid rgba(255, 255, 255, 0.2)",
+              height: "100%", // Make height 100% to match
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <CardContent sx={{ p: 3, flexGrow: 1 }}>
+              <Stack
+                direction="row"
+                spacing={2}
+                alignItems="center"
+                sx={{ mb: 3 }}
+              >
+                <Avatar
+                  sx={{
+                    background:
+                      "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    width: 56,
+                    height: 56,
+                  }}
                 >
+                  <PersonOutline />
+                </Avatar>
+                <Box>
+                  <Typography
+                    variant="h6"
+                    fontWeight={600}
+                    color="text.primary"
+                  >
+                    Agent Registration
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Choose your support domain
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Stack direction={isMobile ? "column" : "row"} spacing={2}>
+                <FormControl fullWidth>
+                  <Select
+                    value={domain}
+                    onChange={(e) => setDomain(e.target.value)}
+                    disabled={isAgent}
+                    displayEmpty
+                    sx={{
+                      borderRadius: 3,
+                      bgcolor: "rgba(255, 255, 255, 0.7)",
+                      backdropFilter: "blur(5px)",
+                    }}
+                  >
+                    <MenuItem value="">Select your domain</MenuItem>
+                    <MenuItem value="General">General Support</MenuItem>
+                    <MenuItem value="Tech Support">Tech Support</MenuItem>
+                  </Select>
+                </FormControl>
+                <Button
+                  variant="contained"
+                  onClick={registerAgent}
+                  disabled={!domain || isAgent}
+                  sx={{
+                    borderRadius: 3,
+                    px: 4,
+                    py: 1.5,
+                    background:
+                      !domain || isAgent
+                        ? undefined
+                        : "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    boxShadow: theme.shadows[4],
+                    "&:hover": {
+                      boxShadow: theme.shadows[8],
+                    },
+                    minWidth: isMobile ? "100%" : "140px",
+                  }}
+                >
+                  {isAgent ? "Registered" : "Go Online"}
+                </Button>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Agent Status Card */}
+        <Grid item xs={12} lg={6}>
+          <Card
+            elevation={8}
+            sx={{
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(10px)",
+              borderRadius: 4,
+              border: "1px solid rgba(255, 255, 255, 0.2)",
+              height: "100%", // Make height 100% to match
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <CardContent sx={{ p: 3, flexGrow: 1 }}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                sx={{ mb: 3 }}
+              >
+                <Stack direction="row" spacing={2} alignItems="center">
                   <Avatar
                     sx={{
                       background:
-                        "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                        "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
                       width: 56,
                       height: 56,
                     }}
                   >
-                    <PersonOutline />
+                    <Mic />
                   </Avatar>
                   <Box>
                     <Typography
@@ -483,587 +572,60 @@ const AgentScreen = () => {
                       fontWeight={600}
                       color="text.primary"
                     >
-                      Agent Registration
+                      Agent Status
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      Choose your support domain
+                      {isAgent ? "Ready to assist users" : "Currently offline"}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Stack direction={isMobile ? "column" : "row"} spacing={2}>
-                  <FormControl fullWidth>
-                    <Select
-                      value={domain}
-                      onChange={(e) => setDomain(e.target.value)}
-                      disabled={isAgent}
-                      displayEmpty
-                      sx={{
-                        borderRadius: 3,
-                        bgcolor: "rgba(255, 255, 255, 0.7)",
-                        backdropFilter: "blur(5px)",
-                      }}
-                    >
-                      <MenuItem value="">Select your domain</MenuItem>
-                      <MenuItem value="General">General Support</MenuItem>
-                      <MenuItem value="Tech Support">Tech Support</MenuItem>
-                    </Select>
-                  </FormControl>
-                  <Button
-                    variant="contained"
-                    onClick={registerAgent}
-                    disabled={!domain || isAgent}
-                    sx={{
-                      borderRadius: 3,
-                      px: 4,
-                      py: 1.5,
-                      background:
-                        !domain || isAgent
-                          ? undefined
-                          : "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                      boxShadow: theme.shadows[4],
-                      "&:hover": {
-                        boxShadow: theme.shadows[8],
-                      },
-                      minWidth: isMobile ? "100%" : "140px",
-                    }}
-                  >
-                    {isAgent ? "Registered" : "Go Online"}
-                  </Button>
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          {/* Agent Status Card */}
-          <Grid item xs={12} lg={6}>
-            <Card
-              elevation={8}
-              sx={{
-                background: "rgba(255, 255, 255, 0.9)",
-                backdropFilter: "blur(10px)",
-                borderRadius: 4,
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                height: "100%", // Make height 100% to match
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <CardContent sx={{ p: 3, flexGrow: 1 }}>
-                <Stack
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  sx={{ mb: 3 }}
-                >
-                  <Stack direction="row" spacing={2} alignItems="center">
-                    <Avatar
-                      sx={{
-                        background:
-                          "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
-                        width: 56,
-                        height: 56,
-                      }}
-                    >
-                      <Mic />
-                    </Avatar>
-                    <Box>
+                <Stack direction="row" alignItems="center" spacing={1}>
+                  {connectionStatus === "connecting" ? (
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <CircularProgress size={20} color="warning" />
                       <Typography
-                        variant="h6"
-                        fontWeight={600}
-                        color="text.primary"
+                        variant="body2"
+                        color="warning.main"
+                        fontWeight={500}
                       >
-                        Agent Status
+                        Connecting...
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {isAgent
-                          ? "Ready to assist users"
-                          : "Currently offline"}
-                      </Typography>
-                    </Box>
-                  </Stack>
-
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    {connectionStatus === "connecting" ? (
-                      <Stack direction="row" alignItems="center" spacing={1}>
-                        <CircularProgress size={20} color="warning" />
-                        <Typography
-                          variant="body2"
-                          color="warning.main"
-                          fontWeight={500}
-                        >
-                          Connecting...
-                        </Typography>
-                      </Stack>
-                    ) : isAgent ? (
-                      <Stack direction="row" alignItems="center" spacing={1}>
-                        <Wifi color="success" />
-                        <Typography
-                          variant="body2"
-                          color="success.main"
-                          fontWeight={500}
-                        >
-                          Online
-                        </Typography>
-                      </Stack>
-                    ) : (
-                      <Stack direction="row" alignItems="center" spacing={1}>
-                        <WifiOff color="error" />
-                        <Typography
-                          variant="body2"
-                          color="error.main"
-                          fontWeight={500}
-                        >
-                          Offline
-                        </Typography>
-                      </Stack>
-                    )}
-                  </Stack>
-                </Stack>
-
-                {/* Status Content */}
-                <Box sx={{ mt: "auto" }}>
-                  {isAgent ? (
-                    <Paper
-                      elevation={2}
-                      sx={{
-                        p: 2,
-                        borderRadius: 3,
-                        background:
-                          "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
-                      }}
-                    >
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
+                    </Stack>
+                  ) : isAgent ? (
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <Wifi color="success" />
+                      <Typography
+                        variant="body2"
+                        color="success.main"
+                        fontWeight={500}
                       >
-                        <Stack direction="row" spacing={2} alignItems="center">
-                          <Avatar
-                            sx={{
-                              bgcolor: "white",
-                              color: "primary.main",
-                              width: 40,
-                              height: 40,
-                            }}
-                          >
-                            <Person />
-                          </Avatar>
-                          <Box>
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              fontWeight={500}
-                            >
-                              Specialization
-                            </Typography>
-                            <Typography
-                              variant="body1"
-                              fontWeight={600}
-                              color="text.primary"
-                            >
-                              {domain}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                        <Button
-                          variant="contained"
-                          color="error"
-                          onClick={goOffline}
-                          sx={{
-                            borderRadius: 3,
-                            px: 3,
-                            py: 1,
-                            boxShadow: theme.shadows[4],
-                          }}
-                        >
-                          Go Offline
-                        </Button>
-                      </Stack>
-                    </Paper>
+                        Online
+                      </Typography>
+                    </Stack>
                   ) : (
-                    <Paper
-                      elevation={2}
-                      sx={{
-                        p: 3,
-                        borderRadius: 3,
-                        bgcolor: "grey.50",
-                        textAlign: "center",
-                      }}
-                    >
-                      <Stack alignItems="center" spacing={2}>
-                        <Avatar
-                          sx={{
-                            bgcolor: "white",
-                            color: "error.main",
-                            width: 48,
-                            height: 48,
-                          }}
-                        >
-                          <WifiOff />
-                        </Avatar>
-                        <Typography variant="body2" color="text.secondary">
-                          Select your domain to go online
-                        </Typography>
-                      </Stack>
-                    </Paper>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <WifiOff color="error" />
+                      <Typography
+                        variant="body2"
+                        color="error.main"
+                        fontWeight={500}
+                      >
+                        Offline
+                      </Typography>
+                    </Stack>
                   )}
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
-
-        {/* Main Chat Interface */}
-        <Grid container spacing={3} sx={{ height: "calc(100vh - 320px)" }}>
-          {/* Chat List Sidebar */}
-          <Grid item xs={12} lg={4}>
-            <Card
-              elevation={8}
-              sx={{
-                background: "rgba(255, 255, 255, 0.9)",
-                backdropFilter: "blur(10px)",
-                borderRadius: 4,
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-              }}
-            >
-              {/* Previous Chats Header */}
-              <Box
-                sx={{
-                  p: 2,
-                  background:
-                    "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                  color: "white",
-                }}
-              >
-                <Stack
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                >
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Schedule />
-                    <Typography variant="h6" fontWeight={600}>
-                      Chat History
-                    </Typography>
-                  </Stack>
-                  <Chip
-                    label={`${totalPrev} total`}
-                    size="small"
-                    sx={{
-                      bgcolor: "rgba(255, 255, 255, 0.2)",
-                      color: "white",
-                      fontWeight: 500,
-                    }}
-                  />
                 </Stack>
-              </Box>
+              </Stack>
 
-              {/* Previous Chats List */}
-              <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
-                {isLoading ? (
-                  <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
-                    <CircularProgress />
-                  </Box>
-                ) : Object.keys(previousChats).length === 0 ? (
-                  <Box sx={{ p: 3, textAlign: "center" }}>
-                    <Schedule sx={{ fontSize: 48, color: "grey.300", mb: 1 }} />
-                    <Typography variant="body2" color="text.secondary">
-                      No previous chats
-                    </Typography>
-                  </Box>
-                ) : (
-                  <Box>
-                    {Object.entries(previousChats).map(([chatId, chat]) => (
-                      <Paper
-                        key={chatId}
-                        elevation={0}
-                        sx={{
-                          p: 2,
-                          cursor: "pointer",
-                          borderBottom: "1px solid",
-                          borderColor: "divider",
-                          bgcolor:
-                            selectedChat === chatId
-                              ? "primary.50"
-                              : "transparent",
-                          "&:hover": {
-                            bgcolor: "grey.50",
-                          },
-                          transition: "all 0.2s",
-                        }}
-                        onClick={() => {
-                          setSelectedChat(chatId);
-                          setNotificationCounts((prev) => ({
-                            ...prev,
-                            [chatId]: 0,
-                          }));
-                        }}
-                      >
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="flex-start"
-                        >
-                          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                            <Typography
-                              variant="subtitle2"
-                              fontWeight={600}
-                              noWrap
-                            >
-                              {chat.userName || `User ${chatId}`}
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              noWrap
-                              sx={{ mt: 0.5 }}
-                            >
-                              {chat.messages[chat.messages.length - 1]
-                                ?.message || "No messages"}
-                            </Typography>
-                          </Box>
-                          {notificationCounts[chatId] > 0 && (
-                            <Badge
-                              badgeContent={notificationCounts[chatId]}
-                              color="error"
-                              sx={{ ml: 1, flexShrink: 0 }}
-                            />
-                          )}
-                        </Stack>
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="center"
-                          sx={{ mt: 1 }}
-                        >
-                          <Typography variant="caption" color="text.secondary">
-                            {chat.messages[0]?.timestamp}
-                          </Typography>
-                          <Chip
-                            label={`${chat.messages.length} messages`}
-                            size="small"
-                            variant="outlined"
-                            sx={{ fontSize: "0.7rem", height: 20 }}
-                          />
-                        </Stack>
-                      </Paper>
-                    ))}
-                  </Box>
-                )}
-              </Box>
-
-              {/* Pagination */}
-              <Box
-                sx={{ p: 2, borderTop: "1px solid", borderColor: "divider" }}
-              >
-                <Stack
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                >
-                  <Button
-                    startIcon={<ChevronLeft />}
-                    onClick={() => loadPreviousChats(prevPage - 1)}
-                    disabled={prevPage === 1}
-                    size="small"
-                    variant="outlined"
-                    sx={{ borderRadius: 2 }}
-                  >
-                    Previous
-                  </Button>
-                  <Typography variant="body2" fontWeight={500}>
-                    Page {prevPage}
-                  </Typography>
-                  <Button
-                    endIcon={<ChevronRight />}
-                    onClick={() => loadPreviousChats(prevPage + 1)}
-                    disabled={!hasMorePrev}
-                    size="small"
-                    variant="outlined"
-                    sx={{ borderRadius: 2 }}
-                  >
-                    Next
-                  </Button>
-                </Stack>
-              </Box>
-
-              {/* Live Chats Header */}
-              <Box
-                sx={{
-                  p: 2,
-                  borderTop: "1px solid",
-                  borderColor: "divider",
-                  background:
-                    "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
-                  color: "white",
-                }}
-              >
-                <Stack
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                >
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Box
-                      sx={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: "50%",
-                        bgcolor: "white",
-                        animation: "pulse 2s infinite",
-                      }}
-                    />
-                    <Typography variant="h6" fontWeight={600}>
-                      Live Chats
-                    </Typography>
-                  </Stack>
-                  <Chip
-                    label={`${Object.keys(activeChats).length} active`}
-                    size="small"
-                    sx={{
-                      bgcolor: "rgba(255, 255, 255, 0.2)",
-                      color: "white",
-                      fontWeight: 500,
-                    }}
-                  />
-                </Stack>
-              </Box>
-
-              {/* Live Chats List */}
-              <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
-                {Object.keys(activeChats).length === 0 ? (
-                  <Box sx={{ p: 3, textAlign: "center" }}>
-                    <Chat sx={{ fontSize: 48, color: "grey.300", mb: 1 }} />
-                    <Typography variant="body2" color="text.secondary">
-                      No active chats
-                    </Typography>
-                  </Box>
-                ) : (
-                  <Box>
-                    {Object.entries(activeChats).map(([chatId, chat]) => (
-                      <Paper
-                        key={chatId}
-                        elevation={0}
-                        sx={{
-                          p: 2,
-                          cursor: "pointer",
-                          borderBottom: "1px solid",
-                          borderColor: "divider",
-                          bgcolor:
-                            selectedChat === chatId
-                              ? "success.50"
-                              : "transparent",
-                          "&:hover": {
-                            bgcolor: "grey.50",
-                          },
-                          transition: "all 0.2s",
-                        }}
-                        onClick={() => {
-                          setSelectedChat(chatId);
-                          setNotificationCounts((prev) => ({
-                            ...prev,
-                            [chatId]: 0,
-                          }));
-                        }}
-                      >
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="flex-start"
-                        >
-                          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                            <Stack
-                              direction="row"
-                              spacing={1}
-                              alignItems="center"
-                            >
-                              <Box
-                                sx={{
-                                  width: 8,
-                                  height: 8,
-                                  borderRadius: "50%",
-                                  bgcolor: "success.main",
-                                }}
-                              />
-                              <Typography
-                                variant="subtitle2"
-                                fontWeight={600}
-                                noWrap
-                              >
-                                {chat.userName || `User ${chatId}`}
-                              </Typography>
-                            </Stack>
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              noWrap
-                              sx={{ mt: 0.5 }}
-                            >
-                              {chat.messages[chat.messages.length - 1]
-                                ?.message || "Waiting for response..."}
-                            </Typography>
-                          </Box>
-                          {notificationCounts[chatId] > 0 && (
-                            <Badge
-                              badgeContent={notificationCounts[chatId]}
-                              color="error"
-                              sx={{ ml: 1, flexShrink: 0 }}
-                            />
-                          )}
-                        </Stack>
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="center"
-                          sx={{ mt: 1 }}
-                        >
-                          <Typography variant="caption" color="text.secondary">
-                            {chat.messages[0]?.timestamp}
-                          </Typography>
-                          <Chip
-                            label="Live"
-                            size="small"
-                            color="success"
-                            variant="filled"
-                            sx={{ fontSize: "0.7rem", height: 20 }}
-                          />
-                        </Stack>
-                      </Paper>
-                    ))}
-                  </Box>
-                )}
-              </Box>
-            </Card>
-          </Grid>
-
-          {/* Chat Area */}
-          <Grid item xs={12} lg={8}>
-            <Card
-              elevation={8}
-              sx={{
-                background: "rgba(255, 255, 255, 0.9)",
-                backdropFilter: "blur(10px)",
-                borderRadius: 4,
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-              }}
-            >
-              {selectedChat ? (
-                <>
-                  {/* Chat Header */}
-                  <Box
+              {/* Status Content */}
+              <Box sx={{ mt: "auto" }}>
+                {isAgent ? (
+                  <Paper
+                    elevation={2}
                     sx={{
                       p: 2,
-                      borderBottom: "1px solid",
-                      borderColor: "divider",
+                      borderRadius: 3,
                       background:
                         "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
                     }}
@@ -1076,362 +638,785 @@ const AgentScreen = () => {
                       <Stack direction="row" spacing={2} alignItems="center">
                         <Avatar
                           sx={{
-                            background:
-                              "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                            width: 48,
-                            height: 48,
-                            fontSize: "1.2rem",
-                            fontWeight: 600,
+                            bgcolor: "white",
+                            color: "primary.main",
+                            width: 40,
+                            height: 40,
                           }}
                         >
-                          {(currentConversation?.userName || selectedChat)
-                            .charAt(0)
-                            .toUpperCase()}
+                          <Person />
                         </Avatar>
                         <Box>
                           <Typography
-                            variant="h6"
+                            variant="caption"
+                            color="text.secondary"
+                            fontWeight={500}
+                          >
+                            Specialization
+                          </Typography>
+                          <Typography
+                            variant="body1"
                             fontWeight={600}
                             color="text.primary"
                           >
-                            {currentConversation?.userName || selectedChat}
-                          </Typography>
-                          <Typography variant="body2" color="text.secondary">
-                            {isLiveChat ? (
-                              isTyping ? (
-                                <span
-                                  style={{ color: theme.palette.success.main }}
-                                >
-                                  Typing...
-                                </span>
-                              ) : (
-                                "Online now"
-                              )
-                            ) : (
-                              "Previous conversation"
-                            )}
+                            {domain}
                           </Typography>
                         </Box>
                       </Stack>
-                      {isLiveChat && (
-                        <Button
-                          variant="contained"
-                          color="error"
-                          startIcon={<CallEnd />}
-                          onClick={disconnectChat}
-                          sx={{ borderRadius: 3 }}
-                        >
-                          {isMobile ? "" : "End Chat"}
-                        </Button>
-                      )}
-                    </Stack>
-                    {!isLiveChat && (
-                      <Paper
-                        elevation={2}
+                      <Button
+                        variant="contained"
+                        color="error"
+                        onClick={goOffline}
                         sx={{
-                          mt: 2,
-                          p: 2,
-                          bgcolor: "warning.50",
-                          border: "1px solid",
-                          borderColor: "warning.200",
-                          borderRadius: 2,
+                          borderRadius: 3,
+                          px: 3,
+                          py: 1,
+                          boxShadow: theme.shadows[4],
                         }}
                       >
-                        <Typography variant="body2" color="warning.800">
-                          This is a read-only conversation from your chat
-                          history.
-                        </Typography>
-                      </Paper>
-                    )}
-                  </Box>
-
-                  {/* Messages Area */}
-                  <Box
+                        Go Offline
+                      </Button>
+                    </Stack>
+                  </Paper>
+                ) : (
+                  <Paper
+                    elevation={2}
                     sx={{
-                      flexGrow: 1,
-                      overflowY: "auto",
-                      p: 2,
-                      background:
-                        "linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%)",
+                      p: 3,
+                      borderRadius: 3,
+                      bgcolor: "grey.50",
+                      textAlign: "center",
                     }}
                   >
-                    {currentConversation?.messages.length ? (
-                      currentConversation.messages.map((msg, i) => (
-                        <Fade in timeout={300} key={i}>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              justifyContent:
-                                msg.from === "You" ? "flex-end" : "flex-start",
-                              mb: 2,
-                            }}
-                          >
-                            <Paper
-                              elevation={4}
-                              sx={{
-                                maxWidth: { xs: "85%", md: "70%" },
-                                p: 2,
-                                borderRadius: 3,
-                                background:
-                                  msg.from === "You"
-                                    ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-                                    : "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
-                                color: "white",
-                                borderTopLeftRadius:
-                                  msg.from === "You" ? 3 : 0.5,
-                                borderTopRightRadius:
-                                  msg.from === "You" ? 0.5 : 3,
-                              }}
-                            >
-                              <Typography
-                                variant="caption"
-                                sx={{ opacity: 0.8, fontWeight: 500 }}
-                              >
-                                {msg.from}
-                              </Typography>
-                              {msg.message && (
-                                <Typography
-                                  variant="body2"
-                                  sx={{ mt: 0.5, lineHeight: 1.5 }}
-                                >
-                                  {msg.message}
-                                </Typography>
-                              )}
-                              {msg.image && (
-                                <Box
-                                  component="img"
-                                  src={msg.image}
-                                  alt="Attachment"
-                                  sx={{
-                                    mt: 1,
-                                    borderRadius: 2,
-                                    maxWidth: "100%",
-                                    height: "auto",
-                                    maxHeight: 200,
-                                    objectFit: "cover",
-                                  }}
-                                />
-                              )}
-                              <Typography
-                                variant="caption"
-                                sx={{ opacity: 0.7, mt: 1, display: "block" }}
-                              >
-                                {msg.timestamp}
-                              </Typography>
-                            </Paper>
-                          </Box>
-                        </Fade>
-                      ))
-                    ) : (
-                      <Box
+                    <Stack alignItems="center" spacing={2}>
+                      <Avatar
                         sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          height: "100%",
-                          textAlign: "center",
-                          p: 4,
+                          bgcolor: "white",
+                          color: "error.main",
+                          width: 48,
+                          height: 48,
                         }}
                       >
-                        <Box>
-                          <Chat
-                            sx={{ fontSize: 64, color: "grey.300", mb: 2 }}
-                          />
-                          <Typography variant="h6" color="text.secondary">
-                            No messages yet. Start the conversation!
-                          </Typography>
-                        </Box>
-                      </Box>
-                    )}
-                    <div ref={messagesEndRef} />
-                  </Box>
+                        <WifiOff />
+                      </Avatar>
+                      <Typography variant="body2" color="text.secondary">
+                        Select your domain to go online
+                      </Typography>
+                    </Stack>
+                  </Paper>
+                )}
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-                  {/* Message Input */}
-                  {isLiveChat && (
-                    <Box
+      {/* Main Chat Interface */}
+      <Grid container spacing={3} sx={{ height: "calc(100vh - 320px)" }}>
+        {/* Chat List Sidebar */}
+        <Grid item xs={12} lg={4}>
+          <Card
+            elevation={8}
+            sx={{
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(10px)",
+              borderRadius: 4,
+              border: "1px solid rgba(255, 255, 255, 0.2)",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+            }}
+          >
+            {/* Previous Chats Header */}
+            <Box
+              sx={{
+                p: 2,
+                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                color: "white",
+              }}
+            >
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+              >
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Schedule />
+                  <Typography variant="h6" fontWeight={600}>
+                    Chat History
+                  </Typography>
+                </Stack>
+                <Chip
+                  label={`${totalPrev} total`}
+                  size="small"
+                  sx={{
+                    bgcolor: "rgba(255, 255, 255, 0.2)",
+                    color: "white",
+                    fontWeight: 500,
+                  }}
+                />
+              </Stack>
+            </Box>
+
+            {/* Previous Chats List */}
+            <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
+              {isLoading ? (
+                <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
+                  <CircularProgress />
+                </Box>
+              ) : Object.keys(previousChats).length === 0 ? (
+                <Box sx={{ p: 3, textAlign: "center" }}>
+                  <Schedule sx={{ fontSize: 48, color: "grey.300", mb: 1 }} />
+                  <Typography variant="body2" color="text.secondary">
+                    No previous chats
+                  </Typography>
+                </Box>
+              ) : (
+                <Box>
+                  {Object.entries(previousChats).map(([chatId, chat]) => (
+                    <Paper
+                      key={chatId}
+                      elevation={0}
                       sx={{
                         p: 2,
-                        borderTop: "1px solid",
+                        cursor: "pointer",
+                        borderBottom: "1px solid",
                         borderColor: "divider",
+                        bgcolor:
+                          selectedChat === chatId
+                            ? "primary.50"
+                            : "transparent",
+                        "&:hover": {
+                          bgcolor: "grey.50",
+                        },
+                        transition: "all 0.2s",
+                      }}
+                      onClick={() => {
+                        setSelectedChat(chatId);
+                        setNotificationCounts((prev) => ({
+                          ...prev,
+                          [chatId]: 0,
+                        }));
                       }}
                     >
-                      {image && (
-                        <Box
-                          sx={{
-                            mb: 2,
-                            position: "relative",
-                            display: "inline-block",
-                          }}
-                        >
-                          <Box
-                            component="img"
-                            src={image}
-                            alt="Preview"
-                            sx={{
-                              width: 80,
-                              height: 80,
-                              objectFit: "cover",
-                              borderRadius: 2,
-                              border: "2px solid",
-                              borderColor: "divider",
-                            }}
-                          />
-                          <IconButton
-                            onClick={() => setImage(null)}
-                            sx={{
-                              position: "absolute",
-                              top: -8,
-                              right: -8,
-                              bgcolor: "error.main",
-                              color: "white",
-                              width: 24,
-                              height: 24,
-                              "&:hover": {
-                                bgcolor: "error.dark",
-                              },
-                            }}
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="flex-start"
+                      >
+                        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                          <Typography
+                            variant="subtitle2"
+                            fontWeight={600}
+                            noWrap
                           >
-                            <Close fontSize="small" />
-                          </IconButton>
+                            {chat.userName || `User ${chatId}`}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            noWrap
+                            sx={{ mt: 0.5 }}
+                          >
+                            {chat.messages[chat.messages.length - 1]?.message ||
+                              "No messages"}
+                          </Typography>
                         </Box>
-                      )}
-
-                      <Stack direction="row" spacing={1} alignItems="flex-end">
-                        <TextField
-                          fullWidth
-                          multiline
-                          maxRows={3}
-                          value={message}
-                          onChange={(e) => {
-                            setMessage(e.target.value);
-                            handleTyping(e.target.value.length > 0);
-                          }}
-                          placeholder="Type your message..."
-                          variant="outlined"
-                          sx={{
-                            "& .MuiOutlinedInput-root": {
-                              borderRadius: 3,
-                              bgcolor: "rgba(255, 255, 255, 0.7)",
-                              backdropFilter: "blur(5px)",
-                            },
-                          }}
-                          onKeyPress={(e) => {
-                            if (e.key === "Enter" && !e.shiftKey) {
-                              e.preventDefault();
-                              sendMessage();
-                            }
-                          }}
-                        />
-
-                        {/* Action Buttons */}
-                        <Stack direction="row" spacing={1}>
-                          <input
-                            type="file"
-                            id="file-upload"
-                            accept="image/*"
-                            onChange={handleImageSelect}
-                            style={{ display: "none" }}
+                        {notificationCounts[chatId] > 0 && (
+                          <Badge
+                            badgeContent={notificationCounts[chatId]}
+                            color="error"
+                            sx={{ ml: 1, flexShrink: 0 }}
                           />
-                          <label htmlFor="file-upload">
-                            <IconButton
-                              component="span"
-                              sx={{
-                                bgcolor: "primary.main",
-                                color: "white",
-                                "&:hover": {
-                                  bgcolor: "primary.dark",
-                                },
-                                width: 48,
-                                height: 48,
-                              }}
-                            >
-                              <Upload />
-                            </IconButton>
-                          </label>
-
-                          <IconButton
-                            onClick={sendMessage}
-                            disabled={!message.trim() && !image}
-                            sx={{
-                              background:
-                                "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
-                              color: "white",
-                              "&:hover": {
-                                background:
-                                  "linear-gradient(135deg, #0d7377 0%, #2dd4bf 100%)",
-                              },
-                              "&:disabled": {
-                                bgcolor: "grey.300",
-                                color: "grey.500",
-                              },
-                              width: 48,
-                              height: 48,
-                            }}
-                          >
-                            <Send />
-                          </IconButton>
-
-                          <IconButton
-                            onClick={disconnectChat}
-                            sx={{
-                              bgcolor: "error.main",
-                              color: "white",
-                              "&:hover": {
-                                bgcolor: "error.dark",
-                              },
-                              width: 48,
-                              height: 48,
-                            }}
-                          >
-                            <Delete />
-                          </IconButton>
-                        </Stack>
+                        )}
                       </Stack>
-                    </Box>
-                  )}
-                </>
-              ) : (
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    height: "100%",
-                    textAlign: "center",
-                    p: 4, // Add padding here
-                  }}
-                >
-                  <Box sx={{ maxWidth: 500 }}>
-                    {" "}
-                    {/* Add maxWidth for better text flow */}
-                    <Chat
-                      sx={{ fontSize: 80, color: "grey.300", mb: 3 }}
-                    />{" "}
-                    {/* Increase mb */}
-                    <Typography
-                      variant="h5"
-                      fontWeight={500}
-                      color="text.secondary"
-                      gutterBottom
-                      sx={{ mb: 2 }} // Add margin bottom
-                    >
-                      Select a conversation
-                    </Typography>
-                    <Typography
-                      variant="body1"
-                      color="text.secondary"
-                      sx={{ px: 2 }} // Add horizontal padding
-                    >
-                      Choose from your active chats or chat history to get
-                      started
-                    </Typography>
-                  </Box>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        sx={{ mt: 1 }}
+                      >
+                        <Typography variant="caption" color="text.secondary">
+                          {chat.messages[0]?.timestamp}
+                        </Typography>
+                        <Chip
+                          label={`${chat.messages.length} messages`}
+                          size="small"
+                          variant="outlined"
+                          sx={{ fontSize: "0.7rem", height: 20 }}
+                        />
+                      </Stack>
+                    </Paper>
+                  ))}
                 </Box>
               )}
-            </Card>
-          </Grid>
+            </Box>
+
+            {/* Pagination */}
+            <Box sx={{ p: 2, borderTop: "1px solid", borderColor: "divider" }}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+              >
+                <Button
+                  startIcon={<ChevronLeft />}
+                  onClick={() => loadPreviousChats(prevPage - 1)}
+                  disabled={prevPage === 1}
+                  size="small"
+                  variant="outlined"
+                  sx={{ borderRadius: 2 }}
+                >
+                  Previous
+                </Button>
+                <Typography variant="body2" fontWeight={500}>
+                  Page {prevPage}
+                </Typography>
+                <Button
+                  endIcon={<ChevronRight />}
+                  onClick={() => loadPreviousChats(prevPage + 1)}
+                  disabled={!hasMorePrev}
+                  size="small"
+                  variant="outlined"
+                  sx={{ borderRadius: 2 }}
+                >
+                  Next
+                </Button>
+              </Stack>
+            </Box>
+
+            {/* Live Chats Header */}
+            <Box
+              sx={{
+                p: 2,
+                borderTop: "1px solid",
+                borderColor: "divider",
+                background: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                color: "white",
+              }}
+            >
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+              >
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Box
+                    sx={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: "50%",
+                      bgcolor: "white",
+                      animation: "pulse 2s infinite",
+                    }}
+                  />
+                  <Typography variant="h6" fontWeight={600}>
+                    Live Chats
+                  </Typography>
+                </Stack>
+                <Chip
+                  label={`${Object.keys(activeChats).length} active`}
+                  size="small"
+                  sx={{
+                    bgcolor: "rgba(255, 255, 255, 0.2)",
+                    color: "white",
+                    fontWeight: 500,
+                  }}
+                />
+              </Stack>
+            </Box>
+
+            {/* Live Chats List */}
+            <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
+              {Object.keys(activeChats).length === 0 ? (
+                <Box sx={{ p: 3, textAlign: "center" }}>
+                  <Chat sx={{ fontSize: 48, color: "grey.300", mb: 1 }} />
+                  <Typography variant="body2" color="text.secondary">
+                    No active chats
+                  </Typography>
+                </Box>
+              ) : (
+                <Box>
+                  {Object.entries(activeChats).map(([chatId, chat]) => (
+                    <Paper
+                      key={chatId}
+                      elevation={0}
+                      sx={{
+                        p: 2,
+                        cursor: "pointer",
+                        borderBottom: "1px solid",
+                        borderColor: "divider",
+                        bgcolor:
+                          selectedChat === chatId
+                            ? "success.50"
+                            : "transparent",
+                        "&:hover": {
+                          bgcolor: "grey.50",
+                        },
+                        transition: "all 0.2s",
+                      }}
+                      onClick={() => {
+                        setSelectedChat(chatId);
+                        setNotificationCounts((prev) => ({
+                          ...prev,
+                          [chatId]: 0,
+                        }));
+                      }}
+                    >
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="flex-start"
+                      >
+                        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                          <Stack
+                            direction="row"
+                            spacing={1}
+                            alignItems="center"
+                          >
+                            <Box
+                              sx={{
+                                width: 8,
+                                height: 8,
+                                borderRadius: "50%",
+                                bgcolor: "success.main",
+                              }}
+                            />
+                            <Typography
+                              variant="subtitle2"
+                              fontWeight={600}
+                              noWrap
+                            >
+                              {chat.userName || `User ${chatId}`}
+                            </Typography>
+                          </Stack>
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            noWrap
+                            sx={{ mt: 0.5 }}
+                          >
+                            {chat.messages[chat.messages.length - 1]?.message ||
+                              "Waiting for response..."}
+                          </Typography>
+                        </Box>
+                        {notificationCounts[chatId] > 0 && (
+                          <Badge
+                            badgeContent={notificationCounts[chatId]}
+                            color="error"
+                            sx={{ ml: 1, flexShrink: 0 }}
+                          />
+                        )}
+                      </Stack>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        sx={{ mt: 1 }}
+                      >
+                        <Typography variant="caption" color="text.secondary">
+                          {chat.messages[0]?.timestamp}
+                        </Typography>
+                        <Chip
+                          label="Live"
+                          size="small"
+                          color="success"
+                          variant="filled"
+                          sx={{ fontSize: "0.7rem", height: 20 }}
+                        />
+                      </Stack>
+                    </Paper>
+                  ))}
+                </Box>
+              )}
+            </Box>
+          </Card>
         </Grid>
-      </Box>
+
+        {/* Chat Area */}
+        <Grid item xs={12} lg={8}>
+          <Card
+            elevation={8}
+            sx={{
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(10px)",
+              borderRadius: 4,
+              border: "1px solid rgba(255, 255, 255, 0.2)",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+            }}
+          >
+            {selectedChat ? (
+              <>
+                {/* Chat Header */}
+                <Box
+                  sx={{
+                    p: 2,
+                    borderBottom: "1px solid",
+                    borderColor: "divider",
+                    background:
+                      "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+                  }}
+                >
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                  >
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Avatar
+                        sx={{
+                          background:
+                            "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                          width: 48,
+                          height: 48,
+                          fontSize: "1.2rem",
+                          fontWeight: 600,
+                        }}
+                      >
+                        {(currentConversation?.userName || selectedChat)
+                          .charAt(0)
+                          .toUpperCase()}
+                      </Avatar>
+                      <Box>
+                        <Typography
+                          variant="h6"
+                          fontWeight={600}
+                          color="text.primary"
+                        >
+                          {currentConversation?.userName || selectedChat}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {isLiveChat ? (
+                            isTyping ? (
+                              <span
+                                style={{ color: theme.palette.success.main }}
+                              >
+                                Typing...
+                              </span>
+                            ) : (
+                              "Online now"
+                            )
+                          ) : (
+                            "Previous conversation"
+                          )}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    {isLiveChat && (
+                      <Button
+                        variant="contained"
+                        color="error"
+                        startIcon={<CallEnd />}
+                        onClick={disconnectChat}
+                        sx={{ borderRadius: 3 }}
+                      >
+                        {isMobile ? "" : "End Chat"}
+                      </Button>
+                    )}
+                  </Stack>
+                  {!isLiveChat && (
+                    <Paper
+                      elevation={2}
+                      sx={{
+                        mt: 2,
+                        p: 2,
+                        bgcolor: "warning.50",
+                        border: "1px solid",
+                        borderColor: "warning.200",
+                        borderRadius: 2,
+                      }}
+                    >
+                      <Typography variant="body2" color="warning.800">
+                        This is a read-only conversation from your chat history.
+                      </Typography>
+                    </Paper>
+                  )}
+                </Box>
+
+                {/* Messages Area */}
+                <Box
+                  sx={{
+                    flexGrow: 1,
+                    overflowY: "auto",
+                    p: 2,
+                    background:
+                      "linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%)",
+                  }}
+                >
+                  {currentConversation?.messages.length ? (
+                    currentConversation.messages.map((msg, i) => (
+                      <Fade in timeout={300} key={i}>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent:
+                              msg.from === "You" ? "flex-end" : "flex-start",
+                            mb: 2,
+                          }}
+                        >
+                          <Paper
+                            elevation={4}
+                            sx={{
+                              maxWidth: { xs: "85%", md: "70%" },
+                              p: 2,
+                              borderRadius: 3,
+                              background:
+                                msg.from === "You"
+                                  ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                                  : "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                              color: "white",
+                              borderTopLeftRadius: msg.from === "You" ? 3 : 0.5,
+                              borderTopRightRadius:
+                                msg.from === "You" ? 0.5 : 3,
+                            }}
+                          >
+                            <Typography
+                              variant="caption"
+                              sx={{ opacity: 0.8, fontWeight: 500 }}
+                            >
+                              {msg.from}
+                            </Typography>
+                            {msg.message && (
+                              <Typography
+                                variant="body2"
+                                sx={{ mt: 0.5, lineHeight: 1.5 }}
+                              >
+                                {msg.message}
+                              </Typography>
+                            )}
+                            {msg.image && (
+                              <Box
+                                component="img"
+                                src={msg.image}
+                                alt="Attachment"
+                                sx={{
+                                  mt: 1,
+                                  borderRadius: 2,
+                                  maxWidth: "100%",
+                                  height: "auto",
+                                  maxHeight: 200,
+                                  objectFit: "cover",
+                                }}
+                              />
+                            )}
+                            <Typography
+                              variant="caption"
+                              sx={{ opacity: 0.7, mt: 1, display: "block" }}
+                            >
+                              {msg.timestamp}
+                            </Typography>
+                          </Paper>
+                        </Box>
+                      </Fade>
+                    ))
+                  ) : (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        height: "100%",
+                        textAlign: "center",
+                        p: 4,
+                      }}
+                    >
+                      <Box>
+                        <Chat sx={{ fontSize: 64, color: "grey.300", mb: 2 }} />
+                        <Typography variant="h6" color="text.secondary">
+                          No messages yet. Start the conversation!
+                        </Typography>
+                      </Box>
+                    </Box>
+                  )}
+                  <div ref={messagesEndRef} />
+                </Box>
+
+                {/* Message Input */}
+                {isLiveChat && (
+                  <Box
+                    sx={{
+                      p: 2,
+                      borderTop: "1px solid",
+                      borderColor: "divider",
+                    }}
+                  >
+                    {image && (
+                      <Box
+                        sx={{
+                          mb: 2,
+                          position: "relative",
+                          display: "inline-block",
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={image}
+                          alt="Preview"
+                          sx={{
+                            width: 80,
+                            height: 80,
+                            objectFit: "cover",
+                            borderRadius: 2,
+                            border: "2px solid",
+                            borderColor: "divider",
+                          }}
+                        />
+                        <IconButton
+                          onClick={() => setImage(null)}
+                          sx={{
+                            position: "absolute",
+                            top: -8,
+                            right: -8,
+                            bgcolor: "error.main",
+                            color: "white",
+                            width: 24,
+                            height: 24,
+                            "&:hover": {
+                              bgcolor: "error.dark",
+                            },
+                          }}
+                        >
+                          <Close fontSize="small" />
+                        </IconButton>
+                      </Box>
+                    )}
+
+                    <Stack direction="row" spacing={1} alignItems="flex-end">
+                      <TextField
+                        fullWidth
+                        multiline
+                        maxRows={3}
+                        value={message}
+                        onChange={(e) => {
+                          setMessage(e.target.value);
+                          handleTyping(e.target.value.length > 0);
+                        }}
+                        placeholder="Type your message..."
+                        variant="outlined"
+                        sx={{
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: 3,
+                            bgcolor: "rgba(255, 255, 255, 0.7)",
+                            backdropFilter: "blur(5px)",
+                          },
+                        }}
+                        onKeyPress={(e) => {
+                          if (e.key === "Enter" && !e.shiftKey) {
+                            e.preventDefault();
+                            sendMessage();
+                          }
+                        }}
+                      />
+
+                      {/* Action Buttons */}
+                      <Stack direction="row" spacing={1}>
+                        <input
+                          type="file"
+                          id="file-upload"
+                          accept="image/*"
+                          onChange={handleImageSelect}
+                          style={{ display: "none" }}
+                        />
+                        <label htmlFor="file-upload">
+                          <IconButton
+                            component="span"
+                            sx={{
+                              bgcolor: "primary.main",
+                              color: "white",
+                              "&:hover": {
+                                bgcolor: "primary.dark",
+                              },
+                              width: 48,
+                              height: 48,
+                            }}
+                          >
+                            <Upload />
+                          </IconButton>
+                        </label>
+
+                        <IconButton
+                          onClick={sendMessage}
+                          disabled={!message.trim() && !image}
+                          sx={{
+                            background:
+                              "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+                            color: "white",
+                            "&:hover": {
+                              background:
+                                "linear-gradient(135deg, #0d7377 0%, #2dd4bf 100%)",
+                            },
+                            "&:disabled": {
+                              bgcolor: "grey.300",
+                              color: "grey.500",
+                            },
+                            width: 48,
+                            height: 48,
+                          }}
+                        >
+                          <Send />
+                        </IconButton>
+
+                        <IconButton
+                          onClick={disconnectChat}
+                          sx={{
+                            bgcolor: "error.main",
+                            color: "white",
+                            "&:hover": {
+                              bgcolor: "error.dark",
+                            },
+                            width: 48,
+                            height: 48,
+                          }}
+                        >
+                          <Delete />
+                        </IconButton>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                )}
+              </>
+            ) : (
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "100%",
+                  textAlign: "center",
+                  p: 4, // Add padding here
+                }}
+              >
+                <Box sx={{ maxWidth: 500 }}>
+                  {" "}
+                  {/* Add maxWidth for better text flow */}
+                  <Chat sx={{ fontSize: 80, color: "grey.300", mb: 3 }} />{" "}
+                  {/* Increase mb */}
+                  <Typography
+                    variant="h5"
+                    fontWeight={500}
+                    color="text.secondary"
+                    gutterBottom
+                    sx={{ mb: 2 }} // Add margin bottom
+                  >
+                    Select a conversation
+                  </Typography>
+                  <Typography
+                    variant="body1"
+                    color="text.secondary"
+                    sx={{ px: 2 }} // Add horizontal padding
+                  >
+                    Choose from your active chats or chat history to get started
+                  </Typography>
+                </Box>
+              </Box>
+            )}
+          </Card>
+        </Grid>
+      </Grid>
     </Box>
   );
 };
