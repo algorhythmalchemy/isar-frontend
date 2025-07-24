@@ -324,6 +324,7 @@ const ClarificationTable = ({
                     <Grid size="auto">
                       {" "}
                       {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
+                        row?.status === STATUS_CLARIFICATIONS?.REQUIRED ||
                         row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
                         row?.status === STATUS_CLARIFICATIONS?.CLOSED) &&
                         index === data.length - 1 && (

@@ -11,6 +11,8 @@ import {
 import dayjs from "dayjs";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import NaaCLoader from "@/components/NaaCLoader";
+import { PreviewFile } from "@/lib/axiosApiServices";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -36,55 +38,6 @@ const DataRow = ({ label, value }) => (
   </Grid>
 );
 
-// Helper to format values for display
-const formatDisplayValue = (value, fieldType) => {
-  if (value === null || value === undefined || value === "") return "N/A";
-  if (fieldType === "file") {
-    const handlePreview = async (e) => {
-      e.preventDefault();
-      try {
-        const mediaId = String(value);
-        console.log("mediaId", mediaId);
-
-        if (!mediaId) {
-          alert("Invalid file reference.");
-          return;
-        }
-        const result = await PreviewFile(mediaId);
-        if (result instanceof Blob) {
-          const blobUrl = URL.createObjectURL(result);
-          window.open(blobUrl, "_blank", "noopener,noreferrer");
-        } else {
-          alert("File not available for preview.");
-        }
-      } catch (err) {
-        alert("Failed to preview file.");
-      }
-    };
-
-    return (
-      <Button
-        variant="outlined"
-        size="small"
-        endIcon={<OpenInNewIcon />}
-        onClick={handlePreview}
-      >
-        View File
-      </Button>
-    );
-  }
-  if (fieldType === "date") {
-    if (!value) return "N/A";
-    if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true)?.isValid()) {
-      return value;
-    }
-    if (dayjs(value)?.isValid()) return dayjs(value).format("DD-MM-YYYY");
-    return String(value);
-  }
-  if (fieldType === "boolean") return value ? "Yes" : "No";
-  return String(value);
-};
-
 const steps = [
   "Basic Eligibility",
   "General Details",
@@ -94,6 +47,64 @@ const steps = [
 
 const DynamicStepsUI = ({ previewData, type }) => {
   const [expandedIndex, setExpandedIndex] = useState(0);
+  const [isPreviewing, setIsPreviewing] = useState(false);
+
+  // Helper to format values for display
+  const formatDisplayValue = (value, fieldType) => {
+    if (value === null || value === undefined || value === "") return "N/A";
+    if (fieldType === "file") {
+      const handlePreview = async (e) => {
+        e.preventDefault();
+        setIsPreviewing(true);
+
+        try {
+          const mediaId = String(value);
+          console.log("mediaId", mediaId);
+
+          if (!mediaId) {
+            alert("Invalid file reference.");
+            return;
+          }
+          const result = await PreviewFile(mediaId);
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            alert("File not available for preview.");
+          }
+        } catch (err) {
+          alert("Failed to preview file.");
+        } finally {
+          setIsPreviewing(false);
+        }
+      };
+
+      return (
+        <Box>
+          {isPreviewing && <NaaCLoader />}
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<OpenInNewIcon />}
+            onClick={handlePreview}
+            loading={isPreviewing}
+          >
+            View File
+          </Button>
+        </Box>
+      );
+    }
+    if (fieldType === "date") {
+      if (!value) return "N/A";
+      if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true)?.isValid()) {
+        return value;
+      }
+      if (dayjs(value)?.isValid()) return dayjs(value).format("DD-MM-YYYY");
+      return String(value);
+    }
+    if (fieldType === "boolean") return value ? "Yes" : "No";
+    return String(value);
+  };
 
   // Common Details
   const renderBasicEligibility = () => (

@@ -6,21 +6,29 @@ import {
   Divider,
   CircularProgress,
   Button,
+  Grid,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import ClearIcon from "@mui/icons-material/Clear";
 import { useTheme } from "@mui/material/styles";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { deleteUploadeFile, PreviewFile } from "@/lib/axiosApiServices";
-
+import SnackBarMessage from "../Snackbar/SnackBarMessage";
+import { useSnackbarContext } from "@/context/SnackBarContext";
 import useNotifier from "../NotifierProvider/useNotifier";
+import { useSelector } from "react-redux";
+import axios from "axios";
+import HelpTooltip from "@/container/IrbaRegistrationModel/HelpToolTip";
+import NaaCLoader from "../NaaCLoader";
 
 const MuiFileUploadComponent = ({
   id = "mui-file-upload",
-  placeholder = "Choose a file",
+  placeholder = "Choose file for upload",
   name,
   acceptedFileTypes = ".pdf",
-  maxFileSizeMB = 5,
+  maxFileSizeMB = 2,
   onFileSelect,
   onUpload,
   initialFileName = "",
@@ -32,9 +40,11 @@ const MuiFileUploadComponent = ({
   onClear,
   mediaId,
   formik,
+  scrollRef,
 }) => {
   const theme = useTheme();
   const fileInputRef = useRef(null);
+  const containerRef = useRef(null);
   const { notify } = useNotifier();
   const [fileNameDisplay, setFileNameDisplay] = useState(placeholder);
   const [error, setError] = useState("");
@@ -43,6 +53,9 @@ const MuiFileUploadComponent = ({
     success: false,
     message: "",
   });
+  const { showSnackbar } = useSnackbarContext();
+  const isAishe = useSelector((state) => state.unibasic.isAishe);
+  const [isPreviewing, setIsPreviewing] = useState(false);
   useEffect(() => {
     if (fError) setError(fError);
   }, [fError]);
@@ -61,7 +74,7 @@ const MuiFileUploadComponent = ({
     if (!file) return "No file selected.";
     const maxSizeBytes = maxFileSizeMB * 1024 * 1024;
     if (file.size > maxSizeBytes) {
-      return `File is too large. Max size: ${maxFileSizeMB}MB.`;
+      return `File is too large. Max size:2MB.`;
     }
 
     const allowedTypes = acceptedFileTypes
@@ -108,7 +121,17 @@ const MuiFileUploadComponent = ({
   const handleUploadClick = async (e) => {
     e.stopPropagation();
     if (!value || !onUpload || disabled || uploading) return;
-
+    if (value.size === 0) {
+      showSnackbar(
+        "Cannot upload an empty file. Please select a valid PDF.",
+        "error"
+      );
+      setError(
+        "Cannot upload an empty file. Please select a valid PDF.",
+        "error"
+      );
+      return;
+    }
     setUploading(true);
     setError("");
     setUploadStatus({ success: false, message: "" });
@@ -128,6 +151,24 @@ const MuiFileUploadComponent = ({
         success: false,
         message: err.message || "Upload failed.",
       });
+      if (axios.isAxiosError(err)) {
+        if (!err.response) {
+          showSnackbar(
+            "Network Error: Please check your internet connection.",
+            "error"
+          );
+        } else {
+          console.error("Server Error:", err.response.data);
+          showSnackbar(
+            err.response.data?.message ||
+              "An unexpected server error occurred.",
+            "error"
+          );
+        }
+      } else {
+        console.error("Unknown Error:", err);
+        showSnackbar("An unexpected error occurred.", "error");
+      }
     } finally {
       setUploading(false);
     }
@@ -153,6 +194,7 @@ const MuiFileUploadComponent = ({
     fileNameDisplay === placeholder && !value && !initialFileName;
   const handlePreview = async (e) => {
     e.preventDefault();
+    setIsPreviewing(true);
     try {
       const mediaIdStr = String(mediaId);
       if (!mediaIdStr) {
@@ -169,12 +211,12 @@ const MuiFileUploadComponent = ({
     } catch (err) {
       console.error("Error previewing file:", err);
       alert("Failed to preview file.");
+    } finally {
+      setIsPreviewing(false); // Re-enable button
     }
   };
 
   const handleDeleteFile = async (e) => {
-    console.log("media Id", mediaId, "name", name);
-
     try {
       const res = await deleteUploadeFile(mediaId); // Assuming deleteUploadeFile is defined
       notify({
@@ -216,27 +258,34 @@ const MuiFileUploadComponent = ({
   };
 
   return (
-    <Box sx={{ width: fullWidth ? "100%" : "auto", maxWidth: 600, mb: 2 }}>
+    <Box
+      ref={scrollRef || containerRef}
+      sx={{ width: fullWidth ? "100%" : "auto", maxWidth: 600, mb: 2 }}
+      data-name={`${name}FileId`}
+    >
       <Box
         display={"flex"}
         justifyContent={"space-between"}
         alignItems="center"
         gap={1}
+        mt={1}
       >
+        {isPreviewing && <NaaCLoader />}
         {mediaId ? (
-          <Box display={"flex"} justifyContent={"center"} alignItems={"center"}>
+          <Grid container spacing={1} alignItems="center">
             {mediaId && (
               <Button
-                sx={{ width: "200px" }}
+                sx={{ width: "250px", padding: "6px 12px" }}
                 variant="outlined"
                 endIcon={<OpenInNewIcon />}
                 onClick={handlePreview}
-                // size="small"
+                disabled={isPreviewing}
+                size="medium"
               >
-                View File
+                {isPreviewing ? "Loading..." : "View File"}
               </Button>
             )}
-            {mediaId && disabled === false && (
+            {mediaId && (
               <IconButton
                 size="small"
                 title="Delete Uploaded File"
@@ -245,7 +294,7 @@ const MuiFileUploadComponent = ({
                 <DeleteOutlinedIcon color="error" />
               </IconButton>
             )}
-          </Box>
+          </Grid>
         ) : (
           <Box
             onClick={() =>
@@ -330,25 +379,25 @@ const MuiFileUploadComponent = ({
                   display: { xs: "none", sm: "block" },
                 }}
               />
-              {disabled === false && (
-                <IconButton
-                  onClick={handleUploadClick}
-                  disabled={uploading || !value}
-                  aria-label="Upload file"
-                  color="primary"
-                  sx={{ p: "8px" }}
-                  title="Upload File "
-                >
-                  {uploading ? (
-                    <CircularProgress size={24} color="inherit" />
-                  ) : (
-                    <CloudUploadIcon />
-                  )}
-                </IconButton>
-              )}
+
+              <IconButton
+                onClick={handleUploadClick}
+                disabled={uploading || !value}
+                aria-label="Upload file"
+                color="primary"
+                sx={{ p: "8px" }}
+                title="Upload File "
+              >
+                {uploading ? (
+                  <CircularProgress size={24} color="inherit" />
+                ) : (
+                  <CloudUploadIcon />
+                )}
+              </IconButton>
             </Box>
           </Box>
         )}
+        {/* <HelpTooltip title="Files more than 1 MB can not be uploaded " /> */}
       </Box>
       {error && (
         <Typography color="error" variant="caption" sx={{ mt: 0.5, pl: 1 }}>
