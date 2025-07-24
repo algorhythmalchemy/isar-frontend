@@ -56,9 +56,9 @@ export default function MainLayout({ children }) {
               minHeight: "85vh",
             }}
           >
-            <Grid container spacing={2}>
+            <Grid container spacing={1}>
               {!isMobile && (
-                <Grid size={{ xs: 2, md: 2 }}>
+                <Grid>
                   <Sidebar
                     items={sidebarItems}
                     activeView={activeView}
@@ -75,7 +75,6 @@ export default function MainLayout({ children }) {
                     {login()}
                   </>
                 )}
-                {/* {children} */}
               </Grid>
             </Grid>
 
