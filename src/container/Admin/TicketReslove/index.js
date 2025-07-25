@@ -339,7 +339,7 @@ export default function TicketPage() {
         onClose={() => handleOpenView(false)}
         maxWidth="md"
       >
-        <DialogTitle>Ticket Resolved</DialogTitle>
+        <DialogTitle>Issue Resolved</DialogTitle>
         <DialogContent>
           <TableContainer
             component={Paper}
@@ -348,20 +348,18 @@ export default function TicketPage() {
             <Table>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "primary.main" }}>
-                  {["S.No", "Ticket Id", "User Id", "Message", "Image"].map(
-                    (h) => (
-                      <TableCell
-                        key={h}
-                        sx={{
-                          color: "white",
-                          borderRight: 1,
-                          borderColor: "divider",
-                        }}
-                      >
-                        {h}
-                      </TableCell>
-                    )
-                  )}
+                  {["S.No", "Message", "Image"].map((h) => (
+                    <TableCell
+                      key={h}
+                      sx={{
+                        color: "white",
+                        borderRight: 1,
+                        borderColor: "divider",
+                      }}
+                    >
+                      {h}
+                    </TableCell>
+                  ))}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -370,12 +368,12 @@ export default function TicketPage() {
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {i + 1}
                     </TableCell>
-                    <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                    {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {row.ticketId}
                     </TableCell>
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {row.userId}
-                    </TableCell>
+                    </TableCell> */}
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {row.message}
                     </TableCell>
