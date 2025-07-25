@@ -49,7 +49,15 @@ function StudentOutcomesForm({ setCountValue }) {
   // Final database section
   const [form2Student4Doc, metaDocs4] = useField("form2Student4Doc");
 
-  const getDetailsgetStudentOutcomes = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchStudentOutcomes();
+    }
+  }, [InstId]);
+
+  const fetchStudentOutcomes = async () => {
     try {
       const res = await getStudentOutcomes(InstId);
 
@@ -162,12 +170,6 @@ function StudentOutcomesForm({ setCountValue }) {
       console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      getDetailsgetStudentOutcomes();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

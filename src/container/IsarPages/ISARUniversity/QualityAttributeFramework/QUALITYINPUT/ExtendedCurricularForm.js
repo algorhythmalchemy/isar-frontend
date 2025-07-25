@@ -36,7 +36,55 @@ function ExtendedCurricularForm({ setCountValue }) {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const fetchData = async () => {
+  const [form6Field1, errorform6Field1] = useField("form6Field1");
+  const [form6Field2, errorform6Field2] = useField("form6Field2");
+  const [form6Field3, errorform6Field3] = useField("form6Field3");
+  const [form6Field4, errorform6Field4] = useField("form6Field4");
+  const [form6Field5, errorform6Field5] = useField("form6Field5");
+
+  // Document arrays
+  const [form6Field6Doc, errorform6Field6Doc] = useField("form6Field6Doc");
+
+  // Nested object arrays
+  const [form6Field7, errorform6Field7] = useField("form6Field7");
+  const [form6Field8, errorform6Field8] = useField("form6Field8");
+
+  // Another document array
+  const [form6Field9Doc, errorform6Field9Doc] = useField("form6Field9Doc");
+
+  // More arrays
+  const [form6Field10, errorform6Field10] = useField("form6Field10");
+  const [form6Field11, errorform6Field11] = useField("form6Field11");
+  const [form6Field12, errorform6Field12] = useField("form6Field12");
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedCurricular();
+    }
+  }, [InstId]);
+
+  const fetchExtendedCurricular = async () => {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
 
@@ -141,54 +189,8 @@ function ExtendedCurricularForm({ setCountValue }) {
             )
       );
       setCountValue(7);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    if (InstId !== undefined) {
-      fetchData();
-    }
-  }, [InstId]);
-
-  const [form6Field1, errorform6Field1] = useField("form6Field1");
-  const [form6Field2, errorform6Field2] = useField("form6Field2");
-  const [form6Field3, errorform6Field3] = useField("form6Field3");
-  const [form6Field4, errorform6Field4] = useField("form6Field4");
-  const [form6Field5, errorform6Field5] = useField("form6Field5");
-
-  // Document arrays
-  const [form6Field6Doc, errorform6Field6Doc] = useField("form6Field6Doc");
-
-  // Nested object arrays
-  const [form6Field7, errorform6Field7] = useField("form6Field7");
-  const [form6Field8, errorform6Field8] = useField("form6Field8");
-
-  // Another document array
-  const [form6Field9Doc, errorform6Field9Doc] = useField("form6Field9Doc");
-
-  // More arrays
-  const [form6Field10, errorform6Field10] = useField("form6Field10");
-  const [form6Field11, errorform6Field11] = useField("form6Field11");
-  const [form6Field12, errorform6Field12] = useField("form6Field12");
-
-  const handleAdd = (fieldName, Id) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: Id },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
+    } catch (err) {
+      console.error(err);
     }
   };
 

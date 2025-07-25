@@ -31,7 +31,7 @@ export default function FacultyForm({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const { setFieldValue, values } = useFormikContext();
+  const { values, setFieldValue } = useFormikContext();
 
   const [form2faculty1, errorForm2faculty1] = useField("form2faculty1");
   const [form2faculty2, errorForm2faculty2] = useField("form2faculty2");
@@ -50,6 +50,33 @@ export default function FacultyForm({ setCountValue }) {
   const [form2faculty12, errorForm2faculty12] = useField("form2faculty12");
   const [form2faculty13Doc, errorForm2faculty13Doc] =
     useField("form2faculty13Doc");
+
+  const handleAdd = (fieldName, questionId) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: questionId },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchFacultyResources();
+    }
+  }, [InstId]);
 
   const fetchFacultyResources = async () => {
     try {
@@ -129,35 +156,10 @@ export default function FacultyForm({ setCountValue }) {
           ]
         );
       } else {
-        console.error("No data received from the API");
+        console.error("No data found");
       }
     } catch (err) {
-      console.error("Failed to fetch faculty data");
-    }
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchFacultyResources();
-    }
-  }, [InstId]);
-
-  const handleAdd = (fieldName, questionId) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: questionId },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
+      console.error(err);
     }
   };
 

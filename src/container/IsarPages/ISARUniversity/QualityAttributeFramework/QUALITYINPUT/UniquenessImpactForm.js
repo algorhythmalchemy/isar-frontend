@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import FormControl from "@mui/material/FormControl";
@@ -6,22 +7,24 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+
 import { useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { getUniquenessImpact } from "../../ISARUniversityAPIServices";
 
 const UniquenessImpactForm = ({ setCountValue }) => {
+  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const [currentPageInstitutional, setCurrentPageInstitutional] = useState(1); // 1 = A, 2 = B, 3 = C
-  const [currentPageSituatedness, setCurrentPageSituatedness] = useState(1); // 1 = A, 2 = B, 3 = C
-
   const { values, setFieldValue } = useFormikContext();
 
-  // Slice Values
   const [form11AttributeType, errorform11AttributeType] = useField(
     "form11AttributeType"
   );
@@ -73,6 +76,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
   const [form11SPartC5, errorform11SPartC5] = useField("form11SPartC5");
   const [form11SPartCSD, errorform11SPartCSD] = useField("form11SPartCSD");
 
+  const [currentPageInstitutional, setCurrentPageInstitutional] = useState(1); // 1 = A, 2 = B, 3 = C
+  const [currentPageSituatedness, setCurrentPageSituatedness] = useState(1); // 1 = A, 2 = B, 3 = C
+
   const handleNextInstitutional = () => {
     if (currentPageInstitutional < 3)
       setCurrentPageInstitutional(currentPageInstitutional + 1);
@@ -94,6 +100,14 @@ const UniquenessImpactForm = ({ setCountValue }) => {
   const handleTextFieldChange = (e, formName) => {
     setFieldValue(formName?.name, e.target.value);
   };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchUniquenessImpact();
+    }
+  }, [InstId]);
 
   const fetchUniquenessImpact = () => {
     getUniquenessImpact(InstId)
@@ -183,12 +197,6 @@ const UniquenessImpactForm = ({ setCountValue }) => {
         console.error(err);
       });
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchUniquenessImpact();
-    }
-  }, [InstId]);
 
   // ----------------- INSTITUTIONAL -----------------
   const renderInstitutionalPartA = () => (

@@ -1,18 +1,23 @@
-import { useSelector, useDispatch } from "react-redux";
-import { Formik, Form } from "formik";
-import * as Yup from "yup";
-import {
-  Paper,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Button,
-  Typography,
-  Box,
-} from "@mui/material";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 
-import { saveStep, setStep } from "@/store/isrQualitySlice";
-import { lazy, Suspense, useState, useRef, useEffect } from "react";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
+
+import CheckIcon from "@mui/icons-material/Check";
+
+import { Form, Formik } from "formik";
+import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/router";
+import { useTranslation } from "react-i18next";
+import * as Yup from "yup";
+
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -26,17 +31,25 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "../../ISARUniversityAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
-import useNotifier from "@/components/NotifierProvider/useNotifier";
+
+import { saveStep, setStep } from "@/store/isrQualitySlice";
+
+import routes from "@/utils/routes";
+
+// Section A Forms
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
 const FacultyForm = lazy(() => import("./FacultyForm"));
 const InfrastructureForm = lazy(() => import("./InfrastructureForm"));
 const FinancialResourcesForm = lazy(() => import("./FinancialResourcesForm"));
+// Section B Forms
 const LearningTeachingForm = lazy(() => import("./LearningTeachingForm"));
 const ExtendedCurricularForm = lazy(() => import("./ExtendedCurricularForm"));
 const GovernanceAdministrationForm = lazy(() =>
   import("./GovernanceAdministrationForm")
 );
+// Section C Forms
 const StudentOutcomesForm = lazy(() => import("./StudentOutcomesForm"));
 const ResearchInnovationOutcomesForm = lazy(() =>
   import("./ResearchInnovationOutcomesForm")
@@ -44,13 +57,12 @@ const ResearchInnovationOutcomesForm = lazy(() =>
 const SustainabilityOutcomesForm = lazy(() =>
   import("./SustainabilityOutcomesForm")
 );
+// Section D Form
 const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
-import CheckIcon from "@mui/icons-material/Check";
-import { useRouter } from "next/router";
-import routes from "@/utils/routes";
 
 // Define per-step validation schemas
 const stepSchemas = [
+  // Form 1 Validations
   Yup.object().shape({
     form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
     form1Curriculum1Doc: Yup.object().shape({
@@ -77,15 +89,12 @@ const stepSchemas = [
     form1Curriculum45: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form1Curriculum71: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form1Curriculum81: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form1Curriculum4Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -94,7 +103,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form1Curriculum7Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -111,7 +119,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -120,11 +127,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form1Curriculum3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -133,11 +138,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form1Curriculum5: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -146,11 +149,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -159,11 +160,11 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
   }),
+  // Form 2 Validations
   Yup.object().shape({
     form2faculty3: Yup.string()
       .required("This field is required")
@@ -177,7 +178,6 @@ const stepSchemas = [
     form2faculty6: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2faculty4Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -186,7 +186,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2faculty7Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -195,7 +194,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2faculty10Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -204,7 +202,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2faculty13Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -214,7 +211,7 @@ const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
   }),
-
+  // Form 3 Validations
   Yup.object().shape({
     form1Infrastructure1: Yup.array()
       .length(10, "You must add exactly 11 items Essential form.")
@@ -225,7 +222,6 @@ const stepSchemas = [
           details: Yup.string().required("Required"),
         })
       ),
-
     form1InfrastructureAuxilliary: Yup.array()
       .length(10, "You must add exactly 11 items in Auxilliary form.")
       .of(
@@ -235,7 +231,6 @@ const stepSchemas = [
           details: Yup.string().required("Required"),
         })
       ),
-
     form1Infrastructure3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -244,7 +239,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -256,7 +250,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -268,11 +261,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form1Infrastructure2Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -281,7 +272,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form1Infrastructure4Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -290,7 +280,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form1Infrastructure21: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
@@ -304,7 +293,6 @@ const stepSchemas = [
           .required("Year‑3 is required"),
       })
     ),
-
     form1Infrastructure2Year1: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -314,16 +302,14 @@ const stepSchemas = [
     form1Infrastructure2Year3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form1Infrastructure4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form1Infrastructure42: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
   }),
-
+  // Form 4 Validations
   Yup.object().shape({
     form1Financial12: Yup.array()
       .of(
@@ -340,7 +326,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form1Financial14: Yup.array()
       .of(
         Yup.object().shape({
@@ -356,7 +341,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form1Financial22: Yup.array()
       .of(
         Yup.object().shape({
@@ -372,7 +356,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form1Financial24: Yup.array()
       .of(
         Yup.object().shape({
@@ -388,7 +371,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form1Financial3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -397,11 +379,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().required(),
-            // …other document props
           }),
         })
       ),
-
     form1Financial12Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -418,7 +398,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form1Financial21Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -427,7 +406,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form1Financial22Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -437,7 +415,7 @@ const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
   }),
-
+  // Form 5 Validations
   Yup.object().shape({
     form5Strategy: Yup.array()
       .min(1, "Please select at least one option.")
@@ -447,11 +425,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form5effectiveUses: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -460,7 +436,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -472,7 +447,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -484,11 +458,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form5AcademicGrievanceRedressal: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -497,11 +469,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form5IndustryAcademiaLinkage: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -510,11 +480,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form5AcademicGrievanceRedressal: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -523,7 +491,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -542,7 +509,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form5ExamToResultDays: Yup.array()
       .of(
         Yup.object().shape({
@@ -558,7 +524,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form5ResultToDegreeDays: Yup.array()
       .of(
         Yup.object().shape({
@@ -574,7 +539,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form5Learning7Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -584,7 +548,7 @@ const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
   }),
-
+  // Form 6 Validations
   Yup.object().shape({
     form6Field1: Yup.array()
       .min(1, "Please select at least one option.")
@@ -594,7 +558,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -606,7 +569,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -618,7 +580,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -630,7 +591,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -642,7 +602,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -654,7 +613,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -664,7 +622,6 @@ const stepSchemas = [
     form6Field5: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form6Field8: Yup.array()
       .of(
         Yup.object().shape({
@@ -684,7 +641,6 @@ const stepSchemas = [
       )
       .min(1, "At least one row is required")
       .required("Table data is required"),
-
     form6Field6Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -701,10 +657,8 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
-    // … other fields
   }),
-
+  // Form 7 Validations
   Yup.object().shape({
     form7Field12: Yup.string()
       .required("This field is required")
@@ -717,7 +671,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -729,7 +682,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -741,7 +693,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -753,7 +704,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -765,7 +715,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -777,7 +726,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -789,7 +737,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -801,11 +748,9 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
-
     form7Field11: Yup.array()
       .length(6, "You must provide exactly 6 collaboration entries")
       .of(
@@ -814,13 +759,10 @@ const stepSchemas = [
             collaborationId: Yup.string().required(
               "Collaboration ID is required"
             ),
-
             national: Yup.boolean().required("Please specify if national"),
-
             international: Yup.boolean().required(
               "Please specify if international"
             ),
-
             supportingDocuments: Yup.array()
               // conditionally require whenever a checkbox is true
               .when(["national", "international"], {
@@ -831,7 +773,6 @@ const stepSchemas = [
                     .of(
                       Yup.object().shape({
                         fileId: Yup.string().required("File ID is required"),
-                        // …other document fields…
                       })
                     ),
                 otherwise: (schema) =>
@@ -853,7 +794,7 @@ const stepSchemas = [
           )
       ),
   }),
-
+  // Form 8 Validations
   Yup.object().shape({
     form2Student12: Yup.array()
       .of(
@@ -870,7 +811,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2Student13: Yup.array()
       .of(
         Yup.object().shape({
@@ -886,7 +826,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2Student21: Yup.array()
       .of(
         Yup.object().shape({
@@ -902,7 +841,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2Student23: Yup.array()
       .of(
         Yup.object().shape({
@@ -918,14 +856,12 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2Student3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form2Student31: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2Student1Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -934,7 +870,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2Student2Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -943,7 +878,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2Student3Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -952,7 +886,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2Student4Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -962,7 +895,7 @@ const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
   }),
-
+  // Form 9 Validations
   Yup.object().shape({
     form2External12: Yup.array()
       .of(
@@ -979,7 +912,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External14: Yup.array()
       .of(
         Yup.object().shape({
@@ -1001,29 +933,24 @@ const stepSchemas = [
     form2External21: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2External3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form2External41: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2External5: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form2External51: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-
     form2External61: Yup.array()
       .of(
         Yup.object().shape({
@@ -1039,7 +966,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External64: Yup.array()
       .of(
         Yup.object().shape({
@@ -1055,7 +981,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External71: Yup.array()
       .of(
         Yup.object().shape({
@@ -1071,7 +996,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External73: Yup.array()
       .of(
         Yup.object().shape({
@@ -1087,7 +1011,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External75: Yup.array()
       .of(
         Yup.object().shape({
@@ -1103,7 +1026,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External77: Yup.array()
       .of(
         Yup.object().shape({
@@ -1119,7 +1041,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form2External1Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1128,7 +1049,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2External2Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1137,7 +1057,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2External4Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1146,7 +1065,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2External2Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1155,7 +1073,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2External5Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1164,7 +1081,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2External6Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1173,7 +1089,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-
     form2External7Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1183,7 +1098,7 @@ const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
   }),
-
+  // Form 10 Validations
   Yup.object().shape({
     form10Field3: Yup.array()
       .of(
@@ -1200,7 +1115,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form10Field5: Yup.array()
       .of(
         Yup.object().shape({
@@ -1216,7 +1130,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form10Field7: Yup.array()
       .of(
         Yup.object().shape({
@@ -1232,7 +1145,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form10Field9: Yup.array()
       .of(
         Yup.object().shape({
@@ -1248,7 +1160,6 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-
     form10Field11: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -1257,7 +1168,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -1269,7 +1179,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -1281,7 +1190,6 @@ const stepSchemas = [
           documents: Yup.object().shape({
             fileId: Yup.string().nullable().required("please Upload Document"),
             previewUrl: Yup.string().nullable(),
-            // …other document props
           }),
         })
       ),
@@ -1294,7 +1202,6 @@ const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
   }),
-
   // Form 11 Validations
   Yup.lazy((values) => {
     const institutionalSchema = Yup.object().shape({
@@ -1361,10 +1268,13 @@ const stepSchemas = [
 ];
 
 export default function QualityFormContainer() {
-  const router = useRouter();
-  const { notify } = useNotifier();
-
+  const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
+  const router = useRouter();
+
   const { currentStep, valuesA, valuesB } = useSelector(
     (s) => s.isarqualityform
   );
@@ -1384,9 +1294,6 @@ export default function QualityFormContainer() {
 
   const sectionRefs = useRef({});
 
-  const { userInfo } = useAuth();
-  const InstId = userInfo?.instituteId;
-
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1397,7 +1304,7 @@ export default function QualityFormContainer() {
           title: "1. Curriculum",
           questions: 8,
           total: curriculumFormCount,
-          Form: CurriculumForm,
+          form: CurriculumForm,
           setCount: setCurriculumFormCount,
         },
         {
@@ -1405,7 +1312,7 @@ export default function QualityFormContainer() {
           title: "2. Faculty Resources",
           questions: 3,
           total: facultyFormCount,
-          Form: FacultyForm,
+          form: FacultyForm,
           setCount: setFacultyFormCount,
         },
         {
@@ -1413,7 +1320,7 @@ export default function QualityFormContainer() {
           title: "3. Infrastructure",
           questions: 6,
           total: infrastructureFormCount,
-          Form: InfrastructureForm,
+          form: InfrastructureForm,
           setCount: setInfrastructureFormCount,
         },
         {
@@ -1421,7 +1328,7 @@ export default function QualityFormContainer() {
           title: "4. Financial Resources & Management",
           questions: 3,
           total: financialFormCount,
-          Form: FinancialResourcesForm,
+          form: FinancialResourcesForm,
           setCount: setFinancialFormCount,
         },
       ],
@@ -1434,7 +1341,7 @@ export default function QualityFormContainer() {
           title: "5. Learning & Teaching",
           questions: 7,
           total: learningTeachingFormCount,
-          Form: LearningTeachingForm,
+          form: LearningTeachingForm,
           setCount: setLearningTeachingFormCount,
         },
         {
@@ -1442,7 +1349,7 @@ export default function QualityFormContainer() {
           title: "6. Extended Curricular Engagements",
           questions: 7,
           total: extendedFormCount,
-          Form: ExtendedCurricularForm,
+          form: ExtendedCurricularForm,
           setCount: setExtendedFormCount,
         },
         {
@@ -1450,7 +1357,7 @@ export default function QualityFormContainer() {
           title: "7. Governance & Administration",
           questions: 7,
           total: governanceFormCount,
-          Form: GovernanceAdministrationForm,
+          form: GovernanceAdministrationForm,
           setCount: setGovernanceFormCount,
         },
       ],
@@ -1463,7 +1370,7 @@ export default function QualityFormContainer() {
           title: "8. Student Outcomes",
           questions: 10,
           total: studentOutcomesFormCount,
-          Form: StudentOutcomesForm,
+          form: StudentOutcomesForm,
           setCount: setStudentOutcomesFormCount,
         },
         {
@@ -1471,7 +1378,7 @@ export default function QualityFormContainer() {
           title: "9. Research & Innovation Outcomes",
           questions: 7,
           total: researchInnovationFormCount,
-          Form: ResearchInnovationOutcomesForm,
+          form: ResearchInnovationOutcomesForm,
           setCount: setResearchInnovationFormCount,
         },
         {
@@ -1479,7 +1386,7 @@ export default function QualityFormContainer() {
           title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 7,
           total: sustainabilityFormCount,
-          Form: SustainabilityOutcomesForm,
+          form: SustainabilityOutcomesForm,
           setCount: setSustainabilityFormCount,
         },
       ],
@@ -1492,17 +1399,12 @@ export default function QualityFormContainer() {
           title: "11. Uniqueness‑Impact/Situatedness",
           questions: 4,
           total: uniquenessFormCount,
-          Form: UniquenessImpactForm,
+          form: UniquenessImpactForm,
           setCount: setUniquenessFormCount,
         },
       ],
     },
   ];
-
-  const totalSteps = sectionGroups.reduce(
-    (sum, grp) => sum + grp.sections.length,
-    0
-  );
 
   useEffect(() => {
     // Find which sectionKey corresponds to currentStep
@@ -1523,17 +1425,19 @@ export default function QualityFormContainer() {
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const data = await submitCurriculum(payload, InstId);
-      setCurriculumFormCount(8);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitCurriculum(payload, InstId);
+      if (res) {
+        setCurriculumFormCount(8);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1552,17 +1456,19 @@ export default function QualityFormContainer() {
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const data = await submitFacultyResources(payload, InstId);
-      setFacultyFormCount(3);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitFacultyResources(payload, InstId);
+      if (res) {
+        setFacultyFormCount(3);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1581,17 +1487,19 @@ export default function QualityFormContainer() {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const data = await submitInfrastructure(payload, InstId);
-      setInfrastructureFormCount(6);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitInfrastructure(payload, InstId);
+      if (res) {
+        setInfrastructureFormCount(6);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1610,17 +1518,19 @@ export default function QualityFormContainer() {
 
   const submitFinancialResourcesManagementForm4 = async (payload) => {
     try {
-      const data = await submitFinancialResourcesManagement(payload, InstId);
-      setFinancialFormCount(3);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitFinancialResourcesManagement(payload, InstId);
+      if (res) {
+        setFinancialFormCount(3);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1638,17 +1548,19 @@ export default function QualityFormContainer() {
   };
   const submitSubmitLearningTeachingForm5 = async (payload) => {
     try {
-      const data = await submitLearningTeaching(payload, InstId);
-      setLearningTeachingFormCount(7);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitLearningTeaching(payload, InstId);
+      if (res) {
+        setLearningTeachingFormCount(7);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1667,17 +1579,19 @@ export default function QualityFormContainer() {
 
   const submitExtendedCurricularEngagementsForm6 = async (payload) => {
     try {
-      const data = await submitExtendedCurricularEngagements(payload, InstId);
-      setExtendedFormCount(7);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      if (res) {
+        setExtendedFormCount(7);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1696,17 +1610,19 @@ export default function QualityFormContainer() {
 
   const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
-      const data = await submitGovernanceAdministration(payload, InstId);
-      setGovernanceFormCount(7);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitGovernanceAdministration(payload, InstId);
+      if (res) {
+        setGovernanceFormCount(7);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1725,17 +1641,19 @@ export default function QualityFormContainer() {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const data = await submitStudentOutcomes(payload, InstId);
-      setStudentOutcomesFormCount(10);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitStudentOutcomes(payload, InstId);
+      if (res) {
+        setStudentOutcomesFormCount(10);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1754,17 +1672,19 @@ export default function QualityFormContainer() {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const data = await submitResearchInnovationOutcomes(payload, InstId);
-      setResearchInnovationFormCount(7);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      if (res) {
+        setResearchInnovationFormCount(7);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1783,17 +1703,19 @@ export default function QualityFormContainer() {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const data = await submitSustainabilityOutcomes(payload, InstId);
-      setSustainabilityFormCount(7);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+      const res = await submitSustainabilityOutcomes(payload, InstId);
+      if (res) {
+        setSustainabilityFormCount(7);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
     } catch (error) {
       notify({
         message: `${
@@ -1812,18 +1734,20 @@ export default function QualityFormContainer() {
 
   const submitUniquenessImpactForm11 = async (payload) => {
     try {
-      const data = await submitUniquenessImpact(payload, InstId);
-      setUniquenessFormCount(4);
-      dispatch(setStep(null));
-      notify({
-        message: `Successfully Sumbimtted`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-      router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
+      const res = await submitUniquenessImpact(payload, InstId);
+      if (res) {
+        setUniquenessFormCount(4);
+        dispatch(setStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
+      }
     } catch (error) {
       notify({
         message: `${
@@ -2274,7 +2198,6 @@ export default function QualityFormContainer() {
           },
         },
       };
-      // console.log(form6PayLoad)
       submitExtendedCurricularEngagementsForm6(form6PayLoad);
     } else if (currentStep == 6) {
       // Governance and Administration Form
@@ -2371,7 +2294,6 @@ export default function QualityFormContainer() {
           ),
         },
       };
-
       submitGovernanceAdministrationForm7(form7Payload);
     } else if (currentStep == 7) {
       // Student Outcomes Form
@@ -2541,16 +2463,7 @@ export default function QualityFormContainer() {
       };
       submitUniquenessImpactForm11(form11Payload);
     }
-
     setSubmitting(false);
-
-    // dispatch(saveStep(stepValues));
-    if (false) {
-      // console.log("Final payload:", { ...valuesA, ...stepValues });
-    } else {
-      // console.log("Final payload:", { ...valuesA, ...stepValues });
-      // dispatch(setStep(currentStep + 1));
-    }
   };
 
   // Helper to count answered fields in each section
@@ -2595,8 +2508,7 @@ export default function QualityFormContainer() {
                     .slice(0, gi)
                     .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
                 const answered = getAnsweredCount(item.key);
-                const FormComponent = item.Form;
-
+                const FormComponent = item?.form;
                 return (
                   <Paper
                     key={item.key}
@@ -2657,7 +2569,6 @@ export default function QualityFormContainer() {
                                 />
                               </Box>
                             )}
-
                             <Typography
                               sx={{
                                 ml: 2,
@@ -2666,7 +2577,6 @@ export default function QualityFormContainer() {
                               {item.title}
                             </Typography>
                           </Box>
-
                           {item.questions == item?.total && (
                             <Typography>
                               Answered: {item?.total} / {item.questions}
@@ -2674,14 +2584,12 @@ export default function QualityFormContainer() {
                           )}
                         </Box>
                       </AccordionSummary>
-
                       <AccordionDetails>
                         <Suspense
                           fallback={<Typography>Loading form…</Typography>}
                         >
                           <FormComponent setCountValue={item?.setCount} />
                         </Suspense>
-
                         <Box mt={2} display="flex" justifyContent="flex-end">
                           {globalIndex > 0 && (
                             <Button
@@ -2689,7 +2597,7 @@ export default function QualityFormContainer() {
                               onClick={() => dispatch(setStep(globalIndex - 1))}
                               sx={{ mr: 1 }}
                             >
-                              Back
+                              {t("Back")}
                             </Button>
                           )}
                           <Button
@@ -2697,7 +2605,7 @@ export default function QualityFormContainer() {
                             disabled={isSubmitting}
                             onClick={submitForm}
                           >
-                            Save & Next
+                            {t("Save & Next")}
                           </Button>
                         </Box>
                       </AccordionDetails>

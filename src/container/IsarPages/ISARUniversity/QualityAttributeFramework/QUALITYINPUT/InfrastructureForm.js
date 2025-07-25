@@ -1,31 +1,34 @@
 import React, { useEffect } from "react";
-import { getIn, useField, useFormikContext } from "formik";
-import {
-  Grid,
-  Typography,
-  FormHelperText,
-  Card,
-  CardContent,
-  Paper,
-  Box,
-  IconButton,
-  Button,
-  FormControl,
-} from "@mui/material";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import InputTextField from "@/components/InputFields/InputTextField";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
-import { useDispatch } from "react-redux";
-import YearField from "@/components/InputFields/YearField";
-import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
-import FinancialYearField from "@/components/InputFields/FincialYearField";
-import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useAuth } from "@/context/AuthContext";
+
+import { useDispatch } from "react-redux";
+import { getIn, useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
+import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SuportingDocument from "@/components/InputFields/SuportingDocument";
+import YearField from "@/components/InputFields/YearField";
+
 import { getInfrastructure } from "../../ISARUniversityAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
 
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
@@ -85,12 +88,40 @@ const table2 = [
 ];
 
 export default function InfrastructureForm({ setCountValue }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const dispatch = useDispatch();
-
   const { values, setFieldValue, touched, errors } = useFormikContext();
+
+  const [form1InfrastructureType, errorInfrastructureType] = useField(
+    "form1InfrastructureType"
+  );
+
+  const [infra1, meta1] = useField("form1Infrastructure1");
+  const [form1InfrastructureAuxilliary, errorform1InfrastructureAuxilliary] =
+    useField("form1InfrastructureAuxilliary");
+
+  const [infra2, meta2] = useField("form1Infrastructure2");
+  const [infra2Y1, meta2Y1] = useField("form1Infrastructure2Year1");
+  const [infra2Y2, meta2Y2] = useField("form1Infrastructure2Year2");
+  const [infra2Y3, meta2Y3] = useField("form1Infrastructure2Year3");
+  const [infra21, meta21] = useField("form1Infrastructure21");
+  const [form1Infrastructure2Doc, meta2Doc] = useField(
+    "form1Infrastructure2Doc"
+  );
+  const [form1Infrastructure3, meta3] = useField("form1Infrastructure3");
+  const [infra4, meta4] = useField("form1Infrastructure4");
+  const [infra41, meta41] = useField("form1Infrastructure41");
+  const [infra42, meta42] = useField("form1Infrastructure42");
+  const [form1Infrastructure4Doc, meta4Doc] = useField(
+    "form1Infrastructure4Doc"
+  );
+
+  const [form1Infrastructure5, meta5] = useField("form1Infrastructure5");
+
+  const [form1Infrastructures6, meta6] = useField("form1Infrastructures6");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -111,37 +142,15 @@ export default function InfrastructureForm({ setCountValue }) {
     }
   };
 
-  const [form1InfrastructureType, errorInfrastructureType] = useField(
-    "form1InfrastructureType"
-  );
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchInfrastructure();
+    }
+  }, [InstId]);
 
-  const [infra1, meta1] = useField("form1Infrastructure1");
-  const [form1InfrastructureAuxilliary, errorform1InfrastructureAuxilliary] =
-    useField("form1InfrastructureAuxilliary");
-
-  const [infra2, meta2] = useField("form1Infrastructure2");
-  const [infra2Y1, meta2Y1] = useField("form1Infrastructure2Year1");
-  const [infra2Y2, meta2Y2] = useField("form1Infrastructure2Year2");
-  const [infra2Y3, meta2Y3] = useField("form1Infrastructure2Year3");
-  const [infra21, meta21] = useField("form1Infrastructure21");
-  const [form1Infrastructure2Doc, meta2Doc] = useField(
-    "form1Infrastructure2Doc"
-  );
-
-  const [form1Infrastructure3, meta3] = useField("form1Infrastructure3");
-
-  const [infra4, meta4] = useField("form1Infrastructure4");
-  const [infra41, meta41] = useField("form1Infrastructure41");
-  const [infra42, meta42] = useField("form1Infrastructure42");
-  const [form1Infrastructure4Doc, meta4Doc] = useField(
-    "form1Infrastructure4Doc"
-  );
-
-  const [form1Infrastructure5, meta5] = useField("form1Infrastructure5");
-
-  const [form1Infrastructures6, meta6] = useField("form1Infrastructures6");
-
-  const fethDetailsOfData = async () => {
+  const fetchInfrastructure = async () => {
     try {
       const res = await getInfrastructure(InstId);
 
@@ -263,16 +272,10 @@ export default function InfrastructureForm({ setCountValue }) {
         }))
       );
       setCountValue(6);
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fethDetailsOfData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

@@ -33,7 +33,71 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const fetchData = async () => {
+  const [form2External1, meta2E1] = useField("form2External1");
+  const [form2External12, meta2E12] = useField("form2External12");
+  const [form2External13, meta2E13] = useField("form2External13");
+  const [form2External14, meta2E14] = useField("form2External14");
+  const [form2External1Doc, meta2E1D] = useField("form2External1Doc");
+
+  const [form2External2, meta2E2] = useField("form2External2");
+  const [form2External21, meta2E21] = useField("form2External21");
+  const [form2External2Doc, meta2E2D] = useField("form2External2Doc");
+
+  const [form2External3, meta2E3] = useField("form2External3");
+  const [form2External31, meta2E31] = useField("form2External31");
+
+  const [form2External4, meta2E4] = useField("form2External4");
+  const [form2External41, meta2E41] = useField("form2External41");
+  const [form2External4Doc, meta2E4D] = useField("form2External4Doc");
+
+  const [form2External5, meta2E5] = useField("form2External5");
+  const [form2External51, meta2E51] = useField("form2External51");
+  const [form2External5Doc, meta2E5D] = useField("form2External5Doc");
+
+  const [form2External6, meta2E6] = useField("form2External6");
+  const [form2External61, meta2E61] = useField("form2External61");
+  const [form2External63, meta2E63] = useField("form2External63");
+  const [form2External64, meta2E64] = useField("form2External64");
+  const [form2External6Doc, meta2E6D] = useField("form2External6Doc");
+
+  const [form2External7, meta2E7] = useField("form2External7");
+  const [form2External71, meta2E71] = useField("form2External71");
+  const [form2External72, meta2E72] = useField("form2External72");
+  const [form2External73, meta2E73] = useField("form2External73");
+  const [form2External74, meta2E74] = useField("form2External74");
+  const [form2External75, meta2E75] = useField("form2External75");
+  const [form2External76, meta2E76] = useField("form2External76");
+  const [form2External77, meta2E77] = useField("form2External77");
+  const [form2External7Doc, meta2E7D] = useField("form2External7Doc");
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchResearchAndInnovation();
+    }
+  }, [InstId]);
+
+  const fetchResearchAndInnovation = async () => {
     try {
       const res = await getResearchInnovationOutcomes(InstId);
       setFieldValue("form2External12", [
@@ -141,70 +205,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
         ]
       );
       setCountValue(7);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
-
-  const [form2External1, meta2E1] = useField("form2External1");
-  const [form2External12, meta2E12] = useField("form2External12");
-  const [form2External13, meta2E13] = useField("form2External13");
-  const [form2External14, meta2E14] = useField("form2External14");
-  const [form2External1Doc, meta2E1D] = useField("form2External1Doc");
-
-  const [form2External2, meta2E2] = useField("form2External2");
-  const [form2External21, meta2E21] = useField("form2External21");
-  const [form2External2Doc, meta2E2D] = useField("form2External2Doc");
-
-  const [form2External3, meta2E3] = useField("form2External3");
-  const [form2External31, meta2E31] = useField("form2External31");
-
-  const [form2External4, meta2E4] = useField("form2External4");
-  const [form2External41, meta2E41] = useField("form2External41");
-  const [form2External4Doc, meta2E4D] = useField("form2External4Doc");
-
-  const [form2External5, meta2E5] = useField("form2External5");
-  const [form2External51, meta2E51] = useField("form2External51");
-  const [form2External5Doc, meta2E5D] = useField("form2External5Doc");
-
-  const [form2External6, meta2E6] = useField("form2External6");
-  const [form2External61, meta2E61] = useField("form2External61");
-  const [form2External63, meta2E63] = useField("form2External63");
-  const [form2External64, meta2E64] = useField("form2External64");
-  const [form2External6Doc, meta2E6D] = useField("form2External6Doc");
-
-  const [form2External7, meta2E7] = useField("form2External7");
-  const [form2External71, meta2E71] = useField("form2External71");
-  const [form2External72, meta2E72] = useField("form2External72");
-  const [form2External73, meta2E73] = useField("form2External73");
-  const [form2External74, meta2E74] = useField("form2External74");
-  const [form2External75, meta2E75] = useField("form2External75");
-  const [form2External76, meta2E76] = useField("form2External76");
-  const [form2External77, meta2E77] = useField("form2External77");
-  const [form2External7Doc, meta2E7D] = useField("form2External7Doc");
-
-  const handleAdd = (fieldName, Id) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: Id },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
+    } catch (err) {
+      console.error(err);
     }
   };
 

@@ -64,7 +64,15 @@ function SustainabilityOutcomesForm({ setCountValue }) {
     }
   };
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchSustainabilityOutcomes();
+    }
+  }, [InstId]);
+
+  const fetchSustainabilityOutcomes = async () => {
     try {
       const res = await getSustainabilityOutcomes(InstId);
 
@@ -128,12 +136,6 @@ function SustainabilityOutcomesForm({ setCountValue }) {
       console.error(err);
     }
   };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
 
   return (
     <Grid container direction="column" spacing={3}>

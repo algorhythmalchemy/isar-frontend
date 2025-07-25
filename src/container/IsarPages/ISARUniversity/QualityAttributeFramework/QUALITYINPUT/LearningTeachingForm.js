@@ -31,9 +31,86 @@ export default function LearningSectionForm({ setCountValue }) {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
 
-  const fetchData = async () => {
+  const [form5Strategy, eerorform5Strategy] = useField("form5Strategy");
+  const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
+    "OtherStrategyDetails"
+  );
+  const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
+    "OtherStrategyDetails"
+  );
+
+  const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
+    "OtherStrategyDetails"
+  );
+
+  const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
+    "form5OtherComponentDetails"
+  );
+  const [form5otherComponentFile, errorOtherComponentFile] = useField(
+    "form5otherComponentFile"
+  );
+
+  const [form5otherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
+    useField("form5otherComponentDetailsOptions");
+
+  const [form5effectiveUses, errorform5effectiveUses] =
+    useField("form5effectiveUses");
+  const [form5IndustryAcademiaLinkage, errorform5IndustryAcademiaLinkage] =
+    useField("form5IndustryAcademiaLinkage");
+  const [form5AssessmentComponents, errorform5AssessmentComponents] = useField(
+    "form5AssessmentComponents"
+  );
+  const [form5LearningDiversitySupport, errorform5LearningDiversitySupport] =
+    useField("form5LearningDiversitySupport");
+  const [
+    form5AcademicGrievanceRedressal,
+    errorform5AcademicGrievanceRedressal,
+  ] = useField("form5AcademicGrievanceRedressal");
+  const [form2Learning7, errorForm2Learning7] = useField("form2Learning7");
+  const [form5TeachingDays, errorform5TeachingDays] =
+    useField("form5TeachingDays");
+  const [form2Learning72, errorform2Learning72] = useField("form2Learning72");
+  const [form5ExamToResultDays, errorform5ExamToResultDays] = useField(
+    "form5ExamToResultDays"
+  );
+  const [form2Learning74, errorform2Learning74] = useField("form2Learning74");
+  const [form5ResultToDegreeDays, errorform5ResultToDegreeDays] = useField(
+    "form5ResultToDegreeDays"
+  );
+  const [form5Learning7Doc, errorform5Learning7Doc] =
+    useField("form5Learning7Doc");
+
+  const handleAdd = (fieldName, questionId) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: questionId },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchLearningAndTeaching();
+    }
+  }, [InstId]);
+
+  const fetchLearningAndTeaching = async () => {
     try {
       const res = await getLearningTeaching(InstId);
 
@@ -130,83 +207,8 @@ export default function LearningSectionForm({ setCountValue }) {
         ]
       );
       setCountValue(7);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
-    }
-  }, [InstId]);
-
-  // useField hooks
-  const [form5Strategy, eerorform5Strategy] = useField("form5Strategy");
-  const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
-    "OtherStrategyDetails"
-  );
-  const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
-    "OtherStrategyDetails"
-  );
-
-  const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
-    "OtherStrategyDetails"
-  );
-
-  const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
-    "form5OtherComponentDetails"
-  );
-  const [form5otherComponentFile, errorOtherComponentFile] = useField(
-    "form5otherComponentFile"
-  );
-
-  const [form5otherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
-    useField("form5otherComponentDetailsOptions");
-
-  const [form5effectiveUses, errorform5effectiveUses] =
-    useField("form5effectiveUses");
-  const [form5IndustryAcademiaLinkage, errorform5IndustryAcademiaLinkage] =
-    useField("form5IndustryAcademiaLinkage");
-  const [form5AssessmentComponents, errorform5AssessmentComponents] = useField(
-    "form5AssessmentComponents"
-  );
-  const [form5LearningDiversitySupport, errorform5LearningDiversitySupport] =
-    useField("form5LearningDiversitySupport");
-  const [
-    form5AcademicGrievanceRedressal,
-    errorform5AcademicGrievanceRedressal,
-  ] = useField("form5AcademicGrievanceRedressal");
-  const [form2Learning7, errorForm2Learning7] = useField("form2Learning7");
-  const [form5TeachingDays, errorform5TeachingDays] =
-    useField("form5TeachingDays");
-  const [form2Learning72, errorform2Learning72] = useField("form2Learning72");
-  const [form5ExamToResultDays, errorform5ExamToResultDays] = useField(
-    "form5ExamToResultDays"
-  );
-  const [form2Learning74, errorform2Learning74] = useField("form2Learning74");
-  const [form5ResultToDegreeDays, errorform5ResultToDegreeDays] = useField(
-    "form5ResultToDegreeDays"
-  );
-  const [form5Learning7Doc, errorform5Learning7Doc] =
-    useField("form5Learning7Doc");
-
-  const handleAdd = (fieldName, questionId) => {
-    const currentData = values[fieldName] || [];
-    const updatedData = [
-      ...currentData,
-      { purpose: "", fileId: "", questionId: questionId },
-    ];
-    setFieldValue(fieldName, updatedData);
-  };
-
-  const handleRemove = (fieldName, idx) => {
-    const currentData = values[fieldName] || [];
-
-    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
-      const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
-      setFieldValue(fieldName, updated);
+    } catch (err) {
+      console.error(err);
     }
   };
 

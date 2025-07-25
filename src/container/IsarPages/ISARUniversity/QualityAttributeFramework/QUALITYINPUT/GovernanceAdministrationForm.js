@@ -41,9 +41,32 @@ function GovernanceAdministrationForm({ setCountValue }) {
       label: "Industry / Community collaboration",
     },
   ];
+
   const { values, setFieldValue } = useFormikContext();
 
-  const fetchData = async () => {
+  const [form7Field1, meta1] = useField("form7Field1");
+  const [form7Field2, meta2] = useField("form7Field2");
+  const [form7Field3, meta3] = useField("form7Field3");
+  const [form7Field4, meta4] = useField("form7Field4");
+  const [form7Field5, meta5] = useField("form7Field5");
+  const [form7Field6, meta6] = useField("form7Field6");
+  const [form7Field7, meta7] = useField("form7Field7");
+  const [form7Field8, meta8] = useField("form7Field8");
+  const [form7Field9, meta9] = useField("form7Field9");
+  const [form7Field10, meta10] = useField("form7Field10");
+  const [form7Field11, meta11] = useField("form7Field11");
+  const [form7Field11Doc, meta11Doc] = useField("form7Field11Doc");
+  const [form7Field12, meta12] = useField("form7Field12");
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchGovernanceAndAdministration();
+    }
+  }, [InstId]);
+
+  const fetchGovernanceAndAdministration = async () => {
     try {
       const res = await getGovernanceAdministration(InstId);
 
@@ -149,27 +172,10 @@ function GovernanceAdministrationForm({ setCountValue }) {
 
       setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
       setCountValue(7);
-    } catch (error) {}
-  };
-
-  useEffect(() => {
-    if (InstId != undefined) {
-      fetchData();
+    } catch (err) {
+      console.error(err);
     }
-  }, [InstId]);
-  const [form7Field1, meta1] = useField("form7Field1");
-  const [form7Field2, meta2] = useField("form7Field2");
-  const [form7Field3, meta3] = useField("form7Field3");
-  const [form7Field4, meta4] = useField("form7Field4");
-  const [form7Field5, meta5] = useField("form7Field5");
-  const [form7Field6, meta6] = useField("form7Field6");
-  const [form7Field7, meta7] = useField("form7Field7");
-  const [form7Field8, meta8] = useField("form7Field8");
-  const [form7Field9, meta9] = useField("form7Field9");
-  const [form7Field10, meta10] = useField("form7Field10");
-  const [form7Field11, meta11] = useField("form7Field11");
-  const [form7Field11Doc, meta11Doc] = useField("form7Field11Doc");
-  const [form7Field12, meta12] = useField("form7Field12");
+  };
 
   return (
     <Grid container direction="column" spacing={3}>
