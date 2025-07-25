@@ -16,6 +16,7 @@ import {
   PAYMENT_REPORT_URL,
   CHATBOT_BASE_URL,
   CHATBOT_BASE_URL_LIVECHAT,
+  BASE_URL_STG,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -1106,49 +1107,49 @@ export const getUserInfo = async () => {
 export const getTicketCategory = async (categoryId) => {
   const token = getAuthToken();
   const path = `/ticketing/categories/fetch/${categoryId}`;
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const CreateTicket = async (payload) => {
   const token = getAuthToken();
   const path = `/ticketing/tickets/create`;
-  const res = await axiosInstance(BASE_URL, token).post(path, payload);
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getUserTickets = async (categoryId) => {
   const token = getAuthToken();
   const path = `/ticketing/tickets/fetch/creator/${categoryId}`;
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const getReslovedData = async (ticketId) => {
   const token = getAuthToken();
   const path = `/ticketing/comments/fetch/${ticketId}/user/`;
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const getAdminTicketes = async (userId) => {
   const token = getAuthToken();
   const path = `/ticketing/tickets/fetch/assignee/${userId}`;
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const ReslovedTicket = async (payload) => {
   const token = getAuthToken();
   const path = `/ticketing/comments/create`;
-  const res = await axiosInstance(BASE_URL, token).post(path, payload);
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const ReslovedDataAdmin = async (ticketId) => {
   const token = getAuthToken();
   const path = `/ticketing/comments/fetch/${ticketId}/admin/`;
-  const res = await axiosInstance(BASE_URL, token).get(path);
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
 

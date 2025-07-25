@@ -189,7 +189,7 @@ export default function TicketRaisingPage() {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        Ticket Raising
+        Issue Management System
       </Typography>
 
       {/* Ticket History Table */}
@@ -202,7 +202,7 @@ export default function TicketRaisingPage() {
             <TableRow sx={{ backgroundColor: "primary.main" }}>
               {[
                 "S.No",
-                "Ticket Id",
+                // "Ticket Id",
                 "Category Name",
                 "Title",
                 "Description",
@@ -230,9 +230,9 @@ export default function TicketRaisingPage() {
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {idx + 1}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.ticketId}
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.categoryName}
                   </TableCell>
@@ -278,7 +278,7 @@ export default function TicketRaisingPage() {
                           sx={{ ml: 1 }}
                           onClick={handleOpen}
                         >
-                          Raise Ticket
+                          Issue Ticket
                         </Button>
                       </Box>
                     )}
@@ -299,13 +299,13 @@ export default function TicketRaisingPage() {
       {/* Raise Ticket Button */}
       <Box textAlign="center">
         <Button variant="contained" onClick={handleOpen}>
-          Raise Ticket
+          Issue Ticket
         </Button>
       </Box>
 
       {/* New Ticket Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-        <DialogTitle>Raise New Ticket</DialogTitle>
+        <DialogTitle>Issue New Ticket</DialogTitle>
         <DialogContent>
           <Box mt={2} component="form" onSubmit={formik.handleSubmit}>
             <FormControl fullWidth sx={{ mb: 2 }}>

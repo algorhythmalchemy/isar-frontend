@@ -263,7 +263,7 @@ const routesConfig = {
   [routes?.TICKET_RESLOVED]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.COORDINATOR, ROLES?.ADMIN, ROLES?.IRBAADMIN],
+    allowedRoles: [ROLES?.IRBAADMIN],
   },
 };
 

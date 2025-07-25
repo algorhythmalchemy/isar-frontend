@@ -141,7 +141,7 @@ export default function TicketPage() {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        Ticket Dashboard
+        Issue Management System
       </Typography>
       <TableContainer
         component={Paper}
@@ -152,7 +152,7 @@ export default function TicketPage() {
             <TableRow sx={{ backgroundColor: "primary.main" }}>
               {[
                 "S.No",
-                "Ticket Id",
+                // "Ticket Id",
                 "Category",
                 "Title",
                 "Subject",
@@ -182,9 +182,9 @@ export default function TicketPage() {
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {idx + 1}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.ticketId}
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.categoryName}
                   </TableCell>
