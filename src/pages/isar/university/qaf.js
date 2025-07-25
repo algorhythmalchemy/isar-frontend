@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Head from "next/head";
-import QAFU from "@/container/IsarPages/ISARUniversity/QualityAttributeFramework/QAFATC";
+import QAFU from "@/container/IsarPages/ISARUniversity/QualityAttributeFramework/QAFU";
 
 export default function QAFUniversity() {
   return (

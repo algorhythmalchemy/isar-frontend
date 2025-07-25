@@ -125,8 +125,12 @@ const ExecutiveSummaryU = () => {
   };
 
   useEffect(() => {
-    fetchExecutiveSummary();
-  }, []);
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExecutiveSummary();
+    }
+  }, [InstId]);
 
   const fetchExecutiveSummary = () => {
     getExecutiveSummary(InstId)

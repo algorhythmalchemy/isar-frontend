@@ -146,8 +146,12 @@ const ExtendedProfileU = () => {
   };
 
   useEffect(() => {
-    fetchExtendedProfile();
-  }, []);
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedProfile();
+    }
+  }, [InstId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId)
