@@ -14,7 +14,7 @@ import * as Yup from "yup";
 // icon
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import DownloadIcon from "@mui/icons-material/Download";
-import { fallbackSchema, maxYear, minYear } from "./validationSchemas";
+import { fallbackSchema, maxDate, maxYear, minYear } from "./validationSchemas";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import FormControl from "@mui/material/FormControl";
 import RadioGroup from "@mui/material/RadioGroup";
@@ -524,7 +524,7 @@ export default function BasicEligibilityCollege({
               </Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 4 }}>
-              <TextField
+              {/* <TextField
                 disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
                 autoComplete="off"
                 required
@@ -547,7 +547,7 @@ export default function BasicEligibilityCollege({
                 error={touched.doeotuDate && Boolean(errors.doeotuDate)}
                 sx={textField}
                 fullWidth
-              />
+              /> */}
 
               <DatePicker
                 disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
@@ -777,7 +777,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        Academic Year 1
+                        First latest Batch
                       </InputLabel>
                       <Select
                         disabled={
@@ -786,7 +786,7 @@ export default function BasicEligibilityCollege({
                         labelId="startYear1-label"
                         name="startYear1"
                         value={values.startYear1 || ""}
-                        label="Academic Year 1"
+                        label=" First latest Batch"
                         onChange={handleYear1Change}
                         onBlur={() =>
                           formik.setFieldTouched("startYear1", true)
@@ -864,7 +864,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        Academic Year 1
+                        Second latest Batch
                       </InputLabel>
                       <Select
                         disabled={
@@ -873,7 +873,7 @@ export default function BasicEligibilityCollege({
                         labelId="startYear1-label"
                         name="startYear2"
                         value={values?.startYear2 || ""}
-                        label="Academic Year 2"
+                        label=" Second latest Batch"
                         onChange={handleChange}
                         onBlur={() =>
                           formik.setFieldTouched("startYear2", true)
