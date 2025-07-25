@@ -25,6 +25,7 @@ const ClarificationTableHei = ({
   onClarify = () => {},
   onView = () => {},
   onReopen = () => {},
+  onViewSummary = () => {},
 }) => {
   const dispatch = useDispatch();
   const [clarificationHistData, setClarificationHistData] = useState([]);
@@ -35,6 +36,8 @@ const ClarificationTableHei = ({
   const userRegId = userInfo?.family_name;
 
   const getInitData = () => {
+    if (!userRegId) return;
+    dispatch(setLoader(true));
     getAllClarification(userRegId)
       .then((res) => {
         if (res) {
@@ -71,6 +74,59 @@ const ClarificationTableHei = ({
     }
   }, []);
 
+  const renderActionButtons = (row) => {
+    let primaryButton;
+
+    // Logic for the main action button ("Open", "Submitted", etc.)
+    const isActionable =
+      row?.status === STATUS_CLARIFICATIONS?.CREATE ||
+      row?.status === STATUS_CLARIFICATIONS?.REQUIRED;
+
+    let buttonText = "Closed";
+    if (isActionable) {
+      buttonText = "Open";
+    } else if (row?.status === STATUS_CLARIFICATIONS?.SUBMITTED) {
+      buttonText = "Submitted";
+    }
+
+    primaryButton = (
+      <Button
+        variant="contained"
+        color="primary"
+        size="small"
+        onClick={() =>
+          router.push({
+            pathname: "/maincontent",
+            query: { clarificationId: row?.id },
+          })
+        }
+        disabled={!isActionable}
+      >
+        {buttonText}
+      </Button>
+    );
+
+    return (
+      // Use Box for easy layout and spacing, just like in the first example
+      <Box sx={{ display: "flex", gap: 1, justifyContent: "center" }}>
+        {primaryButton}
+
+        {/* --- THIS IS THE KEY PART --- */}
+        {/* Show "View Summary" button for all statuses except a new one */}
+        {row.status !== STATUS_CLARIFICATIONS?.CREATE && (
+          <Button
+            variant="outlined"
+            color="secondary"
+            size="small"
+            onClick={() => onViewSummary(row)}
+          >
+            View Summary
+          </Button>
+        )}
+      </Box>
+    );
+  };
+
   return (
     <Grid container direction={"column"}>
       <Grid item>
@@ -96,7 +152,8 @@ const ClarificationTableHei = ({
                     <TableCell>{row.createdAt}</TableCell>
                     <TableCell>{row.updatedAt}</TableCell>
                     <TableCell align="center">
-                      <Button
+                      {renderActionButtons(row)}
+                      {/* <Button
                         variant="contained"
                         size="small"
                         onClick={() =>
@@ -118,7 +175,7 @@ const ClarificationTableHei = ({
                           : row?.status == STATUS_CLARIFICATIONS?.SUBMITTED
                           ? "submitted"
                           : "closed"}
-                      </Button>
+                      </Button> */}
                     </TableCell>
                   </TableRow>
                 ))}
