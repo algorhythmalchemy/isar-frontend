@@ -24,6 +24,7 @@ const routesConfig = {
       ROLES?.DIRECTOR,
       ROLES?.COORDINATOR,
       ROLES?.HEI,
+      ROLES?.IRBAADMIN,
     ],
   },
 
@@ -42,6 +43,7 @@ const routesConfig = {
       ROLES?.DIRECTOR,
       ROLES?.COORDINATOR,
       ROLES?.HEI,
+      ROLES?.IRBAADMIN,
     ],
   },
 
@@ -256,12 +258,12 @@ const routesConfig = {
   [routes?.TICKET_RAISING]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.HEI, ROLES?.ADMIN, ROLES?.COORDINATOR],
+    allowedRoles: [ROLES?.HEI],
   },
   [routes?.TICKET_RESLOVED]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.COORDINATOR, ROLES?.ADMIN],
+    allowedRoles: [ROLES?.COORDINATOR, ROLES?.ADMIN, ROLES?.IRBAADMIN],
   },
 };
 
