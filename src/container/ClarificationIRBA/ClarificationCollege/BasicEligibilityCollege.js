@@ -92,33 +92,64 @@ export default function BasicEligibilityCollege({
   const getClarificationPayload = useClarificationMapper(
     clarificationFieldPathMap
   );
-
   const saveClarificationMessage = async () => {
     const field = clarificationDialog.fieldName;
-    const message = clarificationDialog.message;
+    const message = clarificationDialog.message || ""; // Ensure message is a string
 
-    if (!field || !message?.trim()) return;
+    // This is the only guard we need.
+    if (!field) return;
 
-    // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+    // Determine if clarification is truly needed based on the message content.
+    const isClarificationNeeded = message.trim().length > 0;
 
-    // 2. Build payload using combined data (old + new message)
-    const newClarificationData = {
+    // 1. Update Formik state so the UI reflects the change immediately.
+    const newClarificationForField = {
+      isClarificationRequired: isClarificationNeeded,
+      clarificationMessage: message, // Save the raw message (even if empty)
+    };
+    await formik.setFieldValue(
+      `clarificationData.${field}`,
+      newClarificationForField
+    );
+
+    // 2. Build the payload for the main "Save" button using the most recent Formik data.
+    const updatedFullClarificationData = {
       ...formik.values.clarificationData,
-      [field]: {
-        isClarificationRequired: true,
-        clarificationMessage: message,
-      },
+      [field]: newClarificationForField,
     };
 
-    const savedPayload = getClarificationPayload(newClarificationData);
+    const savedPayload = getClarificationPayload(updatedFullClarificationData);
     setPayload(savedPayload);
-    // 3. Close dialog
+
+    // 3. Close the dialog
     closeClarificationDialog();
   };
+  // const saveClarificationMessage = async () => {
+  //   const field = clarificationDialog.fieldName;
+  //   const message = clarificationDialog.message;
+
+  //   if (!field || !message?.trim()) return;
+
+  //   // 1. Update Formik state (optional for UI)
+  //   await formik.setFieldValue(`clarificationData.${field}`, {
+  //     isClarificationRequired: true,
+  //     clarificationMessage: message,
+  //   });
+
+  //   // 2. Build payload using combined data (old + new message)
+  //   const newClarificationData = {
+  //     ...formik.values.clarificationData,
+  //     [field]: {
+  //       isClarificationRequired: true,
+  //       clarificationMessage: message,
+  //     },
+  //   };
+
+  //   const savedPayload = getClarificationPayload(newClarificationData);
+  //   setPayload(savedPayload);
+  //   // 3. Close dialog
+  //   closeClarificationDialog();
+  // };
 
   const formik = useFormik({
     initialValues: {
