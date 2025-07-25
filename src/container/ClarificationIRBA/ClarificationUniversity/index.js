@@ -185,12 +185,29 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         });
     }
   };
-  const handleUnsavedChanges = (stepName, hasChanges) => {
+  const handleUnsavedChanges = useCallback((stepName, hasChanges) => {
     setUnsavedChanges((prev) => ({
       ...prev,
       [stepName]: hasChanges,
     }));
-  };
+  }, []);
+
+  const basicEligibilityOnUnSavedChangeMemoize = useCallback(
+    (hasChanges) => handleUnsavedChanges("Basic Eligibility", hasChanges),
+    [handleUnsavedChanges]
+  );
+  const generalInformationCollegeOnUnSavedChangeMemoize = useCallback(
+    (hasChanges) => handleUnsavedChanges("General Details", hasChanges),
+    [handleUnsavedChanges]
+  );
+  const academicInformationCollegeOnUnSavedChangeMemoize = useCallback(
+    (hasChanges) => handleUnsavedChanges("Academic Details", hasChanges),
+    [handleUnsavedChanges]
+  );
+  const declarationAndPaymentCollgeOnUnSavedChangeMemoize = useCallback(
+    (hasChanges) => handleUnsavedChanges("Declaration & Payment", hasChanges),
+    [handleUnsavedChanges]
+  );
 
   const handleEditClick = (event, stepIndex) => {
     event.stopPropagation();
@@ -540,9 +557,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           <BasicEligibility
             {...componentProps}
             clarificationData={basicEligibilityData}
-            onUnsavedChanges={(hasChanges) =>
-              handleUnsavedChanges("Basic Eligibility", hasChanges)
-            }
+            onUnsavedChanges={basicEligibilityOnUnSavedChangeMemoize}
           />
         );
       case "General Information":
@@ -551,9 +566,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           <GeneralInformation
             {...componentProps}
             clarificationData={generalDetailsData}
-            onUnsavedChanges={(hasChanges) =>
-              handleUnsavedChanges("General Details", hasChanges)
-            }
+            onUnsavedChanges={generalInformationCollegeOnUnSavedChangeMemoize}
           />
         );
       case "Academic Information":
@@ -562,9 +575,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           <AcademicInformation
             {...componentProps}
             clarificationData={acadamicDetailsData}
-            onUnsavedChanges={(hasChanges) =>
-              handleUnsavedChanges("Academic Details", hasChanges)
-            }
+            onUnsavedChanges={academicInformationCollegeOnUnSavedChangeMemoize}
           />
         );
       case "Declaration & Payment":
@@ -572,9 +583,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           <DeclarationPayment
             {...componentProps}
             clarificationData={declarationData}
-            onUnsavedChanges={(hasChanges) =>
-              handleUnsavedChanges("Declaration & Payment", hasChanges)
-            }
+            onUnsavedChanges={declarationAndPaymentCollgeOnUnSavedChangeMemoize}
           />
         );
       default:
