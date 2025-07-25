@@ -458,7 +458,7 @@ export default function TicketRaisingPage() {
         onClose={() => handleOpenView(false)}
         maxWidth="md"
       >
-        <DialogTitle>Ticket Resolved</DialogTitle>
+        <DialogTitle>Issue Resolved</DialogTitle>
         <DialogContent>
           <TableContainer
             component={Paper}
