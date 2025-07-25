@@ -84,12 +84,10 @@ export default function TicketPage() {
       if (result instanceof Blob) {
         const url = URL.createObjectURL(result);
         setSeeImage(url);
-        setPreviewOpen(true);
-      } else {
-        alert("File not available for preview.");
       }
+      setPreviewOpen(true);
     } catch (err) {
-      alert("Failed to preview file.");
+      setPreviewOpen(true);
     }
   };
 
@@ -159,6 +157,7 @@ export default function TicketPage() {
                 "Title",
                 "Subject",
                 "Description",
+                "Image",
                 "Priority",
                 "Status",
                 "Action",
@@ -197,16 +196,27 @@ export default function TicketPage() {
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.description}
-                    {row.mediaIds?.length > 0 && (
+                  </TableCell>
+
+                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                    {row.mediaIds?.length > 0 ? (
                       <Button
                         size="small"
                         sx={{ ml: 1 }}
-                        onClick={(e) => handlePreview(e, row.mediaIds[0])}
+                        onClick={(e) =>
+                          handlePreview(
+                            e,
+                            row.mediaIds[row.mediaIds.length - 1]
+                          )
+                        }
                       >
                         View Image
                       </Button>
+                    ) : (
+                      "NA"
                     )}
                   </TableCell>
+
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.priority}
                   </TableCell>
@@ -300,7 +310,7 @@ export default function TicketPage() {
       <Dialog
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
-        maxWidth="xs"
+        maxWidth="md"
       >
         <DialogTitle>Image Preview</DialogTitle>
         <DialogContent>
@@ -312,7 +322,14 @@ export default function TicketPage() {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPreviewOpen(false)}>Close</Button>
+          <Button
+            onClick={() => {
+              setPreviewOpen(false);
+              setSeeImage("");
+            }}
+          >
+            Close
+          </Button>
         </DialogActions>
       </Dialog>
 
@@ -366,7 +383,12 @@ export default function TicketPage() {
                       {row.mediaIds?.length ? (
                         <Button
                           size="small"
-                          onClick={(e) => handlePreview(e, row.mediaIds[0])}
+                          onClick={(e) =>
+                            handlePreview(
+                              e,
+                              row.mediaIds[row.mediaIds.length - 1]
+                            )
+                          }
                         >
                           View
                         </Button>

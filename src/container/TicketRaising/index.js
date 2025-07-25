@@ -32,27 +32,27 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 
-// Sample history data
-
 export default function TicketRaisingPage() {
   const { userInfo } = useAuth();
   const [open, setOpen] = useState(false);
   const [ticketReslovdopen, setTicketReslovdopen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [openDiscrption, setOpenDiscrption] = useState(false);
   const [categories, setCategories] = useState([]);
   const priorityList = ["LOW", "MEDIUM", "HIGH", "URGENT"];
   const [historyData, setHistoryData] = useState([]);
-  const [reslovedData, setReslovedData] = useState();
+  const [reslovedData, setReslovedData] = useState([]);
   const fileInputRef = useRef(null);
-  const [imageUrl, setImageUrl] = useState("");
   const [seeImage, setSeeImage] = useState("");
   const [seeDiscrption, setSeeDiscrption] = useState("");
-  const [openDiscrption, setOpenDiscrption] = useState(false);
 
+  // Toggle description dialog
   const handleToDiscrptionOpen = (data) => {
     setOpenDiscrption(data);
+    setSeeImage("");
   };
 
+  // Fetch user ticket history
   const getUserTicketsHistory = async () => {
     try {
       const res = await getUserTickets(userInfo?.userId);
@@ -62,30 +62,33 @@ export default function TicketRaisingPage() {
     }
   };
 
+  // Fetch ticket categories
   const getTicketCategoryData = async () => {
     try {
       const res = await getTicketCategory("all");
-
       setCategories(res?.data);
     } catch (error) {
       console.error(error);
     }
   };
 
+  // Fetch resolved messages for a ticket
   const fetchReslovedDataUser = async (ticketId) => {
     try {
       const res = await getReslovedData(ticketId);
       setReslovedData(res);
+      setTicketReslovdopen(true);
     } catch (error) {
       console.error(error);
     }
   };
 
+  // Upload image handler
   const handleFileChange = async (event) => {
     const file = event.currentTarget.files[0];
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("mediaPurpose", `ticket raise`);
+    formData.append("mediaPurpose", "ticket raise");
     try {
       const res = await UploadImges(formData);
       formik.setFieldValue("image", res?.data?.mediaId);
@@ -94,31 +97,33 @@ export default function TicketRaisingPage() {
     }
   };
 
-  const handlePreview = async (e, imageUrl) => {
+  // Preview image handler
+  const handlePreview = async (e, mediaId) => {
     e.preventDefault();
-
     try {
-      const result = await PreviewFile(String(imageUrl));
-
+      const result = await PreviewFile(String(mediaId));
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
-        return blobUrl;
+        setSeeImage(blobUrl);
       } else {
         alert("File not available for preview.");
       }
     } catch (err) {
-      alert("Failed to preview file.");
+    } finally {
+      setPreviewOpen(true);
     }
   };
 
+  // Initialize data
   useEffect(() => {
     getTicketCategoryData();
     getUserTicketsHistory();
   }, []);
 
+  // Create new ticket
   const NewCreateTicket = async (payload) => {
     try {
-      const data = await CreateTicket(payload);
+      await CreateTicket(payload);
       getUserTicketsHistory();
       formik.resetForm();
       if (fileInputRef.current) fileInputRef.current.value = null;
@@ -128,13 +133,20 @@ export default function TicketRaisingPage() {
     }
   };
 
-  // ref for file input to reset
+  // Cleanup blob URL
+  useEffect(() => {
+    return () => {
+      if (seeImage) {
+        URL.revokeObjectURL(seeImage);
+      }
+    };
+  }, [seeImage]);
 
+  // Formik setup
   const formik = useFormik({
     initialValues: {
       category: "",
       title: "",
-      // subject: "",
       description: "",
       image: "",
       priority: "",
@@ -143,26 +155,23 @@ export default function TicketRaisingPage() {
       category: Yup.string().required("Category is required"),
       title: Yup.string().required("Title is required"),
       description: Yup.string().required("Description is required"),
-      // subject: Yup.string().required("Subject is required"),
       priority: Yup.string().required("Priority is required"),
     }),
     onSubmit: (values) => {
-      // handle ticket submission
-
       const payload = {
-        title: values?.title,
+        title: values.title,
         subject: "",
-        description: values?.description,
-        categoryId: values?.category, // clarification module
-        priority: values?.priority,
-        createdByUserId: userInfo?.userId, // ticketuser4
-        mediaIds: [values?.image],
+        description: values.description,
+        categoryId: values.category,
+        priority: values.priority,
+        createdByUserId: userInfo?.userId,
+        mediaIds: values.image ? [values.image] : [],
       };
-
       NewCreateTicket(payload);
     },
   });
 
+  // Dialog controls
   const handleOpen = () => setOpen(true);
   const handleClose = () => {
     formik.resetForm();
@@ -170,25 +179,12 @@ export default function TicketRaisingPage() {
     setOpen(false);
     setPreviewOpen(false);
   };
-
   const handleCancelImage = () => {
     formik.setFieldValue("image", null);
     if (fileInputRef.current) fileInputRef.current.value = null;
     setPreviewOpen(false);
   };
-
-  const handleOpenView = (data) => {
-    setTicketReslovdopen(data);
-  };
-
-  useEffect(() => {
-    // cleanup on unmount
-    return () => {
-      if (formik.values.image) {
-        URL.revokeObjectURL(formik.values.image);
-      }
-    };
-  }, [formik.values.image]);
+  const handleOpenView = (flag) => setTicketReslovdopen(flag);
 
   return (
     <Box p={3}>
@@ -196,6 +192,7 @@ export default function TicketRaisingPage() {
         Ticket Raising
       </Typography>
 
+      {/* Ticket History Table */}
       <TableContainer
         component={Paper}
         sx={{ mb: 4, border: 1, borderColor: "divider" }}
@@ -203,43 +200,32 @@ export default function TicketRaisingPage() {
         <Table>
           <TableHead>
             <TableRow sx={{ backgroundColor: "primary.main" }}>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                S.No
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Ticket Id
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Category Name
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Title
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Description/Image
-              </TableCell>
-              <TableCell
-                sx={{ color: "white", borderRight: 1, borderColor: "divider" }}
-              >
-                Priority
-              </TableCell>
-              <TableCell sx={{ color: "white" }}>Status</TableCell>
+              {[
+                "S.No",
+                "Ticket Id",
+                "Category Name",
+                "Title",
+                "Description",
+                "Image",
+                "Priority",
+                "Status",
+              ].map((hdr) => (
+                <TableCell
+                  key={hdr}
+                  sx={{
+                    color: "white",
+                    borderRight: 1,
+                    borderColor: "divider",
+                  }}
+                >
+                  {hdr}
+                </TableCell>
+              ))}
             </TableRow>
           </TableHead>
-
-          {historyData.length > 0 ? (
-            <TableBody>
-              {historyData.map((row, idx) => (
+          <TableBody>
+            {historyData.length > 0 ? (
+              historyData.map((row, idx) => (
                 <TableRow key={row.id}>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {idx + 1}
@@ -254,94 +240,70 @@ export default function TicketRaisingPage() {
                     {row.title}
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    <Box>
-                      {row.description?.slice(0, 5)}....
+                    <Box>{row.description}</Box>
+                  </TableCell>
+                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                    {row.mediaIds?.length > 0 ? (
                       <Button
-                        onClick={async (e) => {
-                          e.preventDefault();
-                          console.log(row?.mediaIds[0], "row?.mediaIds");
-
-                          if (row?.mediaIds.length > 0) {
-                            const blobUrl = await handlePreview(
-                              e,
-                              row?.mediaIds[0]
-                            );
-                            if (blobUrl) {
-                              setSeeImage(blobUrl);
-                              setSeeDiscrption(row?.description);
-                              setOpenDiscrption(true);
-                            }
-                          } else {
-                            setSeeDiscrption(row?.description);
-                            setOpenDiscrption(true);
-                          }
-                        }}
+                        size="small"
+                        onClick={(e) =>
+                          handlePreview(
+                            e,
+                            row.mediaIds[row.mediaIds.length - 1]
+                          )
+                        }
                       >
-                        View More
+                        View Image
                       </Button>
-                    </Box>
+                    ) : (
+                      "NA"
+                    )}
                   </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.priority}
                   </TableCell>
                   <TableCell>
-                    {" "}
-                    {row.status == "OPEN" ? (
+                    {row.status === "OPEN" ? (
                       "Pending"
-                    ) : row.status == "CLOSED" ? (
-                      <Box
-                        sx={{
-                          display: "flex",
-                        }}
-                      >
+                    ) : (
+                      <Box sx={{ display: "flex" }}>
                         <Button
                           variant="contained"
-                          onClick={() => {
-                            handleOpenView(true);
-                            fetchReslovedDataUser(row.ticketId);
-                          }}
+                          onClick={() => fetchReslovedDataUser(row.ticketId)}
                         >
-                          View
+                          View Responses
                         </Button>
                         <Button
                           variant="contained"
+                          sx={{ ml: 1 }}
                           onClick={handleOpen}
-                          sx={{
-                            marginLeft: "5px",
-                          }}
                         >
                           Raise Ticket
                         </Button>
                       </Box>
-                    ) : null}
+                    )}
                   </TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          ) : (
-            <TableBody>
-              <TableCell
-                colSpan={7} // set to number of columns in your table
-                align="center"
-                sx={{
-                  textAlign: "center",
-                  verticalAlign: "middle",
-                }}
-              >
-                No Data Found
-              </TableCell>
-            </TableBody>
-          )}
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={8} align="center">
+                  No Data Found
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
         </Table>
       </TableContainer>
 
+      {/* Raise Ticket Button */}
       <Box textAlign="center">
         <Button variant="contained" onClick={handleOpen}>
           Raise Ticket
         </Button>
       </Box>
 
-      {/* Ticket Form Dialog */}
+      {/* New Ticket Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
         <DialogTitle>Raise New Ticket</DialogTitle>
         <DialogContent>
@@ -360,9 +322,9 @@ export default function TicketRaisingPage() {
                   formik.touched.category && Boolean(formik.errors.category)
                 }
               >
-                {categories?.map((cat) => (
-                  <MenuItem key={cat?.categoryId} value={cat?.categoryId}>
-                    {cat?.name}
+                {categories.map((cat) => (
+                  <MenuItem key={cat.categoryId} value={cat.categoryId}>
+                    {cat.name}
                   </MenuItem>
                 ))}
               </Select>
@@ -387,9 +349,9 @@ export default function TicketRaisingPage() {
                   formik.touched.priority && Boolean(formik.errors.priority)
                 }
               >
-                {priorityList?.map((priority) => (
-                  <MenuItem key={priority} value={priority}>
-                    {priority}
+                {priorityList.map((p) => (
+                  <MenuItem key={p} value={p}>
+                    {p}
                   </MenuItem>
                 ))}
               </Select>
@@ -412,21 +374,6 @@ export default function TicketRaisingPage() {
               helperText={formik.touched.title && formik.errors.title}
               sx={{ mb: 2 }}
             />
-
-            {/* <TextField
-              fullWidth
-              id="subject"
-              name="subject"
-              label="Subject *"
-              multiline
-              rows={4}
-              value={formik.values.subject}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.subject && Boolean(formik.errors.subject)}
-              helperText={formik.touched.subject && formik.errors.subject}
-              sx={{ mb: 2 }}
-            /> */}
 
             <TextField
               fullWidth
@@ -462,14 +409,7 @@ export default function TicketRaisingPage() {
                 <Button
                   sx={{ ml: 2 }}
                   variant="text"
-                  onClick={async (e) => {
-                    e.preventDefault();
-                    const blobUrl = await handlePreview(e, formik.values.image);
-                    if (blobUrl) {
-                      setSeeImage(blobUrl);
-                      setPreviewOpen(true);
-                    }
-                  }}
+                  onClick={(e) => handlePreview(e, formik.values.image)}
                 >
                   Preview Image
                 </Button>
@@ -485,7 +425,7 @@ export default function TicketRaisingPage() {
         </DialogActions>
       </Dialog>
 
-      {/* Preview Dialog */}
+      {/* Image Preview Dialog */}
       <Dialog
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
@@ -493,8 +433,15 @@ export default function TicketRaisingPage() {
       >
         <DialogTitle>Image Preview</DialogTitle>
         <DialogContent>
-          {formik.values.image && (
-            <Box component="img" src={imageUrl} alt="Preview" />
+          {seeImage ? (
+            <Box
+              component="img"
+              src={seeImage}
+              alt="Preview"
+              sx={{ width: "100%" }}
+            />
+          ) : (
+            <Typography>No image to preview</Typography>
           )}
         </DialogContent>
         <DialogActions>
@@ -505,7 +452,7 @@ export default function TicketRaisingPage() {
         </DialogActions>
       </Dialog>
 
-      {/* resloved data */}
+      {/* Resolved Data Dialog */}
       <Dialog
         open={ticketReslovdopen}
         onClose={() => handleOpenView(false)}
@@ -520,49 +467,45 @@ export default function TicketRaisingPage() {
             <Table>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "primary.main" }}>
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    S.No
-                  </TableCell>
-
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    Message
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      color: "white",
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    Image
-                  </TableCell>
+                  {["S.No", "Message", "Image"].map((hdr) => (
+                    <TableCell
+                      key={hdr}
+                      sx={{
+                        color: "white",
+                        borderRight: 1,
+                        borderColor: "divider",
+                      }}
+                    >
+                      {hdr}
+                    </TableCell>
+                  ))}
                 </TableRow>
               </TableHead>
-
               <TableBody>
-                {reslovedData?.map((row, idx) => (
+                {reslovedData.map((row, idx) => (
                   <TableRow key={row.id}>
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {idx + 1}
                     </TableCell>
-
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                       {row.message}
                     </TableCell>
                     <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                      {row.mediaIds == "" ? "NA" : <></>}
+                      {row.mediaIds?.length > 0 ? (
+                        <Button
+                          size="small"
+                          onClick={(e) =>
+                            handlePreview(
+                              e,
+                              row.mediaIds[row.mediaIds.length - 1]
+                            )
+                          }
+                        >
+                          View
+                        </Button>
+                      ) : (
+                        "NA"
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -577,7 +520,7 @@ export default function TicketRaisingPage() {
         </DialogActions>
       </Dialog>
 
-      {/* description data */}
+      {/* Description Dialog */}
       <Dialog
         open={openDiscrption}
         onClose={() => handleToDiscrptionOpen(false)}
@@ -590,7 +533,7 @@ export default function TicketRaisingPage() {
           </Typography>
           <Typography>{seeDiscrption}</Typography>
 
-          <Typography variant="h6" gutterBottom sx={{ marginTop: 2 }}>
+          <Typography variant="h6" gutterBottom sx={{ mt: 2 }}>
             Uploaded Image
           </Typography>
           <Box>
