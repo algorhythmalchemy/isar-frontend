@@ -154,26 +154,26 @@ export const sidebarItems = [
     ],
   },
 
-  { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
-  {
-    text: "Manage Profile Details",
-    type: "link",
-    roles: [ROLES?.ALL],
-  },
+  // { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
+  // {
+  //   text: "Manage Profile Details",
+  //   type: "link",
+  //   roles: [ROLES?.ALL],
+  // },
   // { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
-  { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
-  { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
+  // { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
+  // { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
   {
-    text: "Raising Ticket",
+    text: "Need Help?",
     type: "text",
-    roles: [ROLES?.HEI, ROLES?.ADMIN, ROLES?.COORDINATOR],
+    roles: [ROLES?.HEI],
     path: routes?.TICKET_RAISING,
   },
 
   {
-    text: "Tickets",
+    text: "IMS",
     type: "text",
-    roles: [ROLES?.ADMIN, ROLES?.COORDINATOR],
+    roles: [ROLES?.IRBAADMIN],
     path: routes?.TICKET_RESLOVED,
   },
 ];
