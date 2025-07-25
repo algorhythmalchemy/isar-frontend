@@ -278,7 +278,7 @@ export default function TicketRaisingPage() {
                           sx={{ ml: 1 }}
                           onClick={handleOpen}
                         >
-                          Issue Ticket
+                          Raise Issue
                         </Button>
                       </Box>
                     )}
@@ -299,13 +299,13 @@ export default function TicketRaisingPage() {
       {/* Raise Ticket Button */}
       <Box textAlign="center">
         <Button variant="contained" onClick={handleOpen}>
-          Issue Ticket
+          Raise Issue
         </Button>
       </Box>
 
       {/* New Ticket Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-        <DialogTitle>Issue New Ticket</DialogTitle>
+        <DialogTitle>Issue Form</DialogTitle>
         <DialogContent>
           <Box mt={2} component="form" onSubmit={formik.handleSubmit}>
             <FormControl fullWidth sx={{ mb: 2 }}>
