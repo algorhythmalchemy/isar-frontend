@@ -210,7 +210,7 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
         <DialogContent>
           <DialogContentText>
             Are you sure you want to submit the clarification to the
-            coordinator? Once submitted, it cannot be edited.
+            coordinator? Once submitted, it can not be edited.
           </DialogContentText>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
