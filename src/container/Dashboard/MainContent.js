@@ -22,8 +22,6 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const MainContent = ({ activeView, clarificationData }) => {
   const { userInfo } = useAuth();
-  console.log("userrrrrrr", userInfo?.instituteId);
-
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();

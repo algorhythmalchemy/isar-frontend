@@ -752,7 +752,6 @@ export default function RegistrationsUniversity() {
     formik.setFieldValue(sectionName, value);
 
     if (value !== "yes") {
-      console.log("`${sectionName}FileId`", `${sectionName}FileId`);
       formik.setFieldValue(`${fieldName}`, null);
       formik.setFieldValue(`${fieldName}File`, null);
       formik.setFieldValue(`${fieldName}FileId`, null);

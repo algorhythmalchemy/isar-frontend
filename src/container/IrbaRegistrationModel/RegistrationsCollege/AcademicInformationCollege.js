@@ -54,16 +54,20 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
+import { useRouter } from "next/router";
 
 export default function AcademicInformationCollege({
   previewData,
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
   const { authenticated, userInfo } = useAuth();
+  const router = useRouter();
 
   const userRegId = userInfo?.family_name;
   const theme = useTheme();
@@ -88,6 +92,29 @@ export default function AcademicInformationCollege({
   const [isTotalProgramsByLevel, setIsTotalProgramsByLevel] = useState([]);
   const [isAcademicProgramDetails, setIsAcademicProgramDetails] = useState({});
   const [isSraCompliance, setIsSraCompliance] = useState([]);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(2);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
 
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
@@ -776,9 +803,7 @@ export default function AcademicInformationCollege({
           );
         }
       })
-      .catch((err) => {
-        // console.log(":Errror fetchAllStates", err);
-      })
+      .catch((err) => {})
       .finally(() => {});
   };
 
@@ -2107,18 +2132,14 @@ export default function AcademicInformationCollege({
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
-                          disabled={
-                            !formik?.values?.ugcRecognitionDetails?.[
-                              section.label
-                            ]?.recognitionStatus?.isClarificationRequired
-                          }
+                          disabled={true}
                           label={option}
                         />
                       ))}
                     </RadioGroup>
 
                     {/* Clarification message for status */}
-                    {formik?.values?.ugcRecognitionDetails?.[section.label]
+                    {/* {formik?.values?.ugcRecognitionDetails?.[section.label]
                       ?.recognitionStatus?.clarificationMessage && (
                       <>
                         <Typography
@@ -2176,7 +2197,7 @@ export default function AcademicInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    )} */}
 
                     {touched?.[section.name] && errors?.[section.name] && (
                       <Typography color="error" variant="caption">

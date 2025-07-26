@@ -43,6 +43,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormHelperText from "@mui/material/FormHelperText";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { formatToMonthInput } from "@/utils/helper";
+import { useRouter } from "next/router";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -69,10 +70,13 @@ export default function BasicEligibilityCollege({
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
   const { userInfo } = useAuth();
 
   const userRegId = userInfo?.family_name;
+  const router = useRouter();
 
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -118,6 +122,30 @@ export default function BasicEligibilityCollege({
       otherwise: () => Yup.string().notRequired(),
     }),
   });
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(0);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
+
   const formik = useFormik({
     initialValues: {
       doeotu: null,
@@ -529,146 +557,95 @@ export default function BasicEligibilityCollege({
               </Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 4 }}>
-              {/* <TextField
-                disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
-                autoComplete="off"
-                required
-                label="Select date (MM-YYYY)"
-                name="doeotuDate"
-                value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
-                onChange={(value) => {
-                  formik.setFieldValue("doeotuDate", value);
-                }}
-                onBlur={() => formik.setFieldTouched("doeotuDate", true)}
-                minDate={dayjs(minYear)}
-                maxDate={dayjs(maxDate)}
-                slotProps={{
-                  textField: {
-                    required: true,
-                    helperText:
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
-                        ? formik.errors.doeotuDate
-                        : " ",
-                    error: Boolean(
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
-                    ),
-                    size: "small",
-                    style: textField,
-                  },
-                }}
-              /> */}
-
-              <DatePicker
-                disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
-                views={["year", "month"]} // 👈 Allows only Month-Year selection
-                label="Select date (MM-YYYY)"
-                name="doeotuDate"
-                value={
-                  values.doeotuDate
-                    ? dayjs(formatToMonthInput(values.doeotuDate))
-                    : null
-                }
-                onChange={(value) => {
-                  const formatted = value ? dayjs(value).format("MM-YYYY") : "";
-                  formik.setFieldValue("doeotuDate", formatted);
-                }}
-                format="MM-YYYY"
-                onBlur={() => formik.setFieldTouched("doeotuDate", true)}
-                minDate={dayjs(minYear)}
-                maxDate={dayjs(maxDate)}
-                slotProps={{
-                  textField: {
-                    required: true,
-                    helperText:
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
-                        ? formik.errors.doeotuDate
-                        : " ",
-                    error: Boolean(
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
-                    ),
-                    size: "small",
-                    style: textField,
-                  },
-                }}
-              />
-
-              <Typography
-                sx={{
-                  color: "red",
-                }}
-              >
-                {fieldEstablishmentInfoDate?.clarificationMessage}
-              </Typography>
-              {fieldEstablishmentInfoDate?.isClarificationRequired && (
-                <FormControl
-                  fullWidth
-                  error={
-                    touched.doeotuDateClarificationResponse &&
-                    Boolean(errors.doeotuDateClarificationResponse)
+              <Box id="establishmentDate">
+                <DatePicker
+                  disabled={
+                    !fieldEstablishmentInfoDate?.isClarificationRequired
                   }
+                  views={["year", "month"]} // 👈 Allows only Month-Year selection
+                  label="Select date (MM-YYYY)"
+                  name="doeotuDate"
+                  value={
+                    values.doeotuDate
+                      ? dayjs(formatToMonthInput(values.doeotuDate))
+                      : null
+                  }
+                  onChange={(value) => {
+                    const formatted = value
+                      ? dayjs(value).format("MM-YYYY")
+                      : "";
+                    formik.setFieldValue("doeotuDate", formatted);
+                  }}
+                  format="MM-YYYY"
+                  onBlur={() => formik.setFieldTouched("doeotuDate", true)}
+                  minDate={dayjs(minYear)}
+                  maxDate={dayjs(maxDate)}
+                  slotProps={{
+                    textField: {
+                      required: true,
+                      helperText:
+                        formik.touched.doeotuDate && formik.errors.doeotuDate
+                          ? formik.errors.doeotuDate
+                          : " ",
+                      error: Boolean(
+                        formik.touched.doeotuDate && formik.errors.doeotuDate
+                      ),
+                      size: "small",
+                      style: textField,
+                    },
+                  }}
+                />
+                <Typography
+                  sx={{
+                    color: "red",
+                  }}
                 >
-                  <TextField
-                    required={
-                      fieldEstablishmentInfoDate.isClarificationRequired
-                    }
-                    sx={textAreaStyle}
-                    label="clarification message"
-                    name="doeotuDateClarificationResponse"
-                    multiline
-                    rows={2} // You can adjust this number based on the desired height
-                    value={formik.values.doeotuDateClarificationResponse}
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        "doeotuDateClarificationResponse",
-                        e.target.value
-                      );
-                    }}
-                    onBlur={handleBlur}
+                  {fieldEstablishmentInfoDate?.clarificationMessage}
+                </Typography>
+                {fieldEstablishmentInfoDate?.isClarificationRequired && (
+                  <FormControl
+                    fullWidth
                     error={
                       touched.doeotuDateClarificationResponse &&
                       Boolean(errors.doeotuDateClarificationResponse)
                     }
-                    helperText={
-                      touched.doeotuDateClarificationResponse &&
-                      errors.doeotuDateClarificationResponse
-                    }
-                  />
-                </FormControl>
-              )}
-
-              {/* <TextField
-              disabled={
-                clarificationId ||
-                !fieldEstablishmentInfoDate?.isClarificationRequired
-              }
-              autoComplete="off"
-              required
-              label="Select date (MM-YYYY)"
-              name="doeotuDate"
-              type="month"
-              value={values?.doeotuDate}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              slotProps={{
-                inputLabel: {
-                  shrink: true,
-                },
-                htmlInput: {
-                  max: maxYear,
-                },
-              }}
-              placeholder="MM-YYYY"
-              helperText={touched?.doeotuDate && errors?.doeotuDate}
-              error={touched.doeotuDate && Boolean(errors.doeotuDate)}
-              sx={textField}
-              fullWidth
-            />*/}
+                  >
+                    <TextField
+                      required={
+                        fieldEstablishmentInfoDate.isClarificationRequired
+                      }
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="doeotuDateClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.doeotuDateClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "doeotuDateClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                      onBlur={handleBlur}
+                      error={
+                        touched.doeotuDateClarificationResponse &&
+                        Boolean(errors.doeotuDateClarificationResponse)
+                      }
+                      helperText={
+                        touched.doeotuDateClarificationResponse &&
+                        errors.doeotuDateClarificationResponse
+                      }
+                    />
+                  </FormControl>
+                )}
+              </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 8 }}>
               <Box
                 display={"flex"}
                 alignItems="center"
                 justifyContent={"flex-start"}
+                id="establishmentDocument"
               >
                 <MuiFileUploadComponent
                   disabled={
@@ -795,109 +772,93 @@ export default function BasicEligibilityCollege({
                     <HelpTooltip title="Year of graduation of latest Batch" />
                   </Box>
 
-                  {/* <YearDropdown
-                  disabled={
-                    !fieldEstablishmentInfoYear1?.isClarificationRequired
-                  }
-                  name="startYear1"
-                  label="Academic Year1"
-                  value={values?.startYear1}
-                  onChange={(val) => {
-                    setFieldValue("startYear1", val);
-                  }}
-                  minYear={minStartYear1}
-                  maxYear={maxYear}
-                  error={touched.startYear1 && Boolean(errors.startYear1)}
-                  helperText={touched.startYear1 && errors.startYear1}
-                  sx={textField}
-                  required
-                /> */}
                   <Grid item xs={12} md={6}>
-                    <FormControl
-                      fullWidth
-                      required
-                      error={touched.startYear1 && Boolean(errors.startYear1)}
-                    >
-                      <InputLabel id="startYear1-label">
-                        First latest Batch
-                      </InputLabel>
-                      <Select
-                        disabled={
-                          !fieldEstablishmentInfoYear1?.isClarificationRequired
-                        }
-                        labelId="startYear1-label"
-                        name="startYear1"
-                        value={values.startYear1 || ""}
-                        label="First latest Batch"
-                        onChange={handleYear1Change}
-                        onBlur={() =>
-                          formik.setFieldTouched("startYear1", true)
-                        }
-                        sx={{ width: "200px" }}
+                    <Box id="latestGraduationYear">
+                      <FormControl
+                        fullWidth
+                        required
+                        error={touched.startYear1 && Boolean(errors.startYear1)}
                       >
-                        {/* The options are now fixed based on the current date */}
-                        {academicYearOptions.map((year) => (
-                          <MenuItem key={year} value={String(year)}>
-                            {year}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                      {/* The error message from Yup will appear here if validation fails */}
-                      <FormHelperText>
-                        {touched.startYear1 && errors.startYear1}
-                      </FormHelperText>
-                    </FormControl>
-                  </Grid>
-
-                  <Typography
-                    sx={{
-                      color: "red",
-                    }}
-                  >
-                    {fieldEstablishmentInfoYear1?.clarificationMessage}
-                  </Typography>
-
-                  {fieldEstablishmentInfoYear1?.isClarificationRequired && (
-                    <FormControl
-                      component="fieldset"
-                      fullWidth
-                      error={
-                        touched.startYear1ClarificationResponse &&
-                        Boolean(errors.startYear1ClarificationResponse)
-                      }
+                        <InputLabel id="startYear1-label">
+                          First latest Batch
+                        </InputLabel>
+                        <Select
+                          disabled={
+                            !fieldEstablishmentInfoYear1?.isClarificationRequired
+                          }
+                          labelId="startYear1-label"
+                          name="startYear1"
+                          value={values.startYear1 || ""}
+                          label="First latest Batch"
+                          onChange={handleYear1Change}
+                          onBlur={() =>
+                            formik.setFieldTouched("startYear1", true)
+                          }
+                          sx={{ width: "200px" }}
+                        >
+                          {/* The options are now fixed based on the current date */}
+                          {academicYearOptions.map((year) => (
+                            <MenuItem key={year} value={String(year)}>
+                              {year}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                        {/* The error message from Yup will appear here if validation fails */}
+                        <FormHelperText>
+                          {touched.startYear1 && errors.startYear1}
+                        </FormHelperText>
+                      </FormControl>
+                    </Box>
+                    <Typography
+                      sx={{
+                        color: "red",
+                      }}
                     >
-                      <TextField
-                        required={
-                          fieldEstablishmentInfoYear1?.isClarificationRequired
-                        }
-                        sx={textAreaStyle}
-                        label="clarification message"
-                        name="startYear1ClarificationResponse"
-                        multiline
-                        rows={2} // You can adjust this number based on the desired height
-                        value={formik.values.startYear1ClarificationResponse}
-                        onChange={(e) => {
-                          formik.setFieldValue(
-                            "startYear1ClarificationResponse",
-                            e.target.value
-                          );
-                        }}
+                      {fieldEstablishmentInfoYear1?.clarificationMessage}
+                    </Typography>
+
+                    {fieldEstablishmentInfoYear1?.isClarificationRequired && (
+                      <FormControl
+                        component="fieldset"
+                        fullWidth
                         error={
                           touched.startYear1ClarificationResponse &&
                           Boolean(errors.startYear1ClarificationResponse)
                         }
-                        helperText={
-                          touched.startYear1ClarificationResponse &&
-                          errors.startYear1ClarificationResponse
-                        }
-                      />
-                    </FormControl>
-                  )}
+                      >
+                        <TextField
+                          required={
+                            fieldEstablishmentInfoYear1?.isClarificationRequired
+                          }
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="startYear1ClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={formik.values.startYear1ClarificationResponse}
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "startYear1ClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                          error={
+                            touched.startYear1ClarificationResponse &&
+                            Boolean(errors.startYear1ClarificationResponse)
+                          }
+                          helperText={
+                            touched.startYear1ClarificationResponse &&
+                            errors.startYear1ClarificationResponse
+                          }
+                        />
+                      </FormControl>
+                    )}
+                  </Grid>
                 </Grid>
 
                 <Grid>
                   <Grid item xs={12} md={6}>
-                    <Box>
+                    <Box id="secondLatestGraduationYear">
                       <HelpTooltip title="Year of graduation of second latest Batch" />
                     </Box>
                     <FormControl

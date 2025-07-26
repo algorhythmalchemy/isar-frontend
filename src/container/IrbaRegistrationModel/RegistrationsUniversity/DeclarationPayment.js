@@ -23,12 +23,15 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import FormControl from "@mui/material/FormControl";
+import { useRouter } from "next/router";
 
 export default function DeclarationPayment({
   previewData,
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
   const theme = useTheme();
   const [fileUplodItems, setFileUplodItems] = useState({});
@@ -36,6 +39,7 @@ export default function DeclarationPayment({
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
+  const router = useRouter();
 
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
@@ -51,6 +55,29 @@ export default function DeclarationPayment({
       );
     }
   }, [requireToUpadte]);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(3);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
 
   const dynamicSchema = Yup.object({
     affidavitUgcOthrClarificationResponse: Yup.string().when([], {

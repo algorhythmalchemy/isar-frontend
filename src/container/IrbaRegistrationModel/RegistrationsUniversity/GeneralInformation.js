@@ -56,19 +56,46 @@ import { useAuth } from "@/context/AuthContext";
 import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
+import { useRouter } from "next/router";
 
 export default function GeneralInformation({
   previewData,
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
   const theme = useTheme();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
+  const router = useRouter();
 
   const userRegId = userInfo?.family_name;
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(1);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
 
   // 1️⃣ Define all dropdown states
   const [UniversityActoptions, setUniversityActOptions] = useState([]);

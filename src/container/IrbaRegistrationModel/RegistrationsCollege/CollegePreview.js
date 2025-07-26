@@ -10,23 +10,11 @@ import Box from "@mui/material/Box";
 import dayjs from "dayjs";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import {
-  getClarificationStepAll,
-  getInstituteDetailsForID,
-  PreviewFile,
-  statusClarification,
-} from "@/lib/axiosApiServices"; // Assuming this is your API service
-import BasicEligibilityCollege from "./BasicEligibilityCollege";
-import GeneralInformationCollege from "./GeneralInformationCollege";
-import AcademicInformationCollege from "./AcademicInformationCollege";
-import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
-import { useAuth } from "@/context/AuthContext";
-import DialogActions from "@mui/material/DialogActions";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
+import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+
 import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useAuth } from "@/context/AuthContext";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -123,50 +111,6 @@ const CollegePreview = ({
   const { clarificationId } = router?.query;
   const [requireFieldData, setRequireFieldData] = useState({});
   const { notify } = useNotifier();
-  const getClarificationStepAllData = async (clarificationId) => {
-    try {
-      const res = await getClarificationStepAll(clarificationId);
-      setRequireFieldData(res?.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-  const statusClarificationUpdate = async () => {
-    try {
-      const data = statusClarification(
-        clarificationId,
-        "clarification_submitted"
-      );
-      notify({
-        message: data?.message || `Successfully Updated`,
-        variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-      router.push(`/clarification`);
-    } catch (err) {
-      notify({
-        message: `${
-          err?.response?.data?.message ||
-          err?.message ||
-          "An unexpected server error occurred."
-        }`,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
-    }
-  };
-
-  useEffect(() => {
-    if (clarificationId !== undefined) {
-      getClarificationStepAllData(clarificationId);
-    }
-  }, [clarificationId]);
 
   // useEffect(() => {
   //   if (!userRegId) {
@@ -220,48 +164,6 @@ const CollegePreview = ({
     }
   }, [previewData]);
 
-  const renderEditComponent = (stepName) => {
-    switch (stepName) {
-      case "Basic Eligibility":
-        return (
-          <BasicEligibilityCollege
-            previewData={previewData}
-            clarificationId={clarificationId}
-            requireToUpadte={requireFieldData?.basicEligibility}
-            onUpdate={() => setExpandedIndex(null)}
-          />
-        );
-      case "General Details":
-        return (
-          <GeneralInformationCollege
-            previewData={previewData}
-            clarificationId={clarificationId}
-            requireToUpadte={requireFieldData?.generalInformation}
-            onUpdate={() => setExpandedIndex(null)}
-          />
-        );
-      case "Academic Details":
-        return (
-          <AcademicInformationCollege
-            previewData={previewData}
-            clarificationId={clarificationId}
-            requireToUpadte={requireFieldData?.academicInformation}
-            onUpdate={() => setExpandedIndex(null)}
-          />
-        );
-      case "Declaration & Payment":
-        return (
-          <DeclarationPaymentCollege
-            previewData={previewData}
-            clarificationId={clarificationId}
-            requireToUpadte={requireFieldData?.declarationAndPayment}
-            onUpdate={() => setExpandedIndex(null)}
-          />
-        );
-      default:
-        return null;
-    }
-  };
   // --- RENDER FUNCTIONS UPDATED TO USE `previewData` WITH CORRECT PATHS ---
   const data = previewData?.basicEligibility;
   const renderBasicEligibility = () => (
@@ -997,116 +899,49 @@ const CollegePreview = ({
         College Form Preview
       </Typography>
 
-      {clarificationId === undefined ? (
-        <>
-          {" "}
-          {steps?.map((stepName, index) => (
-            <Accordion
-              key={index}
-              expanded={expandedIndex === index}
-              onChange={() =>
-                setExpandedIndex((prev) => (prev === index ? null : index))
-              }
-              sx={{
-                borderColor: "warning.main",
-                "&:before": { display: "none" },
-                mb: 1,
-              }}
-            >
-              <AccordionSummary
-                expandIcon={<ExpandMoreIcon />}
-                // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
-              >
-                <Typography variant="h6">{stepName}</Typography>
-              </AccordionSummary>
-              <AccordionDetails>
-                {editIndex === index ? (
-                  renderEditComponent(stepName)
-                ) : (
-                  <>
-                    {stepRenderers[stepName] ? (
-                      stepRenderers[stepName]()
-                    ) : (
-                      <Typography>
-                        No content configured for this step.
-                      </Typography>
-                    )}
-                    {stepName === "General Details" &&
-                      renderAccreditationHistory()}
-                    {stepName === "Academic Details" && renderSraRecognitions()}
-                    {stepName === "Academic Details" && renderProgrammes()}
-                  </>
-                )}
-              </AccordionDetails>
-            </Accordion>
-          ))}
-        </>
-      ) : (
-        <>
-          {steps?.map((stepName, index) => (
-            <Accordion
-              key={index}
-              expanded={expandedIndex === index}
-              onChange={() =>
-                setExpandedIndex((prev) => (prev === index ? null : index))
-              }
-              sx={{
-                "&:before": { display: "none" },
-                mb: 1,
-              }}
-            >
-              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                <Typography variant="h6">{stepName}</Typography>
-              </AccordionSummary>
-              <AccordionDetails>
-                {renderEditComponent(stepName)}
-              </AccordionDetails>
-              {/* <AccordionDetails>
-            {editIndex === index ? (
-              renderEditComponent(stepName)
-            ) : (
-              <>
-                {stepRenderers[stepName] ? (
-                  stepRenderers[stepName]()
-                ) : (
-                  <Typography>No content configured for this step.</Typography>
-                )}
-                {stepName === "General Details" && renderAccreditationHistory()}
-                {stepName === "Academic Details" && (
-                  <>
-                    {renderSraRecognitions()}
-                    {renderProgrammes()}
-                  </>
-                )}
-              </>
-            )}
-          </AccordionDetails> */}
-            </Accordion>
-          ))}
-
-          <Grid
-            container
-            justifyContent="right"
-            sx={{ mt: 2 }}
-            size={{ xs: 12 }}
+      <>
+        {" "}
+        {steps?.map((stepName, index) => (
+          <Accordion
+            key={index}
+            expanded={expandedIndex === index}
+            onChange={() =>
+              setExpandedIndex((prev) => (prev === index ? null : index))
+            }
+            sx={{
+              borderColor: "warning.main",
+              "&:before": { display: "none" },
+              mb: 1,
+            }}
           >
-            <Grid item>
-              <Button
-                disabled={clarificationId === undefined ? true : false}
-                variant="contained"
-                color="success"
-                onClick={() => {
-                  if (clarificationId !== undefined) {
-                    statusClarificationUpdate();
-                  }
-                }}
-              >
-                save
-              </Button>
-            </Grid>
-          </Grid>
-        </>
-      )}
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon />}
+              // sx={{ backgroundColor: hasClarification ? "#fffbe6" : "inherit" }}
+            >
+              <Typography variant="h6">{stepName}</Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              {editIndex === index ? (
+                renderEditComponent(stepName)
+              ) : (
+                <>
+                  {stepRenderers[stepName] ? (
+                    stepRenderers[stepName]()
+                  ) : (
+                    <Typography>
+                      No content configured for this step.
+                    </Typography>
+                  )}
+                  {stepName === "General Details" &&
+                    renderAccreditationHistory()}
+                  {stepName === "Academic Details" && renderSraRecognitions()}
+                  {stepName === "Academic Details" && renderProgrammes()}
+                </>
+              )}
+            </AccordionDetails>
+          </Accordion>
+        ))}
+      </>
     </Box>
   );
 };

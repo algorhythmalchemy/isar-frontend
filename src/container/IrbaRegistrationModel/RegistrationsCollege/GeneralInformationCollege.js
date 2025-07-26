@@ -60,13 +60,18 @@ import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+import { useRouter } from "next/router";
 
 export default function GeneralInformationCollege({
   previewData,
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
+  const router = useRouter();
+
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const [districtOp, setDistrictOp] = useState([]);
@@ -87,6 +92,29 @@ export default function GeneralInformationCollege({
     (state) => state.institute.instituteDetails
   );
   const userRegId = userInfo?.family_name;
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(1);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
 
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {

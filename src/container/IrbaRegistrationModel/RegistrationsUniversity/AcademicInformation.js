@@ -52,16 +52,43 @@ import { handleAcademicInfoUni } from "../formikHelpers";
 import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
+import { useRouter } from "next/router";
 
 export default function AcademicInformation({
   previewData,
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
   const { userInfo } = useAuth();
+  const router = useRouter();
 
   const userRegId = userInfo?.family_name;
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(2);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
 
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -1801,18 +1828,14 @@ export default function AcademicInformation({
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
-                          disabled={
-                            !formik?.values?.ugcRecognitionDetails?.[
-                              section.label
-                            ]?.recognitionStatus?.isClarificationRequired
-                          }
+                          disabled={true}
                           label={option}
                         />
                       ))}
                     </RadioGroup>
 
                     {/* Clarification message for status */}
-                    {formik?.values?.ugcRecognitionDetails?.[section.label]
+                    {/* {formik?.values?.ugcRecognitionDetails?.[section.label]
                       ?.recognitionStatus?.clarificationMessage && (
                       <>
                         <Typography
@@ -1870,7 +1893,7 @@ export default function AcademicInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    )} */}
 
                     {touched?.[section.name] && errors?.[section.name] && (
                       <Typography color="error" variant="caption">

@@ -43,6 +43,7 @@ import Select from "@mui/material/Select";
 import FormHelperText from "@mui/material/FormHelperText";
 import MenuItem from "@mui/material/MenuItem";
 import { formatToMonthInput } from "@/utils/helper";
+import { useRouter } from "next/router";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -69,8 +70,11 @@ export default function BasicEligibilityCollege({
   clarificationId,
   requireToUpadte,
   onUpdate,
+  setExpandedIndex,
+  summaryData,
 }) {
   const { userInfo } = useAuth();
+  const router = useRouter();
 
   const userRegId = userInfo?.family_name;
 
@@ -92,6 +96,29 @@ export default function BasicEligibilityCollege({
   const [fieldEstablishmentInfoYear2, setfieldEstablishmentInfoYear2] =
     useState({});
   const { notify } = useNotifier();
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const attemptScroll = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash) return;
+
+      const hash = rawHash.substring(1); // remove #
+
+      const match = summaryData.find((item) => item?.fieldId == hash);
+      if (match) {
+        setExpandedIndex(0);
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    };
+
+    attemptScroll();
+  }, [router.isReady, router.asPath]);
 
   const dynamicSchema = Yup.object({
     doeotuDateClarificationResponse: Yup.string().when([], {
