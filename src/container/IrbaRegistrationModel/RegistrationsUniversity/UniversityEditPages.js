@@ -21,9 +21,15 @@ import DeclarationPayment from "./DeclarationPayment";
 import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogActions from "@mui/material/DialogActions";
 
 function UniversityEditPages({ previewData, clarificationId, summaryData }) {
   const { userInfo } = useAuth();
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const userRegId = userInfo?.family_name;
   const router = useRouter();
@@ -76,7 +82,6 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
   const getClarificationStepAllDataSummary = async (clarificationId) => {
     try {
       const res = await getSummaryData(clarificationId);
-      console.log(res, "summary data");
     } catch (error) {
       console.error(error);
     }
@@ -85,7 +90,6 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
   const getClarificationStepAllData = async (clarificationId) => {
     try {
       const res = await getClarificationStepAll(clarificationId);
-      console.log(res?.data, "update data");
       setRequireFieldData(res?.data);
     } catch (error) {
       console.error(error);
@@ -174,23 +178,59 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
           </Accordion>
         ))}
 
-        <Grid container justifyContent="right" sx={{ mt: 2 }} size={{ xs: 12 }}>
+        <Grid
+          container
+          justifyContent="center"
+          sx={{ mt: 2 }}
+          size={{ xs: 12 }}
+        >
           <Grid item>
             <Button
               disabled={clarificationId === undefined ? true : false}
               variant="contained"
               color="success"
               onClick={() => {
-                if (clarificationId !== undefined) {
-                  statusClarificationUpdate();
-                }
+                setDialogOpen(true);
               }}
             >
-              Save
+              Submit to Coordinator
             </Button>
           </Grid>
         </Grid>
       </Box>
+
+      <Dialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        aria-labelledby="delete-dialog-title"
+      >
+        <DialogTitle id="delete-dialog-title">
+          Confirmation of Clarification Submission
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Are you sure you want to submit the clarification to the
+            coordinator? Once submitted, it cannot be edited.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button
+            color="error"
+            onClick={() => setDialogOpen(false)}
+            variant="outlined"
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={statusClarificationUpdate}
+            color="success"
+            variant="contained"
+            autoFocus
+          >
+            Submit
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }

@@ -26,6 +26,7 @@ import {
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import DialogContentText from "@mui/material/DialogContentText";
 
 function CollegeEditPage({ previewData, clarificationId, summaryData }) {
   const { userInfo } = useAuth();
@@ -35,6 +36,8 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
   const [requireFieldData, setRequireFieldData] = useState({});
   const { notify } = useNotifier();
   const [expandedIndex, setExpandedIndex] = useState(null);
+  const [enableButton, setEnableButton] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const institutionType = previewData?.basicDetails?.institutionType;
 
@@ -46,6 +49,28 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
     isCollege ? "Academic Details" : "Academic Information",
     "Declaration & Payment",
   ];
+
+  function hasPendingClarification(obj) {
+    if (obj && typeof obj === "object") {
+      // If this object *is* a clarification node, check it:
+      if (
+        obj.hasOwnProperty("isClarificationRequired") &&
+        obj.isClarificationRequired === true &&
+        typeof obj.clarificationResponse === "string" &&
+        obj.clarificationResponse.trim() === ""
+      ) {
+        return true;
+      }
+
+      // Otherwise, recurse into every property (and every array element)
+      for (const key in obj) {
+        if (hasPendingClarification(obj[key])) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
 
   const getClarificationStepAllData = async (clarificationId) => {
     try {
@@ -91,6 +116,8 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
       getClarificationStepAllData(clarificationId);
     }
   }, [clarificationId]);
+
+  useEffect(() => {}, []);
 
   const renderEditComponent = (stepName) => {
     switch (stepName) {
@@ -163,22 +190,51 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
         </Accordion>
       ))}
 
-      <Grid container justifyContent="right" sx={{ mt: 2 }} size={{ xs: 12 }}>
+      <Grid container justifyContent="center" sx={{ mt: 2 }} size={{ xs: 12 }}>
         <Grid item>
           <Button
-            disabled={clarificationId === undefined ? true : false}
             variant="contained"
             color="success"
             onClick={() => {
-              if (clarificationId !== undefined) {
-                statusClarificationUpdate();
-              }
+              setDialogOpen(true);
             }}
           >
-            save
+            Submit to Coordinator
           </Button>
         </Grid>
       </Grid>
+      <Dialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        aria-labelledby="delete-dialog-title"
+      >
+        <DialogTitle id="delete-dialog-title">
+          Confirmation of Clarification Submission
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Are you sure you want to submit the clarification to the
+            coordinator? Once submitted, it cannot be edited.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button
+            color="error"
+            onClick={() => setDialogOpen(false)}
+            variant="outlined"
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={statusClarificationUpdate}
+            color="success"
+            variant="contained"
+            autoFocus
+          >
+            Submit
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }
