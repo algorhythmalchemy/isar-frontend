@@ -360,8 +360,14 @@ const ChatBot = () => {
   };
 
   const ChatBotClose = () => {
-    feedbackOpen = true;
-    setFeedbackOpen(feedbackOpen);
+    BotResponse = false;
+    setBotResponse(BotResponse);
+    var data = [...messages];
+    CloseTheChatBot();
+    setMessages([]);
+    setBotResponseCount(0);
+    // feedbackOpen = true;
+    // setFeedbackOpen(feedbackOpen);
   };
 
   const CloseTheChatBot = () => {
