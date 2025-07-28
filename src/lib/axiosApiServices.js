@@ -1013,14 +1013,14 @@ export const getPreviousChats = async (agentId, page, perPage) => {
 
 export const submitCollegeStep1 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `common/update-step-1?instituteId=${id}`;
+  const path = `common/update-step-1?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
 
 export const submitCollegeStep4 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `common/update-step-4?instituteId=${id}`;
+  const path = `common/update-step-4?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -1036,14 +1036,14 @@ export const getInstituteDetailsForID = async (instituteId) => {
 
 export const submitCollegeStep2 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `college/update-step-2?instituteId=${id}`;
+  const path = `college/update-step-2?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
 
 export const submitCollegeStep3 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `college/update-step-3?instituteId=${id}`;
+  const path = `college/update-step-3?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
