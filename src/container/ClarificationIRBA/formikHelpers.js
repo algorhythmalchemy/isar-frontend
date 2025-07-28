@@ -41,11 +41,7 @@ export const setBasicEligibility = (formik, eligibility = {}) => {
   );
 };
 
-export const handleGeneralInfo = async (
-  formik,
-  data = {},
-  getDistrictOptions
-) => {
+export const handleGeneralInfo = async (formik, data = {}) => {
   const {
     institutionDetails = {},
     communicationDetails = {},
@@ -62,14 +58,11 @@ export const handleGeneralInfo = async (
   );
   formik.setFieldValue("addressLine1", institutionDetails.addressLine1 || "");
   formik.setFieldValue("addressLine2", institutionDetails.addressLine2 || "");
-  formik.setFieldValue("state", institutionDetails.state?.stateId || "");
-
-  if (institutionDetails.state)
-    getDistrictOptions(institutionDetails.state?.stateId);
+  formik.setFieldValue("state", institutionDetails.state?.stateName || "");
 
   formik.setFieldValue(
     "district",
-    institutionDetails.district?.districtId || ""
+    institutionDetails.district?.districtName || ""
   );
   formik.setFieldValue("city", institutionDetails.townOrCity || "");
   formik.setFieldValue("pincode", institutionDetails.pincode || "");
@@ -129,7 +122,7 @@ export const handleGeneralInfo = async (
 
   formik.setFieldValue(
     "genderSpecific",
-    classificationForClg.genderClassification?.genderId || ""
+    classificationForClg.genderClassification?.genderCategory || ""
   );
   formik.setFieldValue(
     "natureByManagement",
@@ -138,7 +131,7 @@ export const handleGeneralInfo = async (
   formik.setFieldValue(
     "natureOfFunding",
     classificationForClg.natureByManagement?.privateCategory
-      ?.managementTypeId || ""
+      ?.managementTypeName || ""
   );
 
   formik.setFieldValue("maleStudents", studentEnrollment.male || "");
