@@ -1020,7 +1020,12 @@ export default function BasicEligibilityCollege({
               size={{ xs: 12 }}
             >
               <Grid item>
-                <Button type="submit" variant="contained" color="warning">
+                <Button
+                  type="submit"
+                  variant="contained"
+                  color="warning"
+                  disabled={status}
+                >
                   Update
                 </Button>
               </Grid>
