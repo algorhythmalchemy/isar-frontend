@@ -247,6 +247,7 @@ export default function AcademicInformation({
       programmes: [
         {
           level: "",
+          levelName: "",
           numberOfProgrammes: "",
           disciplines: [],
         },
@@ -1109,8 +1110,10 @@ export default function AcademicInformation({
                             autoComplete="off"
                             fullWidth
                             name={`programmes[${pIndex}].level`}
-                            value={prog.level}
-                            options={[{ label: prog.level, value: prog.level }]}
+                            value={prog.levelName}
+                            options={[
+                              { label: prog.levelName, value: prog.levelName },
+                            ]}
                             sx={styeleTextDropdwon}
                           />
                         </ClarifiableField>
