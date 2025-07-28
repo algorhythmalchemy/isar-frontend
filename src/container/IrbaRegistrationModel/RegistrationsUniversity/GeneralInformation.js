@@ -57,6 +57,7 @@ import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
+import CommonMessageBox from "../CommonMessageBox";
 
 export default function GeneralInformation({
   previewData,
@@ -65,6 +66,7 @@ export default function GeneralInformation({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   const theme = useTheme();
   const { notify } = useNotifier();
@@ -898,7 +900,7 @@ export default function GeneralInformation({
                 autoComplete="off"
                 disabled={
                   !formik?.values?.institutionDetails?.name
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -913,12 +915,12 @@ export default function GeneralInformation({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.name
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography color="error" variant="body2" mt={1}>
                     {
                       formik?.values?.institutionDetails?.name
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -927,7 +929,7 @@ export default function GeneralInformation({
                       label="Clarification message"
                       multiline
                       rows={2}
-                      name={`institutionDetails.name.clarificationResponse`}
+                      name="institutionDetails.name.clarificationResponse"
                       value={
                         getIn(
                           formik.values,
@@ -959,7 +961,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.name
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.name
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.name.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
               <Typography variant="h6">2.2 AISHE ID</Typography>
@@ -981,7 +995,7 @@ export default function GeneralInformation({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.aisheCertificateDocument
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 name={"aisheCertificate"}
                 value={values?.aisheCertificate}
@@ -1020,7 +1034,7 @@ export default function GeneralInformation({
               />
 
               {formik?.values?.institutionDetails?.aisheCertificateDocument
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1029,8 +1043,8 @@ export default function GeneralInformation({
                     sx={{ wordBreak: "break-word" }}
                   >
                     {
-                      !formik?.values?.institutionDetails
-                        ?.aisheCertificateDocument.clarificationMessage
+                      formik?.values?.institutionDetails
+                        ?.aisheCertificateDocument?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1071,7 +1085,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.aisheCertificateDocument
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.aisheCertificateDocument
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.aisheCertificateDocument.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6">2.3 Address Line 1</Typography>
@@ -1079,7 +1105,7 @@ export default function GeneralInformation({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.addressLine1
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 autoComplete="off"
                 // required
@@ -1094,7 +1120,7 @@ export default function GeneralInformation({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.addressLine1
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1104,7 +1130,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.addressLine1
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
 
@@ -1146,7 +1172,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.addressLine1
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.addressLine1
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.addressLine1.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Address Line 2 */}
@@ -1158,7 +1196,7 @@ export default function GeneralInformation({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.addressLine2
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 autoComplete="off"
                 fullWidth
@@ -1172,7 +1210,7 @@ export default function GeneralInformation({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.addressLine2
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1182,7 +1220,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.addressLine2
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1223,7 +1261,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.addressLine2
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.addressLine2
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.addressLine2.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* State/UT */}
@@ -1234,7 +1284,7 @@ export default function GeneralInformation({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.state
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1249,7 +1299,7 @@ export default function GeneralInformation({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.institutionDetails?.state
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1259,7 +1309,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.state
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
 
@@ -1301,7 +1351,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.state
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.state
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.state.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* District */}
@@ -1311,7 +1373,7 @@ export default function GeneralInformation({
               <SelectDropdown
                 disabled={
                   !formik?.values?.institutionDetails?.district
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1326,7 +1388,7 @@ export default function GeneralInformation({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.institutionDetails?.district
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1336,7 +1398,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.district
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1377,7 +1439,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.district
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.district
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.district.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Town/City */}
@@ -1387,7 +1461,7 @@ export default function GeneralInformation({
                 autoComplete="off"
                 disabled={
                   !formik?.values?.institutionDetails?.townOrCity
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1401,7 +1475,7 @@ export default function GeneralInformation({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.townOrCity
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1411,7 +1485,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.townOrCity
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1452,7 +1526,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.townOrCity
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.townOrCity
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.townOrCity.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Pincode */}
@@ -1461,7 +1547,7 @@ export default function GeneralInformation({
               <TextField
                 disabled={
                   !formik?.values?.institutionDetails?.pincode
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 autoComplete="off"
                 // required
@@ -1487,7 +1573,7 @@ export default function GeneralInformation({
                 }}
               />
               {formik?.values?.institutionDetails?.pincode
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1497,7 +1583,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.pincode
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1538,7 +1624,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.pincode
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.pincode
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.pincode.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             <Grid size={12}>
@@ -1562,7 +1660,7 @@ export default function GeneralInformation({
                         <Radio
                           disabled={
                             !formik?.values?.institutionDetails?.locationType
-                              ?.isClarificationRequired
+                              ?.isClarificationRequired || status
                           }
                           sx={{ color: "grey" }}
                         />
@@ -1573,7 +1671,7 @@ export default function GeneralInformation({
                 </RadioGroup>
 
                 {formik?.values?.institutionDetails?.locationType
-                  ?.isClarificationRequired && (
+                  ?.isClarificationRequired && !status ? (
                   <>
                     <Typography
                       component="div"
@@ -1583,7 +1681,7 @@ export default function GeneralInformation({
                     >
                       {
                         formik?.values?.institutionDetails?.locationType
-                          .clarificationMessage
+                          ?.clarificationMessage
                       }
                     </Typography>
                     <FormControl component="fieldset" fullWidth>
@@ -1624,7 +1722,19 @@ export default function GeneralInformation({
                       />
                     </FormControl>
                   </>
-                )}
+                ) : formik?.values?.institutionDetails?.locationType
+                    ?.isClarificationRequired && status ? (
+                  <CommonMessageBox
+                    message={
+                      formik?.values?.institutionDetails?.locationType
+                        ?.clarificationMessage
+                    }
+                    reply={getIn(
+                      formik.values,
+                      "institutionDetails.locationType.clarificationResponse"
+                    )}
+                  />
+                ) : null}
               </FormControl>
               <Grid size={12}>
                 {touched.location && errors.location && (
@@ -1643,7 +1753,7 @@ export default function GeneralInformation({
                 autoComplete="off"
                 disabled={
                   !formik?.values?.institutionDetails?.websiteUrl
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1657,7 +1767,7 @@ export default function GeneralInformation({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.websiteUrl
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1667,7 +1777,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.institutionDetails?.websiteUrl
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1708,7 +1818,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.websiteUrl
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.websiteUrl
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.websiteUrl.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             {/* Communication Details */}
             <Grid size={12}>
@@ -1727,7 +1849,7 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.communicationDetails?.headOfInstitution
-                          ?.isClarificationRequired
+                          ?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       // required
@@ -1747,7 +1869,7 @@ export default function GeneralInformation({
                     />
 
                     {formik?.values?.communicationDetails?.headOfInstitution
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -1799,7 +1921,19 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails?.headOfInstitution
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails
+                            ?.headOfInstitution?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.headOfInstitution.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* Designation */}
@@ -1810,7 +1944,7 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.communicationDetails?.headDesignation
-                          ?.isClarificationRequired
+                          ?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       // required
@@ -1830,7 +1964,7 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.communicationDetails?.headDesignation
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -1881,7 +2015,19 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails?.headDesignation
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails?.headDesignation
+                            ?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.headDesignation.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* Registered Mobile Number (with +91 and divider) */}
@@ -1998,11 +2144,12 @@ export default function GeneralInformation({
                       }}
                       disabled={
                         !formik?.values?.communicationDetails
-                          ?.alternateMobileNumber?.isClarificationRequired
+                          ?.alternateMobileNumber?.isClarificationRequired ||
+                        status
                       }
                     />
                     {formik?.values?.communicationDetails?.alternateMobileNumber
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2053,7 +2200,20 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails
+                        ?.alternateMobileNumber?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails
+                            ?.alternateMobileNumber?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.alternateMobileNumber.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* Registered Email */}
@@ -2090,7 +2250,7 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.communicationDetails?.alternateEmailId
-                          ?.isClarificationRequired
+                          ?.isClarificationRequired || status
                       }
                       fullWidth
                       name="instiAlternateEmail"
@@ -2110,7 +2270,7 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.communicationDetails?.alternateEmailId
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2120,7 +2280,7 @@ export default function GeneralInformation({
                         >
                           {
                             formik?.values?.communicationDetails
-                              ?.alternateEmailId.clarificationMessage
+                              ?.alternateEmailId?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2161,7 +2321,19 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails?.alternateEmailId
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails?.alternateEmailId
+                            ?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.alternateEmailId.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
                 </Grid>
               </Box>
@@ -2179,7 +2351,7 @@ export default function GeneralInformation({
                       autoComplete="off"
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.iqacDirectorName?.isClarificationRequired
+                          ?.iqacDirectorName?.isClarificationRequired || status
                       }
                       // required
                       fullWidth
@@ -2196,7 +2368,7 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails?.iqacDirectorName
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2248,7 +2420,20 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.iqacDirectorName?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.iqacDirectorName?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 2. Designation */}
@@ -2259,7 +2444,8 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.directorDesignation?.isClarificationRequired
+                          ?.directorDesignation?.isClarificationRequired ||
+                        status
                       }
                       autoComplete="off"
                       // required
@@ -2279,7 +2465,8 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails
-                      ?.directorDesignation?.isClarificationRequired && (
+                      ?.directorDesignation?.isClarificationRequired &&
+                    !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2289,7 +2476,7 @@ export default function GeneralInformation({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.directorDesignation.clarificationMessage
+                              ?.directorDesignation?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2330,7 +2517,20 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.directorDesignation?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.directorDesignation?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 3. Mobile Number */}
@@ -2341,7 +2541,8 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.primaryMobileNumber?.isClarificationRequired
+                          ?.primaryMobileNumber?.isClarificationRequired ||
+                        status
                       }
                       autoComplete="off"
                       // required
@@ -2395,7 +2596,8 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails
-                      ?.primaryMobileNumber?.isClarificationRequired && (
+                      ?.primaryMobileNumber?.isClarificationRequired &&
+                    !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2405,7 +2607,7 @@ export default function GeneralInformation({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.primaryMobileNumber.clarificationMessage
+                              ?.primaryMobileNumber?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2446,7 +2648,20 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.primaryMobileNumber?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.primaryMobileNumber?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 4. Alternate Mobile */}
@@ -2457,7 +2672,8 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.alternateMobileNumber?.isClarificationRequired
+                          ?.alternateMobileNumber?.isClarificationRequired ||
+                        status
                       }
                       autoComplete="off"
                       fullWidth
@@ -2511,7 +2727,8 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails
-                      ?.alternateMobileNumber?.isClarificationRequired && (
+                      ?.alternateMobileNumber?.isClarificationRequired &&
+                    !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2521,7 +2738,7 @@ export default function GeneralInformation({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.alternateMobileNumber.clarificationMessage
+                              ?.alternateMobileNumber?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2562,7 +2779,20 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.alternateMobileNumber?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.alternateMobileNumber?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 5. Official Email */}
@@ -2573,7 +2803,7 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.officialEmailId?.isClarificationRequired
+                          ?.officialEmailId?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       // required
@@ -2591,7 +2821,7 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails?.officialEmailId
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2601,7 +2831,7 @@ export default function GeneralInformation({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.officialEmailId.clarificationMessage
+                              ?.officialEmailId?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2642,7 +2872,19 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails?.officialEmailId
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.officialEmailId?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 6. Alternate Email */}
@@ -2653,7 +2895,7 @@ export default function GeneralInformation({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.alternateEmailId?.isClarificationRequired
+                          ?.alternateEmailId?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       fullWidth
@@ -2672,7 +2914,7 @@ export default function GeneralInformation({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails?.alternateEmailId
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2682,7 +2924,7 @@ export default function GeneralInformation({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.alternateEmailId.clarificationMessage
+                              ?.alternateEmailId?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2723,7 +2965,20 @@ export default function GeneralInformation({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.alternateEmailId?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.alternateEmailId?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
                 </Grid>
               </Box>
@@ -2738,7 +2993,7 @@ export default function GeneralInformation({
                 // required
                 disabled={
                   !formik?.values?.classification?.natureByAct
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 label={"Select"}
                 name={"natureOfUniversityAct"}
@@ -2771,7 +3026,7 @@ export default function GeneralInformation({
                 }}
               />
               {formik?.values?.classification?.natureByAct
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -2823,14 +3078,26 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.natureByAct
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.natureByAct
+                      .clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.natureByAct.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6">2.9 Special Status (If any) </Typography>
               <SelectDropdown
                 disabled={
                   !formik?.values?.classification?.specialStatus
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 fullWidth
                 label={"Select"}
@@ -2846,7 +3113,7 @@ export default function GeneralInformation({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.classification?.specialStatus
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -2897,7 +3164,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.specialStatus
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.specialStatus
+                      .clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.specialStatus.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
@@ -2906,7 +3185,7 @@ export default function GeneralInformation({
               <SelectDropdown
                 disabled={
                   !formik?.values?.classification?.natureByManagement
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 fullWidth
                 // required
@@ -2926,7 +3205,7 @@ export default function GeneralInformation({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.classification?.natureByManagement
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -2977,7 +3256,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.natureByManagement
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.natureByManagement
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.natureByManagement.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
@@ -2986,7 +3277,7 @@ export default function GeneralInformation({
               <SelectDropdown
                 disabled={
                   !formik?.values?.classification?.genderClassification
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 fullWidth
                 // required
@@ -3005,7 +3296,7 @@ export default function GeneralInformation({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.classification?.genderClassification
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -3015,7 +3306,7 @@ export default function GeneralInformation({
                   >
                     {
                       formik?.values?.classification?.genderClassification
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -3056,7 +3347,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.genderClassification
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.genderClassification
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.genderClassification.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Minority Status */}
@@ -3086,7 +3389,7 @@ export default function GeneralInformation({
                     label="Yes"
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                   />
                   <FormControlLabel
@@ -3095,12 +3398,12 @@ export default function GeneralInformation({
                     label="No"
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                   />
                 </RadioGroup>
                 {formik?.values?.minorityStatusObj?.minorityInstitution
-                  ?.isClarificationRequired && (
+                  ?.isClarificationRequired && !status ? (
                   <>
                     <Typography
                       component="div"
@@ -3110,7 +3413,7 @@ export default function GeneralInformation({
                     >
                       {
                         formik?.values?.minorityStatusObj?.minorityInstitution
-                          .clarificationMessage
+                          ?.clarificationMessage
                       }
                     </Typography>
 
@@ -3152,7 +3455,19 @@ export default function GeneralInformation({
                       />
                     </FormControl>
                   </>
-                )}
+                ) : formik?.values?.minorityStatusObj?.minorityInstitution
+                    ?.isClarificationRequired && status ? (
+                  <CommonMessageBox
+                    message={
+                      formik?.values?.minorityStatusObj?.minorityInstitution
+                        ?.clarificationMessage
+                    }
+                    reply={getIn(
+                      formik.values,
+                      "minorityStatusObj.minorityInstitution.clarificationResponse"
+                    )}
+                  />
+                ) : null}
               </FormControl>
               <Grid>
                 {touched.minorityStatus && errors.minorityStatus && (
@@ -3169,7 +3484,8 @@ export default function GeneralInformation({
                 <MuiFileUploadComponent
                   disabled={
                     !formik?.values?.minorityStatusObj
-                      ?.minorityCertificateDocument?.isClarificationRequired
+                      ?.minorityCertificateDocument?.isClarificationRequired ||
+                    status
                   }
                   name={"minorityStatusYes"}
                   value={values?.minorityStatusYes}
@@ -3209,7 +3525,7 @@ export default function GeneralInformation({
                   formik={formik}
                 />
                 {formik?.values?.minorityStatusObj?.minorityCertificateDocument
-                  ?.isClarificationRequired && (
+                  ?.isClarificationRequired && !status ? (
                   <>
                     <Typography
                       component="div"
@@ -3260,7 +3576,20 @@ export default function GeneralInformation({
                       />
                     </FormControl>
                   </>
-                )}
+                ) : formik?.values?.minorityStatusObj
+                    ?.minorityCertificateDocument?.isClarificationRequired &&
+                  status ? (
+                  <CommonMessageBox
+                    message={
+                      formik?.values?.minorityStatusObj
+                        ?.minorityCertificateDocument?.clarificationMessage
+                    }
+                    reply={getIn(
+                      formik.values,
+                      "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                    )}
+                  />
+                ) : null}
               </Grid>
             )}
 
@@ -3283,7 +3612,7 @@ export default function GeneralInformation({
                     label="Affiliating"
                     disabled={
                       !formik?.values?.classification?.type
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                   />
                   <FormControlLabel
@@ -3292,7 +3621,7 @@ export default function GeneralInformation({
                     label="Unitary"
                     disabled={
                       !formik?.values?.classification?.type
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                   />
                 </RadioGroup>
@@ -3303,8 +3632,8 @@ export default function GeneralInformation({
                 )}
               </FormControl>
 
-              {formik?.values?.classification?.type
-                ?.isClarificationRequired && (
+              {formik?.values?.classification?.type?.isClarificationRequired &&
+              !status ? (
                 <>
                   <Typography
                     component="div"
@@ -3352,7 +3681,18 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.type
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.type?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.type.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Specify Specific Type (Discipline) */}
@@ -3367,7 +3707,7 @@ export default function GeneralInformation({
                 // required
                 disabled={
                   !formik?.values?.classification?.discipline
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 label="Select"
                 name="specificType"
@@ -3380,7 +3720,7 @@ export default function GeneralInformation({
               />
 
               {formik?.values?.classification?.discipline
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -3431,7 +3771,19 @@ export default function GeneralInformation({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.discipline
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.discipline
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.discipline.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             {/* 12-15 Student counts */}
 
@@ -3514,12 +3866,12 @@ export default function GeneralInformation({
                         sx={textField}
                         disabled={
                           !formik?.values?.studentEnrollment?.[label1]
-                            ?.isClarificationRequired
+                            ?.isClarificationRequired || status
                         }
                       />
 
                       {formik?.values?.studentEnrollment?.[label1]
-                        ?.isClarificationRequired && (
+                        ?.isClarificationRequired && !status ? (
                         <>
                           <Typography
                             component="div"
@@ -3570,7 +3922,19 @@ export default function GeneralInformation({
                             />
                           </FormControl>
                         </>
-                      )}
+                      ) : formik?.values?.studentEnrollment?.[label1]
+                          ?.isClarificationRequired && status ? (
+                        <CommonMessageBox
+                          message={
+                            formik?.values?.studentEnrollment?.[label1]
+                              ?.clarificationMessage
+                          }
+                          reply={getIn(
+                            formik.values,
+                            `studentEnrollment[${label1}].clarificationResponse`
+                          )}
+                        />
+                      ) : null}
                     </Grid>
                   )
                 )}
@@ -3629,7 +3993,7 @@ export default function GeneralInformation({
                           <TextField
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.cycle?.isClarificationRequired
+                                ?.cycle?.isClarificationRequired || status
                             }
                             autoComplete="off"
                             // required
@@ -3655,7 +4019,7 @@ export default function GeneralInformation({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]?.cycle
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3707,7 +4071,19 @@ export default function GeneralInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.cycle?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.cycle?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].cycle.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
                         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                           {/* <TextField
@@ -3725,7 +4101,7 @@ export default function GeneralInformation({
                           <SelectDropdown
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.grade?.isClarificationRequired
+                                ?.grade?.isClarificationRequired || status
                             }
                             fullWidth
                             // required
@@ -3763,7 +4139,7 @@ export default function GeneralInformation({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]?.grade
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3814,13 +4190,25 @@ export default function GeneralInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.grade?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.grade?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].grade.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
                         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                           <TextField
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.cgpa?.isClarificationRequired
+                                ?.cgpa?.isClarificationRequired || status
                             }
                             autoComplete="off"
                             // required
@@ -3849,7 +4237,7 @@ export default function GeneralInformation({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]?.cgpa
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3900,13 +4288,26 @@ export default function GeneralInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.cgpa?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.cgpa?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].cgpa.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
                         <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                           <DatePicker
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.declarationDate?.isClarificationRequired
+                                ?.declarationDate?.isClarificationRequired ||
+                              status
                             }
                             label="Date of Declaration"
                             name={`previouslyAccreditedYes[${index}].declarationDate`}
@@ -3951,7 +4352,8 @@ export default function GeneralInformation({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]
-                            ?.declarationDate?.isClarificationRequired && (
+                            ?.declarationDate?.isClarificationRequired &&
+                          !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -4002,7 +4404,20 @@ export default function GeneralInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.declarationDate?.isClarificationRequired &&
+                            status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.declarationDate?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].declarationDate.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
 
                         {/* <Grid size={12}>
@@ -4052,7 +4467,12 @@ export default function GeneralInformation({
               size={{ xs: 12 }}
             >
               <Grid item>
-                <Button variant="contained" color="warning" type="submit">
+                <Button
+                  variant="contained"
+                  color="warning"
+                  type="submit"
+                  disabled={status}
+                >
                   Update
                 </Button>
               </Grid>
