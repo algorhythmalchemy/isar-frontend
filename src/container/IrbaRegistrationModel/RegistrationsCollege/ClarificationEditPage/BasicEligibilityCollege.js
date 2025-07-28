@@ -665,7 +665,7 @@ export default function BasicEligibilityCollege({
               ) : fieldEstablishmentInfoDate?.isClarificationRequired &&
                 status ? (
                 <CommonMessageBox
-                  messagen={fieldEstablishmentInfoDate?.clarificationMessage}
+                  message={fieldEstablishmentInfoDate?.clarificationMessage}
                   reply={formik?.values?.doeotuDateClarificationResponse}
                 />
               ) : null}
@@ -762,7 +762,7 @@ export default function BasicEligibilityCollege({
               ) : fieldEstablishmentInfoDocument?.isClarificationRequired &&
                 status ? (
                 <CommonMessageBox
-                  messagen={fieldEstablishmentInfoDate?.clarificationMessage}
+                  message={fieldEstablishmentInfoDate?.clarificationMessage}
                   reply={formik?.values?.doeotuClarificationResponse}
                 />
               ) : null}
@@ -911,7 +911,7 @@ export default function BasicEligibilityCollege({
                   ) : fieldEstablishmentInfoYear1?.isClarificationRequired &&
                     status ? (
                     <CommonMessageBox
-                      messagen={
+                      message={
                         fieldEstablishmentInfoYear1?.clarificationMessage
                       }
                       reply={formik?.values?.startYear1ClarificationResponse}
@@ -1025,7 +1025,7 @@ export default function BasicEligibilityCollege({
                   ) : fieldEstablishmentInfoYear2?.isClarificationRequired &&
                     status ? (
                     <CommonMessageBox
-                      messagen={
+                      message={
                         fieldEstablishmentInfoYear2?.clarificationMessage
                       }
                       reply={formik?.values?.startYear2ClarificationResponse}

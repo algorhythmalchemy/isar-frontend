@@ -44,6 +44,7 @@ import FormHelperText from "@mui/material/FormHelperText";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { formatToMonthInput } from "@/utils/helper";
 import { useRouter } from "next/router";
+import CommonMessageBox from "../CommonMessageBox";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -72,6 +73,7 @@ export default function BasicEligibilityCollege({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   const { userInfo } = useAuth();
 
@@ -556,7 +558,8 @@ export default function BasicEligibilityCollege({
             </Grid>
             <Grid size={12}>
               <Typography variant="h6">
-                1.2 Date of establishment of the University {requireSpan()}
+                1.2 Month and Year of Establishment of the University{" "}
+                {requireSpan()}
                 <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
               </Typography>
             </Grid>
@@ -564,7 +567,8 @@ export default function BasicEligibilityCollege({
               <Box id="establishmentDate">
                 <DatePicker
                   disabled={
-                    !fieldEstablishmentInfoDate?.isClarificationRequired
+                    !fieldEstablishmentInfoDate?.isClarificationRequired ||
+                    status
                   }
                   views={["year", "month"]} // 👈 Allows only Month-Year selection
                   label="Select date (MM-YYYY)"
@@ -599,49 +603,58 @@ export default function BasicEligibilityCollege({
                     },
                   }}
                 />
-                <Typography
-                  sx={{
-                    color: "red",
-                  }}
-                >
-                  {fieldEstablishmentInfoDate?.clarificationMessage}
-                </Typography>
-                {fieldEstablishmentInfoDate?.isClarificationRequired && (
-                  <FormControl
-                    fullWidth
-                    error={
-                      touched.doeotuDateClarificationResponse &&
-                      Boolean(errors.doeotuDateClarificationResponse)
-                    }
-                  >
-                    <TextField
-                      required={
-                        fieldEstablishmentInfoDate.isClarificationRequired
-                      }
-                      sx={textAreaStyle}
-                      label="clarification message"
-                      name="doeotuDateClarificationResponse"
-                      multiline
-                      rows={2} // You can adjust this number based on the desired height
-                      value={formik.values.doeotuDateClarificationResponse}
-                      onChange={(e) => {
-                        formik.setFieldValue(
-                          "doeotuDateClarificationResponse",
-                          e.target.value
-                        );
+                {fieldEstablishmentInfoDate?.isClarificationRequired &&
+                !status ? (
+                  <>
+                    <Typography
+                      sx={{
+                        color: "red",
                       }}
-                      onBlur={handleBlur}
+                    >
+                      {fieldEstablishmentInfoDate?.clarificationMessage}
+                    </Typography>
+                    <FormControl
+                      fullWidth
                       error={
                         touched.doeotuDateClarificationResponse &&
                         Boolean(errors.doeotuDateClarificationResponse)
                       }
-                      helperText={
-                        touched.doeotuDateClarificationResponse &&
-                        errors.doeotuDateClarificationResponse
-                      }
-                    />
-                  </FormControl>
-                )}
+                    >
+                      <TextField
+                        required={
+                          fieldEstablishmentInfoDate.isClarificationRequired
+                        }
+                        sx={textAreaStyle}
+                        label="clarification message"
+                        name="doeotuDateClarificationResponse"
+                        multiline
+                        rows={2} // You can adjust this number based on the desired height
+                        value={formik.values.doeotuDateClarificationResponse}
+                        onChange={(e) => {
+                          formik.setFieldValue(
+                            "doeotuDateClarificationResponse",
+                            e.target.value
+                          );
+                        }}
+                        onBlur={handleBlur}
+                        error={
+                          touched.doeotuDateClarificationResponse &&
+                          Boolean(errors.doeotuDateClarificationResponse)
+                        }
+                        helperText={
+                          touched.doeotuDateClarificationResponse &&
+                          errors.doeotuDateClarificationResponse
+                        }
+                      />
+                    </FormControl>
+                  </>
+                ) : fieldEstablishmentInfoDate?.isClarificationRequired &&
+                  status ? (
+                  <CommonMessageBox
+                    message={fieldEstablishmentInfoDate?.clarificationMessage}
+                    reply={formik?.values?.doeotuDateClarificationResponse}
+                  />
+                ) : null}
               </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 8 }}>
@@ -653,7 +666,8 @@ export default function BasicEligibilityCollege({
               >
                 <MuiFileUploadComponent
                   disabled={
-                    !fieldEstablishmentInfoDocument?.isClarificationRequired
+                    !fieldEstablishmentInfoDocument?.isClarificationRequired ||
+                    status
                   }
                   name={"doeotu"}
                   value={values?.doeotu}
@@ -692,48 +706,57 @@ export default function BasicEligibilityCollege({
                 />
               </Box>
 
-              <Typography
-                sx={{
-                  color: "red",
-                }}
-              >
-                {fieldEstablishmentInfoDocument?.clarificationMessage}
-              </Typography>
-
-              {fieldEstablishmentInfoDocument?.isClarificationRequired && (
-                <FormControl
-                  error={
-                    touched.doeotuClarificationResponse &&
-                    Boolean(errors.doeotuClarificationResponse)
-                  }
-                >
-                  <TextField
-                    required={
-                      fieldEstablishmentInfoDocument.isClarificationRequired
-                    }
-                    sx={textAreaStyle}
-                    label="clarification message"
-                    name="doeotuClarificationResponse"
-                    multiline
-                    rows={2} // You can adjust this number based on the desired height
-                    value={formik.values.doeotuClarificationResponse}
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        "doeotuClarificationResponse",
-                        e.target.value
-                      );
+              {fieldEstablishmentInfoDocument?.isClarificationRequired &&
+              !status ? (
+                <>
+                  {" "}
+                  <Typography
+                    sx={{
+                      color: "red",
                     }}
+                  >
+                    {fieldEstablishmentInfoDocument?.clarificationMessage}
+                  </Typography>
+                  <FormControl
                     error={
                       touched.doeotuClarificationResponse &&
                       Boolean(errors.doeotuClarificationResponse)
                     }
-                    helperText={
-                      touched.doeotuClarificationResponse &&
-                      errors.doeotuClarificationResponse
-                    }
-                  />
-                </FormControl>
-              )}
+                  >
+                    <TextField
+                      required={
+                        fieldEstablishmentInfoDocument.isClarificationRequired
+                      }
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="doeotuClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.doeotuClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "doeotuClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                      error={
+                        touched.doeotuClarificationResponse &&
+                        Boolean(errors.doeotuClarificationResponse)
+                      }
+                      helperText={
+                        touched.doeotuClarificationResponse &&
+                        errors.doeotuClarificationResponse
+                      }
+                    />
+                  </FormControl>
+                </>
+              ) : fieldEstablishmentInfoDocument?.isClarificationRequired &&
+                status ? (
+                <CommonMessageBox
+                  message={fieldEstablishmentInfoDate?.clarificationMessage}
+                  reply={formik?.values?.doeotuClarificationResponse}
+                />
+              ) : null}
             </Grid>
 
             <Grid size={12}>
@@ -784,11 +807,12 @@ export default function BasicEligibilityCollege({
                         error={touched.startYear1 && Boolean(errors.startYear1)}
                       >
                         <InputLabel id="startYear1-label">
-                          First latest Batch
+                          Latest Batch
                         </InputLabel>
                         <Select
                           disabled={
-                            !fieldEstablishmentInfoYear1?.isClarificationRequired
+                            !fieldEstablishmentInfoYear1?.isClarificationRequired ||
+                            status
                           }
                           labelId="startYear1-label"
                           name="startYear1"
@@ -813,50 +837,63 @@ export default function BasicEligibilityCollege({
                         </FormHelperText>
                       </FormControl>
                     </Box>
-                    <Typography
-                      sx={{
-                        color: "red",
-                      }}
-                    >
-                      {fieldEstablishmentInfoYear1?.clarificationMessage}
-                    </Typography>
 
-                    {fieldEstablishmentInfoYear1?.isClarificationRequired && (
-                      <FormControl
-                        component="fieldset"
-                        fullWidth
-                        error={
-                          touched.startYear1ClarificationResponse &&
-                          Boolean(errors.startYear1ClarificationResponse)
-                        }
-                      >
-                        <TextField
-                          required={
-                            fieldEstablishmentInfoYear1?.isClarificationRequired
-                          }
-                          sx={textAreaStyle}
-                          label="clarification message"
-                          name="startYear1ClarificationResponse"
-                          multiline
-                          rows={2} // You can adjust this number based on the desired height
-                          value={formik.values.startYear1ClarificationResponse}
-                          onChange={(e) => {
-                            formik.setFieldValue(
-                              "startYear1ClarificationResponse",
-                              e.target.value
-                            );
+                    {fieldEstablishmentInfoYear1?.isClarificationRequired &&
+                    !status ? (
+                      <>
+                        <Typography
+                          sx={{
+                            color: "red",
                           }}
+                        >
+                          {fieldEstablishmentInfoYear1?.clarificationMessage}
+                        </Typography>
+                        <FormControl
+                          component="fieldset"
+                          fullWidth
                           error={
                             touched.startYear1ClarificationResponse &&
                             Boolean(errors.startYear1ClarificationResponse)
                           }
-                          helperText={
-                            touched.startYear1ClarificationResponse &&
-                            errors.startYear1ClarificationResponse
-                          }
-                        />
-                      </FormControl>
-                    )}
+                        >
+                          <TextField
+                            required={
+                              fieldEstablishmentInfoYear1?.isClarificationRequired
+                            }
+                            sx={textAreaStyle}
+                            label="clarification message"
+                            name="startYear1ClarificationResponse"
+                            multiline
+                            rows={2} // You can adjust this number based on the desired height
+                            value={
+                              formik.values.startYear1ClarificationResponse
+                            }
+                            onChange={(e) => {
+                              formik.setFieldValue(
+                                "startYear1ClarificationResponse",
+                                e.target.value
+                              );
+                            }}
+                            error={
+                              touched.startYear1ClarificationResponse &&
+                              Boolean(errors.startYear1ClarificationResponse)
+                            }
+                            helperText={
+                              touched.startYear1ClarificationResponse &&
+                              errors.startYear1ClarificationResponse
+                            }
+                          />
+                        </FormControl>
+                      </>
+                    ) : fieldEstablishmentInfoYear1?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          fieldEstablishmentInfoYear1?.clarificationMessage
+                        }
+                        reply={formik?.values?.startYear1ClarificationResponse}
+                      />
+                    ) : null}
                   </Grid>
                 </Grid>
 
@@ -875,7 +912,8 @@ export default function BasicEligibilityCollege({
                       </InputLabel>
                       <Select
                         disabled={
-                          !fieldEstablishmentInfoYear2?.isClarificationRequired
+                          !fieldEstablishmentInfoYear2?.isClarificationRequired ||
+                          status
                         }
                         labelId="startYear1-label"
                         name="startYear2"
@@ -917,49 +955,60 @@ export default function BasicEligibilityCollege({
                   sx={textField}
                   required
                 /> */}
-                  {fieldEstablishmentInfoYear2?.isClarificationRequired && (
-                    <FormControl
-                      component="fieldset"
-                      fullWidth
-                      error={
-                        touched.startYear2ClarificationResponse &&
-                        Boolean(errors.startYear2ClarificationResponse)
-                      }
-                    >
-                      <TextField
-                        required={
-                          fieldEstablishmentInfoYear2?.isClarificationRequired
-                        }
-                        sx={textAreaStyle}
-                        label="clarification message"
-                        name="startYear2ClarificationResponse"
-                        multiline
-                        rows={2} // You can adjust this number based on the desired height
-                        value={formik.values.startYear2ClarificationResponse}
-                        onChange={(e) => {
-                          formik.setFieldValue(
-                            "startYear2ClarificationResponse",
-                            e.target.value
-                          );
+                  {fieldEstablishmentInfoYear2?.isClarificationRequired &&
+                  !status ? (
+                    <>
+                      <Typography
+                        sx={{
+                          color: "red",
                         }}
+                      >
+                        {fieldEstablishmentInfoYear2?.clarificationMessage}
+                      </Typography>
+                      <FormControl
+                        component="fieldset"
+                        fullWidth
                         error={
                           touched.startYear2ClarificationResponse &&
                           Boolean(errors.startYear2ClarificationResponse)
                         }
-                        helperText={
-                          touched.startYear2ClarificationResponse &&
-                          errors.startYear2ClarificationResponse
-                        }
-                      />
-                    </FormControl>
-                  )}
-                  <Typography
-                    sx={{
-                      color: "red",
-                    }}
-                  >
-                    {fieldEstablishmentInfoYear2?.clarificationMessage}
-                  </Typography>
+                      >
+                        <TextField
+                          required={
+                            fieldEstablishmentInfoYear2?.isClarificationRequired
+                          }
+                          sx={textAreaStyle}
+                          label="clarification message"
+                          name="startYear2ClarificationResponse"
+                          multiline
+                          rows={2} // You can adjust this number based on the desired height
+                          value={formik.values.startYear2ClarificationResponse}
+                          onChange={(e) => {
+                            formik.setFieldValue(
+                              "startYear2ClarificationResponse",
+                              e.target.value
+                            );
+                          }}
+                          error={
+                            touched.startYear2ClarificationResponse &&
+                            Boolean(errors.startYear2ClarificationResponse)
+                          }
+                          helperText={
+                            touched.startYear2ClarificationResponse &&
+                            errors.startYear2ClarificationResponse
+                          }
+                        />
+                      </FormControl>
+                    </>
+                  ) : fieldEstablishmentInfoYear2?.isClarificationRequired &&
+                    status ? (
+                    <CommonMessageBox
+                      message={
+                        fieldEstablishmentInfoYear2?.clarificationMessage
+                      }
+                      reply={formik?.values?.startYear2ClarificationResponse}
+                    />
+                  ) : null}
                 </Grid>
               </>
             )}
