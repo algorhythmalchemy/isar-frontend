@@ -21,7 +21,6 @@ import GeneralInformationCollege from "./GeneralInformationCollege";
 import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
 import AcademicInformationCollege from "./AcademicInformationCollege";
 import { useDispatch, useSelector } from "react-redux";
-import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import ClarificationTable from "../ClarificationTable";
 import {
@@ -43,6 +42,7 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import { getOrdinalSuffix } from "@/utils/helper";
 import InstitutionActionButtons from "../InstitutionActionButtons";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const steps = [
   "Basic Eligibility",
@@ -63,7 +63,6 @@ const ClarificationCollege = () => {
   const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
   const [unsavedChanges, setUnsavedChanges] = useState({});
-  const loader = useSelector((state) => state?.ui?.loader);
   const [showSummary, setShowSummary] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
@@ -95,7 +94,7 @@ const ClarificationCollege = () => {
       return;
     }
     setVersionData(null);
-    dispatch(setLoader(true));
+    setLoading(true);
 
     getInstituteDataByVersion(institutionData.instituteId, newValue)
       .then((res) => {
@@ -114,7 +113,7 @@ const ClarificationCollege = () => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
         setTabValue(newValue);
       });
   };
@@ -137,7 +136,7 @@ const ClarificationCollege = () => {
 
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
-      dispatch(setLoader(true));
+      setLoading(true);
 
       createClarification(
         institutionData?.instituteId,
@@ -181,7 +180,7 @@ const ClarificationCollege = () => {
           }
         })
         .finally(() => {
-          dispatch(setLoader(false));
+          setLoading(false);
         });
     }
   };
@@ -262,7 +261,7 @@ const ClarificationCollege = () => {
   };
 
   const handlePreClarificationAll = (id) => {
-    dispatch(setLoader(true));
+    setLoading(true);
     getClarificationStepAll(id)
       .then((res) => {
         if (res) {
@@ -311,7 +310,7 @@ const ClarificationCollege = () => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
@@ -368,7 +367,7 @@ const ClarificationCollege = () => {
   const handleReview = (row) => {
     if (!row?.id) return;
     const { id: clarificationId, status } = row;
-    dispatch(setLoader(true));
+    setLoading(true);
     statusClarification(clarificationId, STATUS_CLARIFICATIONS?.REVIEW)
       .then((res) => {
         if (res) {
@@ -403,7 +402,7 @@ const ClarificationCollege = () => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
@@ -468,7 +467,7 @@ const ClarificationCollege = () => {
   };
 
   const handleSubmitClarification = (status) => {
-    dispatch(setLoader(true));
+    setLoading(true);
     statusClarification(clarificationId, status)
       .then((res) => {
         if (res) {
@@ -499,7 +498,7 @@ const ClarificationCollege = () => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
@@ -527,13 +526,13 @@ const ClarificationCollege = () => {
         }
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
   useEffect(() => {
     if (institutionData?.instituteId) {
-      dispatch(setLoader(true));
+      setLoading(true);
       getInitData();
       getInstituteDetails(institutionData?.instituteId)
         .then((res) => {
@@ -556,14 +555,14 @@ const ClarificationCollege = () => {
           });
         })
         .finally(() => {
-          dispatch(setLoader(false));
+          setLoading(false);
         });
     }
   }, [institutionData]);
 
   // --- Main Render Logic ---
 
-  if (loader) {
+  if (loading) {
     return (
       <Box p={3}>
         <Typography variant="h6">Loading Institute Details...</Typography>
@@ -614,6 +613,7 @@ const ClarificationCollege = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Grid container spacing={2}>
         <Grid size={12}>
           <Paper sx={{ p: 1 }} elevation={3}>

@@ -1,32 +1,23 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import React, { useEffect, useState, useRef } from "react";
-import FeildShower from "../FeildShower";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../HelpToolTip";
 import Container from "@mui/material/Container";
 import { useTheme } from "@mui/material/styles";
-import TextField from "@mui/material/TextField";
-import DownloadIcon from "@mui/icons-material/Download";
-import {
-  fallbackSchema,
-  maxDate,
-  maxYear,
-  minYear,
-} from "../validationSchemas";
+
+import { fallbackSchema, maxDate, minYear } from "../validationSchemas";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import FormControl from "@mui/material/FormControl";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import dayjs from "dayjs";
-import { useDispatch, useSelector } from "react-redux";
-import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
+import { useSelector } from "react-redux";
 import { useFormik } from "formik";
 import { textField } from "../../../styles/TextFieldStyle";
 import YearDropdown from "@/components/CustomInput/YearDropdown";
-import PopupDialog from "@/container/Auth/PoppupDialog";
 import { setBasicEligibility } from "../formikHelpers";
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
@@ -35,10 +26,10 @@ import {
   useClarificationMapper,
 } from "@/components/Clarification/clarificationMapper";
 import { clarificationStep1 } from "@/lib/axiosApiServices";
-import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
+import NaaCLoader from "@/components/NaaCLoader";
 
 /* Icon ends */
 
@@ -50,17 +41,13 @@ export default function BasicEligibilityCollege({
   targetField,
 }) {
   const theme = useTheme();
-  const dispatch = useDispatch();
   const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-  const [openPopup, setOpenPopup] = useState(false);
   const [payload, setPayload] = useState(null);
-  const [popupMessage, setPopupMessage] = useState("");
-  const [popupTitle, setPopupTitle] = useState("Notice");
-  const requiredFields = ["doeotuDate", "doeotu", "bostugrad"];
+  const [loading, setLoading] = useState(false);
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -124,32 +111,6 @@ export default function BasicEligibilityCollege({
     // 3. Close the dialog
     closeClarificationDialog();
   };
-  // const saveClarificationMessage = async () => {
-  //   const field = clarificationDialog.fieldName;
-  //   const message = clarificationDialog.message;
-
-  //   if (!field || !message?.trim()) return;
-
-  //   // 1. Update Formik state (optional for UI)
-  //   await formik.setFieldValue(`clarificationData.${field}`, {
-  //     isClarificationRequired: true,
-  //     clarificationMessage: message,
-  //   });
-
-  //   // 2. Build payload using combined data (old + new message)
-  //   const newClarificationData = {
-  //     ...formik.values.clarificationData,
-  //     [field]: {
-  //       isClarificationRequired: true,
-  //       clarificationMessage: message,
-  //     },
-  //   };
-
-  //   const savedPayload = getClarificationPayload(newClarificationData);
-  //   setPayload(savedPayload);
-  //   // 3. Close dialog
-  //   closeClarificationDialog();
-  // };
 
   const formik = useFormik({
     initialValues: {
@@ -169,63 +130,14 @@ export default function BasicEligibilityCollege({
     onSubmit: (values) => {},
   });
 
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
+  const { values, touched, errors } = formik;
 
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
 
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
-  );
-
-  const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
-  const minStartYear1 = values?.doeotuDate
-    ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
-    : dayjs(minYear);
-
-  const minStartYear2 = values?.doeotuDate
-    ? dayjs(values.doeotuDate).add(2, "year").startOf("year")
-    : dayjs(minYear);
-
-  const downloadPDF = () => {
-    const link = document.createElement("a");
-    link.href = `https://naacweb-dcstaging.hyderabad.cdac.in/College-Affidavit.doc`;
-    link.download = "College-Affidavit.doc";
-    link.target = "_blank";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const showMobileConflictPopup = () => {
-    setPopupTitle(
-      "Whether the College has record of atleast two batches of students graduated?"
-    );
-    setPopupMessage("You are not eligible for submission.");
-    setOpenPopup(true);
-  };
-  const handleChangeForNo = (event) => {
-    const value = event.target.value;
-    formik.setFieldValue("bostugrad", value);
-    if (value === "no") {
-      showMobileConflictPopup();
-    }
-  };
-
   const handleSubmit = async () => {
-    dispatch(setLoader(true));
+    setLoading(true);
     const merged = deepMerge(clarificationData, payload);
 
     try {
@@ -254,79 +166,7 @@ export default function BasicEligibilityCollege({
         },
       });
     } finally {
-      dispatch(setLoader(false));
-    }
-  };
-  // file releted functions
-
-  const handleFileSelect = (file, error, fieldName) => {
-    if (error) {
-      formik.setFieldError(fieldName, error);
-      formik.setFieldValue(fieldName, null);
-    } else if (file) {
-      const isPdf =
-        file.type === "application/pdf" &&
-        file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
-        formik.setFieldValue(fieldName, null);
-      } else {
-        formik.setFieldValue(fieldName, file);
-      }
-    }
-  };
-
-  const handleFileClear = (fieldName) => {
-    formik.setFieldValue(`${fieldName}`, null);
-    formik.setFieldValue(`${fieldName}FileId`, null);
-    formik.setFieldValue(`${fieldName}FileUrl`, null);
-  };
-
-  const handleUploadSuccess = (response, fieldName) => {
-    if (response?.data?.mediaId) {
-      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-      formik.setFieldValue(
-        `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
-      );
-    }
-    return;
-  };
-
-  const handleUpload = async (file, fieldName, instituteDetails) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("mediaPurpose", "testing");
-    const existingMediaId = formik.values?.[`${fieldName}FileId`];
-    const UpdatedFormData = new FormData();
-    if (existingMediaId) {
-      UpdatedFormData.append("file", file);
-      UpdatedFormData.append("mediaVersionId", existingMediaId);
-    }
-    try {
-      const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData)
-        : await UploadFile(formData);
-      if (res?.status === 200 || res?.success) {
-        return res;
-      } else {
-        return {
-          success: false,
-          error: res?.message || "Unexpected server error.",
-        };
-      }
-    } catch (error) {
-      showSnackbar(
-        error?.response?.data?.message ||
-          (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
-        "error"
-      );
-
-      return {
-        success: false,
-      };
+      setLoading(false);
     }
   };
 
@@ -393,17 +233,7 @@ export default function BasicEligibilityCollege({
 
   return (
     <Box>
-      <FeildShower
-        title="1. Basic Eligibility"
-        answered={answered}
-        total={total}
-      />
-      <PopupDialog
-        open={openPopup}
-        onClose={() => setOpenPopup(false)}
-        title={popupTitle}
-        message={popupMessage}
-      />
+      {loading && <NaaCLoader />}
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           <Grid size={12}>
@@ -428,22 +258,12 @@ export default function BasicEligibilityCollege({
                   label="Select date (MM-YYYY)"
                   name="doeotuDate"
                   value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
-                  onChange={(value) => {
-                    formik.setFieldValue("doeotuDate", value);
-                  }}
-                  onBlur={() => formik.setFieldTouched("doeotuDate", true)}
                   minDate={dayjs(minYear)}
                   maxDate={dayjs(maxDate)}
                   slotProps={{
                     textField: {
                       required: true,
-                      helperText:
-                        formik.touched.doeotuDate && formik.errors.doeotuDate
-                          ? formik.errors.doeotuDate
-                          : " ",
-
                       size: "small",
-                      style: textField,
                     },
                   }}
                 />
@@ -467,32 +287,16 @@ export default function BasicEligibilityCollege({
                   <MuiFileUploadComponent
                     name={"doeotu"}
                     value={values?.doeotu}
-                    onClear={() => {
-                      handleFileClear("doeotu");
-                      dispatch(setUploadFileTitle(false));
-                    }}
+                    onClear={() => {}}
                     acceptedFileTypes=".pdf"
-                    onFileSelect={(file, error) => {
-                      handleFileSelect(file, error, "doeotu");
-                      if (file != null) {
-                        dispatch(setUploadFileTitle(true));
-                      }
-                    }}
-                    onUpload={async (file) => {
-                      const response = await handleUpload(file, "doeotu");
-                      if (response?.success) {
-                        handleUploadSuccess(response, "doeotu");
-                        dispatch(setUploadFileTitle(false));
-                        return response;
-                      }
-                    }}
+                    onFileSelect={(file, error) => {}}
+                    onUpload={async (file) => {}}
                     maxFileSizeMB={values.doeotuFileSize}
                     fullWidth
                     fError={
                       errors?.doeotuFileId ||
                       (isUpload && `Click the upload icon to upload the PDF.`)
                     }
-                    onBlur={handleBlur}
                     title={"Choose a file"}
                     mediaId={values.doeotuFileId || ""}
                     formik={formik}
@@ -514,8 +318,6 @@ export default function BasicEligibilityCollege({
                   row
                   name="bostugrad"
                   value={values?.bostugrad}
-                  onChange={handleChangeForNo}
-                  onBlur={handleBlur}
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
@@ -555,13 +357,8 @@ export default function BasicEligibilityCollege({
                       name="startYear1"
                       label="Academic Year1"
                       value={values?.startYear1}
-                      onChange={(val) => {
-                        setFieldValue("startYear1", val);
-                      }}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
                       maxYear={values?.startYear1}
-                      error={touched.startYear1 && Boolean(errors.startYear1)}
-                      helperText={touched.startYear1 && errors.startYear1}
                       sx={textField}
                       disabled={clarificationId}
                       required
@@ -586,13 +383,8 @@ export default function BasicEligibilityCollege({
                       name="startYear2"
                       label="Academic Year2"
                       value={values?.startYear2}
-                      onChange={(val) => {
-                        setFieldValue("startYear2", val);
-                      }}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
                       maxYear={values?.startYear2}
-                      error={touched.startYear2 && Boolean(errors.startYear2)}
-                      helperText={touched.startYear2 && errors.startYear2}
                       sx={textField}
                       disabled={clarificationId}
                       required
@@ -608,6 +400,7 @@ export default function BasicEligibilityCollege({
                 onClick={handleSubmit}
                 variant="contained"
                 disabled={payload === null ? true : false}
+                loading={loading}
               >
                 {" "}
                 Save
