@@ -582,7 +582,9 @@ export default function BasicEligibilityCollege({
               /> */}
 
               <DatePicker
-                disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
+                disabled={
+                  !fieldEstablishmentInfoDate?.isClarificationRequired || status
+                }
                 views={["year", "month"]} // 👈 Allows only Month-Year selection
                 label="Select date (MM-YYYY)"
                 name="doeotuDate"
@@ -636,7 +638,6 @@ export default function BasicEligibilityCollege({
                       required={
                         fieldEstablishmentInfoDate.isClarificationRequired
                       }
-                      disabled={status}
                       sx={textAreaStyle}
                       label="clarification message"
                       name="doeotuDateClarificationResponse"
@@ -677,7 +678,8 @@ export default function BasicEligibilityCollege({
               >
                 <MuiFileUploadComponent
                   disabled={
-                    !fieldEstablishmentInfoDocument?.isClarificationRequired
+                    !fieldEstablishmentInfoDocument?.isClarificationRequired ||
+                    status
                   }
                   name={"doeotu"}
                   value={values?.doeotu}
@@ -734,7 +736,6 @@ export default function BasicEligibilityCollege({
                       required={
                         fieldEstablishmentInfoDocument.isClarificationRequired
                       }
-                      disabled={status}
                       sx={textAreaStyle}
                       label="clarification message"
                       name="doeotuClarificationResponse"
@@ -835,7 +836,8 @@ export default function BasicEligibilityCollege({
                       </InputLabel>
                       <Select
                         disabled={
-                          !fieldEstablishmentInfoYear1?.isClarificationRequired
+                          !fieldEstablishmentInfoYear1?.isClarificationRequired ||
+                          status
                         }
                         labelId="startYear1-label"
                         name="startYear1"
@@ -883,7 +885,6 @@ export default function BasicEligibilityCollege({
                           required={
                             fieldEstablishmentInfoYear1?.isClarificationRequired
                           }
-                          disabled={status}
                           sx={textAreaStyle}
                           label="clarification message"
                           name="startYear1ClarificationResponse"
@@ -933,7 +934,8 @@ export default function BasicEligibilityCollege({
                       </InputLabel>
                       <Select
                         disabled={
-                          !fieldEstablishmentInfoYear2?.isClarificationRequired
+                          !fieldEstablishmentInfoYear2?.isClarificationRequired ||
+                          status
                         }
                         labelId="startYear1-label"
                         name="startYear2"
@@ -997,7 +999,6 @@ export default function BasicEligibilityCollege({
                           required={
                             fieldEstablishmentInfoYear2?.isClarificationRequired
                           }
-                          disabled={status}
                           sx={textAreaStyle}
                           label="clarification message"
                           name="startYear2ClarificationResponse"

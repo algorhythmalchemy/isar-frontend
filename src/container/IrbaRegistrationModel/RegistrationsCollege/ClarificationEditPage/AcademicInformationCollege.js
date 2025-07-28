@@ -1092,7 +1092,7 @@ export default function AcademicInformationCollege({
                   <FormControlLabel
                     disabled={
                       !formik?.values?.collegeAffiliationDetails?.collegeType
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                     value="Affiliated College"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -1101,7 +1101,7 @@ export default function AcademicInformationCollege({
                   <FormControlLabel
                     disabled={
                       !formik?.values?.collegeAffiliationDetails?.collegeType
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                     value="Autonomous College"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -1110,7 +1110,7 @@ export default function AcademicInformationCollege({
                   <FormControlLabel
                     disabled={
                       !formik?.values?.collegeAffiliationDetails?.collegeType
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                     value="Stand-alone Institution"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -1198,7 +1198,8 @@ export default function AcademicInformationCollege({
                   <MuiFileUploadComponent
                     disabled={
                       !formik?.values?.collegeAffiliationDetails
-                        ?.universityAffiliationDocument?.isClarificationRequired
+                        ?.universityAffiliationDocument
+                        ?.isClarificationRequired || status
                     }
                     name={"typeOfCollegeFile"}
                     value={values?.typeOfCollegeFile}
@@ -1383,7 +1384,7 @@ export default function AcademicInformationCollege({
                               disabled={
                                 !formik?.values?.sraCompliance
                                   ?.recognizedPrograms?.[index]?.selectedSra
-                                  ?.isClarificationRequired
+                                  ?.isClarificationRequired || status
                               }
                               fullWidth
                               label={"Select"}
@@ -1549,7 +1550,7 @@ export default function AcademicInformationCollege({
                                   !formik?.values?.sraCompliance
                                     ?.recognizedPrograms[index]
                                     ?.recognitionDocument
-                                    ?.isClarificationRequired
+                                    ?.isClarificationRequired || status
                                 }
                                 name={`sraRecognitions[${index}].isSRAFile`}
                                 value={sra?.isSRAFile}
@@ -1767,7 +1768,7 @@ export default function AcademicInformationCollege({
                           <SelectDropdown
                             disabled={
                               !formik?.values?.affiliatingUniversities?.[index]
-                                ?.state?.isClarificationRequired
+                                ?.state?.isClarificationRequired || status
                             }
                             fullWidth
                             label="Select"
@@ -1855,7 +1856,8 @@ export default function AcademicInformationCollege({
                           <SelectDropdown
                             disabled={
                               !formik?.values?.affiliatingUniversities?.[index]
-                                ?.universityName?.isClarificationRequired
+                                ?.universityName?.isClarificationRequired ||
+                              status
                             }
                             fullWidth
                             label="Select"
@@ -1956,7 +1958,7 @@ export default function AcademicInformationCollege({
                             disabled={
                               !formik?.values?.affiliatingUniversities?.[index]
                                 ?.affiliationLetterDocument
-                                ?.isClarificationRequired
+                                ?.isClarificationRequired || status
                             }
                             value={item.file}
                             onClear={() =>
@@ -2105,7 +2107,7 @@ export default function AcademicInformationCollege({
                 label={"Select"}
                 disabled={
                   !formik?.values?.collegeAffiliationDetails?.collegeDiscipline
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 name={"specTypeOfCollege"}
                 value={values["specTypeOfCollege"]}
@@ -2320,7 +2322,8 @@ export default function AcademicInformationCollege({
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
-                              ]?.recognitionDocument?.isClarificationRequired
+                              ]?.recognitionDocument?.isClarificationRequired ||
+                              status
                             }
                             name={`${section.name}File`}
                             value={values?.[`${section.name}File`]}
@@ -2441,7 +2444,8 @@ export default function AcademicInformationCollege({
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
-                              ]?.recognitionDocument?.isClarificationRequired
+                              ]?.recognitionDocument?.isClarificationRequired ||
+                              status
                             }
                             autoComplete="off"
                             required
@@ -2579,7 +2583,7 @@ export default function AcademicInformationCollege({
                             disabled={
                               !formik?.values?.totalProgramsByLevel?.[pIndex]?.[
                                 "level"
-                              ]?.isClarificationRequired
+                              ]?.isClarificationRequired || status
                             }
                             autoComplete="off"
                             fullWidth
@@ -2686,7 +2690,8 @@ export default function AcademicInformationCollege({
                           <TextField
                             disabled={
                               !formik?.values?.totalProgramsByLevel?.[pIndex]
-                                ?.numberOfPrograms?.isClarificationRequired
+                                ?.numberOfPrograms?.isClarificationRequired ||
+                              status
                             }
                             autoComplete="off"
                             fullWidth
@@ -2869,7 +2874,7 @@ export default function AcademicInformationCollege({
                                             ?.programDisciplinesByLevel?.[
                                             prog?.level
                                           ]?.[dIndex]?.degreeName
-                                            ?.isClarificationRequired
+                                            ?.isClarificationRequired || status
                                         }
                                         autoComplete="off"
                                         fullWidth
@@ -3017,7 +3022,7 @@ export default function AcademicInformationCollege({
                                             ?.programDisciplinesByLevel?.[
                                             prog?.level
                                           ]?.[dIndex]?.specializationName
-                                            ?.isClarificationRequired
+                                            ?.isClarificationRequired || status
                                         }
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
@@ -3156,7 +3161,7 @@ export default function AcademicInformationCollege({
                                             ?.programDisciplinesByLevel?.[
                                             prog.level
                                           ]?.[dIndex]?.departmentName
-                                            ?.isClarificationRequired
+                                            ?.isClarificationRequired || status
                                         }
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
@@ -3297,7 +3302,8 @@ export default function AcademicInformationCollege({
                                               ?.programDisciplinesByLevel?.[
                                               prog.level
                                             ]?.[dIndex]?.universityAffiliated
-                                              ?.isClarificationRequired
+                                              ?.isClarificationRequired ||
+                                            status
                                           }
                                           autoComplete="off"
                                           fullWidth
@@ -3445,7 +3451,7 @@ export default function AcademicInformationCollege({
                                             ?.programDisciplinesByLevel?.[
                                             prog?.level
                                           ]?.[dIndex]?.sraRecognitionStatus
-                                            ?.isClarificationRequired
+                                            ?.isClarificationRequired || status
                                         }
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
@@ -3598,7 +3604,7 @@ export default function AcademicInformationCollege({
                                               .programDisciplinesByLevel?.[
                                               prog.level
                                             ]?.[dIndex]?.affiliationStatus
-                                              ?.clarificationMessage
+                                              ?.clarificationMessage || status
                                           }
                                           autoComplete="off"
                                           fullWidth
