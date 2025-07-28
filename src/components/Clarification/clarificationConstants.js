@@ -24,7 +24,7 @@ const fallbackFormat = (key) =>
 export const getClarificationStatusLabel = (key) => {
   const statusMap = {
     clarification_created: "Clarification Created",
-    clarification_required: "Submitted to HEI",
+    clarification_required: "Clarification Submitted",
     clarification_submitted: "Response Received",
     clarification_under_review: "Under Review",
     clarification_closed: "Clarification Closed",
