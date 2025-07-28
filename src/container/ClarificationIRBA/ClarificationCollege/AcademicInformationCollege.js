@@ -1082,6 +1082,11 @@ export default function AcademicInformationCollege({
                                     >
                                       <Typography variant="subtitle1">
                                         Specialization
+                                        <HelpTooltip
+                                          title={
+                                            'Enter "Not Applicable" If you do not have any Specialization'
+                                          }
+                                        />
                                       </Typography>
                                       <Box
                                         ref={(el) =>
@@ -1120,6 +1125,11 @@ export default function AcademicInformationCollege({
                                     >
                                       <Typography variant="subtitle1">
                                         Department
+                                        <HelpTooltip
+                                          title={
+                                            'Enter "Not Applicable" If you do not have any Department'
+                                          }
+                                        />
                                       </Typography>
                                       <Box
                                         ref={(el) =>
