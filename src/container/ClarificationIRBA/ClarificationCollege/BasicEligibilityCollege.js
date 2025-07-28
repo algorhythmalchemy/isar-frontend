@@ -238,7 +238,7 @@ export default function BasicEligibilityCollege({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              1.2 Date of establishment of the College {requireSpan()}
+              1.2 Month and Year of Establishment of the College {requireSpan()}
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>
           </Grid>

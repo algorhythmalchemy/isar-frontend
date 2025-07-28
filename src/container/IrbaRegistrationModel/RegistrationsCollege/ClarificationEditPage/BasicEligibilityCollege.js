@@ -550,7 +550,8 @@ export default function BasicEligibilityCollege({
             </Grid>
             <Grid size={12}>
               <Typography variant="h6">
-                1.2 Date of establishment of the College {requireSpan()}
+                1.2 Month and Year of Establishment of the College{" "}
+                {requireSpan()}
                 <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
               </Typography>
             </Grid>
@@ -660,12 +661,13 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 </>
-              ) : (
+              ) : fieldEstablishmentInfoDate?.isClarificationRequired &&
+                status ? (
                 <CommonMessageBox
                   messagen={fieldEstablishmentInfoDate?.clarificationMessage}
                   reply={formik?.values?.doeotuDateClarificationResponse}
                 />
-              )}
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 8 }}>
               <Box
@@ -756,12 +758,13 @@ export default function BasicEligibilityCollege({
                     />
                   </FormControl>
                 </>
-              ) : (
+              ) : fieldEstablishmentInfoDocument?.isClarificationRequired &&
+                status ? (
                 <CommonMessageBox
                   messagen={fieldEstablishmentInfoDate?.clarificationMessage}
                   reply={formik?.values?.doeotuClarificationResponse}
                 />
-              )}
+              ) : null}
             </Grid>
 
             <Grid size={12}>
@@ -828,7 +831,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        First latest Batch
+                        Latest Batch
                       </InputLabel>
                       <Select
                         disabled={
@@ -904,14 +907,15 @@ export default function BasicEligibilityCollege({
                         />
                       </FormControl>
                     </>
-                  ) : (
+                  ) : fieldEstablishmentInfoYear1?.isClarificationRequired &&
+                    status ? (
                     <CommonMessageBox
                       messagen={
-                        fieldEstablishmentInfoDate?.clarificationMessage
+                        fieldEstablishmentInfoYear1?.clarificationMessage
                       }
                       reply={formik?.values?.startYear1ClarificationResponse}
                     />
-                  )}
+                  ) : null}
                 </Grid>
 
                 <Grid>
@@ -925,7 +929,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        Second latest Batch
+                        Second Latest Batch
                       </InputLabel>
                       <Select
                         disabled={
@@ -1017,14 +1021,15 @@ export default function BasicEligibilityCollege({
                         />
                       </FormControl>
                     </>
-                  ) : (
+                  ) : fieldEstablishmentInfoYear2?.isClarificationRequired &&
+                    status ? (
                     <CommonMessageBox
                       messagen={
-                        fieldEstablishmentInfoDate?.clarificationMessage
+                        fieldEstablishmentInfoYear2?.clarificationMessage
                       }
                       reply={formik?.values?.startYear2ClarificationResponse}
                     />
-                  )}
+                  ) : null}
                 </Grid>
               </>
             )}

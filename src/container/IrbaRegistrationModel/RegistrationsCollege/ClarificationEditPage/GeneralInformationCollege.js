@@ -61,6 +61,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { useRouter } from "next/router";
+import CommonMessageBox from "../../CommonMessageBox";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -840,12 +841,12 @@ export default function GeneralInformationCollege({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.name
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography color="error" variant="body2" mt={1}>
                     {
                       formik?.values?.institutionDetails?.name
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -886,7 +887,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.name
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.name
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.name.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
               <Typography variant="h6">2.2 AISHE ID{requireSpan()}</Typography>
@@ -948,7 +961,7 @@ export default function GeneralInformationCollege({
               />
 
               {formik?.values?.institutionDetails?.aisheCertificateDocument
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -957,8 +970,8 @@ export default function GeneralInformationCollege({
                     sx={{ wordBreak: "break-word" }}
                   >
                     {
-                      !formik?.values?.institutionDetails
-                        ?.aisheCertificateDocument.clarificationMessage
+                      formik?.values?.institutionDetails
+                        ?.aisheCertificateDocument?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -999,7 +1012,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.aisheCertificateDocument
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.aisheCertificateDocument
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.aisheCertificateDocument.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6">2.3 Address Line 1</Typography>
@@ -1022,7 +1047,7 @@ export default function GeneralInformationCollege({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.addressLine1
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1032,7 +1057,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.addressLine1
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
 
@@ -1074,7 +1099,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.addressLine1
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.addressLine1
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.addressLine1.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Address Line 2 */}
@@ -1100,7 +1137,7 @@ export default function GeneralInformationCollege({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.addressLine2
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1110,7 +1147,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.addressLine2
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1151,7 +1188,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.addressLine2
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.addressLine2
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.addressLine2.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* State/UT */}
@@ -1177,7 +1226,7 @@ export default function GeneralInformationCollege({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.institutionDetails?.state
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1187,7 +1236,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.state
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
 
@@ -1229,7 +1278,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.state
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.state
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.state.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* District */}
@@ -1254,7 +1315,7 @@ export default function GeneralInformationCollege({
                 sx={styeleTextDropdwon}
               />
               {formik?.values?.institutionDetails?.district
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1264,7 +1325,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.district
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1305,7 +1366,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.district
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.district
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.district.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Town/City */}
@@ -1329,7 +1402,7 @@ export default function GeneralInformationCollege({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.townOrCity
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1339,7 +1412,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.townOrCity
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1380,7 +1453,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.townOrCity
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.townOrCity
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.townOrCity.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Pincode */}
@@ -1415,7 +1500,7 @@ export default function GeneralInformationCollege({
                 }}
               />
               {formik?.values?.institutionDetails?.pincode
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1425,7 +1510,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.pincode
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1466,7 +1551,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.pincode
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.pincode
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.pincode.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             <Grid size={12}>
@@ -1501,7 +1598,7 @@ export default function GeneralInformationCollege({
                 </RadioGroup>
 
                 {formik?.values?.institutionDetails?.locationType
-                  ?.isClarificationRequired && (
+                  ?.isClarificationRequired && !status ? (
                   <>
                     <Typography
                       component="div"
@@ -1511,7 +1608,7 @@ export default function GeneralInformationCollege({
                     >
                       {
                         formik?.values?.institutionDetails?.locationType
-                          .clarificationMessage
+                          ?.clarificationMessage
                       }
                     </Typography>
                     <FormControl component="fieldset" fullWidth>
@@ -1552,7 +1649,19 @@ export default function GeneralInformationCollege({
                       />
                     </FormControl>
                   </>
-                )}
+                ) : formik?.values?.institutionDetails?.locationType
+                    ?.isClarificationRequired && status ? (
+                  <CommonMessageBox
+                    message={
+                      formik?.values?.institutionDetails?.locationType
+                        ?.clarificationMessage
+                    }
+                    reply={getIn(
+                      formik.values,
+                      "institutionDetails.locationType.clarificationResponse"
+                    )}
+                  />
+                ) : null}
               </FormControl>
               <Grid size={12}>
                 {touched.location && errors.location && (
@@ -1585,7 +1694,7 @@ export default function GeneralInformationCollege({
                 sx={textField}
               />
               {formik?.values?.institutionDetails?.websiteUrl
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -1595,7 +1704,7 @@ export default function GeneralInformationCollege({
                   >
                     {
                       formik?.values?.institutionDetails?.websiteUrl
-                        .clarificationMessage
+                        ?.clarificationMessage
                     }
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -1636,7 +1745,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.institutionDetails?.websiteUrl
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.institutionDetails?.websiteUrl
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "institutionDetails.websiteUrl.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             {/* Communication Details */}
             <Grid size={12}>
@@ -1675,7 +1796,7 @@ export default function GeneralInformationCollege({
                     />
 
                     {formik?.values?.communicationDetails?.headOfInstitution
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -1727,7 +1848,19 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails?.headOfInstitution
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails
+                            ?.headOfInstitution?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.headOfInstitution.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* Designation */}
@@ -1758,7 +1891,7 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.communicationDetails?.headDesignation
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -1809,7 +1942,19 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails?.headDesignation
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails?.headDesignation
+                            ?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.headDesignation.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* Registered Mobile Number (with +91 and divider) */}
@@ -1930,7 +2075,7 @@ export default function GeneralInformationCollege({
                       }
                     />
                     {formik?.values?.communicationDetails?.alternateMobileNumber
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -1981,7 +2126,20 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails
+                        ?.alternateMobileNumber?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails
+                            ?.alternateMobileNumber?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.alternateMobileNumber.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* Registered Email */}
@@ -2038,7 +2196,7 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.communicationDetails?.alternateEmailId
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2048,7 +2206,7 @@ export default function GeneralInformationCollege({
                         >
                           {
                             formik?.values?.communicationDetails
-                              ?.alternateEmailId.clarificationMessage
+                              ?.alternateEmailId?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2089,7 +2247,19 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.communicationDetails?.alternateEmailId
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.communicationDetails?.alternateEmailId
+                            ?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "communicationDetails.alternateEmailId.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
                 </Grid>
               </Box>
@@ -2124,7 +2294,7 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails?.iqacDirectorName
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2176,7 +2346,20 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.iqacDirectorName?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.iqacDirectorName?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 2. Designation */}
@@ -2207,7 +2390,8 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails
-                      ?.directorDesignation?.isClarificationRequired && (
+                      ?.directorDesignation?.isClarificationRequired &&
+                    !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2217,7 +2401,7 @@ export default function GeneralInformationCollege({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.directorDesignation.clarificationMessage
+                              ?.directorDesignation?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2258,7 +2442,20 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.directorDesignation?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.directorDesignation?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.directorDesignation.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 3. Mobile Number */}
@@ -2323,7 +2520,8 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails
-                      ?.primaryMobileNumber?.isClarificationRequired && (
+                      ?.primaryMobileNumber?.isClarificationRequired &&
+                    !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2333,7 +2531,7 @@ export default function GeneralInformationCollege({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.primaryMobileNumber.clarificationMessage
+                              ?.primaryMobileNumber?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2374,7 +2572,20 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.primaryMobileNumber?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.primaryMobileNumber?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 4. Alternate Mobile */}
@@ -2439,7 +2650,8 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails
-                      ?.alternateMobileNumber?.isClarificationRequired && (
+                      ?.alternateMobileNumber?.isClarificationRequired &&
+                    !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2449,7 +2661,7 @@ export default function GeneralInformationCollege({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.alternateMobileNumber.clarificationMessage
+                              ?.alternateMobileNumber?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2490,7 +2702,20 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.alternateMobileNumber?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.alternateMobileNumber?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 5. Official Email */}
@@ -2519,7 +2744,7 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails?.officialEmailId
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2529,7 +2754,7 @@ export default function GeneralInformationCollege({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.officialEmailId.clarificationMessage
+                              ?.officialEmailId?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2570,7 +2795,19 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails?.officialEmailId
+                        ?.isClarificationRequired && status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.officialEmailId?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.officialEmailId.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
 
                   {/* 6. Alternate Email */}
@@ -2600,7 +2837,7 @@ export default function GeneralInformationCollege({
                       sx={textField}
                     />
                     {formik?.values?.qualityAssuranceDetails?.alternateEmailId
-                      ?.isClarificationRequired && (
+                      ?.isClarificationRequired && !status ? (
                       <>
                         <Typography
                           component="div"
@@ -2610,7 +2847,7 @@ export default function GeneralInformationCollege({
                         >
                           {
                             formik?.values?.qualityAssuranceDetails
-                              ?.alternateEmailId.clarificationMessage
+                              ?.alternateEmailId?.clarificationMessage
                           }
                         </Typography>
                         <FormControl component="fieldset" fullWidth>
@@ -2651,7 +2888,20 @@ export default function GeneralInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )}
+                    ) : formik?.values?.qualityAssuranceDetails
+                        ?.alternateEmailId?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.qualityAssuranceDetails
+                            ?.alternateEmailId?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          "qualityAssuranceDetails.alternateEmailId.clarificationResponse"
+                        )}
+                      />
+                    ) : null}
                   </Grid>
                 </Grid>
               </Box>
@@ -2691,7 +2941,7 @@ export default function GeneralInformationCollege({
                   />
                 </RadioGroup>
                 {formik?.values?.minorityStatusObj?.minorityInstitution
-                  ?.isClarificationRequired && (
+                  ?.isClarificationRequired && !status ? (
                   <>
                     <Typography
                       component="div"
@@ -2701,7 +2951,7 @@ export default function GeneralInformationCollege({
                     >
                       {
                         formik?.values?.minorityStatusObj?.minorityInstitution
-                          .clarificationMessage
+                          ?.clarificationMessage
                       }
                     </Typography>
 
@@ -2743,7 +2993,19 @@ export default function GeneralInformationCollege({
                       />
                     </FormControl>
                   </>
-                )}
+                ) : formik?.values?.minorityStatusObj?.minorityInstitution
+                    ?.isClarificationRequired && status ? (
+                  <CommonMessageBox
+                    message={
+                      formik?.values?.minorityStatusObj?.minorityInstitution
+                        ?.clarificationMessage
+                    }
+                    reply={getIn(
+                      formik.values,
+                      "minorityStatusObj.minorityInstitution.clarificationResponse"
+                    )}
+                  />
+                ) : null}
               </FormControl>
               <Box>
                 <Grid container spacing={2}>
@@ -2799,7 +3061,7 @@ export default function GeneralInformationCollege({
 
                       {formik?.values?.minorityStatusObj
                         ?.minorityCertificateDocument
-                        ?.isClarificationRequired && (
+                        ?.isClarificationRequired && !status ? (
                         <>
                           <Typography
                             component="div"
@@ -2851,7 +3113,21 @@ export default function GeneralInformationCollege({
                             />
                           </FormControl>
                         </>
-                      )}
+                      ) : formik?.values?.minorityStatusObj
+                          ?.minorityCertificateDocument
+                          ?.isClarificationRequired && status ? (
+                        <CommonMessageBox
+                          message={
+                            formik?.values?.minorityStatusObj
+                              ?.minorityCertificateDocument
+                              ?.clarificationMessage
+                          }
+                          reply={getIn(
+                            formik.values,
+                            "minorityStatusObj.minorityCertificateDocument.clarificationResponse"
+                          )}
+                        />
+                      ) : null}
                     </Grid>
                   )}
                 </Grid>
@@ -2896,7 +3172,7 @@ export default function GeneralInformationCollege({
                 </RadioGroup>
 
                 {formik?.values?.classification.natureByManagement?.ownership
-                  .isClarificationRequired && (
+                  .isClarificationRequired && !status ? (
                   <>
                     <Typography
                       component="div"
@@ -2947,7 +3223,19 @@ export default function GeneralInformationCollege({
                       />
                     </FormControl>
                   </>
-                )}
+                ) : formik?.values?.classification.natureByManagement?.ownership
+                    ?.isClarificationRequired && status ? (
+                  <CommonMessageBox
+                    message={
+                      formik?.values?.classification.natureByManagement
+                        ?.ownership?.clarificationMessage
+                    }
+                    reply={getIn(
+                      formik.values,
+                      "classification.natureByManagement.ownership.clarificationResponse"
+                    )}
+                  />
+                ) : null}
               </FormControl>
               {values?.natureByManagement === "Private" && (
                 <SelectDropdown
@@ -2975,7 +3263,7 @@ export default function GeneralInformationCollege({
               )}
 
               {formik?.values?.classification?.natureByManagement
-                ?.privateCategory?.isClarificationRequired && (
+                ?.privateCategory?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -3026,7 +3314,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification.natureByManagement
+                  ?.privateCategory?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification.natureByManagement
+                      ?.privateCategory?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.natureByManagement.privateCategory.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
             {/*  Specify the College by Gender */}
             <Grid size={{ xs: 12, md: 6 }}>
@@ -3056,7 +3356,7 @@ export default function GeneralInformationCollege({
               />
 
               {formik?.values?.classification?.genderClassification
-                ?.isClarificationRequired && (
+                ?.isClarificationRequired && !status ? (
                 <>
                   <Typography
                     component="div"
@@ -3107,7 +3407,19 @@ export default function GeneralInformationCollege({
                     />
                   </FormControl>
                 </>
-              )}
+              ) : formik?.values?.classification?.genderClassification
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.classification?.genderClassification
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    "classification.genderClassification.clarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             {/* Number of  Student counts */}
@@ -3196,7 +3508,7 @@ export default function GeneralInformationCollege({
                       />
 
                       {formik?.values?.studentEnrollment?.[label1]
-                        ?.isClarificationRequired && (
+                        ?.isClarificationRequired && !status ? (
                         <>
                           <Typography
                             component="div"
@@ -3247,7 +3559,19 @@ export default function GeneralInformationCollege({
                             />
                           </FormControl>
                         </>
-                      )}
+                      ) : formik?.values?.studentEnrollment?.[label1]
+                          ?.isClarificationRequired && status ? (
+                        <CommonMessageBox
+                          message={
+                            formik?.values?.studentEnrollment?.[label1]
+                              ?.clarificationMessage
+                          }
+                          reply={getIn(
+                            formik.values,
+                            `studentEnrollment[${label1}].clarificationResponse`
+                          )}
+                        />
+                      ) : null}
                     </Grid>
                   )
                 )}
@@ -3332,7 +3656,7 @@ export default function GeneralInformationCollege({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]?.cycle
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3384,7 +3708,19 @@ export default function GeneralInformationCollege({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.cycle?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.cycle?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].cycle.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
                         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                           {/* <TextField
@@ -3440,7 +3776,7 @@ export default function GeneralInformationCollege({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]?.grade
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3491,7 +3827,19 @@ export default function GeneralInformationCollege({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.grade?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.grade?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].grade.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
                         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                           <TextField
@@ -3526,7 +3874,7 @@ export default function GeneralInformationCollege({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]?.cgpa
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3577,7 +3925,19 @@ export default function GeneralInformationCollege({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.cgpa?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.cgpa?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].cgpa.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
                         <Grid size={{ xs: 12, sm: 6, md: 3 }} mt={2}>
                           <DatePicker
@@ -3626,7 +3986,8 @@ export default function GeneralInformationCollege({
                           />
 
                           {formik?.values?.accreditationRecords?.[index]
-                            ?.declarationDate?.isClarificationRequired && (
+                            ?.declarationDate?.isClarificationRequired &&
+                          !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -3677,7 +4038,20 @@ export default function GeneralInformationCollege({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.accreditationRecords?.[index]
+                              ?.declarationDate?.isClarificationRequired &&
+                            status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.accreditationRecords?.[index]
+                                  ?.declarationDate?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `accreditationRecords[${index}].declarationDate.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
 
                         {/* <Grid size={12}>
