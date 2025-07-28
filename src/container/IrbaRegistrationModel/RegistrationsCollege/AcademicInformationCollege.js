@@ -177,10 +177,10 @@ export default function AcademicInformationCollege({
     if (value && value?.isClarificationRequired) {
       return Yup.object({
         isClarificationRequired: Yup.boolean().required(
-          "Must specify if clarification is required"
+          "Must specify if Clarification is required"
         ),
         clarificationResponse: Yup.string().required(
-          "Clarification message is required"
+          "Must specify if Clarification is required"
         ),
       });
     }
@@ -188,7 +188,7 @@ export default function AcademicInformationCollege({
     // otherwise clarificationResponse is optional
     return Yup.object({
       isClarificationRequired: Yup.boolean().required(
-        "Must specify if clarification is required"
+        "Must specify if Clarification is required"
       ),
       clarificationResponse: Yup.string().notRequired(),
     });

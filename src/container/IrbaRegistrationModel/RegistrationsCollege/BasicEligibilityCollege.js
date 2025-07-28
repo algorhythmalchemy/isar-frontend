@@ -123,25 +123,29 @@ export default function BasicEligibilityCollege({
   const dynamicSchema = Yup.object({
     doeotuDateClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoDate.isClarificationRequired,
-      then: () => Yup.string().required("This field is required"),
+      then: () =>
+        Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     doeotuClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoDocument.isClarificationRequired,
-      then: () => Yup.string().required("This field is required"),
+      then: () =>
+        Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     startYear1ClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoYear1.isClarificationRequired,
-      then: () => Yup.string().required("This field is required"),
+      then: () =>
+        Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     startYear2ClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoYear2.isClarificationRequired,
-      then: () => Yup.string().required("This field is required"),
+      then: () =>
+        Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
   });

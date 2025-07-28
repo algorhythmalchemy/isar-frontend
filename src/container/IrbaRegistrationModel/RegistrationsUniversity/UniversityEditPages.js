@@ -49,13 +49,14 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
   ];
 
   const statusClarificationUpdate = async () => {
+    setDialogOpen(false);
     try {
       const data = statusClarification(
         clarificationId,
         "clarification_submitted"
       );
       notify({
-        message: `Successfully Updated`,
+        message: data?.message || `Response Submiited`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",

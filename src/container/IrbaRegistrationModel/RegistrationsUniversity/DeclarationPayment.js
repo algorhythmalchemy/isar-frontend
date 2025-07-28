@@ -82,13 +82,15 @@ export default function DeclarationPayment({
   const dynamicSchema = Yup.object({
     affidavitUgcOthrClarificationResponse: Yup.string().when([], {
       is: () => fileUplodItems.isClarificationRequired,
-      then: () => Yup.string().required("This field is required"),
+      then: () =>
+        Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     gstNumberClarificationResponse: Yup.string().when([], {
       is: () => gstNumber.isClarificationRequired,
-      then: () => Yup.string().required("This field is required"),
+      then: () =>
+        Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
   });
