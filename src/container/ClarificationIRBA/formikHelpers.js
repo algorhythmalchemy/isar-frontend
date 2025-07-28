@@ -427,13 +427,7 @@ export const handleGeneralInfoUni = async (formik, data = {}) => {
   }
 };
 
-export const handleAcademicInfoUni = async (
-  formik,
-  data = {},
-  getUniversityOptions,
-  getAcdamicDegree,
-  getsraRecognizationFirstDropdown
-) => {
+export const handleAcademicInfoUni = async (formik, data = {}) => {
   const sraPrograms = data.sraCompliance?.recognizedPrograms || [];
   const affUniv = data.affiliatingUniversities || [];
   const campuses = data?.recognizedRegionalUnits || [];
@@ -457,7 +451,7 @@ export const handleAcademicInfoUni = async (
 
   if (sraPrograms.length > 0) {
     const sraRecords = sraPrograms.map((prog) => ({
-      sraRecognition: prog?.selectedSra?.sraId || "",
+      sraRecognition: prog?.selectedSra?.sraName || "",
       isSRAFileId: prog?.recognitionDocument?.fileId || "",
     }));
     formik.setFieldValue("sraRecognitions", sraRecords);
@@ -476,7 +470,7 @@ export const handleAcademicInfoUni = async (
         nameofcampus: rec?.campusName,
         uploadUGCFileId: rec?.approvalDocument?.fileId,
         country: rec?.country === "India" ? "yes" : "no",
-        state: rec?.state?.stateId,
+        state: rec?.country === "India" ? rec?.state?.stateName : rec?.state,
         address: rec?.address,
       };
     });
@@ -486,7 +480,6 @@ export const handleAcademicInfoUni = async (
 
   if (affUniv.length > 0) {
     const affiliations = affUniv.map((rec, idx) => {
-      getUniversityOptions(rec?.state, idx);
       return {
         state: rec?.state || "",
         university: rec?.universityName || "",
@@ -513,7 +506,7 @@ export const handleAcademicInfoUni = async (
   );
   formik.setFieldValue(
     "nameofministry",
-    parentMini?.nameOfTheMinistry?.stateMinistryId
+    parentMini?.nameOfTheMinistry?.stateMinistryName
   );
 
   formik.setFieldValue(
@@ -555,46 +548,22 @@ export const handleAcademicInfoUni = async (
   const totalLevels = data.academicProgramDetails?.totalProgramsByLevel || [];
   const programmePromises = totalLevels.map(async (record) => {
     const levelId = record.level?.levelId;
+    const levelName = record.level?.levelName;
     const disciplineData = (
       data.academicProgramDetails?.programDisciplinesByLevel?.[levelId] || []
     ).map((ele) => ({
-      degree: ele?.degreeName?.programId || "",
+      degree: ele?.degreeName?.programName || "",
       department: ele?.departmentName || "",
       specialization: ele?.specializationName || "",
-      sRARecognition: ele?.sraRecognitionStatus?.sraId || "NA",
+      sRARecognition: ele?.sraRecognitionStatus?.sraName || "NA",
       universityAffiliated: ele?.universityAffiliated?.universityId || "",
       statusOfAffilation: ele?.affiliationStatus?.affiliationStatusId || "",
     }));
 
-    let degreeOptions = [];
-    try {
-      const degreeRes = await getAcdamicDegree(levelId);
-      degreeOptions =
-        degreeRes?.data?.map((deg) => ({
-          label: deg.programName,
-          value: deg.programId,
-        })) || [];
-    } catch (err) {}
-
-    let SRARecognitionOptions = [];
-    try {
-      const sraRes = await getsraRecognizationFirstDropdown();
-      const allSRA =
-        sraRes?.data?.map((sra) => ({
-          label: sra.sraName,
-          value: sra.sraId,
-        })) || [];
-      SRARecognitionOptions = allSRA.filter((opt) =>
-        sraPrograms.some((prog) => prog?.selectedSra?.sraId === opt.value)
-      );
-    } catch (err) {}
-
     return {
-      level: levelId,
+      level: levelName,
       numberOfProgrammes: record.numberOfPrograms,
       disciplines: disciplineData,
-      degreeOptions,
-      SRARecognitionOptions,
     };
   });
 
