@@ -1,11 +1,9 @@
 import { useTheme } from "@emotion/react";
 import Box from "@mui/material/Box";
 import React, { useEffect, useState } from "react";
-import FeildShower from "../FeildShower";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import HelpTooltip from "../HelpToolTip";
 import FormControl from "@mui/material/FormControl";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -19,22 +17,14 @@ import {
   styeleTextDropdwon,
   textAreaStyle,
   textField,
-} from "../TextFieldStyle";
-import AddIcon from "@mui/icons-material/Add";
-import { fallbackSchema, maxYear, minYear } from "./validationSchemas";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import MonthYearPicker from "./MonthYearPicker";
+} from "../../TextFieldStyle";
 import DeleteIcon from "@mui/icons-material/Delete";
-import FormHelperText from "@mui/material/FormHelperText";
 import {
   fetchAllStates,
   getacadamicProgrammeLevel,
   getAcdamicDegree,
   getCollegeByDisciplines,
-  getinstitutedetails,
   getsraRecognizationFirstDropdown,
-  getsraRecognizationLevels,
   getStatusOfAllitation,
   getUniversityByStateId,
   submitCollegeStep3,
@@ -44,17 +34,19 @@ import {
   UploadFile,
 } from "@/lib/axiosApiServices";
 // import { useFormik } from "formik";
-import { setInstituteDetails } from "@/store/instituteSlice";
-import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 import { getIn, useFormik } from "formik";
-import { handleAcademicInfo } from "../formikHelpers";
+import { handleAcademicInfo } from "../../formikHelpers";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
+import FeildShower from "../../FeildShower";
+import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
+import HelpTooltip from "../../HelpToolTip";
+import { maxYear } from "../validationSchemas";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -63,6 +55,7 @@ export default function AcademicInformationCollege({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
@@ -1062,11 +1055,11 @@ export default function AcademicInformationCollege({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="Academic Information"
         answered={answered}
         total={total}
-      />
+      /> */}
       <form onSubmit={formik.handleSubmit}>
         <Container sx={{ mt: 3 }}>
           <Grid container spacing={2}>
@@ -1143,6 +1136,7 @@ export default function AcademicInformationCollege({
                     </Typography>
                     <FormControl component="fieldset" fullWidth>
                       <TextField
+                        disabled={status}
                         sx={textAreaStyle}
                         label="Clarification message"
                         multiline
@@ -1243,6 +1237,7 @@ export default function AcademicInformationCollege({
 
                   <FormControl component="fieldset" fullWidth>
                     <TextField
+                      disabled={status}
                       sx={textAreaStyle}
                       label="Clarification message"
                       multiline
@@ -1461,6 +1456,7 @@ export default function AcademicInformationCollege({
                                   }
                                 >
                                   <TextField
+                                    disabled={status}
                                     sx={textAreaStyle}
                                     label="clarification message"
                                     multiline
@@ -3467,7 +3463,12 @@ export default function AcademicInformationCollege({
             size={{ xs: 12 }}
           >
             <Grid item>
-              <Button variant="contained" color="warning" type="submit">
+              <Button
+                variant="contained"
+                color="warning"
+                type="submit"
+                disabled={status}
+              >
                 Update
               </Button>
             </Grid>

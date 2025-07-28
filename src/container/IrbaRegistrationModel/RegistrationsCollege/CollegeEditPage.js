@@ -6,15 +6,10 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Box";
-import dayjs from "dayjs";
-import EditIcon from "@mui/icons-material/Edit";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
-import BasicEligibilityCollege from "./BasicEligibilityCollege";
-import GeneralInformationCollege from "./GeneralInformationCollege";
-import AcademicInformationCollege from "./AcademicInformationCollege";
-import DeclarationPaymentCollege from "./DeclarationPaymentCollege";
+import BasicEligibilityCollege from "./ClarificationEditPage/BasicEligibilityCollege";
+import GeneralInformationCollege from "./ClarificationEditPage/GeneralInformationCollege";
+import AcademicInformationCollege from "./ClarificationEditPage/AcademicInformationCollege";
+import DeclarationPaymentCollege from "./ClarificationEditPage/DeclarationPaymentCollege";
 import { useAuth } from "@/context/AuthContext";
 import DialogActions from "@mui/material/DialogActions";
 import Dialog from "@mui/material/Dialog";
@@ -27,16 +22,19 @@ import {
 import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import DialogContentText from "@mui/material/DialogContentText";
+import Divider from "@mui/material/Divider";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
-function CollegeEditPage({ previewData, clarificationId, summaryData }) {
-  const { userInfo } = useAuth();
-
-  const userRegId = userInfo?.family_name;
+function CollegeEditPage({
+  status,
+  previewData,
+  clarificationId,
+  summaryData,
+}) {
   const router = useRouter();
   const [requireFieldData, setRequireFieldData] = useState({});
   const { notify } = useNotifier();
   const [expandedIndex, setExpandedIndex] = useState(null);
-  const [enableButton, setEnableButton] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const institutionType = previewData?.basicDetails?.institutionType;
@@ -131,6 +129,11 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.basicEligibility}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       case "General Details":
@@ -142,6 +145,11 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.generalInformation}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       case "Academic Details":
@@ -153,6 +161,11 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.academicInformation}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       case "Declaration & Payment":
@@ -164,6 +177,11 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.declarationAndPayment}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       default:
@@ -172,28 +190,43 @@ function CollegeEditPage({ previewData, clarificationId, summaryData }) {
   };
   return (
     <>
-      {dynamicPreviewSteps?.map((stepName, index) => (
-        <Accordion
-          key={index}
-          expanded={expandedIndex === index}
-          onChange={() =>
-            setExpandedIndex((prev) => (prev === index ? null : index))
-          }
-          sx={{
-            "&:before": { display: "none" },
-            mb: 1,
-          }}
-        >
-          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography variant="h6">{stepName}</Typography>
-          </AccordionSummary>
-          <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
-        </Accordion>
-      ))}
-
+      <Grid size={12} mt={2}>
+        <Divider variant="middle">
+          <Typography variant="h6" color="info">
+            IRBA{" "}
+            {status == STATUS_CLARIFICATIONS?.CREATE ||
+            status == STATUS_CLARIFICATIONS?.REQUIRED
+              ? "Edit Details"
+              : "Submitted history"}
+          </Typography>
+        </Divider>
+        {dynamicPreviewSteps?.map((stepName, index) => (
+          <Accordion
+            key={index}
+            expanded={expandedIndex === index}
+            onChange={() =>
+              setExpandedIndex((prev) => (prev === index ? null : index))
+            }
+            sx={{
+              "&:before": { display: "none" },
+              mb: 1,
+            }}
+          >
+            <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+              <Typography variant="h6">{stepName}</Typography>
+            </AccordionSummary>
+            <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+          </Accordion>
+        ))}
+      </Grid>
       <Grid container justifyContent="center" sx={{ mt: 2 }} size={{ xs: 12 }}>
         <Grid item>
           <Button
+            disabled={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
             variant="contained"
             color="success"
             onClick={() => {

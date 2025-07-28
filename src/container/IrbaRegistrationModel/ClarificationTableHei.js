@@ -16,19 +16,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
 import {
   getAllClarification,
-  getClarificationStepAll,
   getInstituteDetails,
   getSummaryData,
 } from "@/lib/axiosApiServices";
-import { useRouter } from "next/router";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
-import {
-  getClarificationStatusLabel,
-  STATUS_CLARIFICATIONS,
-} from "@/components/Clarification/clarificationConstants";
+import { getClarificationStatusLabel } from "@/components/Clarification/clarificationConstants";
 import SummaryTableHEI from "./SummaryTableHEI";
-import UniversityEditPages from "./RegistrationsUniversity/UniversityEditPages";
 
 const ClarificationTableHei = () => {
   const [summaryData, setSummaryData] = useState({});
@@ -39,10 +33,9 @@ const ClarificationTableHei = () => {
   const [clarificationTableId, setClarificationTableId] = useState("");
   const [previewData, setPreviewData] = useState(null);
   const [editPagesEnable, setEditPagesEnable] = useState(false);
-
   const userRegId = userInfo?.family_name;
-
   const institutionData = userInfo?.instituteId;
+  const [statusHei, setStatusHei] = useState("");
 
   useEffect(() => {
     if (institutionData) {
@@ -154,29 +147,18 @@ const ClarificationTableHei = () => {
                           justifyContent: "center",
                         }}
                       >
-                        {row.status == STATUS_CLARIFICATIONS?.CREATE ||
-                        row?.status == STATUS_CLARIFICATIONS?.REQUIRED ? (
-                          <Button
-                            variant="outlined"
-                            color="secondary"
-                            size="small"
-                            onClick={() => {
-                              getClarificationStepAllData(row?.id);
-                              setEditPagesEnable(false);
-                            }}
-                          >
-                            View Summary
-                          </Button>
-                        ) : (
-                          <Button
-                            variant="outlined"
-                            color="secondary"
-                            size="small"
-                            disabled={true}
-                          >
-                            Closed
-                          </Button>
-                        )}
+                        <Button
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          onClick={() => {
+                            getClarificationStepAllData(row?.id);
+                            setEditPagesEnable(false);
+                            setStatusHei(row?.status);
+                          }}
+                        >
+                          View Summary
+                        </Button>
                       </Box>
                     </TableCell>
                   </TableRow>
@@ -219,6 +201,7 @@ const ClarificationTableHei = () => {
       {summaryData && Object.keys(summaryData).length > 0 && (
         <Grid item>
           <SummaryTableHEI
+            status={statusHei}
             summaryData={summaryData}
             clarificationId={clarificationTableId}
             previewData={previewData}

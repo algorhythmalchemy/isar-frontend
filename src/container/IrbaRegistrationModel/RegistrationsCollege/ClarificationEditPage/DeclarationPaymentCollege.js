@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -7,9 +6,8 @@ import Grid from "@mui/material/Grid";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import { textAreaStyle, textField } from "../TextFieldStyle";
+import { textAreaStyle, textField } from "../../TextFieldStyle";
 import { useFormik } from "formik";
-import { fallbackSchema } from "./validationSchemas";
 import * as Yup from "yup";
 
 import Button from "@mui/material/Button";
@@ -24,6 +22,7 @@ import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import FormControl from "@mui/material/FormControl";
 import { useRouter } from "next/router";
+import FeildShower from "../../FeildShower";
 
 export default function DeclarationPayment({
   previewData,
@@ -32,6 +31,7 @@ export default function DeclarationPayment({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   const router = useRouter();
 
@@ -311,11 +311,11 @@ export default function DeclarationPayment({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="4. Declaration & Payment"
         answered={answered}
         total={total}
-      />
+      /> */}
       <form onSubmit={formik.handleSubmit} noValidate>
         <Container sx={{ mt: 3 }}>
           <Grid container spacing={2}>
@@ -480,10 +480,10 @@ export default function DeclarationPayment({
             >
               <Grid item>
                 <Button
-                  disabled={clarificationId === undefined ? true : false}
                   variant="contained"
                   color="warning"
                   type="submit"
+                  disabled={status}
                 >
                   Update
                 </Button>

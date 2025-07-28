@@ -28,6 +28,7 @@ const formatSectionTitle = (key) => {
 };
 
 const SummaryTableHEI = ({
+  status,
   summaryData = null,
   clarificationId,
   previewData,
@@ -36,6 +37,8 @@ const SummaryTableHEI = ({
 }) => {
   const router = useRouter();
   const institutionType = previewData?.basicDetails?.institutionType;
+
+  console.log(status, "status");
 
   // 1. MODIFICATION: Change the data structure to be grouped by section
   const groupedTableData = useMemo(() => {
@@ -176,12 +179,14 @@ const SummaryTableHEI = ({
               previewData={previewData}
               clarificationId={clarificationId}
               summaryData={summaryData}
+              status={status}
             />
           ) : institutionType === "College" ? (
             <CollegeEditPage
               previewData={previewData}
               clarificationId={clarificationId}
               summaryData={summaryData}
+              status={status}
             />
           ) : null}
         </Grid>

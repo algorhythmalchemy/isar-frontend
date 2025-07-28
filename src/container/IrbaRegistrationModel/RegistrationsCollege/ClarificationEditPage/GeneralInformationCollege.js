@@ -6,12 +6,12 @@ import Grid from "@mui/material/Grid";
 import { useTheme } from "@mui/material/styles";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import HelpTooltip from "../HelpToolTip";
+import HelpTooltip from "../../HelpToolTip";
 import {
   styeleTextDropdwon,
   textAreaStyle,
   textField,
-} from "../TextFieldStyle";
+} from "../../TextFieldStyle";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import SelectDropdown from "@/components/SelectDropdown";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -21,7 +21,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
-import FeildShower from "../FeildShower";
+import FeildShower from "../../FeildShower";
 import {
   fetchAllStates,
   fetchDistrictByStateId,
@@ -46,16 +46,16 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import { useDispatch, useSelector } from "react-redux";
-import { maxYear } from "./validationSchemas";
+import { maxYear } from "../validationSchemas";
 import { getIn, useFormik } from "formik";
 import {
   setIsAishe,
   setIsMinirity,
 } from "@/store/universityBasicEligibilitySlice";
 import { setInstituteDetails } from "@/store/instituteSlice";
-import { fallbackSchema } from "./validationSchemas";
+import { fallbackSchema } from "../validationSchemas";
 import { useAuth } from "@/context/AuthContext";
-import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
+import { handleGeneralInfo, setBasicDetails } from "../../formikHelpers";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import dayjs from "dayjs";
@@ -69,6 +69,7 @@ export default function GeneralInformationCollege({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   const router = useRouter();
 
@@ -806,11 +807,11 @@ export default function GeneralInformationCollege({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="2. General Details"
         answered={answered}
         total={total}
-      />
+      /> */}
 
       <form onSubmit={formik.handleSubmit}>
         <Container sx={{ mt: 3 }}>
@@ -3727,7 +3728,12 @@ export default function GeneralInformationCollege({
               size={{ xs: 12 }}
             >
               <Grid item>
-                <Button variant="contained" color="warning" type="submit">
+                <Button
+                  variant="contained"
+                  color="warning"
+                  type="submit"
+                  disabled={status}
+                >
                   Update
                 </Button>
               </Grid>
