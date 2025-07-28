@@ -45,32 +45,43 @@ const formatDisplayValue = (value, fieldType) => {
       typeof value === "object" && value !== null ? value.fileId : value;
     if (!fileId) return "N/A";
 
-    const handlePreview = async (e) => {
-      e.preventDefault();
-      try {
-        const result = await PreviewFile(String(fileId));
-        if (result instanceof Blob) {
-          const blobUrl = URL.createObjectURL(result);
-          window.open(blobUrl, "_blank", "noopener,noreferrer");
-        } else {
-          alert("File not available for preview.");
+    // eslint-disable-next-line react/prop-types
+    const FilePreviewButton = ({ fileId }) => {
+      const [loading, setLoading] = useState(false);
+
+      const handlePreview = async (e) => {
+        e.preventDefault();
+        try {
+          setLoading(true);
+          const result = await PreviewFile(String(fileId));
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            alert("File not available for preview.");
+          }
+        } catch (err) {
+          console.error("Error previewing file:", err);
+          alert("Failed to preview file.");
+        } finally {
+          setLoading(false);
         }
-      } catch (err) {
-        console.error("Error previewing file:", err);
-        alert("Failed to preview file.");
-      }
+      };
+
+      return (
+        <Button
+          variant="outlined"
+          size="small"
+          endIcon={<OpenInNewIcon />}
+          onClick={handlePreview}
+          disabled={loading}
+        >
+          {loading ? "Loading..." : "View File"}
+        </Button>
+      );
     };
 
-    return (
-      <Button
-        variant="outlined"
-        size="small"
-        endIcon={<OpenInNewIcon />}
-        onClick={handlePreview}
-      >
-        View File
-      </Button>
-    );
+    return <FilePreviewButton fileId={fileId} />;
   }
   if (fieldType === "date" && dayjs(value)?.isValid())
     return dayjs(value).format("DD-MM-YYYY");
@@ -124,7 +135,7 @@ const UniversityPreview = ({
           )}
         />
         <DataRow
-          label="Date of Establishment"
+          label="Month and Year of Establishment"
           value={formatDisplayValue(
             data?.establishmentInfo?.establishmentDate,
             "date"
@@ -512,6 +523,29 @@ const UniversityPreview = ({
             "date"
           )}
         />
+
+        <DataRow
+          label="Recognized under Section3 of UGC Act"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.Section3?.recognitionStatus,
+            "selectYesNo"
+          )}
+        />
+        <DataRow
+          label="Section3 Document"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.Section3?.recognitionDocument,
+            "file"
+          )}
+        />
+        <DataRow
+          label="Date of Recognition under Section3"
+          value={formatDisplayValue(
+            academicInfo?.ugcRecognitionDetails?.Section3?.dateOfRecognition,
+            "date"
+          )}
+        />
+
         <DataRow
           label="Under the purview of a Central/State Ministry?"
           value={formatDisplayValue(
@@ -591,7 +625,7 @@ const UniversityPreview = ({
                 }}
               >
                 <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Programme Entry {index + 1}
+                  Programme {index + 1}
                 </Typography>
                 <DataRow
                   label="Department"

@@ -3015,7 +3015,13 @@ export default function AcademicInformationCollege({
                                     >
                                       <Typography variant="subtitle1">
                                         Specialization
+                                        <HelpTooltip
+                                          title={
+                                            'Enter "Not Applicable" If you do not have any Specialization'
+                                          }
+                                        />
                                       </Typography>
+
                                       <TextField
                                         disabled={
                                           !formik?.values
@@ -3155,6 +3161,11 @@ export default function AcademicInformationCollege({
                                       <Typography variant="subtitle1">
                                         Department
                                       </Typography>
+                                      <HelpTooltip
+                                        title={
+                                          'Enter "Not Applicable" If you do not have any Department'
+                                        }
+                                      />
                                       <TextField
                                         disabled={
                                           !formik?.values

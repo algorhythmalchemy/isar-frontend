@@ -119,7 +119,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Date of Establishment"
+        label="Month and Year of Establishment"
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.establishmentInfo?.establishmentDate,

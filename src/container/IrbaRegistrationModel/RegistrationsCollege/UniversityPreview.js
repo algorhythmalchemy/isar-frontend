@@ -84,7 +84,11 @@ const UniversityPreview = ({ open, onClose, values, steps, onEdit }) => {
         label: "Document for Establishment of University",
         type: "file",
       },
-      { key: "doeotuDate", label: "Date of Establishment", type: "date" },
+      {
+        key: "doeotuDate",
+        label: "Month and Year of Establishment",
+        type: "date",
+      },
       {
         key: "bostugrad",
         label: "Two Batches of Students Graduated",
