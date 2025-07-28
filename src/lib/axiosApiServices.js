@@ -869,7 +869,7 @@ export const DownloadMedia = async (mediaId) => {
 // PaymentDetailsMediaId;
 export const getPaymentDetailsMediaId = async (InstituteId) => {
   const token = getAuthToken();
-  const path = `payment/getPaymentDetailsMediaId/${InstituteId}/IIQA001`;
+  const path = `payment/getPaymentDetailsMediaId/${InstituteId}/IRBA001`;
   const res = await axiosInstance(REPORT_URL, token).get(path);
   return res?.data ?? null;
 };
