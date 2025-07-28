@@ -15,7 +15,6 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { deleteUploadeFile, PreviewFile } from "@/lib/axiosApiServices";
-import SnackBarMessage from "../Snackbar/SnackBarMessage";
 import { useSnackbarContext } from "@/context/SnackBarContext";
 import useNotifier from "../NotifierProvider/useNotifier";
 import { useSelector } from "react-redux";
@@ -285,11 +284,12 @@ const MuiFileUploadComponent = ({
                 {isPreviewing ? "Loading..." : "View File"}
               </Button>
             )}
-            {mediaId && (
+            {mediaId && !disabled && (
               <IconButton
                 size="small"
                 title="Delete Uploaded File"
                 onClick={handleDeleteFile}
+                disabled={disabled}
               >
                 <DeleteOutlinedIcon color="error" />
               </IconButton>

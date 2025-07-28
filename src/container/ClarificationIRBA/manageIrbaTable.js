@@ -186,12 +186,12 @@ const ManageIrbaTable = () => {
                 <StyledTableCell>{institution?.firstName}</StyledTableCell>
                 <StyledTableCell>{institution?.orgType}</StyledTableCell>
                 <StyledTableCell>
-                  {dayjs(institution?.assigned_date).format(
+                  {dayjs(institution?.assignmentDate).format(
                     "DD/MM/YYYY, hh:mm A"
                   )}
                 </StyledTableCell>
                 <StyledTableCell>
-                  {dayjs(institution?.due_date).format("DD/MM/YYYY, hh:mm A")}
+                  {dayjs(institution?.dueDate).format("DD/MM/YYYY, hh:mm A")}
                 </StyledTableCell>
                 <StyledTableCell>
                   {institution?.status === "IN_PROGRESS"

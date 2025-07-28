@@ -7,8 +7,6 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import dayjs from "dayjs";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import {
   createClarification,
   getAllClarification,
@@ -16,7 +14,6 @@ import {
   getInstituteDataByVersion,
   getInstituteDetails,
   getSummaryData,
-  PreviewFile,
   statusClarification,
 } from "@/lib/axiosApiServices";
 import BasicEligibility from "./BasicEligibility";
@@ -25,7 +22,6 @@ import AcademicInformation from "./AcademicInformation";
 import DeclarationPayment from "./DeclarationPayment";
 import { useAuth } from "@/context/AuthContext";
 import { useDispatch, useSelector } from "react-redux";
-import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   clearClarificationData,
@@ -47,6 +43,7 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import { getOrdinalSuffix } from "@/utils/helper";
 import InstitutionActionButtons from "../InstitutionActionButtons";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const steps = [
   "Basic Eligibility",
@@ -58,8 +55,6 @@ const steps = [
 const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const dispatch = useDispatch();
   const { notify } = useNotifier();
-  const { userInfo } = useAuth();
-  const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [editIndex, setEditIndex] = useState(null);
   const [previewData, setPreviewData] = useState(null);
@@ -70,7 +65,6 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const [declarationData, setDeclarationData] = useState(null);
   const [clarificationHistData, setClarificationHistData] = useState(null);
   const [unsavedChanges, setUnsavedChanges] = useState({});
-  const loader = useSelector((state) => state?.ui?.loader);
   const [showSummary, setShowSummary] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [targetField, setTargetField] = useState(null);
@@ -112,7 +106,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       return;
     }
     setVersionData(null);
-    dispatch(setLoader(true));
+    setLoading(true);
     getInstituteDataByVersion(institutionData.instituteId, newValue)
       .then((res) => {
         if (res) {
@@ -130,14 +124,14 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
         setTabValue(newValue);
       });
   };
 
   const handleCreateClarification = () => {
     if (institutionData && clarificationId === null) {
-      dispatch(setLoader(true));
+      setLoading(true);
 
       createClarification(
         institutionData?.instituteId,
@@ -181,7 +175,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           }
         })
         .finally(() => {
-          dispatch(setLoader(false));
+          setLoading(false);
         });
     }
   };
@@ -219,7 +213,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   };
 
   const handlePreClarificationAll = (id) => {
-    dispatch(setLoader(true));
+    setLoading(true);
     getClarificationStepAll(id)
       .then((res) => {
         if (res) {
@@ -268,7 +262,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
@@ -333,7 +327,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const handleReview = (row) => {
     if (!row?.id) return;
     const { id: clarificationId, status } = row;
-    dispatch(setLoader(true));
+    setLoading(true);
     statusClarification(clarificationId, STATUS_CLARIFICATIONS?.REVIEW)
       .then((res) => {
         if (res) {
@@ -368,7 +362,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
@@ -430,7 +424,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   };
 
   const handleSubmitClarification = (status) => {
-    dispatch(setLoader(true));
+    setLoading(true);
 
     statusClarification(clarificationId, status)
       .then((res) => {
@@ -463,7 +457,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         });
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
@@ -491,13 +485,13 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
         }
       })
       .finally(() => {
-        dispatch(setLoader(false));
+        setLoading(false);
       });
   };
 
   useEffect(() => {
     if (institutionData?.instituteId) {
-      dispatch(setLoader(true));
+      setLoading(true);
       getInitData();
       getInstituteDetails(institutionData?.instituteId)
         .then((res) => {
@@ -520,12 +514,12 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           });
         })
         .finally(() => {
-          dispatch(setLoader(false));
+          setLoading(false);
         });
     }
   }, [institutionData]);
 
-  if (loader) {
+  if (loading) {
     return (
       <Box p={3}>
         <Typography variant="h6">Loading Institute Details...</Typography>
@@ -621,6 +615,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Grid container spacing={2}>
         <Grid size={12}>
           <Paper sx={{ p: 1 }} elevation={3}>

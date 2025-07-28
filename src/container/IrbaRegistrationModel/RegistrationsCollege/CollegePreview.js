@@ -8,13 +8,8 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import dayjs from "dayjs";
-import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
-
-import { useRouter } from "next/router";
-import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { useAuth } from "@/context/AuthContext";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -91,72 +86,11 @@ const formatDisplayValue = (value, fieldType) => {
   return String(value);
 };
 
-const CollegePreview = ({
-  steps,
-  setPreviewData,
-  previewData,
-  open,
-  onClose,
-  onEdit,
-}) => {
+const CollegePreview = ({ steps, previewData, onEdit }) => {
   const [editIndex, setEditIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(0);
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { userInfo } = useAuth();
-  const userRegId = userInfo?.family_name;
-
-  const router = useRouter();
-  const { clarificationId } = router?.query;
-  const [requireFieldData, setRequireFieldData] = useState({});
-  const { notify } = useNotifier();
-
-  // useEffect(() => {
-  //   if (!userRegId) {
-  //     setLoading(false);
-  //     setError("User Registration ID not found.");
-  //     return;
-  //   }
-
-  //   // AbortController is a best practice for cleanup to avoid memory leaks
-  //   const controller = new AbortController();
-
-  //   // Reset state and start loading for a new fetch
-  //   setLoading(true);
-  //   setError(null);
-  //   setPreviewData(null);
-
-  //   getInstituteDetailsForID(userRegId, { signal: controller.signal })
-  //     .then((data) => {
-  //       if (data) {
-  //         setPreviewData(data);
-  //       } else {
-  //         setError("No details found for this institute.");
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       if (err.name !== "CanceledError") {
-  //         console.error("Error fetching institute details:", err);
-  //         setError(
-  //           "Failed to fetch institute details. Please try again later."
-  //         );
-  //       }
-  //     })
-  //     .finally(() => {
-  //       if (!controller.signal.aborted) {
-  //         setLoading(false);
-  //       }
-  //     });
-
-  //   return () => {
-  //     controller.abort();
-  //   };
-  // }, [userRegId]);
-
-  const handleEditClick = (event, stepIndex) => {
-    onEdit(stepIndex);
-  };
 
   useEffect(() => {
     if (previewData && Object.keys(previewData).length > 0) {
@@ -516,6 +450,7 @@ const CollegePreview = ({
           )}
       </Box>
     );
+
   const renderSraRecognitions = () =>
     previewData &&
     previewData?.academicInformationForClg?.sraCompliance

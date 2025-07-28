@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -18,10 +17,10 @@ import {
   useClarificationMapper,
 } from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setLoader } from "@/store/uiHelperSlice";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
+import NaaCLoader from "@/components/NaaCLoader";
 
 export default function DeclarationPayment({
   previewData,
@@ -32,12 +31,11 @@ export default function DeclarationPayment({
 }) {
   const theme = useTheme();
   const [payload, setPayload] = useState(null);
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { notify } = useNotifier();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-  const requiredFields = ["affidavitUgcOthr", "gstNumber"];
   const formik = useFormik({
     initialValues: {
       affidavitUgcOthr: null,
@@ -53,24 +51,10 @@ export default function DeclarationPayment({
     onSubmit: (values) => {},
   });
 
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
+  const { values } = formik;
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
-  );
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -133,7 +117,7 @@ export default function DeclarationPayment({
   };
 
   const handleSubmit = async () => {
-    dispatch(setLoader(true));
+    setLoading(true);
     const merged = deepMerge(clarificationData, payload);
 
     try {
@@ -162,80 +146,10 @@ export default function DeclarationPayment({
         },
       });
     } finally {
-      dispatch(setLoader(false));
+      setLoading(false);
     }
   };
 
-  // file releted functions
-
-  const handleFileSelect = (file, error, fieldName) => {
-    if (error) {
-      formik.setFieldError(fieldName, error);
-      formik.setFieldValue(fieldName, null);
-    } else if (file) {
-      const isPdf =
-        file.type === "application/pdf" &&
-        file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
-        formik.setFieldValue(fieldName, null);
-      } else {
-        formik.setFieldValue(fieldName, file);
-      }
-    }
-  };
-
-  const handleFileClear = (fieldName) => {
-    formik.setFieldValue(`${fieldName}`, null);
-    formik.setFieldValue(`${fieldName}FileId`, null);
-    formik.setFieldValue(`${fieldName}FileUrl`, null);
-  };
-
-  const handleUploadSuccess = (response, fieldName) => {
-    if (response?.data?.mediaId) {
-      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-      formik.setFieldValue(
-        `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
-      );
-    }
-    return;
-  };
-
-  const handleUpload = async (file, fieldName) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("mediaPurpose", "testing");
-    const existingMediaId = formik.values?.[`${fieldName}FileId`];
-    const UpdatedFormData = new FormData();
-    if (existingMediaId) {
-      UpdatedFormData.append("file", file);
-      UpdatedFormData.append("mediaVersionId", existingMediaId);
-    }
-    try {
-      const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData)
-        : await UploadFile(formData);
-      if (res?.status === 200 || res?.success) {
-        return res;
-      } else {
-        return {
-          success: false,
-          error: res?.message || "Unexpected server error.",
-        };
-      }
-    } catch (error) {
-      return {
-        success: false,
-        error:
-          error?.response?.status === 500
-            ? "Server error (500). Please try again later."
-            : error.message === "Network Error"
-            ? "Network error. Check your internet connection."
-            : "Something went wrong while uploading.",
-      };
-    }
-  };
   useEffect(() => {
     if (onUnsavedChanges) {
       // Inform the parent if there is a payload ready to be saved.
@@ -292,11 +206,7 @@ export default function DeclarationPayment({
 
   return (
     <Box>
-      <FeildShower
-        title="4. Declaration & Payment"
-        answered={answered}
-        total={total}
-      />
+      {loading && <NaaCLoader />}
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           <Grid size={12}>
@@ -325,31 +235,12 @@ export default function DeclarationPayment({
                   <MuiFileUploadComponent
                     name={"affidavitUgcOthr"}
                     value={values?.affidavitUgcOthr}
-                    onClear={() => {
-                      handleFileClear(`affidavitUgcOthr`);
-                    }}
+                    onClear={() => {}}
                     acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                    onFileSelect={(file, error) => {
-                      handleFileSelect(file, error, "affidavitUgcOthr");
-                      if (file != null) {
-                        dispatch(setUploadFileTitle(true));
-                      }
-                    }}
-                    onUpload={async (file) => {
-                      const response = await handleUpload(
-                        file,
-                        "affidavitUgcOthr"
-                      );
-                      if (response?.success) {
-                        handleUploadSuccess(response, "affidavitUgcOthr");
-                        dispatch(setUploadFileTitle(false));
-                        return response;
-                      }
-                    }}
+                    onFileSelect={(file, error) => {}}
+                    onUpload={async (file) => {}}
                     maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                     fullWidth
-                    fError={formik.errors.affidavitUgcOthrFileId}
-                    onBlur={formik.handleBlur}
                     title={"Choose a file"}
                     mediaId={values.affidavitUgcOthrFileId || ""}
                     formik={formik}
@@ -379,10 +270,6 @@ export default function DeclarationPayment({
                   placeholder="Enter GST number"
                   name="gstNumber"
                   value={values.gstNumber}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.gstNumber && Boolean(errors.gstNumber)}
-                  helperText={touched.gstNumber && errors.gstNumber}
                   size="medium"
                   sx={textField}
                   disabled={clarificationId}

@@ -17,21 +17,11 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
-import FeildShower from "../FeildShower";
-import {
-  clarificationStep2College,
-  fetchAllStates,
-  fetchDistrictByStateId,
-  getCollegeByGender,
-  getCollegeByManagement,
-} from "@/lib/axiosApiServices";
+import { clarificationStep2College } from "@/lib/axiosApiServices";
 
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useFormik } from "formik";
-import {
-  setIsAishe,
-  setIsMinirity,
-} from "@/store/universityBasicEligibilitySlice";
+
 import { handleGeneralInfo, setBasicDetails } from "../formikHelpers";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import {
@@ -41,10 +31,10 @@ import {
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import Button from "@mui/material/Button";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setLoader } from "@/store/uiHelperSlice";
 import dayjs from "dayjs";
 import { fallbackSchema } from "../validationSchemas";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
+import NaaCLoader from "@/components/NaaCLoader";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -57,19 +47,9 @@ export default function GeneralInformationCollege({
     (state) => state.irbaClarification.clarificationData
   );
   const theme = useTheme();
-  const dispatch = useDispatch();
   const { notify } = useNotifier();
-  const [districtOp, setDistrictOp] = useState([]);
-  const [sateOp, setSateOp] = useState([]);
-  const isAishe = useSelector((state) => state.unibasic.isAishe);
-  const isMinirity = useSelector((state) => state.unibasic.isMinirity);
   const [payload, setPayload] = useState(null);
-  const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
-  const [collegeByManagement, setCollegeByManagement] = useState([]);
-  const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
-  const instituteDetails = useSelector(
-    (state) => state.institute.instituteDetails
-  );
+  const [loading, setLoading] = useState(false);
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -168,7 +148,7 @@ export default function GeneralInformationCollege({
 
   const handleSubmit = async () => {
     // 4. Submit API
-    dispatch(setLoader(true));
+    setLoading(true);
     const merged = deepMerge(clarificationData, payload);
 
     try {
@@ -197,25 +177,9 @@ export default function GeneralInformationCollege({
         },
       });
     } finally {
-      dispatch(setLoader(false));
+      setLoading(false);
     }
   };
-
-  const requiredFields = [
-    "collegeName",
-    "aisheCertificate",
-    "addressLine1",
-    "location",
-    "website",
-    "instiHeadName",
-    "iqacName",
-    "natureByManagement",
-    "genderSpecific",
-    "previouslyAccredited",
-    "minorityStatus",
-    "totalStudents",
-    "previouslyAccredited",
-  ];
 
   const formik = useFormik({
     initialValues: {
@@ -290,88 +254,6 @@ export default function GeneralInformationCollege({
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
 
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count +
-      (values[field] !== 0 && values[field] !== null && values[field] !== ""
-        ? 1
-        : 0),
-    0
-  );
-
-  const getDistrictOptions = (stateId) => {
-    fetchDistrictByStateId(stateId)
-      .then((res) => {
-        if (res && res?.length > 0) {
-          const newData = res?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.districtName,
-              value: ele?.districtId,
-            };
-          });
-          setDistrictOp(newData);
-        }
-      })
-      .catch((err) => {})
-      .finally(() => {});
-  };
-
-  const getSateOptions = () => {
-    fetchAllStates()
-      .then((res) => {
-        if (res?.data && res?.data?.length > 0) {
-          const newData = res?.data?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.stateName,
-              value: ele?.stateId,
-            };
-          });
-          setSateOp(newData);
-        }
-      })
-      .catch((err) => {})
-      .finally(() => {});
-  };
-
-  useEffect(() => {
-    getSateOptions();
-  }, []);
-
-  const handleChangeState = (e) => {
-    const { name, value } = e.target;
-    if (value) {
-      setFieldValue("state", value);
-      getDistrictOptions(value);
-    }
-  };
-
-  const handleAdd = () => {
-    if (formik.values.previouslyAccreditedYes.length >= 10) {
-      alert("You can only add up to 10 records.");
-      return;
-    }
-
-    const updated = [
-      ...formik.values.previouslyAccreditedYes,
-      {
-        cycle: "",
-        grade: "",
-        cgpa: "",
-        declarationDate: null,
-      },
-    ];
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
-  const handleRemove = (index) => {
-    const updated = [...formik.values?.previouslyAccreditedYes];
-    updated.splice(index, 1);
-    setFieldValue("previouslyAccreditedYes", updated);
-  };
-
   useEffect(() => {
     if (
       values?.previouslyAccredited === "yes" &&
@@ -392,131 +274,8 @@ export default function GeneralInformationCollege({
     }
   }, [formik.values?.previouslyAccredited]);
 
-  const fetchUniversityDropdowns = async () => {
-    return Promise.all([getCollegeByGender(), getCollegeByManagement()]);
-  };
-
-  useEffect(() => {
-    setDropdownLoading(true);
-
-    fetchUniversityDropdowns()
-      .then(
-        ([
-          genderTypeRes,
-          managementTypesRes,
-          specialStatusRes,
-          programTypesRes,
-        ]) => {
-          if (genderTypeRes && genderTypeRes?.data?.length > 0) {
-            const newGenTyres = genderTypeRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.genderCategory,
-                value: ele?.genderId,
-              };
-            });
-            setGenderTypeforUniversity(newGenTyres);
-          }
-          if (managementTypesRes && managementTypesRes?.data?.length > 0) {
-            const newClbymanagementTyres = managementTypesRes?.data?.map(
-              (ele, idx) => {
-                return {
-                  label: ele?.managementTypeName,
-                  value: ele?.managementTypeId,
-                };
-              }
-            );
-            setCollegeByManagement(newClbymanagementTyres);
-          }
-        }
-      )
-      .catch((error) => {})
-      .finally(() => {
-        setDropdownLoading(false);
-      });
-  }, []);
-
-  const isPreviouslyAccreditedToggle =
-    instituteDetails?.basicDetails?.isPreviouslyAccredited;
-
-  // file releted functions
-
-  const handleFileSelect = (file, error, fieldName) => {
-    if (error) {
-      formik.setFieldError(fieldName, error);
-      formik.setFieldValue(fieldName, null);
-    } else if (file) {
-      const isPdf =
-        file.type === "application/pdf" &&
-        file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
-        formik.setFieldValue(fieldName, null);
-      } else {
-        formik.setFieldValue(fieldName, file);
-      }
-    }
-  };
-
-  const handleFileClear = (fieldName) => {
-    formik.setFieldValue(`${fieldName}`, null);
-    formik.setFieldValue(`${fieldName}FileId`, null);
-    formik.setFieldValue(`${fieldName}FileUrl`, null);
-  };
-
-  const handleUploadSuccess = (response, fieldName) => {
-    if (response?.data?.mediaId) {
-      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-      formik.setFieldValue(
-        `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
-      );
-    }
-    return;
-  };
-
-  const handleUpload = async (file, fieldName, instituteDetails) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("mediaPurpose", "testing");
-
-    const existingMediaId = formik.values?.[`${fieldName}FileId`];
-    const UpdatedFormData = new FormData();
-    if (existingMediaId) {
-      UpdatedFormData.append("file", file);
-      UpdatedFormData.append("mediaVersionId", existingMediaId);
-    }
-    try {
-      const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData)
-        : await UploadFile(formData);
-      if (res?.status === 200 || res?.success) {
-        return res;
-      } else {
-        return {
-          success: false,
-          error: res?.message || "Unexpected server error.",
-        };
-      }
-    } catch (error) {
-      showSnackbar(
-        error?.response?.data?.message ||
-          (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
-        "error"
-      );
-
-      return {
-        success: false,
-      };
-    }
-  };
   const handlePreData = async () => {
-    await handleGeneralInfo(
-      formik,
-      previewData.generalInformationForClg,
-      getDistrictOptions
-    );
+    await handleGeneralInfo(formik, previewData.generalInformationForClg);
   };
 
   useEffect(() => {
@@ -566,12 +325,8 @@ export default function GeneralInformationCollege({
 
   return (
     <Box>
-      <FeildShower
-        title="2. General Details"
-        answered={answered}
-        total={total}
-      />
-      <Container sx={{ mt: 3 }}>
+      {loading && <NaaCLoader />}
+      <Container>
         <Grid container spacing={2} rowGap={3}>
           <Grid size={12}>
             <Typography variant="h6">
@@ -593,10 +348,6 @@ export default function GeneralInformationCollege({
                   placeholder="Enter Name of the University"
                   name="collegeName"
                   value={values?.collegeName}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.collegeName && Boolean(errors.collegeName)}
-                  helperText={touched.collegeName && errors.collegeName}
                   size="medium"
                   sx={textField}
                 />
@@ -619,8 +370,6 @@ export default function GeneralInformationCollege({
                   required
                   fullWidth
                   value={values?.aisheId}
-                  error={touched.aisheId && Boolean(errors.aisheId)}
-                  helperText={touched.aisheId && errors.aisheId}
                   size="small"
                   sx={textField}
                 />
@@ -643,32 +392,12 @@ export default function GeneralInformationCollege({
                   disabled={clarificationId}
                   name={"aisheCertificate"}
                   value={values?.aisheCertificate}
-                  onClear={() => {
-                    handleFileClear(`aisheCertificate`);
-                    dispatch(setIsAishe(false));
-                  }}
-                  onFileSelect={(file, error) => {
-                    handleFileSelect(file, error, "aisheCertificate");
-                    if (file != null) {
-                      dispatch(setIsAishe(true));
-                    }
-                  }}
-                  onUpload={async (file) => {
-                    const response = await handleUpload(
-                      file,
-                      "aisheCertificate"
-                    );
-                    if (response?.success) {
-                      handleUploadSuccess(response, "aisheCertificate");
-                      dispatch(setIsAishe(false));
-                      return response;
-                    }
-                  }}
+                  onClear={() => {}}
+                  onFileSelect={(file, error) => {}}
+                  onUpload={async (file) => {}}
                   acceptedFileTypes=".pdf"
                   maxFileSizeMB={values?.aisheCertificateFileSize}
                   fullWidth
-                  fError={errors?.aisheCertificateFileId}
-                  onBlur={formik.handleBlur}
                   placeholder={"Upload AISHE certificate"}
                   required
                   mediaId={values.aisheCertificateFileId || ""}
@@ -676,15 +405,6 @@ export default function GeneralInformationCollege({
                 />
               </ClarifiableField>
             </Box>
-            {isAishe && (
-              <Box
-                sx={{
-                  color: "red",
-                }}
-              >
-                Click the upload icon to upload the PDF.
-              </Box>
-            )}
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">2.3 Address Line 1</Typography>
@@ -704,10 +424,6 @@ export default function GeneralInformationCollege({
                   placeholder="Address Line 1"
                   name="addressLine1"
                   value={values?.addressLine1}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.addressLine1 && Boolean(errors.addressLine1)}
-                  helperText={touched.addressLine1 && errors.addressLine1}
                   sx={textField}
                 />
               </ClarifiableField>
@@ -734,10 +450,6 @@ export default function GeneralInformationCollege({
                   placeholder="Enter Address Line 2"
                   name="addressLine2"
                   value={values?.addressLine2}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.addressLine2 && Boolean(errors.addressLine2)}
-                  helperText={touched.addressLine2 && errors.addressLine2}
                   sx={textField}
                 />
               </ClarifiableField>
@@ -762,11 +474,7 @@ export default function GeneralInformationCollege({
                   label={`${!values?.state ? "Select" : ""}`}
                   name="state"
                   value={values?.state}
-                  onChange={handleChangeState}
-                  onBlur={handleBlur}
-                  error={touched.state && Boolean(errors.state)}
-                  helperText={touched.state && errors.state}
-                  options={sateOp}
+                  options={[{ label: values?.state, value: values?.state }]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -791,11 +499,9 @@ export default function GeneralInformationCollege({
                   label={`${!values?.district ? "Select" : ""}`}
                   name="district"
                   value={values?.district}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.district && Boolean(errors.district)}
-                  helperText={touched.district && errors.district}
-                  options={districtOp}
+                  options={[
+                    { label: values?.district, value: values?.district },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -820,10 +526,6 @@ export default function GeneralInformationCollege({
                   fullWidth
                   name="city"
                   value={values?.city}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.city && Boolean(errors.city)}
-                  helperText={touched.city && errors.city}
                   placeholder="Enter Town/City Name"
                   sx={textField}
                 />
@@ -849,15 +551,6 @@ export default function GeneralInformationCollege({
                   fullWidth
                   name="pincode"
                   value={values?.pincode}
-                  onInput={(e) => {
-                    e.target.value = e.target.value
-                      .replace(/[^0-9]/g, "")
-                      .slice(0, 6);
-                  }}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.pincode && Boolean(errors.pincode)}
-                  helperText={touched.pincode && errors.pincode}
                   placeholder="Enter Pincode"
                   sx={textField}
                 />
@@ -873,9 +566,7 @@ export default function GeneralInformationCollege({
                 values={values}
                 openClarificationDialog={openClarificationDialog}
               >
-                <FormControl
-                  error={touched.location && Boolean(errors.location)}
-                >
+                <FormControl>
                   <Typography variant="h6">
                     2.4 Location(Type){requireSpan()}
                   </Typography>
@@ -884,8 +575,6 @@ export default function GeneralInformationCollege({
                     row
                     name="location"
                     value={values?.location}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
                     sx={{ mt: 1, color: "grey" }}
                   >
                     {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
@@ -903,11 +592,6 @@ export default function GeneralInformationCollege({
                 </FormControl>
               </ClarifiableField>
             </Box>
-            {touched.location && errors.location && (
-              <Typography color="error" variant="caption">
-                {errors.location}
-              </Typography>
-            )}
           </Grid>
           {/* Website URL */}
           <Grid size={{ xs: 12 }}>
@@ -930,10 +614,6 @@ export default function GeneralInformationCollege({
                   placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
                   name="website"
                   value={values?.website}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={touched.website && Boolean(errors.website)}
-                  helperText={touched.website && errors.website}
                   sx={textField}
                 />
               </ClarifiableField>
@@ -970,14 +650,6 @@ export default function GeneralInformationCollege({
                         fullWidth
                         name="instiHeadName"
                         value={formik.values?.instiHeadName}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          formik.touched.instiHeadName && errors.instiHeadName
-                        )}
-                        helperText={
-                          formik.touched.instiHeadName && errors.instiHeadName
-                        }
                         placeholder="Enter Name of the Institution"
                         sx={textField}
                       />
@@ -1007,15 +679,6 @@ export default function GeneralInformationCollege({
                         fullWidth
                         name="instiDesignation"
                         value={formik.values?.instiDesignation}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiDesignation && errors.instiDesignation
-                        )}
-                        helperText={
-                          formik.touched.instiDesignation &&
-                          errors.instiDesignation
-                        }
                         placeholder="Enter the Designation"
                         sx={textField}
                       />
@@ -1046,16 +709,6 @@ export default function GeneralInformationCollege({
                         name="instiRegisteredMobile"
                         autoComplete="off"
                         value={formik.values?.instiRegisteredMobile}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiRegisteredMobile &&
-                            errors.instiRegisteredMobile
-                        )}
-                        helperText={
-                          touched.instiRegisteredMobile &&
-                          errors.instiRegisteredMobile
-                        }
                         sx={textField}
                         slotProps={{
                           maxLength: 10,
@@ -1112,22 +765,7 @@ export default function GeneralInformationCollege({
                         fullWidth
                         name="instiAlternateMobile"
                         autoComplete="off"
-                        onInput={(e) => {
-                          e.target.value = e.target.value
-                            .replace(/[^0-9]/g, "")
-                            .slice(0, 10);
-                        }}
                         value={formik.values?.instiAlternateMobile}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiAlternateMobile &&
-                            errors.instiAlternateMobile
-                        )}
-                        helperText={
-                          touched.instiAlternateMobile &&
-                          errors.instiAlternateMobile
-                        }
                         placeholder="Enter alternate mobile number"
                         sx={textField}
                         slotProps={{
@@ -1187,16 +825,6 @@ export default function GeneralInformationCollege({
                         name="instiRegisteredEmail"
                         autoComplete="off"
                         value={formik.values?.instiRegisteredEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiRegisteredEmail &&
-                            errors.instiRegisteredEmail
-                        )}
-                        helperText={
-                          touched.instiRegisteredEmail &&
-                          errors.instiRegisteredEmail
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1225,16 +853,6 @@ export default function GeneralInformationCollege({
                         name="instiAlternateEmail"
                         autoComplete="off"
                         value={formik.values?.instiAlternateEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiAlternateEmail &&
-                            errors.instiAlternateEmail
-                        )}
-                        helperText={
-                          touched.instiAlternateEmail &&
-                          errors.instiAlternateEmail
-                        }
                         placeholder="Enter alternate Email-id"
                         sx={textField}
                       />
@@ -1271,13 +889,6 @@ export default function GeneralInformationCollege({
                         placeholder="Name of the IQAC Director"
                         name="iqacName"
                         value={formik.values?.iqacName}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacName &&
-                          Boolean(formik.errors.iqacName)
-                        }
-                        helperText={formik.touched.iqacName && errors.iqacName}
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1309,16 +920,6 @@ export default function GeneralInformationCollege({
                         placeholder="Enter Designation"
                         name="iqacDesignation"
                         value={formik.values?.iqacDesignation}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacDesignation &&
-                          Boolean(formik.errors.iqacDesignation)
-                        }
-                        helperText={
-                          formik.touched.iqacDesignation &&
-                          errors.iqacDesignation
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1350,20 +951,6 @@ export default function GeneralInformationCollege({
                         name="iqacMobile"
                         value={formik.values?.iqacMobile}
                         placeholder="Enter your mobile number"
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        onInput={(e) => {
-                          e.target.value = e.target.value
-                            .replace(/[^0-9]/g, "")
-                            .slice(0, 10);
-                        }}
-                        error={
-                          formik.touched.iqacMobile &&
-                          Boolean(formik.errors.iqacMobile)
-                        }
-                        helperText={
-                          formik.touched.iqacMobile && errors.iqacMobile
-                        }
                         slotProps={{
                           maxLength: 10,
                           input: {
@@ -1422,21 +1009,6 @@ export default function GeneralInformationCollege({
                         placeholder="Enter your mobile number"
                         name="iqacAlternateMobile"
                         value={formik.values?.iqacAlternateMobile}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        onInput={(e) => {
-                          e.target.value = e.target.value
-                            .replace(/[^0-9]/g, "")
-                            .slice(0, 10);
-                        }}
-                        error={
-                          touched.iqacAlternateMobile &&
-                          Boolean(formik.errors.iqacAlternateMobile)
-                        }
-                        helperText={
-                          touched.iqacAlternateMobile &&
-                          errors.iqacAlternateMobile
-                        }
                         slotProps={{
                           maxLength: 10,
                           input: {
@@ -1494,15 +1066,6 @@ export default function GeneralInformationCollege({
                         placeholder="Enter Email-id"
                         name="iqacEmail"
                         value={formik.values?.iqacEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacEmail &&
-                          Boolean(formik.errors.iqacEmail)
-                        }
-                        helperText={
-                          formik.touched.iqacEmail && errors.iqacEmail
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1531,16 +1094,6 @@ export default function GeneralInformationCollege({
                         placeholder="Enter Email-id"
                         name="iqacAlternateEmail"
                         value={formik.values?.iqacAlternateEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          touched.iqacAlternateEmail &&
-                          Boolean(formik.errors.iqacAlternateEmail)
-                        }
-                        helperText={
-                          touched.iqacAlternateEmail &&
-                          errors.iqacAlternateEmail
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1572,8 +1125,6 @@ export default function GeneralInformationCollege({
                   row
                   name="minorityStatus"
                   value={values?.minorityStatus}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
@@ -1612,50 +1163,18 @@ export default function GeneralInformationCollege({
                           disabled={clarificationId}
                           name={"minorityStatusYes"}
                           value={values?.minorityStatusYes}
-                          onClear={() => {
-                            handleFileClear(`minorityStatusYes`);
-                            dispatch(setIsMinirity(false));
-                          }}
-                          onFileSelect={(file, error) => {
-                            handleFileSelect(file, error, "minorityStatusYes");
-                            if (file != null) {
-                              dispatch(setIsMinirity(true));
-                            }
-                          }}
-                          onUpload={async (file) => {
-                            const response = await handleUpload(
-                              file,
-                              "minorityStatusYes"
-                            );
-                            if (response?.success) {
-                              handleUploadSuccess(
-                                response,
-                                "minorityStatusYes"
-                              );
-                              dispatch(setIsMinirity(false));
-                              return response;
-                            }
-                          }}
+                          onClear={() => {}}
+                          onFileSelect={(file, error) => {}}
+                          onUpload={async (file) => {}}
                           acceptedFileTypes=".pdf"
                           maxFileSizeMB={values?.minorityStatusFileSize}
                           fullWidth
-                          fError={errors?.minorityStatusYesFileId}
-                          onBlur={formik.handleBlur}
                           placeholder="Upload file"
                           mediaId={values.minorityStatusYesFileId || ""}
                           formik={formik}
                         />
                       </ClarifiableField>
                     </Box>
-                    {isMinirity && (
-                      <Box
-                        sx={{
-                          color: "red",
-                        }}
-                      >
-                        Click the upload icon to upload the PDF.
-                      </Box>
-                    )}
                   </Grid>
                 )}
               </Grid>
@@ -1680,8 +1199,6 @@ export default function GeneralInformationCollege({
                     row
                     name="natureByManagement"
                     value={values.natureByManagement}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
                   >
                     <FormControlLabel
                       disabled={clarificationId}
@@ -1716,16 +1233,12 @@ export default function GeneralInformationCollege({
                     label={"Select"}
                     name={"natureOfFunding"}
                     value={values["natureOfFunding"]}
-                    onChange={handleChange}
-                    onBlur={formik.handleBlur}
-                    error={
-                      touched["natureOfFunding"] &&
-                      Boolean(errors["natureOfFunding"])
-                    }
-                    helperText={
-                      touched["natureOfFunding"] && errors["natureOfFunding"]
-                    }
-                    options={collegeByManagement}
+                    options={[
+                      {
+                        label: values["natureOfFunding"],
+                        value: values["natureOfFunding"],
+                      },
+                    ]}
                     sx={styeleTextDropdwon}
                   />
                 </ClarifiableField>
@@ -1752,16 +1265,12 @@ export default function GeneralInformationCollege({
                   label={"Select"}
                   name={"genderSpecific"}
                   value={values["genderSpecific"]}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    touched["genderSpecific"] &&
-                    Boolean(errors["genderSpecific"])
-                  }
-                  helperText={
-                    touched["genderSpecific"] && errors["genderSpecific"]
-                  }
-                  options={genderTypeforUniversity}
+                  options={[
+                    {
+                      label: values["genderSpecific"],
+                      value: values["genderSpecific"],
+                    },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -1828,10 +1337,6 @@ export default function GeneralInformationCollege({
                         name={name}
                         placeholder={placeholder}
                         value={values[name] || 0}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        error={touched[name] && Boolean(errors[name])}
-                        helperText={touched[name] && errors[name]}
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1860,7 +1365,6 @@ export default function GeneralInformationCollege({
                   row
                   name="previouslyAccredited"
                   value={values?.previouslyAccredited}
-                  onChange={handleChange}
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
@@ -1906,20 +1410,6 @@ export default function GeneralInformationCollege({
                               fullWidth
                               name={`previouslyAccreditedYes[${index}].cycle`}
                               value={item.cycle}
-                              onInput={(e) => {
-                                e.target.value = e.target.value
-                                  .replace(/[^0-9]/g, "")
-                                  .slice(0, 5);
-                              }}
-                              onChange={formik.handleChange}
-                              error={
-                                !!formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cycle
-                              }
-                              helperText={
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cycle
-                              }
                               sx={textField}
                             />
                           </ClarifiableField>
@@ -1947,20 +1437,6 @@ export default function GeneralInformationCollege({
                               value={
                                 formik.values.previouslyAccreditedYes?.[index]
                                   ?.grade || ""
-                              }
-                              onChange={formik.handleChange}
-                              onBlur={formik.handleBlur}
-                              error={Boolean(
-                                formik.touched.previouslyAccreditedYes?.[index]
-                                  ?.grade &&
-                                  formik.errors.previouslyAccreditedYes?.[index]
-                                    ?.grade
-                              )}
-                              helperText={
-                                formik.touched.previouslyAccreditedYes?.[index]
-                                  ?.grade &&
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.grade
                               }
                               options={[
                                 { label: "A++", value: "1" },
@@ -1999,23 +1475,6 @@ export default function GeneralInformationCollege({
                               fullWidth
                               name={`previouslyAccreditedYes[${index}].cgpa`}
                               value={item.cgpa}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
-                                  formik.setFieldValue(
-                                    `previouslyAccreditedYes[${index}].cgpa`,
-                                    val
-                                  );
-                                }
-                              }}
-                              error={
-                                !!formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cgpa
-                              }
-                              helperText={
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cgpa
-                              }
                               sx={textField}
                             />
                           </ClarifiableField>
@@ -2043,21 +1502,11 @@ export default function GeneralInformationCollege({
                                   ? dayjs(item.declarationDate)
                                   : null
                               }
-                              onChange={(value) => {
-                                const field = `previouslyAccreditedYes[${index}].declarationDate`;
-                                setFieldValue(field, value);
-                                setFieldTouched(field, true, true); // mark as touched
-                              }}
                               slotProps={{
                                 textField: {
                                   require: true,
-                                  helperText: `${
-                                    errors.previouslyAccreditedYes?.[index]
-                                      ?.declarationDate || " "
-                                  }`,
-                                  onblur: handleBlur,
+
                                   size: "small",
-                                  style: textField,
                                 },
                               }}
                             />

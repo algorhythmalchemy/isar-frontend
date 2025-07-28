@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -7,9 +6,8 @@ import Grid from "@mui/material/Grid";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import { textAreaStyle, textField } from "../TextFieldStyle";
-import { useFormik } from "formik";
-import { fallbackSchema } from "./validationSchemas";
+import { textAreaStyle, textField } from "../../TextFieldStyle";
+import { getIn, useFormik } from "formik";
 import * as Yup from "yup";
 
 import Button from "@mui/material/Button";
@@ -24,6 +22,8 @@ import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import FormControl from "@mui/material/FormControl";
 import { useRouter } from "next/router";
+import FeildShower from "../../FeildShower";
+import CommonMessageBox from "../../CommonMessageBox";
 
 export default function DeclarationPayment({
   previewData,
@@ -32,6 +32,7 @@ export default function DeclarationPayment({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   const router = useRouter();
 
@@ -311,11 +312,11 @@ export default function DeclarationPayment({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="4. Declaration & Payment"
         answered={answered}
         total={total}
-      />
+      /> */}
       <form onSubmit={formik.handleSubmit} noValidate>
         <Container sx={{ mt: 3 }}>
           <Grid container spacing={2}>
@@ -368,46 +369,59 @@ export default function DeclarationPayment({
                 />
               </Box>
 
-              <Typography
-                sx={{
-                  color: "red",
-                }}
-              >
-                {fileUplodItems?.clarificationMessage}
-              </Typography>
-              {fileUplodItems?.isClarificationRequired && (
-                <FormControl
-                  component="fieldset"
-                  fullWidth
-                  error={
-                    touched.affidavitUgcOthrClarificationResponse &&
-                    Boolean(errors.affidavitUgcOthrClarificationResponse)
-                  }
-                >
-                  <TextField
-                    sx={textAreaStyle}
-                    label="clarification message"
-                    name="affidavitUgcOthrClarificationResponse"
-                    multiline
-                    rows={2} // You can adjust this number based on the desired height
-                    value={formik.values.affidavitUgcOthrClarificationResponse}
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        "affidavitUgcOthrClarificationResponse",
-                        e.target.value
-                      );
+              {fileUplodItems?.isClarificationRequired && !status ? (
+                <>
+                  {" "}
+                  <Typography
+                    sx={{
+                      color: "red",
                     }}
+                  >
+                    {fileUplodItems?.clarificationMessage}
+                  </Typography>
+                  <FormControl
+                    component="fieldset"
+                    fullWidth
                     error={
                       touched.affidavitUgcOthrClarificationResponse &&
                       Boolean(errors.affidavitUgcOthrClarificationResponse)
                     }
-                    helperText={
-                      touched.affidavitUgcOthrClarificationResponse &&
-                      errors.affidavitUgcOthrClarificationResponse
-                    }
-                  />
-                </FormControl>
-              )}
+                  >
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="affidavitUgcOthrClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={
+                        formik.values.affidavitUgcOthrClarificationResponse
+                      }
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "affidavitUgcOthrClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                      error={
+                        touched.affidavitUgcOthrClarificationResponse &&
+                        Boolean(errors.affidavitUgcOthrClarificationResponse)
+                      }
+                      helperText={
+                        touched.affidavitUgcOthrClarificationResponse &&
+                        errors.affidavitUgcOthrClarificationResponse
+                      }
+                    />
+                  </FormControl>
+                </>
+              ) : fileUplodItems?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={fileUplodItems?.clarificationMessage}
+                  reply={getIn(
+                    formik.values,
+                    "affidavitUgcOthrClarificationResponse"
+                  )}
+                />
+              ) : null}
             </Grid>
 
             <Grid size={12}>
@@ -430,46 +444,54 @@ export default function DeclarationPayment({
                 size="medium"
                 sx={textField}
               />
-              <Typography
-                sx={{
-                  color: "red",
-                }}
-              >
-                {gstNumber?.clarificationMessage}
-              </Typography>
-              {gstNumber?.isClarificationRequired && (
-                <FormControl
-                  component="fieldset"
-                  fullWidth
-                  error={
-                    touched.gstNumberClarificationResponse &&
-                    Boolean(errors.gstNumberClarificationResponse)
-                  }
-                >
-                  <TextField
-                    sx={textAreaStyle}
-                    label="clarification message"
-                    name="gstNumberClarificationResponse"
-                    multiline
-                    rows={2} // You can adjust this number based on the desired height
-                    value={formik.values.gstNumberClarificationResponse}
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        "gstNumberClarificationResponse",
-                        e.target.value
-                      );
+
+              {gstNumber?.isClarificationRequired && !status ? (
+                <>
+                  <Typography
+                    sx={{
+                      color: "red",
                     }}
+                  >
+                    {gstNumber?.clarificationMessage}
+                  </Typography>
+                  <FormControl
+                    component="fieldset"
+                    fullWidth
                     error={
                       touched.gstNumberClarificationResponse &&
                       Boolean(errors.gstNumberClarificationResponse)
                     }
-                    helperText={
-                      touched.gstNumberClarificationResponse &&
-                      errors.gstNumberClarificationResponse
-                    }
-                  />
-                </FormControl>
-              )}
+                  >
+                    <TextField
+                      sx={textAreaStyle}
+                      label="clarification message"
+                      name="gstNumberClarificationResponse"
+                      multiline
+                      rows={2} // You can adjust this number based on the desired height
+                      value={formik.values.gstNumberClarificationResponse}
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          "gstNumberClarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                      error={
+                        touched.gstNumberClarificationResponse &&
+                        Boolean(errors.gstNumberClarificationResponse)
+                      }
+                      helperText={
+                        touched.gstNumberClarificationResponse &&
+                        errors.gstNumberClarificationResponse
+                      }
+                    />
+                  </FormControl>
+                </>
+              ) : gstNumber?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={gstNumber?.clarificationMessage}
+                  reply={getIn(formik.values, "gstNumberClarificationResponse")}
+                />
+              ) : null}
             </Grid>
 
             <Grid
@@ -480,10 +502,10 @@ export default function DeclarationPayment({
             >
               <Grid item>
                 <Button
-                  disabled={clarificationId === undefined ? true : false}
                   variant="contained"
                   color="warning"
                   type="submit"
+                  disabled={status}
                 >
                   Update
                 </Button>

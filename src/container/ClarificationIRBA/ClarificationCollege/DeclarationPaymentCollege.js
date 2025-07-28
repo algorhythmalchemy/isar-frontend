@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import FeildShower from "../FeildShower";
 import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -17,11 +16,11 @@ import {
   useClarificationMapper,
 } from "@/components/Clarification/clarificationMapper";
 import Button from "@mui/material/Button";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { setLoader } from "@/store/uiHelperSlice";
 import { fallbackSchema } from "../validationSchemas";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
+import NaaCLoader from "@/components/NaaCLoader";
 
 export default function DeclarationPaymentCollege({
   previewData,
@@ -31,10 +30,10 @@ export default function DeclarationPaymentCollege({
   targetField,
 }) {
   const theme = useTheme();
-  const dispatch = useDispatch();
   const { notify } = useNotifier();
   const [payload, setPayload] = useState(null);
-  const requiredFields = ["affidavitUgcOthr", "gstNumber"];
+
+  const [loading, setLoading] = useState(false);
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
@@ -53,15 +52,7 @@ export default function DeclarationPaymentCollege({
     onSubmit: (values) => {},
   });
 
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
+  const { values } = formik;
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -127,7 +118,7 @@ export default function DeclarationPaymentCollege({
   };
 
   const handleSubmit = async () => {
-    dispatch(setLoader(true));
+    setLoading(true);
     const merged = deepMerge(clarificationData, payload);
 
     try {
@@ -156,91 +147,12 @@ export default function DeclarationPaymentCollege({
         },
       });
     } finally {
-      dispatch(setLoader(false));
+      setLoading(false);
     }
   };
 
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette?.error.main}` }}>*</span>;
-  };
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
-  );
-
-  // file releted functions
-
-  const handleFileSelect = (file, error, fieldName) => {
-    if (error) {
-      formik.setFieldError(fieldName, error);
-      formik.setFieldValue(fieldName, null);
-    } else if (file) {
-      const isPdf =
-        file.type === "application/pdf" &&
-        file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
-        formik.setFieldValue(fieldName, null);
-      } else {
-        formik.setFieldValue(fieldName, file);
-      }
-    }
-  };
-
-  const handleFileClear = (fieldName) => {
-    formik.setFieldValue(`${fieldName}`, null);
-    formik.setFieldValue(`${fieldName}FileId`, null);
-    formik.setFieldValue(`${fieldName}FileUrl`, null);
-  };
-
-  const handleUploadSuccess = (response, fieldName) => {
-    if (response?.data?.mediaId) {
-      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-      formik.setFieldValue(
-        `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
-      );
-    }
-    return;
-  };
-
-  const handleUpload = async (file, fieldName, instituteDetails) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("mediaPurpose", "testing");
-    const existingMediaId = formik.values?.[`${fieldName}FileId`];
-    const UpdatedFormData = new FormData();
-    if (existingMediaId) {
-      UpdatedFormData.append("file", file);
-      UpdatedFormData.append("mediaVersionId", existingMediaId);
-    }
-    try {
-      const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData)
-        : await UploadFile(formData);
-      if (res?.status === 200 || res?.success) {
-        return res;
-      } else {
-        return {
-          success: false,
-          error: res?.message || "Unexpected server error.",
-        };
-      }
-    } catch (error) {
-      showSnackbar(
-        error?.response?.data?.message ||
-          (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
-        "error"
-      );
-
-      return {
-        success: false,
-      };
-    }
   };
 
   useEffect(() => {
@@ -292,11 +204,7 @@ export default function DeclarationPaymentCollege({
 
   return (
     <Box>
-      <FeildShower
-        title="4. Declaration & Payment"
-        answered={answered}
-        total={total}
-      />
+      {loading && <NaaCLoader />}
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2}>
           <Grid size={12}>
@@ -323,26 +231,12 @@ export default function DeclarationPaymentCollege({
                   <MuiFileUploadComponent
                     name={"affidavitUgcOthr"}
                     value={values?.affidavitUgcOthr}
-                    onClear={() => {
-                      handleFileClear(`affidavitUgcOthr`);
-                    }}
+                    onClear={() => {}}
                     acceptedFileTypes={values?.affidavitUgcOthrFileType}
-                    onFileSelect={(file, error) =>
-                      handleFileSelect(file, error, "affidavitUgcOthr")
-                    }
-                    onUpload={async (file) => {
-                      const response = await handleUpload(
-                        file,
-                        "affidavitUgcOthr"
-                      );
-                      if (response?.success) {
-                        handleUploadSuccess(response, "affidavitUgcOthr");
-                        return response;
-                      }
-                    }}
+                    onFileSelect={(file, error) => {}}
+                    onUpload={async (file) => {}}
                     maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                     fullWidth
-                    fError={formik.errors.affidavitUgcOthrFileId}
                     onBlur={formik.handleBlur}
                     title={"Choose a file"}
                     mediaId={values.affidavitUgcOthrFileId || ""}
@@ -372,10 +266,6 @@ export default function DeclarationPaymentCollege({
                   placeholder="Enter GST number"
                   name="gstNumber"
                   value={values.gstNumber}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.gstNumber && Boolean(errors.gstNumber)}
-                  helperText={touched.gstNumber && errors.gstNumber}
                   size="medium"
                   sx={textField}
                   disabled={clarificationId}
