@@ -293,11 +293,7 @@ export const setBasicDetailsUni = (formik, details = {}) => {
   );
   formik.setFieldValue("universityName", details.nameOfInstitute || "");
 };
-export const handleGeneralInfoUni = async (
-  formik,
-  data = {},
-  getDistrictOptions
-) => {
+export const handleGeneralInfoUni = async (formik, data = {}) => {
   const {
     institutionDetails = {},
     communicationDetails = {},
@@ -314,14 +310,11 @@ export const handleGeneralInfoUni = async (
   );
   formik.setFieldValue("addressLine1", institutionDetails.addressLine1 || "");
   formik.setFieldValue("addressLine2", institutionDetails.addressLine2 || "");
-  formik.setFieldValue("state", institutionDetails?.state?.stateId || "");
-
-  if (institutionDetails.state)
-    getDistrictOptions(institutionDetails.state?.stateId);
+  formik.setFieldValue("state", institutionDetails?.state?.stateName || "");
 
   formik.setFieldValue(
     "district",
-    institutionDetails.district?.districtId || ""
+    institutionDetails.district?.districtName || ""
   );
   formik.setFieldValue("city", institutionDetails.townOrCity || "");
   formik.setFieldValue("pincode", institutionDetails.pincode || "");
@@ -381,11 +374,11 @@ export const handleGeneralInfoUni = async (
 
   formik.setFieldValue(
     "genderSpecific",
-    classification.genderClassification?.universityByGenderId || ""
+    classification.genderClassification?.genderName || ""
   );
   formik.setFieldValue(
     "natureByManagement",
-    classification.natureByManagement?.managementId || ""
+    classification.natureByManagement?.managementName || ""
   );
   formik.setFieldValue(
     "natureOfFunding",
@@ -394,14 +387,17 @@ export const handleGeneralInfoUni = async (
 
   formik.setFieldValue(
     "natureOfUniversityAct",
-    classification.natureByAct?.establishId
+    classification.natureByAct?.establishName
   );
   formik.setFieldValue(
     "specialStatus",
-    classification.specialStatus?.specialStatusId
+    classification.specialStatus?.statusName
   );
   formik.setFieldValue("typeOfUniversity", classification.type);
-  formik.setFieldValue("specificType", classification.discipline?.disciplineId);
+  formik.setFieldValue(
+    "specificType",
+    classification.discipline?.disciplineName
+  );
 
   formik.setFieldValue("maleStudents", studentEnrollment.male || "");
   formik.setFieldValue("femaleStudents", studentEnrollment.female || "");

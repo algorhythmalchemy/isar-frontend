@@ -16,24 +16,8 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
-import FeildShower from "../FeildShower";
-import {
-  clarificationStep2University,
-  fetchAllStates,
-  fetchDistrictByStateId,
-  getDisciplineUniversity,
-  getEstablishUniFetchAll,
-  getSpecialStatus,
-  getUniversityGenderType,
-  getUniversityManagementTypes,
-} from "@/lib/axiosApiServices";
+import { clarificationStep2University } from "@/lib/axiosApiServices";
 
-import {
-  fallbackSchema,
-  maxDate,
-  maxYear,
-  minYear,
-} from "../validationSchemas";
 import { useDispatch, useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useFormik } from "formik";
@@ -41,16 +25,15 @@ import ClarificationDialog from "@/components/Clarification/ClarificationDialog"
 
 import ClarifiableField from "@/components/Clarification/ClarifiableField";
 import { handleGeneralInfoUni, setBasicDetails } from "../formikHelpers";
-import { setInstituteDetails } from "@/store/instituteSlice";
-import { useAuth } from "@/context/AuthContext";
+
 import Button from "@mui/material/Button";
 import {
   buildClarificationData,
   useClarificationMapperForUniGeneralInfo,
 } from "@/components/Clarification/clarificationMapperForUniGeneralInfo";
-import { setLoader } from "@/store/uiHelperSlice";
 import dayjs from "dayjs";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
+import NaaCLoader from "@/components/NaaCLoader";
 
 export default function GeneralInformation({
   previewData,
@@ -59,27 +42,13 @@ export default function GeneralInformation({
   onUnsavedChanges,
   targetField,
 }) {
-  const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
-  const [UniversityActoptions, setUniversityActOptions] = useState([]);
-  const [sateOp, setSateOp] = useState([]);
-  const [districtOp, setDistrictOp] = useState([]);
-  const [specialStatus, setSpecialStatus] = useState([]);
-  const [UniversityManagementoptions, setUniversityManagementoptions] =
-    useState([]);
-  const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
-  const [programTypesforUniversity, setProgramTypesforUniversity] = useState(
-    []
-  );
-  const [dropdownLoading, setDropdownLoading] = useState(false);
-  const instituteDetails = useSelector(
-    (state) => state.institute.instituteDetails
-  );
+
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
     fieldName: "",
@@ -87,6 +56,7 @@ export default function GeneralInformation({
     message: "",
   });
   const [payload, setPayload] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
@@ -181,7 +151,7 @@ export default function GeneralInformation({
   };
 
   const handleSubmit = async () => {
-    dispatch(setLoader(true));
+    setLoading(true);
     const merged = deepMerge(clarificationData, payload);
 
     try {
@@ -210,28 +180,9 @@ export default function GeneralInformation({
         },
       });
     } finally {
-      dispatch(setLoader(false));
+      setLoading(false);
     }
   };
-
-  const requiredFields = [
-    "universityName",
-    "aisheCertificate",
-    "addressLine1",
-    "location",
-    "website",
-    "instiHeadName",
-    "iqacName",
-    "natureOfUniversityAct",
-    "natureByManagement",
-    "genderSpecific",
-    "previouslyAccredited",
-    "minorityStatus",
-    "typeOfUniversity",
-    "specificType",
-    "totalStudents",
-    "previouslyAccredited",
-  ];
 
   const formik = useFormik({
     initialValues: {
@@ -288,38 +239,12 @@ export default function GeneralInformation({
     },
     validateOnBlur: true,
     validateOnChange: true,
-    validationSchema: fallbackSchema,
     onSubmit: (values) => {},
   });
 
-  const {
-    values,
-    touched,
-    errors,
-    handleChange,
-    handleBlur,
-    setFieldValue,
-    setFieldTouched,
-  } = formik;
+  const { values, setFieldValue } = formik;
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
-  };
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count +
-      (values[field] !== 0 && values[field] !== null && values[field] !== ""
-        ? 1
-        : 0),
-    0
-  );
-
-  const handleChangeState = (e) => {
-    const { name, value } = e.target;
-    if (value) {
-      setFieldValue("state", value);
-      getDistrictOptions(value);
-    }
   };
 
   useEffect(() => {
@@ -342,238 +267,8 @@ export default function GeneralInformation({
     }
   }, [formik.values?.previouslyAccredited]);
 
-  // 2️⃣ Separated async function
-  const fetchUniversityDropdowns = async () => {
-    return Promise.all([
-      getEstablishUniFetchAll(),
-      getSpecialStatus(),
-      getUniversityManagementTypes(),
-      getUniversityGenderType(),
-      getDisciplineUniversity(),
-    ]);
-  };
-
-  useEffect(() => {
-    setDropdownLoading(true);
-
-    fetchUniversityDropdowns()
-      .then(
-        ([
-          universityActRes,
-          specialStatusRes,
-          managementTypesRes,
-          genderTypeRes,
-          programTypesRes,
-        ]) => {
-          if (universityActRes && universityActRes?.data?.length > 0) {
-            const newEsta = universityActRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.establishName,
-                value: ele?.establishId,
-              };
-            });
-
-            setUniversityActOptions(newEsta);
-          }
-          if (specialStatusRes && specialStatusRes?.data?.length > 0) {
-            const newSpeSta = specialStatusRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.statusName,
-                value: ele?.specialStatusId,
-              };
-            });
-
-            setSpecialStatus(newSpeSta);
-          }
-          if (managementTypesRes && managementTypesRes?.data?.length > 0) {
-            const newManTres = managementTypesRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.managementName,
-                value: ele?.managementId,
-              };
-            });
-            setUniversityManagementoptions(newManTres);
-          }
-          if (genderTypeRes && genderTypeRes?.data?.length > 0) {
-            const newGenTyres = genderTypeRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.genderName,
-                value: ele?.universityByGenderId,
-              };
-            });
-            setGenderTypeforUniversity(newGenTyres);
-          }
-          if (programTypesRes && programTypesRes?.data?.length > 0) {
-            const newDeciTyres = programTypesRes?.data?.map((ele, idx) => {
-              return {
-                label: ele?.disciplineName,
-                value: ele?.disciplineId,
-              };
-            });
-            setProgramTypesforUniversity(newDeciTyres);
-          }
-        }
-      )
-      .catch((err) => {
-        notify({
-          message: ` ${
-            err.response.data?.message ||
-            err?.message ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
-      })
-      .finally(() => {
-        setDropdownLoading(false);
-      });
-  }, []);
-
-  const getSateOptions = () => {
-    fetchAllStates()
-      .then((res) => {
-        if (res?.data && res?.data?.length > 0) {
-          const newData = res?.data?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.stateName,
-              value: ele?.stateId,
-            };
-          });
-          setSateOp(newData);
-        }
-      })
-      .catch((err) => {
-        notify({
-          message: ` ${
-            err?.response?.data?.message ||
-            err?.message ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
-      })
-      .finally(() => {});
-  };
-  const getDistrictOptions = (stateId) => {
-    fetchDistrictByStateId(stateId)
-      .then((res) => {
-        if (res && res?.length > 0) {
-          const newData = res?.map((ele) => {
-            return {
-              ...ele,
-              label: ele?.districtName,
-              value: ele?.districtId,
-            };
-          });
-          setDistrictOp(newData);
-        }
-      })
-      .catch((err) => {
-        notify({
-          message: ` ${
-            err?.response?.data?.message ||
-            err?.message ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
-      })
-      .finally(() => {});
-  };
-
-  useEffect(() => {
-    getSateOptions();
-  }, []);
-
-  // file releted functions
-
-  const handleFileSelect = (file, error, fieldName) => {
-    if (error) {
-      formik.setFieldError(fieldName, error);
-      formik.setFieldValue(fieldName, null);
-    } else if (file) {
-      const isPdf =
-        file.type === "application/pdf" &&
-        file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
-        formik.setFieldValue(fieldName, null);
-      } else {
-        formik.setFieldValue(fieldName, file);
-      }
-    }
-  };
-
-  const handleFileClear = (fieldName) => {
-    formik.setFieldValue(`${fieldName}`, null);
-    formik.setFieldValue(`${fieldName}FileId`, null);
-    formik.setFieldValue(`${fieldName}FileUrl`, null);
-  };
-
-  const handleUploadSuccess = (response, fieldName) => {
-    if (response?.data?.mediaId) {
-      formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
-      formik.setFieldValue(
-        `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
-      );
-    }
-    return;
-  };
-
-  const handleUpload = async (file, fieldName) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("mediaPurpose", "testing");
-    const existingMediaId = formik.values?.[`${fieldName}FileId`];
-    const UpdatedFormData = new FormData();
-    if (existingMediaId) {
-      UpdatedFormData.append("file", file);
-      UpdatedFormData.append("mediaVersionId", existingMediaId);
-    }
-    try {
-      const res = existingMediaId
-        ? await UpdateNewFile(UpdatedFormData)
-        : await UploadFile(formData);
-      if (res?.status === 200 || res?.success) {
-        return res;
-      } else {
-        return {
-          success: false,
-          error: res?.message || "Unexpected server error.",
-        };
-      }
-    } catch (error) {
-      return {
-        success: false,
-        error:
-          error?.response?.status === 500
-            ? "Server error (500). Please try again later."
-            : error.message === "Network Error"
-            ? "Network error. Check your internet connection."
-            : "Something went wrong while uploading.",
-      };
-    }
-  };
   const handlePreData = async () => {
-    await handleGeneralInfoUni(
-      formik,
-      previewData.generalInformation,
-      getDistrictOptions
-    );
+    await handleGeneralInfoUni(formik, previewData.generalInformation);
   };
 
   useEffect(() => {
@@ -635,11 +330,7 @@ export default function GeneralInformation({
 
   return (
     <Box>
-      <FeildShower
-        title="2. General Details"
-        answered={answered}
-        total={total}
-      />
+      {loading && <NaaCLoader />}
       <Container sx={{ mt: 3 }}>
         <Grid container spacing={2} rowGap={3}>
           <Grid size={12}>
@@ -663,12 +354,6 @@ export default function GeneralInformation({
                   placeholder="Enter Name of the University"
                   name="universityName"
                   value={values?.universityName}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={
-                    touched.universityName && Boolean(errors.universityName)
-                  }
-                  helperText={touched.universityName && errors.universityName}
                   size="medium"
                   sx={textField}
                 />
@@ -691,8 +376,6 @@ export default function GeneralInformation({
                   // required
                   fullWidth
                   value={values?.aisheId}
-                  error={touched.aisheId && Boolean(errors.aisheId)}
-                  helperText={touched.aisheId && errors.aisheId}
                   size="small"
                   sx={textField}
                 />
@@ -714,37 +397,12 @@ export default function GeneralInformation({
                 <MuiFileUploadComponent
                   name={"aisheCertificate"}
                   value={values?.aisheCertificate}
-                  onClear={() => {
-                    handleFileClear(`aisheCertificate`);
-                  }}
-                  onFileSelect={async (file, error) => {
-                    await handleFileSelect(file, error, "aisheCertificate");
-                  }}
-                  onUpload={async (file) => {
-                    const response = await handleUpload(
-                      file,
-                      "aisheCertificate"
-                    );
-                    if (response?.success) {
-                      handleUploadSuccess(response, "aisheCertificate");
-                      await formik.setFieldValue(
-                        "aisheCertificateFileId",
-                        response?.data?.mediaId || ""
-                      );
-                      return response;
-                    }
-                  }}
+                  onClear={() => {}}
+                  onFileSelect={async (file, error) => {}}
+                  onUpload={async (file) => {}}
                   acceptedFileTypes=".pdf"
                   maxFileSizeMB={values?.aisheCertificateFileSize}
                   fullWidth
-                  fError={
-                    (formik.values?.aisheCertificate &&
-                      !formik.values?.aisheCertificateFileId &&
-                      `Click the upload icon to upload the PDF.`) ||
-                    errors?.aisheCertificateFileId ||
-                    errors?.aisheCertificate
-                  }
-                  onBlur={formik.handleBlur}
                   placeholder={"Upload AISHE certificate"}
                   // required
                   mediaId={values?.aisheCertificateFileId || ""}
@@ -772,10 +430,6 @@ export default function GeneralInformation({
                   placeholder="Enter Address Line 1"
                   name="addressLine1"
                   value={values?.addressLine1}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.addressLine1 && Boolean(errors.addressLine1)}
-                  helperText={touched.addressLine1 && errors.addressLine1}
                   sx={textField}
                 />
               </ClarifiableField>
@@ -802,10 +456,6 @@ export default function GeneralInformation({
                   placeholder="Enter Address Line 2"
                   name="addressLine2"
                   value={values?.addressLine2}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.addressLine2 && Boolean(errors.addressLine2)}
-                  helperText={touched.addressLine2 && errors.addressLine2}
                   sx={textField}
                 />
               </ClarifiableField>
@@ -830,11 +480,7 @@ export default function GeneralInformation({
                   label={`${!values?.state ? "Select" : ""}`}
                   name="state"
                   value={values?.state}
-                  onChange={handleChangeState}
-                  onBlur={handleBlur}
-                  error={touched.state && Boolean(errors.state)}
-                  helperText={touched.state && errors.state}
-                  options={sateOp}
+                  options={[{ label: values?.state, value: values?.state }]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -859,11 +505,9 @@ export default function GeneralInformation({
                   label={`${!values?.district ? "Select" : ""}`}
                   name="district"
                   value={values?.district}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.district && Boolean(errors.district)}
-                  helperText={touched.district && errors.district}
-                  options={districtOp}
+                  options={[
+                    { label: values?.district, value: values?.district },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -888,10 +532,6 @@ export default function GeneralInformation({
                   fullWidth
                   name="city"
                   value={values?.city}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.city && Boolean(errors.city)}
-                  helperText={touched.city && errors.city}
                   placeholder="Enter Town/City Name"
                   sx={textField}
                 />
@@ -916,15 +556,6 @@ export default function GeneralInformation({
                   fullWidth
                   name="pincode"
                   value={values.pincode}
-                  onChange={(e) => {
-                    const digits = e.target.value
-                      .replace(/\D/g, "")
-                      .slice(0, 6);
-                    formik.setFieldValue("pincode", digits);
-                  }}
-                  onBlur={handleBlur}
-                  error={touched.pincode && Boolean(errors.pincode)}
-                  helperText={touched.pincode && errors.pincode}
                   placeholder="Enter Pincode"
                   sx={textField}
                   slotProps={{
@@ -956,8 +587,6 @@ export default function GeneralInformation({
                     row
                     name="location"
                     value={values?.location}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
                     sx={{ mt: 1, color: "grey" }}
                   >
                     {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
@@ -972,11 +601,6 @@ export default function GeneralInformation({
                       )
                     )}
                   </RadioGroup>
-                  {touched.location && errors.location && (
-                    <Typography color="error" variant="caption">
-                      {errors.location}
-                    </Typography>
-                  )}
                 </FormControl>
               </ClarifiableField>
             </Box>
@@ -1001,10 +625,6 @@ export default function GeneralInformation({
                   placeholder="e.g https://example.com | http://example.com | www.example.com |example.com"
                   name="website"
                   value={values?.website}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={touched.website && Boolean(errors.website)}
-                  helperText={touched.website && errors.website}
                   sx={textField}
                 />
               </ClarifiableField>
@@ -1040,14 +660,6 @@ export default function GeneralInformation({
                         fullWidth
                         name="instiHeadName"
                         value={formik.values?.instiHeadName}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          formik.touched.instiHeadName && errors.instiHeadName
-                        )}
-                        helperText={
-                          formik.touched.instiHeadName && errors.instiHeadName
-                        }
                         placeholder="Institution Head Name"
                         sx={textField}
                       />
@@ -1076,15 +688,6 @@ export default function GeneralInformation({
                         fullWidth
                         name="instiDesignation"
                         value={formik.values?.instiDesignation}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiDesignation && errors.instiDesignation
-                        )}
-                        helperText={
-                          formik.touched.instiDesignation &&
-                          errors.instiDesignation
-                        }
                         placeholder="Enter the Designation"
                         sx={textField}
                       />
@@ -1115,16 +718,6 @@ export default function GeneralInformation({
                         name="instiRegisteredMobile"
                         autoComplete="off"
                         value={formik.values?.instiRegisteredMobile}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiRegisteredMobile &&
-                            errors.instiRegisteredMobile
-                        )}
-                        helperText={
-                          touched.instiRegisteredMobile &&
-                          errors.instiRegisteredMobile
-                        }
                         sx={textField}
                         slotProps={{
                           maxLength: 10,
@@ -1191,15 +784,6 @@ export default function GeneralInformation({
                             );
                           }
                         }}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiAlternateMobile &&
-                            errors.instiAlternateMobile
-                        )}
-                        helperText={
-                          touched.instiAlternateMobile &&
-                          errors.instiAlternateMobile
-                        }
                         placeholder="Enter alternate mobile Number"
                         sx={textField}
                         slotProps={{
@@ -1259,16 +843,6 @@ export default function GeneralInformation({
                         name="instiRegisteredEmail"
                         autoComplete="off"
                         value={formik.values?.instiRegisteredEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiRegisteredEmail &&
-                            errors.instiRegisteredEmail
-                        )}
-                        helperText={
-                          touched.instiRegisteredEmail &&
-                          errors.instiRegisteredEmail
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1296,16 +870,6 @@ export default function GeneralInformation({
                         name="instiAlternateEmail"
                         autoComplete="off"
                         value={formik.values?.instiAlternateEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={Boolean(
-                          touched.instiAlternateEmail &&
-                            errors.instiAlternateEmail
-                        )}
-                        helperText={
-                          touched.instiAlternateEmail &&
-                          errors.instiAlternateEmail
-                        }
                         placeholder="Enter alternate Email-id"
                         sx={textField}
                       />
@@ -1341,13 +905,6 @@ export default function GeneralInformation({
                         placeholder="Name of the IQAC Director"
                         name="iqacName"
                         value={formik.values?.iqacName}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacName &&
-                          Boolean(formik.errors.iqacName)
-                        }
-                        helperText={formik.touched.iqacName && errors.iqacName}
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1378,16 +935,6 @@ export default function GeneralInformation({
                         placeholder="Enter Designation"
                         name="iqacDesignation"
                         value={formik.values?.iqacDesignation}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacDesignation &&
-                          Boolean(formik.errors.iqacDesignation)
-                        }
-                        helperText={
-                          formik.touched.iqacDesignation &&
-                          errors.iqacDesignation
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1418,20 +965,6 @@ export default function GeneralInformation({
                         name="iqacMobile"
                         value={formik.values?.iqacMobile}
                         placeholder="Enter your Mobile number"
-                        onChange={(e) => {
-                          const onlyNums = e.target.value.replace(/\D/g, "");
-                          if (onlyNums.length <= 10) {
-                            formik.setFieldValue("iqacMobile", onlyNums);
-                          }
-                        }}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacMobile &&
-                          Boolean(formik.errors.iqacMobile)
-                        }
-                        helperText={
-                          formik.touched.iqacMobile && errors.iqacMobile
-                        }
                         slotProps={{
                           maxLength: 10,
                           input: {
@@ -1491,24 +1024,6 @@ export default function GeneralInformation({
                         placeholder="Enter your mobile number"
                         name="iqacAlternateMobile"
                         value={formik.values?.iqacAlternateMobile}
-                        onChange={(e) => {
-                          const onlyNums = e.target.value.replace(/\D/g, "");
-                          if (onlyNums.length <= 10) {
-                            formik.setFieldValue(
-                              "iqacAlternateMobile",
-                              onlyNums
-                            );
-                          }
-                        }}
-                        onBlur={formik.handleBlur}
-                        error={
-                          touched.iqacAlternateMobile &&
-                          Boolean(formik.errors.iqacAlternateMobile)
-                        }
-                        helperText={
-                          touched.iqacAlternateMobile &&
-                          errors.iqacAlternateMobile
-                        }
                         slotProps={{
                           maxLength: 10,
                           input: {
@@ -1566,15 +1081,6 @@ export default function GeneralInformation({
                         placeholder="Enter Email-id"
                         name="iqacEmail"
                         value={formik.values?.iqacEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched.iqacEmail &&
-                          Boolean(formik.errors.iqacEmail)
-                        }
-                        helperText={
-                          formik.touched.iqacEmail && errors.iqacEmail
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1603,16 +1109,6 @@ export default function GeneralInformation({
                         placeholder="Enter Email-id"
                         name="iqacAlternateEmail"
                         value={formik.values?.iqacAlternateEmail}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          touched.iqacAlternateEmail &&
-                          Boolean(formik.errors.iqacAlternateEmail)
-                        }
-                        helperText={
-                          touched.iqacAlternateEmail &&
-                          errors.iqacAlternateEmail
-                        }
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -1640,17 +1136,12 @@ export default function GeneralInformation({
                   label={"Select"}
                   name={"natureOfUniversityAct"}
                   value={values["natureOfUniversityAct"]}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    touched["natureOfUniversityAct"] &&
-                    Boolean(errors["natureOfUniversityAct"])
-                  }
-                  helperText={
-                    touched["natureOfUniversityAct"] &&
-                    errors["natureOfUniversityAct"]
-                  }
-                  options={UniversityActoptions}
+                  options={[
+                    {
+                      label: values["natureOfUniversityAct"],
+                      value: values["natureOfUniversityAct"],
+                    },
+                  ]}
                   sx={styeleTextDropdwon}
                   MenuProps={{
                     PaperProps: {
@@ -1686,15 +1177,12 @@ export default function GeneralInformation({
                   label={"Select"}
                   name={"specialStatus"}
                   value={values["specialStatus"]}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    touched["specialStatus"] && Boolean(errors["specialStatus"])
-                  }
-                  helperText={
-                    touched["specialStatus"] && errors["specialStatus"]
-                  }
-                  options={specialStatus}
+                  options={[
+                    {
+                      label: values["specialStatus"],
+                      value: values["specialStatus"],
+                    },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -1719,17 +1207,12 @@ export default function GeneralInformation({
                   label={"Select"}
                   name={"natureByManagement"}
                   value={values["natureByManagement"]}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    touched["natureByManagement"] &&
-                    Boolean(errors["natureByManagement"])
-                  }
-                  helperText={
-                    touched["natureByManagement"] &&
-                    errors["natureByManagement"]
-                  }
-                  options={UniversityManagementoptions}
+                  options={[
+                    {
+                      label: values["natureByManagement"],
+                      value: values["natureByManagement"],
+                    },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -1754,16 +1237,12 @@ export default function GeneralInformation({
                   label={"Select"}
                   name={"genderSpecific"}
                   value={values["genderSpecific"]}
-                  onChange={handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    touched["genderSpecific"] &&
-                    Boolean(errors["genderSpecific"])
-                  }
-                  helperText={
-                    touched["genderSpecific"] && errors["genderSpecific"]
-                  }
-                  options={genderTypeforUniversity}
+                  options={[
+                    {
+                      label: values["genderSpecific"],
+                      value: values["genderSpecific"],
+                    },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -1789,8 +1268,6 @@ export default function GeneralInformation({
                   row
                   name="minorityStatus"
                   value={values?.minorityStatus}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
@@ -1806,11 +1283,6 @@ export default function GeneralInformation({
                     label="No"
                   />
                 </RadioGroup>
-                {touched.minorityStatus && errors.minorityStatus && (
-                  <Typography color="error" variant="caption">
-                    {errors.minorityStatus}
-                  </Typography>
-                )}
               </FormControl>
               {/* </ClarifiableField> */}
             </Box>
@@ -1832,37 +1304,12 @@ export default function GeneralInformation({
                   <MuiFileUploadComponent
                     name={"minorityStatusYes"}
                     value={values?.minorityStatusYes}
-                    onClear={() => {
-                      handleFileClear(`minorityStatusYes`);
-                    }}
-                    onFileSelect={async (file, error) => {
-                      await handleFileSelect(file, error, "minorityStatusYes");
-                    }}
-                    onUpload={async (file) => {
-                      const response = await handleUpload(
-                        file,
-                        "minorityStatusYes"
-                      );
-                      if (response?.success) {
-                        handleUploadSuccess(response, "minorityStatusYes");
-                        await formik.setFieldValue(
-                          "minorityStatusYesFileId",
-                          response?.data?.mediaId || ""
-                        );
-                        return response;
-                      }
-                    }}
+                    onClear={() => {}}
+                    onFileSelect={async (file, error) => {}}
+                    onUpload={async (file) => {}}
                     acceptedFileTypes=".pdf"
                     maxFileSizeMB={values?.minorityStatusFileSize}
                     fullWidth
-                    fError={
-                      errors?.minorityStatusYes ||
-                      errors?.minorityStatusYesFileId ||
-                      (values?.minorityStatusYes &&
-                        !values?.minorityStatusYesFileId &&
-                        `Click the upload icon to upload the PDF.`)
-                    }
-                    onBlur={formik.handleBlur}
                     placeholder="Upload file"
                     mediaId={values.minorityStatusYesFileId || ""}
                     formik={formik}
@@ -1892,7 +1339,6 @@ export default function GeneralInformation({
                     row
                     name="typeOfUniversity"
                     value={values?.typeOfUniversity}
-                    onChange={handleChange}
                     sx={{ mt: 2, color: "grey" }}
                   >
                     <FormControlLabel
@@ -1908,11 +1354,6 @@ export default function GeneralInformation({
                       label="Unitary"
                     />
                   </RadioGroup>
-                  {touched.typeOfUniversity && errors.typeOfUniversity && (
-                    <Typography color="error" variant="caption">
-                      {errors.typeOfUniversity}
-                    </Typography>
-                  )}
                 </FormControl>
               </ClarifiableField>
             </Box>
@@ -1940,10 +1381,12 @@ export default function GeneralInformation({
                   label="Select"
                   name="specificType"
                   value={values?.specificType}
-                  onChange={handleChange}
-                  error={touched.specificType && Boolean(errors.specificType)}
-                  helperText={touched.specificType && errors.specificType}
-                  options={programTypesforUniversity}
+                  options={[
+                    {
+                      label: values?.specificType,
+                      value: values?.specificType,
+                    },
+                  ]}
                   sx={styeleTextDropdwon}
                 />
               </ClarifiableField>
@@ -2009,19 +1452,6 @@ export default function GeneralInformation({
                         name={name}
                         placeholder={placeholder}
                         value={values[name] || 0}
-                        onChange={(e) => {
-                          const value = e.target.value;
-                          if (Number(value) < 0) return;
-                          handleChange(e);
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "-" || e.key === "e" || e.key === "+") {
-                            e.preventDefault();
-                          }
-                        }}
-                        onBlur={handleBlur}
-                        error={touched[name] && Boolean(errors[name])}
-                        helperText={touched[name] && errors[name]}
                         sx={textField}
                       />
                     </ClarifiableField>
@@ -2052,7 +1482,6 @@ export default function GeneralInformation({
                   row
                   name="previouslyAccredited"
                   value={values?.previouslyAccredited}
-                  onChange={handleChange}
                   sx={{ mt: 2, color: "grey" }}
                 >
                   <FormControlLabel
@@ -2099,20 +1528,6 @@ export default function GeneralInformation({
                               fullWidth
                               name={`previouslyAccreditedYes[${index}].cycle`}
                               value={item.cycle}
-                              onInput={(e) => {
-                                e.target.value = e.target.value
-                                  .replace(/[^0-9]/g, "")
-                                  .slice(0, 5);
-                              }}
-                              onChange={formik.handleChange}
-                              error={
-                                !!formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cycle
-                              }
-                              helperText={
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cycle
-                              }
                               sx={textField}
                             />
                           </ClarifiableField>
@@ -2139,20 +1554,6 @@ export default function GeneralInformation({
                               value={
                                 formik.values.previouslyAccreditedYes?.[index]
                                   ?.grade || ""
-                              }
-                              onChange={formik.handleChange}
-                              onBlur={formik.handleBlur}
-                              error={Boolean(
-                                formik.touched.previouslyAccreditedYes?.[index]
-                                  ?.grade &&
-                                  formik.errors.previouslyAccreditedYes?.[index]
-                                    ?.grade
-                              )}
-                              helperText={
-                                formik.touched.previouslyAccreditedYes?.[index]
-                                  ?.grade &&
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.grade
                               }
                               options={[
                                 { label: "A++", value: "1" },
@@ -2189,23 +1590,6 @@ export default function GeneralInformation({
                               fullWidth
                               name={`previouslyAccreditedYes[${index}].cgpa`}
                               value={item.cgpa}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                if (/^\d{0,1}(\.\d{0,2})?$/.test(val)) {
-                                  formik.setFieldValue(
-                                    `previouslyAccreditedYes[${index}].cgpa`,
-                                    val
-                                  );
-                                }
-                              }}
-                              error={
-                                !!formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cgpa
-                              }
-                              helperText={
-                                formik.errors.previouslyAccreditedYes?.[index]
-                                  ?.cgpa
-                              }
                               sx={textField}
                             />
                           </ClarifiableField>
@@ -2232,33 +1616,12 @@ export default function GeneralInformation({
                                   ? dayjs(item.declarationDate)
                                   : null
                               }
-                              onChange={(value) => {
-                                const field = `previouslyAccreditedYes[${index}].declarationDate`;
-                                setFieldValue(field, value);
-                                setFieldTouched(field, true, true); // mark as touched
-                              }}
                               slotProps={{
                                 textField: {
                                   require: true,
-                                  helperText:
-                                    formik.touched.previouslyAccreditedYes?.[
-                                      index
-                                    ]?.declarationDate &&
-                                    formik.errors.previouslyAccreditedYes?.[
-                                      index
-                                    ]?.declarationDate
-                                      ? formik.errors.previouslyAccreditedYes[
-                                          index
-                                        ].declarationDate
-                                      : " ",
-
-                                  onblur: handleBlur,
                                   size: "small",
-                                  style: textField,
                                 },
                               }}
-                              minDate={minYear}
-                              maxDate={maxDate}
                               disabled={clarificationId}
                             />
                           </ClarifiableField>
@@ -2276,6 +1639,7 @@ export default function GeneralInformation({
                 onClick={handleSubmit}
                 variant="contained"
                 disabled={payload === null ? true : false}
+                loading={loading}
               >
                 {" "}
                 Save
