@@ -48,6 +48,7 @@ import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import HelpTooltip from "../../HelpToolTip";
 import { maxYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -3769,7 +3770,7 @@ export default function AcademicInformationCollege({
                 variant="contained"
                 color="warning"
                 type="submit"
-                disabled={status}
+                disabled={!hasClarificationMessage(summaryData) || status}
               >
                 Update
               </Button>

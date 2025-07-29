@@ -43,6 +43,7 @@ import HelpTooltip from "../../HelpToolTip";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { maxDate, minYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -64,6 +65,7 @@ const getAcademicYearOptions = () => {
 };
 
 const academicYearOptions = getAcademicYearOptions();
+
 export default function BasicEligibilityCollege({
   previewData,
   clarificationId,
@@ -1047,7 +1049,7 @@ export default function BasicEligibilityCollege({
                   type="submit"
                   variant="contained"
                   color="warning"
-                  disabled={status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

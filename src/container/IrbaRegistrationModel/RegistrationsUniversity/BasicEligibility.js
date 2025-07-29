@@ -45,6 +45,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { formatToMonthInput } from "@/utils/helper";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -99,6 +100,8 @@ export default function BasicEligibilityCollege({
   const [fieldEstablishmentInfoYear2, setfieldEstablishmentInfoYear2] =
     useState({});
   const { notify } = useNotifier();
+
+  const [showUpdate, setShowUpdate] = useState(false);
 
   const dynamicSchema = Yup.object({
     doeotuDateClarificationResponse: Yup.string().when([], {
@@ -502,11 +505,11 @@ export default function BasicEligibilityCollege({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="1. Basic Eligibility"
         answered={answered}
         total={total}
-      />
+      /> */}
       <PopupDialog
         open={openPopup}
         onClose={() => setOpenPopup(false)}
@@ -1024,7 +1027,7 @@ export default function BasicEligibilityCollege({
                   type="submit"
                   variant="contained"
                   color="warning"
-                  disabled={status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

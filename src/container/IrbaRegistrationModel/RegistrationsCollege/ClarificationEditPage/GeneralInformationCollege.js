@@ -57,6 +57,7 @@ import dayjs from "dayjs";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -4110,7 +4111,7 @@ export default function GeneralInformationCollege({
                   variant="contained"
                   color="warning"
                   type="submit"
-                  disabled={status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

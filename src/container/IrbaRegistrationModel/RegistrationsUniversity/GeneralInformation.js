@@ -59,6 +59,19 @@ import * as Yup from "yup";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
 
+function hasClarificationMessage(fieldsArray) {
+  if (!Array.isArray(fieldsArray)) {
+    console.warn("Expected an array, got:", fieldsArray);
+    return false;
+  }
+
+  return fieldsArray.some(
+    (item) =>
+      typeof item.clarificationMessage === "string" &&
+      item.clarificationMessage.trim() !== ""
+  );
+}
+
 export default function GeneralInformation({
   previewData,
   clarificationId,
@@ -884,11 +897,11 @@ export default function GeneralInformation({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="2. General Details"
         answered={answered}
         total={total}
-      />
+      /> */}
 
       <form onSubmit={formik.handleSubmit}>
         <Container sx={{ mt: 3 }}>
@@ -4473,7 +4486,7 @@ export default function GeneralInformation({
                   variant="contained"
                   color="warning"
                   type="submit"
-                  disabled={status}
+                  disabled={hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>
