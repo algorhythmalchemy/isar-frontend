@@ -1083,10 +1083,10 @@ export default function AcademicInformationCollege({
 
                     if (selectedType === "Stand-alone Institution") {
                       setFieldValue("isSRA", "yes");
-                      setFieldValue("affiliations", []);
+                      // setFieldValue("affiliations", []);
                     } else {
                       setFieldValue("isSRA", "no");
-                      setFieldValue("programmes", []);
+                      // setFieldValue("programmes", []);
                     }
                   }}
                   onBlur={handleBlur}
