@@ -97,6 +97,8 @@ export default function BasicEligibilityCollege({
     useState({});
   const { notify } = useNotifier();
 
+  const institutionId = userInfo?.instituteId;
+
   useEffect(() => {
     if (!router.isReady) return;
 
@@ -235,7 +237,8 @@ export default function BasicEligibilityCollege({
       const data = await submitStep1Status(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
       onUpdate();
 

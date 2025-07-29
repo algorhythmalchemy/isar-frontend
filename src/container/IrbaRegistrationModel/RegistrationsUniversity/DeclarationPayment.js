@@ -42,6 +42,7 @@ export default function DeclarationPayment({
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
   const router = useRouter();
+  const institutionId = userInfo?.instituteId;
 
   useEffect(() => {
     if (requireToUpadte && Object?.keys(requireToUpadte).length > 0) {
@@ -243,7 +244,8 @@ export default function DeclarationPayment({
       const data = await submitStep4Status(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
       onUpdate();
 

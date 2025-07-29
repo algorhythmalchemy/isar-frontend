@@ -63,6 +63,7 @@ export default function AcademicInformationCollege({
   const { authenticated, userInfo } = useAuth();
   const router = useRouter();
 
+  const institutionId = userInfo?.instituteId;
   const userRegId = userInfo?.family_name;
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
@@ -392,7 +393,8 @@ export default function AcademicInformationCollege({
       const data = await submitStep3CollegeStatus(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
 
       notify({

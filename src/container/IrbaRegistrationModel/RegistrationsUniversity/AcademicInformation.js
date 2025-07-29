@@ -102,6 +102,7 @@ export default function AcademicInformation({
   const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
+  const institutionId = userInfo?.instituteId;
 
   const requiredFields = [
     "isSRA",
@@ -400,7 +401,8 @@ export default function AcademicInformation({
       const data = await submitStep3UniversityStatus(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
       onUpdate?.();
 

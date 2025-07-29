@@ -79,6 +79,7 @@ export default function BasicEligibilityCollege({
 
   const userRegId = userInfo?.family_name;
   const router = useRouter();
+  const institutionId = userInfo?.instituteId;
 
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -238,7 +239,8 @@ export default function BasicEligibilityCollege({
       const data = await submitStep1Status(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
       onUpdate();
 
