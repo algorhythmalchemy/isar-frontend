@@ -3162,12 +3162,13 @@ export default function AcademicInformationCollege({
                                     >
                                       <Typography variant="subtitle1">
                                         Department
+                                        <HelpTooltip
+                                          title={
+                                            'Enter "Not Applicable" If you do not have any Department'
+                                          }
+                                        />
                                       </Typography>
-                                      <HelpTooltip
-                                        title={
-                                          'Enter "Not Applicable" If you do not have any Department'
-                                        }
-                                      />
+
                                       <TextField
                                         disabled={
                                           !formik?.values
