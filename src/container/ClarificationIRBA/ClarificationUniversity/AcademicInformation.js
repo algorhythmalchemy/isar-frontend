@@ -16,7 +16,7 @@ import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadCompone
 import { styeleTextDropdwon, textField } from "../../../styles/TextFieldStyle";
 import { clarificationStep3University } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { useFormik } from "formik";
@@ -39,10 +39,12 @@ export default function AcademicInformation({
   targetField,
 }) {
   const theme = useTheme();
-  const dispatch = useDispatch();
   const { notify } = useNotifier();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
+  );
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
   );
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -152,7 +154,11 @@ export default function AcademicInformation({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep3University(merged, clarificationId);
+      const res = await clarificationStep3University(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

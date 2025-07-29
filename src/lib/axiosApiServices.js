@@ -388,19 +388,14 @@ export const statusClarification = async (
   status
 ) => {
   const token = getAuthToken();
-  const path = `clarification/common/update-clarification-status?clarificationId=${clarificationId}&status=${status}&institutionId=${institutionId}`;
+  const path = `clarification/common/update-clarification-status?clarificationId=${clarificationId}&institutionId=${institutionId}&status=${status}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
   return res && res.data ? res.data : null;
 };
 
-export const statusForAssignedInstitutes = async (
-  id,
-  institutionId,
-  status,
-  payload
-) => {
+export const statusForAssignedInstitutes = async (id, status, payload) => {
   const token = getAuthToken();
-  const path = `clarification/common/update-institution-status?institutionId=${id}&status=${status}&institutionId=${institutionId}`;
+  const path = `clarification/common/update-institution-status?institutionId=${id}&status=${status}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };

@@ -37,6 +37,9 @@ export default function DeclarationPaymentCollege({
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
   const formik = useFormik({
     initialValues: {
       affidavitUgcOthr: "",
@@ -122,7 +125,11 @@ export default function DeclarationPaymentCollege({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep4(merged, clarificationId);
+      const res = await clarificationStep4(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

@@ -40,6 +40,9 @@ export default function AcademicInformationCollege({
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
   const theme = useTheme();
   const { notify } = useNotifier();
 
@@ -159,7 +162,11 @@ export default function AcademicInformationCollege({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep3College(merged, clarificationId);
+      const res = await clarificationStep3College(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,
