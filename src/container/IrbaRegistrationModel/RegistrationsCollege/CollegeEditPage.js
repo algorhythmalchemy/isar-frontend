@@ -90,14 +90,14 @@ function CollegeEditPage({
         "clarification_submitted"
       );
       notify({
-        message: data?.message || `Response Submiited`,
+        message: data?.message || `Clarification Updated`,
         variant: "success",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
-      router.push(`/clarification`);
+      router.reload();
     } catch (err) {
       notify({
         message: `${

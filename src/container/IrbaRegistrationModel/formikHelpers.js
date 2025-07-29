@@ -19,10 +19,7 @@ export const setBasicEligibility = (formik, eligibility = {}) => {
   formik.setFieldValue("step0", eligibility);
 
   const { establishmentInfo = {}, graduationRecord = {} } = eligibility;
-  formik.setFieldValue(
-    "doeotuDate",
-    formatToMonthInput(establishmentInfo.establishmentDate)
-  );
+  formik.setFieldValue("doeotuDate", establishmentInfo.establishmentDate);
   // formik.setFieldValue(
   //   "doeotuDate",
   //   dayjs(establishmentInfo.establishmentDate)

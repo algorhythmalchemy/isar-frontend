@@ -43,6 +43,7 @@ import HelpTooltip from "../../HelpToolTip";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import { maxDate, minYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -64,6 +65,7 @@ const getAcademicYearOptions = () => {
 };
 
 const academicYearOptions = getAcademicYearOptions();
+
 export default function BasicEligibilityCollege({
   previewData,
   clarificationId,
@@ -176,9 +178,7 @@ export default function BasicEligibilityCollege({
             fileId: formik.values?.doeotuFileId || "",
             purpose: "establishmentDocument",
           },
-          establishmentDate: formik.values.doeotuDate
-            ? dayjs(formik.values.doeotuDate, "MM-YYYY").format("MM-YYYY")
-            : "",
+          establishmentDate: formik.values.doeotuDate,
         },
         graduationRecord: {
           isRecordsAvailable: formik.values.bostugrad === "yes",
@@ -1049,7 +1049,7 @@ export default function BasicEligibilityCollege({
                   type="submit"
                   variant="contained"
                   color="warning"
-                  disabled={status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

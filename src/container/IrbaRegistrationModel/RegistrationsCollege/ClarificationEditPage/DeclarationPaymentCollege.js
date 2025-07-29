@@ -24,6 +24,7 @@ import FormControl from "@mui/material/FormControl";
 import { useRouter } from "next/router";
 import FeildShower from "../../FeildShower";
 import CommonMessageBox from "../../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 export default function DeclarationPayment({
   previewData,
@@ -507,7 +508,7 @@ export default function DeclarationPayment({
                   variant="contained"
                   color="warning"
                   type="submit"
-                  disabled={status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

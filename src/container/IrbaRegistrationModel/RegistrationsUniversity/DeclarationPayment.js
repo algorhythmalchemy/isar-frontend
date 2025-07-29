@@ -25,6 +25,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import FormControl from "@mui/material/FormControl";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 export default function DeclarationPayment({
   previewData,
@@ -315,11 +316,11 @@ export default function DeclarationPayment({
 
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="4. Declaration & Payment"
         answered={answered}
         total={total}
-      />
+      /> */}
       <form onSubmit={formik.handleSubmit} noValidate>
         <Container sx={{ mt: 3 }}>
           <Grid container spacing={2}>
@@ -507,7 +508,7 @@ export default function DeclarationPayment({
                   variant="contained"
                   color="warning"
                   type="submit"
-                  disabled={status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

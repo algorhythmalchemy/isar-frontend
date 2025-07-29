@@ -54,6 +54,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 export default function AcademicInformation({
   previewData,
@@ -1121,11 +1122,11 @@ export default function AcademicInformation({
   }, [previewData]);
   return (
     <Box>
-      <FeildShower
+      {/* <FeildShower
         title="Academic Information"
         answered={answered}
         total={total}
-      />
+      /> */}
       <form onSubmit={formik.handleSubmit}>
         <Container sx={{ mt: 3 }}>
           <Grid container spacing={2}>
@@ -3452,7 +3453,7 @@ export default function AcademicInformation({
                 variant="contained"
                 color="warning"
                 type="submit"
-                disabled={status}
+                disabled={!hasClarificationMessage(summaryData) || status}
               >
                 Update
               </Button>

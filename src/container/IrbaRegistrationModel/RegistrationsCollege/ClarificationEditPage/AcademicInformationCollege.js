@@ -48,6 +48,7 @@ import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import HelpTooltip from "../../HelpToolTip";
 import { maxYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
+import { hasClarificationMessage } from "@/utils/constant";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -1083,10 +1084,10 @@ export default function AcademicInformationCollege({
 
                     if (selectedType === "Stand-alone Institution") {
                       setFieldValue("isSRA", "yes");
-                      setFieldValue("affiliations", []);
+                      // setFieldValue("affiliations", []);
                     } else {
                       setFieldValue("isSRA", "no");
-                      setFieldValue("programmes", []);
+                      // setFieldValue("programmes", []);
                     }
                   }}
                   onBlur={handleBlur}
@@ -3162,12 +3163,13 @@ export default function AcademicInformationCollege({
                                     >
                                       <Typography variant="subtitle1">
                                         Department
+                                        <HelpTooltip
+                                          title={
+                                            'Enter "Not Applicable" If you do not have any Department'
+                                          }
+                                        />
                                       </Typography>
-                                      <HelpTooltip
-                                        title={
-                                          'Enter "Not Applicable" If you do not have any Department'
-                                        }
-                                      />
+
                                       <TextField
                                         disabled={
                                           !formik?.values
@@ -3768,7 +3770,7 @@ export default function AcademicInformationCollege({
                 variant="contained"
                 color="warning"
                 type="submit"
-                disabled={status}
+                disabled={!hasClarificationMessage(summaryData) || status}
               >
                 Update
               </Button>

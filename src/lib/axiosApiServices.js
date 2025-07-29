@@ -1115,7 +1115,8 @@ export const submitStep2CollegeStatus = async (
 export const submitStep3CollegeStatus = async (
   clarificationId,
   payload,
-  role
+  role,
+  institutionId
 ) => {
   const token = getAuthToken();
   const path = `/clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
