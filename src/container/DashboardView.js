@@ -20,6 +20,10 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { useSelector } from "react-redux";
 import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import {
+  getClarificationStatusLabel,
+  STATUS_CLARIFICATIONS,
+} from "@/components/Clarification/clarificationConstants";
 
 const StatusCard = ({ title, status, date, progress }) => {
   const isPending = status === "Pending";
@@ -57,19 +61,22 @@ const StatusCard = ({ title, status, date, progress }) => {
             </Typography>
           </Box>
         ) : (
-          <Box
-            sx={{
-              backgroundColor: "#E6F4EA",
-              color: "#00692B",
-              fontWeight: "bold",
-              borderRadius: "16px",
-              px: 2,
-              py: 0.5,
-              display: "inline-block",
-              alignSelf: "flex-start",
-            }}
-          >
-            {status}
+          <Box>
+            Status:
+            <Typography
+              sx={{
+                backgroundColor: "#E6F4EA",
+                color: "#00692B",
+                fontWeight: "bold",
+                borderRadius: "16px",
+                px: 2,
+                py: 0.5,
+                display: "inline-block",
+                alignSelf: "flex-start",
+              }}
+            >
+              {status}
+            </Typography>
           </Box>
         )}
         <Box sx={{ flexGrow: 1 }} />
@@ -111,10 +118,15 @@ const DashboardView = () => {
     useState({});
   const cardData = [
     {
-      title: "Registration",
-      status: dashboardInstitutionDetails?.status?.split("_")?.join(" "),
+      title: "IRBA",
+      status:
+        dashboardInstitutionDetails?.status == STATUS_CLARIFICATIONS.CREATE ||
+        dashboardInstitutionDetails?.status ==
+          STATUS_CLARIFICATIONS.CREATE?.CLOSED
+          ? "InProgress"
+          : getClarificationStatusLabel(dashboardInstitutionDetails?.status),
     },
-    { title: "Manage ISAR", status: "_" },
+    { title: "ISAR", status: "_" },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage Assessment", status: "Pending", progress: 40 },
     // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },
@@ -171,7 +183,7 @@ const DashboardView = () => {
               fontWeight={500}
               // sx={{ whiteSpace: "nowrap" }}
             >
-              Accreditation Status: Current Application Status
+              Accreditation Status: ___________
             </Typography>
             <Box sx={{ flexGrow: 1 }} />
             <Box sx={{ display: "flex" }}>
