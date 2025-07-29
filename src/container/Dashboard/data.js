@@ -123,7 +123,7 @@ export const sidebarItems = [
   },
   {
     text: "Chatbot",
-    roles: [ROLES?.ADMIN, ROLES?.COORDINATOR],
+    roles: [ROLES?.ADMIN],
     type: "accordion",
     children: [
       {
