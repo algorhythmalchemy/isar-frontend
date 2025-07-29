@@ -380,9 +380,6 @@ export default function AcademicInformation({
   const UpdateMeassageResponse = async () => {
     const payload = {
       sraCompliance: formik?.values?.sraCompliance,
-      recognizedRegionalUnits: {
-        recognizedRegionalUnitsList: [],
-      },
 
       ugcRecognitionDetails: formik?.values?.ugcRecognitionDetails,
 

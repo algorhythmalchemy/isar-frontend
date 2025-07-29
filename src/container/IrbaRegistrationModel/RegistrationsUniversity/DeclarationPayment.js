@@ -504,10 +504,10 @@ export default function DeclarationPayment({
             >
               <Grid item>
                 <Button
-                  disabled={clarificationId === undefined ? true : false}
                   variant="contained"
                   color="warning"
                   type="submit"
+                  disabled={status}
                 >
                   Update
                 </Button>
