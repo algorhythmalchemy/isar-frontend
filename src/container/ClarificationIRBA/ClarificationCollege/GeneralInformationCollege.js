@@ -84,7 +84,7 @@ export default function GeneralInformationCollege({
     addressLine2: "institutionDetails.addressLine2",
     state: "institutionDetails.state",
     district: "institutionDetails.district",
-    city: "institutionDetails.city",
+    city: "institutionDetails.townOrCity",
     pincode: "institutionDetails.pincode",
     location: "institutionDetails.locationType",
     website: "institutionDetails.websiteUrl",
