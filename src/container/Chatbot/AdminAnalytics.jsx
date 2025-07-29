@@ -1084,7 +1084,7 @@ const Analytics = () => {
           },
         }}
       >
-        <Tab
+        {/* <Tab
           label="Category Analysis"
           icon={<Category sx={{ mb: 0, mr: 1 }} />}
           iconPosition="start"
@@ -1094,7 +1094,7 @@ const Analytics = () => {
             fontWeight: 600,
             fontSize: "0.95rem",
           }}
-        />
+        /> */}
         <Tab
           label="Activity Trends"
           icon={<Timeline sx={{ mb: 0, mr: 1 }} />}
@@ -1119,9 +1119,9 @@ const Analytics = () => {
         />
       </Tabs>
 
-      {activeTab === 0 && (
+      {/* Categories Cards */}
+      {/* {activeTab === 0 && (
         <Grid container spacing={3} sx={{ mb: 4 }}>
-          {/* Categories Cards */}
           <Grid item xs={12} lg={6}>
             <Card
               sx={{
@@ -1238,7 +1238,6 @@ const Analytics = () => {
             </Card>
           </Grid>
 
-          {/* CategoriesChart */}
           <Grid item xs={12} lg={6}>
             <Card
               sx={{
@@ -1307,7 +1306,6 @@ const Analytics = () => {
             </Card>
           </Grid>
 
-          {/* Pie Chart */}
           <Grid item xs={12}>
             <Card
               sx={{
@@ -1387,9 +1385,9 @@ const Analytics = () => {
             </Card>
           </Grid>
         </Grid>
-      )}
+      )} */}
 
-      {activeTab === 1 && (
+      {activeTab === 0 && (
         <Grid container spacing={3}>
           {/* Active Times Card */}
           <Grid item xs={12}>
@@ -1536,7 +1534,7 @@ const Analytics = () => {
         </Grid>
       )}
 
-      {activeTab === 2 && (
+      {activeTab === 1 && (
         <Grid container spacing={3}>
           {/* Users List Card */}
           <Grid item xs={12}>
