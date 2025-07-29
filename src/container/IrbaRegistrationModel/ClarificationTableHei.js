@@ -21,7 +21,10 @@ import {
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
-import { getClarificationStatusLabel } from "@/components/Clarification/clarificationConstants";
+import {
+  getClarificationStatusLabel,
+  STATUS_CLARIFICATIONS,
+} from "@/components/Clarification/clarificationConstants";
 import SummaryTableHEI from "./SummaryTableHEI";
 
 const ClarificationTableHei = () => {
@@ -132,44 +135,56 @@ const ClarificationTableHei = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {clarificationHistData?.data?.map((row, idx) => (
-                  <TableRow key={idx} hover>
-                    <TableCell>
-                      {getClarificationStatusLabel(row.status)}
-                    </TableCell>
-                    <TableCell>{row.createdAt}</TableCell>
-                    <TableCell>{row.updatedAt}</TableCell>
-                    <TableCell align="center">
-                      <Box
-                        sx={{
-                          display: "flex",
-                          gap: 1,
-                          justifyContent: "center",
-                        }}
-                      >
-                        <Button
-                          variant="outlined"
-                          color="secondary"
-                          size="small"
-                          onClick={() => {
-                            getClarificationStepAllData(row?.id);
-                            setEditPagesEnable(false);
-                            setStatusHei(row?.status);
-                          }}
-                        >
-                          View Summary
-                        </Button>
-                      </Box>
-                    </TableCell>
-                  </TableRow>
-                ))}
-                {clarificationHistData?.data?.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={4} align="center">
-                      No Clarification data available
-                    </TableCell>
-                  </TableRow>
-                )}
+                {(() => {
+                  const filtered =
+                    clarificationHistData?.data?.filter(
+                      (row) =>
+                        row.status === STATUS_CLARIFICATIONS?.REQUIRED ||
+                        row.status === STATUS_CLARIFICATIONS?.SUBMITTED
+                    ) ?? [];
+
+                  if (filtered.length > 0) {
+                    return filtered.map((row, idx) => (
+                      <TableRow key={idx} hover>
+                        <TableCell>
+                          {getClarificationStatusLabel(row.status)}
+                        </TableCell>
+                        <TableCell>{row.createdAt}</TableCell>
+                        <TableCell>{row.updatedAt}</TableCell>
+                        <TableCell align="center">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              gap: 1,
+                              justifyContent: "center",
+                            }}
+                          >
+                            <Button
+                              variant="outlined"
+                              color="secondary"
+                              size="small"
+                              onClick={() => {
+                                getClarificationStepAllData(row.id);
+                                setEditPagesEnable(false);
+                                setStatusHei(row.status);
+                              }}
+                            >
+                              View Summary
+                            </Button>
+                          </Box>
+                        </TableCell>
+                      </TableRow>
+                    ));
+                  } else {
+                    return (
+                      <TableRow>
+                        <TableCell colSpan={4} align="center">
+                          No clarification required
+                        </TableCell>
+                      </TableRow>
+                    );
+                  }
+                })()}
               </TableBody>
             </Table>
           </TableContainer>
