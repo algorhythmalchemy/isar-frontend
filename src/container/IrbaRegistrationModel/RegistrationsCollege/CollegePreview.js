@@ -454,7 +454,13 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
                 <DataRow label="CGPA" value={item.cgpa || "N/A"} />
                 <DataRow
                   label="Date of Declaration"
-                  value={formatDisplayValue(item.declarationDate, "date")}
+                  value={formatDisplayValue(
+                    item.declarationDate &&
+                      dayjs(item.declarationDate, "DD-MM-YYYY").format(
+                        "YYYY-MM-DD"
+                      ),
+                    "date"
+                  )}
                 />
               </Box>
             )
@@ -578,7 +584,7 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
         }
       />
       <DataRow
-        label="Type Of College File"
+        label="Document of Type Of College"
         value={formatDisplayValue(
           previewData &&
             previewData?.academicInformationForClg?.collegeAffiliationDetails
@@ -628,9 +634,14 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
       <DataRow
         label="Date of Recognition under Section 2(f)"
         value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformationForClg?.ugcRecognitionDetails
-              ?.section2f?.dateOfRecognition,
+          previewData?.academicInformationForClg?.ugcRecognitionDetails
+            ?.section2f?.dateOfRecognition
+            ? dayjs(
+                previewData.academicInformationForClg.ugcRecognitionDetails
+                  .section2f.dateOfRecognition,
+                "DD-MM-YYYY"
+              ).format("YYYY-MM-DD")
+            : "",
           "date"
         )}
       />

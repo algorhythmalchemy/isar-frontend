@@ -341,7 +341,13 @@ const UniversityPreview = ({
             <DataRow label="CGPA" value={item.cgpa || "N/A"} />
             <DataRow
               label="Date of Declaration"
-              value={formatDisplayValue(item.declarationDate, "date")}
+              value={formatDisplayValue(
+                item.declarationDate &&
+                  dayjs(item.declarationDate, "DD-MM-YYYY").format(
+                    "YYYY-MM-DD"
+                  ),
+                "date"
+              )}
             />
           </Box>
         ))}
