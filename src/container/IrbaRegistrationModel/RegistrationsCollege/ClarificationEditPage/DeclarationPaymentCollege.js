@@ -42,6 +42,7 @@ export default function DeclarationPayment({
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRegId = userInfo?.family_name;
+  const institutionId = userInfo?.instituteId;
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -243,7 +244,8 @@ export default function DeclarationPayment({
       const data = await submitStep4Status(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
       onUpdate();
 

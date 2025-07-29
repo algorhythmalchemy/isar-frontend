@@ -75,6 +75,7 @@ export default function GeneralInformation({
   const router = useRouter();
 
   const userRegId = userInfo?.family_name;
+  const institutionId = userInfo?.instituteId;
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -535,7 +536,8 @@ export default function GeneralInformation({
       const data = await submitStep2UniversityStatus(
         clarificationId,
         payload,
-        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole
+        userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
+        institutionId
       );
       onUpdate();
 

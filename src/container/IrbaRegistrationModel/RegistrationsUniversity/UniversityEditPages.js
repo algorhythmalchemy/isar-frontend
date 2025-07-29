@@ -44,6 +44,7 @@ function UniversityEditPages({
   const [expandedIndex, setExpandedIndex] = useState(null);
 
   const institutionType = previewData?.basicDetails?.institutionType;
+  const institutionId = userInfo?.instituteId;
 
   const isCollege = institutionType === "College";
 
@@ -59,6 +60,7 @@ function UniversityEditPages({
     try {
       const data = statusClarification(
         clarificationId,
+        institutionId,
         "clarification_submitted"
       );
       notify({
@@ -88,7 +90,7 @@ function UniversityEditPages({
 
   const getClarificationStepAllDataSummary = async (clarificationId) => {
     try {
-      const res = await getSummaryData(clarificationId);
+      const res = await getSummaryData(clarificationId, institutionId);
     } catch (error) {
       console.error(error);
     }
@@ -96,7 +98,7 @@ function UniversityEditPages({
 
   const getClarificationStepAllData = async (clarificationId) => {
     try {
-      const res = await getClarificationStepAll(clarificationId);
+      const res = await getClarificationStepAll(clarificationId, institutionId);
       setRequireFieldData(res?.data);
     } catch (error) {
       console.error(error);

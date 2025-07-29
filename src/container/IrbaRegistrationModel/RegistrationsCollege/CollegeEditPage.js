@@ -36,6 +36,9 @@ function CollegeEditPage({
   const { notify } = useNotifier();
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const { userInfo } = useAuth();
+
+  const institutionId = userInfo?.instituteId;
 
   const institutionType = previewData?.basicDetails?.institutionType;
 
@@ -72,7 +75,7 @@ function CollegeEditPage({
 
   const getClarificationStepAllData = async (clarificationId) => {
     try {
-      const res = await getClarificationStepAll(clarificationId);
+      const res = await getClarificationStepAll(clarificationId, institutionId);
       setRequireFieldData(res?.data);
     } catch (error) {
       console.error(error);
@@ -83,6 +86,7 @@ function CollegeEditPage({
     try {
       const data = statusClarification(
         clarificationId,
+        institutionId,
         "clarification_submitted"
       );
       notify({

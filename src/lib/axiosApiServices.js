@@ -1050,21 +1050,21 @@ export const submitCollegeStep3 = async (id, payload) => {
 
 export const updateUniversityStep2 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `university/update-step-2?instituteId=${id}`;
+  const path = `university/update-step-2?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
 
 export const updateUniversityStep3 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `university/update-step-3?instituteId=${id}`;
+  const path = `university/update-step-3?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
 
-export const submitStep1Status = async (clarificationId, payload, role) => {
+export const submitStep1Status = async (clarificationId, payload, role, id) => {
   const token = getAuthToken();
-  const path = `/clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}&institutionId=${id}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -1072,10 +1072,11 @@ export const submitStep1Status = async (clarificationId, payload, role) => {
 export const submitStep2UniversityStatus = async (
   clarificationId,
   payload,
-  role
+  role,
+  institutionId
 ) => {
   const token = getAuthToken();
-  const path = `/clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -1083,17 +1084,23 @@ export const submitStep2UniversityStatus = async (
 export const submitStep3UniversityStatus = async (
   clarificationId,
   payload,
-  role
+  role,
+  institutionId
 ) => {
   const token = getAuthToken();
-  const path = `/clarification/university/update-step-3?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/university/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
 
-export const submitStep4Status = async (clarificationId, payload, role) => {
+export const submitStep4Status = async (
+  clarificationId,
+  payload,
+  role,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `/clarification/common/update-step-4?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/common/update-step-4?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -1101,10 +1108,11 @@ export const submitStep4Status = async (clarificationId, payload, role) => {
 export const submitStep2CollegeStatus = async (
   clarificationId,
   payload,
-  role
+  role,
+  institutionId
 ) => {
   const token = getAuthToken();
-  const path = `/clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -1115,7 +1123,7 @@ export const submitStep3CollegeStatus = async (
   role
 ) => {
   const token = getAuthToken();
-  const path = `/clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}`;
+  const path = `/clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res?.data ?? null;
 };

@@ -70,7 +70,7 @@ const ClarificationTableHei = () => {
   const getClarificationStepAllData = async (clarificationId) => {
     setClarificationTableId(clarificationId);
     try {
-      const res = await getSummaryData(clarificationId);
+      const res = await getSummaryData(clarificationId, institutionData);
       setSummaryData(res);
     } catch (error) {
       console.error(error);
