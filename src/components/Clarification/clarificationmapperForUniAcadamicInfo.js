@@ -159,7 +159,8 @@ export const buildClarificationDataForAcadamicInfoUni = (
     });
   }
 
-  const recognizedCampuses = clarificationResponse?.recognizedRegionalUnits;
+  const recognizedCampuses =
+    clarificationResponse?.recognizedRegionalUnits?.recognizedRegionalUnitsList;
   if (Array.isArray(recognizedCampuses)) {
     recognizedCampuses.forEach((campus, index) => {
       if (!campus) return; // Safety check
