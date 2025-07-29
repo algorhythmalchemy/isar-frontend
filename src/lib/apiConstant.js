@@ -23,10 +23,8 @@ export const BASE_URL_STG = BASE_URL + "/api/";
 export const BASE_URL_UM = BASE_URL + "/api/um/";
 export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";
 export const DASHBOARD_BASE_URL = BASE_URL + "/api/dashboard/";
-// export const CHATBOT_BASE_URL = BASE_URL + "/api/chatbot/";
-export const CHATBOT_BASE_URL = "http://10.244.3.37:8095/chatbot/";
-// const BASE_URL_CHATBOT = `http://10.244.2.211:8095/`;
-export const CHATBOT_BASE_URL_LIVECHAT = `http://10.244.2.211:6001`;
+export const CHATBOT_BASE_URL = BASE_URL + "/api/chatbotadmin/";
+export const CHATBOT_BASE_URL_LIVECHAT = `http://10.244.2.211:3015`;
 
 export const MEDIA_VIEW_URL = BASE_URL;
 export const PAYMENT_REPORT_URL = BASE_URL + "/";
