@@ -18,7 +18,7 @@ import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
 import { clarificationStep2University } from "@/lib/axiosApiServices";
 
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useFormik } from "formik";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
@@ -44,7 +44,9 @@ export default function GeneralInformation({
 }) {
   const theme = useTheme();
   const { notify } = useNotifier();
-  const dispatch = useDispatch();
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
@@ -76,7 +78,7 @@ export default function GeneralInformation({
     addressLine2: "institutionDetails.addressLine2",
     state: "institutionDetails.state",
     district: "institutionDetails.district",
-    city: "institutionDetails.city",
+    city: "institutionDetails.townOrCity",
     pincode: "institutionDetails.pincode",
     location: "institutionDetails.locationType",
     website: "institutionDetails.websiteUrl",
@@ -155,7 +157,11 @@ export default function GeneralInformation({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep2University(merged, clarificationId);
+      const res = await clarificationStep2University(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

@@ -71,7 +71,7 @@ function UniversityEditPages({
           horizontal: "right",
         },
       });
-      router.push(`/clarification`);
+      router.reload();
     } catch (err) {
       notify({
         message: `${

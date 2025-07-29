@@ -46,6 +46,9 @@ export default function BasicEligibilityCollege({
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -141,7 +144,11 @@ export default function BasicEligibilityCollege({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep1(merged, clarificationId);
+      const res = await clarificationStep1(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

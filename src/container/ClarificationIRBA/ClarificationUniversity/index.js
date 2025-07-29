@@ -214,7 +214,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
 
   const handlePreClarificationAll = (id) => {
     setLoading(true);
-    getClarificationStepAll(id)
+    getClarificationStepAll(id, institutionData?.instituteId)
       .then((res) => {
         if (res) {
           setBasicEligibilityData(res?.data?.basicEligibility);
@@ -328,7 +328,11 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
     if (!row?.id) return;
     const { id: clarificationId, status } = row;
     setLoading(true);
-    statusClarification(clarificationId, STATUS_CLARIFICATIONS?.REVIEW)
+    statusClarification(
+      clarificationId,
+      institutionData?.instituteId,
+      STATUS_CLARIFICATIONS?.REVIEW
+    )
       .then((res) => {
         if (res) {
           notify({
@@ -392,7 +396,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       setClarificationData({ clarificationId, viewOnly, status, ...row })
     );
     setLoading(true);
-    getSummaryData(clarificationId)
+    getSummaryData(clarificationId, institutionData?.instituteId)
       .then((res) => {
         if (res) {
           setSummaryData(res);
@@ -426,7 +430,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const handleSubmitClarification = (status) => {
     setLoading(true);
 
-    statusClarification(clarificationId, status)
+    statusClarification(clarificationId, institutionData?.instituteId, status)
       .then((res) => {
         if (res) {
           notify({

@@ -46,6 +46,9 @@ export default function GeneralInformationCollege({
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
+  );
   const theme = useTheme();
   const { notify } = useNotifier();
   const [payload, setPayload] = useState(null);
@@ -81,7 +84,7 @@ export default function GeneralInformationCollege({
     addressLine2: "institutionDetails.addressLine2",
     state: "institutionDetails.state",
     district: "institutionDetails.district",
-    city: "institutionDetails.city",
+    city: "institutionDetails.townOrCity",
     pincode: "institutionDetails.pincode",
     location: "institutionDetails.locationType",
     website: "institutionDetails.websiteUrl",
@@ -152,7 +155,11 @@ export default function GeneralInformationCollege({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep2College(merged, clarificationId);
+      const res = await clarificationStep2College(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

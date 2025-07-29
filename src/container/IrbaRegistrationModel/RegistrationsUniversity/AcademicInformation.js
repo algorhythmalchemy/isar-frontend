@@ -380,9 +380,6 @@ export default function AcademicInformation({
   const UpdateMeassageResponse = async () => {
     const payload = {
       sraCompliance: formik?.values?.sraCompliance,
-      recognizedRegionalUnits: {
-        recognizedRegionalUnitsList: [],
-      },
 
       ugcRecognitionDetails: formik?.values?.ugcRecognitionDetails,
 
@@ -515,7 +512,7 @@ export default function AcademicInformation({
             ...(formik.values.section2f === "Yes"
               ? {
                   recognitionDocument: {
-                    fileId: formik.values.section2fFileFileId,
+                    fileId: formik.values.section2fFileId,
                     purpose: "section2f-recognitionDocument",
                   },
                   dateOfRecognition: formik.values.section2fDate
@@ -529,7 +526,7 @@ export default function AcademicInformation({
             ...(formik.values.section12B === "Yes"
               ? {
                   recognitionDocument: {
-                    fileId: formik.values.section12BFileFileId,
+                    fileId: formik.values.section12BFileId,
                     purpose: "section12b-recognitionDocument",
                   },
                   dateOfRecognition: formik.values.section12BDate

@@ -16,7 +16,7 @@ import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadCompone
 import { styeleTextDropdwon, textField } from "../../../styles/TextFieldStyle";
 import { clarificationStep3University } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { useFormik } from "formik";
@@ -39,10 +39,12 @@ export default function AcademicInformation({
   targetField,
 }) {
   const theme = useTheme();
-  const dispatch = useDispatch();
   const { notify } = useNotifier();
   const { clarificationId, viewOnly } = useSelector(
     (state) => state.irbaClarification.clarificationData
+  );
+  const institutionData = useSelector(
+    (state) => state?.irbaClarification?.institutionData
   );
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -72,12 +74,15 @@ export default function AcademicInformation({
 
     // 3.2 Regional Centres / Campuses
     "campuses[${index}].nameofcampus":
-      "recognizedRegionalUnits[${index}].campusName",
+      "recognizedRegionalUnits.recognizedRegionalUnitsList[${index}].campusName",
     "campuses[${index}].uploadUGC":
-      "recognizedRegionalUnits[${index}].approvalDocument",
-    "campuses[${index}].country": "recognizedRegionalUnits[${index}].country",
-    "campuses[${index}].state": "recognizedRegionalUnits[${index}].state",
-    "campuses[${index}].address": "recognizedRegionalUnits[${index}].address",
+      "recognizedRegionalUnits.recognizedRegionalUnitsList[${index}].approvalDocument",
+    "campuses[${index}].country":
+      "recognizedRegionalUnits.recognizedRegionalUnitsList[${index}].country",
+    "campuses[${index}].state":
+      "recognizedRegionalUnits.recognizedRegionalUnitsList[${index}].state",
+    "campuses[${index}].address":
+      "recognizedRegionalUnits.recognizedRegionalUnitsList[${index}].address",
 
     // 3.3 UGC Recognition Details
     section2f: "ugcRecognitionDetails.section2f.recognitionStatus",
@@ -152,7 +157,11 @@ export default function AcademicInformation({
     const merged = deepMerge(clarificationData, payload);
 
     try {
-      const res = await clarificationStep3University(merged, clarificationId);
+      const res = await clarificationStep3University(
+        merged,
+        clarificationId,
+        institutionData?.instituteId
+      );
       handlePreClarificationAll(clarificationId);
       notify({
         message: `${res?.message || "Success"}`,

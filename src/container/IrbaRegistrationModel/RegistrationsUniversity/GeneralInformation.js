@@ -186,7 +186,7 @@ export default function GeneralInformation({
       name: ClarificationSchema,
       aisheCertificateDocument: ClarificationSchema,
       addressLine1: ClarificationSchema,
-      addressLine2: ClarificationSchema,
+      // addressLine2: ClarificationSchema,
       townOrCity: ClarificationSchema,
       district: ClarificationSchema,
       state: ClarificationSchema,
@@ -206,8 +206,8 @@ export default function GeneralInformation({
     communicationDetails: Yup.object({
       headOfInstitution: ClarificationSchema,
       headDesignation: ClarificationSchema,
-      alternateMobileNumber: ClarificationSchema,
-      alternateEmailId: ClarificationSchema,
+      // alternateMobileNumber: ClarificationSchema,
+      // alternateEmailId: ClarificationSchema,
     }),
 
     classification: Yup.object({

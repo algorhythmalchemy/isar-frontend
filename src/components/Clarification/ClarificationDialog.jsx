@@ -19,15 +19,43 @@ const ClarificationDialog = ({
 }) => {
   const [error, setError] = useState("");
 
+  // const handleChange = (e) => {
+  //   const newValue = e.target.value;
+  //   onChange(newValue);
+  //   if (newValue.length >= 5 && newValue.length <= 500) {
+  //     setError("");
+  //   }
+  // };
+
+  // const handleSubmit = () => {
+  //   if (value.length < 5 || value.length > 500) {
+  //     setError("Clarification message must be between 5 and 500 characters");
+  //     return;
+  //   }
+  //   setError("");
+  //   onSubmit();
+  // };
+
   const handleChange = (e) => {
     const newValue = e.target.value;
     onChange(newValue);
-    if (newValue.length >= 5 && newValue.length <= 500) {
+
+    const trimmedValue = newValue.trim();
+    if (
+      trimmedValue.length > 0 &&
+      (trimmedValue.length < 5 || trimmedValue.length > 500)
+    ) {
+      setError("Clarification message must be between 5 and 500 characters.");
+    } else {
       setError("");
     }
   };
   const handleSubmit = () => {
-    if (value.length < 5 || value.length > 500) {
+    const trimmedValue = value.trim();
+    if (
+      trimmedValue.length > 0 &&
+      (trimmedValue.length < 5 || trimmedValue.length > 500)
+    ) {
       setError("Clarification message must be between 5 and 500 characters");
       return;
     }
