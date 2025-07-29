@@ -6,8 +6,10 @@
 // --------------------- ALL STAGING URLS ---------------------
 export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in";
 
-// --------------------- ALL LIVE URLS ---------------------
+// --------------------- ALL LIVE URLS AWS ---------------------
 // export const BASE_URL = "http://3.7.73.140";
+// --------------------- ALL LIVE URLS Production ---------------------
+// export const BASE_URL = "https://assessmentonline-basic.naac.gov.in";
 
 // --------------------- ALL COMMON URLS ---------------------
 export const AUTH_URL = BASE_URL + "/api/im/";
