@@ -53,6 +53,7 @@ import { useAuth } from "@/context/AuthContext";
 import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
+import CommonMessageBox from "../CommonMessageBox";
 
 export default function AcademicInformation({
   previewData,
@@ -61,6 +62,7 @@ export default function AcademicInformation({
   onUpdate,
   setExpandedIndex,
   summaryData,
+  status,
 }) {
   const { userInfo } = useAuth();
   const router = useRouter();
@@ -1183,7 +1185,7 @@ export default function AcademicInformation({
                               disabled={
                                 !formik?.values?.sraCompliance
                                   ?.recognizedPrograms?.[index]?.selectedSra
-                                  ?.isClarificationRequired
+                                  ?.isClarificationRequired || status
                               }
                               fullWidth
                               label={"Select"}
@@ -1252,7 +1254,7 @@ export default function AcademicInformation({
 
                             {formik?.values?.sraCompliance
                               ?.recognizedPrograms?.[index]?.selectedSra
-                              ?.isClarificationRequired && (
+                              ?.isClarificationRequired && !status ? (
                               <>
                                 <Typography
                                   component="div"
@@ -1283,6 +1285,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <TextField
+                                    disabled={status}
                                     sx={textAreaStyle}
                                     label="clarification message"
                                     multiline
@@ -1320,7 +1323,21 @@ export default function AcademicInformation({
                                   />
                                 </FormControl>
                               </>
-                            )}
+                            ) : formik?.values?.sraCompliance
+                                ?.recognizedPrograms?.[index]?.selectedSra
+                                ?.isClarificationRequired && status ? (
+                              <CommonMessageBox
+                                message={
+                                  formik?.values?.sraCompliance
+                                    ?.recognizedPrograms?.[index].selectedSra
+                                    ?.clarificationMessage
+                                }
+                                reply={getIn(
+                                  formik.values,
+                                  `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                )}
+                              />
+                            ) : null}
                           </Grid>
                           <Grid size={{ xs: 12, md: 6 }}>
                             <Box
@@ -1334,7 +1351,7 @@ export default function AcademicInformation({
                                   !formik?.values?.sraCompliance
                                     .recognizedPrograms[index]
                                     ?.recognitionDocument
-                                    ?.isClarificationRequired
+                                    ?.isClarificationRequired || status
                                 }
                                 name={`sraRecognitions[${index}].isSRAFile`}
                                 value={sra?.isSRAFile}
@@ -1389,7 +1406,8 @@ export default function AcademicInformation({
                             </Box>
                             {formik?.values?.sraCompliance.recognizedPrograms[
                               index
-                            ]?.recognitionDocument?.isClarificationRequired && (
+                            ]?.recognitionDocument?.isClarificationRequired &&
+                            !status ? (
                               <>
                                 <Typography
                                   component="div"
@@ -1442,7 +1460,21 @@ export default function AcademicInformation({
                                   />
                                 </FormControl>
                               </>
-                            )}
+                            ) : formik?.values?.sraCompliance
+                                .recognizedPrograms[index]?.recognitionDocument
+                                ?.isClarificationRequired && status ? (
+                              <CommonMessageBox
+                                message={
+                                  formik?.values?.sraCompliance
+                                    .recognizedPrograms[index]
+                                    ?.recognitionDocument?.clarificationMessage
+                                }
+                                reply={getIn(
+                                  formik.values,
+                                  `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                )}
+                              />
+                            ) : null}
                           </Grid>
                           {/* {index === values?.sraRecognitions.length - 1 && (
                           <Grid
@@ -1912,7 +1944,8 @@ export default function AcademicInformation({
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
-                              ]?.recognitionDocument?.isClarificationRequired
+                              ]?.recognitionDocument?.isClarificationRequired ||
+                              status
                             }
                             name={`${section.name}File`}
                             value={values[`${section.name}File`]}
@@ -1959,7 +1992,8 @@ export default function AcademicInformation({
 
                         {/* Clarification on document */}
                         {formik?.values?.ugcRecognitionDetails?.[section.label]
-                          ?.recognitionDocument?.isClarificationRequired && (
+                          ?.recognitionDocument?.isClarificationRequired &&
+                        !status ? (
                           <>
                             <Typography
                               component="div"
@@ -2014,7 +2048,22 @@ export default function AcademicInformation({
                               />
                             </FormControl>
                           </>
-                        )}
+                        ) : formik?.values?.ugcRecognitionDetails?.[
+                            section.label
+                          ]?.recognitionDocument?.isClarificationRequired &&
+                          status ? (
+                          <CommonMessageBox
+                            message={
+                              formik?.values?.ugcRecognitionDetails?.[
+                                section.label
+                              ]?.recognitionDocument?.clarificationMessage
+                            }
+                            reply={getIn(
+                              formik.values,
+                              `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                            )}
+                          />
+                        ) : null}
 
                         {/* Date Picker */}
                         <Box>
@@ -2022,7 +2071,8 @@ export default function AcademicInformation({
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
-                              ]?.recognitionDocument?.isClarificationRequired
+                              ]?.recognitionDocument?.isClarificationRequired ||
+                              status
                             }
                             fullWidth
                             views={["year", "month", "day"]}
@@ -2058,7 +2108,8 @@ export default function AcademicInformation({
                           {/* Clarification on date */}
                           {formik?.values?.ugcRecognitionDetails?.[
                             section.label
-                          ]?.dateOfRecognition?.isClarificationRequired && (
+                          ]?.dateOfRecognition?.isClarificationRequired &&
+                          !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -2113,7 +2164,22 @@ export default function AcademicInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.ugcRecognitionDetails?.[
+                              section.label
+                            ]?.dateOfRecognition?.isClarificationRequired &&
+                            status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.ugcRecognitionDetails?.[
+                                  section.label
+                                ]?.dateOfRecognition?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Box>
                       </>
                     )}
@@ -2185,7 +2251,7 @@ export default function AcademicInformation({
                       label="State"
                       disabled={
                         !formik?.values?.parentMinistryJurisdiction
-                          ?.jurisdictionType?.isClarificationRequired
+                          ?.jurisdictionType?.isClarificationRequired || status
                       }
                     />
                     <FormControlLabel
@@ -2194,7 +2260,7 @@ export default function AcademicInformation({
                       label="Central"
                       disabled={
                         !formik?.values?.parentMinistryJurisdiction
-                          ?.jurisdictionType?.isClarificationRequired
+                          ?.jurisdictionType?.isClarificationRequired || status
                       }
                     />
                   </RadioGroup>
@@ -2206,7 +2272,7 @@ export default function AcademicInformation({
                     )}
 
                   {formik?.values?.parentMinistryJurisdiction?.jurisdictionType
-                    ?.isClarificationRequired && (
+                    ?.isClarificationRequired && !status ? (
                     <>
                       <Typography
                         component="div"
@@ -2257,7 +2323,19 @@ export default function AcademicInformation({
                         />
                       </FormControl>
                     </>
-                  )}
+                  ) : formik?.values?.parentMinistryJurisdiction
+                      ?.jurisdictionType?.isClarificationRequired && status ? (
+                    <CommonMessageBox
+                      message={
+                        formik?.values?.parentMinistryJurisdiction
+                          ?.jurisdictionType?.clarificationMessage
+                      }
+                      reply={getIn(
+                        formik.values,
+                        "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                      )}
+                    />
+                  ) : null}
                 </FormControl>
               </Grid>
             )}
@@ -2268,7 +2346,7 @@ export default function AcademicInformation({
                   <SelectDropdown
                     disabled={
                       !formik?.values?.parentMinistryJurisdiction
-                        .nameOfTheMinistry?.isClarificationRequired
+                        .nameOfTheMinistry?.isClarificationRequired || status
                     }
                     fullWidth
                     label="Select"
@@ -2299,7 +2377,7 @@ export default function AcademicInformation({
                   />
 
                   {formik?.values?.parentMinistryJurisdiction?.nameOfTheMinistry
-                    ?.isClarificationRequired && (
+                    ?.isClarificationRequired && !status ? (
                     <>
                       <Typography
                         component="div"
@@ -2350,7 +2428,19 @@ export default function AcademicInformation({
                         />
                       </FormControl>
                     </>
-                  )}
+                  ) : formik?.values?.parentMinistryJurisdiction
+                      ?.nameOfTheMinistry?.isClarificationRequired && status ? (
+                    <CommonMessageBox
+                      message={
+                        formik?.values?.parentMinistryJurisdiction
+                          ?.nameOfTheMinistry?.clarificationMessage
+                      }
+                      reply={getIn(
+                        formik.values,
+                        "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                      )}
+                    />
+                  ) : null}
                 </Grid>
 
                 <Grid size={{ xs: 12, md: 6 }}>
@@ -2363,7 +2453,8 @@ export default function AcademicInformation({
                     <MuiFileUploadComponent
                       disabled={
                         !formik?.values?.parentMinistryJurisdiction
-                          ?.jurisdictionDocument?.isClarificationRequired
+                          ?.jurisdictionDocument?.isClarificationRequired ||
+                        status
                       }
                       name="isministryFile"
                       value={values?.isministryFile}
@@ -2400,7 +2491,8 @@ export default function AcademicInformation({
                   </Box>
 
                   {formik?.values?.parentMinistryJurisdiction
-                    ?.jurisdictionDocument?.isClarificationRequired && (
+                    ?.jurisdictionDocument?.isClarificationRequired &&
+                  !status ? (
                     <>
                       <Typography
                         component="div"
@@ -2452,7 +2544,20 @@ export default function AcademicInformation({
                         />
                       </FormControl>
                     </>
-                  )}
+                  ) : formik?.values?.parentMinistryJurisdiction
+                      ?.jurisdictionDocument?.isClarificationRequired &&
+                    status ? (
+                    <CommonMessageBox
+                      message={
+                        formik?.values?.parentMinistryJurisdiction
+                          ?.jurisdictionDocument?.clarificationMessage
+                      }
+                      reply={getIn(
+                        formik.values,
+                        "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                      )}
+                    />
+                  ) : null}
                 </Grid>
               </>
             )}
@@ -2482,7 +2587,7 @@ export default function AcademicInformation({
                             disabled={
                               !formik?.values?.totalProgramsByLevel?.[pIndex]?.[
                                 "level"
-                              ]?.isClarificationRequired
+                              ]?.isClarificationRequired || status
                             }
                             autoComplete="off"
                             fullWidth
@@ -2515,7 +2620,7 @@ export default function AcademicInformation({
                           />
 
                           {formik?.values?.totalProgramsByLevel?.[pIndex]?.level
-                            ?.isClarificationRequired && (
+                            ?.isClarificationRequired && !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -2567,7 +2672,19 @@ export default function AcademicInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.totalProgramsByLevel?.[pIndex]
+                              ?.level?.isClarificationRequired && status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.totalProgramsByLevel?.[pIndex]
+                                  ?.level?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
 
                         <Grid size={5}>
@@ -2577,7 +2694,8 @@ export default function AcademicInformation({
                           <TextField
                             disabled={
                               !formik?.values?.totalProgramsByLevel?.[pIndex]
-                                ?.numberOfPrograms?.isClarificationRequired
+                                ?.numberOfPrograms?.isClarificationRequired ||
+                              status
                             }
                             autoComplete="off"
                             fullWidth
@@ -2617,7 +2735,8 @@ export default function AcademicInformation({
                             sx={textField}
                           />
                           {formik?.values?.totalProgramsByLevel?.[pIndex]
-                            ?.numberOfPrograms?.isClarificationRequired && (
+                            ?.numberOfPrograms?.isClarificationRequired &&
+                          !status ? (
                             <>
                               <Typography
                                 component="div"
@@ -2671,7 +2790,20 @@ export default function AcademicInformation({
                                 />
                               </FormControl>
                             </>
-                          )}
+                          ) : formik?.values?.totalProgramsByLevel?.[pIndex]
+                              ?.numberOfPrograms?.isClarificationRequired &&
+                            status ? (
+                            <CommonMessageBox
+                              message={
+                                formik?.values?.totalProgramsByLevel?.[pIndex]
+                                  ?.numberOfPrograms?.clarificationMessage
+                              }
+                              reply={getIn(
+                                formik.values,
+                                `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                              )}
+                            />
+                          ) : null}
                         </Grid>
 
                         {/* <Grid size={2} mt={4}>
@@ -2741,7 +2873,7 @@ export default function AcademicInformation({
                                           ?.programDisciplinesByLevel?.[
                                           prog?.level
                                         ]?.[dIndex]?.degreeName
-                                          ?.isClarificationRequired
+                                          ?.isClarificationRequired || status
                                       }
                                       autoComplete="off"
                                       fullWidth
@@ -2792,7 +2924,7 @@ export default function AcademicInformation({
                                       ?.programDisciplinesByLevel?.[
                                       prog?.level
                                     ]?.[dIndex]?.degreeName
-                                      ?.isClarificationRequired && (
+                                      ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
                                           component="div"
@@ -2849,7 +2981,25 @@ export default function AcademicInformation({
                                           />
                                         </FormControl>
                                       </>
-                                    )}
+                                    ) : formik?.values
+                                        ?.programDisciplinesByLevel?.[
+                                        prog?.level
+                                      ]?.[dIndex]?.degreeName
+                                        ?.isClarificationRequired && status ? (
+                                      <CommonMessageBox
+                                        message={
+                                          formik?.values
+                                            ?.programDisciplinesByLevel?.[
+                                            prog?.level
+                                          ]?.[dIndex]?.degreeName
+                                            ?.clarificationMessage
+                                        }
+                                        reply={getIn(
+                                          formik.values,
+                                          `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                        )}
+                                      />
+                                    ) : null}
                                   </Grid>
                                   {/* Specialization (Text) */}
                                   <Grid
@@ -2863,6 +3013,11 @@ export default function AcademicInformation({
                                   >
                                     <Typography variant="subtitle1">
                                       Specialization
+                                      <HelpTooltip
+                                        title={
+                                          'Enter "Not Applicable" If you do not have any Specialization'
+                                        }
+                                      />
                                     </Typography>
                                     <TextField
                                       disabled={
@@ -2870,7 +3025,7 @@ export default function AcademicInformation({
                                           ?.programDisciplinesByLevel?.[
                                           prog?.level
                                         ]?.[dIndex]?.specializationName
-                                          ?.isClarificationRequired
+                                          ?.isClarificationRequired || status
                                       }
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
@@ -2911,7 +3066,7 @@ export default function AcademicInformation({
                                       ?.programDisciplinesByLevel?.[
                                       prog?.level
                                     ]?.[dIndex]?.specializationName
-                                      ?.isClarificationRequired && (
+                                      ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
                                           component="div"
@@ -2968,7 +3123,25 @@ export default function AcademicInformation({
                                           />
                                         </FormControl>
                                       </>
-                                    )}
+                                    ) : formik?.values
+                                        ?.programDisciplinesByLevel?.[
+                                        prog?.level
+                                      ]?.[dIndex]?.specializationName
+                                        ?.isClarificationRequired && status ? (
+                                      <CommonMessageBox
+                                        message={
+                                          formik?.values
+                                            ?.programDisciplinesByLevel?.[
+                                            prog?.level
+                                          ]?.[dIndex]?.specializationName
+                                            ?.clarificationMessage
+                                        }
+                                        reply={getIn(
+                                          formik.values,
+                                          `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                        )}
+                                      />
+                                    ) : null}
                                   </Grid>
 
                                   {/* Department (Text) */}
@@ -2982,7 +3155,12 @@ export default function AcademicInformation({
                                     }}
                                   >
                                     <Typography variant="subtitle1">
-                                      Department
+                                      Department{" "}
+                                      <HelpTooltip
+                                        title={
+                                          'Enter "Not Applicable" If you do not have any Department'
+                                        }
+                                      />
                                     </Typography>
                                     <TextField
                                       disabled={
@@ -2990,7 +3168,7 @@ export default function AcademicInformation({
                                           ?.programDisciplinesByLevel?.[
                                           prog.level
                                         ]?.[dIndex]?.departmentName
-                                          ?.isClarificationRequired
+                                          ?.isClarificationRequired || status
                                       }
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
@@ -3027,7 +3205,7 @@ export default function AcademicInformation({
                                       ?.programDisciplinesByLevel?.[
                                       prog.level
                                     ]?.[dIndex]?.departmentName
-                                      ?.isClarificationRequired && (
+                                      ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
                                           component="div"
@@ -3084,7 +3262,25 @@ export default function AcademicInformation({
                                           />
                                         </FormControl>
                                       </>
-                                    )}
+                                    ) : formik?.values
+                                        ?.programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.departmentName
+                                        ?.isClarificationRequired && status ? (
+                                      <CommonMessageBox
+                                        message={
+                                          formik?.values
+                                            ?.programDisciplinesByLevel?.[
+                                            prog?.level
+                                          ]?.[dIndex]?.departmentName
+                                            ?.clarificationMessage
+                                        }
+                                        reply={getIn(
+                                          formik.values,
+                                          `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                        )}
+                                      />
+                                    ) : null}
                                   </Grid>
                                   <Grid
                                     size={{
@@ -3104,7 +3300,7 @@ export default function AcademicInformation({
                                           ?.programDisciplinesByLevel?.[
                                           prog?.level
                                         ]?.[dIndex]?.sraRecognitionStatus
-                                          ?.isClarificationRequired
+                                          ?.isClarificationRequired || status
                                       }
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
@@ -3157,7 +3353,7 @@ export default function AcademicInformation({
                                       ?.programDisciplinesByLevel?.[
                                       prog.level
                                     ]?.[dIndex]?.sraRecognitionStatus
-                                      ?.isClarificationRequired && (
+                                      ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
                                           component="div"
@@ -3214,7 +3410,25 @@ export default function AcademicInformation({
                                           />
                                         </FormControl>
                                       </>
-                                    )}
+                                    ) : formik?.values
+                                        ?.programDisciplinesByLevel?.[
+                                        prog.level
+                                      ]?.[dIndex]?.sraRecognitionStatus
+                                        ?.isClarificationRequired && status ? (
+                                      <CommonMessageBox
+                                        message={
+                                          formik?.values
+                                            ?.programDisciplinesByLevel?.[
+                                            prog.level
+                                          ]?.[dIndex]?.sraRecognitionStatus
+                                            ?.clarificationMessage
+                                        }
+                                        reply={getIn(
+                                          formik.values,
+                                          `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                        )}
+                                      />
+                                    ) : null}
                                   </Grid>
                                 </Grid>
                               </Box>
@@ -3235,7 +3449,12 @@ export default function AcademicInformation({
             size={{ xs: 12 }}
           >
             <Grid item>
-              <Button variant="contained" color="warning" type="submit">
+              <Button
+                variant="contained"
+                color="warning"
+                type="submit"
+                disabled={status}
+              >
                 Update
               </Button>
             </Grid>

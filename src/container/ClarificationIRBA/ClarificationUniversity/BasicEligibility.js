@@ -231,7 +231,7 @@ export default function BasicEligibility({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              1.2 Date of establishment of the University {requireSpan()}
+              1.2 Month and Year establishment of the University {requireSpan()}
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>
           </Grid>
@@ -240,7 +240,7 @@ export default function BasicEligibility({
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotuDate"
-                fieldLabel="Date of Establishment"
+                fieldLabel="Month and Year of Establishment"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
               >

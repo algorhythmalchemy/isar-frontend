@@ -40,37 +40,48 @@ const DataRow = ({ label, value }) => (
 const formatDisplayValue = (value, fieldType) => {
   if (value === null || value === undefined || value === "") return "N/A";
   if (fieldType === "file") {
-    const handlePreview = async (e) => {
-      e.preventDefault();
-      try {
-        const mediaId = String(value);
-        if (!mediaId) {
-          alert("Invalid file reference.");
-          return;
+    // eslint-disable-next-line react/prop-types
+    const FilePreviewButton = ({ fileId }) => {
+      const [loading, setLoading] = useState(false);
+
+      const handlePreview = async (e) => {
+        e.preventDefault();
+        try {
+          setLoading(true);
+          const mediaId = String(fileId);
+          if (!mediaId) {
+            alert("Invalid file reference.");
+            return;
+          }
+          const result = await PreviewFile(mediaId);
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            alert("File not available for preview.");
+          }
+        } catch (err) {
+          console.error("Error previewing file:", err);
+          alert("Failed to preview file.");
+        } finally {
+          setLoading(false);
         }
-        const result = await PreviewFile(mediaId);
-        if (result instanceof Blob) {
-          const blobUrl = URL.createObjectURL(result);
-          window.open(blobUrl, "_blank", "noopener,noreferrer");
-        } else {
-          alert("File not available for preview.");
-        }
-      } catch (err) {
-        console.error("Error previewing file:", err);
-        alert("Failed to preview file.");
-      }
+      };
+
+      return (
+        <Button
+          variant="outlined"
+          size="small"
+          endIcon={<OpenInNewIcon />}
+          onClick={handlePreview}
+          disabled={loading}
+        >
+          {loading ? "Loading..." : "View File"}
+        </Button>
+      );
     };
 
-    return (
-      <Button
-        variant="outlined"
-        size="small"
-        endIcon={<OpenInNewIcon />}
-        onClick={handlePreview}
-      >
-        View File
-      </Button>
-    );
+    return <FilePreviewButton fileId={value} />;
   }
   if (fieldType === "date") {
     if (!value) return "N/A";
@@ -112,7 +123,7 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
         )}
       />
       <DataRow
-        label="Date of Establishment"
+        label="Month and Year of Establishment"
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.establishmentInfo?.establishmentDate,
@@ -692,7 +703,7 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
               }}
             >
               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                Programme Entry {index + 1}
+                Programme {index + 1}
               </Typography>
               <DataRow
                 label="Level"

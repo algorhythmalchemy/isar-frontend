@@ -247,7 +247,7 @@ export default function BasicEligibilityCollege({
               <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="doeotuDate"
-                fieldLabel="Date of Establishment"
+                fieldLabel="Month and Year of Establishment"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
               >

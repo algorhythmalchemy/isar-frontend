@@ -334,7 +334,7 @@ export default function DeclarationPayment({
                 justifyContent={"flex-start"}
               >
                 <MuiFileUploadComponent
-                  disabled={!fileUplodItems?.isClarificationRequired}
+                  disabled={!fileUplodItems?.isClarificationRequired || status}
                   name={"affidavitUgcOthr"}
                   value={values?.affidavitUgcOthr}
                   onClear={() => {
@@ -431,7 +431,7 @@ export default function DeclarationPayment({
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <TextField
-                disabled={!gstNumber?.isClarificationRequired}
+                disabled={!gstNumber?.isClarificationRequired || status}
                 autoComplete="off"
                 fullWidth
                 placeholder="Enter GST number"

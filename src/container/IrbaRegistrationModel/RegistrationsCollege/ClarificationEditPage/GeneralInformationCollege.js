@@ -28,11 +28,6 @@ import {
   getCollegeByGender,
   getCollegeByManagement,
   getinstitutedetails,
-  getSpecialStatus,
-  getUniversityDropdown,
-  getUniversityGenderType,
-  getUniversityManagementTypes,
-  getUniversityProgramTypes,
   submitCollegeStep2,
   submitStep2CollegeStatus,
   UpdateNewFile,
@@ -826,7 +821,7 @@ export default function GeneralInformationCollege({
                 autoComplete="off"
                 disabled={
                   !formik?.values?.institutionDetails?.name
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -921,7 +916,7 @@ export default function GeneralInformationCollege({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.aisheCertificateDocument
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 name={"aisheCertificate"}
                 value={values?.aisheCertificate}
@@ -1032,7 +1027,7 @@ export default function GeneralInformationCollege({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.addressLine1
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 autoComplete="off"
                 // required
@@ -1123,7 +1118,7 @@ export default function GeneralInformationCollege({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.addressLine2
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 autoComplete="off"
                 fullWidth
@@ -1211,7 +1206,7 @@ export default function GeneralInformationCollege({
                 // disabled={true}
                 disabled={
                   !formik?.values?.institutionDetails?.state
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1300,7 +1295,7 @@ export default function GeneralInformationCollege({
               <SelectDropdown
                 disabled={
                   !formik?.values?.institutionDetails?.district
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1388,7 +1383,7 @@ export default function GeneralInformationCollege({
                 autoComplete="off"
                 disabled={
                   !formik?.values?.institutionDetails?.townOrCity
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1474,7 +1469,7 @@ export default function GeneralInformationCollege({
               <TextField
                 disabled={
                   !formik?.values?.institutionDetails?.pincode
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 autoComplete="off"
                 // required
@@ -1587,7 +1582,7 @@ export default function GeneralInformationCollege({
                         <Radio
                           disabled={
                             !formik?.values?.institutionDetails?.locationType
-                              ?.isClarificationRequired
+                              ?.isClarificationRequired || status
                           }
                           sx={{ color: "grey" }}
                         />
@@ -1680,7 +1675,7 @@ export default function GeneralInformationCollege({
                 autoComplete="off"
                 disabled={
                   !formik?.values?.institutionDetails?.websiteUrl
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 // required
                 fullWidth
@@ -1776,7 +1771,7 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.communicationDetails?.headOfInstitution
-                          ?.isClarificationRequired
+                          ?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       // required
@@ -1871,7 +1866,7 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.communicationDetails?.headDesignation
-                          ?.isClarificationRequired
+                          ?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       // required
@@ -2071,7 +2066,8 @@ export default function GeneralInformationCollege({
                       }}
                       disabled={
                         !formik?.values?.communicationDetails
-                          ?.alternateMobileNumber?.isClarificationRequired
+                          ?.alternateMobileNumber?.isClarificationRequired ||
+                        status
                       }
                     />
                     {formik?.values?.communicationDetails?.alternateMobileNumber
@@ -2176,7 +2172,7 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.communicationDetails?.alternateEmailId
-                          ?.isClarificationRequired
+                          ?.isClarificationRequired || status
                       }
                       fullWidth
                       name="instiAlternateEmail"
@@ -2277,7 +2273,7 @@ export default function GeneralInformationCollege({
                       autoComplete="off"
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.iqacDirectorName?.isClarificationRequired
+                          ?.iqacDirectorName?.isClarificationRequired || status
                       }
                       // required
                       fullWidth
@@ -2370,7 +2366,8 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.directorDesignation?.isClarificationRequired
+                          ?.directorDesignation?.isClarificationRequired ||
+                        status
                       }
                       autoComplete="off"
                       // required
@@ -2466,7 +2463,8 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.primaryMobileNumber?.isClarificationRequired
+                          ?.primaryMobileNumber?.isClarificationRequired ||
+                        status
                       }
                       autoComplete="off"
                       // required
@@ -2596,7 +2594,8 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.alternateMobileNumber?.isClarificationRequired
+                          ?.alternateMobileNumber?.isClarificationRequired ||
+                        status
                       }
                       autoComplete="off"
                       fullWidth
@@ -2726,7 +2725,7 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.officialEmailId?.isClarificationRequired
+                          ?.officialEmailId?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       // required
@@ -2818,7 +2817,7 @@ export default function GeneralInformationCollege({
                     <TextField
                       disabled={
                         !formik?.values?.qualityAssuranceDetails
-                          ?.alternateEmailId?.isClarificationRequired
+                          ?.alternateEmailId?.isClarificationRequired || status
                       }
                       autoComplete="off"
                       fullWidth
@@ -2927,7 +2926,7 @@ export default function GeneralInformationCollege({
                     label="Yes"
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                   />
                   <FormControlLabel
@@ -2936,7 +2935,7 @@ export default function GeneralInformationCollege({
                     label="No"
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
-                        ?.isClarificationRequired
+                        ?.isClarificationRequired || status
                     }
                   />
                 </RadioGroup>
@@ -3015,7 +3014,7 @@ export default function GeneralInformationCollege({
                         disabled={
                           !formik?.values?.minorityStatusObj
                             ?.minorityCertificateDocument
-                            ?.isClarificationRequired
+                            ?.isClarificationRequired || status
                         }
                         name={"minorityStatusYes"}
                         value={values?.minorityStatusYes}
@@ -3152,7 +3151,8 @@ export default function GeneralInformationCollege({
                       !formik?.values?.classification.natureByManagement
                         ?.ownership.isClarificationRequired ||
                       !formik?.values?.classification?.natureByManagement
-                        ?.privateCategory?.isClarificationRequired
+                        ?.privateCategory?.isClarificationRequired ||
+                      status
                     }
                     value="Private"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -3163,7 +3163,8 @@ export default function GeneralInformationCollege({
                       !formik?.values?.classification.natureByManagement
                         ?.ownership.isClarificationRequired ||
                       !formik?.values?.classification?.natureByManagement
-                        ?.privateCategory?.isClarificationRequired
+                        ?.privateCategory?.isClarificationRequired ||
+                      status
                     }
                     value="Government"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -3241,7 +3242,7 @@ export default function GeneralInformationCollege({
                 <SelectDropdown
                   disabled={
                     !formik?.values?.classification?.natureByManagement
-                      ?.privateCategory?.isClarificationRequired
+                      ?.privateCategory?.isClarificationRequired || status
                   }
                   fullWidth
                   required
@@ -3336,7 +3337,7 @@ export default function GeneralInformationCollege({
               <SelectDropdown
                 disabled={
                   !formik?.values?.classification?.discipline
-                    ?.isClarificationRequired
+                    ?.isClarificationRequired || status
                 }
                 fullWidth
                 // required
@@ -3503,7 +3504,7 @@ export default function GeneralInformationCollege({
                         sx={textField}
                         disabled={
                           !formik?.values?.studentEnrollment?.[label1]
-                            ?.isClarificationRequired
+                            ?.isClarificationRequired || status
                         }
                       />
 
@@ -3630,7 +3631,7 @@ export default function GeneralInformationCollege({
                           <TextField
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.cycle?.isClarificationRequired
+                                ?.cycle?.isClarificationRequired || status
                             }
                             autoComplete="off"
                             // required
@@ -3738,7 +3739,7 @@ export default function GeneralInformationCollege({
                           <SelectDropdown
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.grade?.isClarificationRequired
+                                ?.grade?.isClarificationRequired || status
                             }
                             fullWidth
                             // required
@@ -3845,7 +3846,7 @@ export default function GeneralInformationCollege({
                           <TextField
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.cgpa?.isClarificationRequired
+                                ?.cgpa?.isClarificationRequired || status
                             }
                             autoComplete="off"
                             // required
@@ -3943,7 +3944,8 @@ export default function GeneralInformationCollege({
                           <DatePicker
                             disabled={
                               !formik?.values?.accreditationRecords?.[index]
-                                ?.declarationDate?.isClarificationRequired
+                                ?.declarationDate?.isClarificationRequired ||
+                              status
                             }
                             label="Date of Declaration"
                             name={`previouslyAccreditedYes[${index}].declarationDate`}

@@ -289,10 +289,11 @@ export const deleteUploadeFile = async (mediaId) => {
 export const clarificationStep1 = async (
   payload,
   clarificationId,
+  institutionId,
   role = "coordinator"
 ) => {
   const token = getAuthToken();
-  const path = `clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}`;
+  const path = `clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -300,10 +301,11 @@ export const clarificationStep1 = async (
 export const clarificationStep4 = async (
   payload,
   clarificationId,
+  institutionId,
   role = "coordinator"
 ) => {
   const token = getAuthToken();
-  const path = `clarification/common/update-step-4?clarificationId=${clarificationId}&role=${role}`;
+  const path = `clarification/common/update-step-4?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -311,10 +313,11 @@ export const clarificationStep4 = async (
 export const clarificationStep2College = async (
   payload,
   clarificationId,
+  institutionId,
   role = "coordinator"
 ) => {
   const token = getAuthToken();
-  const path = `clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}`;
+  const path = `clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -322,10 +325,11 @@ export const clarificationStep2College = async (
 export const clarificationStep3College = async (
   payload,
   clarificationId,
+  institutionId,
   role = "coordinator"
 ) => {
   const token = getAuthToken();
-  const path = `clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}`;
+  const path = `clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -333,10 +337,11 @@ export const clarificationStep3College = async (
 export const clarificationStep2University = async (
   payload,
   clarificationId,
+  institutionId,
   role = "coordinator"
 ) => {
   const token = getAuthToken();
-  const path = `clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}`;
+  const path = `clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -344,17 +349,21 @@ export const clarificationStep2University = async (
 export const clarificationStep3University = async (
   payload,
   clarificationId,
+  institutionId,
   role = "coordinator"
 ) => {
   const token = getAuthToken();
-  const path = `clarification/university/update-step-3?clarificationId=${clarificationId}&role=${role}`;
+  const path = `clarification/university/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
-export const getClarificationStepAll = async (clarificationId) => {
+export const getClarificationStepAll = async (
+  clarificationId,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-all-steps?clarificationId=${clarificationId}`;
+  const path = `clarification/common/get-all-steps?clarificationId=${clarificationId}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -373,54 +382,75 @@ export const getAllClarification = async (tempId) => {
   return res && res.data ? res.data : null;
 };
 
-export const statusClarification = async (clarificationId, status) => {
+export const statusClarification = async (
+  clarificationId,
+  institutionId,
+  status
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/update-clarification-status?clarificationId=${clarificationId}&status=${status}`;
+  const path = `clarification/common/update-clarification-status?clarificationId=${clarificationId}&status=${status}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path);
   return res && res.data ? res.data : null;
 };
 
-export const statusForAssignedInstitutes = async (id, status, payload) => {
+export const statusForAssignedInstitutes = async (
+  id,
+  institutionId,
+  status,
+  payload
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/update-institution-status?institutionId=${id}&status=${status}`;
+  const path = `clarification/common/update-institution-status?institutionId=${id}&status=${status}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
-export const getClarificationStep1 = async (clarificationId) => {
+export const getClarificationStep1 = async (clarificationId, institutionId) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-step-1?clarificationId=${clarificationId}`;
+  const path = `clarification/common/get-step-1?clarificationId=${clarificationId}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
 
-export const getClarificationStep4 = async (clarificationId) => {
+export const getClarificationStep4 = async (clarificationId, institutionId) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-step-4?clarificationId=${clarificationId}`;
+  const path = `clarification/common/get-step-4?clarificationId=${clarificationId}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
-export const getClarificationStep2College = async (clarificationId) => {
+export const getClarificationStep2College = async (
+  clarificationId,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-step-2?clarificationId=${clarificationId}&institutionType=College`;
+  const path = `clarification/common/get-step-2?clarificationId=${clarificationId}&institutionType=College&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
-export const getClarificationStep2University = async (clarificationId) => {
+export const getClarificationStep2University = async (
+  clarificationId,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-step-2?clarificationId=${clarificationId}&institutionType=University`;
+  const path = `clarification/common/get-step-2?clarificationId=${clarificationId}&institutionType=University&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
-export const getClarificationStep3College = async (clarificationId) => {
+export const getClarificationStep3College = async (
+  clarificationId,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-step-3?clarificationId=${clarificationId}&institutionType=College`;
+  const path = `clarification/common/get-step-3?clarificationId=${clarificationId}&institutionType=College&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
-export const getClarificationStep3University = async (clarificationId) => {
+export const getClarificationStep3University = async (
+  clarificationId,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-step-3?clarificationId=${clarificationId}&institutionType=University`;
+  const path = `clarification/common/get-step-3?clarificationId=${clarificationId}&institutionType=University&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -432,9 +462,9 @@ export const getAssignedInstitutes = async (username) => {
   return res && res.data ? res.data : null;
 };
 
-export const getSummaryData = async (clarificationId) => {
+export const getSummaryData = async (clarificationId, institutionId) => {
   const token = getAuthToken();
-  const path = `clarification/common/get-all-steps-summary?clarificationId=${clarificationId}`;
+  const path = `clarification/common/get-all-steps-summary?clarificationId=${clarificationId}&institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res?.data?.data ?? [];
 };
@@ -983,14 +1013,14 @@ export const getPreviousChats = async (agentId, page, perPage) => {
 
 export const submitCollegeStep1 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `common/update-step-1?instituteId=${id}`;
+  const path = `common/update-step-1?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
 
 export const submitCollegeStep4 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `common/update-step-4?instituteId=${id}`;
+  const path = `common/update-step-4?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
@@ -1006,14 +1036,14 @@ export const getInstituteDetailsForID = async (instituteId) => {
 
 export const submitCollegeStep2 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `college/update-step-2?instituteId=${id}`;
+  const path = `college/update-step-2?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };
 
 export const submitCollegeStep3 = async (id, payload) => {
   const token = getAuthToken();
-  const path = `college/update-step-3?instituteId=${id}`;
+  const path = `college/update-step-3?institutionId=${id}`;
   const res = await axiosInstance(AUTH_URL, token).post(path, payload);
   return res?.data ?? null;
 };

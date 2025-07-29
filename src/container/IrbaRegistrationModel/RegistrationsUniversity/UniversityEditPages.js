@@ -26,8 +26,14 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogActions from "@mui/material/DialogActions";
+import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 
-function UniversityEditPages({ previewData, clarificationId, summaryData }) {
+function UniversityEditPages({
+  previewData,
+  clarificationId,
+  summaryData,
+  status,
+}) {
   const { userInfo } = useAuth();
   const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -115,6 +121,11 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.basicEligibility}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       case "General Information":
@@ -127,6 +138,11 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.generalInformation}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       case "Academic Information":
@@ -139,6 +155,11 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.academicInformation}
             setExpandedIndex={setExpandedIndex}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       case "Declaration & Payment":
@@ -150,6 +171,11 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
             setExpandedIndex={setExpandedIndex}
             onUpdate={() => setExpandedIndex(null)}
             summaryData={summaryData?.declarationAndPayment}
+            status={
+              status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+              status == STATUS_CLARIFICATIONS?.CLOSED ||
+              status == STATUS_CLARIFICATIONS?.REVIEW
+            }
           />
         );
       default:
@@ -187,7 +213,11 @@ function UniversityEditPages({ previewData, clarificationId, summaryData }) {
         >
           <Grid item>
             <Button
-              disabled={clarificationId === undefined ? true : false}
+              disabled={
+                status == STATUS_CLARIFICATIONS?.SUBMITTED ||
+                status == STATUS_CLARIFICATIONS?.CLOSED ||
+                status == STATUS_CLARIFICATIONS?.REVIEW
+              }
               variant="contained"
               color="success"
               onClick={() => {
