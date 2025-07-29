@@ -119,7 +119,7 @@ const ClarificationTableHei = () => {
   return (
     <Grid container direction={"column"}>
       <Grid item>
-        <Typography variant="h5">Clarification Table</Typography>
+        <Typography variant="h5">Clarifications</Typography>
       </Grid>
 
       {clarificationHistData.length !== 0 ? (
@@ -140,7 +140,8 @@ const ClarificationTableHei = () => {
                     clarificationHistData?.data?.filter(
                       (row) =>
                         row.status === STATUS_CLARIFICATIONS?.REQUIRED ||
-                        row.status === STATUS_CLARIFICATIONS?.SUBMITTED
+                        row.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
+                        row.status === STATUS_CLARIFICATIONS?.CLOSED
                     ) ?? [];
 
                   if (filtered.length > 0) {

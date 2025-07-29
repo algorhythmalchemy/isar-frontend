@@ -178,9 +178,7 @@ export default function BasicEligibilityCollege({
             fileId: formik.values?.doeotuFileId || "",
             purpose: "establishmentDocument",
           },
-          establishmentDate: formik.values.doeotuDate
-            ? dayjs(formik.values.doeotuDate, "MM-YYYY").format("MM-YYYY")
-            : "",
+          establishmentDate: formik.values.doeotuDate,
         },
         graduationRecord: {
           isRecordsAvailable: formik.values.bostugrad === "yes",
