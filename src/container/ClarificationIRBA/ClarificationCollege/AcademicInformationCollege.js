@@ -567,7 +567,7 @@ export default function AcademicInformationCollege({
                               <SelectDropdown
                                 disabled={clarificationId}
                                 fullWidth
-                                label={"Select"}
+                                label={t("select")}
                                 name={`sraRecognitions[${index}].sraRecognition`}
                                 value={sra?.["sraRecognition"]}
                                 options={[
@@ -690,7 +690,7 @@ export default function AcademicInformationCollege({
                             <SelectDropdown
                               disabled={clarificationId}
                               fullWidth
-                              label="Select"
+                              label={t("select")}
                               name={`affiliations[${index}].state`}
                               value={item?.state}
                               options={[
@@ -722,7 +722,7 @@ export default function AcademicInformationCollege({
                             <SelectDropdown
                               disabled={clarificationId}
                               fullWidth
-                              label="Select"
+                              label={t("select")}
                               name={`affiliations[${index}].university`}
                               value={item.university}
                               options={[
@@ -796,7 +796,7 @@ export default function AcademicInformationCollege({
                 <SelectDropdown
                   disabled={clarificationId}
                   fullWidth
-                  label={"Select"}
+                  label={t("select")}
                   name={"specTypeOfCollege"}
                   value={values["specTypeOfCollege"]}
                   options={[
@@ -918,7 +918,8 @@ export default function AcademicInformationCollege({
                           disabled={clarificationId}
                           fullWidth
                           views={["year", "month", "day"]}
-                          label="Select date (DD-MM-YYYY)"
+                          // label="Select date (DD-MM-YYYY)"
+                          label={`${t("Select_Date")} (MM-YYYY)`}
                           name={dateKey}
                           value={
                             values?.[dateKey] ? dayjs(values?.[dateKey]) : null

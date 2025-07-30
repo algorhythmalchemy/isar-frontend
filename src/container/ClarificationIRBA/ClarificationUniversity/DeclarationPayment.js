@@ -21,6 +21,7 @@ import { useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 export default function DeclarationPayment({
   previewData,
@@ -30,6 +31,7 @@ export default function DeclarationPayment({
   targetField,
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
   const { notify } = useNotifier();
@@ -218,8 +220,11 @@ export default function DeclarationPayment({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              4.1 Upload a filled and signed Affidavit as per the template
-              provided {requireSpan()}{" "}
+              4.1{" "}
+              {t(
+                "Upload_a_filled_and_signed_Affidavit_as_per_the_template_provided"
+              )}{" "}
+              {requireSpan()}{" "}
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
@@ -259,7 +264,9 @@ export default function DeclarationPayment({
           </Grid>
 
           <Grid size={12}>
-            <Typography variant="h6">4.2 GST Number (if applicable)</Typography>
+            <Typography variant="h6">
+              4.2 {t("GST_Number")} ({t("If_applicable")})
+            </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
@@ -292,7 +299,7 @@ export default function DeclarationPayment({
                 disabled={payload === null ? true : false}
               >
                 {" "}
-                Save
+                {t("save")}
               </Button>
             </Box>
           </Grid>

@@ -400,6 +400,10 @@
 
   "NAAAC------------------------------------------------------------------------------": "NAAAC------------------------------------------------------------------------------",
   "IRBA": "IRBA",
+  "Acadamic_Year_One": "Acadamic Year 1",
+  "Acadamic_Year_Two": "Acadamic Year 2",
+  "select": "select",
+  "Select_Date": "select date",
   "Basic_Eligibility": "Basic Eligibility",
   "Month_and_Year_establishment_of_the_University": "Month and Year establishment of the University ",
   "Whether_the_University_has_record_of_atleast_two_batches_of_students_graduated?": "Basic Eligibility",

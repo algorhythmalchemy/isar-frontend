@@ -265,7 +265,8 @@ export default function BasicEligibilityCollege({
                   disabled={clarificationId}
                   fullWidth
                   views={["year", "month"]}
-                  label="Select date (MM-YYYY)"
+                  // label="Select date (MM-YYYY)"
+                  label={`${t("Select_Date")} (MM-YYYY)`}
                   name="doeotuDate"
                   value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
                   minDate={dayjs(minYear)}
@@ -367,7 +368,7 @@ export default function BasicEligibilityCollege({
                   >
                     <YearDropdown
                       name="startYear1"
-                      label="Academic Year1"
+                      label={t("Acadamic_Year_One")}
                       value={values?.startYear1}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
                       maxYear={values?.startYear1}
@@ -393,7 +394,7 @@ export default function BasicEligibilityCollege({
                   >
                     <YearDropdown
                       name="startYear2"
-                      label="Academic Year2"
+                      label={t("Acadamic_Year_Two")}
                       value={values?.startYear2}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
                       maxYear={values?.startYear2}

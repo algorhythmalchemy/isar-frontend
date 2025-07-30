@@ -1245,7 +1245,7 @@ export default function GeneralInformationCollege({
                     disabled={clarificationId}
                     fullWidth
                     required
-                    label={"Select"}
+                    label={t("select")}
                     name={"natureOfFunding"}
                     value={values["natureOfFunding"]}
                     options={[
@@ -1277,7 +1277,7 @@ export default function GeneralInformationCollege({
                   disabled={clarificationId}
                   fullWidth
                   required
-                  label={"Select"}
+                  label={t("select")}
                   name={"genderSpecific"}
                   value={values["genderSpecific"]}
                   options={[
