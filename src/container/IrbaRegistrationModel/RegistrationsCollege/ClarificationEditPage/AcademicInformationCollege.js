@@ -2447,7 +2447,7 @@ export default function AcademicInformationCollege({
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
-                              ]?.recognitionDocument?.isClarificationRequired ||
+                              ]?.dateOfRecognition?.isClarificationRequired ||
                               status
                             }
                             autoComplete="off"

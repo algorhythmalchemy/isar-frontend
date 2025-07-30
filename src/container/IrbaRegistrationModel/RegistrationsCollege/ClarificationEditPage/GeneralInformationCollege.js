@@ -3151,11 +3151,12 @@ export default function GeneralInformationCollege({
                 >
                   <FormControlLabel
                     disabled={
-                      !formik?.values?.classification.natureByManagement
-                        ?.ownership.isClarificationRequired ||
-                      !formik?.values?.classification?.natureByManagement
-                        ?.privateCategory?.isClarificationRequired ||
-                      status
+                      !(
+                        formik?.values?.classification.natureByManagement
+                          ?.ownership.isClarificationRequired ||
+                        formik?.values?.classification?.natureByManagement
+                          ?.privateCategory?.isClarificationRequired
+                      ) || status
                     }
                     value="Private"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -3163,11 +3164,12 @@ export default function GeneralInformationCollege({
                   />
                   <FormControlLabel
                     disabled={
-                      !formik?.values?.classification.natureByManagement
-                        ?.ownership.isClarificationRequired ||
-                      !formik?.values?.classification?.natureByManagement
-                        ?.privateCategory?.isClarificationRequired ||
-                      status
+                      !(
+                        formik?.values?.classification.natureByManagement
+                          ?.ownership.isClarificationRequired ||
+                        formik?.values?.classification?.natureByManagement
+                          ?.privateCategory?.isClarificationRequired
+                      ) || status
                     }
                     value="Government"
                     control={<Radio sx={{ color: "grey" }} />}
@@ -3339,7 +3341,7 @@ export default function GeneralInformationCollege({
               </Typography>
               <SelectDropdown
                 disabled={
-                  !formik?.values?.classification?.discipline
+                  !formik?.values?.classification?.genderClassification
                     ?.isClarificationRequired || status
                 }
                 fullWidth
