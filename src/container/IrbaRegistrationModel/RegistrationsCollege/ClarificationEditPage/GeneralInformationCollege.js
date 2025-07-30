@@ -223,7 +223,6 @@ export default function GeneralInformationCollege({
       male: ClarificationSchema,
       female: ClarificationSchema,
       transgender: ClarificationSchema,
-      total: ClarificationSchema,
     }),
 
     accreditationRecords: Yup.array().of(
@@ -3246,8 +3245,14 @@ export default function GeneralInformationCollege({
               {values?.natureByManagement === "Private" && (
                 <SelectDropdown
                   disabled={
-                    !formik?.values?.classification?.natureByManagement
-                      ?.privateCategory?.isClarificationRequired || status
+                    !(
+                      formik?.values?.classification.natureByManagement
+                        ?.ownership.isClarificationRequired ||
+                      formik?.values?.classification?.natureByManagement
+                        ?.privateCategory?.isClarificationRequired ||
+                      formik?.values?.classification?.natureByManagement
+                        ?.privateCategory?.isClarificationRequired
+                    ) || status
                   }
                   fullWidth
                   required
@@ -3509,7 +3514,9 @@ export default function GeneralInformationCollege({
                         sx={textField}
                         disabled={
                           !formik?.values?.studentEnrollment?.[label1]
-                            ?.isClarificationRequired || status
+                            ?.isClarificationRequired ||
+                          status ||
+                          disabled
                         }
                       />
 
