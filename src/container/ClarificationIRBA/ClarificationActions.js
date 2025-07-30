@@ -10,6 +10,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import { useTranslation } from "react-i18next";
 
 const ClarificationActions = ({
   clarificationId,
@@ -18,6 +19,7 @@ const ClarificationActions = ({
   hasUnsavedChanges,
 }) => {
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
   const [actionType, setActionType] = useState(null); // 'REQUIRED' | 'CLOSED'
 
   const handleOpenDialog = (type) => {
@@ -70,7 +72,7 @@ const ClarificationActions = ({
                   onClick={() => handleOpenDialog("REQUIRED")}
                   disabled={hasUnsavedChanges}
                 >
-                  Submit Clarification
+                  {t("Submit_Clarification")}
                 </Button>
               </span>
             </Tooltip>

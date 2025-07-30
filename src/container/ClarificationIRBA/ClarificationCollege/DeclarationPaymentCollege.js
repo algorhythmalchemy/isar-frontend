@@ -21,6 +21,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { fallbackSchema } from "../validationSchemas";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 export default function DeclarationPaymentCollege({
   previewData,
@@ -31,6 +32,7 @@ export default function DeclarationPaymentCollege({
 }) {
   const theme = useTheme();
   const { notify } = useNotifier();
+  const { t } = useTranslation();
   const [payload, setPayload] = useState(null);
 
   const [loading, setLoading] = useState(false);
@@ -216,8 +218,10 @@ export default function DeclarationPaymentCollege({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              4.1 Upload filled and signed Affidavit as per the template
-              provided
+              4.1{" "}
+              {t(
+                "Upload_filled_and_signed_Affidavit_as_per_the_template_provided"
+              )}
               {requireSpan()}{" "}
             </Typography>
           </Grid>
@@ -256,7 +260,9 @@ export default function DeclarationPaymentCollege({
           </Grid>
 
           <Grid size={12}>
-            <Typography variant="h6">4.2 GST Number (if applicable)</Typography>
+            <Typography variant="h6">
+              4.2 {t("GST_Number")} ({t("If_applicable")})
+            </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
@@ -288,7 +294,7 @@ export default function DeclarationPaymentCollege({
                 disabled={payload === null ? true : false}
               >
                 {" "}
-                Save
+                {t("save")}
               </Button>
             </Box>
           </Grid>
