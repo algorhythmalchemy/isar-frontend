@@ -13,6 +13,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import NaaCLoader from "@/components/NaaCLoader";
 import { PreviewFile } from "@/lib/axiosApiServices";
+import { useTranslation } from "react-i18next";
 
 // Helper to display a key-value pair neatly
 const DataRow = ({ label, value }) => (
@@ -38,14 +39,21 @@ const DataRow = ({ label, value }) => (
   </Grid>
 );
 
+// const steps = [
+//   "Basic Eligibility",
+//   "General Details",
+//   "Academic Details",
+//   "Declaration & Payment",
+// ];
 const steps = [
-  "Basic Eligibility",
-  "General Details",
-  "Academic Details",
-  "Declaration & Payment",
+  "Basic_Eligibility",
+  "General_Details",
+  "Acadamic_Details",
+  "Declaration_Payment",
 ];
 
 const DynamicStepsUI = ({ previewData, type }) => {
+  const { t } = useTranslation();
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -110,7 +118,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
   const renderBasicEligibility = () => (
     <>
       <DataRow
-        label="Document for Establishment of Institution"
+        label={t("Document_for_Establishment_of_Institution")}
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.establishmentInfo
@@ -119,7 +127,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Month and Year of Establishment"
+        label={t("Month_and_Year_of_Establishment")}
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.establishmentInfo?.establishmentDate,
@@ -127,7 +135,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Two Batches of Students Graduated"
+        label={t("Two_Batches_of_Students_Graduated")}
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord?.recordsAvailable,
@@ -135,7 +143,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Year of Graduation (Latest Batch)"
+        label={t("Year_of_Graduation_Latest_Batch")}
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
@@ -143,7 +151,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Year of Graduation (Second Latest Batch)"
+        label={t("Year_of_Graduation_Second_Latest_Batch")}
         value={formatDisplayValue(
           previewData &&
             previewData?.basicEligibility?.graduationRecord
@@ -156,7 +164,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
   const renderDeclarationPayment = () => (
     <>
       <DataRow
-        label="Affidavit Document"
+        label={t("Affidavit_Document")}
         value={formatDisplayValue(
           previewData &&
             previewData?.declarationAndPayment?.affidavitDocument?.fileId,
@@ -164,7 +172,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="GST Number"
+        label={t("GST_Number")}
         value={
           (previewData && previewData?.declarationAndPayment?.gstNumber) ||
           "N/A"
@@ -177,7 +185,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
   const renderGeneralDetails = () => (
     <>
       <DataRow
-        label="Name of the College"
+        label={t("Name_of_the_College")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails?.name) ||
@@ -185,11 +193,11 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="AISHE ID"
+        label={t("Aishe_ID")}
         value={(previewData && previewData?.basicDetails?.mhrdAisheId) || "N/A"}
       />
       <DataRow
-        label="AISHE Certificate"
+        label={t("AISHE_Certificate")}
         value={formatDisplayValue(
           previewData &&
             previewData?.generalInformation?.institutionDetails
@@ -198,7 +206,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Address Line 1"
+        label={t("Address_Line_One")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails
@@ -207,7 +215,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Address Line 2"
+        label={t("Address_Line_Two")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails
@@ -216,7 +224,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="State"
+        label={t("State")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails?.state
@@ -225,7 +233,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="District"
+        label={t("District")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails?.district
@@ -234,7 +242,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="City"
+        label={t("City")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails?.townOrCity) ||
@@ -242,7 +250,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Pincode"
+        label={t("Pincode")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails?.pincode) ||
@@ -250,7 +258,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Location"
+        label={t("Location")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails
@@ -259,7 +267,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Website"
+        label={t("Website_Url")}
         value={
           (previewData &&
             previewData?.generalInformation?.institutionDetails?.websiteUrl) ||
@@ -267,7 +275,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Head of Institution Name"
+        label={t("Head_of_Institution_Name")}
         value={
           (previewData &&
             previewData?.generalInformation?.communicationDetails
@@ -276,7 +284,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Designation"
+        label={t("Designation")}
         value={
           (previewData &&
             previewData?.generalInformation?.communicationDetails
@@ -285,11 +293,11 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Registered Mobile Number"
+        label={t("Registered_Mobile_Number")}
         value={(previewData && previewData?.basicDetails?.mobileNo) || "N/A"}
       />
       <DataRow
-        label="Alternate Number"
+        label={t("Alternate_Number")}
         value={
           (previewData &&
             previewData?.generalInformation?.communicationDetails
@@ -298,14 +306,14 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Registered Email"
+        label={t("Registered_Email")}
         value={
           (previewData && previewData?.basicDetails?.institutionEmailId) ||
           "N/A"
         }
       />
       <DataRow
-        label="Alternate e-mail"
+        label={t("Alternate_mail")}
         value={
           (previewData &&
             previewData?.generalInformation?.communicationDetails
@@ -314,7 +322,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Name of the IQAC Director"
+        label={t("Name_of_the_IQAC_Director")}
         value={
           (previewData &&
             previewData?.generalInformation?.qualityAssuranceDetails
@@ -323,7 +331,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Designation"
+        label={t("Designation")}
         value={
           (previewData &&
             previewData?.generalInformation?.qualityAssuranceDetails
@@ -332,7 +340,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Mobile Number"
+        label={t("Mobile_Number")}
         value={
           (previewData &&
             previewData?.generalInformation?.qualityAssuranceDetails
@@ -341,7 +349,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Alternate Number"
+        label={t("Alternate_Number")}
         value={
           (previewData &&
             previewData?.generalInformation?.qualityAssuranceDetails
@@ -350,7 +358,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Official e-mail"
+        label={t("Official_mail")}
         value={
           (previewData &&
             previewData?.generalInformation?.qualityAssuranceDetails
@@ -359,7 +367,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Alternate e-mail"
+        label={t("Alternate_mail")}
         value={
           (previewData &&
             previewData?.generalInformation?.qualityAssuranceDetails
@@ -368,7 +376,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Nature of College (Gender)"
+        label={t("Nature_of_College_Gender")}
         value={
           (previewData &&
             previewData?.generalInformation?.classificationForClg
@@ -377,7 +385,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Nature of College (Management)"
+        label={t("Nature_of_College_Management")}
         value={
           (previewData &&
             previewData?.generalInformation?.classificationForClg
@@ -386,7 +394,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Private Category"
+        label={t("Private_Category")}
         value={
           (previewData &&
             previewData?.generalInformation?.classificationForClg
@@ -395,7 +403,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Is it a Minority Institution?"
+        label={t("Is_it_a_Minority_Institution")}
         value={formatDisplayValue(
           previewData &&
             previewData?.generalInformation?.minorityStatus
@@ -404,7 +412,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Minority Status Certificate"
+        label={t("Minority_Status_Certificate")}
         value={formatDisplayValue(
           previewData &&
             previewData?.generalInformation?.minorityStatus
@@ -413,30 +421,30 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Male Students"
+        label={t("Male_Students")}
         value={previewData.generalInformation?.studentEnrollment?.male ?? "N/A"}
       />
       <DataRow
-        label="Female Students"
+        label={t("Female_Students")}
         value={
           previewData.generalInformation?.studentEnrollment?.female ?? "N/A"
         }
       />
       <DataRow
-        label="Transgender Students"
+        label={t("Transgender_Students")}
         value={
           previewData.generalInformation?.studentEnrollment?.transgender ??
           "N/A"
         }
       />
       <DataRow
-        label="Total Students"
+        label={t("Total_Students")}
         value={
           previewData.generalInformation?.studentEnrollment?.total ?? "N/A"
         }
       />
       <DataRow
-        label="Previously Accredited by NAAC?"
+        label={t("Previously_Accredited_by_NAAC")}
         value={formatDisplayValue(
           previewData &&
             previewData?.generalInformation?.previousAccreditation
@@ -482,7 +490,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
   const renderAcademicDetails = () => (
     <>
       <DataRow
-        label="Type of College"
+        label={t("Type_of_College")}
         value={
           (previewData &&
             previewData?.academicInformation?.collegeAffiliationDetails
@@ -491,7 +499,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="University Affiliation Document"
+        label={t("University_Affiliation_Document")}
         value={formatDisplayValue(
           previewData?.academicInformation?.collegeAffiliationDetails
             ?.universityAffiliationDocumentId?.fileId,
@@ -500,7 +508,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
       />
       <>
         <DataRow
-          label="Offers programs recognized by SRA?"
+          label={t("Offers_programs_recognized_by_SRA")}
           value={formatDisplayValue(
             previewData &&
               previewData?.academicInformation?.sraCompliance
@@ -523,7 +531,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
               }}
             >
               <Typography variant="h6" gutterBottom>
-                SRA Recognitions
+                {t("SRA_Recognitions")}
               </Typography>
               {previewData?.academicInformation.sraCompliance.recognizedPrograms?.map(
                 (recognition, index) => (
@@ -539,14 +547,14 @@ const DynamicStepsUI = ({ previewData, type }) => {
                     }}
                   >
                     <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                      Recognition {index + 1}
+                      {t("Recognition")} {index + 1}
                     </Typography>
                     <DataRow
-                      label="SRA Recognition Body"
+                      label={t("SRA_Recognition_Body")}
                       value={recognition.selectedSra?.sraName || "N/A"}
                     />
                     <DataRow
-                      label="SRA Recognition Document"
+                      label={t("SRA_Recognition_Document")}
                       value={formatDisplayValue(
                         recognition.recognitionDocument?.fileId,
                         "file"
@@ -560,7 +568,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         {renderAffiliatingUniversities()}
       </>
       <DataRow
-        label="College Discipline"
+        label={t("College_Discipline")}
         value={
           (previewData &&
             previewData?.academicInformation?.collegeAffiliationDetails
@@ -569,7 +577,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Recognized under Section 2(f) of UGC Act"
+        label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
         value={
           (previewData &&
             previewData?.academicInformation?.ugcRecognitionDetails?.section2f
@@ -578,7 +586,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Section 2(f) Document"
+        label={t("Section_2(f)_Document")}
         value={formatDisplayValue(
           previewData &&
             previewData?.academicInformation?.ugcRecognitionDetails?.section2f
@@ -587,7 +595,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Date of Recognition under Section 2(f)"
+        label={t("Date_of_Recognition_under_Section_2(f)")}
         value={formatDisplayValue(
           previewData &&
             previewData?.academicInformation?.ugcRecognitionDetails?.section2f
@@ -596,7 +604,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Recognized under Section 12(B) of UGC Act"
+        label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
         value={
           (previewData &&
             previewData?.academicInformation?.ugcRecognitionDetails?.section12b
@@ -605,7 +613,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }
       />
       <DataRow
-        label="Section 12(B) Document"
+        label={t("Section_12(B)_Document")}
         value={formatDisplayValue(
           previewData &&
             previewData?.academicInformation?.ugcRecognitionDetails?.section12b
@@ -614,7 +622,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         )}
       />
       <DataRow
-        label="Date of Recognition under Section 12(B)"
+        label={t("Date_of_Recognition_under_Section_12(B)")}
         value={formatDisplayValue(
           previewData &&
             previewData?.academicInformation?.ugcRecognitionDetails?.section12b
@@ -644,7 +652,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }}
       >
         <Typography variant="h6" gutterBottom>
-          Affiliating Universities
+          {t("Affiliating_Universities")}
         </Typography>
         {universities.map((uni, index) => (
           <Box
@@ -659,15 +667,15 @@ const DynamicStepsUI = ({ previewData, type }) => {
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-              Affiliation {index + 1}
+              {t("Affiliation")} {index + 1}
             </Typography>
-            <DataRow label="State" value={uni.state?.stateName || "N/A"} />
+            <DataRow label={t("State")} value={uni.state?.stateName || "N/A"} />
             <DataRow
-              label="University Name"
+              label={t("University_Name")}
               value={uni.universityName?.universityName || "N/A"}
             />
             <DataRow
-              label="Affiliation Letter"
+              label={t("Affiliation_Letter")}
               value={formatDisplayValue(
                 uni.affiliationLetterDocument?.fileId,
                 "file"
@@ -703,7 +711,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
           }}
         >
           <Typography variant="h6" gutterBottom>
-            Programmes Offered
+            {t("Programmes_Offered")}
           </Typography>
           {levels?.map((prog, index) => (
             <Box
@@ -717,11 +725,14 @@ const DynamicStepsUI = ({ previewData, type }) => {
               }}
             >
               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                Programme Entry {index + 1}
+                {t("Programme_Entry")} {index + 1}
               </Typography>
-              <DataRow label="Level" value={prog.level?.levelName || "N/A"} />
               <DataRow
-                label="Number of Programmes"
+                label={t("Level")}
+                value={prog.level?.levelName || "N/A"}
+              />
+              <DataRow
+                label={t("Number_of_programmes")}
                 value={prog.numberOfPrograms ?? "N/A"}
               />
               {disciplines && disciplines[prog.level.levelId] && (
@@ -730,7 +741,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
                     variant="subtitle1"
                     sx={{ fontWeight: "bold", mb: 1.5 }}
                   >
-                    Discipline Details:
+                    {t("Discipline_Details")}:
                   </Typography>
                   {disciplines[prog.level.levelId]?.map(
                     (discipline, discIndex) => (
@@ -748,35 +759,35 @@ const DynamicStepsUI = ({ previewData, type }) => {
                           variant="body1"
                           sx={{ fontWeight: "bold", mb: 1 }}
                         >
-                          Discipline {discIndex + 1}
+                          {t("Discipline")} {discIndex + 1}
                         </Typography>
                         <DataRow
-                          label="Degree"
+                          label={t("Degree")}
                           value={discipline.degreeName?.programName || "N/A"}
                         />
                         <DataRow
-                          label="Specialization"
+                          label={t("Specialization")}
                           value={discipline.specializationName || "N/A"}
                         />
                         <DataRow
-                          label="Department"
+                          label={t("Department")}
                           value={discipline.departmentName || "N/A"}
                         />
                         <DataRow
-                          label="Affiliated University"
+                          label={t("Affiliated_University")}
                           value={
                             discipline.universityAffiliated?.universityName ||
                             "N/A"
                           }
                         />
                         <DataRow
-                          label="SRA Recognized"
+                          label={t("SRA_Recognized")}
                           value={
                             discipline.sraRecognitionStatus?.sraName || "N/A"
                           }
                         />
                         <DataRow
-                          label="Affiliation Status"
+                          label={t("Affiliation_Status")}
                           value={
                             discipline.affiliationStatus
                               ?.affiliationStatusName || "N/A"
@@ -802,179 +813,182 @@ const DynamicStepsUI = ({ previewData, type }) => {
     return (
       <>
         <DataRow
-          label="Name of the University"
+          label={t("Name_of_the_University")}
           value={generalInfo?.institutionDetails?.name || "N/A"}
         />
-        <DataRow label="AISHE ID" value={basicDetails?.mhrdAisheId || "N/A"} />
         <DataRow
-          label="AISHE Certificate"
+          label={t("Aishe_ID")}
+          value={basicDetails?.mhrdAisheId || "N/A"}
+        />
+        <DataRow
+          label={t("AISHE_Certificate")}
           value={formatDisplayValue(
             generalInfo?.institutionDetails?.aisheCertificateDocument,
             "file"
           )}
         />
         <DataRow
-          label="Address Line 1"
+          label={t("Address_Line_One")}
           value={generalInfo?.institutionDetails?.addressLine1 || "N/A"}
         />
         <DataRow
-          label="Address Line 2"
+          label={t("Address_Line_Two")}
           value={generalInfo?.institutionDetails?.addressLine2 || "N/A"}
         />
         <DataRow
-          label="State"
+          label={t("State")}
           value={generalInfo?.institutionDetails?.state?.stateName || "N/A"}
         />
         <DataRow
-          label="District"
+          label={t("District")}
           value={
             generalInfo?.institutionDetails?.district?.districtName || "N/A"
           }
         />
         <DataRow
-          label="City"
+          label={t("City")}
           value={generalInfo?.institutionDetails?.townOrCity || "N/A"}
         />
         <DataRow
-          label="Pincode"
+          label={t("Pincode")}
           value={generalInfo?.institutionDetails?.pincode || "N/A"}
         />
         <DataRow
-          label="Location"
+          label={t("Location")}
           value={generalInfo?.institutionDetails?.locationType || "N/A"}
         />
         <DataRow
-          label="Website"
+          label={t("Website_Url")}
           value={generalInfo?.institutionDetails?.websiteUrl || "N/A"}
         />
         <DataRow
-          label="Head of Institution Name"
+          label={t("Head_of_Institution_Name")}
           value={generalInfo?.communicationDetails?.headOfInstitution || "N/A"}
         />
         <DataRow
-          label="Designation"
+          label={t("Designation")}
           value={generalInfo?.communicationDetails?.headDesignation || "N/A"}
         />
         <DataRow
-          label="Registered Mobile Number"
+          label={t("Registered_Mobile_Number")}
           value={basicDetails?.mobileNo || "N/A"}
         />
         <DataRow
-          label="Alternate Number"
+          label={t("Alternate_Number")}
           value={
             generalInfo?.communicationDetails?.alternateMobileNumber || "N/A"
           }
         />
         <DataRow
-          label="Registered Email"
+          label={t("Registered_Email")}
           value={basicDetails?.institutionEmailId || "N/A"}
         />
         <DataRow
-          label="Alternate e-mail"
+          label={t("Alternate_mail")}
           value={generalInfo?.communicationDetails?.alternateEmailId || "N/A"}
         />
         <DataRow
-          label="Name of the IQAC Director"
+          label={t("Name_of_the_IQAC_Director")}
           value={
             generalInfo?.qualityAssuranceDetails?.iqacDirectorName || "N/A"
           }
         />
         <DataRow
-          label="Designation"
+          label={t("Designation")}
           value={
             generalInfo?.qualityAssuranceDetails?.directorDesignation || "N/A"
           }
         />
         <DataRow
-          label="Mobile Number"
+          label={t("Mobile_Number")}
           value={
             generalInfo?.qualityAssuranceDetails?.primaryMobileNumber || "N/A"
           }
         />
         <DataRow
-          label="Alternate Number"
+          label={t("Alternate_Number")}
           value={
             generalInfo?.qualityAssuranceDetails?.alternateMobileNumber || "N/A"
           }
         />
         <DataRow
-          label="Official e-mail"
+          label={t("Official_mail")}
           value={generalInfo?.qualityAssuranceDetails?.officialEmailId || "N/A"}
         />
         <DataRow
-          label="Alternate e-mail"
+          label={t("Alternate_mail")}
           value={
             generalInfo?.qualityAssuranceDetails?.alternateEmailId || "N/A"
           }
         />
         <DataRow
-          label="Nature of the University"
+          label={t("Nature_of_the_University")}
           value={
             generalInfo?.classification?.natureByAct?.establishName || "N/A"
           }
         />
         <DataRow
-          label="Special Status"
+          label={t("Special_Status")}
           value={
             generalInfo?.classification?.specialStatus?.statusName || "N/A"
           }
         />
         <DataRow
-          label="Nature by Management"
+          label={t("Nature_by_Management")}
           value={
             generalInfo?.classification?.natureByManagement?.managementName ||
             "N/A"
           }
         />
         <DataRow
-          label="Gender Classification"
+          label={t("Gender_Classification")}
           value={
             generalInfo?.classification?.genderClassification?.genderName ||
             "N/A"
           }
         />
         <DataRow
-          label="Type"
+          label={t("Type")}
           value={generalInfo?.classification?.type || "N/A"}
         />
         <DataRow
-          label="Discipline"
+          label={t("Discipline")}
           value={
             generalInfo?.classification?.discipline?.disciplineName || "N/A"
           }
         />
         <DataRow
-          label="Is it a Minority Institution?"
+          label={t("Is_it_a_Minority_Institution")}
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityInstitution,
             "boolean"
           )}
         />
         <DataRow
-          label="Minority Status Certificate"
+          label={t("Minority_Status_Certificate")}
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityCertificateDocument,
             "file"
           )}
         />
         <DataRow
-          label="Male Students"
+          label={t("Male_Students")}
           value={generalInfo?.studentEnrollment?.male ?? "N/A"}
         />
         <DataRow
-          label="Female Students"
+          label={t("Female_Students")}
           value={generalInfo?.studentEnrollment?.female ?? "N/A"}
         />
         <DataRow
-          label="Transgender Students"
+          label={t("Transgender_Students")}
           value={generalInfo?.studentEnrollment?.transgender ?? "N/A"}
         />
         <DataRow
-          label="Total Students"
+          label={t("Total_Students")}
           value={generalInfo?.studentEnrollment?.total ?? "N/A"}
         />
         <DataRow
-          label="Previously Accredited by NAAC?"
+          label={t("Previously_Accredited_by_NAAC")}
           value={formatDisplayValue(
             generalInfo?.previousAccreditation?.accreditedBefore,
             "boolean"
@@ -1009,7 +1023,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }}
       >
         <Typography variant="h6" gutterBottom>
-          Off-Campus / Regional Centres
+          {t("Off_Campus_Regional_Centres")}
         </Typography>
         {campuses.map((campus, index) => (
           <Box
@@ -1023,17 +1037,20 @@ const DynamicStepsUI = ({ previewData, type }) => {
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-              Campus {index + 1}
+              {t("Campus")} {index + 1}
             </Typography>
             <DataRow
-              label="Name of Campus"
+              label={t("Name_of_Campus")}
               value={campus.campusName || "N/A"}
             />
-            <DataRow label="Country" value={campus.country || "N/A"} />
-            <DataRow label="State" value={campus.state?.stateName || "N/A"} />
-            <DataRow label="Address" value={campus.address || "N/A"} />
+            <DataRow label={t("Country")} value={campus.country || "N/A"} />
             <DataRow
-              label="UGC Approval Document"
+              label={t("State")}
+              value={campus.state?.stateName || "N/A"}
+            />
+            <DataRow label={t("Address")} value={campus.address || "N/A"} />
+            <DataRow
+              label={t("UGC_Approval_Document")}
               value={formatDisplayValue(campus.approvalDocument, "file")}
             />
           </Box>
@@ -1063,7 +1080,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }}
       >
         <Typography variant="h6" gutterBottom>
-          SRA Recognized Programs
+          {t("SRA_Recognized_Programs")}
         </Typography>
         {sraInfo.recognizedPrograms.map((program, index) => (
           <Box
@@ -1077,14 +1094,14 @@ const DynamicStepsUI = ({ previewData, type }) => {
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-              SRA Program {index + 1}
+              {t("SRA_Program")} {index + 1}
             </Typography>
             <DataRow
-              label="SRA Name"
+              label={t("SRA_Name")}
               value={program.selectedSra?.sraName || "N/A"}
             />
             <DataRow
-              label="Recognition Document"
+              label={t("Recognition_Document")}
               value={formatDisplayValue(program.recognitionDocument, "file")}
             />
           </Box>
@@ -1098,7 +1115,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
     return (
       <>
         <DataRow
-          label="Offers programs recognized by SRA?"
+          label={t("Offers_programs_recognized_by_SRA")}
           value={formatDisplayValue(
             academicInfo?.sraCompliance?.isOffersRecognizedPrograms,
             "boolean"
@@ -1108,7 +1125,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         {renderSraPrograms()}
 
         <DataRow
-          label="Has any recognized Off-campus/Regional Centre?"
+          label={t("Has_any_recognized_Off_campus_Regional_Centre")}
           value={formatDisplayValue(
             academicInfo?.recognizedRegionalUnits?.isRecognized,
             "boolean"
@@ -1118,35 +1135,35 @@ const DynamicStepsUI = ({ previewData, type }) => {
         {renderCampuses()}
 
         <DataRow
-          label="Recognized under Section 2(f) of UGC Act"
+          label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.recognitionStatus,
             "selectYesNo"
           )}
         />
         <DataRow
-          label="Section 2(f) Document"
+          label={t("Section_2(f)_Document")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument,
             "file"
           )}
         />
         <DataRow
-          label="Date of Recognition under Section 2(f)"
+          label={t("Date_of_Recognition_under_Section_2(f)")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.dateOfRecognition,
             "date"
           )}
         />
         <DataRow
-          label="Recognized under Section 12(B) of UGC Act"
+          label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b?.recognitionStatus,
             "selectYesNo"
           )}
         />
         <DataRow
-          label="Section 12(B) Document"
+          label={t("Section_12(B)_Document")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b
               ?.recognitionDocument,
@@ -1154,48 +1171,48 @@ const DynamicStepsUI = ({ previewData, type }) => {
           )}
         />
         <DataRow
-          label="Date of Recognition under Section 12(B)"
+          label={t("Date_of_Recognition_under_Section_12(B)")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b?.dateOfRecognition,
             "date"
           )}
         />
         <DataRow
-          label="Recognized under Section 3 of UGC Act"
+          label={t("Recognized_under_Section_3_of_UGC_Act")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section3?.recognitionStatus,
             "selectYesNo"
           )}
         />
         <DataRow
-          label="Section 3 Document"
+          label={t("Section_3_Document")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section3?.recognitionDocument,
             "file"
           )}
         />
         <DataRow
-          label="Date of Recognition under Section 3"
+          label={t("Date_of_Recognition_under_Section_3")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section3?.dateOfRecognition,
             "date"
           )}
         />
         <DataRow
-          label="Under the purview of a Central/State Ministry?"
+          label={t("Under_the_purview_of_a_Central_State_Ministry")}
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.isUnderJurisdiction,
             "boolean"
           )}
         />
         <DataRow
-          label="Specify Ministry (Central/State)"
+          label={t("Specify_Ministry_Central_State")}
           value={
             academicInfo?.parentMinistryJurisdiction?.jurisdictionType || "N/A"
           }
         />
         <DataRow
-          label="Name of Ministry"
+          label={t("Name_of_Ministry")}
           value={
             academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
               ?.stateMinistryName ||
@@ -1205,7 +1222,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
           }
         />
         <DataRow
-          label="Ministry Jurisdiction Document"
+          label={t("Ministry_Jurisdiction_Document")}
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.jurisdictionDocument,
             "file"
@@ -1243,12 +1260,13 @@ const DynamicStepsUI = ({ previewData, type }) => {
         }}
       >
         <Typography variant="h6" gutterBottom>
-          Programmes Offered
+          {t("Programmes_Offered")}
         </Typography>
         {Object.keys(programDisciplinesByLevel).map((levelId) => (
           <Box key={levelId} sx={{ mb: 3 }}>
             <Typography variant="h6" sx={{ fontStyle: "italic", mb: 2 }}>
-              {levelIdToNameMap[levelId] || `Level ${levelId}`} Programmes
+              {levelIdToNameMap[levelId] || `Level ${levelId}`}{" "}
+              {t("Programmes")}
             </Typography>
             {programDisciplinesByLevel[levelId].map((prog, index) => (
               <Box
@@ -1262,22 +1280,22 @@ const DynamicStepsUI = ({ previewData, type }) => {
                 }}
               >
                 <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Programme Entry {index + 1}
+                  {t("Programme_Entry")} {index + 1}
                 </Typography>
                 <DataRow
-                  label="Department"
+                  label={t("Department")}
                   value={prog.departmentName || "N/A"}
                 />
                 <DataRow
-                  label="Degree"
+                  label={t("Degree")}
                   value={prog.degreeName?.programName || "N/A"}
                 />
                 <DataRow
-                  label="Specialization"
+                  label={t("Specialization")}
                   value={prog.specializationName || "N/A"}
                 />
                 <DataRow
-                  label="SRA Recognition"
+                  label={t("SRA_Recognition")}
                   value={prog.sraRecognitionStatus?.sraName || "N/A"}
                 />
               </Box>
@@ -1319,13 +1337,22 @@ const DynamicStepsUI = ({ previewData, type }) => {
     );
   };
 
+  // const stepRenderers = {
+  //   "Basic Eligibility": renderBasicEligibility,
+  //   "General Details":
+  //     type === "College" ? renderGeneralDetails : renderGeneralInformation,
+  //   "Academic Details":
+  //     type === "College" ? renderAcademicDetails : renderAcademicInformation,
+  //   "Declaration & Payment": renderDeclarationPayment,
+  // };
+
   const stepRenderers = {
-    "Basic Eligibility": renderBasicEligibility,
-    "General Details":
+    Basic_Eligibility: renderBasicEligibility,
+    General_Details:
       type === "College" ? renderGeneralDetails : renderGeneralInformation,
-    "Academic Details":
+    Acadamic_Details:
       type === "College" ? renderAcademicDetails : renderAcademicInformation,
-    "Declaration & Payment": renderDeclarationPayment,
+    Declaration_Payment: renderDeclarationPayment,
   };
 
   return (
@@ -1356,7 +1383,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
                 justifyContent="space-between"
                 width="98%"
               >
-                <Typography variant="h6">{stepName}</Typography>
+                <Typography variant="h6">{t(stepName)}</Typography>
               </Box>
             </AccordionSummary>
 
@@ -1366,10 +1393,10 @@ const DynamicStepsUI = ({ previewData, type }) => {
               ) : (
                 <Typography>No content configured for this step.</Typography>
               )}
-              {stepName === "General Details" &&
+              {stepName === "General_Details" &&
                 type === "College" &&
                 renderAccreditationHistory()}
-              {stepName === "Academic Details" &&
+              {stepName === "Acadamic_Details" &&
                 type === "College" &&
                 renderProgrammes()}
             </AccordionDetails>
