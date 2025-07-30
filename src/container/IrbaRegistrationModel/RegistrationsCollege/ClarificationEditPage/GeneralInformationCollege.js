@@ -21,7 +21,6 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import { DatePicker } from "@mui/x-date-pickers";
-import FeildShower from "../../FeildShower";
 import {
   fetchAllStates,
   fetchDistrictByStateId,
@@ -34,21 +33,13 @@ import {
   UploadFile,
 } from "@/lib/axiosApiServices";
 
-import * as Yup from "yup";
-
-// icon
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
 import { useDispatch, useSelector } from "react-redux";
-import { maxYear } from "../validationSchemas";
 import { getIn, useFormik } from "formik";
 import {
   setIsAishe,
   setIsMinirity,
 } from "@/store/universityBasicEligibilitySlice";
 import { setInstituteDetails } from "@/store/instituteSlice";
-import { fallbackSchema } from "../validationSchemas";
 import { useAuth } from "@/context/AuthContext";
 import { handleGeneralInfo, setBasicDetails } from "../../formikHelpers";
 import Button from "@mui/material/Button";
@@ -58,6 +49,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
+import { validationSchema } from "./GeneralDetailsValidationSchema";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -78,11 +70,6 @@ export default function GeneralInformationCollege({
   const isAishe = useSelector((state) => state.unibasic.isAishe);
   const isMinirity = useSelector((state) => state.unibasic.isMinirity);
   const { notify } = useNotifier();
-  // 1️⃣ Define all dropdown states
-  const [UniversityActoptions, setUniversityActOptions] = useState([]);
-  const [specialStatus, setSpecialStatus] = useState([]);
-  const [UniversityManagementoptions, setUniversityManagementoptions] =
-    useState([]);
   const [genderTypeforUniversity, setGenderTypeforUniversity] = useState([]);
   const [collegeByManagement, setCollegeByManagement] = useState([]);
   const [dropdownLoading, setDropdownLoading] = useState(false); // optional loading state
@@ -140,100 +127,85 @@ export default function GeneralInformationCollege({
     }
   }, [requireToUpadte]);
 
-  const requiredFields = [
-    "collegeName",
-    "aisheCertificate",
-    "addressLine1",
-    "location",
-    "website",
-    "instiHeadName",
-    "iqacName",
-    "natureByManagement",
-    "genderSpecific",
-    "previouslyAccredited",
-    "minorityStatus",
-    "totalStudents",
-    "previouslyAccredited",
-  ];
+  // const ClarificationSchema = Yup.lazy((value) => {
+  //   // if flag is true, require clarificationResponse
+  //   if (value && value?.isClarificationRequired) {
+  //     return Yup.object({
+  //       isClarificationRequired: Yup.boolean().required(
+  //         "Must specify if Clarification is required"
+  //       ),
+  //       clarificationResponse: Yup.string().required(
+  //         "Must specify if Clarification is required"
+  //       ),
+  //     });
+  //   }
 
-  const ClarificationSchema = Yup.lazy((value) => {
-    // if flag is true, require clarificationResponse
-    if (value && value?.isClarificationRequired) {
-      return Yup.object({
-        isClarificationRequired: Yup.boolean().required(
-          "Must specify if Clarification is required"
-        ),
-        clarificationResponse: Yup.string().required(
-          "Must specify if Clarification is required"
-        ),
-      });
-    }
+  //   // otherwise clarificationResponse is optional
+  //   return Yup.object({
+  //     isClarificationRequired: Yup.boolean().required(
+  //       "Must specify if Clarification is required"
+  //     ),
+  //     clarificationResponse: Yup.string().notRequired(),
+  //   });
 
-    // otherwise clarificationResponse is optional
-    return Yup.object({
-      isClarificationRequired: Yup.boolean().required(
-        "Must specify if Clarification is required"
-      ),
-      clarificationResponse: Yup.string().notRequired(),
-    });
-  });
+  // });
 
-  const validationSchema = Yup.object({
-    institutionDetails: Yup.object({
-      name: ClarificationSchema,
-      aisheCertificateDocument: ClarificationSchema,
-      addressLine1: ClarificationSchema,
-      addressLine2: ClarificationSchema,
-      townOrCity: ClarificationSchema,
-      district: ClarificationSchema,
-      state: ClarificationSchema,
-      pincode: ClarificationSchema,
-      locationType: ClarificationSchema,
-      websiteUrl: ClarificationSchema,
-    }),
-    qualityAssuranceDetails: Yup.object({
-      iqacDirectorName: ClarificationSchema,
-      directorDesignation: ClarificationSchema,
-      primaryMobileNumber: ClarificationSchema,
-      alternateMobileNumber: ClarificationSchema,
-      officialEmailId: ClarificationSchema,
-      alternateEmailId: ClarificationSchema,
-    }),
+  // const validationSchema = Yup.object({
+  //   institutionDetails: Yup.object({
+  //     name: ClarificationSchema,
+  //     aisheCertificateDocument: ClarificationSchema,
+  //     addressLine1: ClarificationSchema,
+  //     addressLine2: ClarificationSchema,
+  //     townOrCity: ClarificationSchema,
+  //     district: ClarificationSchema,
+  //     state: ClarificationSchema,
+  //     pincode: ClarificationSchema,
+  //     locationType: ClarificationSchema,
+  //     websiteUrl: ClarificationSchema,
+  //   }),
+  //   qualityAssuranceDetails: Yup.object({
+  //     iqacDirectorName: ClarificationSchema,
+  //     directorDesignation: ClarificationSchema,
+  //     primaryMobileNumber: ClarificationSchema,
+  //     alternateMobileNumber: ClarificationSchema,
+  //     officialEmailId: ClarificationSchema,
+  //     alternateEmailId: ClarificationSchema,
+  //   }),
 
-    communicationDetails: Yup.object({
-      headOfInstitution: ClarificationSchema,
-      headDesignation: ClarificationSchema,
-      alternateMobileNumber: ClarificationSchema,
-      alternateEmailId: ClarificationSchema,
-    }),
+  //   communicationDetails: Yup.object({
+  //     headOfInstitution: ClarificationSchema,
+  //     headDesignation: ClarificationSchema,
+  //     alternateMobileNumber: ClarificationSchema,
+  //     alternateEmailId: ClarificationSchema,
+  //   }),
 
-    classification: Yup.object({
-      genderClassification: ClarificationSchema,
-      natureByManagement: Yup.object({
-        ownership: ClarificationSchema,
-        privateCategory: ClarificationSchema,
-      }),
-    }),
+  //   classification: Yup.object({
+  //     genderClassification: ClarificationSchema,
+  //     natureByManagement: Yup.object({
+  //       ownership: ClarificationSchema,
+  //       privateCategory: ClarificationSchema,
+  //     }),
+  //   }),
 
-    minorityStatusObj: Yup.object({
-      minorityCertificateDocument: ClarificationSchema,
-    }),
+  //   minorityStatusObj: Yup.object({
+  //     minorityCertificateDocument: ClarificationSchema,
+  //   }),
 
-    studentEnrollment: Yup.object({
-      male: ClarificationSchema,
-      female: ClarificationSchema,
-      transgender: ClarificationSchema,
-    }),
+  //   studentEnrollment: Yup.object({
+  //     male: ClarificationSchema,
+  //     female: ClarificationSchema,
+  //     transgender: ClarificationSchema,
+  //   }),
 
-    accreditationRecords: Yup.array().of(
-      Yup.object({
-        cycle: ClarificationSchema, // only runs your clarification logic
-        grade: ClarificationSchema, // same here
-        cgpa: ClarificationSchema, // same here
-        declarationDate: ClarificationSchema, // same here
-      })
-    ),
-  });
+  //   accreditationRecords: Yup.array().of(
+  //     Yup.object({
+  //       cycle: ClarificationSchema, // only runs your clarification logic
+  //       grade: ClarificationSchema, // same here
+  //       cgpa: ClarificationSchema, // same here
+  //       declarationDate: ClarificationSchema, // same here
+  //     })
+  //   ),
+  // });
 
   const formik = useFormik({
     initialValues: {
@@ -513,16 +485,6 @@ export default function GeneralInformationCollege({
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
-
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count +
-      (values[field] !== 0 && values[field] !== null && values[field] !== ""
-        ? 1
-        : 0),
-    0
-  );
 
   const getinstitutedData = async () => {
     try {
@@ -3567,7 +3529,9 @@ export default function GeneralInformationCollege({
                         />
 
                         {formik?.values?.studentEnrollment?.[label1]
-                          ?.isClarificationRequired && !status ? (
+                          ?.isClarificationRequired &&
+                        !status &&
+                        label1 !== "total" ? (
                           <>
                             <Typography
                               component="div"

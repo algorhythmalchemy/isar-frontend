@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react";
 import Box from "@mui/material/Box";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
@@ -49,6 +49,7 @@ import HelpTooltip from "../../HelpToolTip";
 import { maxYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
+import { AcademicValidationSchema } from "./GeneralDetailsValidationSchema";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -158,15 +159,6 @@ export default function AcademicInformationCollege({
     degree: degreeOption,
     SRARecognition: sraLevelOption,
   };
-
-  const requiredFields = [
-    "typeOfCollege",
-    "isSRA",
-    "specTypeOfCollege",
-    "section2f",
-    "section12B",
-    "level",
-  ];
 
   const ClarificationSchema = Yup.lazy((value) => {
     // if flag is true, require clarificationResponse
@@ -560,12 +552,7 @@ export default function AcademicInformationCollege({
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette?.error.main}` }}>*</span>;
   };
-  let total = requiredFields.length;
-  let answered = requiredFields.reduce(
-    (count, field) =>
-      count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
-  );
+
   const ugcSections = [
     {
       label: "Section 2(f) of the UGC Act",
@@ -1056,7 +1043,23 @@ export default function AcademicInformationCollege({
       ]);
     }
   }, [formik.values.programmes]);
+  const selectedSRARecognitionOptions = useMemo(() => {
+    const seen = new Set();
+    if (!Array.isArray(values?.sraRecognitions)) return [];
 
+    return values.sraRecognitions.reduce((acc, sra) => {
+      if (sra?.sraRecognition && Array.isArray(sraFirstOption)) {
+        const selected = sraFirstOption.find(
+          (opt) => opt.value === sra.sraRecognition
+        );
+        if (selected && !seen.has(selected.value)) {
+          acc.push({ label: selected.label, value: selected.value });
+          seen.add(selected.value);
+        }
+      }
+      return acc;
+    }, []);
+  }, [values?.sraRecognitions, sraFirstOption]);
   return (
     <Box>
       {/* <FeildShower
@@ -1226,9 +1229,14 @@ export default function AcademicInformationCollege({
                         return response;
                       }
                     }}
-                    maxFileSizeMB={values.typeOfCollegeFile || 10}
+                    maxFileSizeMB={values.typeOfCollegeFileSize}
                     fullWidth
-                    fError={errors?.typeOfCollegeFileId}
+                    fError={
+                      errors?.typeOfCollegeFileId ||
+                      (formik.values?.typeOfCollegeFile &&
+                        !formik.values?.typeOfCollegeFileId &&
+                        `Click the upload icon to upload the PDF.`)
+                    }
                     onBlur={handleBlur}
                     title={"Choose a file"}
                     placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -3500,10 +3508,13 @@ export default function AcademicInformationCollege({
                                             ?.disciplines?.[dIndex]
                                             ?.sRARecognition
                                         }
-                                        options={
-                                          values?.programmes[pIndex]
-                                            .SRARecognitionOptions || []
-                                        }
+                                        options={[
+                                          {
+                                            label: "Not Applicable",
+                                            value: "NA",
+                                          },
+                                          ...selectedSRARecognitionOptions,
+                                        ]}
                                         // options={(
                                         //   values.programmes[pIndex].SRARecognitionOptions || []
                                         // ).filter(
