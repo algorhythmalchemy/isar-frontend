@@ -44,17 +44,19 @@ import Tab from "@mui/material/Tab";
 import { getOrdinalSuffix } from "@/utils/helper";
 import InstitutionActionButtons from "../InstitutionActionButtons";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 const steps = [
-  "Basic Eligibility",
-  "General Details",
-  "Academic Details",
-  "Declaration & Payment",
+  "Basic_Eligibility",
+  "General_Details",
+  "Acadamic_Details",
+  "Declaration_Payment",
 ];
 
 const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
   const dispatch = useDispatch();
   const { notify } = useNotifier();
+  const { t } = useTranslation();
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [editIndex, setEditIndex] = useState(null);
   const [previewData, setPreviewData] = useState(null);
@@ -550,7 +552,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       targetField,
     };
     switch (stepName) {
-      case "Basic Eligibility":
+      case "Basic_Eligibility":
         return (
           <BasicEligibility
             {...componentProps}
@@ -559,7 +561,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           />
         );
       case "General Information":
-      case "General Details":
+      case "General_Details":
         return (
           <GeneralInformation
             {...componentProps}
@@ -568,7 +570,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
           />
         );
       case "Academic Information":
-      case "Academic Details":
+      case "Acadamic_Details":
         return (
           <AcademicInformation
             {...componentProps}
@@ -576,7 +578,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={academicInformationCollegeOnUnSavedChangeMemoize}
           />
         );
-      case "Declaration & Payment":
+      case "Declaration_Payment":
         return (
           <DeclarationPayment
             {...componentProps}
@@ -764,7 +766,8 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             <Grid size={12}>
               <Divider variant="middle">
                 <Typography variant="h6" color="info">
-                  IRBA {clarificationId ? "Submitted Details" : "Preview"}
+                  {t("IRBA")}{" "}
+                  {clarificationId ? t("Submitted_Details") : t("Preview")}
                 </Typography>
               </Divider>
               {clarificationId ? (
@@ -800,7 +803,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                         justifyContent="space-between"
                         width="98%"
                       >
-                        <Typography variant="h6">{stepName}</Typography>
+                        <Typography variant="h6">{t(stepName)}</Typography>
                       </Box>
                     </AccordionSummary>
                     {clarificationId && (

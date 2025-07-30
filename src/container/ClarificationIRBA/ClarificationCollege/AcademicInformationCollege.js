@@ -29,6 +29,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -44,6 +45,7 @@ export default function AcademicInformationCollege({
     (state) => state?.irbaClarification?.institutionData
   );
   const theme = useTheme();
+  const { t } = useTranslation();
   const { notify } = useNotifier();
 
   const [clarificationDialog, setClarificationDialog] = useState({
@@ -275,14 +277,14 @@ export default function AcademicInformationCollege({
 
   const ugcSections = [
     {
-      label: "Section 2(f) of the UGC Act",
+      label: "Section_2(f)_of_the_UGC_Act",
       name: "section2f",
       fileRefId: "recognitionDocument_0", // Using an index to make it unique
       dateRefId: "dateOfRecognition_0",
       showFileAndDate: true,
     },
     {
-      label: "Section 12B of the UGC Act",
+      label: "Section_12B_of_the_UGC_Act",
       name: "section12B",
       fileRefId: "recognitionDocument_1",
       dateRefId: "dateOfRecognition_1",
@@ -414,7 +416,8 @@ export default function AcademicInformationCollege({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              3.1 Type of College{requireSpan()}
+              3.1 {t("Type_of_College")}
+              {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["collegeType"] = el)}>
               <ClarifiableField
@@ -435,19 +438,19 @@ export default function AcademicInformationCollege({
                       disabled={clarificationId}
                       value="Affiliated College"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Affiliated College"
+                      label={t("Affiliated_College")}
                     />
                     <FormControlLabel
                       disabled={clarificationId}
                       value="Autonomous College"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Autonomous College"
+                      label={t("Autonomous_College")}
                     />
                     <FormControlLabel
                       disabled={clarificationId}
                       value="Stand-alone Institution"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Stand-alone Institution"
+                      label={t("Stand_alone_Institution")}
                     />
                   </RadioGroup>
                 </FormControl>
@@ -496,9 +499,11 @@ export default function AcademicInformationCollege({
           {/* 3.2 SRA COLLEGE */}
           <Grid size={12}>
             <Typography variant="h6">
-              3.2 Do the college offer any programmes recognized by Statutory
-              Regulatory Authority (SRA)? (Mandatory for stand-alone / optional
-              for others){requireSpan()}
+              3.2{" "}
+              {t(
+                "Do_the_college_offer_any_programmes_recognized_by_Statutory_Regulatory_Authority_(SRA)"
+              )}
+              {requireSpan()}
             </Typography>
           </Grid>
           <Grid size={12}>
@@ -522,13 +527,13 @@ export default function AcademicInformationCollege({
                     disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                   />{" "}
                 </RadioGroup>
               </FormControl>
@@ -544,7 +549,7 @@ export default function AcademicInformationCollege({
                       <Grid container spacing={2} rowGap={4}>
                         <Grid size={{ xs: 12, md: 6 }}>
                           <Typography variant="h6">
-                            SRA Recognition
+                            {t("SRA_Recognition")}
                             <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                           </Typography>
                           <Box
@@ -644,9 +649,11 @@ export default function AcademicInformationCollege({
             <Grid item xs={12}>
               <Box>
                 <Typography variant="h6">
-                  3.3 Name of the affiliating University(ies) and the state(s)
-                  in which the University(ies) is located (Not applicable to
-                  Stand-alone Institutions)
+                  3.3{" "}
+                  {t(
+                    "Name_of_the_affiliating_University(ies)_and_the_state(s)_in_which_the_University(ies)_is_located"
+                  )}{" "}
+                  ({t("Not_applicable_to_Stand_alone_Institutions")})
                   {requireSpan()}
                 </Typography>
 
@@ -666,7 +673,7 @@ export default function AcademicInformationCollege({
                           md: 4,
                         }}
                       >
-                        <Typography variant="h6">State</Typography>
+                        <Typography variant="h6">{t("State")}</Typography>
                         {/* CORRECTED: Added index to ref key */}
                         <Box
                           ref={(el) =>
@@ -696,7 +703,9 @@ export default function AcademicInformationCollege({
                       </Grid>
 
                       <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                        <Typography variant="h6">University Name</Typography>
+                        <Typography variant="h6">
+                          {t("University_Name")}
+                        </Typography>
                         {/* CORRECTED: Added index to ref key */}
                         <Box
                           ref={(el) =>
@@ -730,7 +739,7 @@ export default function AcademicInformationCollege({
 
                       <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                         <Typography variant="h6">
-                          Latest Affiliation letter to be uploaded
+                          {t("Latest_Affiliation_letter_to_be_uploaded")}
                         </Typography>
                         {/* CORRECTED: Added index to ref key */}
                         <Box
@@ -772,7 +781,8 @@ export default function AcademicInformationCollege({
           )}
           <Grid size={6}>
             <Typography variant="h6">
-              3.4 Specific Type of College(Discipline){requireSpan()}
+              3.4 {t("Specific_Type_of_College")}({t("Discipline")})
+              {requireSpan()}
               <HelpTooltip title={"Somthing need to Add here"} />
             </Typography>
             <Box ref={(el) => (fieldRefs.current["collegeDiscipline"] = el)}>
@@ -817,7 +827,8 @@ export default function AcademicInformationCollege({
           {/*3.5 Recognition Details  */}
           <Grid size={12}>
             <Typography variant="h6">
-              3.5 Recognition Details{requireSpan()}
+              3.5 {t("Recognition_Details")}
+              {requireSpan()}
             </Typography>
           </Grid>
           {ugcSections.map((section) => {
@@ -825,7 +836,7 @@ export default function AcademicInformationCollege({
             return (
               <Grid size={{ xs: 12, sm: 6 }} key={section.name}>
                 <Typography variant="h6" mb={1}>
-                  {section.label}
+                  {t(section.label)}
                 </Typography>
                 <Box ref={(el) => (fieldRefs.current[section.name] = el)}>
                   {/* <ClarifiableField
@@ -842,17 +853,17 @@ export default function AcademicInformationCollege({
                       value={values[section.name]}
                       sx={{ color: "grey" }}
                     >
-                      {["Yes", "No", "Not Applicable"].map((option) => (
+                      {["Yes", "No", "Not_Applicable"].map((option) => (
                         <FormControlLabel
                           disabled={clarificationId}
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
-                          label={
+                          label={t(
                             option === "notapplicable"
                               ? "Not applicable"
                               : option.charAt(0).toUpperCase() + option.slice(1)
-                          }
+                          )}
                         />
                       ))}
                     </RadioGroup>
@@ -931,13 +942,14 @@ export default function AcademicInformationCollege({
           {/*   3.6 Programme Details?*/}
           <Grid size={12}>
             <Typography variant="h6">
-              3.6 Programme Details?{requireSpan()}
+              3.6 {t("Programme_Details")}
+              {requireSpan()}
             </Typography>
           </Grid>
           <Grid size={12}>
             <Box sx={{ p: 1 }}>
               <Typography variant="subtitle1" pb={2}>
-                Number of programmes (level-wise).
+                {t("Number_of_programmes")} ({t("level_wise")}).
               </Typography>
 
               {formik?.values?.programmes.length > 0 &&
@@ -951,7 +963,9 @@ export default function AcademicInformationCollege({
                       sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
                     >
                       <Grid size={6}>
-                        <Typography variant="subtitle1">Level</Typography>
+                        <Typography variant="subtitle1">
+                          {t("Level")}
+                        </Typography>
                         {/* CORRECTED: Added pIndex to ref key */}
                         <Box
                           ref={(el) =>
@@ -986,7 +1000,7 @@ export default function AcademicInformationCollege({
 
                       <Grid size={6}>
                         <Typography variant="subtitle1">
-                          No. of Programmes
+                          {t("No_of_Programmes")}
                         </Typography>
                         {/* CORRECTED: Added pIndex to ref key */}
                         <Box
@@ -1031,7 +1045,7 @@ export default function AcademicInformationCollege({
                                   <Grid container spacing={2}>
                                     <Grid size={12}>
                                       <Typography variant="subtitle1" mt={2}>
-                                        List of Programmes {dIndex + 1}
+                                        {t("List_of_programmes")} {dIndex + 1}
                                       </Typography>
                                     </Grid>
 
@@ -1044,7 +1058,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        Degree
+                                        {t("Degree")}
                                       </Typography>
                                       <Box
                                         ref={(el) =>
@@ -1088,7 +1102,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        Specialization
+                                        {t("Specialization")}
                                         <HelpTooltip
                                           title={
                                             'Enter "Not Applicable" If you do not have any Specialization'
@@ -1131,7 +1145,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        Department
+                                        {t("Department")}
                                         <HelpTooltip
                                           title={
                                             'Enter "Not Applicable" If you do not have any Department'
@@ -1177,7 +1191,7 @@ export default function AcademicInformationCollege({
                                         }}
                                       >
                                         <Typography variant="subtitle1">
-                                          University affiliated to
+                                          {t("University_affiliated_to")}
                                         </Typography>
                                         <Box
                                           ref={(el) =>
@@ -1225,7 +1239,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        SRA Recognition
+                                        {t("SRA_Recognition")}
                                       </Typography>
                                       <Box
                                         ref={(el) =>
@@ -1272,7 +1286,7 @@ export default function AcademicInformationCollege({
                                         }}
                                       >
                                         <Typography variant="subtitle1">
-                                          Status of Affiliation
+                                          {t("Status_of_Affiliation")}
                                         </Typography>
                                         <Box
                                           ref={(el) =>
@@ -1331,7 +1345,7 @@ export default function AcademicInformationCollege({
                 loadingPosition="start"
               >
                 {" "}
-                {loading ? "Saving..." : " Save"}
+                {loading ? "Saving..." : t("save")}
               </Button>
             </Box>
           </Grid>
