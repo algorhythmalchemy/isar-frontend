@@ -3,17 +3,11 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Legend,
 } from "recharts";
 import {
   Card,
@@ -57,7 +51,6 @@ import {
 import {
   FilterList,
   Refresh,
-  Download,
   Search,
   Close,
   MessageRounded,
@@ -67,12 +60,8 @@ import {
   SmartToy,
   ArrowUpward,
   ArrowDownward,
-  Equalizer,
-  PieChart as PieChartIcon,
   Timeline,
   Group,
-  Category,
-  BarChart as BarChartIcon,
   CalendarToday,
 } from "@mui/icons-material";
 import {
@@ -163,7 +152,7 @@ const Analytics = () => {
     setError(null);
     try {
       const response = await getActiveTimeByType(type);
-      if (response?.success) {
+      if (response) {
         const activeTimes = response.data[type];
         const activeTime = Object.entries(activeTimes).map(([time, value]) => ({
           time,
