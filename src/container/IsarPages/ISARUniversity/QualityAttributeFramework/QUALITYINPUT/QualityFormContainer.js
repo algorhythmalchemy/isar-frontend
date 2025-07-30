@@ -166,19 +166,19 @@ const stepSchemas = [
   }),
   // Form 2 Validations
   Yup.object().shape({
-    form2faculty3: Yup.string()
+    form2Faculty3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty9: Yup.string()
+    form2Faculty9: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty12: Yup.string()
+    form2Faculty12: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty6: Yup.string()
+    form2Faculty6: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2faculty4Doc: Yup.array()
+    form2Faculty4Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -186,7 +186,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2faculty7Doc: Yup.array()
+    form2Faculty7Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -194,7 +194,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2faculty10Doc: Yup.array()
+    form2Faculty10Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -202,7 +202,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2faculty13Doc: Yup.array()
+    form2Faculty13Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -213,7 +213,7 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form1Infrastructure1: Yup.array()
+    form3Infrastructure1: Yup.array()
       .length(10, "You must add exactly 11 items Essential form.")
       .of(
         Yup.object().shape({
@@ -222,7 +222,7 @@ const stepSchemas = [
           details: Yup.string().required("Required"),
         })
       ),
-    form1InfrastructureAuxilliary: Yup.array()
+    form3InfrastructureAuxilliary: Yup.array()
       .length(10, "You must add exactly 11 items in Auxilliary form.")
       .of(
         Yup.object().shape({
@@ -231,7 +231,7 @@ const stepSchemas = [
           details: Yup.string().required("Required"),
         })
       ),
-    form1Infrastructure3: Yup.array()
+    form3Infrastructure3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -242,7 +242,7 @@ const stepSchemas = [
           }),
         })
       ),
-    form1Infrastructure5: Yup.array()
+    form3Infrastructure5: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -253,7 +253,7 @@ const stepSchemas = [
           }),
         })
       ),
-    form1Infrastructures6: Yup.array()
+    form3Infrastructures6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -264,7 +264,7 @@ const stepSchemas = [
           }),
         })
       ),
-    form1Infrastructure2Doc: Yup.array()
+    form3Infrastructure2Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -272,7 +272,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form1Infrastructure4Doc: Yup.array()
+    form3Infrastructure4Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -280,7 +280,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form1Infrastructure21: Yup.array().of(
+    form3Infrastructure21: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
           .typeError("Year‑1 must be a number")
@@ -293,25 +293,25 @@ const stepSchemas = [
           .required("Year‑3 is required"),
       })
     ),
-    form1Infrastructure2Year1: Yup.string()
+    form3Infrastructure2Year1: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Infrastructure2Year2: Yup.string()
+    form3Infrastructure2Year2: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Infrastructure2Year3: Yup.string()
+    form3Infrastructure2Year3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Infrastructure4: Yup.string()
+    form3Infrastructure4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Infrastructure42: Yup.string()
+    form3Infrastructure42: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
   }),
   // Form 4 Validations
   Yup.object().shape({
-    form1Financial12: Yup.array()
+    form4Financial12: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -326,7 +326,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form1Financial14: Yup.array()
+    form4Financial14: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -341,7 +341,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form1Financial22: Yup.array()
+    form4Financial22: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -356,7 +356,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form1Financial24: Yup.array()
+    form4Financial24: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -371,7 +371,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form1Financial3: Yup.array()
+    form4Financial3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -382,7 +382,7 @@ const stepSchemas = [
           }),
         })
       ),
-    form1Financial12Doc: Yup.array()
+    form4Financial12Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -390,7 +390,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form1Financial14Doc: Yup.array()
+    form4Financial14Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -398,7 +398,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form1Financial21Doc: Yup.array()
+    form4Financial21Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -406,7 +406,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form1Financial22Doc: Yup.array()
+    form4Financial22Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -428,7 +428,7 @@ const stepSchemas = [
           }),
         })
       ),
-    form5effectiveUses: Yup.array()
+    form5EffectiveUses: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -796,7 +796,7 @@ const stepSchemas = [
   }),
   // Form 8 Validations
   Yup.object().shape({
-    form2Student12: Yup.array()
+    form8Student12: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -811,7 +811,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2Student13: Yup.array()
+    form8Student13: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -826,7 +826,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2Student21: Yup.array()
+    form8Student21: Yup.array()
       .of(
         Yup.object().shape({
           higherEducation: Yup.number()
@@ -841,7 +841,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2Student23: Yup.array()
+    form8Student23: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -856,13 +856,13 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2Student3: Yup.string()
+    form8Student3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Student31: Yup.string()
+    form8Student31: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Student1Doc: Yup.array()
+    form8Student1Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -870,7 +870,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2Student2Doc: Yup.array()
+    form8Student2Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -878,7 +878,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2Student3Doc: Yup.array()
+    form8Student3Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -886,7 +886,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2Student4Doc: Yup.array()
+    form8Student4Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -897,7 +897,7 @@ const stepSchemas = [
   }),
   // Form 9 Validations
   Yup.object().shape({
-    form2External12: Yup.array()
+    form9External12: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -912,7 +912,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External14: Yup.array()
+    form9External14: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -927,31 +927,31 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External2: Yup.string()
+    form9External2: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External21: Yup.string()
+    form9External21: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External3: Yup.string()
+    form9External3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External41: Yup.string()
+    form9External41: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External4: Yup.string()
+    form9External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External5: Yup.string()
+    form9External5: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External51: Yup.string()
+    form9External51: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External4: Yup.string()
+    form9External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2External61: Yup.array()
+    form9External61: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -966,7 +966,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External64: Yup.array()
+    form9External64: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -981,7 +981,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External71: Yup.array()
+    form9External71: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -996,7 +996,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External73: Yup.array()
+    form9External73: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -1011,7 +1011,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External75: Yup.array()
+    form9External75: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -1026,7 +1026,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External77: Yup.array()
+    form9External77: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -1041,7 +1041,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form2External1Doc: Yup.array()
+    form9External1Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1049,7 +1049,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2External2Doc: Yup.array()
+    form9External2Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1057,7 +1057,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2External4Doc: Yup.array()
+    form9External4Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1065,7 +1065,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2External2Doc: Yup.array()
+    form9External2Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1073,7 +1073,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2External5Doc: Yup.array()
+    form9External5Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1081,7 +1081,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2External6Doc: Yup.array()
+    form9External6Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1089,7 +1089,7 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2External7Doc: Yup.array()
+    form9External7Doc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -1844,26 +1844,26 @@ export default function QualityFormContainer() {
         facultyQualityDoctoralDto: {
           id: "2.2.1.1",
           teachersWithDoctoralOrEquivalentCount: Number(
-            stepValues?.form2faculty3
+            stepValues?.form2Faculty3
           ),
-          supportingDocuments: stepValues?.form2faculty4Doc,
+          supportingDocuments: stepValues?.form2Faculty4Doc,
         },
         facultyQualityExperienceDto: {
           id: "2.2.2.1",
           totalFacultyTeachingExperienceYears: Number(
-            stepValues?.form2faculty6
+            stepValues?.form2Faculty6
           ),
-          supportingDocuments: stepValues?.form2faculty7Doc,
+          supportingDocuments: stepValues?.form2Faculty7Doc,
         },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
-          teachersInDevelopmentProgramsCount: Number(stepValues?.form2faculty9),
-          supportingDocuments: stepValues?.form2faculty10Doc,
+          teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
+          supportingDocuments: stepValues?.form2Faculty10Doc,
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          facultySponsoredForTrainingCount: Number(stepValues?.form2faculty12),
-          supportingDocuments: stepValues?.form2faculty13Doc,
+          facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
+          supportingDocuments: stepValues?.form2Faculty13Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -1873,7 +1873,7 @@ export default function QualityFormContainer() {
         physicalInfrastructure: {
           id: "3.1",
           facilities: [
-            ...(stepValues?.form1Infrastructure1 ?? []).map((item, index) => {
+            ...(stepValues?.form3Infrastructure1 ?? []).map((item, index) => {
               if (index === 3 || index === 4) {
                 return {
                   facilityId: index + 1,
@@ -1918,7 +1918,7 @@ export default function QualityFormContainer() {
                 };
               }
             }),
-            ...(stepValues?.form1InfrastructureAuxilliary ?? []).map(
+            ...(stepValues?.form3InfrastructureAuxilliary ?? []).map(
               (item, index) => {
                 if (
                   index === 3 ||
@@ -1929,7 +1929,7 @@ export default function QualityFormContainer() {
                   index == 8
                 ) {
                   return {
-                    facilityId: index + 1,
+                    facilityId: index + 11,
                     facilityType: "AUXILIARY",
                     details: {
                       text: null,
@@ -1944,7 +1944,7 @@ export default function QualityFormContainer() {
                   };
                 } else {
                   return {
-                    facilityId: index + 1,
+                    facilityId: index + 11,
                     facilityType: "AUXILIARY",
                     details: {
                       text: item?.number,
@@ -1962,45 +1962,45 @@ export default function QualityFormContainer() {
         learningResources: {
           id: "3.2",
           expenditureOnBooks: {
-            year1: stepValues?.form1Infrastructure2Year1,
-            year2: stepValues?.form1Infrastructure2Year2,
-            year3: stepValues?.form1Infrastructure2Year3,
+            year1: stepValues?.form3Infrastructure2Year1,
+            year2: stepValues?.form3Infrastructure2Year2,
+            year3: stepValues?.form3Infrastructure2Year3,
           },
-          totalExpenditureExcludingSalary: stepValues?.form1Infrastructure21[0],
-          supportingDocuments: stepValues?.form1Infrastructure2Doc,
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
           id: "3.3",
-          selectedResourceIds: stepValues?.form1Infrastructure3?.map(
+          selectedResourceIds: stepValues?.form3Infrastructure3?.map(
             (item) => item?.optionId
           ),
-          otherResourceDetails: stepValues?.form1Infrastructure3Other,
-          supportingDocuments: stepValues?.form1Infrastructure3?.map(
+          otherResourceDetails: stepValues?.form3Infrastructure3Other,
+          supportingDocuments: stepValues?.form3Infrastructure3?.map(
             (item) => item?.documents
           ),
         },
         itInfrastructure: {
           id: "3.4",
-          totalBandwidthMbps: stepValues?.form1Infrastructure4,
-          desktopsLaptopsForStudentsCount: stepValues?.form1Infrastructure42,
-          supportingDocuments: stepValues?.form1Infrastructure4Doc,
+          totalBandwidthMbps: stepValues?.form3Infrastructure4,
+          desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
+          supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
         divyangjanFriendlyFacilities: {
           id: "3.5",
-          selectedFacilityIds: stepValues?.form1Infrastructure5?.map(
+          selectedFacilityIds: stepValues?.form3Infrastructure5?.map(
             (item) => item?.optionId
           ),
-          supportingDocuments: stepValues?.form1Infrastructure5?.map(
+          supportingDocuments: stepValues?.form3Infrastructure5?.map(
             (item) => item?.documents
           ),
         },
         innovationResources: {
           id: "3.6",
-          availableResources: stepValues?.form1Infrastructures6?.map(
+          availableResources: stepValues?.form3Infrastructures6?.map(
             (item) => item?.optionId
           ),
-          otherResourcesdetails: stepValues?.form1Infrastructures6Other,
-          supportingDocuments: stepValues?.form1Infrastructures6?.map(
+          otherResourcesdetails: stepValues?.form3Infrastructures6Other,
+          supportingDocuments: stepValues?.form3Infrastructures6?.map(
             (item) => item?.documents
           ),
         },
@@ -2012,33 +2012,33 @@ export default function QualityFormContainer() {
         capitalData: {
           capitalIncome: {
             id: "4.1.1",
-            data: stepValues?.form1Financial12[0],
-            supportingDocuments: stepValues?.form1Financial12Doc,
+            data: stepValues?.form4Financial12[0],
+            supportingDocuments: stepValues?.form4Financial12Doc,
           },
           capitalExpenditure: {
             id: "4.1.2",
-            data: stepValues?.form1Financial14[0],
-            supportingDocuments: stepValues?.form1Financial14Doc,
+            data: stepValues?.form4Financial14[0],
+            supportingDocuments: stepValues?.form4Financial14Doc,
           },
         },
         revenueData: {
           revenueIncome: {
             id: "4.2.1",
-            data: stepValues?.form1Financial22[0],
-            supportingDocuments: stepValues?.form1Financial21Doc,
+            data: stepValues?.form4Financial22[0],
+            supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
             id: "4.2.2",
-            data: stepValues?.form1Financial24[0],
-            supportingDocuments: stepValues?.form1Financial22Doc,
+            data: stepValues?.form4Financial24[0],
+            supportingDocuments: stepValues?.form4Financial22Doc,
           },
         },
         financialSustainabilityControls: {
           id: "4.3",
-          selectedSustainabilityIds: stepValues?.form1Financial3.map(
+          selectedSustainabilityIds: stepValues?.form4Financial3.map(
             (item) => item?.optionId
           ),
-          supportingDocuments: stepValues?.form1Financial3.map(
+          supportingDocuments: stepValues?.form4Financial3.map(
             (item) => item?.documents
           ),
         },
@@ -2065,10 +2065,10 @@ export default function QualityFormContainer() {
               details: "string",
             },
           ],
-          supportingDocuments: stepValues?.form5effectiveUses?.map(
+          supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
-          selectedLMSIds: stepValues?.form5effectiveUses?.map(
+          selectedLMSIds: stepValues?.form5EffectiveUses?.map(
             (item) => item?.optionId
           ),
         },
@@ -2300,29 +2300,29 @@ export default function QualityFormContainer() {
       const form8Payload = {
         studentEnrollment: {
           id: "8.1",
-          studentsAdmitted: stepValues?.form2Student12[0],
-          sanctionedSeats: stepValues?.form2Student13[0],
-          supportingDocuments: stepValues?.form2Student1Doc,
+          studentsAdmitted: stepValues?.form8Student12[0],
+          sanctionedSeats: stepValues?.form8Student13[0],
+          supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
           id: "8.2",
           progressionData: {
-            year1: stepValues?.form2Student21[0],
-            year2: stepValues?.form2Student21[1],
-            year3: stepValues?.form2Student21[2],
+            year1: stepValues?.form8Student21[0],
+            year2: stepValues?.form8Student21[1],
+            year3: stepValues?.form8Student21[2],
           },
-          studentsGraduated: stepValues?.form2Student23[0],
-          supportingDocuments: stepValues?.form2Student2Doc,
+          studentsGraduated: stepValues?.form8Student23[0],
+          supportingDocuments: stepValues?.form8Student2Doc,
         },
         awardsAndRecognitions: {
           id: "8.3",
-          academicAwardsCount: stepValues?.form2Student3,
-          curricularAndSportsAwardsCount: stepValues?.form2Student31,
-          supportingDocuments: stepValues?.form2Student3Doc,
+          academicAwardsCount: stepValues?.form8Student3,
+          curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          supportingDocuments: stepValues?.form8Student3Doc,
         },
         learningExperienceSurvey: {
           id: "8.4",
-          supportingDocuments: stepValues?.form2Student4Doc,
+          supportingDocuments: stepValues?.form8Student4Doc,
         },
       };
       submitStudentOutcomesForm8(form8Payload);
@@ -2331,51 +2331,51 @@ export default function QualityFormContainer() {
       const form9Payload = {
         externalResearchGrants: {
           id: "9.1",
-          projectsCount: stepValues?.form2External12[0],
-          grantsReceived: stepValues?.form2External14[0],
-          supportingDocuments: stepValues?.form2External1Doc,
+          projectsCount: stepValues?.form9External12[0],
+          grantsReceived: stepValues?.form9External14[0],
+          supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
-          journalAndProceedingsCount: stepValues?.form2External2,
-          bookAndChapterCount: stepValues?.form2External21,
-          supportingDocuments: stepValues?.form2External2Doc,
+          journalAndProceedingsCount: stepValues?.form9External2,
+          bookAndChapterCount: stepValues?.form9External21,
+          supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
           id: "9.3",
-          hIndex: stepValues?.form2External3,
-          citationIndex: stepValues?.form2External31,
+          highIndex: stepValues?.form9External3,
+          citationIndex: stepValues?.form9External31,
         },
         phdsAwarded: {
           id: "9.4",
-          phdsAwardedCount: stepValues?.form2External4,
-          recognizedGuidesCount: stepValues?.form2External41,
-          supportingDocuments: stepValues?.form2External4Doc,
+          phdsAwardedCount: stepValues?.form9External4,
+          recognizedGuidesCount: stepValues?.form9External41,
+          supportingDocuments: stepValues?.form9External4Doc,
         },
         researchFellowships: {
           id: "9.5",
-          jrfSrfCount: stepValues?.form2External5,
-          phdScholarsCount: stepValues?.form2External51,
-          supportingDocuments: stepValues?.form2External5Doc,
+          jrfSrfCount: stepValues?.form9External5,
+          phdScholarsCount: stepValues?.form9External51,
+          supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
           id: "9.6",
-          iprGranted: stepValues?.form2External61[0],
-          iprPublished: stepValues?.form2External61[1],
-          oerContributed: stepValues?.form2External64[0],
-          supportingDocuments: stepValues?.form2External6Doc,
+          iprGranted: stepValues?.form9External61[0],
+          iprPublished: stepValues?.form9External61[1],
+          oerContributed: stepValues?.form9External64[0],
+          supportingDocuments: stepValues?.form9External6Doc,
         },
         consultancyAndTraining: {
           id: "9.7",
           consultancy: {
-            projectsCount: stepValues?.form2External71[0],
-            revenueGenerated: stepValues?.form2External73[0],
+            projectsCount: stepValues?.form9External71[0],
+            revenueGenerated: stepValues?.form9External73[0],
           },
           training: {
-            programsCount: stepValues?.form2External75[0],
-            revenueGenerated: stepValues?.form2External77[0],
+            programsCount: stepValues?.form9External75[0],
+            revenueGenerated: stepValues?.form9External77[0],
           },
-          supportingDocuments: stepValues?.form2External7Doc,
+          supportingDocuments: stepValues?.form9External7Doc,
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
@@ -2534,7 +2534,6 @@ export default function QualityFormContainer() {
                       TransitionProps={{ unmountOnExit: true }}
                     >
                       <AccordionSummary
-                        disableGutters
                         sx={{
                           backgroundColor: "rgba(22, 47, 106, 0.1)",
                           color: "#162F6A",

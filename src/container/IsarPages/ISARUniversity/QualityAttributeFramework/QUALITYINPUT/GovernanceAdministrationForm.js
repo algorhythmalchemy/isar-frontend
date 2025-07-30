@@ -44,19 +44,19 @@ function GovernanceAdministrationForm({ setCountValue }) {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form7Field1, meta1] = useField("form7Field1");
-  const [form7Field2, meta2] = useField("form7Field2");
-  const [form7Field3, meta3] = useField("form7Field3");
-  const [form7Field4, meta4] = useField("form7Field4");
-  const [form7Field5, meta5] = useField("form7Field5");
-  const [form7Field6, meta6] = useField("form7Field6");
-  const [form7Field7, meta7] = useField("form7Field7");
-  const [form7Field8, meta8] = useField("form7Field8");
-  const [form7Field9, meta9] = useField("form7Field9");
-  const [form7Field10, meta10] = useField("form7Field10");
-  const [form7Field11, meta11] = useField("form7Field11");
-  const [form7Field11Doc, meta11Doc] = useField("form7Field11Doc");
-  const [form7Field12, meta12] = useField("form7Field12");
+  const [form7Field1, errorForm7Field1] = useField("form7Field1");
+  const [form7Field2, errorForm7Field2] = useField("form7Field2");
+  const [form7Field3, errorForm7Field3] = useField("form7Field3");
+  const [form7Field4, errorForm7Field4] = useField("form7Field4");
+  const [form7Field5, errorForm7Field5] = useField("form7Field5");
+  const [form7Field6, errorForm7Field6] = useField("form7Field6");
+  const [form7Field7, errorForm7Field7] = useField("form7Field7");
+  const [form7Field8, errorForm7Field8] = useField("form7Field8");
+  const [form7Field9, errorForm7Field9] = useField("form7Field9");
+  const [form7Field10, errorForm7Field10] = useField("form7Field10");
+  const [form7Field11, errorForm7Field11] = useField("form7Field11");
+  // const [form7Field11Doc, errorForm7Field11Doc] = useField("form7Field11Doc");
+  const [form7Field12, errorForm7Field12] = useField("form7Field12");
 
   useEffect(() => {
     const isValidInstId =
@@ -186,7 +186,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.1 Institutional Development Plan
@@ -222,7 +222,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.2 Effective Leadership</Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
@@ -256,7 +256,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.2.2 Percentage of Autonomous colleges out of the total
@@ -276,7 +276,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 {/* <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.2.2 Percentage of Autonomous colleges out of the total
@@ -308,7 +308,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.3 Quality Assurance System
@@ -344,7 +344,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.4 Act, Statutory Compliance and Public Disclosure
@@ -381,7 +381,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.5 Student and Employee Welfare
@@ -421,7 +421,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.6 Efforts for Employability
@@ -471,7 +471,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.7 Grievance Handling</Typography>
                   <HelpTooltip
@@ -518,7 +518,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.8 e-Governance</Typography>
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
@@ -556,7 +556,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.9 National and International Collaborations
@@ -586,7 +586,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 {/* <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.10 Faculty Retention</Typography>
                   <HelpTooltip

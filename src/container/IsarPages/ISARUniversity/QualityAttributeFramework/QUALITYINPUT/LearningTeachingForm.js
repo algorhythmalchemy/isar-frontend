@@ -34,53 +34,53 @@ export default function LearningSectionForm({ setCountValue }) {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form5Strategy, eerorform5Strategy] = useField("form5Strategy");
+  const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
   const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
     "OtherStrategyDetails"
   );
-  const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
-    "OtherStrategyDetails"
-  );
+  // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
+  //   "OtherStrategyDetails"
+  // );
 
-  const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
-    "OtherStrategyDetails"
-  );
+  // const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
+  //   "OtherStrategyDetails"
+  // );
 
-  const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
-    "form5OtherComponentDetails"
-  );
-  const [form5otherComponentFile, errorOtherComponentFile] = useField(
-    "form5otherComponentFile"
-  );
+  // const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
+  //   "form5OtherComponentDetails"
+  // );
+  // const [form5OtherComponentFile, errorOtherComponentFile] = useField(
+  //   "form5OtherComponentFile"
+  // );
 
-  const [form5otherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
-    useField("form5otherComponentDetailsOptions");
+  // const [form5OtherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
+  //   useField("form5OtherComponentDetailsOptions");
 
-  const [form5effectiveUses, errorform5effectiveUses] =
-    useField("form5effectiveUses");
-  const [form5IndustryAcademiaLinkage, errorform5IndustryAcademiaLinkage] =
+  const [form5EffectiveUses, errorForm5EffectiveUses] =
+    useField("form5EffectiveUses");
+  const [form5IndustryAcademiaLinkage, errorForm5IndustryAcademiaLinkage] =
     useField("form5IndustryAcademiaLinkage");
-  const [form5AssessmentComponents, errorform5AssessmentComponents] = useField(
+  const [form5AssessmentComponents, errorForm5AssessmentComponents] = useField(
     "form5AssessmentComponents"
   );
-  const [form5LearningDiversitySupport, errorform5LearningDiversitySupport] =
+  const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
     useField("form5LearningDiversitySupport");
   const [
     form5AcademicGrievanceRedressal,
-    errorform5AcademicGrievanceRedressal,
+    errorForm5AcademicGrievanceRedressal,
   ] = useField("form5AcademicGrievanceRedressal");
-  const [form2Learning7, errorForm2Learning7] = useField("form2Learning7");
-  const [form5TeachingDays, errorform5TeachingDays] =
+  const [form5Learning7, errorForm5Learning7] = useField("form5Learning7");
+  const [form5TeachingDays, errorForm5TeachingDays] =
     useField("form5TeachingDays");
-  const [form2Learning72, errorform2Learning72] = useField("form2Learning72");
-  const [form5ExamToResultDays, errorform5ExamToResultDays] = useField(
+  const [form5Learning72, errorForm5Learning72] = useField("form5Learning72");
+  const [form5ExamToResultDays, errorForm5ExamToResultDays] = useField(
     "form5ExamToResultDays"
   );
-  const [form2Learning74, errorform2Learning74] = useField("form2Learning74");
-  const [form5ResultToDegreeDays, errorform5ResultToDegreeDays] = useField(
+  const [form5Learning74, errorForm5Learning74] = useField("form5Learning74");
+  const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
     "form5ResultToDegreeDays"
   );
-  const [form5Learning7Doc, errorform5Learning7Doc] =
+  const [form5Learning7Doc, errorForm5Learning7Doc] =
     useField("form5Learning7Doc");
 
   const handleAdd = (fieldName, questionId) => {
@@ -126,7 +126,7 @@ export default function LearningSectionForm({ setCountValue }) {
         }))
       );
       setFieldValue(
-        "form5effectiveUses",
+        "form5EffectiveUses",
         res?.learningManagementSystem?.supportingDocuments.map((item) => ({
           optionId: item?.optionId,
           documents: item,
@@ -183,15 +183,15 @@ export default function LearningSectionForm({ setCountValue }) {
       ]);
 
       setFieldValue(
-        "form2Learning7",
+        "form5Learning7",
         res?.academicCalendarAdherence?.averageTeachingDays
       );
       setFieldValue(
-        "form2Learning72",
+        "form5Learning72",
         res?.academicCalendarAdherence?.examToResultAvg
       );
       setFieldValue(
-        "form2Learning74",
+        "form5Learning74",
         res?.academicCalendarAdherence?.resultToDegreeAvg
       );
 
@@ -280,8 +280,8 @@ export default function LearningSectionForm({ setCountValue }) {
                   the following:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5effectiveUses"
-                  value={form5effectiveUses.value}
+                  name="form5EffectiveUses"
+                  value={form5EffectiveUses.value}
                   options={[
                     "Sharing teaching materials",
                     "Discussion forum and chat rooms",
@@ -471,8 +471,8 @@ export default function LearningSectionForm({ setCountValue }) {
                 </Typography>
                 <FormControl>
                   <AutoFieldText
-                    name={form2Learning7.name}
-                    value={form2Learning7.value}
+                    name={form5Learning7.name}
+                    value={form5Learning7.value}
                   />
                 </FormControl>
               </Grid>
@@ -500,8 +500,8 @@ export default function LearningSectionForm({ setCountValue }) {
                 </Typography>
                 <FormControl>
                   <AutoFieldText
-                    name={form2Learning72.name}
-                    value={form2Learning72.value}
+                    name={form5Learning72.name}
+                    value={form5Learning72.value}
                   />
                 </FormControl>
               </Grid>
@@ -530,8 +530,8 @@ export default function LearningSectionForm({ setCountValue }) {
                 </Typography>
                 <FormControl>
                   <AutoFieldText
-                    name={form2Learning74.name}
-                    value={form2Learning74.value}
+                    name={form5Learning74.name}
+                    value={form5Learning74.value}
                   />
                 </FormControl>
               </Grid>
