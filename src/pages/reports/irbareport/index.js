@@ -14,8 +14,8 @@ export default function Reports() {
       {userRole === "admin" && <IRBAReport />}
       {userRole === "hei" && <IRBAReportHEI />}
       {/* Optional fallback for unknown roles */}
-      {!["hei", "coordinator", "admin"].includes(userRole) && (
-        <div>No dashboard available for this role.</div>
+      {!["hei", "admin"].includes(userRole) && (
+        <div>No report available for this role.</div>
       )}
     </>
   );

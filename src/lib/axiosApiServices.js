@@ -13,7 +13,6 @@ import {
   BASE_URL_UM,
   DASHBOARD_BASE_URL,
   REPORT_URL,
-  PAYMENT_REPORT_URL,
   CHATBOT_BASE_URL,
   CHATBOT_BASE_URL_LIVECHAT,
   BASE_URL_STG,
@@ -897,6 +896,23 @@ export const getPaymentDetailsMediaId = async (InstituteId) => {
   const token = getAuthToken();
   const path = `payment/getPaymentDetailsMediaId/${InstituteId}/IRBA001`;
   const res = await axiosInstance(REPORT_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+// Transaction/Payment List
+export const getAllPaymentDetails = async () => {
+  const token = getAuthToken();
+  const path = `getallpaymentDetails`;
+  const res = await axiosInstance(PAYMENT_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+// DownloadPaymentDetails
+// /generateExtPaymentPdf/{orderId}/{InstituteId}
+export const generateExtPaymentPdf = async (orderId, InstituteId) => {
+  const token = getAuthToken();
+  const path = `generateExtPaymentPdf/${orderId}/${InstituteId}`;
+  const res = await axiosInstance(PAYMENT_URL, token).get(path);
   return res?.data ?? null;
 };
 

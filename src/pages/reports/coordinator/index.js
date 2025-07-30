@@ -12,8 +12,8 @@ export default function CoordinatorReport() {
     <>
       {userRole === "admin" && <ViewCoordinator />}
       {/* Optional fallback for unknown roles */}
-      {!["hei", "coordinator", "admin"].includes(userRole) && (
-        <div>No dashboard available for this role.</div>
+      {!["admin"].includes(userRole) && (
+        <div>No report available for this role.</div>
       )}
     </>
   );

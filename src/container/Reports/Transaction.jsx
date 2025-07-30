@@ -36,20 +36,22 @@ import {
   ViewColumn as ViewColumnIcon,
   Close as CloseIcon,
   Info as InfoIcon,
+  PictureAsPdf as PdfIcon,
   Receipt as ReceiptIcon,
-  Payment as PaidIcon,
+  Block as RejectedIcon,
+  NewReleases as NewIcon,
+  Save as SavedIcon,
 } from "@mui/icons-material";
 import {
-  getInstituteStatusList,
-  getInstituteIRBAReport,
-  PreviewFilePdf,
+  getAllPaymentDetails,
+  generateExtPaymentPdf,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
 
 const TransactionReport = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  const [institutes, setInstitutes] = useState([]);
+  const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(0);
@@ -60,39 +62,35 @@ const TransactionReport = () => {
   const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [dense, setDense] = useState(false);
   const [order, setOrder] = useState("asc");
-  const [orderBy, setOrderBy] = useState("nameOfInstitute");
-  const [reportLoading, setReportLoading] = useState(false);
-  const [reportError, setReportError] = useState(null);
+  const [orderBy, setOrderBy] = useState("heiId");
+  const [loadingStates, setLoadingStates] = useState({});
+  const [errorStates, setErrorStates] = useState({});
   const [visibleColumns, setVisibleColumns] = useState({
-    name: true,
-    type: true,
-    subCategory: true,
-    aisheId: true,
-    trackingId: true,
-    email: true,
-    mobile: true,
+    orderId: true,
+    heiId: true,
+    serviceId: true,
+    amount: true,
+    date: true,
+    transactionId: true,
+    paymentMode: true,
     status: true,
   });
 
-  // Only "paid" status is available now
-  const statusOptions = ["paid"];
+  // Available status options
+  const statusOptions = ["Success", "Failed", "Pending"];
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const data = await getInstituteStatusList();
-        if (data) {
-          // Filter to only show paid institutes
-          const paidInstitutes = data.filter(
-            (institute) => institute.status === "paid"
-          );
-          setInstitutes(paidInstitutes);
+        const response = await getAllPaymentDetails();
+        if (response?.data) {
+          setPayments(response.data);
         } else {
-          setError("No data received");
+          setError("No payment data received");
         }
       } catch (err) {
-        setError(err.message || "Failed to fetch institute data");
+        setError(err.message || "Failed to fetch payment data");
       } finally {
         setLoading(false);
       }
@@ -101,29 +99,34 @@ const TransactionReport = () => {
     fetchData();
   }, []);
 
-  const handleViewReceipt = async (instituteId) => {
-    if (!instituteId) return;
-    console.log("Viewing receipt for institute:", instituteId);
-    // Implement receipt viewing logic here
-  };
+  const handleViewReceipt = async (orderId, userId) => {
+    if (!userId) return;
 
-  const getStatusIcon = (status) => {
-    if (status === "paid") {
-      return <PaidIcon fontSize="small" />;
-    }
-    return <ReceiptIcon fontSize="small" />;
-  };
+    try {
+      setLoadingStates((prev) => ({
+        ...prev,
+        [userId]: { receipt: true },
+      }));
+      setErrorStates((prev) => ({
+        ...prev,
+        [userId]: { receipt: null },
+      }));
 
-  const getStatusTooltip = (status) => {
-    if (status === "paid") {
-      return "View Payment Receipt";
-    }
-    return "View Details";
-  };
-
-  const handleStatusAction = (instituteId, status) => {
-    if (status === "paid") {
-      handleViewReceipt(instituteId);
+      // generateExtPaymentPdf
+      // Here you would implement the actual receipt viewing logic
+      // For now, we'll just simulate it
+      console.log("Viewing receipt for userId:", orderId, " &&& ", userId);
+      alert(`Receipt for transaction ${userId} would open here`);
+    } catch (err) {
+      setErrorStates((prev) => ({
+        ...prev,
+        [userId]: { receipt: err.message || "Failed to fetch receipt" },
+      }));
+    } finally {
+      setLoadingStates((prev) => ({
+        ...prev,
+        [userId]: { receipt: false },
+      }));
     }
   };
 
@@ -186,6 +189,15 @@ const TransactionReport = () => {
     setColumnAnchorEl(null);
   };
 
+  const handleStatusFilterChange = (status) => {
+    setSelectedStatuses((prev) =>
+      prev.includes(status)
+        ? prev.filter((s) => s !== status)
+        : [...prev, status]
+    );
+    setPage(0);
+  };
+
   const handleColumnVisibilityChange = (column) => {
     setVisibleColumns((prev) => ({
       ...prev,
@@ -209,38 +221,33 @@ const TransactionReport = () => {
   };
 
   const getStatusColor = (status) => {
-    if (status === "paid") {
-      return "success";
+    switch (status) {
+      case "Success":
+        return "success";
+      case "Failed":
+        return "error";
+      case "Pending":
+        return "warning";
+      default:
+        return "default";
     }
-    return "default";
   };
 
-  const formatStatus = (status) => {
-    return status
-      .split("_")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  };
-
-  const filteredInstitutes = institutes.filter((institute) => {
+  const filteredPayments = payments.filter((payment) => {
     const matchesSearch =
-      institute.nameOfInstitute
-        ?.toLowerCase()
-        .includes(searchTerm.toLowerCase()) ||
-      institute.mhrdAisheId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      institute.institutionEmailId
-        ?.toLowerCase()
-        .includes(searchTerm.toLowerCase());
+      payment.heiId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      payment.transactionId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      payment.serviceId?.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesStatus =
       selectedStatuses.length === 0 ||
-      selectedStatuses.includes(institute.status);
+      selectedStatuses.includes(payment.transactionStatus);
 
     return matchesSearch && matchesStatus;
   });
 
-  const sortedInstitutes = stableSort(
-    filteredInstitutes,
+  const sortedPayments = stableSort(
+    filteredPayments,
     getComparator(order, orderBy)
   );
 
@@ -286,7 +293,7 @@ const TransactionReport = () => {
         <TextField
           variant="outlined"
           size="small"
-          placeholder="Search institutes..."
+          placeholder="Search payments..."
           value={searchTerm}
           onChange={handleSearch}
           InputProps={{
@@ -347,6 +354,47 @@ const TransactionReport = () => {
         </Box>
       </Box>
 
+      {/* Filter Menu */}
+      <Menu
+        anchorEl={filterAnchorEl}
+        open={Boolean(filterAnchorEl)}
+        onClose={handleMenuClose}
+        TransitionComponent={Fade}
+      >
+        <MenuItem disabled>
+          <Typography variant="subtitle2">Filter by Status</Typography>
+        </MenuItem>
+        {statusOptions.map((status) => (
+          <MenuItem key={status}>
+            <Checkbox
+              checked={selectedStatuses.includes(status)}
+              onChange={() => handleStatusFilterChange(status)}
+              color="primary"
+              size="small"
+            />
+            <Chip
+              label={status}
+              size="small"
+              color={getStatusColor(status)}
+              variant="outlined"
+              sx={{ ml: 1, pointerEvents: "none" }}
+              onClick={() => {}}
+            />
+          </MenuItem>
+        ))}
+        <MenuItem>
+          <Button
+            variant="text"
+            color="primary"
+            size="small"
+            onClick={handleResetFilters}
+            fullWidth
+          >
+            Reset Filters
+          </Button>
+        </MenuItem>
+      </Menu>
+
       {/* Column Visibility Menu */}
       <Menu
         anchorEl={columnAnchorEl}
@@ -366,22 +414,22 @@ const TransactionReport = () => {
               size="small"
             />
             <Typography variant="body2">
-              {key === "name"
-                ? "Institute Name"
-                : key === "aisheId"
-                ? "AISHE ID"
-                : key === "trackingId"
-                ? "Tracking ID"
-                : key === "email"
-                ? "Email"
-                : key === "mobile"
-                ? "Mobile"
+              {key === "orderId"
+                ? "Order ID"
+                : key === "heiId"
+                ? "Institution"
+                : key === "serviceId"
+                ? "Service"
+                : key === "amount"
+                ? "Amount"
+                : key === "date"
+                ? "Date"
+                : key === "transactionId"
+                ? "Transaction ID"
+                : key === "paymentMode"
+                ? "Payment Mode"
                 : key === "status"
                 ? "Status"
-                : key === "type"
-                ? "Type"
-                : key === "subCategory"
-                ? "Sub Category"
                 : key}
             </Typography>
           </MenuItem>
@@ -391,22 +439,22 @@ const TransactionReport = () => {
       <TableContainer sx={{ maxHeight: 600 }}>
         <Table
           stickyHeader
-          aria-label="institute status table"
+          aria-label="payment details table"
           size={dense ? "small" : "medium"}
         >
           <TableHead>
             <TableRow sx={{ backgroundColor: theme.palette.primary.dark }}>
-              {visibleColumns.name && (
+              {visibleColumns.orderId && (
                 <TableCell
-                  sortDirection={orderBy === "nameOfInstitute" ? order : false}
+                  sortDirection={orderBy === "orderId" ? order : false}
                 >
                   <TableSortLabel
-                    active={orderBy === "nameOfInstitute"}
-                    direction={orderBy === "nameOfInstitute" ? order : "asc"}
-                    onClick={() => handleRequestSort("nameOfInstitute")}
+                    active={orderBy === "orderId"}
+                    direction={orderBy === "orderId" ? order : "asc"}
+                    onClick={() => handleRequestSort("orderId")}
                   >
-                    Institute Name
-                    {orderBy === "nameOfInstitute" ? (
+                    Order ID
+                    {orderBy === "orderId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
                           ? "sorted descending"
@@ -416,21 +464,15 @@ const TransactionReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              {visibleColumns.type && <TableCell>Type</TableCell>}
-              {visibleColumns.subCategory && (
-                <TableCell>Sub Category</TableCell>
-              )}
-              {visibleColumns.aisheId && (
-                <TableCell
-                  sortDirection={orderBy === "mhrdAisheId" ? order : false}
-                >
+              {visibleColumns.heiId && (
+                <TableCell sortDirection={orderBy === "heiId" ? order : false}>
                   <TableSortLabel
-                    active={orderBy === "mhrdAisheId"}
-                    direction={orderBy === "mhrdAisheId" ? order : "asc"}
-                    onClick={() => handleRequestSort("mhrdAisheId")}
+                    active={orderBy === "heiId"}
+                    direction={orderBy === "heiId" ? order : "asc"}
+                    onClick={() => handleRequestSort("heiId")}
                   >
-                    AISHE ID
-                    {orderBy === "mhrdAisheId" ? (
+                    Institution
+                    {orderBy === "heiId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
                           ? "sorted descending"
@@ -440,18 +482,121 @@ const TransactionReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              {visibleColumns.trackingId && <TableCell>Tracking ID</TableCell>}
-              {visibleColumns.email && <TableCell>Email</TableCell>}
-              {visibleColumns.mobile && <TableCell>Mobile</TableCell>}
+              {visibleColumns.serviceId && (
+                <TableCell
+                  sortDirection={orderBy === "serviceId" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "serviceId"}
+                    direction={orderBy === "serviceId" ? order : "asc"}
+                    onClick={() => handleRequestSort("serviceId")}
+                  >
+                    Service
+                    {orderBy === "serviceId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.amount && (
+                <TableCell
+                  sortDirection={
+                    orderBy === "transactionAmount" ? order : false
+                  }
+                >
+                  <TableSortLabel
+                    active={orderBy === "transactionAmount"}
+                    direction={orderBy === "transactionAmount" ? order : "asc"}
+                    onClick={() => handleRequestSort("transactionAmount")}
+                  >
+                    Amount
+                    {orderBy === "transactionAmount" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.date && (
+                <TableCell
+                  sortDirection={orderBy === "transactionDate" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "transactionDate"}
+                    direction={orderBy === "transactionDate" ? order : "asc"}
+                    onClick={() => handleRequestSort("transactionDate")}
+                  >
+                    Date
+                    {orderBy === "transactionDate" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.transactionId && (
+                <TableCell
+                  sortDirection={orderBy === "transactionId" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "transactionId"}
+                    direction={orderBy === "transactionId" ? order : "asc"}
+                    onClick={() => handleRequestSort("transactionId")}
+                  >
+                    Transaction ID
+                    {orderBy === "transactionId" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
+              {visibleColumns.paymentMode && (
+                <TableCell
+                  sortDirection={orderBy === "paymentMode" ? order : false}
+                >
+                  <TableSortLabel
+                    active={orderBy === "paymentMode"}
+                    direction={orderBy === "paymentMode" ? order : "asc"}
+                    onClick={() => handleRequestSort("paymentMode")}
+                  >
+                    Payment Mode
+                    {orderBy === "paymentMode" ? (
+                      <Box component="span" sx={visuallyHidden}>
+                        {order === "desc"
+                          ? "sorted descending"
+                          : "sorted ascending"}
+                      </Box>
+                    ) : null}
+                  </TableSortLabel>
+                </TableCell>
+              )}
               {visibleColumns.status && (
-                <TableCell sortDirection={orderBy === "status" ? order : false}>
+                <TableCell
+                  sortDirection={
+                    orderBy === "transactionStatus" ? order : false
+                  }
+                >
                   <TableSortLabel
-                    active={orderBy === "status"}
-                    direction={orderBy === "status" ? order : "asc"}
-                    onClick={() => handleRequestSort("status")}
+                    active={orderBy === "transactionStatus"}
+                    direction={orderBy === "transactionStatus" ? order : "asc"}
+                    onClick={() => handleRequestSort("transactionStatus")}
                   >
                     Status
-                    {orderBy === "status" ? (
+                    {orderBy === "transactionStatus" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
                           ? "sorted descending"
@@ -465,10 +610,10 @@ const TransactionReport = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {sortedInstitutes.length > 0 ? (
-              sortedInstitutes
+            {sortedPayments.length > 0 ? (
+              sortedPayments
                 .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                .map((institute, index) => (
+                .map((payment, index) => (
                   <TableRow
                     key={index}
                     hover
@@ -476,7 +621,14 @@ const TransactionReport = () => {
                       "&:last-child td, &:last-child th": { border: 0 },
                     }}
                   >
-                    {visibleColumns.name && (
+                    {visibleColumns.orderId && (
+                      <TableCell>
+                        <Typography variant="body2" fontWeight="medium">
+                          {payment.orderId || "N/A"}
+                        </Typography>
+                      </TableCell>
+                    )}
+                    {visibleColumns.heiId && (
                       <TableCell>
                         <Box
                           sx={{ display: "flex", alignItems: "center", gap: 1 }}
@@ -488,91 +640,93 @@ const TransactionReport = () => {
                               bgcolor: theme.palette.primary.main,
                             }}
                           >
-                            {institute.nameOfInstitute?.charAt(0) || "N"}
+                            {payment.heiId?.charAt(0) || "N"}
                           </Avatar>
-                          <Typography variant="body2" fontWeight="medium">
-                            {institute.nameOfInstitute || "N/A"}
+                          <Typography variant="body2">
+                            {payment.heiId || "N/A"}
                           </Typography>
                         </Box>
                       </TableCell>
                     )}
-                    {visibleColumns.type && (
+                    {visibleColumns.serviceId && (
                       <TableCell>
                         <Chip
-                          label={institute.institutionType || "N/A"}
+                          label={payment.serviceId || "N/A"}
                           size="small"
-                          color={
-                            institute.institutionType === "University"
-                              ? "primary"
-                              : "secondary"
-                          }
+                          color="primary"
+                          variant="outlined"
                           onClick={() => {}}
                         />
                       </TableCell>
                     )}
-                    {visibleColumns.subCategory && (
-                      <TableCell>{institute.subCategory || "N/A"}</TableCell>
-                    )}
-                    {visibleColumns.aisheId && (
-                      <TableCell>{institute.mhrdAisheId || "N/A"}</TableCell>
-                    )}
-                    {visibleColumns.trackingId && (
+                    {visibleColumns.amount && (
                       <TableCell>
-                        {institute.instituteTrackingId || "N/A"}
+                        <Typography variant="body2">
+                          ₹
+                          {parseFloat(payment.transactionAmount).toLocaleString(
+                            "en-IN"
+                          )}
+                        </Typography>
                       </TableCell>
                     )}
-                    {visibleColumns.email && (
+                    {visibleColumns.date && (
                       <TableCell>
-                        {institute.institutionEmailId || "N/A"}
+                        <Typography variant="body2">
+                          {new Date(payment.transactionDate).toLocaleDateString(
+                            "en-IN",
+                            {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            }
+                          )}
+                        </Typography>
                       </TableCell>
                     )}
-                    {visibleColumns.mobile && (
-                      <TableCell>{institute.mobileNo || "N/A"}</TableCell>
+                    {visibleColumns.transactionId && (
+                      <TableCell>
+                        <Typography variant="body2" color="textSecondary">
+                          {payment.transactionId || "N/A"}
+                        </Typography>
+                      </TableCell>
+                    )}
+                    {visibleColumns.paymentMode && (
+                      <TableCell>
+                        <Typography variant="body2">
+                          {payment.paymentMode || "N/A"}
+                        </Typography>
+                      </TableCell>
                     )}
                     {visibleColumns.status && (
                       <TableCell>
                         <Chip
-                          label={formatStatus(institute.status) || "N/A"}
+                          label={payment.transactionStatus || "N/A"}
                           size="small"
-                          color={getStatusColor(institute.status)}
+                          color={getStatusColor(payment.transactionStatus)}
                           onClick={() => {}}
                         />
                       </TableCell>
                     )}
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
-                        {/* Only show View Payment Receipt for paid status */}
-                        {institute.status === "paid" && (
-                          <Tooltip title="View Payment Receipt">
-                            <IconButton
-                              size="small"
-                              onClick={() =>
-                                handleViewReceipt(institute.instituteId)
-                              }
-                              color="primary"
-                            >
-                              <ReceiptIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                        )}
-
-                        {/* Status-specific action button */}
-                        {institute.status === "paid" && (
-                          <Tooltip title={getStatusTooltip(institute.status)}>
-                            <IconButton
-                              size="small"
-                              onClick={() =>
-                                handleStatusAction(
-                                  institute.instituteId,
-                                  institute.status
-                                )
-                              }
-                              color="success"
-                            >
-                              {getStatusIcon(institute.status)}
-                            </IconButton>
-                          </Tooltip>
-                        )}
+                        <Tooltip title="View Receipt">
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              handleViewReceipt(payment.orderId, payment.userId)
+                            }
+                            color="primary"
+                            disabled={loadingStates[payment.userId]?.receipt}
+                          >
+                            {loadingStates[payment.userId]?.receipt ? (
+                              <CircularProgress size={20} color="inherit" />
+                            ) : (
+                              <ReceiptIcon fontSize="small" color="primary" />
+                            )}
+                          </IconButton>
+                        </Tooltip>
                       </Box>
                     </TableCell>
                   </TableRow>
@@ -594,7 +748,7 @@ const TransactionReport = () => {
                   >
                     <InfoIcon color="disabled" fontSize="large" />
                     <Typography variant="body1" color="textSecondary">
-                      No institutes found
+                      No payments found
                     </Typography>
                     {selectedStatuses.length > 0 || searchTerm ? (
                       <Button
@@ -617,7 +771,7 @@ const TransactionReport = () => {
       <TablePagination
         rowsPerPageOptions={[5, 10, 25]}
         component="div"
-        count={sortedInstitutes.length}
+        count={sortedPayments.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}

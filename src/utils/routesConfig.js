@@ -25,6 +25,7 @@ const routesConfig = {
       ROLES?.COORDINATOR,
       ROLES?.HEI,
       ROLES?.IRBAADMIN,
+      ROLES?.FINANCE,
     ],
   },
 
@@ -224,6 +225,11 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.TRANSACTIONREPORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN, ROLES?.FINANCE],
   },
   [routes?.VIEWCOORDINATOR]: {
     guestOnly: false,
