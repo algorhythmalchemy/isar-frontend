@@ -33,42 +33,48 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form2External1, meta2E1] = useField("form2External1");
-  const [form2External12, meta2E12] = useField("form2External12");
-  const [form2External13, meta2E13] = useField("form2External13");
-  const [form2External14, meta2E14] = useField("form2External14");
-  const [form2External1Doc, meta2E1D] = useField("form2External1Doc");
+  // const [form9External1, errorForm9External1] = useField("form9External1");
+  const [form9External12, errorForm9External12] = useField("form9External12");
+  // const [form9External13, errorForm9External13] = useField("form9External13");
+  const [form9External14, errorForm9External14] = useField("form9External14");
+  const [form9External1Doc, errorForm9External1Doc] =
+    useField("form9External1Doc");
 
-  const [form2External2, meta2E2] = useField("form2External2");
-  const [form2External21, meta2E21] = useField("form2External21");
-  const [form2External2Doc, meta2E2D] = useField("form2External2Doc");
+  const [form9External2, errorForm9External2] = useField("form9External2");
+  const [form9External21, errorForm9External21] = useField("form9External21");
+  const [form9External2Doc, errorForm9External2Doc] =
+    useField("form9External2Doc");
 
-  const [form2External3, meta2E3] = useField("form2External3");
-  const [form2External31, meta2E31] = useField("form2External31");
+  const [form9External3, errorForm9External3] = useField("form9External3");
+  const [form9External31, errorForm9External31] = useField("form9External31");
 
-  const [form2External4, meta2E4] = useField("form2External4");
-  const [form2External41, meta2E41] = useField("form2External41");
-  const [form2External4Doc, meta2E4D] = useField("form2External4Doc");
+  const [form9External4, errorForm9External4] = useField("form9External4");
+  const [form9External41, errorForm9External41] = useField("form9External41");
+  const [form9External4Doc, errorForm9External4Doc] =
+    useField("form9External4Doc");
 
-  const [form2External5, meta2E5] = useField("form2External5");
-  const [form2External51, meta2E51] = useField("form2External51");
-  const [form2External5Doc, meta2E5D] = useField("form2External5Doc");
+  const [form9External5, errorForm9External5] = useField("form9External5");
+  const [form9External51, errorForm9External51] = useField("form9External51");
+  const [form9External5Doc, errorForm9External5Doc] =
+    useField("form9External5Doc");
 
-  const [form2External6, meta2E6] = useField("form2External6");
-  const [form2External61, meta2E61] = useField("form2External61");
-  const [form2External63, meta2E63] = useField("form2External63");
-  const [form2External64, meta2E64] = useField("form2External64");
-  const [form2External6Doc, meta2E6D] = useField("form2External6Doc");
+  // const [form9External6, errorForm9External6] = useField("form9External6");
+  const [form9External61, errorForm9External61] = useField("form9External61");
+  // const [form9External63, errorForm9External63] = useField("form9External63");
+  const [form9External64, errorForm9External64] = useField("form9External64");
+  const [form9External6Doc, errorForm9External6Doc] =
+    useField("form9External6Doc");
 
-  const [form2External7, meta2E7] = useField("form2External7");
-  const [form2External71, meta2E71] = useField("form2External71");
-  const [form2External72, meta2E72] = useField("form2External72");
-  const [form2External73, meta2E73] = useField("form2External73");
-  const [form2External74, meta2E74] = useField("form2External74");
-  const [form2External75, meta2E75] = useField("form2External75");
-  const [form2External76, meta2E76] = useField("form2External76");
-  const [form2External77, meta2E77] = useField("form2External77");
-  const [form2External7Doc, meta2E7D] = useField("form2External7Doc");
+  // const [form9External7, errorForm9External7] = useField("form9External7");
+  const [form9External71, errorForm9External71] = useField("form9External71");
+  // const [form9External72, errorForm9External72] = useField("form9External72");
+  const [form9External73, errorForm9External73] = useField("form9External73");
+  // const [form9External74, errorForm9External74] = useField("form9External74");
+  const [form9External75, errorForm9External75] = useField("form9External75");
+  // const [form9External76, errorForm9External76] = useField("form9External76");
+  const [form9External77, errorForm9External77] = useField("form9External77");
+  const [form9External7Doc, errorForm9External7Doc] =
+    useField("form9External7Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -100,78 +106,78 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
   const fetchResearchAndInnovation = async () => {
     try {
       const res = await getResearchInnovationOutcomes(InstId);
-      setFieldValue("form2External12", [
+      setFieldValue("form9External12", [
         res?.externalResearchGrants?.projectsCount,
       ]);
 
-      setFieldValue("form2External14", [
+      setFieldValue("form9External14", [
         res?.externalResearchGrants?.grantsReceived,
       ]);
 
       setFieldValue(
-        "form2External1Doc",
+        "form9External1Doc",
         res?.externalResearchGrants?.supportingDocuments || [
           { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
         ]
       );
 
       setFieldValue(
-        "form2External2",
+        "form9External2",
         res?.researchPublications?.journalAndProceedingsCount
       );
 
       setFieldValue(
-        "form2External21",
+        "form9External21",
         res?.researchPublications?.bookAndChapterCount
       );
 
       setFieldValue(
-        "form2External2Doc",
+        "form9External2Doc",
         res?.researchPublications?.supportingDocuments || [
           { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
         ]
       );
 
-      setFieldValue("form2External3", [res?.researchQuality?.hIndex || "0"]);
+      setFieldValue("form9External3", [res?.researchQuality?.highIndex || "0"]);
 
-      setFieldValue("form2External31", res?.researchQuality?.citationIndex);
+      setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
-      setFieldValue("form2External4", res?.phdsAwarded?.phdsAwardedCount);
+      setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
 
-      setFieldValue("form2External41", res?.phdsAwarded?.recognizedGuidesCount);
+      setFieldValue("form9External41", res?.phdsAwarded?.recognizedGuidesCount);
 
       setFieldValue(
-        "form2External4Doc",
+        "form9External4Doc",
         res?.phdsAwarded?.supportingDocuments || [
           { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
         ]
       );
 
-      setFieldValue("form2External5", res?.researchFellowships?.jrfSrfCount);
+      setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
 
       setFieldValue(
-        "form2External51",
+        "form9External51",
         res?.researchFellowships?.phdScholarsCount
       );
 
       setFieldValue(
-        "form2External5Doc",
+        "form9External5Doc",
         res?.researchFellowships?.supportingDocuments || [
           { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
         ]
       );
 
-      setFieldValue("form2External61", [
+      setFieldValue("form9External61", [
         res?.intellectualProperty?.iprGranted,
         res?.intellectualProperty?.iprPublished,
       ]);
 
-      setFieldValue("form2External64", [
+      setFieldValue("form9External64", [
         res?.intellectualProperty?.oerContributed,
       ]);
 
       setFieldValue(
-        "form2External6Doc",
+        "form9External6Doc",
         res?.researchFellowships?.supportingDocuments || [
           {
             purpose: "",
@@ -182,24 +188,24 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
         ]
       );
 
-      setFieldValue("form2External71", [
+      setFieldValue("form9External71", [
         res?.consultancyAndTraining?.consultancy?.projectsCount,
       ]);
 
-      setFieldValue("form2External73", [
+      setFieldValue("form9External73", [
         res?.consultancyAndTraining?.consultancy?.revenueGenerated,
       ]);
 
-      setFieldValue("form2External75", [
+      setFieldValue("form9External75", [
         res?.consultancyAndTraining?.training?.programsCount,
       ]);
 
-      setFieldValue("form2External77", [
+      setFieldValue("form9External77", [
         res?.consultancyAndTraining?.training?.revenueGenerated,
       ]);
 
       setFieldValue(
-        "form2External7Doc",
+        "form9External7Doc",
         res?.consultancyAndTraining?.supportingDocuments || [
           { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
         ]
@@ -272,8 +278,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External12.name}
-                  value={form2External12.value}
+                  name={form9External12.name}
+                  value={form9External12.value}
                   option={["Number of projects"]}
                 />
               </Grid>
@@ -287,8 +293,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External14.name}
-                  value={form2External14.value}
+                  name={form9External14.name}
+                  value={form9External14.value}
                   option={["Grants (INR in Lakhs)"]}
                 />
               </Grid>
@@ -310,7 +316,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   />
                 </Box>
 
-                {form2External1Doc.value.map((item, idx) => (
+                {form9External1Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -321,32 +327,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External1Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External1Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External1Doc[${idx}].purpose`}
+                      nameFile={`form9External1Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form2External1Doc.value.map((d, i) =>
+                        const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External1Doc: updated }));
+                        dispatch(saveStep({ form9External1Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External1Doc.value.map((d, i) =>
+                        const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External1Doc: updated }));
+                        dispatch(saveStep({ form9External1Doc: updated }));
                       }}
                     />
 
-                    {form2External1Doc.value.length > 1 && (
+                    {form9External1Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External1Doc", idx)}
+                        onClick={() => handleRemove("form9External1Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -354,11 +360,11 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form2External1Doc.value.length - 1 &&
-                      form2External1Doc.value.length < 5 && (
+                    {idx === form9External1Doc.value.length - 1 &&
+                      form9External1Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External1Doc", "9.1")}
+                          onClick={() => handleAdd("form9External1Doc", "9.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -411,8 +417,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External2.name}
-                    value={form2External2.value}
+                    name={form9External2.name}
+                    value={form9External2.value}
                     placeholder="Enter total publications"
                   />
                 </FormControl>
@@ -434,8 +440,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External21.name}
-                    value={form2External21.value}
+                    name={form9External21.name}
+                    value={form9External21.value}
                     placeholder="Enter total books/publications"
                   />
                 </FormControl>
@@ -460,7 +466,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   />
                 </Box>
 
-                {form2External2Doc.value.map((item, idx) => (
+                {form9External2Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -471,32 +477,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External2Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External2Doc[${idx}].purpose`}
+                      nameFile={`form9External2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form2External2Doc.value.map((d, i) =>
+                        const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External2Doc: updated }));
+                        dispatch(saveStep({ form9External2Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External2Doc.value.map((d, i) =>
+                        const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External2Doc: updated }));
+                        dispatch(saveStep({ form9External2Doc: updated }));
                       }}
                     />
 
-                    {form2External2Doc.value.length > 1 && (
+                    {form9External2Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External2Doc", idx)}
+                        onClick={() => handleRemove("form9External2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -504,11 +510,11 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form2External2Doc.value.length - 1 &&
-                      form2External2Doc.value.length < 5 && (
+                    {idx === form9External2Doc.value.length - 1 &&
+                      form9External2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External2Doc", "9.2")}
+                          onClick={() => handleAdd("form9External2Doc", "9.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -541,8 +547,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External3.name}
-                    value={form2External3.value}
+                    name={form9External3.name}
+                    value={form9External3.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -555,8 +561,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External31.name}
-                    value={form2External31.value}
+                    name={form9External31.name}
+                    value={form9External31.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -598,8 +604,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External4.name}
-                    value={form2External4.value}
+                    name={form9External4.name}
+                    value={form9External4.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -625,8 +631,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External41.name}
-                    value={form2External41.value}
+                    name={form9External41.name}
+                    value={form9External41.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -650,7 +656,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   />
                 </Box>
 
-                {form2External4Doc.value.map((item, idx) => (
+                {form9External4Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -661,32 +667,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External4Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External4Doc[${idx}].purpose`}
+                      nameFile={`form9External4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External4Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form2External4Doc.value.map((d, i) =>
+                        const updated = form9External4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External4Doc: updated }));
+                        dispatch(saveStep({ form9External4Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External4Doc.value.map((d, i) =>
+                        const updated = form9External4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External4Doc: updated }));
+                        dispatch(saveStep({ form9External4Doc: updated }));
                       }}
                     />
 
-                    {form2External4Doc.value.length > 1 && (
+                    {form9External4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External4Doc", idx)}
+                        onClick={() => handleRemove("form9External4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -694,11 +700,11 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form2External4Doc.value.length - 1 &&
-                      form2External4Doc.value.length < 5 && (
+                    {idx === form9External4Doc.value.length - 1 &&
+                      form9External4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External4Doc", "9.4")}
+                          onClick={() => handleAdd("form9External4Doc", "9.4")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -771,8 +777,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External5.name}
-                    value={form2External5.value}
+                    name={form9External5.name}
+                    value={form9External5.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -786,8 +792,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External51.name}
-                    value={form2External51.value}
+                    name={form9External51.name}
+                    value={form9External51.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -799,7 +805,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
                 </Box>
 
-                {form2External5Doc.value.map((item, idx) => (
+                {form9External5Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -810,32 +816,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External5Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External5Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External5Doc[${idx}].purpose`}
+                      nameFile={`form9External5Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External5Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form2External5Doc.value.map((d, i) =>
+                        const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External5Doc: updated }));
+                        dispatch(saveStep({ form9External5Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External5Doc.value.map((d, i) =>
+                        const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External5Doc: updated }));
+                        dispatch(saveStep({ form9External5Doc: updated }));
                       }}
                     />
 
-                    {form2External5Doc.value.length > 1 && (
+                    {form9External5Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External5Doc", idx)}
+                        onClick={() => handleRemove("form9External5Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -843,11 +849,11 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form2External5Doc.value.length - 1 &&
-                      form2External5Doc.value.length < 5 && (
+                    {idx === form9External5Doc.value.length - 1 &&
+                      form9External5Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External5Doc", "9.5")}
+                          onClick={() => handleAdd("form9External5Doc", "9.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -896,8 +902,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External61.name}
-                  value={form2External61.value}
+                  name={form9External61.name}
+                  value={form9External61.value}
                   option={[
                     "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
@@ -913,8 +919,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External64.name}
-                  value={form2External64.value}
+                  name={form9External64.name}
+                  value={form9External64.value}
                   option={["No. od OER"]}
                 />
               </Grid>
@@ -926,7 +932,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     <HelpTooltip title="e-copies of certificate of registration of patents, copyright, trademark, Geographical Indication (GI) and Design Registration" />
                   </Box>
 
-                  {form2External6Doc.value.map((item, idx) => (
+                  {form9External6Doc.value.map((item, idx) => (
                     <Box
                       key={idx}
                       sx={{
@@ -938,25 +944,25 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     >
                       <SupportingExcelDocument
                         QuestionId={"1.8"}
-                        nameFile={`form2External6Doc[${idx}].fileId`}
-                        namepreviewUrl={`form2External6Doc[${idx}].previewUrl`}
-                        namePurpose={`form2External6Doc[${idx}].purpose`}
+                        nameFile={`form9External6Doc[${idx}].fileId`}
+                        namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
+                        namePurpose={`form9External6Doc[${idx}].purpose`}
                         value={item.fileId}
                         acceptedFileTypes=".xlsx,.xls"
                         maxFileSizeMB={2}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                         onChange={(file) => {
-                          const updated = form2External6Doc.value.map((d, i) =>
+                          const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form2External6Doc: updated }));
+                          dispatch(saveStep({ form9External6Doc: updated }));
                         }}
                         onDescriptionChange={(desc) => {
-                          const updated = form2External6Doc.value.map((d, i) =>
+                          const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form2External6Doc: updated }));
+                          dispatch(saveStep({ form9External6Doc: updated }));
                         }}
                       />
                     </Box>
@@ -1026,8 +1032,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External71.name}
-                  value={form2External71.value}
+                  name={form9External71.name}
+                  value={form9External71.value}
                   option={["Number of consultancy projects"]}
                 />
               </Grid>
@@ -1041,8 +1047,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External73.name}
-                  value={form2External73.value}
+                  name={form9External73.name}
+                  value={form9External73.value}
                   option={[
                     "Revenue Generated through consultancy projects (INR in Lakhs)",
                   ]}
@@ -1063,8 +1069,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External75.name}
-                  value={form2External75.value}
+                  name={form9External75.name}
+                  value={form9External75.value}
                   option={["Number of Training Programmes conducted"]}
                 />
               </Grid>
@@ -1078,8 +1084,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External77.name}
-                  value={form2External77.value}
+                  name={form9External77.name}
+                  value={form9External77.value}
                   option={[
                     "Revenue generated through training programmes (INR in Lakhs)",
                   ]}
@@ -1106,7 +1112,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   />
                 </Box>
 
-                {form2External7Doc.value.map((item, idx) => (
+                {form9External7Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -1117,32 +1123,32 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External7Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External7Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External7Doc[${idx}].purpose`}
+                      nameFile={`form9External7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form2External7Doc.value.map((d, i) =>
+                        const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External7Doc: updated }));
+                        dispatch(saveStep({ form9External7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External7Doc.value.map((d, i) =>
+                        const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External7Doc: updated }));
+                        dispatch(saveStep({ form9External7Doc: updated }));
                       }}
                     />
 
-                    {form2External7Doc.value.length > 1 && (
+                    {form9External7Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External7Doc", idx)}
+                        onClick={() => handleRemove("form9External7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -1150,11 +1156,11 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form2External7Doc.value.length - 1 &&
-                      form2External7Doc.value.length < 5 && (
+                    {idx === form9External7Doc.value.length - 1 &&
+                      form9External7Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External7Doc", "9.7")}
+                          onClick={() => handleAdd("form9External7Doc", "9.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

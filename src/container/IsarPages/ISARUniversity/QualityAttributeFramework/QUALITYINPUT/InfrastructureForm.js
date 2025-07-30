@@ -44,47 +44,47 @@ const table1 = [
 ];
 
 const table2 = [
-  { id: 1, label: "Language lab", maxDigits: 2 },
-  { id: 2, label: "Auditoriums", maxDigits: 1 },
-  { id: 3, label: "Gymnasium", maxDigits: 1 },
+  { id: 11, label: "Language lab", maxDigits: 2 },
+  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  { id: 13, label: "Gymnasium", maxDigits: 1 },
   {
-    id: 4,
+    id: 14,
     label: "Seminar halls",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
   {
-    id: 5,
+    id: 15,
     label: "Health and wellness center",
     maxDigits: 1,
     detailsHint: "Facilities: (Max.250 characters)",
   },
   {
-    id: 6,
+    id: 16,
     label: "Guest House",
     maxDigits: 1,
     detailsHint: "Number of rooms:",
   },
   {
-    id: 7,
+    id: 17,
     label: "Transportation facilities",
     maxDigits: 2,
     detailsHint: "Max.250 characters",
   },
   {
-    id: 8,
+    id: 18,
     label: "Museum",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
   {
-    id: 9,
+    id: 19,
     label:
       "Artifacts (classification in terms of academic/non‑curriculum/Area)",
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
-  { id: 10, label: "Ladies Common Room", maxDigits: 1 },
+  { id: 20, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
 export default function InfrastructureForm({ setCountValue }) {
@@ -95,33 +95,63 @@ export default function InfrastructureForm({ setCountValue }) {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form1InfrastructureType, errorInfrastructureType] = useField(
-    "form1InfrastructureType"
+  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+    "form3InfrastructureType"
   );
 
-  const [infra1, meta1] = useField("form1Infrastructure1");
-  const [form1InfrastructureAuxilliary, errorform1InfrastructureAuxilliary] =
-    useField("form1InfrastructureAuxilliary");
-
-  const [infra2, meta2] = useField("form1Infrastructure2");
-  const [infra2Y1, meta2Y1] = useField("form1Infrastructure2Year1");
-  const [infra2Y2, meta2Y2] = useField("form1Infrastructure2Year2");
-  const [infra2Y3, meta2Y3] = useField("form1Infrastructure2Year3");
-  const [infra21, meta21] = useField("form1Infrastructure21");
-  const [form1Infrastructure2Doc, meta2Doc] = useField(
-    "form1Infrastructure2Doc"
+  const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
+    "form3Infrastructure1"
   );
-  const [form1Infrastructure3, meta3] = useField("form1Infrastructure3");
-  const [infra4, meta4] = useField("form1Infrastructure4");
-  const [infra41, meta41] = useField("form1Infrastructure41");
-  const [infra42, meta42] = useField("form1Infrastructure42");
-  const [form1Infrastructure4Doc, meta4Doc] = useField(
-    "form1Infrastructure4Doc"
+  const [form3InfrastructureAuxilliary, errorform3InfrastructureAuxilliary] =
+    useField("form3InfrastructureAuxilliary");
+
+  const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
+    "form3Infrastructure2"
+  );
+  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
+    "form3Infrastructure2Year1"
+  );
+  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
+    "form3Infrastructure2Year2"
+  );
+  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
+    "form3Infrastructure2Year3"
+  );
+  const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
+    "form3Infrastructure21"
+  );
+  const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
+    "form3Infrastructure2Doc"
+  );
+  const [form3Infrastructure3, errorForm3Infrastructure3] = useField(
+    "form3Infrastructure3"
+  );
+  const [form3Infrastructure3Other, errorForm3Infrastructure3Other] = useField(
+    "form3Infrastructure3Other"
   );
 
-  const [form1Infrastructure5, meta5] = useField("form1Infrastructure5");
+  const [form3Infrastructure4, errorForm3Infrastructure4] = useField(
+    "form3Infrastructure4"
+  );
+  const [form3Infrastructure41, errorForm3Infrastructure41] = useField(
+    "form3Infrastructure41"
+  );
+  const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
+    "form3Infrastructure42"
+  );
+  const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
+    "form3Infrastructure4Doc"
+  );
 
-  const [form1Infrastructures6, meta6] = useField("form1Infrastructures6");
+  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
+    "form3Infrastructure5"
+  );
+
+  const [form3Infrastructures6, errorForm3Infrastructures6] = useField(
+    "form3Infrastructures6"
+  );
+  const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
+    useField("form3Infrastructures6Other");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -191,31 +221,31 @@ export default function InfrastructureForm({ setCountValue }) {
           };
         });
 
-      setFieldValue("form1Infrastructure1", essentials);
-      setFieldValue("form1InfrastructureAuxilliary", auxiliaries);
+      setFieldValue("form3Infrastructure1", essentials);
+      setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
       setFieldValue(
-        "form1Infrastructure2",
+        "form3Infrastructure2",
         res?.learningResources?.percentageOfExpenditure
       );
 
       setFieldValue(
-        "form1Infrastructure2Year1",
+        "form3Infrastructure2Year1",
         res?.learningResources?.expenditureOnBooks?.year1
       );
       setFieldValue(
-        "form1Infrastructure2Year2",
+        "form3Infrastructure2Year2",
         res?.learningResources?.expenditureOnBooks?.year2
       );
       setFieldValue(
-        "form1Infrastructure2Year3",
+        "form3Infrastructure2Year3",
         res?.learningResources?.expenditureOnBooks?.year3
       );
-      setFieldValue("form1Infrastructure21", [
+      setFieldValue("form3Infrastructure21", [
         res?.learningResources?.totalExpenditureExcludingSalary,
       ]);
       setFieldValue(
-        "form1Infrastructure2Doc",
+        "form3Infrastructure2Doc",
         res?.learningResources?.supportingDocuments || [
           {
             purpose: "",
@@ -226,28 +256,32 @@ export default function InfrastructureForm({ setCountValue }) {
         ]
       );
       setFieldValue(
-        "form1Infrastructure3",
+        "form3Infrastructure3",
         res?.researchResources?.supportingDocuments.map((item) => ({
           optionId: item?.optionId,
           documents: item,
         }))
       );
+      setFieldValue(
+        "form3Infrastructure3Other",
+        res?.researchResources?.otherResourceDetails
+      );
 
       setFieldValue(
-        "form1Infrastructure41",
+        "form3Infrastructure41",
         res?.itInfrastructure?.studentComputerRatio
       );
 
       setFieldValue(
-        "form1Infrastructure4",
+        "form3Infrastructure4",
         res?.itInfrastructure?.totalBandwidthMbps
       );
       setFieldValue(
-        "form1Infrastructure42",
+        "form3Infrastructure42",
         res?.itInfrastructure?.desktopsLaptopsForStudentsCount
       );
       setFieldValue(
-        "form1Infrastructure4Doc",
+        "form3Infrastructure4Doc",
         res?.itInfrastructure?.supportingDocuments || [
           {
             purpose: "",
@@ -258,18 +292,22 @@ export default function InfrastructureForm({ setCountValue }) {
         ]
       );
       setFieldValue(
-        "form1Infrastructure5",
+        "form3Infrastructure5",
         res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
           optionId: item?.optionId,
           documents: item,
         }))
       );
       setFieldValue(
-        "form1Infrastructures6",
+        "form3Infrastructures6",
         res?.innovationResources?.supportingDocuments.map((item) => ({
           optionId: item?.optionId,
           documents: item,
         }))
+      );
+      setFieldValue(
+        "form3Infrastructures6Other",
+        res?.innovationResources?.otherResourcesdetails
       );
       setCountValue(6);
     } catch (err) {
@@ -280,7 +318,7 @@ export default function InfrastructureForm({ setCountValue }) {
   return (
     <Grid container direction="column" spacing={3}>
       {/* 3.1 Physical Infrastructure */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -306,20 +344,20 @@ export default function InfrastructureForm({ setCountValue }) {
               <Box>
                 <Button
                   variant={
-                    values?.form1InfrastructureType === "Essential"
+                    values?.form3InfrastructureType === "Essential"
                       ? "contained"
                       : "outlined"
                   }
                   onClick={() => {
-                    setFieldValue("form1InfrastructureType", "Essential");
+                    setFieldValue("form3InfrastructureType", "Essential");
                   }}
                 >
                   Essential
                 </Button>
-                {getIn(touched, "form1Infrastructure1") &&
-                  typeof getIn(errors, "form1Infrastructure1") === "string" && (
+                {getIn(touched, "form3Infrastructure1") &&
+                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form1Infrastructure1")}
+                      {getIn(errors, "form3Infrastructure1")}
                     </Typography>
                   )}
               </Box>
@@ -327,36 +365,36 @@ export default function InfrastructureForm({ setCountValue }) {
               <Box>
                 <Button
                   variant={
-                    values?.form1InfrastructureType === "Auxilliary"
+                    values?.form3InfrastructureType === "Auxilliary"
                       ? "contained"
                       : "outlined"
                   }
                   onClick={() => {
-                    setFieldValue("form1InfrastructureType", "Auxilliary");
+                    setFieldValue("form3InfrastructureType", "Auxilliary");
                   }}
                 >
                   Auxilliary
                 </Button>
-                {getIn(touched, "form1InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form1InfrastructureAuxilliary") ===
+                {getIn(touched, "form3InfrastructureAuxilliary") &&
+                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
                     "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form1InfrastructureAuxilliary")}
+                      {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
                   )}
               </Box>
             </Box>
 
-            {values?.form1InfrastructureType === "Essential" ? (
+            {values?.form3InfrastructureType === "Essential" ? (
               <FacilitiesTable
-                name={infra1.name}
-                value={infra1.value}
+                name={form3Infrastructure1.name}
+                value={form3Infrastructure1.value}
                 FACILITIES={table1}
               />
             ) : (
               <FacilitiesTable2
-                name={form1InfrastructureAuxilliary.name}
-                value={form1InfrastructureAuxilliary.value}
+                name={form3InfrastructureAuxilliary.name}
+                value={form3InfrastructureAuxilliary.value}
                 FACILITIES={table2}
               />
             )}
@@ -365,7 +403,7 @@ export default function InfrastructureForm({ setCountValue }) {
       </Grid>
 
       {/* 3.2 Learning Resources */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -376,25 +414,28 @@ export default function InfrastructureForm({ setCountValue }) {
               Percentage of expenditure on books, e-books and digital resources
               (INR in lakhs)
             </Typography>
-            <AutoFieldText name={infra2.name} value={infra2.value} />
+            <AutoFieldText
+              name={form3Infrastructure2.name}
+              value={form3Infrastructure2.value}
+            />
 
             <Typography sx={{ mt: 2 }}>
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
             </Typography>
             <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
               <YearField
-                name={infra2Y1.name}
-                value={infra2Y1.value}
+                name={form3Infrastructure2Year1.name}
+                value={form3Infrastructure2Year1.value}
                 label="Year 1"
               />
               <YearField
-                name={infra2Y2.name}
-                value={infra2Y2.value}
+                name={form3Infrastructure2Year2.name}
+                value={form3Infrastructure2Year2.value}
                 label="Year 2"
               />
               <YearField
-                name={infra2Y3.name}
-                value={infra2Y3.value}
+                name={form3Infrastructure2Year3.name}
+                value={form3Infrastructure2Year3.value}
                 label="Year 3"
               />
             </Box>
@@ -403,8 +444,8 @@ export default function InfrastructureForm({ setCountValue }) {
               3.2.2 Total revenue expenditure excluding salary year-wise
             </Typography>
             <FinancialYearField
-              name={infra21.name}
-              value={infra21.value}
+              name={form3Infrastructure21.name}
+              value={form3Infrastructure21.value}
               option={[
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
               ]}
@@ -412,13 +453,13 @@ export default function InfrastructureForm({ setCountValue }) {
             />
 
             <Grid container>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {form1Infrastructure2Doc.value.map((item, idx) => (
+                {form3Infrastructure2Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -430,33 +471,38 @@ export default function InfrastructureForm({ setCountValue }) {
                   >
                     <SuportingDocument
                       QuestionId={"3.2"}
-                      nameFile={`form1Infrastructure2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Infrastructure2Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Infrastructure2Doc[${idx}].purpose`}
+                      nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
+                      namePurpose={`form3Infrastructure2Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
+                        const updated = form3Infrastructure2Doc.value.map(
+                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveStep({ form3Infrastructure2Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
+                        const updated = form3Infrastructure2Doc.value.map(
+                          (d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveStep({ form3Infrastructure2Doc: updated })
+                        );
                       }}
                     />
 
-                    {form1Infrastructure2Doc.value.length > 1 && (
+                    {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("form1Infrastructure2Doc", idx)
+                          handleRemove("form3Infrastructure2Doc", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -465,12 +511,12 @@ export default function InfrastructureForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form1Infrastructure2Doc.value.length - 1 &&
-                      form1Infrastructure2Doc.value.length < 5 && (
+                    {idx === form3Infrastructure2Doc.value.length - 1 &&
+                      form3Infrastructure2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Infrastructure2Doc", "3.2")
+                            handleAdd("form3Infrastructure2Doc", "3.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -487,7 +533,7 @@ export default function InfrastructureForm({ setCountValue }) {
       </Grid>
 
       {/* 3.3 Research Resources */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -497,9 +543,9 @@ export default function InfrastructureForm({ setCountValue }) {
 
             <MultiSelectCheckboxField
               QuestionId="3.3"
-              name="form1Infrastructure3"
-              value={form1Infrastructure3.value}
-              otherDetailsName="form1Infrastructure3Other"
+              name="form3Infrastructure3"
+              value={form3Infrastructure3.value}
+              otherDetailsName="form3Infrastructure3Other"
               options={[
                 "e – journals / consortia membership/subscription",
                 "Membership/subscription of e – Shodh Sindhu",
@@ -515,7 +561,7 @@ export default function InfrastructureForm({ setCountValue }) {
       </Grid>
 
       {/* 3.4 IT Infrastructure */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -535,8 +581,8 @@ export default function InfrastructureForm({ setCountValue }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={infra4.name}
-                    value={infra4.value}
+                    name={form3Infrastructure4.name}
+                    value={form3Infrastructure4.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -546,7 +592,10 @@ export default function InfrastructureForm({ setCountValue }) {
                   3.4.2.1 Number of desktops/laptops available for student usage
                 </Typography>
                 <FormControl component="fieldset">
-                  <AutoFieldText name={infra41.name} value={infra41.value} />
+                  <AutoFieldText
+                    name={form3Infrastructure41.name}
+                    value={form3Infrastructure41.value}
+                  />
                 </FormControl>
               </Grid>
               <Grid>
@@ -556,23 +605,26 @@ export default function InfrastructureForm({ setCountValue }) {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta42.touched && meta42.error)}
+                  error={Boolean(
+                    errorForm3Infrastructure42.touched &&
+                      errorForm3Infrastructure42.error
+                  )}
                 >
                   <InputTextField
-                    name={infra42.name}
-                    value={infra42.value}
+                    name={form3Infrastructure42.name}
+                    value={form3Infrastructure42.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
-                {form1Infrastructure4Doc.value.map((item, idx) => (
+                {form3Infrastructure4Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -584,38 +636,38 @@ export default function InfrastructureForm({ setCountValue }) {
                   >
                     <SuportingDocument
                       QuestionId={"3.4"}
-                      nameFile={`form1Infrastructure4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Infrastructure4Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Infrastructure4Doc[${idx}].purpose`}
+                      nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form3Infrastructure4Doc[${idx}].previewUrl`}
+                      namePurpose={`form3Infrastructure4Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form1Infrastructure4Doc.value.map(
+                        const updated = form3Infrastructure4Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveStep({ form1Infrastructure4Doc: updated })
+                          saveStep({ form3Infrastructure4Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form1Infrastructure4Doc.value.map(
+                        const updated = form3Infrastructure4Doc.value.map(
                           (d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveStep({ form1Infrastructure4Doc: updated })
+                          saveStep({ form3Infrastructure4Doc: updated })
                         );
                       }}
                     />
 
-                    {form1Infrastructure4Doc.value.length > 1 && (
+                    {form3Infrastructure4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("form1Infrastructure4Doc", idx)
+                          handleRemove("form3Infrastructure4Doc", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -624,12 +676,12 @@ export default function InfrastructureForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {idx === form1Infrastructure4Doc.value.length - 1 &&
-                      form1Infrastructure4Doc.value.length < 5 && (
+                    {idx === form3Infrastructure4Doc.value.length - 1 &&
+                      form3Infrastructure4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Infrastructure4Doc", "3.4")
+                            handleAdd("form3Infrastructure4Doc", "3.4")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -646,7 +698,7 @@ export default function InfrastructureForm({ setCountValue }) {
       </Grid>
 
       {/* 3.5 Divyangjan-friendly Facilities */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -658,8 +710,8 @@ export default function InfrastructureForm({ setCountValue }) {
 
             <MultiSelectCheckboxField
               QuestionId="3.5"
-              name="form1Infrastructure5"
-              value={form1Infrastructure5.value}
+              name="form3Infrastructure5"
+              value={form3Infrastructure5.value}
               options={[
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
                 "Divyangjan-friendly washrooms",
@@ -673,7 +725,7 @@ export default function InfrastructureForm({ setCountValue }) {
       </Grid>
 
       {/* 3.6 Innovation Resources */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -682,13 +734,13 @@ export default function InfrastructureForm({ setCountValue }) {
             </Box>
 
             <MultiSelectCheckboxField
-              name="form1Infrastructures6"
-              value={form1Infrastructures6.value}
+              name="form3Infrastructures6"
+              value={form3Infrastructures6.value}
               options={[
                 "Innovation/tinkering labs",
                 "Any other, please specify",
               ]}
-              otherDetailsName="form1Infrastructures6Other"
+              otherDetailsName="form3Infrastructures6Other"
             />
           </CardContent>
         </Card>
