@@ -40,6 +40,10 @@ import {
   Divider,
   Badge,
   useTheme,
+  LinearProgress,
+  styled,
+  alpha,
+  useMediaQuery,
 } from "@mui/material";
 import {
   Add as AddIcon,
@@ -50,6 +54,8 @@ import {
   Group as GroupIcon,
   CheckCircle as CheckCircleIcon,
   Cancel as CancelIcon,
+  Close as CloseIcon,
+  FilterList as FilterListIcon,
 } from "@mui/icons-material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -64,23 +70,75 @@ import {
 import { handleError, ERROR_TYPES, isErrorType } from "@/utils/errorHandler";
 import { useAuth } from "@/context/AuthContext";
 
+// Styled Components
+const StyledCard = styled(Card)(({ theme }) => ({
+  borderRadius: "12px",
+  boxShadow: "0 4px 20px 0 rgba(0,0,0,0.08)",
+  transition: "transform 0.3s, box-shadow 0.3s",
+  "&:hover": {
+    transform: "translateY(-4px)",
+    boxShadow: "0 8px 24px 0 rgba(0,0,0,0.12)",
+  },
+}));
+
+const DialogHeader = styled(DialogTitle)(({ theme }) => ({
+  backgroundColor: theme.palette.primary.main,
+  color: theme.palette.common.white,
+  padding: theme.spacing(2, 3),
+  "& .MuiTypography-root": {
+    display: "flex",
+    alignItems: "center",
+    gap: theme.spacing(1.5),
+    fontWeight: 600,
+  },
+}));
+
+const StatusBadge = styled(Badge)(({ theme, status }) => {
+  let color;
+  if (status === "ACTIVE") color = theme.palette.success.main;
+  else color = theme.palette.error.main;
+
+  return {
+    "& .MuiBadge-badge": {
+      backgroundColor: color,
+      color: color,
+      boxShadow: `0 0 0 2px ${theme.palette.background.paper}`,
+    },
+  };
+});
+
+const statusOptions = [
+  { value: "ACTIVE", label: "ACTIVE" },
+  { value: "INACTIVE", label: "INACTIVE" },
+];
+
+const statusColors = {
+  ACTIVE: "success",
+  INACTIVE: "error",
+};
+
 // Validation Schema
 const userValidationSchema = Yup.object({
   firstName: Yup.string()
-    .matches(/^[A-Za-z]+$/, "First name must contain only letters")
-    .min(2, "First name must be at least 2 characters")
-    .max(50, "First name must not exceed 50 characters")
+    .matches(
+      /^[A-Za-z.()/',& \-\s]{5,250}$/,
+      "Alphabet with space and special character like . ( ) / ' , & - are allowed."
+    )
     .required("First name is required"),
   lastName: Yup.string()
-    .matches(/^[A-Za-z]+$/, "Last name must contain only letters")
-    .min(2, "Last name must be at least 2 characters")
-    .max(50, "Last name must not exceed 50 characters")
+    // .matches(
+    //   /^[A-Za-z.()/',& \-\s]{5,250}$/,
+    //   "Alphabet with space and special character like . ( ) / ' , & - are allowed."
+    // )
     .required("Last name is required"),
   email: Yup.string()
-    .email("Invalid email format")
+    .matches(
+      /[A-Za-z0-9\._%+\-]+@[A-Za-z0-9\.\-]+\.[A-Za-z]{2,}/,
+      "Enter the proper email address"
+    )
     .required("Email is required"),
   mobile: Yup.string()
-    .matches(/^[0-9]{10}$/, "Mobile number must be exactly 10 digits")
+    .matches(/^[0-9]{10}$/, "Only 10 digit mobile no are allowed")
     .required("Mobile number is required"),
   orgId: Yup.number()
     .required("Organization is required")
@@ -88,13 +146,8 @@ const userValidationSchema = Yup.object({
   roleId: Yup.number()
     .required("Role is required")
     .min(1, "Please select a role"),
+  status: Yup.string().required("Status is required"),
 });
-
-const statusColors = {
-  registered: "success",
-  pending: "warning",
-  inactive: "error",
-};
 
 const ManageUser = () => {
   const theme = useTheme();
@@ -118,10 +171,11 @@ const ManageUser = () => {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState("");
   const [isOrgRolesLoading, setIsOrgRolesLoading] = useState(false);
-  const { roles, userInfo } = useAuth();
+  const { userInfo } = useAuth();
   const userId = userInfo?.userId?.toLowerCase();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // Define handleSubmit first
+  // Add and Edit Users
   const handleSubmit = async (values) => {
     try {
       const payload = {
@@ -131,7 +185,7 @@ const ManageUser = () => {
       };
 
       if (editMode) {
-        payload.username = selectedUser.username;
+        payload.username = selectedUser.userName;
         await updateUser(payload);
         showSnackbar("User updated successfully!", "success");
       } else {
@@ -196,9 +250,9 @@ const ManageUser = () => {
     }
   };
 
-  // Now initialize formik after handleSubmit is defined
   const formik = useFormik({
     initialValues: {
+      username: "",
       firstName: "",
       lastName: "",
       email: "",
@@ -206,18 +260,15 @@ const ManageUser = () => {
       orgId: "",
       roleId: "",
       roleGroupId: "",
+      status: "",
     },
     validationSchema: userValidationSchema,
-    onSubmit: handleSubmit, // Now this reference is valid
+    onSubmit: handleSubmit,
   });
 
   const handleOrgChange = async (orgId) => {
     formik.setFieldValue("orgId", orgId);
-
-    // Only reset roleId if not in edit mode
-    if (!editMode) {
-      formik.setFieldValue("roleId", "");
-    }
+    formik.setFieldValue("roleId", "");
 
     if (!orgId) {
       formik.setFieldValue("roleGroupId", "");
@@ -240,7 +291,6 @@ const ManageUser = () => {
           }));
           setFilteredRoles(roles);
 
-          // If in edit mode and the user's role exists in the new org's roles, keep it
           if (editMode && selectedUser) {
             const userRole = roles.find(
               (role) => role.roleId === selectedUser.roleMaster?.roleId
@@ -299,7 +349,6 @@ const ManageUser = () => {
         setOrganizations(response.data);
       } else {
         setOrganizations([]);
-        // showSnackbar("Invalid organizations data format", "error");
       }
     } catch (error) {
       console.error("Failed to fetch organizations:", error);
@@ -313,22 +362,20 @@ const ManageUser = () => {
       setEditMode(true);
       setSelectedUser(user);
 
-      console.log(user);
+      console.log("User being edited:", user); // Check if status exists
 
-      // Set basic form values
       formik.setValues({
-        userName: user.userName,
+        username: user.userName,
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
         mobile: user.mobile.toString(),
-        orgId: user.orgMaster.orgId || "",
-        roleGroupId: user.roleMaster.roleGroup.roleGroupId || "",
-        roleId: user.roleMaster.roleId || "",
-        roleName: user.roleMaster.roleName || "",
+        orgId: user.orgMaster?.orgId || "",
+        roleGroupId: user.roleMaster?.roleGroup?.roleGroupId || "",
+        roleId: user.roleMaster?.roleId || "",
+        status: user.status, // Ensure status is set
       });
 
-      // If user has an orgId, load the org and roles
       if (user.orgMaster?.orgId) {
         try {
           setIsOrgRolesLoading(true);
@@ -344,8 +391,6 @@ const ManageUser = () => {
                 roleName: role.roleName,
               }));
               setFilteredRoles(roles);
-
-              // Set the roleId after roles are loaded
               formik.setFieldValue("roleId", user.roleMaster?.roleId || "");
             } else {
               setFilteredRoles([]);
@@ -363,6 +408,7 @@ const ManageUser = () => {
       setEditMode(false);
       setSelectedUser(null);
       formik.resetForm();
+      formik.setFieldValue("status", "ACTIVE"); // Reset to default
       setFilteredRoles([]);
     }
     setDialogOpen(true);
@@ -442,22 +488,28 @@ const ManageUser = () => {
       let comparison = 0;
       let aValue, bValue;
 
-      if (orderBy === "orgName") {
-        const orgA = organizations.find((org) => org.orgId === a.orgId);
-        const orgB = organizations.find((org) => org.orgId === b.orgId);
-        aValue = orgA?.orgName || "";
-        bValue = orgB?.orgName || "";
-      } else if (orderBy === "status") {
-        aValue = a.status || "";
-        bValue = b.status || "";
-      } else {
-        aValue = a[orderBy] || "";
-        bValue = b[orderBy] || "";
-      }
-
-      if (orderBy === "mobile") {
-        aValue = parseInt(aValue, 10) || 0;
-        bValue = parseInt(bValue, 10) || 0;
+      switch (orderBy) {
+        case "name":
+          aValue = `${a.firstName} ${a.lastName}`.toLowerCase();
+          bValue = `${b.firstName} ${b.lastName}`.toLowerCase();
+          break;
+        case "orgName":
+          const orgA = organizations.find((org) => org.orgId === a.orgId);
+          const orgB = organizations.find((org) => org.orgId === b.orgId);
+          aValue = orgA?.orgName?.toLowerCase() || "";
+          bValue = orgB?.orgName?.toLowerCase() || "";
+          break;
+        case "role":
+          aValue = a.roleMaster?.roleName?.toLowerCase() || "";
+          bValue = b.roleMaster?.roleName?.toLowerCase() || "";
+          break;
+        case "mobile":
+          aValue = parseInt(a.mobile, 10) || 0;
+          bValue = parseInt(b.mobile, 10) || 0;
+          break;
+        default:
+          aValue = a[orderBy]?.toString().toLowerCase() || "";
+          bValue = b[orderBy]?.toString().toLowerCase() || "";
       }
 
       if (aValue < bValue) comparison = -1;
@@ -486,132 +538,207 @@ const ManageUser = () => {
   }, [formik.values.roleGroupId]);
 
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
-      <Box sx={{ mb: 4 }}>
-        <Typography
-          variant="h4"
-          component="h1"
-          gutterBottom
-          sx={{
-            fontWeight: 700,
-            color: theme.palette.primary.main,
-            display: "flex",
-            alignItems: "center",
-            gap: 2,
-          }}
-        >
-          <PersonIcon fontSize="large" />
-          User Management
-        </Typography>
-      </Box>
-
-      <Card elevation={3} sx={{ mb: 3 }}>
+    <Container maxWidth="xl" sx={{ py: 1 }}>
+      <StyledCard>
         <CardHeader
-          title="User Overview"
-          subheader={`Total ${users.length} users`}
+          title={
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <Typography variant="h6" fontWeight="bold">
+                User Directory
+              </Typography>
+              <Chip
+                label={`${users.length} users`}
+                size="small"
+                color="primary"
+                variant="outlined"
+              />
+            </Box>
+          }
+          subheader={
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 1 }}>
+              <FilterListIcon color="action" fontSize="small" />
+              <Typography variant="body2" color="text.secondary">
+                Filter and manage user accounts
+              </Typography>
+            </Box>
+          }
           action={
             <Button
               variant="contained"
               startIcon={<AddIcon />}
               onClick={() => handleDialogOpen()}
               sx={{
-                bgcolor: "primary.main",
-                "&:hover": {
-                  bgcolor: "primary.dark",
-                },
+                borderRadius: "12px",
+                textTransform: "none",
+                px: 3,
+                py: 1,
               }}
             >
               New User
             </Button>
           }
+          sx={{
+            borderBottom: `1px solid ${theme.palette.divider}`,
+            "& .MuiCardHeader-action": {
+              alignSelf: "center",
+              mt: 0,
+            },
+          }}
         />
         <Divider />
         <CardContent>
-          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              mb: 3,
+              flexDirection: isMobile ? "column" : "row",
+              gap: isMobile ? 2 : 0,
+            }}
+          >
             <Tabs
               value={tabValue}
               onChange={handleTabChange}
               sx={{
-                "& .MuiTabs-indicator": {
-                  height: 4,
-                  borderRadius: "4px 4px 0 0",
+                minHeight: "auto",
+                "& .MuiTabs-flexContainer": {
+                  gap: 1,
+                },
+                "& .MuiTab-root": {
+                  minHeight: "auto",
+                  padding: "8px 16px",
+                  borderRadius: "8px",
+                  textTransform: "none",
+                  minWidth: "auto",
+                  "&.Mui-selected": {
+                    backgroundColor: alpha(theme.palette.primary.main, 0.1),
+                    color: theme.palette.primary.main,
+                  },
                 },
               }}
             >
               <Tab
                 label="All Users"
-                icon={<GroupIcon />}
+                icon={<GroupIcon fontSize="small" />}
                 iconPosition="start"
               />
               <Tab
                 label="By Organization"
-                icon={<BusinessIcon />}
+                icon={<BusinessIcon fontSize="small" />}
                 iconPosition="start"
               />
             </Tabs>
 
-            <TextField
-              variant="outlined"
-              size="small"
-              placeholder="Search users..."
-              value={searchTerm}
-              onChange={handleSearchChange}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon color="action" />
-                  </InputAdornment>
-                ),
-                sx: {
-                  borderRadius: 2,
-                  backgroundColor: theme.palette.background.paper,
-                },
+            <Box
+              sx={{
+                display: "flex",
+                gap: 2,
+                width: isMobile ? "100%" : "auto",
               }}
-              sx={{ minWidth: 300 }}
-            />
-          </Box>
+            >
+              {tabValue === 1 && (
+                <FormControl sx={{ minWidth: 200 }} size="small">
+                  <InputLabel>Organization</InputLabel>
+                  <Select
+                    value={filterOrg}
+                    onChange={(e) => handleOrgFilter(e.target.value)}
+                    label="Organization"
+                    sx={{
+                      borderRadius: "12px",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                      },
+                    }}
+                  >
+                    <MenuItem value="">All Organizations</MenuItem>
+                    {organizations.map((org) => (
+                      <MenuItem key={org.orgId} value={org.orgId}>
+                        {org.orgName}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              )}
 
-          {tabValue === 1 && (
-            <Box sx={{ mb: 3 }}>
-              <FormControl sx={{ minWidth: 250 }} size="small">
-                <InputLabel>Filter by Organization</InputLabel>
-                <Select
-                  value={filterOrg}
-                  onChange={(e) => handleOrgFilter(e.target.value)}
-                  label="Filter by Organization"
-                  sx={{ borderRadius: 2 }}
-                >
-                  <MenuItem value="">All Organizations</MenuItem>
-                  {organizations.map((org) => (
-                    <MenuItem key={org.orgId} value={org.orgId}>
-                      {org.orgName}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+              <TextField
+                variant="outlined"
+                size="small"
+                placeholder="Search users..."
+                value={searchTerm}
+                onChange={handleSearchChange}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon color="action" />
+                    </InputAdornment>
+                  ),
+                  endAdornment: searchTerm && (
+                    <InputAdornment position="end">
+                      <IconButton
+                        size="small"
+                        onClick={() => setSearchTerm("")}
+                        edge="end"
+                      >
+                        <CloseIcon fontSize="small" />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                  sx: {
+                    borderRadius: "12px",
+                    backgroundColor: theme.palette.background.paper,
+                  },
+                }}
+                sx={{
+                  width: isMobile ? "100%" : 300,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "12px",
+                  },
+                }}
+              />
             </Box>
-          )}
+          </Box>
 
           <TableContainer
             component={Paper}
             elevation={0}
-            sx={{ borderRadius: 2 }}
+            sx={{
+              borderRadius: "12px",
+              border: `1px solid ${theme.palette.divider}`,
+              overflow: "hidden",
+            }}
           >
+            {loading && <LinearProgress />}
             <Table>
               <TableHead sx={{ bgcolor: theme.palette.grey[50] }}>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 600, width: "250px" }}>
+                  <TableCell sx={{ fontWeight: 700, width: "250px" }}>
                     <TableSortLabel
-                      active={orderBy === "firstName"}
-                      direction={orderBy === "firstName" ? order : "asc"}
-                      onClick={() => handleRequestSort("firstName")}
+                      active={orderBy === "name"}
+                      direction={orderBy === "name" ? order : "asc"}
+                      onClick={() => handleRequestSort("name")}
                     >
                       User
                     </TableSortLabel>
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Email</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Contact</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>
+                  <TableCell sx={{ fontWeight: 700 }}>
+                    <TableSortLabel
+                      active={orderBy === "email"}
+                      direction={orderBy === "email" ? order : "asc"}
+                      onClick={() => handleRequestSort("email")}
+                    >
+                      Email
+                    </TableSortLabel>
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>
+                    <TableSortLabel
+                      active={orderBy === "mobile"}
+                      direction={orderBy === "mobile" ? order : "asc"}
+                      onClick={() => handleRequestSort("mobile")}
+                    >
+                      Contact
+                    </TableSortLabel>
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>
                     <TableSortLabel
                       active={orderBy === "orgName"}
                       direction={orderBy === "orgName" ? order : "asc"}
@@ -620,8 +747,16 @@ const ManageUser = () => {
                       Organization
                     </TableSortLabel>
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Role</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>
+                  <TableCell sx={{ fontWeight: 700 }}>
+                    <TableSortLabel
+                      active={orderBy === "role"}
+                      direction={orderBy === "role" ? order : "asc"}
+                      onClick={() => handleRequestSort("role")}
+                    >
+                      Role
+                    </TableSortLabel>
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>
                     <TableSortLabel
                       active={orderBy === "status"}
                       direction={orderBy === "status" ? order : "asc"}
@@ -630,22 +765,51 @@ const ManageUser = () => {
                       Status
                     </TableSortLabel>
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Actions</TableCell>
+                  <TableCell sx={{ fontWeight: 700 }} align="right">
+                    Actions
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {loading ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
+                    <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
                       <CircularProgress />
+                      <Typography variant="body2" sx={{ mt: 2 }}>
+                        Loading users...
+                      </Typography>
                     </TableCell>
                   </TableRow>
                 ) : paginatedUsers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
-                      <Typography variant="body2" color="text.secondary">
-                        No users found
-                      </Typography>
+                    <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: 1,
+                        }}
+                      >
+                        <PersonIcon
+                          color="disabled"
+                          sx={{ fontSize: 60, opacity: 0.5 }}
+                        />
+                        <Typography variant="h6" color="text.secondary">
+                          No users found
+                        </Typography>
+                        {searchTerm && (
+                          <Button
+                            variant="outlined"
+                            color="primary"
+                            onClick={() => setSearchTerm("")}
+                            startIcon={<CloseIcon />}
+                            size="small"
+                          >
+                            Clear search
+                          </Button>
+                        )}
+                      </Box>
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -655,30 +819,30 @@ const ManageUser = () => {
                         <Box
                           sx={{ display: "flex", alignItems: "center", gap: 2 }}
                         >
-                          <Avatar sx={{ bgcolor: theme.palette.primary.main }}>
+                          <Avatar
+                            sx={{
+                              bgcolor: theme.palette.primary.main,
+                              width: 40,
+                              height: 40,
+                            }}
+                          >
                             {user.firstName?.charAt(0)}
                             {user.lastName?.charAt(0)}
                           </Avatar>
                           <Box>
-                            <Typography variant="subtitle2">
+                            <Typography variant="subtitle2" fontWeight="medium">
                               {user.firstName} {user.lastName}
                             </Typography>
                           </Box>
                         </Box>
                       </TableCell>
                       <TableCell>
-                        <Box
-                          sx={{ display: "flex", alignItems: "center", gap: 2 }}
-                        >
-                          <Box>
-                            <Typography variant="body2" color="text.secondary">
-                              {user.email}
-                            </Typography>
-                          </Box>
-                        </Box>
+                        <Typography variant="body2">{user.email}</Typography>
                       </TableCell>
                       <TableCell>
-                        <Typography variant="body2">{user.mobile}</Typography>
+                        <Typography variant="body2">
+                          +91 {user.mobile}
+                        </Typography>
                       </TableCell>
                       <TableCell>
                         <Chip
@@ -686,38 +850,46 @@ const ManageUser = () => {
                           size="small"
                           variant="outlined"
                           color="primary"
-                          onClick={() => {}}
+                          sx={{ borderRadius: "15px" }}
                         />
                       </TableCell>
                       <TableCell>
                         <Chip
                           label={
-                            user.orgMaster?.roleGroup?.roleGroupName || "N/A"
+                            user.roleMaster?.roleName ||
+                            user.orgMaster?.roleGroup?.roleGroupName ||
+                            "N/A"
                           }
                           size="small"
                           color="secondary"
-                          onClick={() => {}}
+                          sx={{ borderRadius: "15px" }}
                         />
                       </TableCell>
                       <TableCell>
-                        <Badge
-                          color={
-                            statusColors[user.status?.toLowerCase()] ||
-                            "default"
-                          }
-                          badgeContent=" "
-                          variant="dot"
-                          anchorOrigin={{
-                            vertical: "top",
-                            horizontal: "left",
-                          }}
-                          sx={{ mr: 1 }}
-                        />
-                        <Typography variant="body2" component="span">
-                          {user.status}
-                        </Typography>
+                        <Box sx={{ display: "flex", alignItems: "center" }}>
+                          <StatusBadge
+                            status={user.status}
+                            badgeContent=" "
+                            variant="dot"
+                            anchorOrigin={{
+                              vertical: "middle",
+                              horizontal: "left",
+                            }}
+                            sx={{ mr: 1.5 }}
+                          />
+                          <Typography
+                            variant="body2"
+                            color={
+                              user.status === "ACTIVE"
+                                ? "success.main"
+                                : "error.main"
+                            }
+                          >
+                            {user.status}
+                          </Typography>
+                        </Box>
                       </TableCell>
-                      <TableCell>
+                      <TableCell align="right">
                         <Tooltip title="Edit User">
                           <IconButton
                             onClick={() => handleDialogOpen(user)}
@@ -725,7 +897,10 @@ const ManageUser = () => {
                             size="small"
                             sx={{
                               "&:hover": {
-                                backgroundColor: theme.palette.primary.light,
+                                backgroundColor: alpha(
+                                  theme.palette.primary.main,
+                                  0.1
+                                ),
                               },
                             }}
                           >
@@ -748,10 +923,15 @@ const ManageUser = () => {
             page={page}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
-            sx={{ mt: 2 }}
+            sx={{
+              mt: 2,
+              "& .MuiTablePagination-toolbar": {
+                paddingLeft: 0,
+              },
+            }}
           />
         </CardContent>
-      </Card>
+      </StyledCard>
 
       <Dialog
         open={dialogOpen}
@@ -760,24 +940,19 @@ const ManageUser = () => {
         fullWidth
         PaperProps={{
           sx: {
-            borderRadius: 3,
+            borderRadius: "16px",
             boxShadow: theme.shadows[10],
+            overflow: "hidden",
           },
         }}
       >
-        <DialogTitle
-          sx={{
-            bgcolor: theme.palette.primary.main,
-            color: theme.palette.common.white,
-            py: 2,
-          }}
-        >
-          <Typography variant="h6" component="div">
-            {editMode ? "Edit User Details" : "Create New User"}
-          </Typography>
-        </DialogTitle>
+        <DialogHeader>
+          <PersonIcon />
+          {editMode ? "Edit User Details" : "Create New User"}
+        </DialogHeader>
+
         <form onSubmit={formik.handleSubmit}>
-          <DialogContent sx={{ py: 3 }}>
+          <DialogContent sx={{ py: 3, px: 3 }}>
             <Grid container spacing={3}>
               <Grid item xs={12} sm={6}>
                 <TextField
@@ -785,10 +960,7 @@ const ManageUser = () => {
                   name="firstName"
                   label="First Name"
                   value={formik.values.firstName}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/[^A-Za-z]/g, "");
-                    formik.setFieldValue("firstName", value);
-                  }}
+                  onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.firstName && Boolean(formik.errors.firstName)
@@ -799,7 +971,7 @@ const ManageUser = () => {
                   variant="outlined"
                   size="small"
                   InputProps={{
-                    sx: { borderRadius: 2 },
+                    sx: { borderRadius: "12px" },
                   }}
                 />
               </Grid>
@@ -809,10 +981,7 @@ const ManageUser = () => {
                   name="lastName"
                   label="Last Name"
                   value={formik.values.lastName}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/[^A-Za-z]/g, "");
-                    formik.setFieldValue("lastName", value);
-                  }}
+                  onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.lastName && Boolean(formik.errors.lastName)
@@ -821,10 +990,11 @@ const ManageUser = () => {
                   variant="outlined"
                   size="small"
                   InputProps={{
-                    sx: { borderRadius: 2 },
+                    sx: { borderRadius: "12px" },
                   }}
                 />
               </Grid>
+
               <Grid item xs={12}>
                 <TextField
                   fullWidth
@@ -840,10 +1010,11 @@ const ManageUser = () => {
                   size="small"
                   disabled={editMode}
                   InputProps={{
-                    sx: { borderRadius: 2 },
+                    sx: { borderRadius: "12px" },
                   }}
                 />
               </Grid>
+
               <Grid item xs={12}>
                 <TextField
                   fullWidth
@@ -862,7 +1033,7 @@ const ManageUser = () => {
                   variant="outlined"
                   size="small"
                   InputProps={{
-                    sx: { borderRadius: 2 },
+                    sx: { borderRadius: "12px" },
                     startAdornment: (
                       <InputAdornment position="start">+91</InputAdornment>
                     ),
@@ -883,7 +1054,12 @@ const ManageUser = () => {
                     onChange={(e) => handleOrgChange(e.target.value)}
                     onBlur={formik.handleBlur}
                     label="Organization"
-                    sx={{ borderRadius: 2 }}
+                    sx={{
+                      borderRadius: "12px",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                      },
+                    }}
                   >
                     {organizations.map((org) => (
                       <MenuItem key={org.orgId} value={org.orgId}>
@@ -917,7 +1093,12 @@ const ManageUser = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     label="Role"
-                    sx={{ borderRadius: 2 }}
+                    sx={{
+                      borderRadius: "12px",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                      },
+                    }}
                   >
                     <MenuItem value="" disabled>
                       {isOrgRolesLoading ? "Loading roles..." : "Select Role"}
@@ -933,13 +1114,59 @@ const ManageUser = () => {
                   )}
                 </FormControl>
               </Grid>
+
+              <Grid item xs={12}>
+                <FormControl
+                  fullWidth
+                  size="small"
+                  error={formik.touched.status && Boolean(formik.errors.status)}
+                >
+                  <InputLabel>Status</InputLabel>
+                  <Select
+                    name="status"
+                    value={formik.values.status}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    label="Status"
+                    sx={{
+                      borderRadius: "12px",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                      },
+                    }}
+                  >
+                    {statusOptions.map((option) => (
+                      <MenuItem key={option.value} value={option.value}>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                        >
+                          {option.value === "ACTIVE" ? (
+                            <CheckCircleIcon color="success" fontSize="small" />
+                          ) : (
+                            <CancelIcon color="error" fontSize="small" />
+                          )}
+                          {option.label}
+                        </Box>
+                      </MenuItem>
+                    ))}
+                  </Select>
+                  {formik.touched.status && formik.errors.status && (
+                    <FormHelperText>{formik.errors.status}</FormHelperText>
+                  )}
+                </FormControl>
+              </Grid>
             </Grid>
           </DialogContent>
+
           <DialogActions sx={{ p: 3, pt: 1 }}>
             <Button
               onClick={handleDialogClose}
               color="inherit"
-              sx={{ borderRadius: 2 }}
+              sx={{
+                borderRadius: "12px",
+                px: 3,
+                textTransform: "none",
+              }}
             >
               Cancel
             </Button>
@@ -948,15 +1175,16 @@ const ManageUser = () => {
               variant="contained"
               disabled={formik.isSubmitting}
               sx={{
-                borderRadius: 2,
+                borderRadius: "12px",
                 px: 3,
+                textTransform: "none",
                 "&:hover": {
                   bgcolor: "primary.dark",
                 },
               }}
             >
               {formik.isSubmitting ? (
-                <CircularProgress size={24} />
+                <CircularProgress size={24} color="inherit" />
               ) : editMode ? (
                 "Update User"
               ) : (
@@ -979,7 +1207,8 @@ const ManageUser = () => {
           sx={{
             width: "100%",
             boxShadow: theme.shadows[3],
-            borderRadius: 2,
+            borderRadius: "12px",
+            alignItems: "center",
           }}
           iconMapping={{
             success: <CheckCircleIcon fontSize="inherit" />,
