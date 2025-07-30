@@ -25,7 +25,9 @@ import {
 } from "@/components/Clarification/clarificationConstants";
 import InstitutionActionButtons from "./InstitutionActionButtons";
 import HistoryIcon from "@mui/icons-material/History";
+import MoreTimeIcon from "@mui/icons-material/MoreTime";
 import { useTranslation } from "react-i18next";
+import ExtensionDailog from "./ExtensionDailog";
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.common.black,
@@ -64,6 +66,8 @@ const ClarificationTable = ({
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
+  const [openExtention, setOpenExtention] = useState(false);
+  const [extentionData, setExtentionData] = useState({});
 
   useEffect(() => {
     if (!Array.isArray(data)) return;
@@ -283,104 +287,132 @@ const ClarificationTable = ({
   //   }
   // };
 
+  const handleExtend = (row) => {
+    setExtentionData(row);
+    setOpenExtention(true);
+  };
   return (
-    <TableContainer component={Paper} sx={{ mt: 2 }}>
-      <Table size="small" stickyHeader>
-        <TableHead>
-          <TableRow>
-            <StyledTableCell>
-              <strong>{t("Number")}</strong>
-            </StyledTableCell>
-            <StyledTableCell>
-              <strong>{t("Status")}</strong>
-            </StyledTableCell>
-            <StyledTableCell>
-              <strong>{t("Created_At")}</strong>
-            </StyledTableCell>
-            <StyledTableCell>
-              <strong>{t("Updated_At")}</strong>
-            </StyledTableCell>
-            <StyledTableCell align="center">
-              <strong>{t("Actions")}</strong>
-            </StyledTableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {data?.length > 0 &&
-            data.map((row, index) => (
-              <StyledTableRow key={row.id}>
-                <StyledTableCell>{row.number}</StyledTableCell>
-                <StyledTableCell>
-                  {getClarificationStatusLabel(row.status)}
-                </StyledTableCell>
-                <StyledTableCell>{row.createdAt}</StyledTableCell>
-                <StyledTableCell>{row.updatedAt}</StyledTableCell>
-                <StyledTableCell align="center">
-                  <Grid
-                    container
-                    spacing={2}
-                    alignItems={"center"}
-                    justifyContent={"center"}
-                  >
-                    <Grid size="auto"> {renderActionButton(row)}</Grid>
-                    <Grid size="auto">
-                      {" "}
-                      {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
-                        row?.status === STATUS_CLARIFICATIONS?.REQUIRED ||
-                        row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
-                        row?.status === STATUS_CLARIFICATIONS?.CLOSED) &&
-                        index === data.length - 1 && (
+    <>
+      <TableContainer component={Paper} sx={{ mt: 2 }}>
+        <Table size="small" stickyHeader>
+          <TableHead>
+            <TableRow>
+              <StyledTableCell>
+                <strong>{t("Number")}</strong>
+              </StyledTableCell>
+              <StyledTableCell>
+                <strong>{t("Status")}</strong>
+              </StyledTableCell>
+              <StyledTableCell>
+                <strong>{t("Created_At")}</strong>
+              </StyledTableCell>
+              <StyledTableCell>
+                <strong>{t("Updated_At")}</strong>
+              </StyledTableCell>
+              <StyledTableCell align="center">
+                <strong>{t("Actions")}</strong>
+              </StyledTableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {data?.length > 0 &&
+              data.map((row, index) => (
+                <StyledTableRow key={row.id}>
+                  <StyledTableCell>{row.number}</StyledTableCell>
+                  <StyledTableCell>
+                    {getClarificationStatusLabel(row.status)}
+                  </StyledTableCell>
+                  <StyledTableCell>{row.createdAt}</StyledTableCell>
+                  <StyledTableCell>{row.updatedAt}</StyledTableCell>
+                  <StyledTableCell align="center">
+                    <Grid
+                      container
+                      spacing={2}
+                      alignItems={"center"}
+                      justifyContent={"center"}
+                    >
+                      <Grid size="auto"> {renderActionButton(row)}</Grid>
+                      <Grid size="auto">
+                        {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
+                          row?.status === STATUS_CLARIFICATIONS?.REQUIRED ||
+                          row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
+                          row?.status === STATUS_CLARIFICATIONS?.CLOSED) &&
+                          index === data.length - 1 && (
+                            <Button
+                              variant="outlined"
+                              color="primary"
+                              size="small"
+                              onClick={() => onCheckHistory(row)}
+                              startIcon={<HistoryIcon />}
+                            >
+                              Change Log
+                            </Button>
+                          )}
+                      </Grid>
+                      {/*   {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
+                        <Grid size="auto">
                           <Button
-                            variant="outlined"
-                            color="primary"
+                            variant="contained"
+                            color="warning"
                             size="small"
-                            onClick={() => onCheckHistory(row)}
-                            startIcon={<HistoryIcon />}
+                            onClick={() => handleExtend(row)}
+                            startIcon={<MoreTimeIcon />}
                           >
-                            Change Log
+                            Extend
                           </Button>
+                        </Grid>
+                      )} */}
+                      {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
+                        index === data.length - 1 && (
+                          <Grid size="auto">
+                            <InstitutionActionButtons
+                              institution={institutionData}
+                              getInitData={getInitData}
+                              clarificationVer={row?.number}
+                            />
+                          </Grid>
                         )}
                     </Grid>
-                    {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
-                      index === data.length - 1 && (
-                        <Grid size="auto">
-                          <InstitutionActionButtons
-                            institution={institutionData}
-                            getInitData={getInitData}
-                            clarificationVer={row?.number}
-                          />
-                        </Grid>
-                      )}
-                  </Grid>
-                </StyledTableCell>
-              </StyledTableRow>
-            ))}
-        </TableBody>
-      </Table>
-      {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS &&
-        isCreatedRequired && (
-          <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
-            {data?.length < 3 && (
-              <Button
-                variant="contained"
-                size="small"
-                onClick={handleCreateClarification}
-                color="warning"
-                sx={{ textTransform: "capitalize", mx: 2 }}
-              >
-                Start Clarification
-              </Button>
-            )}
-          </Box>
-        )}
-      {/* {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
+                  </StyledTableCell>
+                </StyledTableRow>
+              ))}
+          </TableBody>
+        </Table>
+        {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS &&
+          isCreatedRequired && (
+            <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
+              {data?.length < 3 && (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={handleCreateClarification}
+                  color="warning"
+                  sx={{ textTransform: "capitalize", mx: 2 }}
+                >
+                  Start Clarification
+                </Button>
+              )}
+            </Box>
+          )}
+        {/* {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           <Typography color="success">
             Clarification is &quot;{institutionData?.status}&quot;
           </Typography>
         </Box>
       )} */}
-    </TableContainer>
+      </TableContainer>
+      {openExtention && extentionData && (
+        <ExtensionDailog
+          open={openExtention}
+          setOpen={setOpenExtention}
+          data={extentionData}
+          clearData={() => {
+            setExtentionData({});
+          }}
+        />
+      )}
+    </>
   );
 };
 
