@@ -30,6 +30,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 /* Icon ends */
 
@@ -41,6 +42,7 @@ export default function BasicEligibilityCollege({
   targetField,
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
   const { clarificationId, viewOnly } = useSelector(
@@ -245,7 +247,8 @@ export default function BasicEligibilityCollege({
         <Grid container spacing={2}>
           <Grid size={12}>
             <Typography variant="h6">
-              1.2 Month and Year of Establishment of the College {requireSpan()}
+              1.2 {t("Month_and_Year_of_Establishment_of_the_College")}{" "}
+              {requireSpan()}
               <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
             </Typography>
           </Grid>
@@ -262,7 +265,8 @@ export default function BasicEligibilityCollege({
                   disabled={clarificationId}
                   fullWidth
                   views={["year", "month"]}
-                  label="Select date (MM-YYYY)"
+                  // label="Select date (MM-YYYY)"
+                  label={`${t("Select_Date")} (MM-YYYY)`}
                   name="doeotuDate"
                   value={values.doeotuDate ? dayjs(values.doeotuDate) : null}
                   minDate={dayjs(minYear)}
@@ -317,8 +321,10 @@ export default function BasicEligibilityCollege({
             <Box ref={(el) => (fieldRefs.current["bostugrad"] = el)}>
               <FormControl>
                 <Typography id="demo-bostugrad" variant="h6">
-                  1.3 Whether the College has record of atleast two batches of
-                  students graduated?
+                  1.3{" "}
+                  {t(
+                    "Whether_the_University_has_record_of_atleast_two_batches_of_students_graduated?"
+                  )}
                   {requireSpan()}
                 </Typography>
                 <RadioGroup
@@ -330,13 +336,13 @@ export default function BasicEligibilityCollege({
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                     disabled={clarificationId}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={clarificationId}
                   />
                 </RadioGroup>
@@ -362,7 +368,7 @@ export default function BasicEligibilityCollege({
                   >
                     <YearDropdown
                       name="startYear1"
-                      label="Academic Year1"
+                      label={t("Acadamic_Year_One")}
                       value={values?.startYear1}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
                       maxYear={values?.startYear1}
@@ -388,7 +394,7 @@ export default function BasicEligibilityCollege({
                   >
                     <YearDropdown
                       name="startYear2"
-                      label="Academic Year2"
+                      label={t("Acadamic_Year_Two")}
                       value={values?.startYear2}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
                       maxYear={values?.startYear2}
@@ -410,7 +416,7 @@ export default function BasicEligibilityCollege({
                 loading={loading}
               >
                 {" "}
-                Save
+                {t("save")}
               </Button>
             </Box>
           </Grid>

@@ -25,6 +25,7 @@ import {
 } from "@/components/Clarification/clarificationConstants";
 import InstitutionActionButtons from "./InstitutionActionButtons";
 import HistoryIcon from "@mui/icons-material/History";
+import { useTranslation } from "react-i18next";
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.common.black,
@@ -59,6 +60,7 @@ const ClarificationTable = ({
   const [isCreatedRequired, setIsCreatedRequired] = useState(false);
   const dispatch = useDispatch();
   const { notify } = useNotifier();
+  const { t } = useTranslation();
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -150,7 +152,7 @@ const ClarificationTable = ({
             size="small"
             onClick={() => onClarify(row)}
           >
-            Add
+            {t("Add")}
           </Button>
         );
         break;
@@ -287,19 +289,19 @@ const ClarificationTable = ({
         <TableHead>
           <TableRow>
             <StyledTableCell>
-              <strong>No.</strong>
+              <strong>{t("Number")}</strong>
             </StyledTableCell>
             <StyledTableCell>
-              <strong>Status</strong>
+              <strong>{t("Status")}</strong>
             </StyledTableCell>
             <StyledTableCell>
-              <strong>Created At</strong>
+              <strong>{t("Created_At")}</strong>
             </StyledTableCell>
             <StyledTableCell>
-              <strong>Updated At</strong>
+              <strong>{t("Updated_At")}</strong>
             </StyledTableCell>
             <StyledTableCell align="center">
-              <strong>Actions</strong>
+              <strong>{t("Actions")}</strong>
             </StyledTableCell>
           </TableRow>
         </TableHead>

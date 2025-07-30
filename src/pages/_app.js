@@ -6,6 +6,7 @@ import { Provider } from "react-redux";
 import store from "@/store";
 import { AuthProvider } from "@/context/AuthContext";
 import { SnackbarProvider } from "@/context/SnackBarContext";
+import "../../i18n";
 
 export default function MyApp(props) {
   const { Component, pageProps } = props;

@@ -34,6 +34,7 @@ import {
 import dayjs from "dayjs";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 export default function GeneralInformation({
   previewData,
@@ -44,6 +45,7 @@ export default function GeneralInformation({
 }) {
   const theme = useTheme();
   const { notify } = useNotifier();
+  const { t } = useTranslation();
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -341,7 +343,7 @@ export default function GeneralInformation({
         <Grid container spacing={2} rowGap={3}>
           <Grid size={12}>
             <Typography variant="h6">
-              2.1 Name of the University {requireSpan()}
+              2.1 {t("Name_of_the_University")} {requireSpan()}
               <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
             </Typography>
             <Box ref={(el) => (fieldRefs.current["name"] = el)}>
@@ -367,7 +369,7 @@ export default function GeneralInformation({
             </Box>
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
-            <Typography variant="h6">2.2 AISHE ID</Typography>
+            <Typography variant="h6">2.2 {t("Aishe_ID")}</Typography>
             <Box ref={(el) => (fieldRefs.current["aisheId"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -419,7 +421,7 @@ export default function GeneralInformation({
             </Box>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6">2.3 Address Line 1</Typography>
+            <Typography variant="h6">2.3 {t("Address_Line_One")}</Typography>
             <Box ref={(el) => (fieldRefs.current["addressLine1"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -445,7 +447,8 @@ export default function GeneralInformation({
           {/* Address Line 2 */}
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">
-              Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
+              {t("Address_Line_Two")}{" "}
+              <span style={{ color: "grey" }}>({t("Optional")})</span>
             </Typography>
             <Box ref={(el) => (fieldRefs.current["addressLine2"] = el)}>
               <ClarifiableField
@@ -470,7 +473,7 @@ export default function GeneralInformation({
 
           {/* State/UT */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">State/UT</Typography>
+            <Typography variant="h6">{t("State_UT")}</Typography>
             <Box ref={(el) => (fieldRefs.current["state"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -495,7 +498,7 @@ export default function GeneralInformation({
 
           {/* District */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">District</Typography>
+            <Typography variant="h6">{t("District")}</Typography>
             <Box ref={(el) => (fieldRefs.current["district"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -522,7 +525,7 @@ export default function GeneralInformation({
 
           {/* Town/City */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">Town/City</Typography>
+            <Typography variant="h6">{t("Town_City")}</Typography>
             <Box ref={(el) => (fieldRefs.current["townOrCity"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -547,7 +550,7 @@ export default function GeneralInformation({
 
           {/* Pincode */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography variant="h6">Pincode</Typography>
+            <Typography variant="h6">{t("Pincode")}</Typography>
             <Box ref={(el) => (fieldRefs.current["pincode"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -586,7 +589,7 @@ export default function GeneralInformation({
               >
                 <FormControl>
                   <Typography variant="h6">
-                    2.4 Location (Type) {requireSpan()}
+                    2.4 {t("Location")} ({t("Type")}) {requireSpan()}
                   </Typography>
                   <RadioGroup
                     disabled={clarificationId}
@@ -602,7 +605,7 @@ export default function GeneralInformation({
                           key={loc}
                           value={loc}
                           control={<Radio sx={{ color: "grey" }} />}
-                          label={loc}
+                          label={t(loc)}
                         />
                       )
                     )}
@@ -614,7 +617,7 @@ export default function GeneralInformation({
           {/* Website URL */}
           <Grid size={{ xs: 12 }}>
             <Typography variant="h6">
-              2.5 Website URL {requireSpan()}
+              2.5 {t("Website_Url")} {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["websiteUrl"] = el)}>
               <ClarifiableField
@@ -642,13 +645,13 @@ export default function GeneralInformation({
               <Grid container spacing={2} rowGap={4}>
                 <Grid size={12}>
                   <Typography variant="h6">
-                    2.6 Communication Details
+                    2.6 {t("Communication_Details")}
                   </Typography>
                 </Grid>
                 {/* Head Name */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Name of the Head of the Institution
+                    {t("Name_of_the_Head_of_the_Institution")}
                   </Typography>
                   <Box
                     ref={(el) => (fieldRefs.current["headOfInstitution"] = el)}
@@ -676,7 +679,7 @@ export default function GeneralInformation({
                 {/* Designation */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Designation
+                    {t("Designation")}
                   </Typography>
                   <Box
                     ref={(el) => (fieldRefs.current["headDesignation"] = el)}
@@ -704,7 +707,7 @@ export default function GeneralInformation({
                 {/* Registered Mobile Number (with +91 and divider) */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Registered Mobile Number
+                    {t("Registered_Mobile_Number")}
                   </Typography>
                   <Box
                     ref={(el) =>
@@ -761,7 +764,7 @@ export default function GeneralInformation({
                 {/* Alternate Mobile Number (with +91 and divider) */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Alternate Number (Optional)
+                    {t("Alternate_Number")} ({t("Optional")})
                   </Typography>
                   <Box
                     ref={(el) =>
@@ -829,7 +832,7 @@ export default function GeneralInformation({
                 {/* Registered Email */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Registered Official e-mail
+                    {t("Registered_Official_mail")}
                   </Typography>
                   <Box
                     ref={(el) =>
@@ -858,7 +861,7 @@ export default function GeneralInformation({
                 {/* Alternate Email */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" mb={1}>
-                    Alternate e-mail (Optional)
+                    {t("Alternate_mail")} ({t("Optional")})
                   </Typography>
                   <Box
                     ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
@@ -892,7 +895,7 @@ export default function GeneralInformation({
               <Grid container spacing={2} rowGap={4}>
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    2.7 Name of the IQAC Director {requireSpan()}
+                    2.7 {t("Name_of_the_IQAC_Director")} {requireSpan()}
                   </Typography>
                   <Box
                     ref={(el) => (fieldRefs.current["iqacDirectorName"] = el)}
@@ -920,7 +923,7 @@ export default function GeneralInformation({
                 {/* 2. Designation */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Designation {requireSpan()}
+                    {t("Designation")} {requireSpan()}
                   </Typography>
                   <Box
                     ref={(el) =>
@@ -950,7 +953,7 @@ export default function GeneralInformation({
                 {/* 3. Mobile Number */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Mobile Number {requireSpan()}
+                    {t("Mobile_Number")} {requireSpan()}
                   </Typography>
                   <Box
                     ref={(el) =>
@@ -1009,7 +1012,7 @@ export default function GeneralInformation({
                 {/* 4. Alternate Mobile */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Alternate Number
+                    {t("Alternate_Number")}
                   </Typography>
                   <Box
                     ref={(el) =>
@@ -1068,7 +1071,7 @@ export default function GeneralInformation({
                 {/* 5. Official Email */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Official e-mail {requireSpan()}
+                    {t("Official_mail")} {requireSpan()}
                   </Typography>
                   <Box
                     ref={(el) => (fieldRefs.current["officialEmailId"] = el)}
@@ -1096,7 +1099,7 @@ export default function GeneralInformation({
                 {/* 6. Alternate Email */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="h6" gutterBottom>
-                    Alternate e-mail
+                    {t("Alternate_mail")}
                   </Typography>
                   <Box
                     ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
@@ -1125,7 +1128,7 @@ export default function GeneralInformation({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6">
-              2.8 Nature of the University (Established as per Act){" "}
+              2.8{t("Nature_of_the_University_Established_as_per_Act")}{" "}
               {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["natureByAct"] = el)}>
@@ -1139,7 +1142,7 @@ export default function GeneralInformation({
                 <SelectDropdown
                   disabled={clarificationId}
                   fullWidth
-                  label={"Select"}
+                  label={t("select")}
                   name={"natureOfUniversityAct"}
                   value={values["natureOfUniversityAct"]}
                   options={[
@@ -1168,7 +1171,9 @@ export default function GeneralInformation({
             </Box>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6">2.9 Special Status (If any) </Typography>
+            <Typography variant="h6">
+              2.9 {t("Special_Status")} ({t("If_any")}){" "}
+            </Typography>
             <Box ref={(el) => (fieldRefs.current["specialStatus"] = el)}>
               <ClarifiableField
                 viewOnly={viewOnly}
@@ -1180,7 +1185,7 @@ export default function GeneralInformation({
                 <SelectDropdown
                   disabled={clarificationId}
                   fullWidth
-                  label={"Select"}
+                  label={t("select")}
                   name={"specialStatus"}
                   value={values["specialStatus"]}
                   options={[
@@ -1196,7 +1201,8 @@ export default function GeneralInformation({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
-              2.10 Nature of the University (by Management) {requireSpan()}
+              2.10 {t("Nature_of_the_University")} ({t("By_Management")}){" "}
+              {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["natureByManagement"] = el)}>
               <ClarifiableField
@@ -1210,7 +1216,7 @@ export default function GeneralInformation({
                   disabled={clarificationId}
                   fullWidth
                   // required
-                  label={"Select"}
+                  label={t("select")}
                   name={"natureByManagement"}
                   value={values["natureByManagement"]}
                   options={[
@@ -1226,7 +1232,7 @@ export default function GeneralInformation({
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
-              2.11 Specify the University by Gender {requireSpan()}
+              2.11 {t("Specify_the_University_by_Gender")} {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["genderClassification"] = el)}>
               <ClarifiableField
@@ -1240,7 +1246,7 @@ export default function GeneralInformation({
                   disabled={clarificationId}
                   fullWidth
                   // required
-                  label={"Select"}
+                  label={t("select")}
                   name={"genderSpecific"}
                   value={values["genderSpecific"]}
                   options={[
@@ -1267,7 +1273,7 @@ export default function GeneralInformation({
               > */}
               <FormControl>
                 <Typography variant="h6">
-                  2.12 Minority Status of the University {requireSpan()}
+                  2.12 {t("Minority_Status_of_the_University")} {requireSpan()}
                 </Typography>
                 <RadioGroup
                   disabled={clarificationId}
@@ -1280,13 +1286,13 @@ export default function GeneralInformation({
                     disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                   />
                 </RadioGroup>
               </FormControl>
@@ -1338,7 +1344,7 @@ export default function GeneralInformation({
               >
                 <FormControl required>
                   <Typography variant="h6">
-                    2.13 Type of University {requireSpan()}
+                    2.13 {t("Type_of_University")} {requireSpan()}
                   </Typography>
                   <RadioGroup
                     disabled={clarificationId}
@@ -1351,13 +1357,13 @@ export default function GeneralInformation({
                       disabled={clarificationId}
                       value="Affiliating"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Affiliating"
+                      label={t("Affiliating")}
                     />
                     <FormControlLabel
                       disabled={clarificationId}
                       value="Unitary"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Unitary"
+                      label={t("Unitary")}
                     />
                   </RadioGroup>
                 </FormControl>
@@ -1369,7 +1375,8 @@ export default function GeneralInformation({
 
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
-              2.14 Specify Specific Type (Discipline) {requireSpan()}
+              2.14 {t("Specify_Specific_Type")} ({t("Discipline")}){" "}
+              {requireSpan()}
               <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
             </Typography>
             <Box ref={(el) => (fieldRefs.current["discipline"] = el)}>
@@ -1384,7 +1391,7 @@ export default function GeneralInformation({
                   disabled={clarificationId}
                   fullWidth
                   // required
-                  label="Select"
+                  label={t("select")}
                   name="specificType"
                   value={values?.specificType}
                   options={[
@@ -1402,7 +1409,7 @@ export default function GeneralInformation({
 
           <Grid size={12}>
             <Typography variant="h6" gutterBottom>
-              2.15 Number of students on roll by gender {requireSpan()}
+              2.15 {t("Number_of_students_on_roll_by_gender")} {requireSpan()}
             </Typography>
 
             <Box display="flex" gap={2} flexWrap="wrap">
@@ -1439,7 +1446,7 @@ export default function GeneralInformation({
                   flexDirection="column"
                 >
                   <Typography variant="body1" fontWeight={500} mb={0.5}>
-                    {label}
+                    {t(label)}
                   </Typography>
                   <Box ref={(el) => (fieldRefs.current[fieldId] = el)}>
                     <ClarifiableField
@@ -1479,7 +1486,7 @@ export default function GeneralInformation({
               > */}
               <FormControl>
                 <Typography variant="h6">
-                  2.16 Are you previously accredited or not ? &nbsp;
+                  2.16 {t("Are_you_previously_accredited_or_not")} &nbsp;
                   <HelpTooltip title="NAAC Accreditation Status" />
                 </Typography>
 
@@ -1494,13 +1501,13 @@ export default function GeneralInformation({
                     disabled={clarificationId}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled={clarificationId}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     // disabled={isPreviouslyAccreditedToggle}
                   />
                 </RadioGroup>
@@ -1648,7 +1655,7 @@ export default function GeneralInformation({
                 loading={loading}
               >
                 {" "}
-                Save
+                {t("save")}
               </Button>
             </Box>
           </Grid>

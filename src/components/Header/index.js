@@ -40,6 +40,10 @@ import { useAuth } from "@/context/AuthContext";
 import { sidebarItems } from "@/container/Dashboard/data";
 import Sidebar from "@/container/Dashboard/Sidebar";
 import { getInstitutestatusByType, getUserInfo } from "@/lib/axiosApiServices";
+import i18next from "i18next";
+import LangMenu from "./LangMenu";
+import { LANGUAGE_KEY_SESSION } from "@/utils/langHelper";
+import { useTranslation } from "react-i18next";
 
 // Image URLs from the provided crops
 const redLogoUrl = "/logos/naac.png";
@@ -54,6 +58,7 @@ const mockUser = {
 };
 
 const Header = () => {
+  const { t } = useTranslation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [user, setUser] = useState(null);
   const {
@@ -73,6 +78,15 @@ const Header = () => {
   const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
     useState({});
   const InstId = userInfo?.instituteId;
+
+  const [language, setLanguage] = useState("en");
+  useEffect(() => {
+    const storedLanguage = sessionStorage.getItem(LANGUAGE_KEY_SESSION);
+    if (storedLanguage) {
+      setLanguage(storedLanguage);
+      i18next.changeLanguage(storedLanguage);
+    }
+  }, []);
 
   const getInstitutestatusType = async () => {
     try {
@@ -180,7 +194,7 @@ const Header = () => {
           fullWidth
           onClick={handleLogout}
         >
-          Logout
+          {t("Logout")}
         </Button>
       </Box>
     </Box>
@@ -205,13 +219,13 @@ const Header = () => {
         <ListItemIcon>
           <AccountCircleIcon fontSize="small" />
         </ListItemIcon>
-        Profile
+        {t("View Profile")}
       </MenuItem>
       <MenuItem onClick={handleLogout}>
         <ListItemIcon>
           <LogoutIcon fontSize="small" />
         </ListItemIcon>
-        Logout
+        {t("Logout")}
       </MenuItem>
     </Menu>
   );
@@ -384,12 +398,7 @@ const Header = () => {
               <IconButton size="small" sx={{ color: "grey.700" }}>
                 <NotificationsNoneIcon />
               </IconButton>
-              <Button
-                endIcon={<KeyboardArrowDownIcon />}
-                sx={{ color: "black", textTransform: "none" }}
-              >
-                ENG
-              </Button>
+              <LangMenu language={language} setLanguage={setLanguage} />
             </Box>
           </Box>
         </Toolbar>
