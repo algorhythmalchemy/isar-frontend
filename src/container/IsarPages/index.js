@@ -11,9 +11,6 @@ function IsarPages() {
   const getInstitutestatusType = async () => {
     try {
       const res = await getInstitutestatusByType(InstId);
-
-      console.log(res);
-
       if (res?.institutionType?.toLowerCase() == "university") {
         router.push("/isar/university/executivesummary");
       } else if (res?.institutionType?.toLowerCase() == "college") {
