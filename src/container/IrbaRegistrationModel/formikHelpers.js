@@ -217,7 +217,7 @@ export const handleAcademicInfo = async (
       return {
         state: rec?.state?.stateId || "",
         university: rec?.universityName?.universityId || "",
-        fileId: rec?.affiliationLetterDocument?.fileId || null,
+        fileFileId: rec?.affiliationLetterDocument?.fileId || null,
       };
     });
     formik.setFieldValue("affiliations", affiliations);

@@ -165,10 +165,10 @@ export default function AcademicInformationCollege({
     if (value && value?.isClarificationRequired) {
       return Yup.object({
         isClarificationRequired: Yup.boolean().required(
-          "Must specify if Clarification is required"
+          "Clarification response is required"
         ),
         clarificationResponse: Yup.string().required(
-          "Must specify if Clarification is required"
+          "Clarification response is required"
         ),
       });
     }
@@ -176,7 +176,7 @@ export default function AcademicInformationCollege({
     // otherwise clarificationResponse is optional
     return Yup.object({
       isClarificationRequired: Yup.boolean().required(
-        "Must specify if Clarification is required"
+        "Clarification response is required"
       ),
       clarificationResponse: Yup.string().notRequired(),
     });
@@ -207,6 +207,137 @@ export default function AcademicInformationCollege({
   });
 
   const validationSchema = Yup.object({
+    typeOfCollege: Yup.string().required(
+      "Please select an option of Type of College"
+    ),
+    typeOfCollegeFileId: Yup.string().when("typeOfCollege", {
+      is: (val) => !!val, // is: true if a college type is selected
+      then: (schema) =>
+        schema.required(
+          "Please select the type of college option and upload the file"
+        ),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+    // 3.2 SRA Recognition (Conditional on Stand-alone + Yes)
+    isSRA: Yup.string().when("typeOfCollege", {
+      is: "Stand-alone Institution",
+      then: (schema) =>
+        schema.required("Please select an option for SRA Recognition"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    sraRecognitions: Yup.array().when(["typeOfCollege", "isSRA"], {
+      is: (type, isSRA) =>
+        type === "Stand-alone Institution" || isSRA === "yes",
+      then: (schema) =>
+        schema
+          .of(
+            Yup.object().shape({
+              sraRecognition: Yup.string().required(
+                "SRA Recognition is required"
+              ),
+              isSRAFileId: Yup.string().required("File is required"),
+            })
+          )
+          .min(1, "At least one SRA recognition is required"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    // 3.3 Affiliations (Required if NOT Stand-alone)
+    affiliations: Yup.array().when("typeOfCollege", {
+      is: (val) => val !== "Stand-alone Institution",
+      then: (schema) =>
+        schema
+          .of(
+            Yup.object().shape({
+              state: Yup.string().required("State is required"),
+              university: Yup.string().required("University is required"),
+              fileFileId: Yup.string().required("File is required"),
+            })
+          )
+          .min(1, "At least one affiliation is required"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    //3.4 Specific Type of College(Discipline)
+    specTypeOfCollege: Yup.string().required("Please select an option"),
+
+    // 3.5 Recognition Details (UGC)
+    section2fFileId: Yup.string().when("section2f", {
+      is: "yes",
+      then: (s) => s.required("File is required for Section 2(f)"),
+    }),
+    section2fDate: Yup.string()
+      .nullable()
+      .when("section2f", {
+        is: "yes",
+        then: (s) => s.required("Date is required for Section 2(f)"),
+      }),
+
+    section12B: Yup.string().required(
+      "Please select an option for Section 12(B)"
+    ),
+    section12BFileId: Yup.string().when("section12B", {
+      is: "yes",
+      then: (s) => s.required("File is required for Section 12(B)"),
+    }),
+    section12BDate: Yup.string()
+      .nullable()
+      .when("section12B", {
+        is: "yes",
+        then: (s) => s.required("Date is required for Section 12(B)"),
+      }),
+
+    // 3.6 Programmes
+    programmes: Yup.array()
+      .of(
+        Yup.object({
+          level: Yup.string().required("Program level is required"),
+          numberOfProgrammes: Yup.string()
+            .required("Number of Programmes is required")
+            .matches(/^\d+$/, "Only digits are allowed")
+            .test("max-10", "Max 10", (val) => !val || parseInt(val) <= 10),
+
+          // Clarification for level and numberOfProgrammes
+          levelClarificationResponse: Yup.string().when(
+            "level_isClarificationRequired",
+            {
+              is: true,
+              then: (s) => s.required("Clarification is required"),
+            }
+          ),
+          numberOfProgrammesClarificationResponse: Yup.string().when(
+            "numberOfProgrammes_isClarificationRequired",
+            {
+              is: true,
+              then: (s) => s.required("Clarification is required"),
+            }
+          ),
+
+          // Discipline Validation
+          disciplines: Yup.array().when("numberOfProgrammes", {
+            is: (val) => !!val && parseInt(val, 10) > 0,
+            then: (schema) =>
+              schema
+                .of(
+                  Yup.object({
+                    // Your existing discipline schema fields...
+                    degree: Yup.string().required("Degree is required"),
+                    specialization: Yup.string().required(
+                      "Specialization is required"
+                    ),
+                    // ...etc.
+
+                    // Add clarification validation for each discipline field here
+                    // e.g., degreeClarificationResponse: Yup.string().when(...)
+                  })
+                )
+                .min(1, "At least one discipline is required"),
+          }),
+        })
+      )
+      .min(1, "At least one programme level is required"),
+
     sraCompliance: Yup.object({
       recognizedPrograms: Yup.array().of(
         Yup.object({
@@ -292,7 +423,7 @@ export default function AcademicInformationCollege({
           stateClarificationResponse: "",
           university: "",
           universityClarificationResponse: "",
-          fileId: null,
+          fileFileId: null,
           universityOption: [],
           file: null,
           fileClarificationResponse: "",
@@ -448,7 +579,7 @@ export default function AcademicInformationCollege({
                 state: item.state,
                 universityName: item.university,
                 affiliationLetterDocument: {
-                  fileId: item.fileId || "",
+                  fileId: item.fileFileId || "",
                   purpose: "affiliationLetterDocument",
                 },
               })),
@@ -1226,6 +1357,11 @@ export default function AcademicInformationCollege({
                       );
                       if (response?.success) {
                         handleUploadSuccess(response, "typeOfCollege");
+                        await formik.setFieldValue(
+                          "typeOfCollegeFileId",
+                          response?.data?.mediaId || ""
+                        );
+
                         return response;
                       }
                     }}
@@ -1997,7 +2133,7 @@ export default function AcademicInformationCollege({
                                   `affiliations[${index}].file`
                                 );
                                 await formik.setFieldValue(
-                                  `affiliations[${index}].fileId`,
+                                  `affiliations[${index}].fileFileId`,
                                   response?.data?.mediaId || ""
                                 );
                                 dispatch(setUploadFileTitle(false));
@@ -2005,11 +2141,11 @@ export default function AcademicInformationCollege({
                               }
                             }}
                             fullWidth
-                            fError={errors?.affiliations?.[index]?.fileId}
+                            fError={errors?.affiliations?.[index]?.fileFileId}
                             onBlur={handleBlur}
                             title="Choose File"
                             mediaId={
-                              values?.affiliations?.[index]?.fileId || ""
+                              values?.affiliations?.[index]?.fileFileId || ""
                             }
                             formik={formik}
                           />
