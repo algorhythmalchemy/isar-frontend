@@ -19,4 +19,5 @@ export const ATTRIBUTE_TYPE = {
   AFFILIATE: "affiliate college",
   AUTONOMOUS: "autonomous college",
   STANDALONE: "stand-alone institution",
+  COLLEGE: "college",
 };
