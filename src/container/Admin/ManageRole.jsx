@@ -32,7 +32,7 @@ import {
   Tabs,
   Tab,
 } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
+
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import SearchIcon from "@mui/icons-material/Search";
@@ -341,7 +341,7 @@ const RoleGroupsTab = () => {
           <Table>
             <TableHead>
               <TableRow sx={{ backgroundColor: "grey.50" }}>
-                <TableCell>
+                {/* <TableCell>
                   <TableSortLabel
                     active={orderBy === "roleGroupId"}
                     direction={orderBy === "roleGroupId" ? order : "asc"}
@@ -351,7 +351,7 @@ const RoleGroupsTab = () => {
                       Group ID
                     </Typography>
                   </TableSortLabel>
-                </TableCell>
+                </TableCell> */}
                 <TableCell>
                   <TableSortLabel
                     active={orderBy === "roleGroupName"}
@@ -392,7 +392,7 @@ const RoleGroupsTab = () => {
                     hover
                     sx={{ "&:hover": { backgroundColor: "action.hover" } }}
                   >
-                    <TableCell>
+                    {/* <TableCell>
                       <Chip
                         label={group.roleGroupId}
                         size="small"
@@ -400,7 +400,7 @@ const RoleGroupsTab = () => {
                         color="primary"
                         onClick={() => {}}
                       />
-                    </TableCell>
+                    </TableCell> */}
                     <TableCell>
                       <Typography variant="body2" fontWeight="medium">
                         {group.roleGroupName}
@@ -846,7 +846,7 @@ const RolesTab = () => {
             {filteredRoles.length === 1 ? "role" : "roles"} total
           </Typography>
         </Box>
-        <Button
+        {/* <Button
           variant="contained"
           color="primary"
           startIcon={<AddIcon />}
@@ -859,7 +859,7 @@ const RolesTab = () => {
           sx={{ minWidth: 150 }}
         >
           Add New Role
-        </Button>
+        </Button> */}
       </Box>
 
       {/* Roles List */}
@@ -868,7 +868,7 @@ const RolesTab = () => {
           <Table>
             <TableHead>
               <TableRow sx={{ backgroundColor: "grey.50" }}>
-                <TableCell>
+                {/* <TableCell>
                   <TableSortLabel
                     active={orderBy === "roleId"}
                     direction={orderBy === "roleId" ? order : "asc"}
@@ -878,7 +878,7 @@ const RolesTab = () => {
                       Role ID
                     </Typography>
                   </TableSortLabel>
-                </TableCell>
+                </TableCell> */}
                 <TableCell>
                   <TableSortLabel
                     active={orderBy === "roleName"}
@@ -901,11 +901,11 @@ const RolesTab = () => {
                     </Typography>
                   </TableSortLabel>
                 </TableCell>
-                <TableCell align="center">
+                {/* <TableCell align="center">
                   <Typography variant="subtitle2" fontWeight="bold">
                     Actions
                   </Typography>
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -933,7 +933,7 @@ const RolesTab = () => {
                     hover
                     sx={{ "&:hover": { backgroundColor: "action.hover" } }}
                   >
-                    <TableCell>
+                    {/* <TableCell>
                       <Chip
                         label={role.roleId}
                         size="small"
@@ -941,7 +941,7 @@ const RolesTab = () => {
                         color="primary"
                         onClick={() => {}}
                       />
-                    </TableCell>
+                    </TableCell> */}
                     <TableCell>
                       <Typography variant="body2" fontWeight="medium">
                         {role.roleName}
@@ -953,7 +953,7 @@ const RolesTab = () => {
                           getGroupName(role.roleGroup.roleGroupId)}
                       </Typography>
                     </TableCell>
-                    <TableCell align="center">
+                    {/* <TableCell align="center">
                       <IconButton
                         color="error"
                         onClick={() => {
@@ -970,7 +970,7 @@ const RolesTab = () => {
                       >
                         <DeleteIcon />
                       </IconButton>
-                    </TableCell>
+                    </TableCell> */}
                   </TableRow>
                 ))
               ) : (
