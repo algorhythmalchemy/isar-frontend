@@ -26,9 +26,11 @@ import {
   STATUS_CLARIFICATIONS,
 } from "@/components/Clarification/clarificationConstants";
 import SummaryTableHEI from "./SummaryTableHEI";
+import { useTranslation } from "react-i18next";
 
 const ClarificationTableHei = () => {
   const [summaryData, setSummaryData] = useState({});
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const [clarificationHistData, setClarificationHistData] = useState([]);
   const { notify } = useNotifier();
@@ -119,7 +121,7 @@ const ClarificationTableHei = () => {
   return (
     <Grid container direction={"column"}>
       <Grid item>
-        <Typography variant="h5">Clarifications</Typography>
+        <Typography variant="h5">{t("Clarification")}</Typography>
       </Grid>
 
       {clarificationHistData.length !== 0 ? (
@@ -128,10 +130,10 @@ const ClarificationTableHei = () => {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Status</TableCell>
-                  <TableCell>Created At</TableCell>
-                  <TableCell>Updated At</TableCell>
-                  <TableCell align="center">Action</TableCell>
+                  <TableCell>{t("Status")}</TableCell>
+                  <TableCell>{t("Created_At")}</TableCell>
+                  <TableCell>{t("Updated_At")}</TableCell>
+                  <TableCell align="center">{t("Actions")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -170,7 +172,7 @@ const ClarificationTableHei = () => {
                                 setStatusHei(row.status);
                               }}
                             >
-                              View Summary
+                              {t("View_Summary")}
                             </Button>
                           </Box>
                         </TableCell>

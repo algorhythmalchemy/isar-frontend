@@ -14,6 +14,7 @@ import {
 import { useRouter } from "next/router";
 import UniversityEditPages from "./RegistrationsUniversity/UniversityEditPages";
 import CollegeEditPage from "./RegistrationsCollege/CollegeEditPage";
+import { useTranslation } from "react-i18next";
 
 const cellWrapStyle = {
   maxWidth: "200px",
@@ -36,6 +37,7 @@ const SummaryTableHEI = ({
   setEnableData,
 }) => {
   const router = useRouter();
+  const { t } = useTranslation();
   const institutionType = previewData?.basicDetails?.institutionType;
 
   console.log(status, "status");
@@ -89,26 +91,26 @@ const SummaryTableHEI = ({
           {" "}
           {/* Use item and xs for proper Grid layout */}
           <Typography variant="h6" gutterBottom>
-            Clarification Summary
+            {t("Clarification_Summary")}
           </Typography>
           <TableContainer component={Paper} sx={{ mt: 2 }}>
             <Table size="small" stickyHeader>
               <TableHead>
                 <TableRow>
                   <TableCell style={{ width: "5%" }}>
-                    <strong>Sr.</strong>
+                    <strong>{t("Number")}</strong>
                   </TableCell>
                   <TableCell style={{ width: "20%" }}>
-                    <strong>Field</strong>
+                    <strong>{t("Field")}</strong>
                   </TableCell>
                   <TableCell style={{ width: "35%" }}>
-                    <strong>Clarification Message</strong>
+                    <strong>{t("Clarification_Message")}</strong>
                   </TableCell>
                   <TableCell style={{ width: "25%" }}>
-                    <strong>HEI Response</strong>
+                    <strong>{t("HEI_Response")}</strong>
                   </TableCell>
                   <TableCell style={{ width: "15%" }}>
-                    <strong>Action</strong>
+                    <strong>{t("Actions")}</strong>
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -153,7 +155,7 @@ const SummaryTableHEI = ({
                                 variant="outlined"
                                 size="small"
                               >
-                                View
+                                {t("View")}
                               </Button>
                             </TableCell>
                           </TableRow>

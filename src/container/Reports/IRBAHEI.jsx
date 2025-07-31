@@ -31,6 +31,7 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import { styled } from "@mui/material/styles";
+import { useTranslation } from "react-i18next";
 
 const StatusBadge = styled(Badge)(({ theme }) => ({
   "& .MuiBadge-badge": {
@@ -171,6 +172,7 @@ const StatusIndicator = ({ status }) => {
 
 const IRBAReportHEI = () => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [institute, setInstitute] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -274,7 +276,7 @@ const IRBAReportHEI = () => {
               size="small"
               sx={{ minWidth: 180, mr: 1 }}
             >
-              Payment Receipt
+              {t("Payment Receipt")}
             </Button>
           </Tooltip>
           <Tooltip title="View IRBA report">
@@ -292,7 +294,7 @@ const IRBAReportHEI = () => {
               size="small"
               sx={{ minWidth: 180 }}
             >
-              IRBA Report
+              {t("IRBA Report")}
             </Button>
           </Tooltip>
         </>
@@ -312,7 +314,7 @@ const IRBAReportHEI = () => {
           size="small"
           sx={{ minWidth: 180 }}
         >
-          Payment Receipt
+          {t("Payment Receipt")}
         </Button>
       </Tooltip>
     );
@@ -440,7 +442,7 @@ const IRBAReportHEI = () => {
                 {institute.nameOfInstitute || "Not provided"}
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Tracking ID: {institute.instituteTrackingId || "N/A"}
+                {t("TRACKING_ID")}: {institute.instituteTrackingId || "N/A"}
               </Typography>
             </Box>
 
@@ -463,21 +465,24 @@ const IRBAReportHEI = () => {
           <Grid container spacing={3} sx={{ mb: 2 }}>
             <Grid item xs={12} sm={6} md={3}>
               <DetailItem
-                label="Institution Type"
+                label={t("Institution_Type")}
                 value={institute.institutionType}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
-              <DetailItem label="Sub Category" value={institute.subCategory} />
+              <DetailItem
+                label={t("Sub_Category")}
+                value={institute.subCategory}
+              />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
               <DetailItem
-                label="Institute Discipline"
+                label={t("Institute_Discipline")}
                 value={institute.instituteDiscipline}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
-              <DetailItem label="AISHE ID" value={institute.mhrdAisheId} />
+              <DetailItem label={t("Aishe_ID")} value={institute.mhrdAisheId} />
             </Grid>
           </Grid>
 
@@ -493,7 +498,7 @@ const IRBAReportHEI = () => {
             }}
           >
             <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 600 }}>
-              Application Status
+              {t("Application Status")}
             </Typography>
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <StatusIndicator status={institute.status} />
