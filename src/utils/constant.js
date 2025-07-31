@@ -16,8 +16,8 @@ export function hasClarificationMessage(fieldsArray) {
 
 export const ATTRIBUTE_TYPE = {
   UNIVERSITY: "university",
+  COLLEGE: "college",
   AFFILIATE: "affiliate college",
   AUTONOMOUS: "autonomous college",
   STANDALONE: "stand-alone institution",
-  COLLEGE: "college",
 };

@@ -553,7 +553,7 @@ const formWizardSlice = createSlice({
   name: "isaratcform",
   initialState,
   reducers: {
-    saveCollegATCStep: (state, action) => {
+    saveCollegeATCStep: (state, action) => {
       state.valuesA = { ...state.valuesA, ...action.payload };
     },
     setCollegeATCStep: (state, action) => {
@@ -562,5 +562,6 @@ const formWizardSlice = createSlice({
   },
 });
 
-export const { saveCollegATCStep, setCollegeATCStep } = formWizardSlice.actions;
+export const { saveCollegeATCStep, setCollegeATCStep } =
+  formWizardSlice.actions;
 export default formWizardSlice.reducer;

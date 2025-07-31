@@ -2,7 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import uiHelperSlice from "./uiHelperSlice";
 import instituteSlice from "./instituteSlice";
 import alertReducer from "./alertSlice";
-import isarqualityform from "./isrQualitySlice";
+import isarqualityform from "./isarQualitySlice";
 import irbaClarificationReducer from "./irbaClarificationSlice";
 import universityBasicSlice from "./universityBasicEligibilitySlice";
 import isarAFCSlice from "./isarAFCSlice";
