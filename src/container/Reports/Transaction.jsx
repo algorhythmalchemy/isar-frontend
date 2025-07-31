@@ -101,12 +101,14 @@ const TransactionReport = () => {
     if (!instituteId) return;
 
     try {
+      // Set loading state for this specific receipt
       setLoadingStates((prev) => ({
         ...prev,
         [instituteId]: { receipt: true },
       }));
       setErrorStates((prev) => ({ ...prev, [instituteId]: { receipt: null } }));
 
+      // Show loading immediately
       const reportData = await generateExtPaymentPdf(orderId, instituteId);
 
       try {
@@ -119,20 +121,25 @@ const TransactionReport = () => {
         }
       } catch (err) {
         console.error("Error previewing file:", err);
+        setErrorStates((prev) => ({
+          ...prev,
+          [instituteId]: { receipt: "Failed to preview receipt" },
+        }));
       }
     } catch (err) {
+      console.error("Error generating receipt:", err);
       setErrorStates((prev) => ({
         ...prev,
         [instituteId]: { receipt: err.message || "Failed to fetch receipt" },
       }));
     } finally {
+      // Clear loading state when done
       setLoadingStates((prev) => ({
         ...prev,
         [instituteId]: { receipt: false },
       }));
     }
   };
-
   const handleRequestSort = (property) => {
     const isAsc = orderBy === property && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
@@ -736,24 +743,30 @@ const TransactionReport = () => {
                         />
                       </TableCell>
                     )}
+
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
-                        <Tooltip title="View Receipt">
-                          <IconButton
-                            size="small"
-                            onClick={() =>
-                              handleViewReceipt(payment.orderId, payment.userId)
-                            }
-                            color="primary"
-                            disabled={loadingStates[payment.userId]?.receipt}
-                          >
-                            {loadingStates[payment.userId]?.receipt ? (
-                              <CircularProgress size={20} color="inherit" />
-                            ) : (
-                              <ReceiptIcon fontSize="small" color="primary" />
-                            )}
-                          </IconButton>
-                        </Tooltip>
+                        {payment.transactionStatus === "Success" && (
+                          <Tooltip title="View Transaction Receipt">
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleViewReceipt(
+                                  payment.orderId,
+                                  payment.userId
+                                )
+                              }
+                              color="primary"
+                              disabled={loadingStates[payment.userId]?.receipt}
+                            >
+                              {loadingStates[payment.userId]?.receipt ? (
+                                <CircularProgress size={20} color="inherit" />
+                              ) : (
+                                <ReceiptIcon fontSize="small" color="primary" />
+                              )}
+                            </IconButton>
+                          </Tooltip>
+                        )}
                       </Box>
                     </TableCell>
                   </TableRow>
