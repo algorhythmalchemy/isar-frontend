@@ -18,63 +18,63 @@ import { getUniquenessImpact } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const UniquenessImpactATC = () => {
+const UniquenessImpactATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form11AttributeType, errorform11AttributeType] = useField(
+  const [form11AttributeType, errorForm11AttributeType] = useField(
     "form11AttributeType"
   );
-  const [form11IUPartA1, errorform11IUPartA1] = useField("form11IUPartA1");
-  const [form11IUPartA2, errorform11IUPartA2] = useField("form11IUPartA2");
-  const [form11IUPartA3, errorform11IUPartA3] = useField("form11IUPartA3");
-  const [form11IUPartA4, errorform11IUPartA4] = useField("form11IUPartA4");
-  const [form11IUPartA5, errorform11IUPartA5StarDate] =
+  const [form11IUPartA1, errorForm11IUPartA1] = useField("form11IUPartA1");
+  const [form11IUPartA2, errorForm11IUPartA2] = useField("form11IUPartA2");
+  const [form11IUPartA3, errorForm11IUPartA3] = useField("form11IUPartA3");
+  const [form11IUPartA4, errorForm11IUPartA4] = useField("form11IUPartA4");
+  const [form11IUPartA5, errorForm11IUPartA5StarDate] =
     useField("form11IUPartA5");
-  const [form11IUPartA6, errorform11IUPartA5EndDate] =
+  const [form11IUPartA6, errorForm11IUPartA5EndDate] =
     useField("form11IUPartA6");
-  const [form11IUPartASD, errorform11IUPartASD] = useField("form11IUPartASD");
+  const [form11IUPartASD, errorForm11IUPartASD] = useField("form11IUPartASD");
 
-  const [form11IUPartB1, errorform11IUPartB1] = useField("form11IUPartB1");
-  const [form11IUPartB2, errorform11IUPartB2] = useField("form11IUPartB2");
-  const [form11IUPartB3, errorform11IUPartB3] = useField("form11IUPartB3");
-  const [form11IUPartB4, errorform11IUPartB4] = useField("form11IUPartB4");
-  const [form11IUPartB5, errorform11IUPartB5] = useField("form11IUPartB5");
-  const [form11IUPartB6, errorform11IUPartB6] = useField("form11IUPartB6");
-  const [form11IUPartB7, errorform11IUPartB7] = useField("form11IUPartB7");
-  const [form11IUPartBSD, errorform11IUPartBSD] = useField("form11IUPartBSD");
+  const [form11IUPartB1, errorForm11IUPartB1] = useField("form11IUPartB1");
+  const [form11IUPartB2, errorForm11IUPartB2] = useField("form11IUPartB2");
+  const [form11IUPartB3, errorForm11IUPartB3] = useField("form11IUPartB3");
+  const [form11IUPartB4, errorForm11IUPartB4] = useField("form11IUPartB4");
+  const [form11IUPartB5, errorForm11IUPartB5] = useField("form11IUPartB5");
+  const [form11IUPartB6, errorForm11IUPartB6] = useField("form11IUPartB6");
+  const [form11IUPartB7, errorForm11IUPartB7] = useField("form11IUPartB7");
+  const [form11IUPartBSD, errorForm11IUPartBSD] = useField("form11IUPartBSD");
 
-  const [form11IUPartC1, errorform11IUPartC1] = useField("form11IUPartC1");
-  const [form11IUPartC2, errorform11IUPartC2] = useField("form11IUPartC2");
-  const [form11IUPartC3, errorform11IUPartC3] = useField("form11IUPartC3");
-  const [form11IUPartC4, errorform11IUPartC4] = useField("form11IUPartC4");
-  const [form11IUPartC5, errorform11IUPartC5] = useField("form11IUPartC5");
-  const [form11IUPartCSD, errorform11IUPartCSD] = useField("form11IUPartCSD");
+  const [form11IUPartC1, errorForm11IUPartC1] = useField("form11IUPartC1");
+  const [form11IUPartC2, errorForm11IUPartC2] = useField("form11IUPartC2");
+  const [form11IUPartC3, errorForm11IUPartC3] = useField("form11IUPartC3");
+  const [form11IUPartC4, errorForm11IUPartC4] = useField("form11IUPartC4");
+  const [form11IUPartC5, errorForm11IUPartC5] = useField("form11IUPartC5");
+  const [form11IUPartCSD, errorForm11IUPartCSD] = useField("form11IUPartCSD");
 
-  const [form11SPartA1, errorform11SPartA1] = useField("form11SPartA1");
-  const [form11SPartA2, errorform11SPartA2] = useField("form11SPartA2");
-  const [form11SPartA3, errorform11SPartA3] = useField("form11SPartA3");
-  const [form11SPartA4, errorform11SPartA4] = useField("form11SPartA4");
-  const [form11SPartA5, errorform11SPartA5] = useField("form11SPartA5");
-  const [form11SPartASD, errorform11SPartASD] = useField("form11SPartASD");
+  const [form11SPartA1, errorForm11SPartA1] = useField("form11SPartA1");
+  const [form11SPartA2, errorForm11SPartA2] = useField("form11SPartA2");
+  const [form11SPartA3, errorForm11SPartA3] = useField("form11SPartA3");
+  const [form11SPartA4, errorForm11SPartA4] = useField("form11SPartA4");
+  const [form11SPartA5, errorForm11SPartA5] = useField("form11SPartA5");
+  const [form11SPartASD, errorForm11SPartASD] = useField("form11SPartASD");
 
-  const [form11SPartB1, errorform11SPartB1] = useField("form11SPartB1");
-  const [form11SPartB2, errorform11SPartB2] = useField("form11SPartB2");
-  const [form11SPartB3, errorform11SPartB3] = useField("form11SPartB3");
-  const [form11SPartB4, errorform11SPartB4] = useField("form11SPartB4");
-  const [form11SPartB5, errorform11SPartB5] = useField("form11SPartB5");
-  const [form11SPartB6, errorform11SPartB6] = useField("form11SPartB6");
-  const [form11SPartBSD, errorform11SPartBSD] = useField("form11SPartBSD");
+  const [form11SPartB1, errorForm11SPartB1] = useField("form11SPartB1");
+  const [form11SPartB2, errorForm11SPartB2] = useField("form11SPartB2");
+  const [form11SPartB3, errorForm11SPartB3] = useField("form11SPartB3");
+  const [form11SPartB4, errorForm11SPartB4] = useField("form11SPartB4");
+  const [form11SPartB5, errorForm11SPartB5] = useField("form11SPartB5");
+  const [form11SPartB6, errorForm11SPartB6] = useField("form11SPartB6");
+  const [form11SPartBSD, errorForm11SPartBSD] = useField("form11SPartBSD");
 
-  const [form11SPartC1, errorform11SPartC1] = useField("form11SPartC1");
-  const [form11SPartC2, errorform11SPartC2] = useField("form11SPartC2");
-  const [form11SPartC3, errorform11SPartC3] = useField("form11SPartC3");
-  const [form11SPartC4, errorform11SPartC4] = useField("form11SPartC4");
-  const [form11SPartC5, errorform11SPartC5] = useField("form11SPartC5");
-  const [form11SPartCSD, errorform11SPartCSD] = useField("form11SPartCSD");
+  const [form11SPartC1, errorForm11SPartC1] = useField("form11SPartC1");
+  const [form11SPartC2, errorForm11SPartC2] = useField("form11SPartC2");
+  const [form11SPartC3, errorForm11SPartC3] = useField("form11SPartC3");
+  const [form11SPartC4, errorForm11SPartC4] = useField("form11SPartC4");
+  const [form11SPartC5, errorForm11SPartC5] = useField("form11SPartC5");
+  const [form11SPartCSD, errorForm11SPartCSD] = useField("form11SPartCSD");
 
   const [currentPageInstitutional, setCurrentPageInstitutional] = useState(1); // 1 = A, 2 = B, 3 = C
   const [currentPageSituatedness, setCurrentPageSituatedness] = useState(1); // 1 = A, 2 = B, 3 = C
@@ -113,6 +113,8 @@ const UniquenessImpactATC = () => {
     getUniquenessImpact(InstId)
       .then((res) => {
         if (res) {
+          setCountValue(1);
+
           setFieldValue("form11AttributeType", res?.reportAttributeType);
 
           if (res?.reportAttributeType === "institutional") {
@@ -214,9 +216,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA1)}
           error={Boolean(
-            errorform11IUPartA1.touched && errorform11IUPartA1.error
+            errorForm11IUPartA1.touched && errorForm11IUPartA1.error
           )}
-          helperText={errorform11IUPartA1.error}
+          helperText={errorForm11IUPartA1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -230,9 +232,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA2)}
           error={Boolean(
-            errorform11IUPartA2.touched && errorform11IUPartA2.error
+            errorForm11IUPartA2.touched && errorForm11IUPartA2.error
           )}
-          helperText={errorform11IUPartA2.error}
+          helperText={errorForm11IUPartA2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -248,9 +250,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA3)}
           error={Boolean(
-            errorform11IUPartA3.touched && errorform11IUPartA3.error
+            errorForm11IUPartA3.touched && errorForm11IUPartA3.error
           )}
-          helperText={errorform11IUPartA3.error}
+          helperText={errorForm11IUPartA3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -266,9 +268,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA4)}
           error={Boolean(
-            errorform11IUPartA4.touched && errorform11IUPartA4.error
+            errorForm11IUPartA4.touched && errorForm11IUPartA4.error
           )}
-          helperText={errorform11IUPartA4.error}
+          helperText={errorForm11IUPartA4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -287,9 +289,9 @@ const UniquenessImpactATC = () => {
           <Grid container spacing={2} mt={5}>
             <Grid container spacing={2} alignItems="center">
               {/* Start Date */}
-              <Grid item xs={12} sm={5}>
+              <Grid size={{ xs: 12, md: 5 }}>
                 <TextField
-                  label="Start Date"
+                  label={t("Start Date")}
                   type="date"
                   fullWidth
                   InputLabelProps={{ shrink: true }}
@@ -301,8 +303,7 @@ const UniquenessImpactATC = () => {
                 />
               </Grid>
 
-              {/* “to” text in the middle */}
-              <Grid item xs={12} sm={2}>
+              <Grid size={{ xs: 12, md: 2 }}>
                 <Box
                   sx={{
                     height: "100%",
@@ -311,14 +312,14 @@ const UniquenessImpactATC = () => {
                     justifyContent: "center",
                   }}
                 >
-                  <Typography variant="h6">to</Typography>
+                  <Typography variant="h6">{t("to")}</Typography>
                 </Box>
               </Grid>
 
               {/* End Date */}
-              <Grid item xs={12} sm={5}>
+              <Grid size={{ xs: 12, md: 5 }}>
                 <TextField
-                  label="End Date"
+                  label={t("End Date")}
                   type="date"
                   fullWidth
                   InputLabelProps={{ shrink: true }}
@@ -345,7 +346,7 @@ const UniquenessImpactATC = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11IUPartASD?.touched && errorform11IUPartASD?.error
+            errorForm11IUPartASD?.touched && errorForm11IUPartASD?.error
           )}
         >
           <SuportingDocument
@@ -359,8 +360,8 @@ const UniquenessImpactATC = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11IUPartASD?.touched && errorform11IUPartASD?.error && (
-            <FormHelperText>{errorform11IUPartASD?.error}</FormHelperText>
+          {errorForm11IUPartASD?.touched && errorForm11IUPartASD?.error && (
+            <FormHelperText>{errorForm11IUPartASD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>
@@ -387,9 +388,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB1)}
           error={Boolean(
-            errorform11IUPartB1.touched && errorform11IUPartB1.error
+            errorForm11IUPartB1.touched && errorForm11IUPartB1.error
           )}
-          helperText={errorform11IUPartB1.error}
+          helperText={errorForm11IUPartB1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -405,9 +406,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB2)}
           error={Boolean(
-            errorform11IUPartB2.touched && errorform11IUPartB2.error
+            errorForm11IUPartB2.touched && errorForm11IUPartB2.error
           )}
-          helperText={errorform11IUPartB2.error}
+          helperText={errorForm11IUPartB2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -423,9 +424,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB3)}
           error={Boolean(
-            errorform11IUPartB3.touched && errorform11IUPartB3.error
+            errorForm11IUPartB3.touched && errorForm11IUPartB3.error
           )}
-          helperText={errorform11IUPartB3.error}
+          helperText={errorForm11IUPartB3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -441,9 +442,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB4)}
           error={Boolean(
-            errorform11IUPartB4.touched && errorform11IUPartB4.error
+            errorForm11IUPartB4.touched && errorForm11IUPartB4.error
           )}
-          helperText={errorform11IUPartB4.error}
+          helperText={errorForm11IUPartB4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -459,9 +460,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB5)}
           error={Boolean(
-            errorform11IUPartB5.touched && errorform11IUPartB5.error
+            errorForm11IUPartB5.touched && errorForm11IUPartB5.error
           )}
-          helperText={errorform11IUPartB5.error}
+          helperText={errorForm11IUPartB5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -477,9 +478,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB6)}
           error={Boolean(
-            errorform11IUPartB6.touched && errorform11IUPartB6.error
+            errorForm11IUPartB6.touched && errorForm11IUPartB6.error
           )}
-          helperText={errorform11IUPartB6.error}
+          helperText={errorForm11IUPartB6.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -495,9 +496,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB7)}
           error={Boolean(
-            errorform11IUPartB7.touched && errorform11IUPartB7.error
+            errorForm11IUPartB7.touched && errorForm11IUPartB7.error
           )}
-          helperText={errorform11IUPartB7.error}
+          helperText={errorForm11IUPartB7.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -508,7 +509,7 @@ const UniquenessImpactATC = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11IUPartBSD?.touched && errorform11IUPartBSD?.error
+            errorForm11IUPartBSD?.touched && errorForm11IUPartBSD?.error
           )}
         >
           <SuportingDocument
@@ -522,8 +523,8 @@ const UniquenessImpactATC = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11IUPartBSD?.touched && errorform11IUPartBSD?.error && (
-            <FormHelperText>{errorform11IUPartBSD?.error}</FormHelperText>
+          {errorForm11IUPartBSD?.touched && errorForm11IUPartBSD?.error && (
+            <FormHelperText>{errorForm11IUPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>
@@ -550,9 +551,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC1)}
           error={Boolean(
-            errorform11IUPartC1.touched && errorform11IUPartC1.error
+            errorForm11IUPartC1.touched && errorForm11IUPartC1.error
           )}
-          helperText={errorform11IUPartC1.error}
+          helperText={errorForm11IUPartC1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -566,9 +567,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC2)}
           error={Boolean(
-            errorform11IUPartC2.touched && errorform11IUPartC2.error
+            errorForm11IUPartC2.touched && errorForm11IUPartC2.error
           )}
-          helperText={errorform11IUPartC2.error}
+          helperText={errorForm11IUPartC2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -584,9 +585,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC3)}
           error={Boolean(
-            errorform11IUPartC3.touched && errorform11IUPartC3.error
+            errorForm11IUPartC3.touched && errorForm11IUPartC3.error
           )}
-          helperText={errorform11IUPartC3.error}
+          helperText={errorForm11IUPartC3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -602,9 +603,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC4)}
           error={Boolean(
-            errorform11IUPartC4.touched && errorform11IUPartC4.error
+            errorForm11IUPartC4.touched && errorForm11IUPartC4.error
           )}
-          helperText={errorform11IUPartC4.error}
+          helperText={errorForm11IUPartC4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -620,9 +621,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC5)}
           error={Boolean(
-            errorform11IUPartC5.touched && errorform11IUPartC5.error
+            errorForm11IUPartC5.touched && errorForm11IUPartC5.error
           )}
-          helperText={errorform11IUPartC5.error}
+          helperText={errorForm11IUPartC5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -633,7 +634,7 @@ const UniquenessImpactATC = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11IUPartCSD?.touched && errorform11IUPartCSD?.error
+            errorForm11IUPartCSD?.touched && errorForm11IUPartCSD?.error
           )}
         >
           <SuportingDocument
@@ -647,8 +648,8 @@ const UniquenessImpactATC = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11IUPartCSD?.touched && errorform11IUPartCSD?.error && (
-            <FormHelperText>{errorform11IUPartCSD?.error}</FormHelperText>
+          {errorForm11IUPartCSD?.touched && errorForm11IUPartCSD?.error && (
+            <FormHelperText>{errorForm11IUPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>
@@ -672,9 +673,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA1)}
           error={Boolean(
-            errorform11SPartA1.touched && errorform11SPartA1.error
+            errorForm11SPartA1.touched && errorForm11SPartA1.error
           )}
-          helperText={errorform11SPartA1.error}
+          helperText={errorForm11SPartA1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -690,9 +691,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA2)}
           error={Boolean(
-            errorform11SPartA2.touched && errorform11SPartA2.error
+            errorForm11SPartA2.touched && errorForm11SPartA2.error
           )}
-          helperText={errorform11SPartA2.error}
+          helperText={errorForm11SPartA2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -708,9 +709,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA3)}
           error={Boolean(
-            errorform11SPartA3.touched && errorform11SPartA3.error
+            errorForm11SPartA3.touched && errorForm11SPartA3.error
           )}
-          helperText={errorform11SPartA3.error}
+          helperText={errorForm11SPartA3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -721,7 +722,7 @@ const UniquenessImpactATC = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11SPartASD?.touched && errorform11SPartASD?.error
+            errorForm11SPartASD?.touched && errorForm11SPartASD?.error
           )}
         >
           <SuportingDocument
@@ -735,8 +736,8 @@ const UniquenessImpactATC = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11SPartASD?.touched && errorform11SPartASD?.error && (
-            <FormHelperText>{errorform11SPartASD?.error}</FormHelperText>
+          {errorForm11SPartASD?.touched && errorForm11SPartASD?.error && (
+            <FormHelperText>{errorForm11SPartASD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>
@@ -761,9 +762,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB1)}
           error={Boolean(
-            errorform11SPartB1.touched && errorform11SPartB1.error
+            errorForm11SPartB1.touched && errorForm11SPartB1.error
           )}
-          helperText={errorform11SPartB1.error}
+          helperText={errorForm11SPartB1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -779,9 +780,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB2)}
           error={Boolean(
-            errorform11SPartB2.touched && errorform11SPartB2.error
+            errorForm11SPartB2.touched && errorForm11SPartB2.error
           )}
-          helperText={errorform11SPartB2.error}
+          helperText={errorForm11SPartB2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -797,9 +798,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB3)}
           error={Boolean(
-            errorform11SPartB3.touched && errorform11SPartB3.error
+            errorForm11SPartB3.touched && errorForm11SPartB3.error
           )}
-          helperText={errorform11SPartB3.error}
+          helperText={errorForm11SPartB3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -815,9 +816,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB4)}
           error={Boolean(
-            errorform11SPartB4.touched && errorform11SPartB4.error
+            errorForm11SPartB4.touched && errorForm11SPartB4.error
           )}
-          helperText={errorform11SPartB4.error}
+          helperText={errorForm11SPartB4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -833,9 +834,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB5)}
           error={Boolean(
-            errorform11SPartB5.touched && errorform11SPartB5.error
+            errorForm11SPartB5.touched && errorForm11SPartB5.error
           )}
-          helperText={errorform11SPartB5.error}
+          helperText={errorForm11SPartB5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -851,9 +852,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB6)}
           error={Boolean(
-            errorform11SPartB6.touched && errorform11SPartB6.error
+            errorForm11SPartB6.touched && errorForm11SPartB6.error
           )}
-          helperText={errorform11SPartB6.error}
+          helperText={errorForm11SPartB6.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -864,7 +865,7 @@ const UniquenessImpactATC = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11SPartBSD?.touched && errorform11SPartBSD?.error
+            errorForm11SPartBSD?.touched && errorForm11SPartBSD?.error
           )}
         >
           <SuportingDocument
@@ -878,8 +879,8 @@ const UniquenessImpactATC = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11SPartBSD?.touched && errorform11SPartBSD?.error && (
-            <FormHelperText>{errorform11SPartBSD?.error}</FormHelperText>
+          {errorForm11SPartBSD?.touched && errorForm11SPartBSD?.error && (
+            <FormHelperText>{errorForm11SPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>
@@ -904,9 +905,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC1)}
           error={Boolean(
-            errorform11SPartC1.touched && errorform11SPartC1.error
+            errorForm11SPartC1.touched && errorForm11SPartC1.error
           )}
-          helperText={errorform11SPartC1.error}
+          helperText={errorForm11SPartC1.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -922,9 +923,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC2)}
           error={Boolean(
-            errorform11SPartC2.touched && errorform11SPartC2.error
+            errorForm11SPartC2.touched && errorForm11SPartC2.error
           )}
-          helperText={errorform11SPartC2.error}
+          helperText={errorForm11SPartC2.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -940,9 +941,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC3)}
           error={Boolean(
-            errorform11SPartC3.touched && errorform11SPartC3.error
+            errorForm11SPartC3.touched && errorForm11SPartC3.error
           )}
-          helperText={errorform11SPartC3.error}
+          helperText={errorForm11SPartC3.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -958,9 +959,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC4)}
           error={Boolean(
-            errorform11SPartC4.touched && errorform11SPartC4.error
+            errorForm11SPartC4.touched && errorForm11SPartC4.error
           )}
-          helperText={errorform11SPartC4.error}
+          helperText={errorForm11SPartC4.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -976,9 +977,9 @@ const UniquenessImpactATC = () => {
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC5)}
           error={Boolean(
-            errorform11SPartC5.touched && errorform11SPartC5.error
+            errorForm11SPartC5.touched && errorForm11SPartC5.error
           )}
-          helperText={errorform11SPartC5.error}
+          helperText={errorForm11SPartC5.error}
         />
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -989,7 +990,7 @@ const UniquenessImpactATC = () => {
         <FormControl
           component="fieldset"
           error={Boolean(
-            errorform11SPartCSD?.touched && errorform11SPartCSD?.error
+            errorForm11SPartCSD?.touched && errorForm11SPartCSD?.error
           )}
         >
           <SuportingDocument
@@ -1003,8 +1004,8 @@ const UniquenessImpactATC = () => {
             title="Choose a file"
             placeholder="upload supporting document"
           />
-          {errorform11SPartCSD?.touched && errorform11SPartCSD?.error && (
-            <FormHelperText>{errorform11SPartCSD?.error}</FormHelperText>
+          {errorForm11SPartCSD?.touched && errorForm11SPartCSD?.error && (
+            <FormHelperText>{errorForm11SPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
       </Grid>

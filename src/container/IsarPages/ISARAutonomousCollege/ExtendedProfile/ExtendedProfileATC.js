@@ -295,13 +295,13 @@ const ExtendedProfileATC = () => {
               ))}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section1SD)} />
                 </Box>
               </Grid>
-              <Grid size={{ xs: 12, md: 3 }}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <SupportingDocument
                   QuestionId="student"
                   namePurpose="studentFileDesc"
@@ -362,12 +362,12 @@ const ExtendedProfileATC = () => {
               ))}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 3 }}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <SupportingDocument
                     QuestionId="teacher"
                     namePurpose="teacherFileDesc"
@@ -419,12 +419,12 @@ const ExtendedProfileATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 3 }}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <SupportingDocument
                     QuestionId="noRepeatTeacher"
                     namePurpose="noRepeatTeacherFileDesc"
@@ -474,12 +474,12 @@ const ExtendedProfileATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section4SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 3 }}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   {formik.values.noRepeatCourseFiles.map((_, idx) => (
                     <SupportingDocument
                       key={idx}

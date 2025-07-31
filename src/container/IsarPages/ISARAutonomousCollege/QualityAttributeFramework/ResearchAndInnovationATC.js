@@ -25,7 +25,7 @@ import { getResearchInnovationOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const ResearchAndInnovationATC = () => {
+const ResearchAndInnovationATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -33,28 +33,31 @@ const ResearchAndInnovationATC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form2External1, meta2E1] = useField("form2External1");
-  const [form2External12, meta2E12] = useField("form2External12");
-  const [form2External13, meta2E13] = useField("form2External13");
-  const [form2External14, meta2E14] = useField("form2External14");
-  const [form2External1Doc, meta2E1D] = useField("form2External1Doc");
+  // const [form9External1, errorForm9External1] = useField("form9External1");
+  const [form9External12, errorForm9External12] = useField("form9External12");
+  // const [form9External13, errorForm9External13] = useField("form9External13");
+  const [form9External14, errorForm9External14] = useField("form9External14");
+  const [form9External1Doc, errorForm9External1Doc] =
+    useField("form9External1Doc");
 
-  const [form2External2, meta2E2] = useField("form2External2");
-  const [form2External21, meta2E21] = useField("form2External21");
-  const [form2External2Doc, meta2E2D] = useField("form2External2Doc");
+  const [form9External2, errorForm9External2] = useField("form9External2");
+  const [form9External21, errorForm9External21] = useField("form9External21");
+  const [form9External2Doc, errorForm9External2Doc] =
+    useField("form9External2Doc");
 
-  const [form2External3, meta2E3] = useField("form2External3");
-  const [form2External31, meta2E31] = useField("form2External31");
+  const [form9External3, errorForm9External3] = useField("form9External3");
+  const [form9External31, errorForm9External31] = useField("form9External31");
 
-  const [form2External7, meta2E7] = useField("form2External7");
-  const [form2External71, meta2E71] = useField("form2External71");
-  const [form2External72, meta2E72] = useField("form2External72");
-  const [form2External73, meta2E73] = useField("form2External73");
-  const [form2External74, meta2E74] = useField("form2External74");
-  const [form2External75, meta2E75] = useField("form2External75");
-  const [form2External76, meta2E76] = useField("form2External76");
-  const [form2External77, meta2E77] = useField("form2External77");
-  const [form2External7Doc, meta2E7D] = useField("form2External7Doc");
+  // const [form9External7, errorForm9External7] = useField("form9External7");
+  const [form9External71, errorForm9External71] = useField("form9External71");
+  // const [form9External72, errorForm9External72] = useField("form9External72");
+  const [form9External73, errorForm9External73] = useField("form9External73");
+  // const [form9External74, errorForm9External74] = useField("form9External74");
+  const [form9External75, errorForm9External75] = useField("form9External75");
+  // const [form9External76, errorForm9External76] = useField("form9External76");
+  const [form9External77, errorForm9External77] = useField("form9External77");
+  const [form9External7Doc, errorForm9External7Doc] =
+    useField("form9External7Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -83,71 +86,81 @@ const ResearchAndInnovationATC = () => {
     }
   }, [InstId]);
 
-  const fetchResearchAndInnovation = async () => {
-    try {
-      const res = await getResearchInnovationOutcomes(InstId);
-      setFieldValue("form2External12", [
-        res?.externalResearchGrants?.projectsCount,
-      ]);
+  const fetchResearchAndInnovation = () => {
+    getResearchInnovationOutcomes(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(4);
 
-      setFieldValue("form2External14", [
-        res?.externalResearchGrants?.grantsReceived,
-      ]);
+          setFieldValue("form9External12", [
+            res?.externalResearchGrants?.projectsCount,
+          ]);
 
-      setFieldValue(
-        "form2External1Doc",
-        res?.externalResearchGrants?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
-        ]
-      );
+          setFieldValue("form9External14", [
+            res?.externalResearchGrants?.grantsReceived,
+          ]);
 
-      setFieldValue(
-        "form2External2",
-        res?.researchPublications?.journalAndProceedingsCount
-      );
+          setFieldValue(
+            "form9External1Doc",
+            res?.externalResearchGrants?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+            ]
+          );
 
-      setFieldValue(
-        "form2External21",
-        res?.researchPublications?.bookAndChapterCount
-      );
+          setFieldValue(
+            "form9External2",
+            res?.researchPublications?.journalAndProceedingsCount
+          );
 
-      setFieldValue(
-        "form2External2Doc",
-        res?.researchPublications?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
-        ]
-      );
+          setFieldValue(
+            "form9External21",
+            res?.researchPublications?.bookAndChapterCount
+          );
 
-      setFieldValue("form2External3", [res?.researchQuality?.hIndex || "0"]);
+          setFieldValue(
+            "form9External2Doc",
+            res?.researchPublications?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+            ]
+          );
 
-      setFieldValue("form2External31", res?.researchQuality?.citationIndex);
+          setFieldValue("form9External3", [
+            res?.researchQuality?.highIndex || "0",
+          ]);
 
-      setFieldValue("form2External71", [
-        res?.consultancyAndTraining?.consultancy?.projectsCount,
-      ]);
+          setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
-      setFieldValue("form2External73", [
-        res?.consultancyAndTraining?.consultancy?.revenueGenerated,
-      ]);
+          setFieldValue("form9External71", [
+            res?.consultancyAndTraining?.consultancy?.projectsCount,
+          ]);
 
-      setFieldValue("form2External75", [
-        res?.consultancyAndTraining?.training?.programsCount,
-      ]);
+          setFieldValue("form9External73", [
+            res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+          ]);
 
-      setFieldValue("form2External77", [
-        res?.consultancyAndTraining?.training?.revenueGenerated,
-      ]);
+          setFieldValue("form9External75", [
+            res?.consultancyAndTraining?.training?.programsCount,
+          ]);
 
-      setFieldValue(
-        "form2External7Doc",
-        res?.consultancyAndTraining?.supportingDocuments.length == 0 ||
-          res?.consultancyAndTraining?.supportingDocuments == null
-          ? [{ purpose: "", fileId: "", questionId: "9.7", previewUrl: "" }]
-          : res?.consultancyAndTraining?.supportingDocuments
-      );
-    } catch (error) {
-      console.error(error);
-    }
+          setFieldValue("form9External77", [
+            res?.consultancyAndTraining?.training?.revenueGenerated,
+          ]);
+
+          setFieldValue(
+            "form9External7Doc",
+            res?.consultancyAndTraining?.supportingDocuments.length == 0 ||
+              res?.consultancyAndTraining?.supportingDocuments == null
+              ? [{ purpose: "", fileId: "", questionId: "9.7", previewUrl: "" }]
+              : res?.consultancyAndTraining?.supportingDocuments
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -213,8 +226,8 @@ const ResearchAndInnovationATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External12.name}
-                  value={form2External12.value}
+                  name={form9External12.name}
+                  value={form9External12.value}
                   option={["Number of projects"]}
                 />
               </Grid>
@@ -227,8 +240,8 @@ const ResearchAndInnovationATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External14.name}
-                  value={form2External14.value}
+                  name={form9External14.name}
+                  value={form9External14.value}
                   option={["Grants (INR in Lakhs)"]}
                 />
               </Grid>
@@ -248,7 +261,7 @@ const ResearchAndInnovationATC = () => {
                     }
                   />
                 </Box>
-                {form2External1Doc.value.map((item, idx) => (
+                {form9External1Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -259,42 +272,42 @@ const ResearchAndInnovationATC = () => {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External1Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External1Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External1Doc[${idx}].purpose`}
+                      nameFile={`form9External1Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form2External1Doc.value.map((d, i) =>
+                        const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External1Doc: updated }));
+                        dispatch(saveStep({ form9External1Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External1Doc.value.map((d, i) =>
+                        const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External1Doc: updated }));
+                        dispatch(saveStep({ form9External1Doc: updated }));
                       }}
                     />
-                    {form2External1Doc.value.length > 1 && (
+                    {form9External1Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External1Doc", idx)}
+                        onClick={() => handleRemove("form9External1Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form2External1Doc.value.length - 1 &&
-                      form2External1Doc.value.length < 5 && (
+                    {idx === form9External1Doc.value.length - 1 &&
+                      form9External1Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External1Doc", "9.1")}
+                          onClick={() => handleAdd("form9External1Doc", "9.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -358,8 +371,8 @@ const ResearchAndInnovationATC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External2.name}
-                    value={form2External2.value}
+                    name={form9External2.name}
+                    value={form9External2.value}
                     placeholder="Enter total publications"
                   />
                 </FormControl>
@@ -378,8 +391,8 @@ const ResearchAndInnovationATC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External21.name}
-                    value={form2External21.value}
+                    name={form9External21.name}
+                    value={form9External21.value}
                     placeholder="Enter total books/publications"
                   />
                 </FormControl>
@@ -402,7 +415,7 @@ const ResearchAndInnovationATC = () => {
                     }
                   />
                 </Box>
-                {form2External2Doc.value.map((item, idx) => (
+                {form9External2Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -413,42 +426,42 @@ const ResearchAndInnovationATC = () => {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External2Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External2Doc[${idx}].purpose`}
+                      nameFile={`form9External2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form2External2Doc.value.map((d, i) =>
+                        const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External2Doc: updated }));
+                        dispatch(saveStep({ form9External2Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External2Doc.value.map((d, i) =>
+                        const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External2Doc: updated }));
+                        dispatch(saveStep({ form9External2Doc: updated }));
                       }}
                     />
-                    {form2External2Doc.value.length > 1 && (
+                    {form9External2Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External2Doc", idx)}
+                        onClick={() => handleRemove("form9External2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form2External2Doc.value.length - 1 &&
-                      form2External2Doc.value.length < 5 && (
+                    {idx === form9External2Doc.value.length - 1 &&
+                      form9External2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External2Doc", "9.2")}
+                          onClick={() => handleAdd("form9External2Doc", "9.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -483,8 +496,8 @@ const ResearchAndInnovationATC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External3.name}
-                    value={form2External3.value}
+                    name={form9External3.name}
+                    value={form9External3.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -497,8 +510,8 @@ const ResearchAndInnovationATC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2External31.name}
-                    value={form2External31.value}
+                    name={form9External31.name}
+                    value={form9External31.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -578,8 +591,8 @@ const ResearchAndInnovationATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External71.name}
-                  value={form2External71.value}
+                  name={form9External71.name}
+                  value={form9External71.value}
                   option={["Number of consultancy projects"]}
                 />
               </Grid>
@@ -593,8 +606,8 @@ const ResearchAndInnovationATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External73.name}
-                  value={form2External73.value}
+                  name={form9External73.name}
+                  value={form9External73.value}
                   option={[
                     "Revenue Generated through consultancy projects (INR in Lakhs)",
                   ]}
@@ -615,8 +628,8 @@ const ResearchAndInnovationATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External75.name}
-                  value={form2External75.value}
+                  name={form9External75.name}
+                  value={form9External75.value}
                   option={["Number of Training Programmes conducted"]}
                 />
               </Grid>
@@ -630,8 +643,8 @@ const ResearchAndInnovationATC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form2External77.name}
-                  value={form2External77.value}
+                  name={form9External77.name}
+                  value={form9External77.value}
                   option={[
                     "Revenue generated through training programmes (INR in Lakhs)",
                   ]}
@@ -656,7 +669,7 @@ const ResearchAndInnovationATC = () => {
                     }
                   />
                 </Box>
-                {form2External7Doc.value.map((item, idx) => (
+                {form9External7Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -667,42 +680,42 @@ const ResearchAndInnovationATC = () => {
                     }}
                   >
                     <SupportingExcelDocument
-                      nameFile={`form2External7Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2External7Doc[${idx}].previewUrl`}
-                      namePurpose={`form2External7Doc[${idx}].purpose`}
+                      nameFile={`form9External7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
+                      namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form2External7Doc.value.map((d, i) =>
+                        const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2External7Doc: updated }));
+                        dispatch(saveStep({ form9External7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2External7Doc.value.map((d, i) =>
+                        const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2External7Doc: updated }));
+                        dispatch(saveStep({ form9External7Doc: updated }));
                       }}
                     />
-                    {form2External7Doc.value.length > 1 && (
+                    {form9External7Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2External7Doc", idx)}
+                        onClick={() => handleRemove("form9External7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form2External7Doc.value.length - 1 &&
-                      form2External7Doc.value.length < 5 && (
+                    {idx === form9External7Doc.value.length - 1 &&
+                      form9External7Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form2External7Doc", "9.7")}
+                          onClick={() => handleAdd("form9External7Doc", "9.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

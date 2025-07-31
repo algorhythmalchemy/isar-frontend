@@ -26,7 +26,7 @@ import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const SustainabilityOutcomesATC = () => {
+const SustainabilityOutcomesATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -34,16 +34,17 @@ const SustainabilityOutcomesATC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form10Field1, meta10F1] = useField("form10Field1");
-  const [form10Field3, meta10F3] = useField("form10Field3"); // [{ year1, year2, year3 }]
-  const [form10Field5, meta10F5] = useField("form10Field5"); // [{ year1, year2, year3 }]
-  const [form10Field7, meta10F7] = useField("form10Field7"); // [{ year1, year2, year3 }]
-  const [form10Field9, meta10F9] = useField("form10Field9"); // [{ year1, year2, year3 }]
-  const [form10Field10Doc, meta10F10D] = useField("form10Field10Doc"); // [{ purpose, fileId }]
+  const [form10Field1, errorForm10Field1] = useField("form10Field1");
+  const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
+  const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
+  const [form10Field7, errorForm10Field7] = useField("form10Field7"); // [{ year1, year2, year3 }]
+  const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
+  const [form10Field10Doc, errorForm10Field10Doc] =
+    useField("form10Field10Doc"); // [{ purpose, fileId }]
 
-  const [form10Field11, meta10F11] = useField("form10Field11"); // []
-  const [form10Field12, meta10F12] = useField("form10Field12"); // []
-  const [form10Field13, meta10F13] = useField("form10Field13"); // []
+  const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
+  const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
+  const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -72,67 +73,74 @@ const SustainabilityOutcomesATC = () => {
     }
   }, [InstId]);
 
-  const fetchSustainabilityOutcomes = async () => {
-    try {
-      const res = await getSustainabilityOutcomes(InstId);
+  const fetchSustainabilityOutcomes = () => {
+    getSustainabilityOutcomes(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(4);
 
-      // setFieldValue("form10Field1",res?.)
+          // setFieldValue("form10Field1",res?.)
 
-      setFieldValue("form10Field3", [
-        res?.communityActivities?.nssNccActivities?.activitiesConducted,
-      ]);
-      setFieldValue("form10Field5", [
-        res?.communityActivities?.nssNccActivities?.studentsParticipated,
-      ]);
+          setFieldValue("form10Field3", [
+            res?.communityActivities?.nssNccActivities?.activitiesConducted,
+          ]);
+          setFieldValue("form10Field5", [
+            res?.communityActivities?.nssNccActivities?.studentsParticipated,
+          ]);
 
-      setFieldValue("form10Field7", [
-        res?.communityActivities?.collaborationActivities
-          ?.totalCommunityActivities,
-      ]);
-      setFieldValue("form10Field9", [
-        res?.communityActivities?.collaborationActivities
-          ?.collaborationActivitiesConducted,
-      ]);
+          setFieldValue("form10Field7", [
+            res?.communityActivities?.collaborationActivities
+              ?.totalCommunityActivities,
+          ]);
+          setFieldValue("form10Field9", [
+            res?.communityActivities?.collaborationActivities
+              ?.collaborationActivitiesConducted,
+          ]);
 
-      setFieldValue(
-        "form10Field10Doc",
-        res?.communityActivities?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-        ]
-      );
+          setFieldValue(
+            "form10Field10Doc",
+            res?.communityActivities?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+            ]
+          );
 
-      setFieldValue(
-        "form10Field11",
+          setFieldValue(
+            "form10Field11",
 
-        res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+            res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form10Field12",
-        res?.netZeroProgression?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form10Field12",
+            res?.netZeroProgression?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form10OtherMeasureDetails",
-        res?.netZeroProgression?.otherMeasureDetails
-      );
+          setFieldValue(
+            "form10OtherMeasureDetails",
+            res?.netZeroProgression?.otherMeasureDetails
+          );
 
-      setFieldValue(
-        "form10Field13",
-        res?.greenAudits?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form10Field13",
+            res?.greenAudits?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
