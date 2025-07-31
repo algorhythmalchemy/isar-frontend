@@ -11,6 +11,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import dayjs from "dayjs";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PreviewFile } from "@/lib/axiosApiServices"; // Assuming this is your API service
+import { useTranslation } from "react-i18next";
 
 // Helper to display a key-value pair neatly (with clarification support)
 const DataRow = ({ label, value }) => (
@@ -37,66 +38,6 @@ const DataRow = ({ label, value }) => (
 );
 
 // Helper to format values for display (with file preview and type handling)
-const formatDisplayValue = (value, fieldType) => {
-  if (value === null || value === undefined || value === "") return "N/A";
-
-  if (fieldType === "file") {
-    const fileId =
-      typeof value === "object" && value !== null ? value.fileId : value;
-    if (!fileId) return "N/A";
-
-    // eslint-disable-next-line react/prop-types
-    const FilePreviewButton = ({ fileId }) => {
-      const [loading, setLoading] = useState(false);
-
-      const handlePreview = async (e) => {
-        e.preventDefault();
-        try {
-          setLoading(true);
-          const result = await PreviewFile(String(fileId));
-          if (result instanceof Blob) {
-            const blobUrl = URL.createObjectURL(result);
-            window.open(blobUrl, "_blank", "noopener,noreferrer");
-          } else {
-            alert("File not available for preview.");
-          }
-        } catch (err) {
-          console.error("Error previewing file:", err);
-          alert("Failed to preview file.");
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      return (
-        <Button
-          variant="outlined"
-          size="small"
-          endIcon={<OpenInNewIcon />}
-          onClick={handlePreview}
-          disabled={loading}
-        >
-          {loading ? "Loading..." : "View File"}
-        </Button>
-      );
-    };
-
-    return <FilePreviewButton fileId={fileId} />;
-  }
-  if (fieldType === "date" && dayjs(value)?.isValid())
-    return dayjs(value).format("DD-MM-YYYY");
-  if (fieldType === "boolean") return value ? "Yes" : "No";
-  if (fieldType === "selectYesNo") {
-    const lowerValue = String(value).toLowerCase();
-    if (lowerValue === "yes" || lowerValue === "true") return "Yes";
-    if (lowerValue === "no" || lowerValue === "false") return "No";
-    return "N/A";
-  }
-  if (typeof value === "object" && value !== null && value.name)
-    return value.name;
-
-  return String(value);
-};
 
 const UniversityPreview = ({
   steps,
@@ -104,10 +45,72 @@ const UniversityPreview = ({
   useGeneralDetailsLabel,
   onEdit,
 }) => {
+  const { t } = useTranslation();
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const formatDisplayValue = (value, fieldType) => {
+    if (value === null || value === undefined || value === "") return "N/A";
+
+    if (fieldType === "file") {
+      const fileId =
+        typeof value === "object" && value !== null ? value.fileId : value;
+      if (!fileId) return "N/A";
+
+      // eslint-disable-next-line react/prop-types
+      const FilePreviewButton = ({ fileId }) => {
+        const [loading, setLoading] = useState(false);
+
+        const handlePreview = async (e) => {
+          e.preventDefault();
+          try {
+            setLoading(true);
+            const result = await PreviewFile(String(fileId));
+            if (result instanceof Blob) {
+              const blobUrl = URL.createObjectURL(result);
+              window.open(blobUrl, "_blank", "noopener,noreferrer");
+            } else {
+              alert("File not available for preview.");
+            }
+          } catch (err) {
+            console.error("Error previewing file:", err);
+            alert("Failed to preview file.");
+          } finally {
+            setLoading(false);
+          }
+        };
+
+        return (
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<OpenInNewIcon />}
+            onClick={handlePreview}
+            disabled={loading}
+          >
+            {loading ? "Loading..." : t("View_File")}
+          </Button>
+        );
+      };
+
+      return <FilePreviewButton fileId={fileId} />;
+    }
+    if (fieldType === "date" && dayjs(value)?.isValid())
+      return dayjs(value).format("DD-MM-YYYY");
+    if (fieldType === "boolean") return value ? "Yes" : "No";
+    if (fieldType === "selectYesNo") {
+      const lowerValue = String(value).toLowerCase();
+      if (lowerValue === "yes" || lowerValue === "true") return "Yes";
+      if (lowerValue === "no" || lowerValue === "false") return "No";
+      return "N/A";
+    }
+    if (typeof value === "object" && value !== null && value.name)
+      return value.name;
+
+    return String(value);
+  };
 
   useEffect(() => {
     if (previewData && Object.keys(previewData).length > 0) {
@@ -120,40 +123,40 @@ const UniversityPreview = ({
   };
 
   const generalInfoStepName = useGeneralDetailsLabel
-    ? "General Details"
-    : "General Information";
+    ? "General_Details"
+    : "General_Information";
 
   const renderBasicEligibility = () => {
     const data = previewData?.basicEligibility;
     return (
       <>
         <DataRow
-          label="Document for Establishment of University"
+          label={t("Document for Establishment of University")}
           value={formatDisplayValue(
             data?.establishmentInfo?.establishmentDocument,
             "file"
           )}
         />
         <DataRow
-          label="Month and Year of Establishment"
+          label={t("Month_and_Year_of_Establishment")}
           value={formatDisplayValue(
             data?.establishmentInfo?.establishmentDate,
             "date"
           )}
         />
         <DataRow
-          label="Two Batches of Students Graduated"
+          label={t("Two_Batches_of_Students_Graduated")}
           value={formatDisplayValue(
             data?.graduationRecord?.recordsAvailable,
             "boolean"
           )}
         />
         <DataRow
-          label="Year of Graduation (Latest Batch)"
+          label={t("Year_of_Graduation_Latest_Batch")}
           value={data?.graduationRecord?.latestGraduationYear || "N/A"}
         />
         <DataRow
-          label="Year of Graduation (Second Latest Batch)"
+          label={t("Year_of_Graduation_Second_Latest_Batch")}
           value={data?.graduationRecord?.secondLatestGraduationYear || "N/A"}
         />
       </>
@@ -166,149 +169,152 @@ const UniversityPreview = ({
     return (
       <>
         <DataRow
-          label="Name of the University"
+          label={t("Name_of_the_University")}
           value={generalInfo?.institutionDetails?.name || "N/A"}
         />
-        <DataRow label="AISHE ID" value={basicDetails?.mhrdAisheId || "N/A"} />
         <DataRow
-          label="AISHE Certificate"
+          label={t("Aishe_ID")}
+          value={basicDetails?.mhrdAisheId || "N/A"}
+        />
+        <DataRow
+          label={t("AISHE_Certificate")}
           value={formatDisplayValue(
             generalInfo?.institutionDetails?.aisheCertificateDocument,
             "file"
           )}
         />
         <DataRow
-          label="Address Line 1"
+          label={t("Address_Line_One")}
           value={generalInfo?.institutionDetails?.addressLine1 || "N/A"}
         />
         <DataRow
-          label="Address Line 2"
+          label={t("Address_Line_Two")}
           value={generalInfo?.institutionDetails?.addressLine2 || "N/A"}
         />
         <DataRow
-          label="State"
+          label={t("State")}
           value={generalInfo?.institutionDetails?.state?.stateName || "N/A"}
         />
         <DataRow
-          label="District"
+          label={t("District")}
           value={
             generalInfo?.institutionDetails?.district?.districtName || "N/A"
           }
         />
         <DataRow
-          label="City"
+          label={t("City")}
           value={generalInfo?.institutionDetails?.townOrCity || "N/A"}
         />
         <DataRow
-          label="Pincode"
+          label={t("Pincode")}
           value={generalInfo?.institutionDetails?.pincode || "N/A"}
         />
         <DataRow
-          label="Location"
+          label={t("Location")}
           value={generalInfo?.institutionDetails?.locationType || "N/A"}
         />
         <DataRow
-          label="Website"
+          label={t("Website_Url")}
           value={generalInfo?.institutionDetails?.websiteUrl || "N/A"}
         />
         <DataRow
-          label="Head of Institution Name"
+          label={t("Head_of_Institution_Name")}
           value={generalInfo?.communicationDetails?.headOfInstitution || "N/A"}
         />
         <DataRow
-          label="Designation"
+          label={t("Designation")}
           value={generalInfo?.communicationDetails?.headDesignation || "N/A"}
         />
         <DataRow
-          label="Registered Mobile Number"
+          label={t("Registered_Mobile_Number")}
           value={basicDetails?.mobileNo || "N/A"}
         />
         <DataRow
-          label="Alternate Number"
+          label={t("Alternate_Number")}
           value={
             generalInfo?.communicationDetails?.alternateMobileNumber || "N/A"
           }
         />
         <DataRow
-          label="Registered Email"
+          label={t("Registered_Email")}
           value={basicDetails?.institutionEmailId || "N/A"}
         />
         <DataRow
-          label="Alternate e-mail"
+          label={t("Alternate_mail")}
           value={generalInfo?.communicationDetails?.alternateEmailId || "N/A"}
         />
         <DataRow
-          label="Name of the IQAC Director"
+          label={t("Name_of_the_IQAC_Director")}
           value={
             generalInfo?.qualityAssuranceDetails?.iqacDirectorName || "N/A"
           }
         />
         <DataRow
-          label="Designation"
+          label={t("Designation")}
           value={
             generalInfo?.qualityAssuranceDetails?.directorDesignation || "N/A"
           }
         />
         <DataRow
-          label="Mobile Number"
+          label={t("Mobile_Number")}
           value={
             generalInfo?.qualityAssuranceDetails?.primaryMobileNumber || "N/A"
           }
         />
         <DataRow
-          label="Alternate Number"
+          label={t("Alternate_Number")}
           value={
             generalInfo?.qualityAssuranceDetails?.alternateMobileNumber || "N/A"
           }
         />
         <DataRow
-          label="Official e-mail"
+          label={t("Official_mail")}
           value={generalInfo?.qualityAssuranceDetails?.officialEmailId || "N/A"}
         />
         <DataRow
-          label="Alternate e-mail"
+          label={t("Alternate_mail")}
           value={
             generalInfo?.qualityAssuranceDetails?.alternateEmailId || "N/A"
           }
         />
         <DataRow
-          label="Nature of the University"
+          label={t("Nature_of_the_University")}
           value={
             generalInfo?.classification?.natureByAct?.establishName || "N/A"
           }
         />
         <DataRow
-          label="Is it a Minority Institution?"
+          label={t("Is_it_a_Minority_Institution")}
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityInstitution,
             "boolean"
           )}
         />
         <DataRow
-          label="Minority Status Certificate"
+          label={t("Minority_Status_Certificate")}
           value={formatDisplayValue(
             generalInfo?.minorityStatus?.minorityCertificateDocument,
             "file"
           )}
         />
         <DataRow
-          label="Male Students"
+          label={t("Male_Students")}
           value={generalInfo?.studentEnrollment?.male ?? "N/A"}
         />
         <DataRow
-          label="Female Students"
+          label={t("Female_Students")}
           value={generalInfo?.studentEnrollment?.female ?? "N/A"}
         />
         <DataRow
-          label="Transgender Students"
+          label={t("Transgender_Students")}
           value={generalInfo?.studentEnrollment?.transgender ?? "N/A"}
         />
         <DataRow
-          label="Total Students"
+          label={t("Total_Students")}
           value={generalInfo?.studentEnrollment?.total ?? "N/A"}
         />
         <DataRow
-          label="Previously Accredited by NAAC?"
+          label={t("Previously_Accredited_by_NAAC")}
           value={formatDisplayValue(
             generalInfo?.previousAccreditation?.accreditedBefore,
             "boolean"
@@ -371,7 +377,7 @@ const UniversityPreview = ({
         }}
       >
         <Typography variant="h6" gutterBottom>
-          SRA Recognitions
+          {t("SRA_Recognitions")}
         </Typography>
         {previewData &&
           previewData?.academicInformation.sraCompliance.recognizedPrograms?.map(
@@ -387,14 +393,14 @@ const UniversityPreview = ({
                 }}
               >
                 <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Recognition {index + 1}
+                  {t("Recognition")} {index + 1}
                 </Typography>
                 <DataRow
-                  label="SRA Recognition Body"
+                  label={t("SRA_Recognition_Body")}
                   value={recognition.selectedSra?.sraName || "N/A"} // <-- FIX: Access sraName
                 />
                 <DataRow
-                  label="SRA Recognition Document"
+                  label={t("SRA_Recognition_Document")}
                   value={formatDisplayValue(
                     recognition.recognitionDocument?.fileId,
                     "file"
@@ -432,7 +438,7 @@ const UniversityPreview = ({
         }}
       >
         <Typography variant="h6" gutterBottom>
-          Off-Campus / Regional Centres
+          {t("Off_Campus_Regional_Centres")}
         </Typography>
         {campuses.map((campus, index) => (
           <Box
@@ -446,18 +452,21 @@ const UniversityPreview = ({
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-              Campus {index + 1}
+              {t("Campus")} {index + 1}
             </Typography>
             <DataRow
-              label="Name of Campus"
+              label={t("Name_of_Campus")}
               value={campus.campusName || "N/A"}
             />
-            <DataRow label="Country" value={campus.country || "N/A"} />
+            <DataRow label={t("Country")} value={campus.country || "N/A"} />
             {/* Note: In your sample data, state is missing from the campus object, but this code will handle it if it's there. */}
-            <DataRow label="State" value={campus.state?.stateName || "N/A"} />
-            <DataRow label="Address" value={campus.address || "N/A"} />
             <DataRow
-              label="UGC Approval Document"
+              label={t("State")}
+              value={campus.state?.stateName || "N/A"}
+            />
+            <DataRow label={t("Address")} value={campus.address || "N/A"} />
+            <DataRow
+              label={t("UGC_Approval_Document")}
               value={formatDisplayValue(campus.approvalDocument, "file")}
             />
           </Box>
@@ -471,7 +480,7 @@ const UniversityPreview = ({
     return (
       <>
         <DataRow
-          label="Offers programs recognized by SRA?"
+          label={t("Offers_programs_recognized_by_SRA")}
           value={formatDisplayValue(
             academicInfo?.sraCompliance?.isOffersRecognizedPrograms,
             "boolean"
@@ -479,7 +488,7 @@ const UniversityPreview = ({
         />
         {renderSraRecognitions()}
         <DataRow
-          label="Has any recognized Off-campus/Regional Centre?"
+          label={t("Has_any_recognized_Off_campus_Regional_Centre")}
           value={formatDisplayValue(
             academicInfo?.recognizedRegionalUnits?.isRecognized,
             "boolean"
@@ -487,35 +496,35 @@ const UniversityPreview = ({
         />
         {renderCampuses()}
         <DataRow
-          label="Recognized under Section 2(f) of UGC Act"
+          label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.recognitionStatus,
             "selectYesNo"
           )}
         />
         <DataRow
-          label="Section 2(f) Document"
+          label={t("Section_2(f)_Document")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument,
             "file"
           )}
         />
         <DataRow
-          label="Date of Recognition under Section 2(f)"
+          label={t("Date_of_Recognition_under_Section_2(f)")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section2f?.dateOfRecognition,
             "date"
           )}
         />
         <DataRow
-          label="Recognized under Section 12(B) of UGC Act"
+          label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b?.recognitionStatus,
             "selectYesNo"
           )}
         />
         <DataRow
-          label="Section 12(B) Document"
+          label={t("Section_12(B)_Document")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b
               ?.recognitionDocument,
@@ -523,7 +532,7 @@ const UniversityPreview = ({
           )}
         />
         <DataRow
-          label="Date of Recognition under Section 12(B)"
+          label={t("Date_of_Recognition_under_Section_12(B)")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.section12b?.dateOfRecognition,
             "date"
@@ -531,21 +540,21 @@ const UniversityPreview = ({
         />
 
         <DataRow
-          label="Recognized under Section3 of UGC Act"
+          label={t("Recognized under Section3 of UGC Act")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.Section3?.recognitionStatus,
             "selectYesNo"
           )}
         />
         <DataRow
-          label="Section3 Document"
+          label={t("Section3 Document")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.Section3?.recognitionDocument,
             "file"
           )}
         />
         <DataRow
-          label="Date of Recognition under Section3"
+          label={t("Date of Recognition under Section3")}
           value={formatDisplayValue(
             academicInfo?.ugcRecognitionDetails?.Section3?.dateOfRecognition,
             "date"
@@ -553,20 +562,20 @@ const UniversityPreview = ({
         />
 
         <DataRow
-          label="Under the purview of a Central/State Ministry?"
+          label={t("Under_the_purview_of_a_Central_State_Ministry")}
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.isUnderJurisdiction,
             "boolean"
           )}
         />
         <DataRow
-          label="Specify Ministry (Central/State)"
+          label={t("Specify_Ministry_Central_State")}
           value={
             academicInfo?.parentMinistryJurisdiction?.jurisdictionType || "N/A"
           }
         />
         <DataRow
-          label="Name of Ministry"
+          label={t("Name_of_Ministry")}
           value={
             academicInfo?.parentMinistryJurisdiction?.nameOfTheMinistry
               ?.centralMinistryName ||
@@ -576,7 +585,7 @@ const UniversityPreview = ({
           }
         />
         <DataRow
-          label="Ministry Jurisdiction Document"
+          label={t("Ministry_Jurisdiction_Document")}
           value={formatDisplayValue(
             academicInfo?.parentMinistryJurisdiction?.jurisdictionDocument,
             "file"
@@ -612,12 +621,13 @@ const UniversityPreview = ({
         }}
       >
         <Typography variant="h6" gutterBottom>
-          Programmes Offered
+          {t("Programmes_Offered")}
         </Typography>
         {Object.keys(programDisciplinesByLevel).map((levelId) => (
           <Box key={levelId} sx={{ mb: 3 }}>
             <Typography variant="h6" sx={{ fontStyle: "italic", mb: 2 }}>
-              {levelIdToNameMap[levelId] || `Level ${levelId}`} Programmes
+              {levelIdToNameMap[levelId] || `Level ${levelId}`}{" "}
+              {t("Programmes")}
             </Typography>
             {programDisciplinesByLevel[levelId].map((prog, index) => (
               <Box
@@ -631,22 +641,22 @@ const UniversityPreview = ({
                 }}
               >
                 <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
-                  Programme {index + 1}
+                  {t("Programme")} {index + 1}
                 </Typography>
                 <DataRow
-                  label="Department"
+                  label={t("Department")}
                   value={prog.departmentName || "N/A"}
                 />
                 <DataRow
-                  label="Degree"
+                  label={t("Degree")}
                   value={prog.degreeName?.programName || "N/A"}
                 />
                 <DataRow
-                  label="Specialization"
+                  label={t("Specialization")}
                   value={prog.specializationName || "N/A"}
                 />
                 <DataRow
-                  label="SRA Recognition"
+                  label={t("SRA_Recognition")}
                   value={prog.sraRecognitionStatus?.sraName || "N/A"}
                 />
               </Box>
@@ -660,14 +670,14 @@ const UniversityPreview = ({
   const renderDeclarationPayment = () => (
     <>
       <DataRow
-        label="Affidavit Document"
+        label={t("Affidavit_Document")}
         value={formatDisplayValue(
           previewData?.declarationAndPayment?.affidavitDocument,
           "file"
         )}
       />
       <DataRow
-        label="GST Number"
+        label={t("GST_Number")}
         value={previewData?.declarationAndPayment?.gstNumber || "N/A"}
       />
     </>
@@ -705,16 +715,16 @@ const UniversityPreview = ({
   }
 
   const stepRenderers = {
-    "Basic Eligibility": renderBasicEligibility,
+    Basic_Eligibility: renderBasicEligibility,
     [generalInfoStepName]: renderGeneralInformation,
-    "Academic Information": renderAcademicInformation,
-    "Declaration & Payment": renderDeclarationPayment,
+    Academic_Information: renderAcademicInformation,
+    Declaration_Payment: renderDeclarationPayment,
   };
 
   return (
     <Box>
       <Typography variant="h4" gutterBottom component="h1">
-        University Form Preview
+        {t("University Form Preview")}
       </Typography>
 
       {steps?.map((stepName, index) => (
@@ -730,7 +740,7 @@ const UniversityPreview = ({
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography variant="h6">{stepName}</Typography>
+            <Typography variant="h6">{t(stepName)}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             {editingStepIndex === index ? (
@@ -745,7 +755,7 @@ const UniversityPreview = ({
                 {stepName === generalInfoStepName &&
                   renderAccreditationHistory()}
                 {/* {stepName === "Academic Information" && renderCampuses()} */}
-                {stepName === "Academic Information" && renderProgrammes()}
+                {stepName === "Academic_Information" && renderProgrammes()}
               </>
             )}
           </AccordionDetails>

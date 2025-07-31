@@ -24,10 +24,11 @@ import {
   getClarificationStatusLabel,
   STATUS_CLARIFICATIONS,
 } from "@/components/Clarification/clarificationConstants";
+import { useTranslation } from "react-i18next";
 
 const StatusCard = ({ title, status, date, progress }) => {
   const isPending = status === "Pending";
-
+  const { t } = useTranslation();
   return (
     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
       <Paper
@@ -54,7 +55,7 @@ const StatusCard = ({ title, status, date, progress }) => {
             }}
           >
             <Typography variant="caption" color="text.secondary">
-              Extended profile
+              {t("Extended profile")}
             </Typography>
             <Typography variant="body1" fontWeight="bold" color="#E69B00">
               {status}
@@ -62,7 +63,7 @@ const StatusCard = ({ title, status, date, progress }) => {
           </Box>
         ) : (
           <Box>
-            Status:
+            {t("Status")}:
             <Typography
               sx={{
                 backgroundColor: "#E6F4EA",
@@ -113,20 +114,25 @@ const StatusCard = ({ title, status, date, progress }) => {
 // --- Main Dashboard Component ---
 const DashboardView = () => {
   const { userInfo } = useAuth();
+  const { t } = useTranslation();
   const InstId = userInfo?.instituteId;
   const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
     useState({});
   const cardData = [
     {
-      title: "IRBA",
+      title: t("IRBA"),
       status:
         dashboardInstitutionDetails?.status == STATUS_CLARIFICATIONS.CREATE ||
         dashboardInstitutionDetails?.status ==
           STATUS_CLARIFICATIONS.CREATE?.CLOSED
           ? "InProgress"
-          : getClarificationStatusLabel(dashboardInstitutionDetails?.status),
+          : t(
+              `${getClarificationStatusLabel(
+                dashboardInstitutionDetails?.status
+              )}`
+            ),
     },
-    { title: "ISAR", status: "_" },
+    { title: t("ISAR"), status: "_" },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage Assessment", status: "Pending", progress: 40 },
     // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },
@@ -166,7 +172,7 @@ const DashboardView = () => {
       }}
     >
       <Typography variant="h4" fontWeight="bold" gutterBottom>
-        Dashboard
+        {t("dashboard")}
       </Typography>
 
       <Grid container spacing={3}>
@@ -183,7 +189,7 @@ const DashboardView = () => {
               fontWeight={500}
               // sx={{ whiteSpace: "nowrap" }}
             >
-              Accreditation Status: ___________
+              {t("Accreditation_Status")}: ___________
             </Typography>
             <Box sx={{ flexGrow: 1 }} />
             <Box sx={{ display: "flex" }}>
@@ -235,7 +241,7 @@ const DashboardView = () => {
             >
               <CardContent sx={{ p: 0 }}>
                 <Typography variant="h6" fontWeight="600" mb={2}>
-                  Institution Details
+                  {t("Institution_Details")}
                 </Typography>
 
                 <Box
@@ -252,7 +258,7 @@ const DashboardView = () => {
                     fontWeight="500"
                     color="text.secondary"
                   >
-                    TRACKING ID:{" "}
+                    {t("TRACKING_ID")}:{" "}
                     {dashboardInstitutionDetails?.instituteTrackingId}
                   </Typography>
                 </Box>
@@ -260,20 +266,20 @@ const DashboardView = () => {
                 <Box display="flex" flexDirection="column" gap={2}>
                   {[
                     {
-                      label: "Institution Type",
+                      label: t("Institution_Type"),
                       value:
                         dashboardInstitutionDetails?.institutionType || "-",
                     },
                     {
-                      label: "Current Cycle",
+                      label: t("Current_Cycle"),
                       value: "-",
                     },
                     {
-                      label: "Previous Cycle",
+                      label: t("Previous_Cycle"),
                       value: "-",
                     },
                     {
-                      label: "Previous Grade",
+                      label: t("Previous_Grade"),
                       value: "-",
                     },
                   ].map((item) => (

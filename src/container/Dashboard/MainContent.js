@@ -18,10 +18,12 @@ import { getInstituteDetails } from "@/lib/axiosApiServices";
 import { useDispatch } from "react-redux";
 import { useAuth } from "@/context/AuthContext";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useTranslation } from "react-i18next";
 // import { getInstituteDetails } from "@/lib/axiosApiServices";
 
 const MainContent = ({ activeView, clarificationData }) => {
   const { userInfo } = useAuth();
+  const { t } = useTranslation();
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
@@ -87,11 +89,18 @@ const MainContent = ({ activeView, clarificationData }) => {
     // Here we create the steps array based on the fetched institutionType.
     const isCollege = institutionType === "College";
 
+    // const dynamicPreviewSteps = [
+    //   t("Basic_Eligibility"),
+    //   isCollege ? t("General_Details") : "General Information",
+    //   isCollege ? t("Acadamic_Details") : "Academic Information",
+    //   t("Declaration_Payment"),
+    // ];
+
     const dynamicPreviewSteps = [
-      "Basic Eligibility",
-      isCollege ? "General Details" : "General Information",
-      isCollege ? "Academic Details" : "Academic Information",
-      "Declaration & Payment",
+      "Basic_Eligibility",
+      isCollege ? "General_Details" : "General_Information",
+      isCollege ? "Acadamic_Details" : "Academic_Information", // Corrected: "Academic_Details"
+      "Declaration_Payment",
     ];
     // --- END OF DYNAMIC STEP GENERATION ---
 
