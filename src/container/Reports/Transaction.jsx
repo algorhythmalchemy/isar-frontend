@@ -45,6 +45,7 @@ import {
 import {
   getAllPaymentDetails,
   generateExtPaymentPdf,
+  PreviewFilePdf,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
 
@@ -76,9 +77,6 @@ const TransactionReport = () => {
     status: true,
   });
 
-  // Available status options
-  const statusOptions = ["Success", "Failed", "Pending"];
-
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -99,33 +97,38 @@ const TransactionReport = () => {
     fetchData();
   }, []);
 
-  const handleViewReceipt = async (orderId, userId) => {
-    if (!userId) return;
+  const handleViewReceipt = async (orderId, instituteId) => {
+    if (!instituteId) return;
 
     try {
       setLoadingStates((prev) => ({
         ...prev,
-        [userId]: { receipt: true },
+        [instituteId]: { receipt: true },
       }));
-      setErrorStates((prev) => ({
-        ...prev,
-        [userId]: { receipt: null },
-      }));
+      setErrorStates((prev) => ({ ...prev, [instituteId]: { receipt: null } }));
 
-      // generateExtPaymentPdf
-      // Here you would implement the actual receipt viewing logic
-      // For now, we'll just simulate it
-      console.log("Viewing receipt for userId:", orderId, " &&& ", userId);
-      alert(`Receipt for transaction ${userId} would open here`);
+      const reportData = await generateExtPaymentPdf(orderId, instituteId);
+
+      try {
+        const result = await PreviewFilePdf(reportData.data);
+        if (result instanceof Blob) {
+          const blobUrl = URL.createObjectURL(result);
+          window.open(blobUrl, "_blank", "noopener,noreferrer");
+        } else {
+          alert("File not available for preview.");
+        }
+      } catch (err) {
+        console.error("Error previewing file:", err);
+      }
     } catch (err) {
       setErrorStates((prev) => ({
         ...prev,
-        [userId]: { receipt: err.message || "Failed to fetch receipt" },
+        [instituteId]: { receipt: err.message || "Failed to fetch receipt" },
       }));
     } finally {
       setLoadingStates((prev) => ({
         ...prev,
-        [userId]: { receipt: false },
+        [instituteId]: { receipt: false },
       }));
     }
   };
@@ -220,14 +223,38 @@ const TransactionReport = () => {
     window.location.reload();
   };
 
+  // Available status options
+  const statusOptions = [
+    "Success",
+    "Pending",
+    "PROCESSING",
+    "AWAITING_PAYMENT",
+    "UNDER_REVIEW",
+    "PAYMENT_DECLINED_S",
+    "PAYMENT_DECLINED_A",
+    "REJECTED",
+    "FAILED",
+    "EXPIRED",
+    "REFUNDED",
+  ];
+
   const getStatusColor = (status) => {
     switch (status) {
       case "Success":
         return "success";
-      case "Failed":
-        return "error";
       case "Pending":
+      case "PROCESSING":
+      case "AWAITING_PAYMENT":
+      case "UNDER_REVIEW":
         return "warning";
+      case "PAYMENT_DECLINED_S":
+      case "PAYMENT_DECLINED_A":
+      case "REJECTED":
+      case "FAILED":
+      case "EXPIRED":
+        return "error";
+      case "REFUNDED":
+        return "primary";
       default:
         return "default";
     }
@@ -375,7 +402,7 @@ const TransactionReport = () => {
             <Chip
               label={status}
               size="small"
-              color={getStatusColor(status)}
+              color={getStatusColor(status.toUpperCase)}
               variant="outlined"
               sx={{ ml: 1, pointerEvents: "none" }}
               onClick={() => {}}

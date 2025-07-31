@@ -126,10 +126,10 @@ const userValidationSchema = Yup.object({
     )
     .required("First name is required"),
   lastName: Yup.string()
-    // .matches(
-    //   /^[A-Za-z.()/',& \-\s]{5,250}$/,
-    //   "Alphabet with space and special character like . ( ) / ' , & - are allowed."
-    // )
+    .matches(
+      /^[A-Za-z.()/',& \-\s]{5,250}$/,
+      "Alphabet with space and special character like . ( ) / ' , & - are allowed."
+    )
     .required("Last name is required"),
   email: Yup.string()
     .matches(
