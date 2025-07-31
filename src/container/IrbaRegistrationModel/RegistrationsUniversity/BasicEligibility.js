@@ -113,24 +113,89 @@ export default function BasicEligibilityCollege({
 
     doeotuClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoDocument.isClarificationRequired,
-      then: () =>
-        Yup.string().required("Must specify if Clarification is required"),
+      then: () => Yup.string().required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     startYear1ClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoYear1.isClarificationRequired,
-      then: () =>
-        Yup.string().required("Must specify if Clarification is required"),
+      then: () => Yup.string().required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     startYear2ClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoYear2.isClarificationRequired,
-      then: () =>
-        Yup.string().required("Must specify if Clarification is required"),
+      then: () => Yup.string().required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
+    doeotuFileId: Yup.string().required("File is required"),
+
+    doeotuDate: Yup.string()
+      .required("Date is required")
+      .nullable()
+      .matches(/^(0[1-9]|1[0-2])-\d{4}$/, "Invalid date format"),
+
+    bostugrad: Yup.string().required("This field is required"),
+
+    startYear1: Yup.string()
+      .nullable()
+      .when("bostugrad", {
+        is: "yes",
+        then: (schema) =>
+          schema
+            .required("Academic Year 1 is required.")
+            .test(
+              "is-after-establishment",
+              "Year 1 must be >= 2 years after establishment.",
+              function (value) {
+                const { doeotuDate } = this.parent;
+                if (!value || !doeotuDate) return true;
+                const selectedYear = parseInt(value, 10);
+                const minAllowedYear = dayjs(doeotuDate, "MM-YYYY").year() + 2;
+                return selectedYear >= minAllowedYear;
+              }
+            )
+            .test(
+              "is-greater-than-year2",
+              "Academic Year 1 must be greater than Academic Year 2.",
+              function (value) {
+                const { startYear2 } = this.parent;
+                if (!value || !startYear2) return true;
+                return parseInt(value, 10) > parseInt(startYear2, 10);
+              }
+            ),
+        otherwise: (schema) => schema.nullable(),
+      }),
+
+    startYear2: Yup.string()
+      .nullable()
+      .when("bostugrad", {
+        is: "yes",
+        then: (schema) =>
+          schema
+            .required("Academic Year 2 is required.")
+            .test(
+              "is-after-establishment",
+              "Year 2 must be >= 2 years after establishment.",
+              function (value) {
+                const { doeotuDate } = this.parent;
+                if (!value || !doeotuDate) return true;
+                const selectedYear = parseInt(value, 10);
+                const minAllowedYear = dayjs(doeotuDate, "MM-YYYY").year() + 2;
+                return selectedYear >= minAllowedYear;
+              }
+            )
+            .test(
+              "is-not-same-as-year1",
+              "Academic Years cannot be the same.",
+              function (value) {
+                const { startYear1 } = this.parent;
+                if (!value || !startYear1) return true;
+                return value !== startYear1;
+              }
+            ),
+        otherwise: (schema) => schema.nullable(),
+      }),
   });
 
   useEffect(() => {

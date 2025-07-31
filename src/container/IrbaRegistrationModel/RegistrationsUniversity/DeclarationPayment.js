@@ -86,17 +86,36 @@ export default function DeclarationPayment({
   const dynamicSchema = Yup.object({
     affidavitUgcOthrClarificationResponse: Yup.string().when([], {
       is: () => fileUplodItems.isClarificationRequired,
-      then: () =>
-        Yup.string().required("Must specify if Clarification is required"),
+      then: () => Yup.string().required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     gstNumberClarificationResponse: Yup.string().when([], {
       is: () => gstNumber.isClarificationRequired,
-      then: () =>
-        Yup.string().required("Must specify if Clarification is required"),
+      then: () => Yup.string().required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
+    affidavitUgcOthrFileId: Yup.string()
+      .nullable() // Allows the initial value to be null without causing an error
+      .required("File is required"),
+    gstNumber: Yup.string()
+      .trim()
+      .matches(
+        /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/,
+        "Invalid GST number format"
+      )
+      .nullable()
+      .notRequired()
+      .test(
+        "gst-optional-valid",
+        "Invalid GST number format",
+        (value) =>
+          !value ||
+          value.length === 0 ||
+          /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(
+            value
+          )
+      ),
   });
 
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
@@ -360,7 +379,8 @@ export default function DeclarationPayment({
                   maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                   fullWidth
                   fError={
-                    formik.errors.affidavitUgcOthrFileId ||
+                    (formik.touched.affidavitUgcOthrFileId &&
+                      formik.errors.affidavitUgcOthrFileId) ||
                     (formik.values?.affidavitUgcOthr &&
                       !formik.values?.affidavitUgcOthrFileId &&
                       `Click the upload icon to upload the PDF.`)
