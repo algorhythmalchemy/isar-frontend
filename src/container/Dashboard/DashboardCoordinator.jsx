@@ -44,9 +44,11 @@ import {
 } from "@mui/icons-material";
 import { getReviewerPerformance } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 const CoordinatorDashboard = () => {
   const [performanceData, setPerformanceData] = useState(null);
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -294,6 +296,12 @@ const CoordinatorDashboard = () => {
     );
   }
 
+  const PRIORITY_LABELS = {
+    ALL: "All",
+    ASSIGNED: "Assigned",
+    COMPLETE: "Completed",
+    PENDING: "Pending",
+  };
   return (
     <Box
       sx={{
@@ -316,7 +324,7 @@ const CoordinatorDashboard = () => {
       >
         <Box>
           <Typography variant="subtitle1" color="text.secondary">
-            Welcome back, <b>{performanceData.name.toUpperCase()} ! </b>
+            {t("Welcome_back")}, <b>{performanceData.name.toUpperCase()} ! </b>
           </Typography>
         </Box>
       </Box>
@@ -343,11 +351,11 @@ const CoordinatorDashboard = () => {
           }}
         >
           <StatCard
-            title="Total Assigned"
+            title={t("Total_Assigned")}
             value={performanceData.totalAssigned}
             icon={<AssignmentIcon />}
             color={theme.palette.primary.main}
-            description="Total IRBAs assigned"
+            description={t("Total_IRBAs_assigned")}
             fixedHeight
           />
         </Grid>
@@ -364,15 +372,15 @@ const CoordinatorDashboard = () => {
           }}
         >
           <StatCard
-            title="Completed"
+            title={t("Completed")}
             value={performanceData.totalCompleted}
             icon={<CheckCircleIcon />}
             color={theme.palette.success.main}
-            description="Reviewed IRBAs"
+            description={t("Reviewed_IRBAs")}
             fixedHeight
-            secondaryValue={`${performanceData.completionRate.toFixed(
-              2
-            )}% completion`}
+            secondaryValue={`${performanceData.completionRate.toFixed(2)}% ${t(
+              "completion"
+            )}`}
           />
         </Grid>
 
@@ -388,13 +396,15 @@ const CoordinatorDashboard = () => {
           }}
         >
           <StatCard
-            title="Pending"
+            title={t("Pending")}
             value={performanceData.totalPending}
             icon={<PendingIcon />}
             color={theme.palette.warning.main}
-            description="Awaiting review"
+            description={t("Awaiting_review")}
             fixedHeight
-            secondaryValue={`Current load: ${performanceData.currentLoad}`}
+            secondaryValue={`${t("Current_load")}: ${
+              performanceData.currentLoad
+            }`}
           />
         </Grid>
       </Grid>
@@ -439,7 +449,7 @@ const CoordinatorDashboard = () => {
           >
             <CardContent sx={{ flexGrow: 1 }}>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Completion Progress
+                {t("Completion_Progress")}
               </Typography>
               <Box sx={{ height: 300 }}>
                 <ResponsiveContainer width="100%" height="100%">
@@ -447,12 +457,12 @@ const CoordinatorDashboard = () => {
                     <Pie
                       data={[
                         {
-                          name: "Completed",
+                          name: t("Completed"),
                           value: performanceData.totalCompleted,
                           color: theme.palette.success.main,
                         },
                         {
-                          name: "Pending",
+                          name: t("Pending"),
                           value: performanceData.totalPending,
                           color: theme.palette.warning.main,
                         },
@@ -527,7 +537,7 @@ const CoordinatorDashboard = () => {
               }}
             >
               <Typography variant="h6" fontWeight="bold">
-                Recent Assignments
+                {t("Recent_Assignments")}
               </Typography>
 
               <Box
@@ -549,8 +559,11 @@ const CoordinatorDashboard = () => {
                   {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map(
                     (priority) => (
                       <Chip
-                        key={priority}
-                        label={`${priority} (${priorityCounts[priority]})`}
+                        key={t(priority)}
+                        // label={`${priority} (${priorityCounts[priority]})`}
+                        label={`${t(PRIORITY_LABELS[priority])} (${
+                          priorityCounts[priority]
+                        })`}
                         onClick={() => handlePriorityFilter(priority)}
                         variant={
                           activePriority === priority ? "filled" : "outlined"
@@ -610,7 +623,7 @@ const CoordinatorDashboard = () => {
                           direction={orderBy === "assignmentId" ? order : "asc"}
                           onClick={() => handleRequestSort("assignmentId")}
                         >
-                          ID
+                          {t("Id")}
                         </TableSortLabel>
                       </TableCell>
                       <TableCell
@@ -626,7 +639,7 @@ const CoordinatorDashboard = () => {
                           }
                           onClick={() => handleRequestSort("instituteName")}
                         >
-                          Institute
+                          {t("Institute")}
                         </TableSortLabel>
                       </TableCell>
                       <TableCell
@@ -638,7 +651,7 @@ const CoordinatorDashboard = () => {
                           direction={orderBy === "status" ? order : "asc"}
                           onClick={() => handleRequestSort("status")}
                         >
-                          Status
+                          {t("Status")}
                         </TableSortLabel>
                       </TableCell>
                       {!isSmallScreen && (
@@ -655,7 +668,7 @@ const CoordinatorDashboard = () => {
                             }
                             onClick={() => handleRequestSort("daysPending")}
                           >
-                            Days Pending
+                            {t("Days_Pending")}
                           </TableSortLabel>
                         </TableCell>
                       )}
