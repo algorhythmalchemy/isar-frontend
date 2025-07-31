@@ -2141,7 +2141,13 @@ export default function AcademicInformationCollege({
                               }
                             }}
                             fullWidth
-                            fError={errors?.affiliations?.[index]?.fileFileId}
+                            fError={
+                              (touched?.affiliations?.[index]?.fileFileId &&
+                                errors?.affiliations?.[index]?.fileFileId) ||
+                              (values?.affiliations?.[index]?.file &&
+                                !values?.affiliations?.[index]?.fileFileId &&
+                                "Click the upload icon to upload the PDF.")
+                            }
                             onBlur={handleBlur}
                             title="Choose File"
                             mediaId={
