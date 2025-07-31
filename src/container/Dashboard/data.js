@@ -3,45 +3,45 @@ import routes from "@/utils/routes";
 
 export const sidebarItems = [
   {
-    text: "Dashboard",
+    text: "dashboard",
     type: "text",
     path: routes?.HOME,
     roles: [ROLES?.ALL],
   },
   {
-    text: "IRBA",
+    text: "irba",
     type: "accordion",
     roles: [ROLES?.HEI],
     children: [
-      { text: "Preview", path: routes?.MAINCONTENT },
-      { text: "Clarification", path: routes?.CLARIFICATION },
-      { text: "IRBA Report", path: routes?.IRBAREPORT },
+      { text: "irba_preview", path: routes?.MAINCONTENT },
+      { text: "irba_clarification", path: routes?.CLARIFICATION },
+      { text: "irba_report", path: routes?.IRBAREPORT },
     ],
   },
 
   {
-    text: "Manage IRBA",
+    text: "manage_irba",
     type: "accordion",
     roles: [ROLES?.COORDINATOR],
-    children: [{ text: "Asssigned Institutes", path: routes?.IRBATABLE }],
+    children: [{ text: "manage_irba_assigned", path: routes?.IRBATABLE }],
   },
   {
-    text: "Settings",
+    text: "settings",
     roles: [ROLES?.ADMIN],
     type: "accordion",
     children: [
       {
-        text: "Manage Role",
+        text: "settings_manage_role",
         path: routes?.MANAGEROLE,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Manage Organization",
+        text: "settings_manage_organization",
         path: routes?.MANAGEORGANIZATION,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Manage Users",
+        text: "settings_manage_users",
         path: routes?.MANAGEUSER,
         roles: [ROLES?.ADMIN],
       },
@@ -49,23 +49,23 @@ export const sidebarItems = [
   },
 
   {
-    text: "Manage ISAR",
+    text: "manage_isar",
     type: "accordion",
     roles: [ROLES?.HEI],
     children: [
       {
-        text: "ISAR Dashboard",
+        text: "isar_dashboard",
         path: routes?.ISAR_UNIVERSITY_DASHBOARD,
       },
       {
-        text: "Profile of Institution",
+        text: "isar_profile",
         path: routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY,
       },
-      { text: "Executive Summary", path: routes?.ISAR },
-      { text: "Extended Profile", path: "" },
-      { text: "Quality Attribute Framework (QAF)", path: "" },
+      { text: "isar_executive_summary", path: routes?.ISAR },
+      { text: "isar_extended_profile", path: "" },
+      { text: "isar_qaf", path: "" },
       {
-        text: "Student details for satisfaction survey",
+        text: "isar_sss",
         path: "",
       },
     ],
@@ -95,17 +95,22 @@ export const sidebarItems = [
   //   roles: [ROLES?.ADMIN],
   // },
   {
-    text: "Reports",
+    text: "reports",
     type: "accordion",
     roles: [ROLES?.ALL],
     children: [
+      // {
+      //   text: "Transaction",
+      //   path: routes?.TRANSACTIONREPORT,
+      //   roles: [ROLES?.ADMIN],
+      // },
       {
-        text: "IRBA",
+        text: "reports_irba",
         path: routes?.IRBAREPORT,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "ISAR",
+        text: "reports_isar",
         path: routes?.ISARREPORT,
         roles: [ROLES?.ADMIN],
       },
@@ -115,19 +120,19 @@ export const sidebarItems = [
         roles: [ROLES?.ADMIN, ROLES?.FINANCE],
       },
       {
-        text: "View Coordinator",
+        text: "reports_view_coordinator",
         path: routes?.VIEWCOORDINATOR,
         roles: [ROLES?.ADMIN],
       },
     ],
   },
   {
-    text: "Chatbot",
+    text: "chatbot",
     roles: [ROLES?.ADMIN],
     type: "accordion",
     children: [
       {
-        text: "Overview",
+        text: "chatbot_overview",
         path: routes?.CHATBOTOVERVIEW,
         roles: [ROLES?.ADMIN],
       },
@@ -142,7 +147,7 @@ export const sidebarItems = [
       //   roles: [ROLES?.ADMIN],
       // },
       {
-        text: "User Dashboard",
+        text: "chatbot_user_dashboard",
         path: routes?.CHATBOTUSERSDASHBOARD,
         roles: [ROLES?.ADMIN],
       },
@@ -164,14 +169,14 @@ export const sidebarItems = [
   // { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
   // { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
   {
-    text: "Need Help?",
+    text: "need_help",
     type: "text",
     roles: [ROLES?.HEI],
     path: routes?.TICKET_RAISING,
   },
 
   {
-    text: "IMS",
+    text: "ims",
     type: "text",
     roles: [ROLES?.IRBAADMIN],
     path: routes?.TICKET_RESLOVED,

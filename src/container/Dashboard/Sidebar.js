@@ -12,9 +12,11 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/router";
 import { useAuth } from "@/context/AuthContext";
 import { getInstitutestatusByType } from "@/lib/axiosApiServices";
+import { useTranslation } from "react-i18next";
 
 const Sidebar = ({ items, activeView, setActiveView }) => {
   const [open, setOpen] = useState({});
+  const { t } = useTranslation();
   const [currentPath, setCurrentPath] = useState("");
   const routes = useRouter();
   const { pathname } = routes;
@@ -105,11 +107,11 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
         {filteredItems
           ?.filter((main) => {
             // only show “Manage ISAR” when isIsarForm is true
-            if (main.text === "Manage ISAR" && isIsarForm) {
+            if (main.text === "manage_isar" && isIsarForm) {
               return true;
             }
             // hide “Manage ISAR” when isIsarForm is false
-            if (main.text === "Manage ISAR") {
+            if (main.text === "manage_isar") {
               return false;
             }
             // show all the other items
@@ -140,7 +142,8 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                   }}
                 >
                   <ListItemText
-                    primary={item.text}
+                    // primary={item.text}
+                    primary={t(item.text)}
                     // slotProps={{
                     //   primary:{
                     //     typography:{
@@ -215,7 +218,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                             {/* --- END: The New Curved Line --- */}
 
                             <ListItemText
-                              primary={child.text}
+                              primary={t(child.text)}
                               primaryTypographyProps={{
                                 fontWeight: isActive ? "bold" : "normal",
                                 // Make inactive text lighter to match 'Clarification'

@@ -22,6 +22,7 @@ import { setLoader } from "@/store/uiHelperSlice";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useRouter } from "next/router";
 import routes from "@/utils/routes";
+import { useTranslation } from "react-i18next";
 
 const RejectionDialogSchema = Yup.object().shape({
   rejectionMessage: Yup.string()
@@ -37,6 +38,7 @@ const InstitutionActionButtons = ({
   const [dialogType, setDialogType] = useState(null); // 'accept' | 'reject'
 
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const { notify } = useNotifier();
   const router = useRouter();
 
@@ -112,7 +114,7 @@ const InstitutionActionButtons = ({
               color="success"
               onClick={() => setDialogType("accept")}
             >
-              Accept
+              {t("Accept")}
             </Button>
           </Grid>
           {clarificationVer === 3 && (
@@ -123,7 +125,7 @@ const InstitutionActionButtons = ({
                 color="error"
                 onClick={() => setDialogType("reject")}
               >
-                Reject
+                {t("Reject")}
               </Button>
             </Grid>
           )}
@@ -159,10 +161,10 @@ const InstitutionActionButtons = ({
           </DialogContent>
           <DialogActions>
             <Button onClick={() => setDialogType(null)} color="error">
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="contained" color="primary">
-              Submit
+              {t("Submit")}
             </Button>
           </DialogActions>
         </form>
@@ -182,10 +184,10 @@ const InstitutionActionButtons = ({
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setDialogType(null)} color="secondary">
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button onClick={handleAccept} variant="contained" color="success">
-            Confirm
+            {t("Confirm")}
           </Button>
         </DialogActions>
       </Dialog>

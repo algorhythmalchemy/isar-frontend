@@ -21,6 +21,7 @@ import { useSelector } from "react-redux";
 import axios from "axios";
 import HelpTooltip from "@/container/IrbaRegistrationModel/HelpToolTip";
 import NaaCLoader from "../NaaCLoader";
+import { useTranslation } from "react-i18next";
 
 const MuiFileUploadComponent = ({
   id = "mui-file-upload",
@@ -42,6 +43,7 @@ const MuiFileUploadComponent = ({
   scrollRef,
 }) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const fileInputRef = useRef(null);
   const containerRef = useRef(null);
   const { notify } = useNotifier();
@@ -281,7 +283,7 @@ const MuiFileUploadComponent = ({
                 disabled={isPreviewing}
                 size="medium"
               >
-                {isPreviewing ? "Loading..." : "View File"}
+                {isPreviewing ? "Loading..." : t("View_File")}
               </Button>
             )}
             {mediaId && !disabled && (

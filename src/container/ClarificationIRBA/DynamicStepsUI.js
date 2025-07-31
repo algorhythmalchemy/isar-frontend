@@ -97,7 +97,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
             onClick={handlePreview}
             loading={isPreviewing}
           >
-            View File
+            {t("View_File")}
           </Button>
         </Box>
       );

@@ -30,6 +30,7 @@ import {
   setIrbainstitutionData,
 } from "@/store/irbaClarificationSlice";
 import { STATUS_INSTITUTE } from "@/components/Clarification/clarificationConstants";
+import { useTranslation } from "react-i18next";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -53,6 +54,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 
 const ManageIrbaTable = () => {
   const { userInfo } = useAuth();
+  const { t } = useTranslation();
   const [institutesData, setInstitutesData] = useState(null);
   const { notify } = useNotifier();
   const dispatch = useDispatch();
@@ -167,14 +169,14 @@ const ManageIrbaTable = () => {
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
-            <StyledTableCell>Sr No</StyledTableCell>
-            <StyledTableCell>ASHIE ID</StyledTableCell>
-            <StyledTableCell>Institute Name</StyledTableCell>
-            <StyledTableCell>Institute Type</StyledTableCell>
-            <StyledTableCell>Assign Date</StyledTableCell>
-            <StyledTableCell>Due Date</StyledTableCell>
-            <StyledTableCell>Status</StyledTableCell>
-            <StyledTableCell>Action</StyledTableCell>
+            <StyledTableCell>{t("Number")}</StyledTableCell>
+            <StyledTableCell>{t("Aishe_ID")}</StyledTableCell>
+            <StyledTableCell>{t("Institute_Name")}</StyledTableCell>
+            <StyledTableCell>{t("Institute_Type")}</StyledTableCell>
+            <StyledTableCell>{t("Assign_Date")}</StyledTableCell>
+            <StyledTableCell>{t("Due_Date")}</StyledTableCell>
+            <StyledTableCell>{t("Status")}</StyledTableCell>
+            <StyledTableCell>{t("Actions")}</StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -221,10 +223,10 @@ const ManageIrbaTable = () => {
                         }}
                       >
                         {institution?.status === STATUS_INSTITUTE?.ASSIGNED
-                          ? "Review"
+                          ? t("Review")
                           : institution?.status === STATUS_INSTITUTE?.INPROGRESS
-                          ? "Check"
-                          : "View"}
+                          ? t("Check")
+                          : t("View")}
                       </Button>
                     </Grid>
                   </Grid>
