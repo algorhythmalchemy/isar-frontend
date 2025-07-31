@@ -12,12 +12,17 @@ function IsarPages() {
     try {
       const res = await getInstitutestatusByType(InstId);
 
+      console.log(res);
+
       if (res?.institutionType?.toLowerCase() == "university") {
         router.push("/isar/university/executivesummary");
       } else if (res?.institutionType?.toLowerCase() == "college") {
         if (res?.subCategory?.toLowerCase() == "affiliated college") {
           router.push("/isar/affiliatecollege/executivesummary");
-        } else if (res?.subCategory?.toLowerCase() == "autonomous college") {
+        } else if (
+          res?.subCategory?.toLowerCase() == "autonomous college" ||
+          res?.subCategory?.toLowerCase() === "stand-alone institution"
+        ) {
           router.push("/isar/autonomouscollege/executivesummary");
         }
       }
