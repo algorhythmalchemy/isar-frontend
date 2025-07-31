@@ -26,7 +26,7 @@ import { useAuth } from "@/context/AuthContext";
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
-const ExecutiveSummaryAC = () => {
+const ExecutiveSummaryAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -292,4 +292,4 @@ const ExecutiveSummaryAC = () => {
   );
 };
 
-export default ExecutiveSummaryAC;
+export default ExecutiveSummaryAFC;

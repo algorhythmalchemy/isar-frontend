@@ -25,7 +25,7 @@ import { getCurriculum } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const CurriculamAC = () => {
+const CurriculamAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -33,15 +33,15 @@ const CurriculamAC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form1CurriculumAcademic, errorform1CurriculumAcademic] = useField(
+  const [form1CurriculumAcademic, errorForm1CurriculumAcademic] = useField(
     "form1CurriculumAcademic"
   );
-  const [form1CurriculumAcademicDoc, errorform1CurriculumAcademicDoc] =
+  const [form1CurriculumAcademicDoc, errorForm1CurriculumAcademicDoc] =
     useField("form1CurriculumAcademicDoc");
-  const [form1CurriculumIndian, errorform1CurriculumIndian] = useField(
+  const [form1CurriculumIndian, errorForm1CurriculumIndian] = useField(
     "form1CurriculumIndian"
   );
-  const [form1CurriculumFeedback, errorform1CurriculumFeedback] = useField(
+  const [form1CurriculumFeedback, errorForm1CurriculumFeedback] = useField(
     "form1CurriculumFeedback"
   );
 
@@ -72,51 +72,54 @@ const CurriculamAC = () => {
     }
   }, [InstId]);
 
-  const fetchCurriculum = async () => {
-    try {
-      const data = await getCurriculum(InstId);
+  const fetchCurriculum = () => {
+    getCurriculum(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(3);
 
-      if (data) {
-        setFieldValue(
-          "form1CurriculumAcademic",
-          data?.academicEnrichment?.nonCreditCoursesCount
-        );
-        setFieldValue(
-          "form1CurriculumAcademicDoc",
-          data?.academicEnrichment?.supportingDocuments
-        );
+          setFieldValue(
+            "form1CurriculumAcademic",
+            res?.academicEnrichment?.nonCreditCoursesCount
+          );
+          setFieldValue(
+            "form1CurriculumAcademicDoc",
+            res?.academicEnrichment?.supportingDocuments
+          );
 
-        setFieldValue(
-          "form1CurriculumIndian",
-          data.indianKnowledgeSystem?.supportingDocuments?.map(
-            (item, index) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })
-          )
-        );
+          setFieldValue(
+            "form1CurriculumIndian",
+            res?.indianKnowledgeSystem?.supportingDocuments?.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
 
-        setFieldValue(
-          "form1CurriculumFeedback",
-          data.feedbackToAffiliatingUniversity?.supportingDocuments?.map(
-            (item, index) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })
-          )
-        );
-      } else {
-        console.error("No data found");
-      }
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form1CurriculumFeedback",
+            res?.feedbackToAffiliatingUniversity?.supportingDocuments?.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
     <Grid container direction="column" spacing={3}>
       {/* 1.1 Academic 	Enrichment */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -138,7 +141,7 @@ const CurriculamAC = () => {
               />
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   Number of non-credit (Value-added courses outside the
                   curriculum) courses offered during the last three years.
@@ -146,24 +149,24 @@ const CurriculamAC = () => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorform1CurriculumAcademic.touched &&
-                      errorform1CurriculumAcademic.error
+                    errorForm1CurriculumAcademic.touched &&
+                      errorForm1CurriculumAcademic.error
                   )}
                 >
                   <InputTextField
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
-                  {errorform1CurriculumAcademic.touched &&
-                    errorform1CurriculumAcademic.error && (
+                  {errorForm1CurriculumAcademic.touched &&
+                    errorForm1CurriculumAcademic.error && (
                       <FormHelperText>
-                        {errorform1CurriculumAcademic.error}
+                        {errorForm1CurriculumAcademic.error}
                       </FormHelperText>
                     )}
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -254,14 +257,14 @@ const CurriculamAC = () => {
       </Grid>
 
       {/* 1.2 Indian 	Knowledge System */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     1.2 Indian Knowledge System
@@ -285,8 +288,8 @@ const CurriculamAC = () => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorform1CurriculumIndian.touched &&
-                      errorform1CurriculumIndian.error
+                    errorForm1CurriculumIndian.touched &&
+                      errorForm1CurriculumIndian.error
                   )}
                 >
                   {/* Pass only the string name (not value) */}
@@ -299,10 +302,10 @@ const CurriculamAC = () => {
                       "Seminars/ Workshops on IKS",
                     ]}
                   />
-                  {errorform1CurriculumIndian.touched &&
-                    errorform1CurriculumIndian.error && (
+                  {errorForm1CurriculumIndian.touched &&
+                    errorForm1CurriculumIndian.error && (
                       <FormHelperText>
-                        {errorform1CurriculumIndian.error}
+                        {errorForm1CurriculumIndian.error}
                       </FormHelperText>
                     )}
                 </FormControl>
@@ -313,7 +316,7 @@ const CurriculamAC = () => {
       </Grid>
 
       {/* 1.3 Feedback to the affiliating University*/}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -334,8 +337,8 @@ const CurriculamAC = () => {
             <FormControl
               component="fieldset"
               error={Boolean(
-                errorform1CurriculumFeedback.touched &&
-                  errorform1CurriculumFeedback.error
+                errorForm1CurriculumFeedback.touched &&
+                  errorForm1CurriculumFeedback.error
               )}
             >
               <MultiSelectCheckboxField
@@ -349,10 +352,10 @@ const CurriculamAC = () => {
                   "Alumni",
                 ]}
               />
-              {errorform1CurriculumFeedback.touched &&
-                errorform1CurriculumFeedback.error && (
+              {errorForm1CurriculumFeedback.touched &&
+                errorForm1CurriculumFeedback.error && (
                   <FormHelperText>
-                    {errorform1CurriculumFeedback.error}
+                    {errorForm1CurriculumFeedback.error}
                   </FormHelperText>
                 )}
             </FormControl>
@@ -363,4 +366,4 @@ const CurriculamAC = () => {
   );
 };
 
-export default CurriculamAC;
+export default CurriculamAFC;

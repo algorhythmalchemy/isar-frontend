@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Head from "next/head";
-import ExecutiveSummaryAC from "@/container/IsarPages/ISARAffiliateCollege/ExecutiveSummary/ExecutiveSummaryAC";
+import ExecutiveSummaryAFC from "@/container/IsarPages/ISARAffiliateCollege/ExecutiveSummary/ExecutiveSummaryAFC";
 
 export default function ExecutiveSummaryAffiliateCollege() {
   return (
@@ -21,7 +21,7 @@ export default function ExecutiveSummaryAffiliateCollege() {
           content="NAAC Executive Summary Affiliate College"
         />
       </Head>
-      <ExecutiveSummaryAC />
+      <ExecutiveSummaryAFC />
     </Box>
   );
 }

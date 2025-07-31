@@ -29,7 +29,7 @@ import { getInfrastructure } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const tabel1 = [
+const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
   { id: 3, label: "Hostel" },
@@ -41,7 +41,7 @@ const tabel1 = [
   { id: 9, label: "Potable drinking water facilities" },
 ];
 
-const tabel2 = [
+const table2 = [
   { id: 10, label: "Language Lab" },
   { id: 11, label: "Gymnasium" },
   { id: 12, label: "Seminar halls" },
@@ -49,7 +49,7 @@ const tabel2 = [
   { id: 14, label: "Ladies 	common room" },
 ];
 
-const InfrastructureAC = () => {
+const InfrastructureAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -69,7 +69,7 @@ const InfrastructureAC = () => {
   const [form3Infrastructure3Auto, errorForm3Infrastructure3Auto] = useField(
     "form3Infrastructure3Auto"
   );
-  const [form3Infrastructure4, errorform3Infrastructure4] = useField(
+  const [form3Infrastructure4, errorForm3Infrastructure4] = useField(
     "form3Infrastructure4"
   );
 
@@ -92,7 +92,7 @@ const InfrastructureAC = () => {
     "form3Infrastructure9Auto"
   );
 
-  const [form3Infrastructure10, errorform3Infrastructure10] = useField(
+  const [form3Infrastructure10, errorForm3Infrastructure10] = useField(
     "form3Infrastructure10"
   );
 
@@ -127,98 +127,107 @@ const InfrastructureAC = () => {
     }
   }, [InstId]);
 
-  const fetchInfrastructure = async () => {
-    try {
-      const res = await getInfrastructure(InstId);
+  const fetchInfrastructure = () => {
+    getInfrastructure(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(4);
 
-      const essentials = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "ESSENTIAL")
-        .map((item, idx) => {
-          // now `idx` is the index *within* the filtered list
-          return {
-            number: item.details?.text,
-            details: item.details?.facilitiesDescription,
-            supportingDocuments: item.supportingDocuments[0],
-          };
-        });
+          const essentials = res?.physicalInfrastructure?.facilities
+            .filter((item) => item.facilityType === "ESSENTIAL")
+            .map((item, idx) => {
+              // now `idx` is the index *within* the filtered list
+              return {
+                number: item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            });
 
-      const auxiliaries = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "AUXILIARY")
-        .map((item, idx) => {
-          // you can consolidate the multiple `index === ...` checks here too
-          return {
-            number: item.details?.text,
-            details: item.details?.facilitiesDescription,
-            supportingDocuments: item.supportingDocuments[0],
-          };
-        });
+          const auxiliaries = res?.physicalInfrastructure?.facilities
+            .filter((item) => item.facilityType === "AUXILIARY")
+            .map((item, idx) => {
+              // you can consolidate the multiple `index === ...` checks here too
+              return {
+                number: item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            });
 
-      setFieldValue("form3Infrastructure1", essentials);
-      setFieldValue("form3InfrastructureAuxilliary2", auxiliaries);
+          setFieldValue("form3Infrastructure1", essentials);
+          setFieldValue("form3InfrastructureAuxilliary2", auxiliaries);
 
-      setFieldValue(
-        "form3Infrastructure7",
-        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form3Infrastructure7",
+            res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
 
-      setFieldValue(
-        "form3Infrastructure3Auto",
-        res?.learningResources?.percentageOfExpenditure
-      );
+          setFieldValue(
+            "form3Infrastructure3Auto",
+            res?.learningResources?.percentageOfExpenditure
+          );
 
-      setFieldValue("form3Infrastructure5", [
-        res?.learningResources?.expenditureOnBooks,
-        res?.learningResources?.totalExpenditureExcludingSalary,
-      ]);
+          setFieldValue("form3Infrastructure5", [
+            res?.learningResources?.expenditureOnBooks,
+            res?.learningResources?.totalExpenditureExcludingSalary,
+          ]);
 
-      setFieldValue(
-        "form3Infrastructure6Doc",
-        res?.learningResources?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.2",
-            previewUrl: "",
-          },
-        ]
-      );
+          setFieldValue(
+            "form3Infrastructure6Doc",
+            res?.learningResources?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "3.2",
+                previewUrl: "",
+              },
+            ]
+          );
 
-      setFieldValue(
-        "form3Infrastructure9Auto",
-        res?.itInfrastructure?.studentComputerRatio
-      );
+          setFieldValue(
+            "form3Infrastructure9Auto",
+            res?.itInfrastructure?.studentComputerRatio
+          );
 
-      setFieldValue(
-        "form3Infrastructure8",
-        res?.itInfrastructure?.totalBandwidthMbps
-      );
-      setFieldValue(
-        "form3Infrastructure10",
-        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
-      );
-      setFieldValue(
-        "form3Infrastructure11Doc",
-        res?.itInfrastructure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.4",
-            previewUrl: "",
-          },
-        ]
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form3Infrastructure8",
+            res?.itInfrastructure?.totalBandwidthMbps
+          );
+          setFieldValue(
+            "form3Infrastructure10",
+            res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+          );
+          setFieldValue(
+            "form3Infrastructure11Doc",
+            res?.itInfrastructure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "3.4",
+                previewUrl: "",
+              },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
     <Grid container direction="column" spacing={3}>
       {/* 3.1 Physical Infrastructure */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -289,13 +298,13 @@ const InfrastructureAC = () => {
               <FacilitiesTable
                 name={form3Infrastructure1.name}
                 value={form3Infrastructure1.value}
-                FACILITIES={tabel1}
+                FACILITIES={table1}
               />
             ) : (
               <FacilitiesTable2
                 name={form3InfrastructureAuxilliary2.name}
                 value={form3InfrastructureAuxilliary2.value}
-                FACILITIES={tabel2}
+                FACILITIES={table2}
               />
             )}
           </CardContent>
@@ -303,7 +312,7 @@ const InfrastructureAC = () => {
       </Grid>
 
       {/* 3.2 Learning Resources */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -343,7 +352,7 @@ const InfrastructureAC = () => {
             />
 
             <Grid container>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
@@ -423,7 +432,7 @@ const InfrastructureAC = () => {
       </Grid>
 
       {/* 3.5 Divyangjan-friendly Facilities */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -453,7 +462,7 @@ const InfrastructureAC = () => {
       </Grid>
 
       {/* 3.4 IT Infrastructure */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -504,7 +513,7 @@ const InfrastructureAC = () => {
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
@@ -586,4 +595,4 @@ const InfrastructureAC = () => {
   );
 };
 
-export default InfrastructureAC;
+export default InfrastructureAFC;

@@ -23,7 +23,7 @@ import { getLearningTeaching } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const LearningAndTeachingAC = () => {
+const LearningAndTeachingAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -34,8 +34,8 @@ const LearningAndTeachingAC = () => {
   const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
     "form5OtherStrategyDetails"
   );
-  const [form5effectiveUses, errorForm5effectiveUses] =
-    useField("form5effectiveUses");
+  const [form5EffectiveUses, errorForm5effectiveUses] =
+    useField("form5EffectiveUses");
   const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
     useField("form5LearningDiversitySupport");
 
@@ -73,57 +73,64 @@ const LearningAndTeachingAC = () => {
     }
   }, [InstId]);
 
-  const fetchLearningAndTeaching = async () => {
-    try {
-      const res = await getLearningTeaching(InstId);
+  const fetchLearningAndTeaching = () => {
+    getLearningTeaching(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(4);
 
-      setFieldValue(
-        "form5OtherStrategyDetails",
-        res?.pedagogicalApproaches?.otherStrategyDetails
-      );
-      setFieldValue(
-        "form5Strategy",
-        res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5effectiveUses",
-        res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form5OtherStrategyDetails",
+            res?.pedagogicalApproaches?.otherStrategyDetails
+          );
+          setFieldValue(
+            "form5Strategy",
+            res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5EffectiveUses",
+            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form5LearningDiversitySupport",
-        res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form5LearningDiversitySupport",
+            res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue("form5ResultToDegreeDays", [
-        res?.ojtAndInternships?.data != null
-          ? res.ojtAndInternships.data
-          : { year1: "", year2: "", year3: "" },
-      ]);
+          setFieldValue("form5ResultToDegreeDays", [
+            res?.ojtAndInternships?.data != null
+              ? res.ojtAndInternships.data
+              : { year1: "", year2: "", year3: "" },
+          ]);
 
-      setFieldValue(
-        "form5Learning7Doc",
-        res?.ojtAndInternships?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "5.3",
-            previewUrl: "",
-          },
-        ]
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form5Learning7Doc",
+            res?.ojtAndInternships?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "5.3",
+                previewUrl: "",
+              },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -194,8 +201,8 @@ const LearningAndTeachingAC = () => {
                   the following:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5effectiveUses"
-                  value={form5effectiveUses.value}
+                  name="form5EffectiveUses"
+                  value={form5EffectiveUses.value}
                   options={[
                     "Sharing teaching materials",
                     "Discussion forum and chat rooms",
@@ -382,4 +389,4 @@ const LearningAndTeachingAC = () => {
   );
 };
 
-export default LearningAndTeachingAC;
+export default LearningAndTeachingAFC;

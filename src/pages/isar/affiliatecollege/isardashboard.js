@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Head from "next/head";
-import ISARDashboardAC from "@/container/IsarPages/ISARAffiliateCollege/ISARDashboard/ISARDashboardAC";
+import ISARDashboardAFC from "@/container/IsarPages/ISARAffiliateCollege/ISARDashboard/ISARDashboardAFC";
 
 export default function ISARDashboardAffiliateCollege() {
   return (
@@ -22,7 +22,7 @@ export default function ISARDashboardAffiliateCollege() {
           College
         />
       </Head>
-      <ISARDashboardAC />
+      <ISARDashboardAFC />
     </Box>
   );
 }

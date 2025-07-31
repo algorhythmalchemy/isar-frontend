@@ -91,7 +91,7 @@ const alumniDownloads = [
   },
 ];
 
-const StudentDetailsAC = () => {
+const StudentDetailsAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { userInfo } = useAuth();
@@ -546,7 +546,7 @@ const StudentDetailsAC = () => {
                       </Grid>
 
                       {!uploadStatus[index]?.success && (
-                        <Grid size={{ xs: 12, md: 6 }} md={5.5}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                           <input
                             hidden
                             type="file"
@@ -723,4 +723,4 @@ const StudentDetailsAC = () => {
   );
 };
 
-export default StudentDetailsAC;
+export default StudentDetailsAFC;

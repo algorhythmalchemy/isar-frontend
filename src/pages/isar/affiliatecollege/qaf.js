@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Head from "next/head";
-import QAFAC from "@/container/IsarPages/ISARAffiliateCollege/QualityAttributeFramework/QAFAC";
+import QAFAFC from "@/container/IsarPages/ISARAffiliateCollege/QualityAttributeFramework/QAFAFC";
 
 export default function QAFAffiliateCollege() {
   return (
@@ -12,7 +12,7 @@ export default function QAFAffiliateCollege() {
         <meta property="og:title" content="QAF Affiliate College" />
         <meta property="og:description" content="NAAC QAF Affiliate College" />
       </Head>
-      <QAFAC />
+      <QAFAFC />
     </Box>
   );
 }

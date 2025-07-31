@@ -17,7 +17,7 @@ import { getGovernanceAdministration } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function GovernanceAndAdministrationAC() {
+function GovernanceAndAdministrationAFC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -25,14 +25,14 @@ function GovernanceAndAdministrationAC() {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form7Field1, meta1] = useField("form7Field1");
-  const [form7Field2, meta2] = useField("form7Field2");
-  const [form7Field3, meta5] = useField("form7Field3");
-  const [form7Field4, meta6] = useField("form7Field4");
-  const [form7Field5, meta7] = useField("form7Field5");
-  const [form7Field6, meta8] = useField("form7Field6");
-  const [form7Field7, meta9] = useField("form7Field7");
-  const [form7Field8, meta10] = useField("form7Field8");
+  const [form7Field1, errorForm7Field1] = useField("form7Field1");
+  const [form7Field2, errorForm7Field2] = useField("form7Field2");
+  const [form7Field3, errorForm7Field3] = useField("form7Field3");
+  const [form7Field4, errorForm7Field4] = useField("form7Field4");
+  const [form7Field5, errorForm7Field5] = useField("form7Field5");
+  const [form7Field6, errorForm7Field6] = useField("form7Field6");
+  const [form7Field7, errorForm7Field7] = useField("form7Field7");
+  const [form7Field8, errorForm7Field8] = useField("form7Field8");
 
   useEffect(() => {
     const isValidInstId =
@@ -42,87 +42,96 @@ function GovernanceAndAdministrationAC() {
     }
   }, [InstId]);
 
-  const fetchGovernanceAndAdministration = async () => {
-    try {
-      const res = await getGovernanceAdministration(InstId);
+  const fetchGovernanceAndAdministration = () => {
+    getGovernanceAdministration(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(7);
 
-      setFieldValue(
-        "form7Field1",
-        res?.institutionalDevelopmentPlan?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form7Field2",
-        res?.effectiveLeadership?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field1",
+            res?.institutionalDevelopmentPlan?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form7Field2",
+            res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field3",
-        res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field3",
+            res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field4",
-        res?.employeeWelfare?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field4",
+            res?.employeeWelfare?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field4OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
+          setFieldValue(
+            "form7Field4OtherDetails",
+            res?.employeeWelfare?.otherWelfareDetails
+          );
 
-      setFieldValue(
-        "form7Field5",
-        res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field5",
+            res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field5OtherDetails",
-        res?.effortsForEmployability?.otherEmployabilityDetails
-      );
+          setFieldValue(
+            "form7Field5OtherDetails",
+            res?.effortsForEmployability?.otherEmployabilityDetails
+          );
 
-      setFieldValue(
-        "form7Field6",
-        res?.grievanceHandling?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field6",
+            res?.grievanceHandling?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field6OtherDetails",
-        res?.grievanceHandling?.otherCellDetails
-      );
+          setFieldValue(
+            "form7Field6OtherDetails",
+            res?.grievanceHandling?.otherCellDetails
+          );
 
-      setFieldValue(
-        "form7Field7",
-        res?.egovernance?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field7",
+            res?.egovernance?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field7OtherDetails",
-        res?.egovernance?.otherEgovDetails
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form7Field7OtherDetails",
+            res?.egovernance?.otherEgovDetails
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -134,7 +143,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.1 Institutional Development Plan
@@ -169,7 +178,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.2 Effective Leadership</Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
@@ -202,7 +211,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.3 Quality Assurance System
@@ -217,9 +226,9 @@ function GovernanceAndAdministrationAC() {
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
-                    "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution",
-                    "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
+                    "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
+                    "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution",
+                    "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
                     "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
                     "Practice of Quality Circles",
                   ]}
@@ -239,7 +248,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.4 Student and Employee Welfare
@@ -279,7 +288,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     7.5 Efforts for Employability
@@ -329,7 +338,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.6 Grievance Handling</Typography>
                   <HelpTooltip
@@ -376,7 +385,7 @@ function GovernanceAndAdministrationAC() {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.7 e-Governance</Typography>
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
@@ -410,4 +419,4 @@ function GovernanceAndAdministrationAC() {
   );
 }
 
-export default GovernanceAndAdministrationAC;
+export default GovernanceAndAdministrationAFC;

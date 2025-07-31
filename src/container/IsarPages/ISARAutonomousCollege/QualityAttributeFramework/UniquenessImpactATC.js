@@ -286,7 +286,7 @@ const UniquenessImpactATC = ({ setCountValue }) => {
             5. Period of implementation
           </Typography>
 
-          <Grid container spacing={2} mt={5}>
+          <Grid container spacing={2} mt={2}>
             <Grid container spacing={2} alignItems="center">
               {/* Start Date */}
               <Grid size={{ xs: 12, md: 5 }}>

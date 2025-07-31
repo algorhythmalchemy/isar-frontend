@@ -25,7 +25,7 @@ import { getResearchInnovationOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function ResearchAndInnovationAC() {
+function ResearchAndInnovationAFC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -33,11 +33,13 @@ function ResearchAndInnovationAC() {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form9External1, meta2E1] = useField("form9External1");
-  const [form9External2Doc, meta2E12] = useField("form9External2Doc");
-  const [form9External3, meta2E13] = useField("form9External3");
-  const [form9External4, meta2E14] = useField("form9External4");
-  const [form9External5Doc, meta2E1D] = useField("form9External5Doc");
+  const [form9External1, errorForm9External1] = useField("form9External1");
+  const [form9External2Doc, errorForm9External2Doc] =
+    useField("form9External2Doc");
+  const [form9External3, errorForm9External3] = useField("form9External3");
+  const [form9External4, errorForm9External4] = useField("form9External4");
+  const [form9External5Doc, errorForm9External5Doc] =
+    useField("form9External5Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -66,38 +68,45 @@ function ResearchAndInnovationAC() {
     }
   }, [InstId]);
 
-  const fetchResearchAndInnovation = async () => {
-    try {
-      const res = await getResearchInnovationOutcomes(InstId);
-      setFieldValue("form9External1", [
-        res?.externalResearchGrants?.projectsCount,
-      ]);
-      setFieldValue(
-        "form9External2Doc",
-        res?.externalResearchGrants?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
-        ]
-      );
+  const fetchResearchAndInnovation = () => {
+    getResearchInnovationOutcomes(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(2);
+          setFieldValue("form9External1", [
+            res?.externalResearchGrants?.projectsCount,
+          ]);
+          setFieldValue(
+            "form9External2Doc",
+            res?.externalResearchGrants?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+            ]
+          );
 
-      setFieldValue(
-        "form9External3",
-        res?.researchPublications?.journalAndProceedingsCount
-      );
+          setFieldValue(
+            "form9External3",
+            res?.researchPublications?.journalAndProceedingsCount
+          );
 
-      setFieldValue(
-        "form9External4",
-        res?.researchPublications?.bookAndChapterCount
-      );
+          setFieldValue(
+            "form9External4",
+            res?.researchPublications?.bookAndChapterCount
+          );
 
-      setFieldValue(
-        "form9External5Doc",
-        res?.researchPublications?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
-        ]
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form9External5Doc",
+            res?.researchPublications?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -401,4 +410,4 @@ function ResearchAndInnovationAC() {
   );
 }
 
-export default ResearchAndInnovationAC;
+export default ResearchAndInnovationAFC;

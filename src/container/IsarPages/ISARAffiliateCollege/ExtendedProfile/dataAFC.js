@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 // formik InitailValues
-export const initalValuesEPAC = {
+export const initalValuesEPAFC = {
   lastThreeYearStudentsCountYear1: "",
   lastThreeYearStudentsCountYear2: "",
   lastThreeYearStudentsCountYear3: "",
@@ -26,7 +26,7 @@ export const initalValuesEPAC = {
 };
 
 // formik ValidationSchema
-export const validationSchemaEPAC = Yup.object().shape({
+export const validationSchemaEPAFC = Yup.object().shape({
   // Section 1: Max 5 digits
   lastThreeYearStudentsCountYear1: Yup.number()
     .typeError("Year 1 must be a number")

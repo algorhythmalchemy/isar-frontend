@@ -227,7 +227,7 @@ const ExtendedProfileATC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPAC);
+          formik.setValues(initalValuesEPATC);
         }
       })
       .catch((err) => {

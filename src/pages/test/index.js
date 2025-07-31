@@ -1,8 +1,6 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import Head from "next/head";
-import TicketPage from "@/container/Admin/TicketReslove";
-import TicketRaisingPage from "@/container/TicketRaising";
 
 export default function Test() {
   return (
@@ -14,9 +12,6 @@ export default function Test() {
         <meta property="og:description" content="NAAC Test" />
       </Head>
       <Typography>This is test Page</Typography>
-      {/* <TicketPage /> */}
-      <TicketRaisingPage />
-
       {/* Code Here */}
     </Box>
   );

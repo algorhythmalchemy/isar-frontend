@@ -281,7 +281,7 @@ export const uploadSurveyFile = async (payload) => {
   return res && res.data ? res.data : null;
 };
 
-export const submitPaymentForISARAC = async () => {
+export const submitPaymentForISARAFC = async () => {
   const token = getAuthToken();
   const path = `/saveNewDetailsISAR`;
   const res = await axiosInstance(BASE_URL_PAYMENT_ISAR, token).post(path);

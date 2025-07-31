@@ -29,7 +29,7 @@ import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const ExtendedCurricularAC = () => {
+const ExtendedCurricularAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -37,26 +37,26 @@ const ExtendedCurricularAC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form6Field1, errorform6Field1] = useField("form6Field1");
-  const [form6Field2, errorform6Field2] = useField("form6Field2");
-  const [form6Field3, errorform6Field3] = useField("form6Field3");
-  const [form6Field4, errorform6Field4] = useField("form6Field4");
-  const [form6Field5, errorform6Field5] = useField("form6Field5");
+  const [form6Field1, errorForm6Field1] = useField("form6Field1");
+  const [form6Field2, errorForm6Field2] = useField("form6Field2");
+  const [form6Field3, errorForm6Field3] = useField("form6Field3");
+  const [form6Field4, errorForm6Field4] = useField("form6Field4");
+  const [form6Field5, errorForm6Field5] = useField("form6Field5");
 
   // Document arrays
-  const [form6Field6Doc, errorform6Field6Doc] = useField("form6Field6Doc");
+  const [form6Field6Doc, errorForm6Field6Doc] = useField("form6Field6Doc");
 
   // Nested object arrays
-  const [form6Field7, errorform6Field7] = useField("form6Field7");
-  const [form6Field8, errorform6Field8] = useField("form6Field8");
+  const [form6Field7, errorForm6Field7] = useField("form6Field7");
+  const [form6Field8, errorForm6Field8] = useField("form6Field8");
 
   // Another document array
-  const [form6Field9Doc, errorform6Field9Doc] = useField("form6Field9Doc");
+  const [form6Field9Doc, errorForm6Field9Doc] = useField("form6Field9Doc");
 
   // More arrays
-  const [form6Field10, errorform6Field10] = useField("form6Field10");
-  const [form6Field11, errorform6Field11] = useField("form6Field11");
-  const [form6Field12, errorform6Field12] = useField("form6Field12");
+  const [form6Field10, errorForm6Field10] = useField("form6Field10");
+  const [form6Field11, errorForm6Field11] = useField("form6Field11");
+  const [form6Field12, errorForm6Field12] = useField("form6Field12");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -85,113 +85,126 @@ const ExtendedCurricularAC = () => {
     }
   }, [InstId]);
 
-  const fetchExtendedCurricular = async () => {
-    try {
-      const res = await getExtendedCurricularEngagements(InstId);
+  const fetchExtendedCurricular = () => {
+    getExtendedCurricularEngagements(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(6);
 
-      setFieldValue(
-        "form6Field7",
-        res?.sportsParticipation?.percentageOfStudentParticipated
-      );
+          setFieldValue(
+            "form6Field7",
+            res?.sportsParticipation?.percentageOfStudentParticipated
+          );
 
-      setFieldValue(
-        "form6Field1",
-        res?.domainRelatedEngagements?.supportingDocuments === null
-          ? []
-          : res?.domainRelatedEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
+          setFieldValue(
+            "form6Field1",
+            res?.domainRelatedEngagements?.supportingDocuments === null
+              ? []
+              : res?.domainRelatedEngagements?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
 
-      setFieldValue(
-        "form6Field2",
-        res?.culturalEngagements?.supportingDocuments === null
-          ? []
-          : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
+          setFieldValue(
+            "form6Field2",
+            res?.culturalEngagements?.supportingDocuments === null
+              ? []
+              : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+          );
 
-      setFieldValue(
-        "form6Field3",
-        res?.mentalWellbeing?.supportingDocuments === null
-          ? []
-          : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
+          setFieldValue(
+            "form6Field3",
+            res?.mentalWellbeing?.supportingDocuments === null
+              ? []
+              : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+          );
 
-      setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
-      setFieldValue("form6Field5", res?.valueEducation?.lecturesSeminarsCount);
+          setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+          setFieldValue(
+            "form6Field5",
+            res?.valueEducation?.lecturesSeminarsCount
+          );
 
-      // if you still want the raw docs array
-      setFieldValue(
-        "form6Field6Doc",
-        res?.valueEducation?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
-        ]
-      );
+          // if you still want the raw docs array
+          setFieldValue(
+            "form6Field6Doc",
+            res?.valueEducation?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+            ]
+          );
 
-      setFieldValue("form6Field8", [
-        res?.sportsParticipation?.participationData?.state,
-        res?.sportsParticipation?.participationData?.regional,
-        res?.sportsParticipation?.participationData?.national,
-      ]);
+          setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.state,
+            res?.sportsParticipation?.participationData?.regional,
+            res?.sportsParticipation?.participationData?.national,
+          ]);
 
-      setFieldValue(
-        "form6Field9Doc",
-        res?.sportsParticipation?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
-        ]
-      );
+          setFieldValue(
+            "form6Field9Doc",
+            res?.sportsParticipation?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+            ]
+          );
 
-      setFieldValue(
-        "form6Field10",
-        res?.communityAndHealth?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-      );
+          setFieldValue(
+            "form6Field10",
+            res?.communityAndHealth?.supportingDocuments === null
+              ? []
+              : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
 
-      // other‑details field
-      setFieldValue(
-        "form6OtherCommunityDetails",
-        res?.communityAndHealth?.communityFocus?.otherCommunityDetails
-      );
+          // other‑details field
+          setFieldValue(
+            "form6OtherCommunityDetails",
+            res?.communityAndHealth?.communityFocus?.otherCommunityDetails
+          );
 
-      setFieldValue(
-        "form6Field11",
-        res?.communityAndHealth?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-      );
+          setFieldValue(
+            "form6Field11",
+            res?.communityAndHealth?.supportingDocuments === null
+              ? []
+              : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
 
-      setFieldValue(
-        "form6Field12",
-        res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form6Field12",
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+              null
+              ? []
+              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -464,16 +477,16 @@ const ExtendedCurricularAC = () => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorform6Field7.touched && errorform6Field7.error
+                    errorForm6Field7.touched && errorForm6Field7.error
                   )}
                 >
                   <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
                   />
-                  {errorform6Field7.touched && errorform6Field7.error && (
+                  {errorForm6Field7.touched && errorForm6Field7.error && (
                     <FormHelperText>
-                      <Typography>{errorform6Field7.error}</Typography>
+                      <Typography>{errorForm6Field7.error}</Typography>
                     </FormHelperText>
                   )}
                 </FormControl>
@@ -654,4 +667,4 @@ const ExtendedCurricularAC = () => {
   );
 };
 
-export default ExtendedCurricularAC;
+export default ExtendedCurricularAFC;

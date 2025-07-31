@@ -30,33 +30,37 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
-} from "../ISARAffiliateAPIServices";
+} from "../ISARAffiliateAPIServices.js";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setCollegeAfStep } from "@/store/isarAFCSlice";
+import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
 
 // Section A Forms
-const CurriculamAC = lazy(() => import("./CurriculamAC"));
-const FacultyResourcesAC = lazy(() => import("./FacultyResourcesAC"));
-const InfrastructureAC = lazy(() => import("./InfrastructureAC"));
-const FinancialResourcesAC = lazy(() => import("./FinancialResourcesAC"));
+const CurriculamAFC = lazy(() => import("./CurriculamAFC.js"));
+const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesAFC.js"));
+const InfrastructureAFC = lazy(() => import("./InfrastructureAFC.js"));
+const FinancialResourcesAFC = lazy(() => import("./FinancialResourcesAFC.js"));
 // Section B Forms
-const LearningAndTeachingAC = lazy(() => import("./LearningAndTeachingAC"));
-const ExtendedCurricularAC = lazy(() => import("./ExtendedCurricularAC.js"));
-const GovernanceAndAdministrationAC = lazy(() =>
-  import("./GovernanceAndAdministrationAC")
+const LearningAndTeachingAFC = lazy(() =>
+  import("./LearningAndTeachingAFC.js")
+);
+const ExtendedCurricularAFC = lazy(() => import("./ExtendedCurricularAFC.js"));
+const GovernanceAndAdministrationAFC = lazy(() =>
+  import("./GovernanceAndAdministrationAFC.js")
 );
 // Section C Forms
-const StudentOutcomesAC = lazy(() => import("./StudentOutcomesAC"));
-const ResearchAndInnovationAC = lazy(() => import("./ResearchAndInnovationAC"));
-const SustainabilityOutcomesAC = lazy(() =>
-  import("./SustainabilityOutcomesAC")
+const StudentOutcomesAFC = lazy(() => import("./StudentOutcomesAFC"));
+const ResearchAndInnovationAFC = lazy(() =>
+  import("./ResearchAndInnovationAFC")
+);
+const SustainabilityOutcomesAFC = lazy(() =>
+  import("./SustainabilityOutcomesAFC")
 );
 // Section D Form
-const UniquenessImpactAC = lazy(() => import("./UniquenessImpactAC"));
+const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactAFC"));
 
 // Define per-step validation schemas-
 const stepSchemas = [
@@ -98,10 +102,10 @@ const stepSchemas = [
   }),
   // Form 2 Validations
   Yup.object().shape({
-    facultyTeachersWithDoctoralOrEquivalentCount: Yup.string()
+    form2FacultyTeachersWithDoctoralOrEquivalentCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    facultyQualityDoctoralDoc1: Yup.array()
+    form2FacultyQualityDoctoralDoc1: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -117,10 +121,10 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    facultyTotalFacultyTeachingExperienceYears: Yup.string()
+    form2FacultyTotalFacultyTeachingExperienceYears: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    facultyQualityExperienceDoc2: Yup.array()
+    form2FacultyQualityExperienceDoc2: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -128,10 +132,10 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    FacultyTeachersInDevelopmentProgramsCount: Yup.string()
+    form2FacultyTeachersInDevelopmentProgramsCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    facultyDevelopmentDoc: Yup.array()
+    form2FacultyDevelopmentDoc: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -139,10 +143,10 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    facultySponsoredForTrainingCount: Yup.string()
+    form2FacultySponsoredForTrainingCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    facultyDevelopmentTrainingDoc2: Yup.array()
+    form2FacultyDevelopmentTrainingDoc2: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),
@@ -280,7 +284,7 @@ const stepSchemas = [
           }),
         })
       ),
-    form5effectiveUses: Yup.array()
+    form5EffectiveUses: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -856,7 +860,7 @@ const stepSchemas = [
   }),
 ];
 
-const QAFAC = () => {
+const QAFAFC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -864,7 +868,7 @@ const QAFAC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { CollegeAfCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+  const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -890,7 +894,7 @@ const QAFAC = () => {
           key: "curriculum",
           title: "1. Curriculum",
           questions: 3,
-          form: CurriculamAC,
+          form: CurriculamAFC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
         },
@@ -898,7 +902,7 @@ const QAFAC = () => {
           key: "faculty",
           title: "2. Faculty Resources",
           questions: 3,
-          form: FacultyResourcesAC,
+          form: FacultyResourcesAFC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
         },
@@ -906,7 +910,7 @@ const QAFAC = () => {
           key: "infrastructure",
           title: "3. Infrastructure",
           questions: 4,
-          form: InfrastructureAC,
+          form: InfrastructureAFC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
         },
@@ -914,7 +918,7 @@ const QAFAC = () => {
           key: "financial",
           title: "4. Financial Resources & Management",
           questions: 1,
-          form: FinancialResourcesAC,
+          form: FinancialResourcesAFC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
         },
@@ -927,7 +931,7 @@ const QAFAC = () => {
           key: "learningTeaching",
           title: "5. Learning & Teaching",
           questions: 4,
-          form: LearningAndTeachingAC,
+          form: LearningAndTeachingAFC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
         },
@@ -935,7 +939,7 @@ const QAFAC = () => {
           key: "Extended",
           title: "6. Extended Curricular Engagements",
           questions: 6,
-          form: ExtendedCurricularAC,
+          form: ExtendedCurricularAFC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
         },
@@ -943,7 +947,7 @@ const QAFAC = () => {
           key: "Governance",
           title: "7. Governance & Administration",
           questions: 7,
-          form: GovernanceAndAdministrationAC,
+          form: GovernanceAndAdministrationAFC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
         },
@@ -956,7 +960,7 @@ const QAFAC = () => {
           key: "studentOutcomes",
           title: "8. Student Outcomes",
           questions: 5,
-          form: StudentOutcomesAC,
+          form: StudentOutcomesAFC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
         },
@@ -964,7 +968,7 @@ const QAFAC = () => {
           key: "researchInnovation",
           title: "9. Research & Innovation Outcomes",
           questions: 2,
-          form: ResearchAndInnovationAC,
+          form: ResearchAndInnovationAFC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
         },
@@ -972,7 +976,7 @@ const QAFAC = () => {
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
-          form: SustainabilityOutcomesAC,
+          form: SustainabilityOutcomesAFC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
         },
@@ -985,7 +989,7 @@ const QAFAC = () => {
           key: "uniqueness",
           title: "11. Uniqueness-Impact/Situatedness",
           questions: 1,
-          form: UniquenessImpactAC,
+          form: UniquenessImpactAFC,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
         },
@@ -994,11 +998,11 @@ const QAFAC = () => {
   ];
 
   useEffect(() => {
-    // Find which sectionKey corresponds to CollegeAfCurrentStep
+    // Find which sectionKey corresponds to collegeAFCCurrentStep
     let count = 0;
     outer: for (const group of sectionGroups) {
       for (const section of group.sections) {
-        if (count === CollegeAfCurrentStep) {
+        if (count === collegeAFCCurrentStep) {
           const node = sectionRefs.current[section.key];
           if (node) {
             node.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1008,14 +1012,14 @@ const QAFAC = () => {
         count++;
       }
     }
-  }, [CollegeAfCurrentStep]);
+  }, [collegeAFCCurrentStep]);
 
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(payload, InstId);
       if (res) {
         setCurriculumFormCount(3);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1043,7 +1047,7 @@ const QAFAC = () => {
       const res = await submitFacultyResources(payload, InstId);
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1071,7 +1075,7 @@ const QAFAC = () => {
       const res = await submitInfrastructure(payload, InstId);
       if (res) {
         setInfrastructureFormCount(4);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1099,7 +1103,7 @@ const QAFAC = () => {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1127,7 +1131,7 @@ const QAFAC = () => {
       const res = await submitLearningTeaching(payload, InstId);
       if (res) {
         setLearningTeachingFormCount(4);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1155,7 +1159,7 @@ const QAFAC = () => {
       const res = await submitExtendedCurricularEngagements(payload, InstId);
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1183,7 +1187,7 @@ const QAFAC = () => {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
         setGovernanceFormCount(7);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1211,7 +1215,7 @@ const QAFAC = () => {
       const res = await submitStudentOutcomes(payload, InstId);
       if (res) {
         setStudentOutcomesFormCount(5);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1239,7 +1243,7 @@ const QAFAC = () => {
       const res = await submitResearchInnovationOutcomes(payload, InstId);
       if (res) {
         setResearchInnovationFormCount(2);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1267,7 +1271,7 @@ const QAFAC = () => {
       const res = await submitSustainabilityOutcomes(payload, InstId);
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1295,7 +1299,7 @@ const QAFAC = () => {
       const res = await submitUniquenessImpact(payload, InstId);
       if (res) {
         setUniquenessFormCount(1);
-        dispatch(setCollegeAfStep(null));
+        dispatch(setCollegeAFCStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
           variant: "success",
@@ -1320,7 +1324,7 @@ const QAFAC = () => {
   };
 
   const handleNext = (stepValues, { setSubmitting }) => {
-    if (CollegeAfCurrentStep == 0) {
+    if (collegeAFCCurrentStep == 0) {
       // Curriculum Form
       const form1PayLoad = {
         academicEnrichment: {
@@ -1348,36 +1352,36 @@ const QAFAC = () => {
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (CollegeAfCurrentStep == 1) {
+    } else if (collegeAFCCurrentStep == 1) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
           id: "2.2.1.1",
           teachersWithDoctoralOrEquivalentCount:
-            stepValues?.facultyTeachersWithDoctoralOrEquivalentCount,
-          supportingDocuments: stepValues?.facultyQualityDoctoralDoc1,
+            stepValues?.form2FacultyTeachersWithDoctoralOrEquivalentCount,
+          supportingDocuments: stepValues?.form2FacultyQualityDoctoralDoc1,
         },
         facultyQualityExperienceDto: {
           id: "2.2.2.1",
           totalFacultyTeachingExperienceYears:
-            stepValues?.facultyTotalFacultyTeachingExperienceYears,
-          supportingDocuments: stepValues?.facultyQualityExperienceDoc2,
+            stepValues?.form2FacultyTotalFacultyTeachingExperienceYears,
+          supportingDocuments: stepValues?.form2FacultyQualityExperienceDoc2,
         },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount:
-            stepValues?.FacultyTeachersInDevelopmentProgramsCount,
-          supportingDocuments: stepValues?.facultyDevelopmentDoc,
+            stepValues?.form2FacultyTeachersInDevelopmentProgramsCount,
+          supportingDocuments: stepValues?.form2FacultyDevelopmentDoc,
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          facultySponsoredForTrainingCount:
-            stepValues?.facultySponsoredForTrainingCount,
-          supportingDocuments: stepValues?.facultyDevelopmentTrainingDoc2,
+          form2FacultySponsoredForTrainingCount:
+            stepValues?.form2FacultySponsoredForTrainingCount,
+          supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (CollegeAfCurrentStep == 2) {
+    } else if (collegeAFCCurrentStep == 2) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -1436,7 +1440,7 @@ const QAFAC = () => {
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (CollegeAfCurrentStep == 3) {
+    } else if (collegeAFCCurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         revenueData: {
@@ -1453,7 +1457,7 @@ const QAFAC = () => {
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (CollegeAfCurrentStep == 4) {
+    } else if (collegeAFCCurrentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -1474,10 +1478,10 @@ const QAFAC = () => {
               details: "string",
             },
           ],
-          supportingDocuments: stepValues?.form5effectiveUses?.map(
+          supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
-          selectedLMSIds: stepValues?.form5effectiveUses?.map(
+          selectedLMSIds: stepValues?.form5EffectiveUses?.map(
             (item) => item?.optionId
           ),
         },
@@ -1498,7 +1502,7 @@ const QAFAC = () => {
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (CollegeAfCurrentStep == 5) {
+    } else if (collegeAFCCurrentStep == 5) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -1574,7 +1578,7 @@ const QAFAC = () => {
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (CollegeAfCurrentStep == 6) {
+    } else if (collegeAFCCurrentStep == 6) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -1648,7 +1652,7 @@ const QAFAC = () => {
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (CollegeAfCurrentStep == 7) {
+    } else if (collegeAFCCurrentStep == 7) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -1686,7 +1690,7 @@ const QAFAC = () => {
         },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (CollegeAfCurrentStep == 8) {
+    } else if (collegeAFCCurrentStep == 8) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -1702,7 +1706,7 @@ const QAFAC = () => {
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (CollegeAfCurrentStep == 9) {
+    } else if (collegeAFCCurrentStep == 9) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1747,7 +1751,7 @@ const QAFAC = () => {
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (CollegeAfCurrentStep == 10) {
+    } else if (collegeAFCCurrentStep == 10) {
       // Uniqueness & Impact Form
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
@@ -1806,7 +1810,7 @@ const QAFAC = () => {
         initialValues={{
           ...valuesA,
         }}
-        validationSchema={stepSchemas[CollegeAfCurrentStep]}
+        validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1849,11 +1853,11 @@ const QAFAC = () => {
                       ref={(el) => (sectionRefs.current[item.key] = el)}
                     >
                       <Accordion
-                        expanded={CollegeAfCurrentStep === globalIndex}
+                        expanded={collegeAFCCurrentStep === globalIndex}
                         onChange={() =>
                           dispatch(
-                            setCollegeAfStep(
-                              CollegeAfCurrentStep === globalIndex
+                            setCollegeAFCStep(
+                              collegeAFCCurrentStep === globalIndex
                                 ? null
                                 : globalIndex
                             )
@@ -1862,7 +1866,6 @@ const QAFAC = () => {
                         TransitionProps={{ unmountOnExit: true }}
                       >
                         <AccordionSummary
-                          disableGutters
                           sx={{
                             backgroundColor: "rgba(22, 47, 106, 0.1)",
                             color: "#162F6A",
@@ -1923,7 +1926,7 @@ const QAFAC = () => {
                               <Button
                                 variant="outlined"
                                 onClick={() =>
-                                  dispatch(setCollegeAfStep(globalIndex - 1))
+                                  dispatch(setCollegeAFCStep(globalIndex - 1))
                                 }
                                 sx={{ mr: 1 }}
                               >
@@ -1952,4 +1955,4 @@ const QAFAC = () => {
   );
 };
 
-export default QAFAC;
+export default QAFAFC;

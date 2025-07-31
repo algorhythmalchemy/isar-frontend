@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Head from "next/head";
-import ProfileOfAC from "@/container/IsarPages/ISARAffiliateCollege/ProfileOfAffiliateCollege/ProfileOfAC";
+import ProfileOfAFC from "@/container/IsarPages/ISARAffiliateCollege/ProfileOfAffiliateCollege/ProfileOfAFC";
 
 export default function ProfileOfAffiliateCollege() {
   return (
@@ -15,7 +15,7 @@ export default function ProfileOfAffiliateCollege() {
           content="NAAC Profile of Affiliate College"
         />
       </Head>
-      <ProfileOfAC />
+      <ProfileOfAFC />
     </Box>
   );
 }

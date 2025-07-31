@@ -1,37 +1,67 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  CollegeAfCurrentStep: 0,
+  collegeAFCCurrentStep: 0,
   valuesA: {
     // Form 1 - Curriculum
     form1CurriculumAcademic: "",
     form1CurriculumAcademicDoc: [
-      { purpose: "", fileId: "", questionId: "1.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.1",
+        previewUrl: "",
+      },
     ],
     form1CurriculumIndian: [],
     form1CurriculumFeedback: [],
 
     // Form 2 - Faculty Resources
-    facultyRatio: "",
-    facultyTeachersWithDoctoralOrEquivalentPercentage: "",
-    facultyTeachersWithDoctoralOrEquivalentCount: "",
-    facultyQualityDoctoralDoc1: [
-      { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
+    form2FacultyRatio: "",
+    form2FacultyTeachersWithDoctoralOrEquivalentPercentage: "",
+    form2FacultyTeachersWithDoctoralOrEquivalentCount: "",
+    form2FacultyQualityDoctoralDoc1: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.1.1",
+        previewUrl: "",
+      },
     ],
-    facultyAverageExperienceYears: "",
-    facultyTotalFacultyTeachingExperienceYears: "",
-    facultyQualityExperienceDoc2: [
-      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+    form2FacultyAverageExperienceYears: "",
+    form2FacultyTotalFacultyTeachingExperienceYears: "",
+    form2FacultyQualityExperienceDoc2: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.2.1",
+        previewUrl: "",
+      },
     ],
-    facultyTeachersInDevelopmentProgramsPercentage: "",
-    FacultyTeachersInDevelopmentProgramsCount: "",
-    facultyDevelopmentDoc: [
-      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+    form2FacultyTeachersInDevelopmentProgramsPercentage: "",
+    form2FacultyTeachersInDevelopmentProgramsCount: "",
+    form2FacultyDevelopmentDoc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.2.1",
+        previewUrl: "",
+      },
     ],
-    facultySponsoredForTrainingPercentage: "",
-    facultySponsoredForTrainingCount: "",
-    facultyDevelopmentTrainingDoc2: [
-      { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+    form2FacultySponsoredForTrainingPercentage: "",
+    form2FacultySponsoredForTrainingCount: "",
+    form2FacultyDevelopmentTrainingDoc2: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.2.1",
+        previewUrl: "",
+      },
     ],
 
     // Form 3 - Faculty Resources
@@ -45,37 +75,66 @@ const initialState = {
       { year1: "", year2: "", year3: "" },
     ],
     form3Infrastructure6Doc: [
-      { purpose: "", fileId: "", questionId: "3.2", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "3.2",
+        previewUrl: "",
+      },
     ],
     form3Infrastructure7: [],
-
     form3Infrastructure8: "",
     form3Infrastructure9Auto: "",
     form3Infrastructure10: "",
     form3Infrastructure11Doc: [
-      { purpose: "", fileId: "", questionId: "3.4", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "3.4",
+        previewUrl: "",
+      },
     ],
 
     // Form 4 - Financial Resources & Management
-    form4Financial1: "",
+    // form4Financial1: "",
     form4Financial2: [{ year1: "", year2: "", year3: "" }],
     form4Financial32Doc: [
-      { purpose: "", fileId: "", questionId: "4.1.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "4.1.1",
+        previewUrl: "",
+      },
     ],
-    form4Financial4: "",
+    // form4Financial4: "",
     form4Financial5: [{ year1: "", year2: "", year3: "" }],
     form4Financial6Doc: [
-      { purpose: "", fileId: "", questionId: "4.1.2", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "4.1.2",
+        previewUrl: "",
+      },
     ],
 
     // Form 5 - Learning & Teaching
     form5Strategy: [],
     form5OtherStrategyDetails: "",
-    form5effectiveUses: [],
+    form5EffectiveUses: [],
     form5LearningDiversitySupport: [],
     form5ResultToDegreeDays: [{ year1: "", year2: "", year3: "" }],
     form5Learning7Doc: [
-      { purpose: "", fileId: "", questionId: "5.3", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "5.3",
+        previewUrl: "",
+      },
     ],
 
     // Form 6 - Extended Curricular Engagements
@@ -85,7 +144,13 @@ const initialState = {
     form6Field4: "",
     form6Field5: "",
     form6Field6Doc: [
-      { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "6.4",
+        previewUrl: "",
+      },
     ],
     form6Field7: "",
     form6Field8: [
@@ -94,12 +159,18 @@ const initialState = {
       { year1: "", year2: "", year3: "" },
     ],
     form6Field9Doc: [
-      { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "6.5",
+        previewUrl: "",
+      },
     ],
     form6Field10: [],
     form6OtherCommunityDetails: "",
-    form6OtherCommunityOptions: [],
-    form6OtherCommunityFile: [],
+    // form6OtherCommunityOptions: [],
+    // form6OtherCommunityFile: [],
     form6Field11: [],
     form6Field12: [],
 
@@ -121,13 +192,25 @@ const initialState = {
     form8Student2: [{ year1: "", year2: "", year3: "" }],
     form8Student3: [{ year1: "", year2: "", year3: "" }],
     form8Student4Doc: [
-      { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "8.1",
+        previewUrl: "",
+      },
     ],
     form8Student5Auto: "",
     form8Student6: [{ year1: "", year2: "", year3: "" }],
     form8Student7: [{ year1: "", year2: "", year3: "" }],
     form8Student8Doc: [
-      { purpose: "", fileId: "", questionId: "8.2", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "8.2",
+        previewUrl: "",
+      },
     ],
     form8Student9Auto: "",
     form8Student10: [
@@ -140,6 +223,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
+        optionId: "",
         questionId: "8.3",
         previewUrl: "",
       },
@@ -150,6 +234,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
+        optionId: "",
         questionId: "8.4",
         previewUrl: "",
       },
@@ -158,6 +243,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
+        optionId: "",
         questionId: "8.5",
         previewUrl: "",
       },
@@ -166,12 +252,24 @@ const initialState = {
     // Form 9 - Research & Innovation Outcomes
     form9External1: [{ year1: "", year2: "", year3: "" }],
     form9External2Doc: [
-      { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "9.1",
+        previewUrl: "",
+      },
     ],
     form9External3: "",
     form9External4: "",
     form9External5Doc: [
-      { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "9.2",
+        previewUrl: "",
+      },
     ],
 
     // Form 10 - Sustainability Outcomes
@@ -185,7 +283,13 @@ const initialState = {
     form10Field8: "",
     form10Field9: [{ year1: "", year2: "", year3: "" }],
     form10Field10Doc: [
-      { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "10.1",
+        previewUrl: "",
+      },
     ],
     form10Field11: [],
     form10Field12: [],
@@ -298,14 +402,15 @@ const formWizardSlice = createSlice({
   name: "isarafcform",
   initialState,
   reducers: {
-    saveCollegeAfStep: (state, action) => {
+    saveCollegeAFCStep: (state, action) => {
       state.valuesA = { ...state.valuesA, ...action.payload };
     },
-    setCollegeAfStep: (state, action) => {
-      state.CollegeAfCurrentStep = action.payload;
+    setCollegeAFCStep: (state, action) => {
+      state.collegeAFCCurrentStep = action.payload;
     },
   },
 });
 
-export const { saveCollegeAfStep, setCollegeAfStep } = formWizardSlice.actions;
+export const { saveCollegeAFCStep, setCollegeAFCStep } =
+  formWizardSlice.actions;
 export default formWizardSlice.reducer;

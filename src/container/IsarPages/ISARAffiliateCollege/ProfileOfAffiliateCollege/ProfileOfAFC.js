@@ -16,7 +16,7 @@ const profileSections = [
   { title: "Declaration & Payment", answered: 8, total: 8 },
 ];
 
-const ProfileOfAC = () => {
+const ProfileOfAFC = () => {
   return (
     <Box p={2}>
       {/* Section Header */}
@@ -60,4 +60,4 @@ const ProfileOfAC = () => {
   );
 };
 
-export default ProfileOfAC;
+export default ProfileOfAFC;

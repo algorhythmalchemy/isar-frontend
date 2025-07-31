@@ -25,7 +25,7 @@ import { getFacultyResources } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const FacultyResourcesAC = () => {
+const FacultyResourcesAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -33,48 +33,56 @@ const FacultyResourcesAC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [facultyRatio, errorFacultyRatio] = useField("facultyRatio");
+  const [form2FacultyRatio, errorForm2FacultyRatio] =
+    useField("form2FacultyRatio");
   const [
-    facultyTeachersWithDoctoralOrEquivalentPercentage,
-    errorFacultyTeachersWithDoctoralOrEquivalentPercentage,
-  ] = useField("facultyTeachersWithDoctoralOrEquivalentPercentage");
+    form2FacultyTeachersWithDoctoralOrEquivalentPercentage,
+    errorForm2FacultyTeachersWithDoctoralOrEquivalentPercentage,
+  ] = useField("form2FacultyTeachersWithDoctoralOrEquivalentPercentage");
   const [
-    facultyTeachersWithDoctoralOrEquivalentCount,
-    errorFacultyTeachersWithDoctoralOrEquivalentCount,
-  ] = useField("facultyTeachersWithDoctoralOrEquivalentCount");
+    form2FacultyTeachersWithDoctoralOrEquivalentCount,
+    errorForm2FacultyTeachersWithDoctoralOrEquivalentCount,
+  ] = useField("form2FacultyTeachersWithDoctoralOrEquivalentCount");
 
   // For array fields, you can still use useField to hook into the array as a whole
-  const [facultyQualityDoctoralDoc1, errorFacultyQualityDoctoralDoc1] =
-    useField("facultyQualityDoctoralDoc1");
-  const [facultyAverageExperienceYears, errorFacultyAverageExperienceYears] =
-    useField("facultyAverageExperienceYears");
   const [
-    facultyTotalFacultyTeachingExperienceYears,
-    errorFacultyTotalFacultyTeachingExperienceYears,
-  ] = useField("facultyTotalFacultyTeachingExperienceYears");
-  const [facultyQualityExperienceDoc2, errorFacultyQualityExperienceDoc2] =
-    useField("facultyQualityExperienceDoc2");
+    form2FacultyQualityDoctoralDoc1,
+    errorForm2FacultyQualityDoctoralDoc1,
+  ] = useField("form2FacultyQualityDoctoralDoc1");
   const [
-    facultyTeachersInDevelopmentProgramsPercentage,
-    errorFacultyTeachersInDevelopmentProgramsPercentage,
-  ] = useField("facultyTeachersInDevelopmentProgramsPercentage");
+    form2FacultyAverageExperienceYears,
+    errorForm2FacultyAverageExperienceYears,
+  ] = useField("form2FacultyAverageExperienceYears");
   const [
-    FacultyTeachersInDevelopmentProgramsCount,
-    errorFacultyTeachersInDevelopmentProgramsCount,
-  ] = useField("FacultyTeachersInDevelopmentProgramsCount");
-  const [facultyDevelopmentDoc, errorFacultyDevelopmentDoc] = useField(
-    "facultyDevelopmentDoc"
-  );
+    form2FacultyTotalFacultyTeachingExperienceYears,
+    errorForm2FacultyTotalFacultyTeachingExperienceYears,
+  ] = useField("form2FacultyTotalFacultyTeachingExperienceYears");
   const [
-    facultySponsoredForTrainingPercentage,
-    errorFacultySponsoredForTrainingPercentage,
-  ] = useField("facultySponsoredForTrainingPercentage");
+    form2FacultyQualityExperienceDoc2,
+    errorForm2FacultyQualityExperienceDoc2,
+  ] = useField("form2FacultyQualityExperienceDoc2");
   const [
-    facultySponsoredForTrainingCount,
-    errorFacultySponsoredForTrainingCount,
-  ] = useField("facultySponsoredForTrainingCount");
-  const [facultyDevelopmentTrainingDoc2, errorFacultyDevelopmentTrainingDoc2] =
-    useField("facultyDevelopmentTrainingDoc2");
+    form2FacultyTeachersInDevelopmentProgramsPercentage,
+    errorForm2FacultyTeachersInDevelopmentProgramsPercentage,
+  ] = useField("form2FacultyTeachersInDevelopmentProgramsPercentage");
+  const [
+    form2FacultyTeachersInDevelopmentProgramsCount,
+    errorForm2FacultyTeachersInDevelopmentProgramsCount,
+  ] = useField("form2FacultyTeachersInDevelopmentProgramsCount");
+  const [form2FacultyDevelopmentDoc, errorForm2FacultyDevelopmentDoc] =
+    useField("form2FacultyDevelopmentDoc");
+  const [
+    form2FacultySponsoredForTrainingPercentage,
+    errorForm2FacultySponsoredForTrainingPercentage,
+  ] = useField("form2FacultySponsoredForTrainingPercentage");
+  const [
+    form2FacultySponsoredForTrainingCount,
+    errorForm2FacultySponsoredForTrainingCount,
+  ] = useField("form2FacultySponsoredForTrainingCount");
+  const [
+    form2FacultyDevelopmentTrainingDoc2,
+    errorForm2FacultyDevelopmentTrainingDoc2,
+  ] = useField("form2FacultyDevelopmentTrainingDoc2");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -103,81 +111,85 @@ const FacultyResourcesAC = () => {
     }
   }, [InstId]);
 
-  const fetchFacultyResources = async () => {
-    try {
-      const data = await getFacultyResources(InstId);
-      if (data) {
-        // Faculty-Student Ratio
+  const fetchFacultyResources = () => {
+    getFacultyResources(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(3);
 
-        setFieldValue("facultyRatio", data?.facultyStudentRatio || 0);
+          setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
 
-        setFieldValue(
-          "facultyTeachersWithDoctoralOrEquivalentCount",
-          data?.facultyQualityDoctoralDto?.teachersWithDoctoralOrEquivalentCount
-        );
-        setFieldValue(
-          "facultyTeachersWithDoctoralOrEquivalentPercentage",
-          data?.facultyQualityDoctoralDto
-            ?.teachersWithDoctoralOrEquivalentPercentage || 0
-        );
-        setFieldValue(
-          "facultyQualityDoctoralDoc1",
-          data?.facultyQualityDoctoralDto?.supportingDocuments
-        );
+          setFieldValue(
+            "form2FacultyTeachersWithDoctoralOrEquivalentCount",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentCount
+          );
+          setFieldValue(
+            "form2FacultyTeachersWithDoctoralOrEquivalentPercentage",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentPercentage || 0
+          );
+          setFieldValue(
+            "form2FacultyQualityDoctoralDoc1",
+            res?.facultyQualityDoctoralDto?.supportingDocuments
+          );
 
-        setFieldValue(
-          "facultyTotalFacultyTeachingExperienceYears",
-          data?.facultyQualityExperienceDto?.totalFacultyTeachingExperienceYears
-        );
-        setFieldValue(
-          "facultyAverageExperienceYears",
-          data?.facultyQualityExperienceDto?.averageExperienceYears || 0
-        );
-        setFieldValue(
-          "facultyQualityExperienceDoc2",
-          data?.facultyQualityExperienceDto?.supportingDocuments
-        );
+          setFieldValue(
+            "form2FacultyTotalFacultyTeachingExperienceYears",
+            res?.facultyQualityExperienceDto
+              ?.totalFacultyTeachingExperienceYears
+          );
+          setFieldValue(
+            "form2FacultyAverageExperienceYears",
+            res?.facultyQualityExperienceDto?.averageExperienceYears || 0
+          );
+          setFieldValue(
+            "form2FacultyQualityExperienceDoc2",
+            res?.facultyQualityExperienceDto?.supportingDocuments
+          );
 
-        setFieldValue(
-          "FacultyTeachersInDevelopmentProgramsCount",
-          data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
-        );
-        setFieldValue(
-          "facultyTeachersInDevelopmentProgramsPercentage",
-          data?.facultyDevelopmentDto
-            ?.teachersInDevelopmentProgramsPercentage || 0
-        );
-        setFieldValue(
-          "facultyDevelopmentDoc",
-          data?.facultyDevelopmentDto?.supportingDocuments || 0
-        );
+          setFieldValue(
+            "form2FacultyTeachersInDevelopmentProgramsCount",
+            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
+          );
+          setFieldValue(
+            "form2FacultyTeachersInDevelopmentProgramsPercentage",
+            res?.facultyDevelopmentDto
+              ?.teachersInDevelopmentProgramsPercentage || 0
+          );
+          setFieldValue(
+            "form2FacultyDevelopmentDoc",
+            res?.facultyDevelopmentDto?.supportingDocuments || 0
+          );
 
-        setFieldValue(
-          "facultySponsoredForTrainingCount",
-          data?.facultyDevelopmentTrainingDto
-            ?.facultySponsoredForTrainingCount || 0
-        );
-        setFieldValue(
-          "facultySponsoredForTrainingPercentage",
-          data?.facultyDevelopmentTrainingDto
-            ?.facultySponsoredForTrainingPercentage || 0
-        );
-        setFieldValue(
-          "facultyDevelopmentTrainingDoc2",
-          data?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
-        );
-      } else {
-        console.error("No data found");
-      }
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form2FacultySponsoredForTrainingCount",
+            res?.facultyDevelopmentTrainingDto
+              ?.form2FacultySponsoredForTrainingCount || 0
+          );
+          setFieldValue(
+            "form2FacultySponsoredForTrainingPercentage",
+            res?.facultyDevelopmentTrainingDto
+              ?.form2FacultySponsoredForTrainingPercentage || 0
+          );
+          setFieldValue(
+            "form2FacultyDevelopmentTrainingDoc2",
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
     <Grid container direction="column" spacing={3}>
       {/* 2.1 Outcome-based curriculum */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -189,8 +201,8 @@ const FacultyResourcesAC = () => {
 
             <FormControl component="fieldset">
               <AutoFieldText
-                name={facultyRatio.name}
-                value={facultyRatio.value}
+                name={form2FacultyRatio.name}
+                value={form2FacultyRatio.value}
               />
             </FormControl>
           </CardContent>
@@ -198,7 +210,7 @@ const FacultyResourcesAC = () => {
       </Grid>
 
       {/* 2.2 Faculty Quality */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -250,7 +262,7 @@ const FacultyResourcesAC = () => {
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.2.1 Percentage of teachers with doctoral degree and similar
                   qualifications
@@ -264,15 +276,15 @@ const FacultyResourcesAC = () => {
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={
-                      facultyTeachersWithDoctoralOrEquivalentPercentage.name
+                      form2FacultyTeachersWithDoctoralOrEquivalentPercentage.name
                     }
                     value={
-                      facultyTeachersWithDoctoralOrEquivalentPercentage.value
+                      form2FacultyTeachersWithDoctoralOrEquivalentPercentage.value
                     }
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.2.1.1 Number of full-time teachers with
                   Ph.D./D.M/M.Ch./D.N.B Superspeciality
@@ -280,13 +292,17 @@ const FacultyResourcesAC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={facultyTeachersWithDoctoralOrEquivalentCount.name}
-                    value={facultyTeachersWithDoctoralOrEquivalentCount.value}
+                    name={
+                      form2FacultyTeachersWithDoctoralOrEquivalentCount.name
+                    }
+                    value={
+                      form2FacultyTeachersWithDoctoralOrEquivalentCount.value
+                    }
                     label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -303,7 +319,7 @@ const FacultyResourcesAC = () => {
                   />
                 </Box>
 
-                {facultyQualityDoctoralDoc1.value?.map((item, idx) => (
+                {form2FacultyQualityDoctoralDoc1.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -314,42 +330,44 @@ const FacultyResourcesAC = () => {
                     }}
                   >
                     <SuportingDocument
-                      nameFile={`facultyQualityDoctoralDoc1[${idx}].fileId`}
-                      namepreviewUrl={`facultyQualityDoctoralDoc1[${idx}].previewUrl`}
-                      namePurpose={`facultyQualityDoctoralDoc1[${idx}].purpose`}
+                      nameFile={`form2FacultyQualityDoctoralDoc1[${idx}].fileId`}
+                      namepreviewUrl={`form2FacultyQualityDoctoralDoc1[${idx}].previewUrl`}
+                      namePurpose={`form2FacultyQualityDoctoralDoc1[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = facultyQualityDoctoralDoc1.value.map(
-                          (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                        );
+                        const updated =
+                          form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
+                            i === idx ? { ...d, fileId: file } : d
+                          );
                         dispatch(
-                          setCollegeAfStep({
-                            facultyQualityDoctoralDoc1: updated,
+                          setCollegeAFCStep({
+                            form2FacultyQualityDoctoralDoc1: updated,
                           })
                         );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = facultyQualityDoctoralDoc1.value.map(
-                          (d, i) => (i === idx ? { ...d, purpose: desc } : d)
-                        );
+                        const updated =
+                          form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
+                            i === idx ? { ...d, purpose: desc } : d
+                          );
                         dispatch(
-                          setCollegeAfStep({
-                            facultyQualityDoctoralDoc1: updated,
+                          setCollegeAFCStep({
+                            form2FacultyQualityDoctoralDoc1: updated,
                           })
                         );
                       }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
-                    {facultyQualityDoctoralDoc1.value.length > 1 && (
+                    {form2FacultyQualityDoctoralDoc1.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("facultyQualityDoctoralDoc1", idx)
+                          handleRemove("form2FacultyQualityDoctoralDoc1", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -359,12 +377,15 @@ const FacultyResourcesAC = () => {
                     )}
 
                     {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === facultyQualityDoctoralDoc1.value.length - 1 &&
-                      facultyQualityDoctoralDoc1.value.length < 5 && (
+                    {idx === form2FacultyQualityDoctoralDoc1.value.length - 1 &&
+                      form2FacultyQualityDoctoralDoc1.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("facultyQualityDoctoralDoc1", "2.2.1.1")
+                            handleAdd(
+                              "form2FacultyQualityDoctoralDoc1",
+                              "2.2.1.1"
+                            )
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -375,7 +396,7 @@ const FacultyResourcesAC = () => {
                   </Box>
                 ))}
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>2.2.2 Average Experience</Typography>
                 <Typography sx={{ mb: 1 }}>
                   Average teaching experience of all the full-time teachers
@@ -384,12 +405,12 @@ const FacultyResourcesAC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
-                    name={facultyAverageExperienceYears.name}
-                    value={facultyAverageExperienceYears.value}
+                    name={form2FacultyAverageExperienceYears.name}
+                    value={form2FacultyAverageExperienceYears.value}
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.2.2.1 Total teaching experience of all the full-time
                   teachers including their previous experience for the latest
@@ -397,13 +418,15 @@ const FacultyResourcesAC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={facultyTotalFacultyTeachingExperienceYears.name}
-                    value={facultyTotalFacultyTeachingExperienceYears.value}
+                    name={form2FacultyTotalFacultyTeachingExperienceYears.name}
+                    value={
+                      form2FacultyTotalFacultyTeachingExperienceYears.value
+                    }
                     label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -420,7 +443,7 @@ const FacultyResourcesAC = () => {
                   />
                 </Box>
 
-                {facultyQualityExperienceDoc2.value?.map((item, idx) => (
+                {form2FacultyQualityExperienceDoc2.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -431,42 +454,44 @@ const FacultyResourcesAC = () => {
                     }}
                   >
                     <SuportingDocument
-                      nameFile={`facultyQualityExperienceDoc2[${idx}].fileId`}
-                      namepreviewUrl={`facultyQualityExperienceDoc2[${idx}].previewUrl`}
-                      namePurpose={`facultyQualityExperienceDoc2[${idx}].purpose`}
+                      nameFile={`form2FacultyQualityExperienceDoc2[${idx}].fileId`}
+                      namepreviewUrl={`form2FacultyQualityExperienceDoc2[${idx}].previewUrl`}
+                      namePurpose={`form2FacultyQualityExperienceDoc2[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = facultyQualityExperienceDoc2.value.map(
-                          (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                        );
+                        const updated =
+                          form2FacultyQualityExperienceDoc2.value.map((d, i) =>
+                            i === idx ? { ...d, fileId: file } : d
+                          );
                         dispatch(
-                          setCollegeAfStep({
-                            facultyQualityExperienceDoc2: updated,
+                          setCollegeAFCStep({
+                            form2FacultyQualityExperienceDoc2: updated,
                           })
                         );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = facultyQualityExperienceDoc2.value.map(
-                          (d, i) => (i === idx ? { ...d, purpose: desc } : d)
-                        );
+                        const updated =
+                          form2FacultyQualityExperienceDoc2.value.map((d, i) =>
+                            i === idx ? { ...d, purpose: desc } : d
+                          );
                         dispatch(
-                          setCollegeAfStep({
-                            facultyQualityExperienceDoc2: updated,
+                          setCollegeAFCStep({
+                            form2FacultyQualityExperienceDoc2: updated,
                           })
                         );
                       }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
-                    {facultyQualityExperienceDoc2.value.length > 1 && (
+                    {form2FacultyQualityExperienceDoc2.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("facultyQualityExperienceDoc2", idx)
+                          handleRemove("form2FacultyQualityExperienceDoc2", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -476,12 +501,16 @@ const FacultyResourcesAC = () => {
                     )}
 
                     {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === facultyQualityExperienceDoc2.value.length - 1 &&
-                      facultyQualityExperienceDoc2.value.length < 5 && (
+                    {idx ===
+                      form2FacultyQualityExperienceDoc2.value.length - 1 &&
+                      form2FacultyQualityExperienceDoc2.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("facultyQualityExperienceDoc2", "2.2.2.1")
+                            handleAdd(
+                              "form2FacultyQualityExperienceDoc2",
+                              "2.2.2.1"
+                            )
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -498,7 +527,7 @@ const FacultyResourcesAC = () => {
       </Grid>
 
       {/* 2.2 Faculty Quality */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -544,7 +573,7 @@ const FacultyResourcesAC = () => {
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.3.1 Percentage of faculty who attended orientation
                   programme/ faculty development programmes and/or refresher
@@ -555,12 +584,16 @@ const FacultyResourcesAC = () => {
 
                 <FormControl component="fieldset">
                   <AutoFieldText
-                    name={facultyTeachersInDevelopmentProgramsPercentage.name}
-                    value={facultyTeachersInDevelopmentProgramsPercentage.value}
+                    name={
+                      form2FacultyTeachersInDevelopmentProgramsPercentage.name
+                    }
+                    value={
+                      form2FacultyTeachersInDevelopmentProgramsPercentage.value
+                    }
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.3.1.1 Number of full-time teachers who attended orientation
                   programme/ faculty development programmes and/or refresher
@@ -570,13 +603,13 @@ const FacultyResourcesAC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={FacultyTeachersInDevelopmentProgramsCount.name}
-                    value={FacultyTeachersInDevelopmentProgramsCount.value}
+                    name={form2FacultyTeachersInDevelopmentProgramsCount.name}
+                    value={form2FacultyTeachersInDevelopmentProgramsCount.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -593,7 +626,7 @@ const FacultyResourcesAC = () => {
                   />
                 </Box>
 
-                {facultyDevelopmentDoc.value?.map((item, idx) => (
+                {form2FacultyDevelopmentDoc.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -604,38 +637,42 @@ const FacultyResourcesAC = () => {
                     }}
                   >
                     <SuportingDocument
-                      nameFile={`facultyDevelopmentDoc[${idx}].fileId`}
-                      namepreviewUrl={`facultyDevelopmentDoc[${idx}].previewUrl`}
-                      namePurpose={`facultyDevelopmentDoc[${idx}].purpose`}
+                      nameFile={`form2FacultyDevelopmentDoc[${idx}].fileId`}
+                      namepreviewUrl={`form2FacultyDevelopmentDoc[${idx}].previewUrl`}
+                      namePurpose={`form2FacultyDevelopmentDoc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = facultyDevelopmentDoc.value.map(
+                        const updated = form2FacultyDevelopmentDoc.value.map(
                           (d, i) => (i === idx ? { ...d, fileId: file } : d)
                         );
                         dispatch(
-                          setCollegeAfStep({ facultyDevelopmentDoc: updated })
+                          setCollegeAFCStep({
+                            form2FacultyDevelopmentDoc: updated,
+                          })
                         );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = facultyDevelopmentDoc.value.map(
+                        const updated = form2FacultyDevelopmentDoc.value.map(
                           (d, i) => (i === idx ? { ...d, purpose: desc } : d)
                         );
                         dispatch(
-                          setCollegeAfStep({ facultyDevelopmentDoc: updated })
+                          setCollegeAFCStep({
+                            form2FacultyDevelopmentDoc: updated,
+                          })
                         );
                       }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
-                    {facultyDevelopmentDoc.value.length > 1 && (
+                    {form2FacultyDevelopmentDoc.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("facultyDevelopmentDoc", idx)
+                          handleRemove("form2FacultyDevelopmentDoc", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -645,12 +682,12 @@ const FacultyResourcesAC = () => {
                     )}
 
                     {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === facultyDevelopmentDoc.value.length - 1 &&
-                      facultyDevelopmentDoc.value.length < 5 && (
+                    {idx === form2FacultyDevelopmentDoc.value.length - 1 &&
+                      form2FacultyDevelopmentDoc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("facultyDevelopmentDoc", "2.3.1.1")
+                            handleAdd("form2FacultyDevelopmentDoc", "2.3.1.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -662,7 +699,7 @@ const FacultyResourcesAC = () => {
                 ))}
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.3.2 Percentage of faculty sponsored for industrial training,
                   social sector projects, fellowships, etc. during the last
@@ -671,12 +708,12 @@ const FacultyResourcesAC = () => {
 
                 <FormControl component="fieldset">
                   <AutoFieldText
-                    name={facultySponsoredForTrainingPercentage.name}
-                    value={facultySponsoredForTrainingPercentage.value}
+                    name={form2FacultySponsoredForTrainingPercentage.name}
+                    value={form2FacultySponsoredForTrainingPercentage.value}
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.3.2.1 Number of faculty members sponsored for industrial
                   training, social sector projects,fellowship, etc. during the
@@ -684,14 +721,14 @@ const FacultyResourcesAC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={facultySponsoredForTrainingCount.name}
-                    value={facultySponsoredForTrainingCount.value}
+                    name={form2FacultySponsoredForTrainingCount.name}
+                    value={form2FacultySponsoredForTrainingCount.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -708,7 +745,7 @@ const FacultyResourcesAC = () => {
                   />
                 </Box>
 
-                {facultyDevelopmentTrainingDoc2.value?.map((item, idx) => (
+                {form2FacultyDevelopmentTrainingDoc2.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -719,9 +756,9 @@ const FacultyResourcesAC = () => {
                     }}
                   >
                     <SuportingDocument
-                      nameFile={`facultyDevelopmentTrainingDoc2[${idx}].fileId`}
-                      namepreviewUrl={`facultyDevelopmentTrainingDoc2[${idx}].previewUrl`}
-                      namePurpose={`facultyDevelopmentTrainingDoc2[${idx}].purpose`}
+                      nameFile={`form2FacultyDevelopmentTrainingDoc2[${idx}].fileId`}
+                      namepreviewUrl={`form2FacultyDevelopmentTrainingDoc2[${idx}].previewUrl`}
+                      namePurpose={`form2FacultyDevelopmentTrainingDoc2[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
@@ -729,34 +766,37 @@ const FacultyResourcesAC = () => {
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
                         const updated =
-                          facultyDevelopmentTrainingDoc2.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
+                          form2FacultyDevelopmentTrainingDoc2.value.map(
+                            (d, i) => (i === idx ? { ...d, fileId: file } : d)
                           );
                         dispatch(
-                          setCollegeAfStep({
-                            facultyDevelopmentTrainingDoc2: updated,
+                          setCollegeAFCStep({
+                            form2FacultyDevelopmentTrainingDoc2: updated,
                           })
                         );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated =
-                          facultyDevelopmentTrainingDoc2.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
+                          form2FacultyDevelopmentTrainingDoc2.value.map(
+                            (d, i) => (i === idx ? { ...d, purpose: desc } : d)
                           );
                         dispatch(
-                          setCollegeAfStep({
-                            facultyDevelopmentTrainingDoc2: updated,
+                          setCollegeAFCStep({
+                            form2FacultyDevelopmentTrainingDoc2: updated,
                           })
                         );
                       }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
-                    {facultyDevelopmentTrainingDoc2.value.length > 1 && (
+                    {form2FacultyDevelopmentTrainingDoc2.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("facultyDevelopmentTrainingDoc2", idx)
+                          handleRemove(
+                            "form2FacultyDevelopmentTrainingDoc2",
+                            idx
+                          )
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -766,13 +806,14 @@ const FacultyResourcesAC = () => {
                     )}
 
                     {/* 3. Only show the Add button on the last item up to a max of 5 */}
-                    {idx === facultyDevelopmentTrainingDoc2.value.length - 1 &&
-                      facultyDevelopmentTrainingDoc2.value.length < 5 && (
+                    {idx ===
+                      form2FacultyDevelopmentTrainingDoc2.value.length - 1 &&
+                      form2FacultyDevelopmentTrainingDoc2.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
                             handleAdd(
-                              "facultyDevelopmentTrainingDoc2",
+                              "form2FacultyDevelopmentTrainingDoc2",
                               "2.3.2.1"
                             )
                           }
@@ -793,4 +834,4 @@ const FacultyResourcesAC = () => {
   );
 };
 
-export default FacultyResourcesAC;
+export default FacultyResourcesAFC;

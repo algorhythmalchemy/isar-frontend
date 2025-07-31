@@ -26,7 +26,7 @@ import { getStudentOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function StudentOutcomesAC() {
+function StudentOutcomesAFC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -90,124 +90,131 @@ function StudentOutcomesAC() {
     }
   }, [InstId]);
 
-  const fetchStudentOutcomes = async () => {
-    try {
-      const res = await getStudentOutcomes(InstId);
+  const fetchStudentOutcomes = () => {
+    getStudentOutcomes(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(5);
 
-      setFieldValue(
-        "form8Student2",
+          setFieldValue(
+            "form8Student2",
 
-        res?.studentEnrollment?.studentsAdmitted != null
-          ? [res?.studentEnrollment?.studentsAdmitted]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
+            res?.studentEnrollment?.studentsAdmitted != null
+              ? [res?.studentEnrollment?.studentsAdmitted]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
 
-      setFieldValue(
-        "form8Student3",
-        res?.studentEnrollment?.sanctionedSeats != null
-          ? [res?.studentEnrollment?.sanctionedSeats]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
+          setFieldValue(
+            "form8Student3",
+            res?.studentEnrollment?.sanctionedSeats != null
+              ? [res?.studentEnrollment?.sanctionedSeats]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
 
-      setFieldValue(
-        "form8Student4Doc",
-        res?.studentEnrollment?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-        ]
-      );
-
-      setFieldValue(
-        "form8Student6",
-
-        res?.passPercentage?.studentsPassed != null
-          ? [res?.passPercentage?.studentsPassed]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
-
-      setFieldValue(
-        "form8Student7",
-        res?.passPercentage?.studentsGraduated != null
-          ? [res?.passPercentage?.studentsGraduated]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
-
-      setFieldValue(
-        "form8Student8Doc",
-        res?.passPercentage?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-        ]
-      );
-
-      setFieldValue(
-        "form8Student10",
-        res?.graduateProgression?.progressionData != null
-          ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
+          setFieldValue(
+            "form8Student4Doc",
+            res?.studentEnrollment?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
             ]
-          : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
+          );
+
+          setFieldValue(
+            "form8Student6",
+
+            res?.passPercentage?.studentsPassed != null
+              ? [res?.passPercentage?.studentsPassed]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student7",
+            res?.passPercentage?.studentsGraduated != null
+              ? [res?.passPercentage?.studentsGraduated]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student8Doc",
+            res?.passPercentage?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
             ]
-      );
+          );
 
-      setFieldValue(
-        "form8Student11",
-        res?.graduateProgression?.studentsGraduated != null
-          ? [res?.graduateProgression?.studentsGraduated]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
+          setFieldValue(
+            "form8Student10",
+            res?.graduateProgression?.progressionData != null
+              ? [
+                  res?.graduateProgression?.progressionData?.year1,
+                  res?.graduateProgression?.progressionData?.year2,
+                  res?.graduateProgression?.progressionData?.year3,
+                ]
+              : [
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                ]
+          );
 
-      setFieldValue(
-        "form8Student12Doc",
-        res?.graduateProgression?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "8.3",
-            previewUrl: "",
-          },
-        ]
-      );
+          setFieldValue(
+            "form8Student11",
+            res?.graduateProgression?.studentsGraduated != null
+              ? [res?.graduateProgression?.studentsGraduated]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
 
-      setFieldValue(
-        "form8Student13",
-        ...res?.awardsAndRecognitions?.academicAwardsCount
-      );
+          setFieldValue(
+            "form8Student12Doc",
+            res?.graduateProgression?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "8.3",
+                previewUrl: "",
+              },
+            ]
+          );
 
-      setFieldValue(
-        "form8Student14",
-        ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
-      );
+          setFieldValue(
+            "form8Student13",
+            ...res?.awardsAndRecognitions?.academicAwardsCount
+          );
 
-      setFieldValue(
-        "form8Student15Doc",
-        res?.awardsAndRecognitions?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "8.4",
-            previewUrl: "",
-          },
-        ]
-      );
+          setFieldValue(
+            "form8Student14",
+            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          );
 
-      setFieldValue(
-        "form8Student16Doc",
-        res?.learningExperienceSurvey?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "8.5",
-            previewUrl: "",
-          },
-        ]
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue(
+            "form8Student15Doc",
+            res?.awardsAndRecognitions?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "8.4",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          setFieldValue(
+            "form8Student16Doc",
+            res?.learningExperienceSurvey?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "8.5",
+                previewUrl: "",
+              },
+            ]
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -789,7 +796,7 @@ function StudentOutcomesAC() {
                 <Typography>
                   (Database of all students on roll and alumni during the last
                   three years needs to be prepared as per data template and
-                  shared with NAAC along with the online submission of QAF)
+                  shared with NAAFC along with the online submission of QAF)
                 </Typography>
               </Grid>
               <Grid>
@@ -844,4 +851,4 @@ function StudentOutcomesAC() {
   );
 }
 
-export default StudentOutcomesAC;
+export default StudentOutcomesAFC;

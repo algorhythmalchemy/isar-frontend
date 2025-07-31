@@ -19,7 +19,7 @@ const isarSections = [
   "Submit ISAR",
 ];
 
-const ISARDashboardAC = () => {
+const ISARDashboardAFC = () => {
   return (
     <Box p={2}>
       {/* Header with title */}
@@ -60,4 +60,4 @@ const ISARDashboardAC = () => {
   );
 };
 
-export default ISARDashboardAC;
+export default ISARDashboardAFC;

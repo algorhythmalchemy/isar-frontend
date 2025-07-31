@@ -22,7 +22,7 @@ import { getFinancialResourcesManagement } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const FinancialResourcesAC = () => {
+const FinancialResourcesAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -66,57 +66,66 @@ const FinancialResourcesAC = () => {
     }
   }, [InstId]);
 
-  const fetchFinancialResources = async () => {
-    try {
-      const res = await getFinancialResourcesManagement(InstId);
-      setFieldValue("form4Financial2", [
-        res?.revenueData?.revenueIncome?.data || {
-          year1: "",
-          year2: "",
-          year3: "",
-        },
-      ]);
+  const fetchFinancialResources = () => {
+    getFinancialResourcesManagement(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(1);
 
-      setFieldValue(
-        "form4Financial32Doc",
-        res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
-          res?.revenueData?.revenueIncome?.supportingDocuments == null
-          ? [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "4.1.1",
-                previewUrl: "",
-              },
-            ]
-          : res?.revenueData?.revenueIncome?.supportingDocuments
-      );
+          setFieldValue("form4Financial2", [
+            res?.revenueData?.revenueIncome?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+          ]);
 
-      setFieldValue("form4Financial5", [
-        res?.revenueData?.revenueExpenditure?.data || {
-          year1: "",
-          year2: "",
-          year3: "",
-        },
-      ]);
+          setFieldValue(
+            "form4Financial32Doc",
+            res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
+              res?.revenueData?.revenueIncome?.supportingDocuments == null
+              ? [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.1",
+                    previewUrl: "",
+                  },
+                ]
+              : res?.revenueData?.revenueIncome?.supportingDocuments
+          );
 
-      setFieldValue(
-        "form4Financial6Doc",
-        res?.revenueData?.revenueExpenditure?.supportingDocuments.length == 0 ||
-          res?.revenueData?.revenueExpenditure?.supportingDocuments == null
-          ? [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "4.1.2",
-                previewUrl: "",
-              },
-            ]
-          : res?.revenueData?.revenueExpenditure?.supportingDocuments
-      );
-    } catch (err) {
-      console.error(err);
-    }
+          setFieldValue("form4Financial5", [
+            res?.revenueData?.revenueExpenditure?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+          ]);
+
+          setFieldValue(
+            "form4Financial6Doc",
+            res?.revenueData?.revenueExpenditure?.supportingDocuments.length ==
+              0 ||
+              res?.revenueData?.revenueExpenditure?.supportingDocuments == null
+              ? [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.2",
+                    previewUrl: "",
+                  },
+                ]
+              : res?.revenueData?.revenueExpenditure?.supportingDocuments
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -145,15 +154,15 @@ const FinancialResourcesAC = () => {
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
-                  error={Boolean(metaF1.touched && metaF1.error)}
+                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
                 >
                   <InputTextField
-                    name={form1Financial1.name}
-                    value={form1Financial1.value}
+                    name={form4Financial1.name}
+                    value={form4Financial1.value}
                     label=""
                   />
-                  {metaF1.touched && metaF1.error && (
-                    <FormHelperText>{metaF1.error}</FormHelperText>
+                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
+                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
                   )}
                 </FormControl> */}
               </Grid>
@@ -255,15 +264,15 @@ const FinancialResourcesAC = () => {
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
-                  error={Boolean(metaF13.touched && metaF13.error)}
+                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
                 >
                   <InputTextField
-                    name={form1Financial13.name}
-                    value={form1Financial13.value}
+                    name={form4Financial13.name}
+                    value={form4Financial13.value}
                     label=""
                   />
-                  {metaF13.touched && metaF13.error && (
-                    <FormHelperText>{metaF13.error}</FormHelperText>
+                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
+                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
                   )}
                 </FormControl> */}
               </Grid>
@@ -363,4 +372,4 @@ const FinancialResourcesAC = () => {
   );
 };
 
-export default FinancialResourcesAC;
+export default FinancialResourcesAFC;

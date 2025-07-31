@@ -19,15 +19,15 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
-  initalValuesEPAC,
+  initalValuesEPAFC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPAC,
-} from "./dataAC";
+  validationSchemaEPAFC,
+} from "./dataAFC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
@@ -37,7 +37,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
 
-const ExtendedProfileAC = () => {
+const ExtendedProfileAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -45,8 +45,8 @@ const ExtendedProfileAC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPAC,
-    validationSchema: validationSchemaEPAC,
+    initialValues: initalValuesEPAFC,
+    validationSchema: validationSchemaEPAFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -212,7 +212,7 @@ const ExtendedProfileAC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPAC);
+          formik.setValues(initalValuesEPAFC);
         }
       })
       .catch((err) => {
@@ -280,13 +280,13 @@ const ExtendedProfileAC = () => {
               ))}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section1SD)} />
                 </Box>
               </Grid>
-              <Grid size={{ xs: 12, md: 3 }}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <SupportingDocument
                   QuestionId="student"
                   namePurpose="studentFileDesc"
@@ -352,7 +352,7 @@ const ExtendedProfileAC = () => {
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 3 }}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <SupportingDocument
                     QuestionId="teacher"
                     namePurpose="teacherFileDesc"
@@ -404,12 +404,12 @@ const ExtendedProfileAC = () => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 3 }}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <SupportingDocument
                     QuestionId="noRepeatTeacher"
                     namePurpose="noRepeatTeacherFileDesc"
@@ -440,4 +440,4 @@ const ExtendedProfileAC = () => {
   );
 };
 
-export default ExtendedProfileAC;
+export default ExtendedProfileAFC;
