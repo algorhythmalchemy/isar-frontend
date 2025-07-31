@@ -232,7 +232,7 @@ const Header = () => {
 
   const renderProfileDialog = (
     <Dialog open={isProfileDialogOpen} onClose={handleCloseProfileDialog}>
-      <DialogTitle>User Profile</DialogTitle>
+      <DialogTitle>{t("User_Profile")}</DialogTitle>
       <DialogContent>
         {/* We check if user exists before trying to access its properties */}
         {user && (
@@ -243,16 +243,16 @@ const Header = () => {
                 : dashboardInstitutionDetails?.nameOfInstitute}
             </Typography>
             <DialogContentText>
-              <strong>Email:</strong> {user?.email}
+              <strong>{t("Email")}:</strong> {user?.email}
             </DialogContentText>
             <DialogContentText>
-              <strong>Mobile:</strong> {user?.mobile}
+              <strong>{t("Mobile")}:</strong> {user?.mobile}
             </DialogContentText>
           </Box>
         )}
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleCloseProfileDialog}>Close</Button>
+        <Button onClick={handleCloseProfileDialog}>{t("Close")}</Button>
       </DialogActions>
     </Dialog>
   );

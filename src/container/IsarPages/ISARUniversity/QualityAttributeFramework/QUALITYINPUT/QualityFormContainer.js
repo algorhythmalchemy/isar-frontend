@@ -34,7 +34,7 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 
-import { saveStep, setStep } from "@/store/isrQualitySlice";
+import { saveStep, setStep } from "@/store/isarQualitySlice";
 
 import routes from "@/utils/routes";
 

@@ -22,7 +22,7 @@ import { getFinancialResourcesManagement } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const FinancialResourcesATC = () => {
+const FinancialResourcesATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -30,10 +30,16 @@ const FinancialResourcesATC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form1Financial22, metaF22] = useField("form1Financial22");
-  const [form1Financial21Doc, metaF2D] = useField("form1Financial21Doc");
-  const [form1Financial24, metaF24] = useField("form1Financial24");
-  const [form1Financial22Doc, metaF22D] = useField("form1Financial22Doc");
+  const [form4Financial22, errorForm4Financial22] =
+    useField("form4Financial22");
+  const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
+    "form4Financial21Doc"
+  );
+  const [form4Financial24, errorForm4Financial24] =
+    useField("form4Financial24");
+  const [form4Financial22Doc, errorForm4Financial22Doc] = useField(
+    "form4Financial22Doc"
+  );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -66,15 +72,17 @@ const FinancialResourcesATC = () => {
     getFinancialResourcesManagement(InstId)
       .then((res) => {
         if (res) {
+          setCountValue(1);
+
           // 4.1 Ratio of Capital Income Vs Capital Expenditure
 
           // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
           // 4.2.1 Revenue Income
-          setFieldValue("form1Financial22", [
+          setFieldValue("form4Financial22", [
             res?.revenueData?.revenueIncome?.data,
           ]);
           setFieldValue(
-            "form1Financial21Doc",
+            "form4Financial21Doc",
             res?.revenueData?.revenueIncome?.supportingDocuments || [
               {
                 purpose: "",
@@ -86,11 +94,11 @@ const FinancialResourcesATC = () => {
           );
 
           // 4.2.2 Revenue Expenditure
-          setFieldValue("form1Financial24", [
+          setFieldValue("form4Financial24", [
             res?.revenueData?.revenueExpenditure?.data,
           ]);
           setFieldValue(
-            "form1Financial22Doc",
+            "form4Financial22Doc",
             res?.revenueData?.revenueExpenditure?.supportingDocuments || [
               {
                 purpose: "",
@@ -142,8 +150,8 @@ const FinancialResourcesATC = () => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form1Financial22.name}
-                  value={form1Financial22.value}
+                  name={form4Financial22.name}
+                  value={form4Financial22.value}
                   option={[
                     "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
                   ]}
@@ -168,7 +176,7 @@ const FinancialResourcesATC = () => {
                     }
                   />
                 </Box>
-                {form1Financial21Doc.value.map((item, idx) => (
+                {form4Financial21Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -179,43 +187,43 @@ const FinancialResourcesATC = () => {
                     }}
                   >
                     <SuportingDocument
-                      nameFile={`form1Financial21Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Financial21Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Financial21Doc[${idx}].purpose`}
+                      nameFile={`form4Financial21Doc[${idx}].fileId`}
+                      namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
+                      namePurpose={`form4Financial21Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form1Financial21Doc.value.map((d, i) =>
+                        const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form1Financial21Doc: updated }));
+                        dispatch(saveStep({ form4Financial21Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form1Financial21Doc.value.map((d, i) =>
+                        const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form1Financial21Doc: updated }));
+                        dispatch(saveStep({ form4Financial21Doc: updated }));
                       }}
                     />
-                    {form1Financial21Doc.value.length > 1 && (
+                    {form4Financial21Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form1Financial21Doc", idx)}
+                        onClick={() => handleRemove("form4Financial21Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form1Financial21Doc.value.length - 1 &&
-                      form1Financial21Doc.value.length < 5 && (
+                    {idx === form4Financial21Doc.value.length - 1 &&
+                      form4Financial21Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Financial21Doc", "4.2.1")
+                            handleAdd("form4Financial21Doc", "4.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -238,8 +246,8 @@ const FinancialResourcesATC = () => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form1Financial24.name}
-                  value={form1Financial24.value}
+                  name={form4Financial24.name}
+                  value={form4Financial24.value}
                   option={[
                     "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
@@ -265,7 +273,7 @@ const FinancialResourcesATC = () => {
                   />
                 </Box>
 
-                {form1Financial22Doc.value.map((item, idx) => (
+                {form4Financial22Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -276,43 +284,43 @@ const FinancialResourcesATC = () => {
                     }}
                   >
                     <SuportingDocument
-                      nameFile={`form1Financial22Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Financial22Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Financial22Doc[${idx}].purpose`}
+                      nameFile={`form4Financial22Doc[${idx}].fileId`}
+                      namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
+                      namePurpose={`form4Financial22Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form1Financial22Doc.value.map((d, i) =>
+                        const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form1Financial22Doc: updated }));
+                        dispatch(saveStep({ form4Financial22Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form1Financial22Doc.value.map((d, i) =>
+                        const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form1Financial22Doc: updated }));
+                        dispatch(saveStep({ form4Financial22Doc: updated }));
                       }}
                     />
-                    {form1Financial22Doc.value.length > 1 && (
+                    {form4Financial22Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form1Financial22Doc", idx)}
+                        onClick={() => handleRemove("form4Financial22Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form1Financial22Doc.value.length - 1 &&
-                      form1Financial22Doc.value.length < 5 && (
+                    {idx === form4Financial22Doc.value.length - 1 &&
+                      form4Financial22Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Financial22Doc", "4.2.2")
+                            handleAdd("form4Financial22Doc", "4.2.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

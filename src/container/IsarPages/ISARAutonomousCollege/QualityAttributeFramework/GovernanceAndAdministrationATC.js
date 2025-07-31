@@ -18,7 +18,7 @@ import { getGovernanceAdministration } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const GovernanceAndAdministrationATC = () => {
+const GovernanceAndAdministrationATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -41,14 +41,14 @@ const GovernanceAndAdministrationATC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form7Field1, meta1] = useField("form7Field1");
-  const [form7Field2, meta2] = useField("form7Field2");
-  const [form7Field5, meta5] = useField("form7Field5");
-  const [form7Field7, meta7] = useField("form7Field7");
-  const [form7Field8, meta8] = useField("form7Field8");
-  const [form7Field9, meta9] = useField("form7Field9");
-  const [form7Field10, meta10] = useField("form7Field10");
-  const [form7Field11, meta11] = useField("form7Field11");
+  const [form7Field1, errorForm7Field1] = useField("form7Field1");
+  const [form7Field2, errorForm7Field2] = useField("form7Field2");
+  const [form7Field5, errorForm7Field5] = useField("form7Field5");
+  const [form7Field7, errorForm7Field7] = useField("form7Field7");
+  const [form7Field8, errorForm7Field8] = useField("form7Field8");
+  const [form7Field9, errorForm7Field9] = useField("form7Field9");
+  const [form7Field10, errorForm7Field10] = useField("form7Field10");
+  const [form7Field11, errorForm7Field11] = useField("form7Field11");
 
   useEffect(() => {
     const isValidInstId =
@@ -58,89 +58,103 @@ const GovernanceAndAdministrationATC = () => {
     }
   }, [InstId]);
 
-  const fetchGovernanceAndAdministration = async () => {
-    try {
-      const res = await getGovernanceAdministration(InstId);
+  const fetchGovernanceAndAdministration = () => {
+    getGovernanceAdministration(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(8);
 
-      setFieldValue(
-        "form7Field1",
-        res?.institutionalDevelopmentPlan?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form7Field2",
-        res?.effectiveLeadership?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form7Field5",
-        res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field1",
+            res?.institutionalDevelopmentPlan?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form7Field2",
+            res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form7Field5",
+            res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field7",
-        res?.employeeWelfare?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field7",
+            res?.employeeWelfare?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field7OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
-      setFieldValue(
-        "form7Field8",
-        res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field7OtherDetails",
+            res?.employeeWelfare?.otherWelfareDetails
+          );
+          setFieldValue(
+            "form7Field8",
+            res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field8OtherDetails",
-        res?.effortsForEmployability?.otherEmployabilityDetails
-      );
+          setFieldValue(
+            "form7Field8OtherDetails",
+            res?.effortsForEmployability?.otherEmployabilityDetails
+          );
 
-      setFieldValue(
-        "form7Field8OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
-      setFieldValue(
-        "form7Field9",
-        res?.grievanceHandling?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field8OtherDetails",
+            res?.employeeWelfare?.otherWelfareDetails
+          );
+          setFieldValue(
+            "form7Field9",
+            res?.grievanceHandling?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field9OtherDetails",
-        res?.grievanceHandling?.otherCellDetails
-      );
+          setFieldValue(
+            "form7Field9OtherDetails",
+            res?.grievanceHandling?.otherCellDetails
+          );
 
-      setFieldValue(
-        "form7Field10",
-        res?.egovernance?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue(
+            "form7Field10",
+            res?.egovernance?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
-      setFieldValue(
-        "form7Field10OtherDetails",
-        res?.egovernance?.otherEgovDetails
-      );
+          setFieldValue(
+            "form7Field10OtherDetails",
+            res?.egovernance?.otherEgovDetails
+          );
 
-      setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
-    } catch (error) {}
+          setFieldValue(
+            "form7Field11",
+            res?.collaborations?.collaborationItems
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (

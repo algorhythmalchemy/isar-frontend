@@ -97,6 +97,27 @@ export default function DeclarationPayment({
         Yup.string().required("Must specify if Clarification is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
+    affidavitUgcOthrFileId: Yup.string()
+      .nullable() // Allows the initial value to be null without causing an error
+      .required("File is required"),
+    gstNumber: Yup.string()
+      .trim()
+      .matches(
+        /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/,
+        "Invalid GST number format"
+      )
+      .nullable()
+      .notRequired()
+      .test(
+        "gst-optional-valid",
+        "Invalid GST number format",
+        (value) =>
+          !value ||
+          value.length === 0 ||
+          /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(
+            value
+          )
+      ),
   });
 
   const requiredFields = ["affidavitUgcOthr", "gstNumber"];
@@ -304,7 +325,7 @@ export default function DeclarationPayment({
 
       formik.setFieldValue(
         "affidavitUgcOthrFileId",
-        previewData?.declarationAndPayment?.affidavitDocument?.fileId || ""
+        previewData?.declarationAndPayment?.affidavitDocument?.fileId || null
       );
       formik.setFieldValue(
         "gstNumber",
@@ -354,20 +375,25 @@ export default function DeclarationPayment({
                     );
                     if (response?.success) {
                       handleUploadSuccess(response, "affidavitUgcOthr");
+                      await formik.setFieldValue(
+                        `affidavitUgcOthrFileId`,
+                        response?.data?.mediaId || ""
+                      );
                       return response;
                     }
                   }}
                   maxFileSizeMB={values?.affidavitUgcOthrFileSize}
                   fullWidth
                   fError={
-                    formik.errors.affidavitUgcOthrFileId ||
+                    (formik.touched.affidavitUgcOthrFileId &&
+                      formik.errors.affidavitUgcOthrFileId) ||
                     (formik.values?.affidavitUgcOthr &&
                       !formik.values?.affidavitUgcOthrFileId &&
                       `Click the upload icon to upload the PDF.`)
                   }
                   onBlur={formik.handleBlur}
                   title={"Choose a file"}
-                  mediaId={values.affidavitUgcOthrFileId || ""}
+                  mediaId={values.affidavitUgcOthrFileId || null}
                   formik={formik}
                 />
               </Box>

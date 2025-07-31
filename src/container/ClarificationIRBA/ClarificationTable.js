@@ -172,7 +172,7 @@ const ClarificationTable = ({
             size="small"
             onClick={() => onReview(row)}
           >
-            Review
+            {t("Review")}
           </Button>
         );
         break;
@@ -218,7 +218,7 @@ const ClarificationTable = ({
             size="small"
             onClick={() => onViewSummary(row)}
           >
-            View Summary
+            {t("View_Summary")}
           </Button>
         )}
       </Box>
@@ -345,7 +345,7 @@ const ClarificationTable = ({
                               onClick={() => onCheckHistory(row)}
                               startIcon={<HistoryIcon />}
                             >
-                              Change Log
+                              {t("Change_Log")}
                             </Button>
                           )}
                       </Grid>
@@ -389,7 +389,7 @@ const ClarificationTable = ({
                   color="warning"
                   sx={{ textTransform: "capitalize", mx: 2 }}
                 >
-                  Start Clarification
+                  {t("Start_Clarification")}
                 </Button>
               )}
             </Box>

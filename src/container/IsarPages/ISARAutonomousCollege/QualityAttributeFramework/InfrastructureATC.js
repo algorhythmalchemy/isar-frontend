@@ -85,7 +85,7 @@ const table2 = [
   },
 ];
 
-const InfrastructureATC = () => {
+const InfrastructureATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -93,31 +93,54 @@ const InfrastructureATC = () => {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form1InfrastructureType, errorInfrastructureType] = useField(
-    "form1InfrastructureType"
+  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+    "form3InfrastructureType"
   );
 
-  const [infra1, meta1] = useField("form1Infrastructure1");
-  const [form1InfrastructureAuxilliary, errorform1InfrastructureAuxilliary] =
-    useField("form1InfrastructureAuxilliary");
-
-  const [infra2, meta2] = useField("form1Infrastructure2");
-  const [infra22, meta22] = useField("form1Infrastructure22");
-  const [infra21, meta21] = useField("form1Infrastructure21");
-  const [form1Infrastructure2Doc, meta2Doc] = useField(
-    "form1Infrastructure2Doc"
+  const [form3Infrastructure1, errorForm3Infrastructure1] = useField(
+    "form3Infrastructure1"
   );
-  const [form1Infrastructure3, meta3] = useField("form1Infrastructure3");
-  const [infra4, meta4] = useField("form1Infrastructure4");
-  const [infra41, meta41] = useField("form1Infrastructure41");
-  const [infra42, meta42] = useField("form1Infrastructure42");
-  const [form1Infrastructure4Doc, meta4Doc] = useField(
-    "form1Infrastructure4Doc"
+  const [form3InfrastructureAuxilliary, errorForm3InfrastructureAuxilliary] =
+    useField("form3InfrastructureAuxilliary");
+
+  const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
+    "form3Infrastructure2"
+  );
+  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
+    "form3Infrastructure22"
+  );
+  const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
+    "form3Infrastructure21"
+  );
+  const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
+    "form3Infrastructure2Doc"
+  );
+  const [form3Infrastructure3, errorForm3Infrastructure3] = useField(
+    "form3Infrastructure3"
+  );
+  const [form3Infrastructure3Other, errorForm3Infrastructure3Other] = useField(
+    "form3Infrastructure3Other"
+  );
+  const [form3Infrastructure4, errorForm3Infrastructure4] = useField(
+    "form3Infrastructure4"
+  );
+  const [form3Infrastructure41, errorForm3Infrastructure41] = useField(
+    "form3Infrastructure41"
+  );
+  const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
+    "form3Infrastructure42"
+  );
+  const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
+    "form3Infrastructure4Doc"
   );
 
-  const [form1Infrastructure5, meta5] = useField("form1Infrastructure5");
+  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
+    "form3Infrastructure5"
+  );
 
-  const [form1Infrastructures6, meta6] = useField("form1Infrastructures6");
+  // const [form3Infrastructures6, errorForm3Infrastructures6] = useField(
+  //   "form3Infrastructures6"
+  // );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -146,113 +169,128 @@ const InfrastructureATC = () => {
     }
   }, [InstId]);
 
-  const fetchInfrastructure = async () => {
-    try {
-      const res = await getInfrastructure(InstId);
+  const fetchInfrastructure = () => {
+    getInfrastructure(InstId)
+      .then((res) => {
+        if (res) {
+          setCountValue(5);
 
-      const essentials = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "ESSENTIAL")
-        .map((item, idx) => {
-          // now `idx` is the index *within* the filtered list
-          if (idx == 3 || idx == 4) {
-            return {
-              number: item.details?.capacity,
-              details: item.details?.facilitiesDescription,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          } else if (idx == 8) {
-            return {
-              number: item.booleanValue?.isAvailable.toString(),
-              details: item.booleanValue?.details,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          } else {
-            return {
-              number: item.details?.text,
-              details: item.details?.facilitiesDescription,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          }
-        });
+          const essentials = res?.physicalInfrastructure?.facilities
+            .filter((item) => item.facilityType === "ESSENTIAL")
+            .map((item, idx) => {
+              // now `idx` is the index *within* the filtered list
+              if (idx == 3 || idx == 4) {
+                return {
+                  number: item.details?.capacity,
+                  details: item.details?.facilitiesDescription,
+                  supportingDocuments: item.supportingDocuments[0],
+                };
+              } else if (idx == 8) {
+                return {
+                  number: item.booleanValue?.isAvailable.toString(),
+                  details: item.booleanValue?.details,
+                  supportingDocuments: item.supportingDocuments[0],
+                };
+              } else {
+                return {
+                  number: item.details?.text,
+                  details: item.details?.facilitiesDescription,
+                  supportingDocuments: item.supportingDocuments[0],
+                };
+              }
+            });
 
-      const auxiliaries = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "AUXILIARY")
-        .map((item, idx) => {
-          // you can consolidate the multiple `index === ...` checks here too
-          const useCapacity = idx >= 3 && idx <= 8;
-          return {
-            number: useCapacity ? item.details?.capacity : item.details?.text,
-            details: item.details?.facilitiesDescription,
-            supportingDocuments: item.supportingDocuments[0],
-          };
-        });
+          const auxiliaries = res?.physicalInfrastructure?.facilities
+            .filter((item) => item.facilityType === "AUXILIARY")
+            .map((item, idx) => {
+              // you can consolidate the multiple `index === ...` checks here too
+              const useCapacity = idx >= 3 && idx <= 8;
+              return {
+                number: useCapacity
+                  ? item.details?.capacity
+                  : item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            });
 
-      setFieldValue("form1Infrastructure1", essentials);
-      setFieldValue("form1InfrastructureAuxilliary", auxiliaries);
+          setFieldValue("form3Infrastructure1", essentials);
+          setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-      setFieldValue("form1Infrastructure2", [
-        res?.learningResources?.percentageOfExpenditure,
-      ]);
+          setFieldValue("form3Infrastructure2", [
+            res?.learningResources?.percentageOfExpenditure,
+          ]);
 
-      setFieldValue("form1Infrastructure21", [
-        res?.learningResources?.expenditureOnBooks,
-      ]);
-      setFieldValue("form1Infrastructure22", [
-        res?.learningResources?.totalExpenditureExcludingSalary,
-      ]);
-      setFieldValue(
-        "form1Infrastructure2Doc",
-        res?.learningResources?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.2",
-            previewUrl: "",
-          },
-        ]
-      );
-      setFieldValue(
-        "form1Infrastructure3",
-        res?.researchResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          setFieldValue("form3Infrastructure21", [
+            res?.learningResources?.expenditureOnBooks,
+          ]);
+          setFieldValue("form3Infrastructure22", [
+            res?.learningResources?.totalExpenditureExcludingSalary,
+          ]);
+          setFieldValue(
+            "form3Infrastructure2Doc",
+            res?.learningResources?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "3.2",
+                previewUrl: "",
+              },
+            ]
+          );
+          setFieldValue(
+            "form3Infrastructure3",
+            res?.researchResources?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form3Infrastructure3Other",
+            res?.researchResources?.otherResourceDetails
+          );
 
-      setFieldValue(
-        "form1Infrastructure41",
-        res?.itInfrastructure?.studentComputerRatio
-      );
+          setFieldValue(
+            "form3Infrastructure41",
+            res?.itInfrastructure?.studentComputerRatio
+          );
 
-      setFieldValue(
-        "form1Infrastructure4",
-        res?.itInfrastructure?.totalBandwidthMbps
-      );
-      setFieldValue(
-        "form1Infrastructure42",
-        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
-      );
-      setFieldValue(
-        "form1Infrastructure4Doc",
-        res?.itInfrastructure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.4",
-            previewUrl: "",
-          },
-        ]
-      );
-      setFieldValue(
-        "form1Infrastructure5",
-        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-    } catch (error) {
-      console.error(error);
-    }
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.itInfrastructure?.totalBandwidthMbps
+          );
+          setFieldValue(
+            "form3Infrastructure42",
+            res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+          );
+          setFieldValue(
+            "form3Infrastructure4Doc",
+            res?.itInfrastructure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "3.4",
+                previewUrl: "",
+              },
+            ]
+          );
+          setFieldValue(
+            "form3Infrastructure5",
+            res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+        } else {
+          console.error("No data found");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {});
   };
 
   return (
@@ -286,55 +324,55 @@ const InfrastructureATC = () => {
               <Box>
                 <Button
                   variant={
-                    values?.form1InfrastructureType === "Essential"
+                    values?.form3InfrastructureType === "Essential"
                       ? "contained"
                       : "outlined"
                   }
                   onClick={() => {
-                    setFieldValue("form1InfrastructureType", "Essential");
+                    setFieldValue("form3InfrastructureType", "Essential");
                   }}
                 >
                   {t("Essential")}
                 </Button>
-                {getIn(touched, "form1Infrastructure1") &&
-                  typeof getIn(errors, "form1Infrastructure1") === "string" && (
+                {getIn(touched, "form3Infrastructure1") &&
+                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form1Infrastructure1")}
+                      {getIn(errors, "form3Infrastructure1")}
                     </Typography>
                   )}
               </Box>
               <Box>
                 <Button
                   variant={
-                    values?.form1InfrastructureType === "Auxilliary"
+                    values?.form3InfrastructureType === "Auxilliary"
                       ? "contained"
                       : "outlined"
                   }
                   onClick={() => {
-                    setFieldValue("form1InfrastructureType", "Auxilliary");
+                    setFieldValue("form3InfrastructureType", "Auxilliary");
                   }}
                 >
                   {t("Auxilliary")}
                 </Button>
-                {getIn(touched, "form1InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form1InfrastructureAuxilliary") ===
+                {getIn(touched, "form3InfrastructureAuxilliary") &&
+                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
                     "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form1InfrastructureAuxilliary")}
+                      {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
                   )}
               </Box>
             </Box>
-            {values?.form1InfrastructureType === "Essential" ? (
+            {values?.form3InfrastructureType === "Essential" ? (
               <FacilitiesTable
-                name={infra1.name}
-                value={infra1.value}
+                name={form3Infrastructure1.name}
+                value={form3Infrastructure1.value}
                 FACILITIES={table1}
               />
             ) : (
               <FacilitiesTable2
-                name={form1InfrastructureAuxilliary.name}
-                value={form1InfrastructureAuxilliary.value}
+                name={form3InfrastructureAuxilliary.name}
+                value={form3InfrastructureAuxilliary.value}
                 FACILITIES={table2}
               />
             )}
@@ -361,7 +399,10 @@ const InfrastructureATC = () => {
                 "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs) "
               }
             </Typography>
-            <AutoFieldText name={infra2.name} value={infra2.value} />
+            <AutoFieldText
+              name={form3Infrastructure2.name}
+              value={form3Infrastructure2.value}
+            />
 
             <Typography sx={{ mt: 2 }}>
               {t(
@@ -369,8 +410,8 @@ const InfrastructureATC = () => {
               )}
             </Typography>
             <FinancialYearField
-              name={infra21.name}
-              value={infra21.value}
+              name={form3Infrastructure21.name}
+              value={form3Infrastructure21.value}
               option={[
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)",
               ]}
@@ -383,8 +424,8 @@ const InfrastructureATC = () => {
               )}
             </Typography>
             <FinancialYearField
-              name={infra22.name}
-              value={infra22.value}
+              name={form3Infrastructure22.name}
+              value={form3Infrastructure22.value}
               option={[
                 "Total Revenue expenditure excluding salary (INR in Lakhs)",
               ]}
@@ -410,7 +451,7 @@ const InfrastructureATC = () => {
                     }
                   />
                 </Box>
-                {form1Infrastructure2Doc.value.map((item, idx) => (
+                {form3Infrastructure2Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -422,32 +463,37 @@ const InfrastructureATC = () => {
                   >
                     <SuportingDocument
                       QuestionId={"3.2"}
-                      nameFile={`form1Infrastructure2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Infrastructure2Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Infrastructure2Doc[${idx}].purpose`}
+                      nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
+                      namePurpose={`form3Infrastructure2Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
+                        const updated = form3Infrastructure2Doc.value.map(
+                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveStep({ form3Infrastructure2Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
+                        const updated = form3Infrastructure2Doc.value.map(
+                          (d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveStep({ form3Infrastructure2Doc: updated })
+                        );
                       }}
                     />
-                    {form1Infrastructure2Doc.value.length > 1 && (
+                    {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("form1Infrastructure2Doc", idx)
+                          handleRemove("form3Infrastructure2Doc", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -455,12 +501,12 @@ const InfrastructureATC = () => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form1Infrastructure2Doc.value.length - 1 &&
-                      form1Infrastructure2Doc.value.length < 5 && (
+                    {idx === form3Infrastructure2Doc.value.length - 1 &&
+                      form3Infrastructure2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Infrastructure2Doc", "3.2")
+                            handleAdd("form3Infrastructure2Doc", "3.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -492,8 +538,10 @@ const InfrastructureATC = () => {
               )}
             </Typography>
             <MultiSelectCheckboxField
-              name="form1Infrastructure3"
-              value={form1Infrastructure3.value}
+              QuestionId="3.3"
+              name="form3Infrastructure3"
+              value={form3Infrastructure3.value}
+              otherDetailsName="form3Infrastructure3Other"
               options={[
                 "e – journals / consortia membership/subscription",
                 "Membership/subscription of e – Shodh Sindhu",
@@ -501,7 +549,7 @@ const InfrastructureATC = () => {
                 "Plagiarism Check software",
                 "Licensed statistical software",
                 "Discipline-specific simulation software",
-                "Any other to be specified",
+                "Any other, please specify",
               ]}
             />
           </CardContent>
@@ -536,8 +584,8 @@ const InfrastructureATC = () => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={infra4.name}
-                    value={infra4.value}
+                    name={form3Infrastructure4.name}
+                    value={form3Infrastructure4.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -549,7 +597,10 @@ const InfrastructureATC = () => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <AutoFieldText name={infra41.name} value={infra41.value} />
+                  <AutoFieldText
+                    name={form3Infrastructure41.name}
+                    value={form3Infrastructure41.value}
+                  />
                 </FormControl>
               </Grid>
               <Grid>
@@ -560,11 +611,14 @@ const InfrastructureATC = () => {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(meta42.touched && meta42.error)}
+                  error={Boolean(
+                    errorForm3Infrastructure42.touched &&
+                      errorForm3Infrastructure42.error
+                  )}
                 >
                   <InputTextField
-                    name={infra42.name}
-                    value={infra42.value}
+                    name={form3Infrastructure42.name}
+                    value={form3Infrastructure42.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -585,7 +639,7 @@ const InfrastructureATC = () => {
                     }
                   />
                 </Box>
-                {form1Infrastructure4Doc.value.map((item, idx) => (
+                {form3Infrastructure4Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -597,37 +651,37 @@ const InfrastructureATC = () => {
                   >
                     <SuportingDocument
                       QuestionId={"3.4"}
-                      nameFile={`form1Infrastructure4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Infrastructure4Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Infrastructure4Doc[${idx}].purpose`}
+                      nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form3Infrastructure4Doc[${idx}].previewUrl`}
+                      namePurpose={`form3Infrastructure4Doc[${idx}].purpose`}
                       value={item.fileItem}
                       acceptedFileTypes=".pdf"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form1Infrastructure4Doc.value.map(
+                        const updated = form3Infrastructure4Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveStep({ form1Infrastructure4Doc: updated })
+                          saveStep({ form3Infrastructure4Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form1Infrastructure4Doc.value.map(
+                        const updated = form3Infrastructure4Doc.value.map(
                           (d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveStep({ form1Infrastructure4Doc: updated })
+                          saveStep({ form3Infrastructure4Doc: updated })
                         );
                       }}
                     />
-                    {form1Infrastructure4Doc.value.length > 1 && (
+                    {form3Infrastructure4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() =>
-                          handleRemove("form1Infrastructure4Doc", idx)
+                          handleRemove("form3Infrastructure4Doc", idx)
                         }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
@@ -635,12 +689,12 @@ const InfrastructureATC = () => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form1Infrastructure4Doc.value.length - 1 &&
-                      form1Infrastructure4Doc.value.length < 5 && (
+                    {idx === form3Infrastructure4Doc.value.length - 1 &&
+                      form3Infrastructure4Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form1Infrastructure4Doc", "3.4")
+                            handleAdd("form3Infrastructure4Doc", "3.4")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -672,8 +726,8 @@ const InfrastructureATC = () => {
               )}
             </Typography>
             <MultiSelectCheckboxField
-              name="form1Infrastructure5"
-              value={form1Infrastructure5.value}
+              name="form3Infrastructure5"
+              value={form3Infrastructure5.value}
               options={[
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
                 "Divyangjan-friendly washrooms",
@@ -697,8 +751,8 @@ const InfrastructureATC = () => {
             </Box>
 
             <MultiSelectCheckboxField
-              name="form1Infrastructures6"
-              value={form1Infrastructures6.value}
+              name="form3Infrastructures6"
+              value={form3Infrastructures6.value}
               options={["Innovation/tinkering labs", "Any other"]}
             />
           </CardContent>

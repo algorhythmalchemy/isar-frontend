@@ -29,7 +29,7 @@ import { getCurriculum } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const CurriculamATC = () => {
+const CurriculamATC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -37,29 +37,50 @@ const CurriculamATC = () => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form1Curriculum1, meta1] = useField("form1Curriculum1");
-  const [form1Curriculum1Doc, meta1Doc] = useField("form1Curriculum1Doc");
-  const [form1Curriculum2, meta2] = useField("form1Curriculum2");
-  const [form1Curriculum3, meta3] = useField("form1Curriculum3");
+  const [form1Curriculum1, errorForm1Curriculum1] =
+    useField("form1Curriculum1");
+  const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
+    "form1Curriculum1Doc"
+  );
+  const [form1Curriculum2, errorForm1Curriculum2] =
+    useField("form1Curriculum2");
+  const [form1Curriculum3, errorForm1Curriculum3] =
+    useField("form1Curriculum3");
 
-  const [form1Curriculum41, meta41] = useField("form1Curriculum41");
-  const [form1Curriculum42, meta42] = useField("form1Curriculum42");
-  const [form1Curriculum43, meta43] = useField("form1Curriculum43");
-  const [form1Curriculum44, meta44] = useField("form1Curriculum44");
-  const [form1Curriculum45, meta45] = useField("form1Curriculum45");
+  const [form1Curriculum41, errorForm1Curriculum41] =
+    useField("form1Curriculum41");
+  const [form1Curriculum42, errorForm1Curriculum42] =
+    useField("form1Curriculum42");
+  const [form1Curriculum43, errorForm1Curriculum43] =
+    useField("form1Curriculum43");
+  const [form1Curriculum44, errorForm1Curriculum44] =
+    useField("form1Curriculum44");
+  const [form1Curriculum45, errorForm1Curriculum45] =
+    useField("form1Curriculum45");
 
-  const [form1Curriculum4Doc, meta4D] = useField("form1Curriculum4Doc");
+  const [form1Curriculum4Doc, errorForm1Curriculum4Doc] = useField(
+    "form1Curriculum4Doc"
+  );
 
-  const [form1Curriculum5, meta5] = useField("form1Curriculum5");
-  const [form1Curriculum6, meta6] = useField("form1Curriculum6");
+  const [form1Curriculum5, errorForm1Curriculum5] =
+    useField("form1Curriculum5");
+  const [form1Curriculum6, errorForm1Curriculum6] =
+    useField("form1Curriculum6");
 
-  const [form1Curriculum7, meta7] = useField("form1Curriculum7");
-  const [form1Curriculum71, meta71] = useField("form1Curriculum71");
-  const [form1Curriculum7Doc, meta7Doc] = useField("form1Curriculum7Doc");
+  const [form1Curriculum7, errorForm1Curriculum7] =
+    useField("form1Curriculum7");
+  const [form1Curriculum71, errorForm1Curriculum71] =
+    useField("form1Curriculum71");
+  const [form1Curriculum7Doc, errorForm1Curriculum7Doc] = useField(
+    "form1Curriculum7Doc"
+  );
 
-  const [form1Curriculum8, meta8] = useField("form1Curriculum8");
-  const [form1Curriculum81, meta81] = useField("form1Curriculum81");
-  const [form1Curriculum84, meta84] = useField("form1Curriculum84");
+  const [form1Curriculum8, errorForm1Curriculum8] =
+    useField("form1Curriculum8");
+  const [form1Curriculum81, errorForm1Curriculum81] =
+    useField("form1Curriculum81");
+  const [form1Curriculum84, errorForm1Curriculum84] =
+    useField("form1Curriculum84");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -92,6 +113,8 @@ const CurriculamATC = () => {
     getCurriculum(InstId)
       .then((res) => {
         if (res) {
+          setCountValue(8);
+
           // 1.1 Outcome-based curriculum
           setFieldValue(
             "form1Curriculum1",
@@ -241,14 +264,16 @@ const CurriculamATC = () => {
             </Typography>
             <FormControl
               component="fieldset"
-              error={Boolean(meta1.touched && meta1.error)}
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
             >
               <YesNoField
                 name={form1Curriculum1.name}
                 value={form1Curriculum1.value}
               />
-              {meta1.touched && meta1.error && (
-                <FormHelperText>{meta1.error}</FormHelperText>
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
             {form1Curriculum1?.value.toString() == "true" && (
@@ -286,7 +311,7 @@ const CurriculamATC = () => {
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     {t("1.2 Stakeholder Participation")}
@@ -563,7 +588,7 @@ const CurriculamATC = () => {
               {/* <HelpTooltip title={t("Skill-oriented courses alignment")} /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
@@ -608,7 +633,7 @@ const CurriculamATC = () => {
               />
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "The promotion of Indian Knowledge System (IKS) is done through"
