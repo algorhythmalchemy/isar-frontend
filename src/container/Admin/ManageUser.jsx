@@ -192,8 +192,15 @@ const ManageUser = () => {
 
       if (editMode) {
         payload.username = selectedUser.userName;
-        await updateUser(payload);
-        notify({ message: "User updated successfully!", variant: "success" });
+        const res = await updateUser(payload);
+        notify({
+          message: res?.message || "User updated successfully!",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "right",
+          },
+        });
       } else {
         const emailExists = users.some(
           (user) => user.email.toLowerCase() === values.email.toLowerCase()
@@ -203,20 +210,31 @@ const ManageUser = () => {
           return;
         }
 
-        await createUser({
+        const res = await createUser({
           ...payload,
           userName: values.email,
           createdBy: userId,
         });
-        notify({ message: "User created successfully!", variant: "success" });
+        notify({
+          message: res?.message || "User created successfully!",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "right",
+          },
+        });
       }
 
       fetchUsers();
       handleDialogClose();
     } catch (error) {
       notify({
-        message: error.response?.data?.message || "An error occurred",
+        message: err?.message || "Failed to create User.",
         variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "right",
+        },
       });
     }
   }
@@ -259,11 +277,15 @@ const ManageUser = () => {
         }
       }
     } catch (error) {
-      notify({
-        message: "Failed to load organization roles",
-        variant: "error",
-      });
       setFilteredRoles([]);
+      notify({
+        message: err?.message || "Failed to load organization roles",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "right",
+        },
+      });
     } finally {
       setIsOrgRolesLoading(false);
     }
@@ -307,10 +329,12 @@ const ManageUser = () => {
     }
   }
 
-  function handleDialogOpen(user = null) {
+  async function handleDialogOpen(user = null) {
     if (user) {
       setEditMode(true);
       setSelectedUser(user);
+
+      // Initialize form values including roleId
       formik.setValues({
         firstName: user.firstName,
         lastName: user.lastName,
@@ -318,14 +342,53 @@ const ManageUser = () => {
         mobile: user.mobile.toString(),
         orgId: user.orgMaster?.orgId || "",
         roleGroupId: user.roleMaster?.roleGroup?.roleGroupId || "",
-        roleId: user.roleMaster?.roleId || "",
+        roleId: user.roleMaster?.roleId || "", // Set roleId from user data
         status: user.status,
       });
 
       if (user.orgMaster?.orgId) {
-        handleOrgChange(user.orgMaster.orgId);
+        try {
+          setIsOrgRolesLoading(true);
+          const response = await getOrganisationById(user.orgMaster.orgId);
+
+          if (response.data) {
+            const orgData = response.data;
+            formik.setFieldValue("roleGroupId", orgData.roleGroupId || "");
+
+            if (orgData.roleList?.length > 0) {
+              const roles = orgData.roleList.map((role) => ({
+                roleId: role.roleId,
+                roleName: role.roleName,
+              }));
+              setFilteredRoles(roles);
+
+              // After roles are loaded, set the roleId if it exists in the roles list
+              const userRoleExists = roles.some(
+                (role) => role.roleId === user.roleMaster?.roleId
+              );
+
+              if (userRoleExists) {
+                formik.setFieldValue("roleId", user.roleMaster?.roleId);
+              } else if (roles.length > 0) {
+                // If user's role doesn't exist in the list, select the first role as default
+                formik.setFieldValue("roleId", roles[0].roleId);
+              }
+            } else {
+              setFilteredRoles([]);
+            }
+          }
+        } catch (error) {
+          notify({
+            message: "Failed to load organization roles",
+            variant: "error",
+          });
+          setFilteredRoles([]);
+        } finally {
+          setIsOrgRolesLoading(false);
+        }
       }
     } else {
+      // New user case remains the same
       setEditMode(false);
       setSelectedUser(null);
       formik.resetForm();
@@ -333,7 +396,6 @@ const ManageUser = () => {
     }
     setDialogOpen(true);
   }
-
   function handleDialogClose() {
     setDialogOpen(false);
     setEditMode(false);
@@ -413,7 +475,7 @@ const ManageUser = () => {
           title={
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
               <Typography variant="h6" fontWeight="bold">
-                User Directory
+                Users Directory
               </Typography>
               <Chip
                 label={`${users.length} users`}
@@ -530,24 +592,26 @@ const ManageUser = () => {
                 placeholder="Search users..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <SearchIcon color="action" />
-                    </InputAdornment>
-                  ),
-                  endAdornment: searchTerm && (
-                    <InputAdornment position="end">
-                      <IconButton
-                        size="small"
-                        onClick={() => setSearchTerm("")}
-                        edge="end"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                  sx: { borderRadius: "12px" },
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon color="action" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: searchTerm && (
+                      <InputAdornment position="end">
+                        <IconButton
+                          size="small"
+                          onClick={() => setSearchTerm("")}
+                          edge="end"
+                        >
+                          <CloseIcon fontSize="small" />
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                    sx: { borderRadius: "12px" },
+                  },
                 }}
                 sx={{ width: isMobile ? "100%" : 300 }}
               />
@@ -778,7 +842,7 @@ const ManageUser = () => {
         <form onSubmit={formik.handleSubmit}>
           <DialogContent sx={{ py: 3, px: 3 }}>
             <Grid container spacing={3}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="firstName"
@@ -796,7 +860,7 @@ const ManageUser = () => {
                   size="small"
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="lastName"
@@ -812,7 +876,7 @@ const ManageUser = () => {
                   size="small"
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="email"
@@ -828,7 +892,7 @@ const ManageUser = () => {
                   disabled={editMode}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="mobile"
@@ -845,14 +909,16 @@ const ManageUser = () => {
                   helperText={formik.touched.mobile && formik.errors.mobile}
                   variant="outlined"
                   size="small"
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">+91</InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">+91</InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
                   size="small"
@@ -877,7 +943,7 @@ const ManageUser = () => {
                   )}
                 </FormControl>
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
                   size="small"
@@ -908,7 +974,7 @@ const ManageUser = () => {
               </Grid>
 
               {editMode && (
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl
                     fullWidth
                     size="small"
