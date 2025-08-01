@@ -43,7 +43,6 @@ const extractGroupedClarifications = (data) => {
   for (const section in result) {
     extract(data?.[section], section, section);
   }
-  console.log("extractGroupedClarifications", result);
 
   return result;
 };

@@ -351,62 +351,16 @@ export default function AcademicInformationCollege({
     const targetElement = fieldRefs.current[refKey];
 
     if (targetElement) {
-      console.log("🎯 Found target element for refKey:", refKey, targetElement);
       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
 
       targetElement.style.transition = "background-color 0.5s ease-in-out";
       targetElement.style.backgroundColor = "#fff9c4";
     } else {
-      console.warn(
-        "Target element not found for ref key:",
+      /* "Target element not found for ref key:",
         refKey,
-        "Will re-attempt on next render."
-      );
+        "Will re-attempt on next render." */
     }
   }, [targetField, formik.values]);
-  // useEffect(() => {
-  //   if (
-  //     !targetField ||
-  //     targetField.sectionKey !== "academicInformation" ||
-  //     !targetField.fieldId
-  //   ) {
-  //     return;
-  //   }
-
-  //   let refKey;
-  //   const { fieldId, fieldIndex, levelId } = targetField;
-
-  //   if (levelId !== undefined && fieldIndex !== undefined) {
-  //     refKey = `${fieldId}-${levelId}-${fieldIndex}`;
-  //   } else if (fieldIndex !== undefined) {
-  //     refKey = `${fieldId}-${fieldIndex}`;
-  //   } else {
-  //     if (
-  //       fieldId === "recognitionDocument" ||
-  //       fieldId === "dateOfRecognition"
-  //     ) {
-  //       refKey = `${fieldId}_${fieldIndex || 0}`;
-  //     } else {
-  //       refKey = fieldId;
-  //     }
-  //   }
-
-  //   const targetElement = fieldRefs.current[refKey];
-
-  //   if (targetElement) {
-  //     targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-
-  //     const originalColor = targetElement.style.backgroundColor;
-  //     targetElement.style.transition = "background-color 0.5s ease-in-out";
-  //     targetElement.style.backgroundColor = "#fff9c4";
-  //   } else {
-  //     console.warn(
-  //       "Target element not found for ref key:",
-  //       refKey,
-  //       "Will re-attempt on next render."
-  //     );
-  //   }
-  // }, [targetField, formik.values]);
 
   return (
     <Box>
@@ -646,7 +600,7 @@ export default function AcademicInformationCollege({
           </Grid>
           {/* Name of the affiliating University */}
           {values?.typeOfCollege !== "Stand-alone Institution" && (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Box>
                 <Typography variant="h6">
                   3.3{" "}

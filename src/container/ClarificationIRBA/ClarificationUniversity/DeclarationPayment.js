@@ -113,11 +113,6 @@ export default function DeclarationPayment({
 
     const savePayload = getClarificationPayload(newClarificationData);
     setPayload(savePayload);
-    // console.log("clarificationData", clarificationData);
-    // console.log("savedPayload", savePayload);
-    // const merged = deepMerge(clarificationData, savePayload);
-    // console.log("merged Payload", JSON.stringify(merged, null, 2));
-    // 3. Close dialog
     closeClarificationDialog();
   };
 

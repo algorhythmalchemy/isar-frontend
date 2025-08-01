@@ -291,7 +291,7 @@ const MuiFileUploadComponent = ({
                 onClick={handleDeleteFile}
                 disabled={disabled}
               >
-                {mediaId} <DeleteOutlinedIcon color="error" />
+                <DeleteOutlinedIcon color="error" />
               </IconButton>
             )}
           </Grid>

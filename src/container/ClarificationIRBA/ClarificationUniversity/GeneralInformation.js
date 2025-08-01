@@ -331,7 +331,7 @@ export default function GeneralInformation({
         targetElement.style.transition = "background-color 0.5s ease-in-out";
         targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
       } else {
-        console.warn(`Could not find element with refKey: ${refKey}`);
+        //(`Could not find element with refKey: ${refKey}`);
       }
     }
   }, [targetField]); // Dependency array is correct

@@ -443,7 +443,18 @@ const ClarificationCollege = () => {
         }
       })
       .catch((err) => {
-        console.error("Error fetching summary data: ", err);
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
         setSummaryData({});
       })
       .finally(() => {

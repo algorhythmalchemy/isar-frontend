@@ -89,9 +89,8 @@ const buildClarificationPayload = (formikValues = {}, fieldPathMap = {}) => {
           const pIndex = indexMap["pIndex"];
 
           if (pIndex === undefined) {
-            console.warn(
-              `Could not find pIndex for field: ${formikFieldKey} to resolve [LEVEL_ID]. Skipping.`
-            );
+            // `Could not find pIndex for field: ${formikFieldKey} to resolve [LEVEL_ID]. Skipping.`
+
             continue;
           }
 
@@ -100,9 +99,8 @@ const buildClarificationPayload = (formikValues = {}, fieldPathMap = {}) => {
           if (levelId) {
             destinationPath = destinationPath.replace("[LEVEL_ID]", levelId);
           } else {
-            console.warn(
-              `Could not resolve [LEVEL_ID] for field: ${formikFieldKey} because programmes[${pIndex}].level is not set. Skipping.`
-            );
+            // `Could not resolve [LEVEL_ID] for field: ${formikFieldKey} because programmes[${pIndex}].level is not set. Skipping.`
+
             continue;
           }
         }

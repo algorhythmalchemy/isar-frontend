@@ -370,18 +370,18 @@ export const validationSchema = Yup.object({
         then: (schema) => schema.required("Clarification response is required"),
       }),
     }),
-    // addressLine1: Yup.object({
-    //   clarificationResponse: Yup.string().when("isClarificationRequired", {
-    //     is: true,
-    //     then: (schema) => schema.required("Clarification response is required"),
-    //   }),
-    // }),
-    addressLine2: Yup.object({
+    addressLine1: Yup.object({
       clarificationResponse: Yup.string().when("isClarificationRequired", {
         is: true,
         then: (schema) => schema.required("Clarification response is required"),
       }),
     }),
+    // addressLine2: Yup.object({
+    //   clarificationResponse: Yup.string().when("isClarificationRequired", {
+    //     is: true,
+    //     then: (schema) => schema.required("Clarification response is required"),
+    //   }),
+    // }),
     townOrCity: Yup.object({
       clarificationResponse: Yup.string().when("isClarificationRequired", {
         is: true,
@@ -520,20 +520,11 @@ export const validationSchema = Yup.object({
         then: (schema) => schema.required("Clarification response is required"),
       }),
     }),
+
     natureByManagement: Yup.object({
-      ownership: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema.required("Clarification response is required"),
-        }),
-      }),
-      privateCategory: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema.required("Clarification response is required"),
-        }),
+      clarificationResponse: Yup.string().when("isClarificationRequired", {
+        is: true,
+        then: (schema) => schema.required("Clarification response is required"),
       }),
     }),
   }),
