@@ -3,11 +3,8 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
 import { useSelector } from "react-redux";
 import Box from "@mui/system/Box";
-import Paper from "@mui/material/Paper";
 import IconButton from "@mui/material/IconButton";
 
 import CloseIcon from "@mui/icons-material/Close";
@@ -17,6 +14,7 @@ import SelectDropdown from "@/components/SelectDropdown";
 import { styeleTextDropdwon } from "@/styles/TextFieldStyle";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useTranslation } from "react-i18next";
 
 const validationSchema = Yup.object({
   numberOfDays: Yup.string().required(
@@ -25,6 +23,8 @@ const validationSchema = Yup.object({
 });
 
 export default function ExtensionDailog({ open, setOpen, data, clearData }) {
+  const [loading, setLoading] = React.useState(false);
+  const { t } = useTranslation();
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
   );
@@ -34,6 +34,9 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
       numberOfDays: "",
     },
     validationSchema,
+    validateOnBlur: true,
+    validateOnChange: true,
+
     onSubmit: (values) => {
       let payload = {
         numberOfDays: values?.numberOfDays,
@@ -43,7 +46,9 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
   });
 
   const finalSubmit = () => {
+    setLoading(true);
     handleClose();
+    setLoading(false);
     // api Calla
   };
 
@@ -58,7 +63,8 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
         open={open}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
-        maxWidth="md"
+        maxWidth="xs"
+        fullWidth
       >
         <Box
           display="flex"
@@ -80,11 +86,11 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
           </IconButton>
         </Box>
         <DialogContent>
-          <DialogContentText id="alert-dialog-description">
+          {/* <DialogContentText id="alert-dialog-description">
             {JSON.stringify(data)}
-          </DialogContentText>
+          </DialogContentText> */}
           <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <Grid size={12}>
               <SelectDropdown
                 fullwidth
                 name="numberOfDays"
@@ -102,18 +108,13 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
                     value: "",
                     disabled: true,
                   },
-                  {
-                    label: "3 Days",
-                    value: "3 Days",
-                  },
-                  {
-                    label: "5 Days",
-                    value: "5 Days",
-                  },
-                  {
-                    label: "7 Days",
-                    value: "7 Days",
-                  },
+                  ...Array.from({ length: 15 }, (_, i) => {
+                    const day = i + 1;
+                    return {
+                      label: `${day} ${day === 1 ? "Day" : "Days"}`,
+                      value: `${day} ${day === 1 ? "Day" : "Days"}`,
+                    };
+                  }),
                 ]}
                 sx={{
                   ...styeleTextDropdwon,
@@ -129,9 +130,15 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
           </Grid>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>Disagree</Button>
-          <Button onClick={formik.handleSubmit} autoFocus>
-            Agree
+          <Button
+            onClick={formik.handleSubmit}
+            autoFocus
+            variant="contained"
+            color="success"
+            loading={loading}
+            disabled={formik.isSubmitting || !formik.dirty}
+          >
+            {t("Extend")}
           </Button>
         </DialogActions>
       </Dialog>

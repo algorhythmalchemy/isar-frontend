@@ -14,9 +14,8 @@ import {
   styled,
   Grid,
 } from "@mui/material";
-import { setLoader } from "@/store/uiHelperSlice";
 import { createClarification } from "@/lib/axiosApiServices";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   getClarificationStatusLabel,
@@ -60,7 +59,7 @@ const ClarificationTable = ({
   onCheckHistory = () => {},
 }) => {
   const [isCreatedRequired, setIsCreatedRequired] = useState(false);
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { notify } = useNotifier();
   const { t } = useTranslation();
   const institutionData = useSelector(
@@ -91,7 +90,7 @@ const ClarificationTable = ({
 
   const handleCreateClarification = () => {
     if (institutionData) {
-      dispatch(setLoader(true));
+      setLoading(true);
 
       createClarification(
         institutionData?.instituteId,
@@ -139,7 +138,7 @@ const ClarificationTable = ({
           }
         })
         .finally(() => {
-          dispatch(setLoader(false));
+          setLoading(false);
         });
     }
   };
@@ -155,6 +154,7 @@ const ClarificationTable = ({
             color="primary"
             size="small"
             onClick={() => onClarify(row)}
+            loading={loading}
           >
             {t("Add")}
           </Button>
@@ -171,6 +171,7 @@ const ClarificationTable = ({
             color="info"
             size="small"
             onClick={() => onReview(row)}
+            loading={loading}
           >
             {t("Review")}
           </Button>
@@ -183,6 +184,7 @@ const ClarificationTable = ({
             color="success"
             size="small"
             onClick={() => onReopen(row)}
+            loading={loading}
           >
             RE-CHECK
           </Button>
@@ -196,6 +198,7 @@ const ClarificationTable = ({
         //     color="info"
         //     size="small"
         //     onClick={() => onView(row)}
+        // loading={loading}
         //   >
         //     View
         //   </Button>
@@ -217,6 +220,7 @@ const ClarificationTable = ({
             color="secondary"
             size="small"
             onClick={() => onViewSummary(row)}
+            loading={loading}
           >
             {t("View_Summary")}
           </Button>
@@ -344,12 +348,13 @@ const ClarificationTable = ({
                               size="small"
                               onClick={() => onCheckHistory(row)}
                               startIcon={<HistoryIcon />}
+                              loading={loading}
                             >
                               {t("Change_Log")}
                             </Button>
                           )}
                       </Grid>
-                      {/*   {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
+                      {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
                         <Grid size="auto">
                           <Button
                             variant="contained"
@@ -357,11 +362,12 @@ const ClarificationTable = ({
                             size="small"
                             onClick={() => handleExtend(row)}
                             startIcon={<MoreTimeIcon />}
+                            loading={loading}
                           >
-                            Extend
+                            {t("Extend")}
                           </Button>
                         </Grid>
-                      )} */}
+                      )}
                       {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
                         index === data.length - 1 && (
                           <Grid size="auto">
