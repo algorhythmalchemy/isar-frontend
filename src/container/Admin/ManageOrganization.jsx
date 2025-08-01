@@ -47,6 +47,8 @@ import {
   getAllRoleGroups,
 } from "@/lib/axiosApiServices";
 
+import * as yup from "yup";
+
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
 const MenuProps = {
@@ -206,55 +208,31 @@ const OrganisationManagement = () => {
       ? Math.max(0, (1 + page) * rowsPerPage - filteredOrganisations.length)
       : 0;
 
-  // const validateForm = (data) => {
-  //   const newErrors = {};
-
-  //   if (!data.orgName.trim()) {
-  //     newErrors.orgName = "Organisation name is required";
-  //   } else if (data.orgName.length < 3) {
-  //     newErrors.orgName = "Organisation name must be at least 3 characters";
-  //   }
-
-  //   if (!data.orgAddress.trim()) {
-  //     newErrors.orgAddress = "Organisation address is required";
-  //   }
-
-  //   if (!data.roleGroupId) {
-  //     newErrors.roleGroupId = "Role group must be selected";
-  //   }
-
-  //   return newErrors;
-  // };
-
-  const validateForm = (data) => {
-    const newErrors = {};
-
-    // Validate orgName (5-250 chars, A-Za-z.()/',& -)
-    if (!data.orgName.trim()) {
-      newErrors.orgName = "Organisation name is required";
-    } else if (data.orgName.length < 5 || data.orgName.length > 250) {
-      newErrors.orgName = "Must be between 5-250 characters";
-    } else if (!/^[A-Za-z.()/',& \ -]+$/.test(data.orgName)) {
-      newErrors.orgName = "Only alphabets, spaces and .()/',&- are allowed";
-    }
-
-    // Validate orgAddress (5-250 chars, A-Za-z0-9.()/',& -)
-    if (!data.orgAddress.trim()) {
-      newErrors.orgAddress = "Organisation address is required";
-    } else if (data.orgAddress.length < 5 || data.orgAddress.length > 250) {
-      newErrors.orgAddress = "Must be between 5-250 characters";
-    } else if (!/^[A-Za-z0-9.()/',& \ -]+$/.test(data.orgAddress)) {
-      newErrors.orgAddress =
-        "Only alphabets, numbers, spaces and .()/',&- are allowed";
-    }
-
-    // Validate roleGroupId
-    if (!data.roleGroupId) {
-      newErrors.roleGroupId = "Role group must be selected";
-    }
-
-    return newErrors;
-  };
+  const validateForm = yup.object().shape({
+    orgName: yup
+      .string()
+      .trim()
+      .required("Please enter the organisation name")
+      .min(5, "Organisation name must be at least 5 characters long")
+      .max(250, "Organisation name must not exceed 250 characters")
+      .matches(
+        /^[A-Za-z.()/',& \-]+$/,
+        "Organisation name can only contain letters, spaces, and characters like . ( ) / ' , & -"
+      ),
+    orgAddress: yup
+      .string()
+      .trim()
+      .required("Please enter the organisation address")
+      .min(5, "Organisation address must be at least 5 characters long")
+      .max(250, "Organisation address must not exceed 250 characters")
+      .matches(
+        /^[A-Za-z0-9.()/',& \-]+$/,
+        "Organisation address can only contain letters, numbers, spaces, and characters like . ( ) / ' , & -"
+      ),
+    roleGroupId: yup
+      .string()
+      .required("Please select a role group for the organisation"),
+  });
 
   const handleInputChange = (field, value) => {
     setFormData((prev) => ({
@@ -272,24 +250,18 @@ const OrganisationManagement = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const validationErrors = validateForm(formData);
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-
-    setErrors({});
-    setSubmitting(true);
-
     try {
+      await validateForm.validate(formData, { abortEarly: false });
+      setErrors({});
+      setSubmitting(true);
+
+      const payload = {
+        ...formData,
+        orgName: formData.orgName.trim(),
+        orgAddress: formData.orgAddress.trim(),
+      };
+
       if (editingOrg) {
-        const payload = {
-          id: formData.id,
-          orgName: formData.orgName.trim(),
-          orgAddress: formData.orgAddress.trim(),
-          roleGroupId: formData.roleGroupId,
-        };
         const res = await updateOrganisation(payload);
         notify({
           message: res?.message || "Organisation updated successfully!",
@@ -302,11 +274,6 @@ const OrganisationManagement = () => {
         setEditDialogOpen(false);
         setEditingOrg(null);
       } else {
-        const payload = {
-          orgName: formData.orgName.trim(),
-          orgAddress: formData.orgAddress.trim(),
-          roleGroupId: formData.roleGroupId,
-        };
         const res = await createOrganisation(payload);
         notify({
           message: res?.message || "Organisation created successfully!",
@@ -321,21 +288,27 @@ const OrganisationManagement = () => {
 
       resetForm();
       fetchOrganisations();
-      setPage(0); // Reset to first page
+      setPage(0);
     } catch (err) {
-      const errorMessage = editingOrg
-        ? "Failed to update organisation"
-        : "Failed to create organisation";
-      notify({
-        message: errorMessage,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "right",
-        },
-      });
-
-      console.error("Error:", err);
+      if (err.name === "ValidationError") {
+        const fieldErrors = {};
+        err.inner.forEach((validationErr) => {
+          fieldErrors[validationErr.path] = validationErr.message;
+        });
+        setErrors(fieldErrors);
+      } else {
+        notify({
+          message: editingOrg
+            ? "Failed to update organisation"
+            : "Failed to create organisation",
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "right",
+          },
+        });
+        console.error("Error:", err);
+      }
     } finally {
       setSubmitting(false);
     }

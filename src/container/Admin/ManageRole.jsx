@@ -28,6 +28,8 @@ import {
   Tab,
 } from "@mui/material";
 
+import * as Yup from "yup";
+
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import SearchIcon from "@mui/icons-material/Search";
@@ -112,40 +114,41 @@ const RoleGroupsTab = () => {
     }
   };
 
-  const validateRoleGroupName = (name) => {
-    if (!name.trim()) return "Role group name is required.";
-    if (name.length < 3) return "Name must be at least 3 characters long.";
-    if (name.length > 50) return "Name must not exceed 50 characters.";
-    if (!/^[a-zA-Z\s]+$/.test(name))
-      return "Only alphabets and spaces are allowed.";
-    if (
-      roleGroups.some(
-        (group) =>
-          group.roleGroupName.toLowerCase() === name.toLowerCase() &&
-          (!roleGroupToEdit ||
-            group.roleGroupId !== roleGroupToEdit.roleGroupId)
-      )
-    )
-      return "Role group name already exists.";
-    return "";
-  };
+  const validateRoleGroupName = Yup.object().shape({
+    roleGroupName: Yup.string()
+      .required("Please enter a role group name.")
+      .min(1, "Role group name must have at least 1 character.")
+      .max(20, "Role group name cannot be longer than 20 characters.")
+      .matches(
+        /^[a-zA-Z\s]+$/,
+        "Role group name can only contain letters and spaces."
+      ),
+  });
 
   const handleAddSubmit = async (e) => {
     e.preventDefault();
     const trimmedName = roleGroupName.trim();
-    const validationError = validateRoleGroupName(trimmedName);
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
 
-    setError("");
-    setSubmitting(true);
     try {
+      await validateRoleGroupName.validate({ roleGroupName: trimmedName });
+
+      const nameExists = roleGroups.some(
+        (group) =>
+          group.roleGroupName.toLowerCase() === trimmedName.toLowerCase()
+      );
+      if (nameExists) {
+        setError("Role group name already exists.");
+        return;
+      }
+
+      setError("");
+      setSubmitting(true);
+
       const res = await addRoleGroup({
         roleGroupName: trimmedName,
         createdBy: username,
       });
+
       notify({
         message: res?.message || "Role group created successfully!",
         variant: "success",
@@ -154,20 +157,25 @@ const RoleGroupsTab = () => {
           horizontal: "right",
         },
       });
+
       setRoleGroupName("");
       setAddDialogOpen(false);
       fetchRoleGroups();
       setPage(0);
     } catch (err) {
-      notify({
-        message: err?.message || "Failed to create role group.",
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "right",
-        },
-      });
-      console.error("Error:", err);
+      if (err.name === "ValidationError") {
+        setError(err.message);
+      } else {
+        notify({
+          message: err?.message || "Failed to create role group.",
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "right",
+          },
+        });
+        console.error("Error:", err);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -176,19 +184,28 @@ const RoleGroupsTab = () => {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     const trimmedName = roleGroupName.trim();
-    const validationError = validateRoleGroupName(trimmedName);
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
 
-    setError("");
-    setSubmitting(true);
     try {
+      await validateRoleGroupName.validate({ roleGroupName: trimmedName });
+
+      const nameExists = roleGroups.some(
+        (group) =>
+          group.roleGroupName.toLowerCase() === trimmedName.toLowerCase() &&
+          group.roleGroupId !== roleGroupToEdit.roleGroupId
+      );
+      if (nameExists) {
+        setError("Role group name already exists.");
+        return;
+      }
+
+      setError("");
+      setSubmitting(true);
+
       const res = await updateRoleGroup({
         roleGroupId: roleGroupToEdit.roleGroupId,
         roleGroupName: trimmedName,
       });
+
       notify({
         message: res?.message || "Role group updated successfully!",
         variant: "success",
@@ -197,19 +214,24 @@ const RoleGroupsTab = () => {
           horizontal: "right",
         },
       });
+
       setRoleGroupName("");
       setEditDialogOpen(false);
       fetchRoleGroups();
     } catch (err) {
-      notify({
-        message: err?.message || "Failed to update role group.",
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "right",
-        },
-      });
-      console.error("Error:", err);
+      if (err.name === "ValidationError") {
+        setError(err.message);
+      } else {
+        notify({
+          message: err?.message || "Failed to update role group.",
+          variant: "error",
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "right",
+          },
+        });
+        console.error("Error:", err);
+      }
     } finally {
       setSubmitting(false);
     }
