@@ -28,6 +28,8 @@ import {
   setClarificationData,
 } from "@/store/irbaClarificationSlice";
 import {
+  countClarificationRequiredBySection,
+  hasAnyClarificationRequiredTrue,
   STATUS_CLARIFICATIONS,
   STATUS_INSTITUTE,
 } from "@/components/Clarification/clarificationConstants";
@@ -66,6 +68,11 @@ const ClarificationCollege = () => {
   const [versionData, setVersionData] = useState(null);
   const [tabvalue, setTabValue] = useState(0);
   const [loadHistory, setLoadHistory] = useState(false);
+  const [isAllowtoSubmitCla, setIsAllowtoSubmitCla] = useState({
+    isAllowed: false,
+    count: {},
+  });
+
   const steps = [
     "Basic_Eligibility",
     "General_Details",
@@ -266,6 +273,12 @@ const ClarificationCollege = () => {
     getClarificationStepAll(id, institutionData?.instituteId)
       .then((res) => {
         if (res) {
+          const result = hasAnyClarificationRequiredTrue(res?.data);
+          const count = countClarificationRequiredBySection(res?.data);
+          setIsAllowtoSubmitCla({
+            isAllowed: result,
+            count: count,
+          });
           setBasicEligibilityData(res?.data?.basicEligibility);
           setDeclarationData(res?.data?.declarationAndPayment);
           setGeneralDetailsData(res?.data?.generalInformation);
@@ -846,6 +859,7 @@ const ClarificationCollege = () => {
                 status={status}
                 handleSubmitClarification={handleSubmitClarification}
                 hasUnsavedChanges={hasUnsavedChanges}
+                isAllowtoSubmitCla={isAllowtoSubmitCla}
               />
             </Grid>
           </>

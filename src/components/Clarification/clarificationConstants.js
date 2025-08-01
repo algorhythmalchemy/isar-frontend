@@ -70,3 +70,71 @@ export const deepMerge = (target, source) => {
   // Primitive or type mismatch: override
   return source;
 };
+
+export function hasAnyClarificationRequiredTrue(data) {
+  if (typeof data !== "object" || data === null) return false;
+
+  // If the current object has isClarificationRequired: true, return true
+  if (
+    data.hasOwnProperty("isClarificationRequired") &&
+    data.isClarificationRequired === true
+  ) {
+    return true;
+  }
+
+  // If it's an array, check each item
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      if (hasAnyClarificationRequiredTrue(item)) return true;
+    }
+  }
+
+  // If it's an object, check each property recursively
+  for (const key in data) {
+    if (hasAnyClarificationRequiredTrue(data[key])) return true;
+  }
+
+  return false;
+}
+
+export function countClarificationRequiredBySection(data) {
+  const sections = [
+    "basicEligibility",
+    "generalInformation",
+    "academicInformation",
+    "declarationAndPayment",
+  ];
+  const result = {};
+
+  for (const section of sections) {
+    result[section] = countTrueInSection(data[section]);
+  }
+
+  return result;
+}
+
+// Helper: Recursive count of true `isClarificationRequired`
+function countTrueInSection(obj) {
+  if (typeof obj !== "object" || obj === null) return 0;
+
+  let count = 0;
+
+  if (
+    obj.hasOwnProperty("isClarificationRequired") &&
+    obj.isClarificationRequired === true
+  ) {
+    count++;
+  }
+
+  if (Array.isArray(obj)) {
+    for (const item of obj) {
+      count += countTrueInSection(item);
+    }
+  } else {
+    for (const key in obj) {
+      count += countTrueInSection(obj[key]);
+    }
+  }
+
+  return count;
+}

@@ -8,6 +8,7 @@ import {
   DialogActions,
   Typography,
   Tooltip,
+  Divider,
 } from "@mui/material";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 import { useTranslation } from "react-i18next";
@@ -17,6 +18,7 @@ const ClarificationActions = ({
   status,
   handleSubmitClarification,
   hasUnsavedChanges,
+  isAllowtoSubmitCla,
 }) => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
@@ -55,35 +57,36 @@ const ClarificationActions = ({
               Close Clarification
             </Button>
           )}
-          {status === STATUS_CLARIFICATIONS?.CREATE && (
-            <Tooltip
-              title={
-                hasUnsavedChanges
-                  ? "You have unsaved changes in one of the sections. Please save them before submitting."
-                  : ""
-              }
-            >
-              <span>
-                <Button
-                  variant="contained"
-                  color="success"
-                  size="large"
-                  sx={{ textTransform: "none" }}
-                  onClick={() => handleOpenDialog("REQUIRED")}
-                  disabled={hasUnsavedChanges}
-                >
-                  {t("Submit_Clarification")}
-                </Button>
-              </span>
-            </Tooltip>
-          )}
+          {status === STATUS_CLARIFICATIONS?.CREATE &&
+            isAllowtoSubmitCla?.isAllowed && (
+              <Tooltip
+                title={
+                  hasUnsavedChanges
+                    ? "You have unsaved changes in one of the sections. Please save them before submitting."
+                    : ""
+                }
+              >
+                <span>
+                  <Button
+                    variant="contained"
+                    color="success"
+                    size="large"
+                    sx={{ textTransform: "none" }}
+                    onClick={() => handleOpenDialog("REQUIRED")}
+                    disabled={hasUnsavedChanges}
+                  >
+                    {t("Submit_Clarification")}
+                  </Button>
+                </span>
+              </Tooltip>
+            )}
         </Box>
       )}
 
       <Dialog open={open} onClose={handleCancel}>
         <DialogTitle>Confirm Action</DialogTitle>
         <DialogContent>
-          <Typography>
+          <Typography variant="h6" gutterBottom>
             Are you sure you want to{" "}
             <strong>
               {actionType === "CLOSED"
@@ -91,6 +94,25 @@ const ClarificationActions = ({
                 : "submit this clarification"}
               ?
             </strong>
+          </Typography>
+          <Typography color="info">
+            {" "}
+            <Divider />
+            <span>
+              <i>Total Clarification Added{" : "}</i>
+              <b>
+                {" "}
+                <u>
+                  {" "}
+                  {Number(
+                    isAllowtoSubmitCla?.count?.basicEligibility +
+                      isAllowtoSubmitCla?.count?.generalInformation +
+                      isAllowtoSubmitCla?.count?.academicInformation +
+                      isAllowtoSubmitCla?.count?.declarationAndPayment
+                  )}
+                </u>
+              </b>
+            </span>
           </Typography>
         </DialogContent>
         <DialogActions>
