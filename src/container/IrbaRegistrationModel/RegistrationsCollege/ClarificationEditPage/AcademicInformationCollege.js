@@ -50,6 +50,7 @@ import { maxYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
 import { AcademicValidationSchema } from "./GeneralDetailsValidationSchema";
+import { useTranslation } from "react-i18next";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -64,7 +65,7 @@ export default function AcademicInformationCollege({
   //   formik;
   const { authenticated, userInfo } = useAuth();
   const router = useRouter();
-
+  const { t } = useTranslation();
   const institutionId = userInfo?.instituteId;
   const userRegId = userInfo?.family_name;
   const theme = useTheme();
@@ -689,12 +690,12 @@ export default function AcademicInformationCollege({
       label: "Section 2(f) of the UGC Act",
       name: "section2f",
       showFileAndDate: true,
-      label: "section2f",
+      label: t("section2f"),
     },
     {
       label: "Section 12B of the UGC Act",
       name: "section12B",
-      label: "section12b",
+      label: t("section12b"),
       showFileAndDate: true,
     },
   ];
@@ -1203,7 +1204,8 @@ export default function AcademicInformationCollege({
           <Grid container spacing={2}>
             <Grid size={12}>
               <Typography variant="h6">
-                3.1 Type of College{requireSpan()}
+                3.1 {t("Type_of_College")}
+                {requireSpan()}
               </Typography>
               <FormControl component="fieldset">
                 <RadioGroup
@@ -1233,7 +1235,7 @@ export default function AcademicInformationCollege({
                     }
                     value="Affiliated College"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Affiliated College"
+                    label={t("Affiliated_College")}
                   />
                   <FormControlLabel
                     disabled={
@@ -1242,7 +1244,7 @@ export default function AcademicInformationCollege({
                     }
                     value="Autonomous College"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Autonomous College"
+                    label={t("Autonomous_College")}
                   />
                   <FormControlLabel
                     disabled={
@@ -1251,7 +1253,7 @@ export default function AcademicInformationCollege({
                     }
                     value="Stand-alone Institution"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Stand-alone Institution"
+                    label={t("Stand_alone_Institution")}
                   />
                 </RadioGroup>
                 {touched?.typeOfCollege && errors?.typeOfCollege && (
@@ -1276,7 +1278,8 @@ export default function AcademicInformationCollege({
                       <TextField
                         disabled={status}
                         sx={textAreaStyle}
-                        label="Clarification message"
+                        //label={t("Clarification_Message")}
+                        label={t("Clarification_Message")}
                         multiline
                         rows={2}
                         name="collegeAffiliationDetails.collegeType.clarificationResponse"
@@ -1401,7 +1404,8 @@ export default function AcademicInformationCollege({
                     <TextField
                       disabled={status}
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      //label={t("Clarification_Message")}
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="collegeAffiliationDetails.universityAffiliationDocument.clarificationResponse"
@@ -1455,9 +1459,11 @@ export default function AcademicInformationCollege({
             {/* 3.2 SRA COLLEGE */}
             <Grid size={12}>
               <Typography variant="h6">
-                3.2 Do the college offer any programmes recognized by Statutory
-                Regulatory Authority (SRA)? (Mandatory for stand-alone /
-                optional for others){requireSpan()}
+                3.2{" "}
+                {t(
+                  "Do_the_college_offer_any_programmes_recognized_by_Statutory_Regulatory_Authority_(SRA)"
+                )}
+                {requireSpan()}
               </Typography>
             </Grid>
             <Grid size={12}>
@@ -1499,13 +1505,13 @@ export default function AcademicInformationCollege({
                     disabled={true}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled={true}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                   />
                 </RadioGroup>
                 {touched.isSRA && errors.isSRA && (
@@ -1524,7 +1530,7 @@ export default function AcademicInformationCollege({
                         <Grid container spacing={2} rowGap={4}>
                           <Grid size={{ xs: 12, md: 6 }}>
                             <Typography variant="h6">
-                              SRA Recognition
+                              {t("SRA_Recognition")}
                               <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                             </Typography>
                             <SelectDropdown
@@ -1633,7 +1639,7 @@ export default function AcademicInformationCollege({
                                   <TextField
                                     disabled={status}
                                     sx={textAreaStyle}
-                                    label="clarification message"
+                                    label={t("Clarification_Message")}
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
                                     name={`sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`}
@@ -1771,7 +1777,7 @@ export default function AcademicInformationCollege({
                                 <FormControl component="fieldset" fullWidth>
                                   <TextField
                                     sx={textAreaStyle}
-                                    label="clarification message"
+                                    label={t("Clarification_Message")}
                                     name={`sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`}
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
@@ -1885,9 +1891,11 @@ export default function AcademicInformationCollege({
               <Grid item xs={12}>
                 <Box>
                   <Typography variant="h6">
-                    3.3 Name of the affiliating University(ies) and the state(s)
-                    in which the University(ies) is located (Not applicable to
-                    Stand-alone Institutions)
+                    3.3{" "}
+                    {t(
+                      "Name_of_the_affiliating_University(ies)_and_the_state(s)_in_which_the_University(ies)_is_located"
+                    )}
+                    ({t("Not_applicable_to_Stand_alone_Institutions")})
                     {requireSpan()}
                   </Typography>
 
@@ -1911,14 +1919,14 @@ export default function AcademicInformationCollege({
                                 : 4,
                           }}
                         >
-                          <Typography variant="h6">State</Typography>
+                          <Typography variant="h6">{t("State")}</Typography>
                           <SelectDropdown
                             disabled={
                               !formik?.values?.affiliatingUniversities?.[index]
                                 ?.state?.isClarificationRequired || status
                             }
                             fullWidth
-                            label="Select"
+                            label={t("select")}
                             name={`affiliations[${index}].state`}
                             value={item?.state}
                             onChange={(e) => handleChangeState(e, index)}
@@ -1948,7 +1956,7 @@ export default function AcademicInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`affiliatingUniversities.[${index}].state.clarificationResponse`}
@@ -1999,7 +2007,9 @@ export default function AcademicInformationCollege({
                         </Grid>
 
                         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                          <Typography variant="h6">University Name</Typography>
+                          <Typography variant="h6">
+                            {t("University_Name")}
+                          </Typography>
                           <SelectDropdown
                             disabled={
                               !formik?.values?.affiliatingUniversities?.[index]
@@ -2007,7 +2017,7 @@ export default function AcademicInformationCollege({
                               status
                             }
                             fullWidth
-                            label="Select"
+                            label={t("select")}
                             name={`affiliations[${index}].university`}
                             value={item.university}
                             onChange={handleChange}
@@ -2045,7 +2055,7 @@ export default function AcademicInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`affiliatingUniversities.[${index}].universityName.clarificationResponse`}
@@ -2098,7 +2108,7 @@ export default function AcademicInformationCollege({
 
                         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                           <Typography variant="h6">
-                            Latest Affiliation letter to be uploaded
+                            {t("Latest_Affiliation_letter_to_be_uploaded")}
                           </Typography>
                           <MuiFileUploadComponent
                             name={`affiliations[${index}].file`}
@@ -2176,7 +2186,7 @@ export default function AcademicInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`affiliatingUniversities.[${index}].affiliationLetterDocument.clarificationResponse`}
@@ -2252,12 +2262,13 @@ export default function AcademicInformationCollege({
 
             <Grid size={6}>
               <Typography variant="h6">
-                3.4 Specific Type of College(Discipline){requireSpan()}
+                3.4 {t("Specific_Type_of_College")}({t("Discipline")})
+                {requireSpan()}
                 <HelpTooltip title={"Somthing need to Add here"} />
               </Typography>
               <SelectDropdown
                 fullWidth
-                label={"Select"}
+                label={t("select")}
                 disabled={
                   !formik?.values?.collegeAffiliationDetails?.collegeDiscipline
                     ?.isClarificationRequired || status
@@ -2307,7 +2318,7 @@ export default function AcademicInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="collegeAffiliationDetails.collegeDiscipline.clarificationResponse"
@@ -2359,7 +2370,8 @@ export default function AcademicInformationCollege({
             {/*3.5 Recognition Details  */}
             <Grid size={12}>
               <Typography variant="h6">
-                3.5 Recognition Details{requireSpan()}
+                3.5 {t("Recognition_Details")}
+                {requireSpan()}
               </Typography>
             </Grid>
 
@@ -2386,13 +2398,13 @@ export default function AcademicInformationCollege({
                       }
                       sx={{ color: "grey" }}
                     >
-                      {["Yes", "No", "Not Applicable"].map((option) => (
+                      {["Yes", "No", "Not_Applicable"].map((option) => (
                         <FormControlLabel
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
                           disabled={true}
-                          label={option}
+                          label={t(option)}
                         />
                       ))}
                     </RadioGroup>
@@ -2416,7 +2428,7 @@ export default function AcademicInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="clarification message"
+                           label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name={`ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`}
@@ -2536,7 +2548,7 @@ export default function AcademicInformationCollege({
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
-                                label="clarification message"
+                                label={t("Clarification_Message")}
                                 multiline
                                 rows={2}
                                 name={`ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`}
@@ -2601,7 +2613,8 @@ export default function AcademicInformationCollege({
                             }
                             autoComplete="off"
                             required
-                            label="Select date (DD-MM-YYYY)"
+                            // label="Select date (DD-MM-YYYY)"
+                            label={`${t("Select_Date")} (MM-YYYY)`}
                             name={dateKey}
                             type="date"
                             value={values?.[dateKey]}
@@ -2646,7 +2659,7 @@ export default function AcademicInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`}
@@ -2709,13 +2722,13 @@ export default function AcademicInformationCollege({
             {/*   3.6 Programme Details?*/}
             <Grid size={12}>
               <Typography variant="h6">
-                3.6 Programme Details?{requireSpan()}
+                3.6 {t("Programme_Details")} ?{requireSpan()}
               </Typography>
             </Grid>
             <Grid size={12}>
               <Box sx={{ p: 1 }}>
                 <Typography variant="subtitle1" pb={2}>
-                  Number of programmes (level-wise).
+                  {t("Number_of_programmes")} ({t("level_wise")}).
                 </Typography>
 
                 {formik?.values?.programmes.length > 0 &&
@@ -2729,7 +2742,9 @@ export default function AcademicInformationCollege({
                         sx={{ borderBottom: "2px dashed #ccc", py: 1 }}
                       >
                         <Grid size={6}>
-                          <Typography variant="subtitle1">Level</Typography>
+                          <Typography variant="subtitle1">
+                            {t("Level")}
+                          </Typography>
                           <SelectDropdown
                             disabled={
                               !formik?.values?.totalProgramsByLevel?.[pIndex]?.[
@@ -2786,7 +2801,8 @@ export default function AcademicInformationCollege({
                                   multiline
                                   rows={2}
                                   sx={textAreaStyle}
-                                  label="Clarification Response"
+                                  // label="Clarification Response"
+                                  label={t("Clarification_Message")}
                                   name={`totalProgramsByLevel[${pIndex}].level.clarificationResponse`}
                                   value={
                                     getIn(
@@ -2836,7 +2852,7 @@ export default function AcademicInformationCollege({
 
                         <Grid size={6}>
                           <Typography variant="subtitle1">
-                            No. of Programmes
+                            {t("Number_of_programmes")}
                           </Typography>
                           <TextField
                             disabled={
@@ -2899,7 +2915,8 @@ export default function AcademicInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification Response"
+                                  // label="Clarification Response"
+                                  label={t("Clarification_Message")}
                                   name={`totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`}
                                   multiline
                                   rows={2}
@@ -3002,7 +3019,7 @@ export default function AcademicInformationCollege({
                                   <Grid container spacing={2}>
                                     <Grid size={12}>
                                       <Typography variant="subtitle1" mt={2}>
-                                        List of Programmes {dIndex + 1}
+                                        {t("List_of_programmes")} {dIndex + 1}
                                       </Typography>
                                     </Grid>
 
@@ -3017,7 +3034,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        Degree
+                                        {t("Degree")}
                                       </Typography>
                                       <SelectDropdown
                                         disabled={
@@ -3098,7 +3115,7 @@ export default function AcademicInformationCollege({
                                           >
                                             <TextField
                                               sx={textAreaStyle}
-                                              label="clarification message"
+                                              label={t("Clarification_Message")}
                                               multiline
                                               rows={2} // You can adjust this number based on the desired height
                                               name={`programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`}
@@ -3165,7 +3182,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        Specialization
+                                        {t("Specialization")}
                                         <HelpTooltip
                                           title={
                                             'Enter "Not Applicable" If you do not have any Specialization'
@@ -3242,7 +3259,7 @@ export default function AcademicInformationCollege({
                                           >
                                             <TextField
                                               sx={textAreaStyle}
-                                              label="clarification message"
+                                              label={t("Clarification_Message")}
                                               multiline
                                               rows={2} // You can adjust this number based on the desired height
                                               name={`programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`}
@@ -3310,7 +3327,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        Department
+                                        {t("Department")}
                                         <HelpTooltip
                                           title={
                                             'Enter "Not Applicable" If you do not have any Department'
@@ -3386,7 +3403,7 @@ export default function AcademicInformationCollege({
                                           >
                                             <TextField
                                               sx={textAreaStyle}
-                                              label="clarification message"
+                                              label={t("Clarification_Message")}
                                               multiline
                                               rows={2} // You can adjust this number based on the desired height
                                               name={`programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`}
@@ -3457,7 +3474,7 @@ export default function AcademicInformationCollege({
                                         }}
                                       >
                                         <Typography variant="subtitle1">
-                                          University affiliated to
+                                          {t("University_affiliated_to")}
                                         </Typography>
                                         <SelectDropdown
                                           disabled={
@@ -3538,7 +3555,9 @@ export default function AcademicInformationCollege({
                                             >
                                               <TextField
                                                 sx={textAreaStyle}
-                                                label="clarification message"
+                                                label={t(
+                                                  "Clarification_Message"
+                                                )}
                                                 multiline
                                                 rows={2} // You can adjust this number based on the desired height
                                                 name={`programDisciplinesByLevel.${prog.level}[${dIndex}].universityAffiliated.clarificationResponse`}
@@ -3606,7 +3625,7 @@ export default function AcademicInformationCollege({
                                       }}
                                     >
                                       <Typography variant="subtitle1">
-                                        SRA Recognition
+                                        {t("SRA_Recognition")}
                                       </Typography>
                                       <SelectDropdown
                                         disabled={
@@ -3692,7 +3711,7 @@ export default function AcademicInformationCollege({
                                           >
                                             <TextField
                                               sx={textAreaStyle}
-                                              label="clarification message"
+                                              label={t("Clarification_Message")}
                                               multiline
                                               rows={2} // You can adjust this number based on the desired height
                                               name={`programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`}
@@ -3762,7 +3781,7 @@ export default function AcademicInformationCollege({
                                         }}
                                       >
                                         <Typography variant="subtitle1">
-                                          Status of Affiliation
+                                          {t("Status_of_Affiliation")}
                                         </Typography>
                                         <SelectDropdown
                                           disabled={
@@ -3841,7 +3860,9 @@ export default function AcademicInformationCollege({
                                             >
                                               <TextField
                                                 sx={textAreaStyle}
-                                                label="clarification message"
+                                                label={t(
+                                                  "Clarification_Message"
+                                                )}
                                                 multiline
                                                 rows={2} // You can adjust this number based on the desired height
                                                 name={`programDisciplinesByLevel.${prog.level}[${dIndex}].affiliationStatus.clarificationResponse`}
@@ -3923,7 +3944,7 @@ export default function AcademicInformationCollege({
                 type="submit"
                 disabled={!hasClarificationMessage(summaryData) || status}
               >
-                Update
+                {t("Update")}
               </Button>
             </Grid>
           </Grid>

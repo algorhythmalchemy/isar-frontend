@@ -239,7 +239,7 @@ function CollegeEditPage({
               setDialogOpen(true);
             }}
           >
-            Submit to Coordinator
+            {t("Submit to Coordinator")}
           </Button>
         </Grid>
       </Grid>

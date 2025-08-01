@@ -50,6 +50,7 @@ import { useRouter } from "next/router";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
 import { validationSchema } from "./GeneralDetailsValidationSchema";
+import { useTranslation } from "react-i18next";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -64,6 +65,7 @@ export default function GeneralInformationCollege({
 
   const { authenticated, userInfo } = useAuth();
   const theme = useTheme();
+  const { t } = useTranslation();
   const [districtOp, setDistrictOp] = useState([]);
   const [sateOp, setSateOp] = useState([]);
   const dispatch = useDispatch();
@@ -796,7 +798,7 @@ export default function GeneralInformationCollege({
           <Grid container spacing={2} rowGap={3}>
             <Grid size={12}>
               <Typography variant="h6">
-                2.1 Name of the College {requireSpan()}
+                2.1 {t("Name_of_the_College")} {requireSpan()}
                 <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
               </Typography>
               <TextField
@@ -829,7 +831,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.name.clarificationResponse"
@@ -879,7 +881,10 @@ export default function GeneralInformationCollege({
               ) : null}
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography variant="h6">2.2 AISHE ID{requireSpan()}</Typography>
+              <Typography variant="h6">
+                2.2 {t("Aishe_ID")}
+                {requireSpan()}
+              </Typography>
               <TextField
                 autoComplete="off"
                 // required
@@ -954,7 +959,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.aisheCertificateDocument.clarificationResponse"
@@ -1004,7 +1009,7 @@ export default function GeneralInformationCollege({
               ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="h6">2.3 Address Line 1</Typography>
+              <Typography variant="h6">2.3 {t("Address_Line_One")}</Typography>
               <TextField
                 // disabled={true}
                 disabled={
@@ -1041,7 +1046,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.addressLine1.clarificationResponse"
@@ -1094,7 +1099,8 @@ export default function GeneralInformationCollege({
             {/* Address Line 2 */}
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6">
-                Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
+                {t("Address_Line_Two")}{" "}
+                <span style={{ color: "grey" }}>({t("Optional")})</span>
               </Typography>
               <TextField
                 // disabled={true}
@@ -1130,7 +1136,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.addressLine2.clarificationResponse"
@@ -1182,7 +1188,7 @@ export default function GeneralInformationCollege({
 
             {/* State/UT */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">State/UT</Typography>
+              <Typography variant="h6">{t("State_UT")}</Typography>
 
               <SelectDropdown
                 // disabled={true}
@@ -1220,7 +1226,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.state.clarificationResponse"
@@ -1272,7 +1278,7 @@ export default function GeneralInformationCollege({
 
             {/* District */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">District</Typography>
+              <Typography variant="h6">{t("District")}</Typography>
 
               <SelectDropdown
                 disabled={
@@ -1308,7 +1314,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.district.clarificationResponse"
@@ -1360,7 +1366,7 @@ export default function GeneralInformationCollege({
 
             {/* Town/City */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">Town/City</Typography>
+              <Typography variant="h6">{t("Town_City")}</Typography>
               <TextField
                 autoComplete="off"
                 disabled={
@@ -1395,7 +1401,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.townOrCity.clarificationResponse"
@@ -1447,7 +1453,7 @@ export default function GeneralInformationCollege({
 
             {/* Pincode */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">Pincode</Typography>
+              <Typography variant="h6">{t("Pincode")}</Typography>
               <TextField
                 disabled={
                   !formik?.values?.institutionDetails?.pincode
@@ -1493,7 +1499,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.pincode.clarificationResponse"
@@ -1546,7 +1552,7 @@ export default function GeneralInformationCollege({
             <Grid size={12}>
               <FormControl>
                 <Typography variant="h6">
-                  2.4 Location (Type) {requireSpan()}
+                  2.4 {t("Location")} ({t("Type")}) {requireSpan()}
                 </Typography>
                 <RadioGroup
                   row
@@ -1569,7 +1575,7 @@ export default function GeneralInformationCollege({
                           sx={{ color: "grey" }}
                         />
                       }
-                      label={loc}
+                      label={t(loc)}
                     />
                   ))}
                 </RadioGroup>
@@ -1591,7 +1597,7 @@ export default function GeneralInformationCollege({
                     <FormControl component="fieldset" fullWidth>
                       <TextField
                         sx={textAreaStyle}
-                        label="Clarification message"
+                        label={t("Clarification_Message")}
                         multiline
                         rows={2}
                         name="institutionDetails.locationType.clarificationResponse"
@@ -1651,7 +1657,7 @@ export default function GeneralInformationCollege({
             {/* Website URL */}
             <Grid size={{ xs: 12 }}>
               <Typography variant="h6">
-                2.5 Website URL {requireSpan()}
+                2.5 {t("Website_Url")} {requireSpan()}
               </Typography>
               <TextField
                 autoComplete="off"
@@ -1687,7 +1693,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="institutionDetails.websiteUrl.clarificationResponse"
@@ -1742,13 +1748,14 @@ export default function GeneralInformationCollege({
                 <Grid container spacing={2} rowGap={4}>
                   <Grid size={12}>
                     <Typography variant="h6">
-                      2.6 Communication Details{requireSpan()}
+                      2.6 {t("Communication_Details")}
+                      {requireSpan()}
                     </Typography>
                   </Grid>
                   {/* Head Name */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Name of the Head of the Institution
+                      {t("Name_of_the_Head_of_the_Institution")}
                     </Typography>
                     <TextField
                       disabled={
@@ -1790,7 +1797,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="communicationDetails.headOfInstitution.clarificationResponse"
@@ -1843,7 +1850,7 @@ export default function GeneralInformationCollege({
                   {/* Designation */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Designation
+                      {t("Designation")}
                     </Typography>
                     <TextField
                       disabled={
@@ -1884,7 +1891,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="communicationDetails.headDesignation.clarificationResponse"
@@ -1937,7 +1944,7 @@ export default function GeneralInformationCollege({
                   {/* Registered Mobile Number (with +91 and divider) */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Registered Mobile Number
+                      {t("Registered_Mobile_Number")}
                     </Typography>
                     <TextField
                       fullWidth
@@ -1990,7 +1997,7 @@ export default function GeneralInformationCollege({
                   {/* Alternate Mobile Number (with +91 and divider) */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Alternate Number (Optional)
+                      {t("Alternate_Number")} ({t("Optional")})
                     </Typography>
                     <TextField
                       fullWidth
@@ -2069,7 +2076,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="communicationDetails.alternateMobileNumber.clarificationResponse"
@@ -2123,7 +2130,7 @@ export default function GeneralInformationCollege({
                   {/* Registered Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Registered Official e-mail
+                      {t("Registered_Official_mail")}
                     </Typography>
                     <TextField
                       fullWidth
@@ -2149,7 +2156,7 @@ export default function GeneralInformationCollege({
                   {/* Alternate Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Alternate e-mail (Optional)
+                      {t("Alternate_mail")} ({t("Optional")})
                     </Typography>
                     <TextField
                       disabled={
@@ -2190,7 +2197,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="communicationDetails.alternateEmailId.clarificationResponse"
@@ -2249,7 +2256,7 @@ export default function GeneralInformationCollege({
                 <Grid container spacing={2} rowGap={4}>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      2.7 Name of the IQAC Director {requireSpan()}
+                      2.7 {t("Name_of_the_IQAC_Director")} {requireSpan()}
                     </Typography>
                     <TextField
                       autoComplete="off"
@@ -2289,7 +2296,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="qualityAssuranceDetails.iqacDirectorName.clarificationResponse"
@@ -2343,7 +2350,7 @@ export default function GeneralInformationCollege({
                   {/* 2. Designation */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Designation {requireSpan()}
+                      {t("Designation")} {requireSpan()}
                     </Typography>
                     <TextField
                       disabled={
@@ -2386,7 +2393,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="qualityAssuranceDetails.directorDesignation.clarificationResponse"
@@ -2440,7 +2447,7 @@ export default function GeneralInformationCollege({
                   {/* 3. Mobile Number */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Mobile Number {requireSpan()}
+                      {t("Mobile_Number")} {requireSpan()}
                     </Typography>
                     <TextField
                       disabled={
@@ -2517,7 +2524,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="qualityAssuranceDetails.primaryMobileNumber.clarificationResponse"
@@ -2571,7 +2578,7 @@ export default function GeneralInformationCollege({
                   {/* 4. Alternate Mobile */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Alternate Number
+                      {t("Alternate_Number")}
                     </Typography>
                     <TextField
                       disabled={
@@ -2648,7 +2655,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="qualityAssuranceDetails.alternateMobileNumber.clarificationResponse"
@@ -2702,7 +2709,7 @@ export default function GeneralInformationCollege({
                   {/* 5. Official Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Official e-mail {requireSpan()}
+                      {t("Official_mail")} {requireSpan()}
                     </Typography>
                     <TextField
                       disabled={
@@ -2741,7 +2748,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="qualityAssuranceDetails.officialEmailId.clarificationResponse"
@@ -2794,7 +2801,7 @@ export default function GeneralInformationCollege({
                   {/* 6. Alternate Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Alternate e-mail
+                      {t("Alternate_mail")}
                     </Typography>
                     <TextField
                       disabled={
@@ -2834,7 +2841,7 @@ export default function GeneralInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                            label="Clarification message"
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name="qualityAssuranceDetails.alternateEmailId.clarificationResponse"
@@ -2892,7 +2899,7 @@ export default function GeneralInformationCollege({
             <Grid size={{ xs: 12, md: 6 }}>
               <FormControl>
                 <Typography variant="h6">
-                  2.8 Minority Status of the College {requireSpan()}
+                  2.8 {t("Minority_Status_of_the_College")} {requireSpan()}
                 </Typography>
                 <RadioGroup
                   row
@@ -2905,7 +2912,7 @@ export default function GeneralInformationCollege({
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
                         ?.isClarificationRequired || status
@@ -2914,7 +2921,7 @@ export default function GeneralInformationCollege({
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
                         ?.isClarificationRequired || status
@@ -2939,7 +2946,7 @@ export default function GeneralInformationCollege({
                     <FormControl component="fieldset" fullWidth>
                       <TextField
                         sx={textAreaStyle}
-                        label="Clarification message"
+                        label={t("Clarification_Message")}
                         multiline
                         rows={2}
                         name="minorityStatusObj.minorityInstitution.clarificationResponse"
@@ -3059,7 +3066,7 @@ export default function GeneralInformationCollege({
                           <FormControl component="fieldset" fullWidth>
                             <TextField
                               sx={textAreaStyle}
-                              label="Clarification message"
+                              label={t("Clarification_Message")}
                               multiline
                               rows={2}
                               name="minorityStatusObj.minorityCertificateDocument.clarificationResponse"
@@ -3117,7 +3124,8 @@ export default function GeneralInformationCollege({
             {/* Nature of the College (by Management) */}
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
-                2.9 Nature of the College by Management{requireSpan()}
+                2.9 {t("Nature_of_the_College_by_Management")}
+                {requireSpan()}
               </Typography>
               <FormControl component="fieldset">
                 <RadioGroup
@@ -3139,7 +3147,7 @@ export default function GeneralInformationCollege({
                     }
                     value="Private"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Private"
+                    label={t("Private")}
                   />
                   <FormControlLabel
                     disabled={
@@ -3152,7 +3160,7 @@ export default function GeneralInformationCollege({
                     }
                     value="Government"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Government"
+                    label={t("Government")}
                   />
                 </RadioGroup>
 
@@ -3173,7 +3181,7 @@ export default function GeneralInformationCollege({
                     <FormControl component="fieldset" fullWidth>
                       <TextField
                         sx={textAreaStyle}
-                        label="Clarification message"
+                        label={t("Clarification_Message")}
                         multiline
                         rows={2}
                         name="classification.natureByManagement.ownership.clarificationResponse"
@@ -3277,7 +3285,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="classification.natureByManagement.privateCategory.clarificationResponse"
@@ -3329,7 +3337,7 @@ export default function GeneralInformationCollege({
             {/*  Specify the College by Gender */}
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
-                2.10 Specify the College by Gender {requireSpan()}{" "}
+                2.10 {t("Specify_the_College_by_Gender")} {requireSpan()}{" "}
               </Typography>
               <SelectDropdown
                 disabled={
@@ -3338,7 +3346,7 @@ export default function GeneralInformationCollege({
                 }
                 fullWidth
                 // required
-                label={"Select"}
+                label={t("select")}
                 name={"genderSpecific"}
                 value={values["genderSpecific"]}
                 onChange={(e) => handleGenderSpecificChange(e)}
@@ -3370,7 +3378,7 @@ export default function GeneralInformationCollege({
                   <FormControl component="fieldset" fullWidth>
                     <TextField
                       sx={textAreaStyle}
-                      label="Clarification message"
+                      label={t("Clarification_Message")}
                       multiline
                       rows={2}
                       name="classification.genderClassification.clarificationResponse"
@@ -3424,27 +3432,27 @@ export default function GeneralInformationCollege({
 
             <Grid size={12}>
               <Typography variant="h6" gutterBottom>
-                2.11 Number of students on roll by gender {requireSpan()}
+                2.11 {t("Number_of_students_on_roll_by_gender")} {requireSpan()}
               </Typography>
 
               <Box display="flex" gap={2} flexWrap="wrap">
                 {[
                   {
-                    label: "Male",
+                    label: t("Male"),
                     name: "maleStudents",
                     placeholder: "Enter the male count",
                     label1: "male",
                     calrificationName: "maleStudentsClarificationResponse",
                   },
                   {
-                    label: "Female",
+                    label: t("Female"),
                     name: "femaleStudents",
                     placeholder: "Enter the Female count",
                     label1: "female",
                     calrificationName: "femaleStudentsClarificationResponse",
                   },
                   {
-                    label: "Transgender",
+                    label: t("Transgender"),
                     name: "transgenderStudents",
                     placeholder: "Enter the Transgender count",
                     label1: "transgender",
@@ -3452,7 +3460,7 @@ export default function GeneralInformationCollege({
                       "transgenderStudentsClarificationResponse",
                   },
                   {
-                    label: "Total",
+                    label: t("Total"),
                     name: "totalStudents",
                     label1: "total",
                     disabled: true,
@@ -3547,7 +3555,7 @@ export default function GeneralInformationCollege({
                             <FormControl component="fieldset" fullWidth>
                               <TextField
                                 sx={textAreaStyle}
-                                label="Clarification message"
+                                label={t("Clarification_Message")}
                                 multiline
                                 rows={2}
                                 name={`studentEnrollment[${label1}].clarificationResponse`}
@@ -3611,7 +3619,7 @@ export default function GeneralInformationCollege({
                 }
               >
                 <Typography variant="h6">
-                  2.12 Are you previously accredited? {requireSpan()}
+                  2.12 {t("Are_you_previously_accredited")} {requireSpan()}
                   <HelpTooltip title="NAAC Accreditation Status" />
                 </Typography>
                 <RadioGroup
@@ -3626,12 +3634,12 @@ export default function GeneralInformationCollege({
                     disabled={true}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={true}
                   />
                 </RadioGroup>
@@ -3697,7 +3705,7 @@ export default function GeneralInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`accreditationRecords[${index}].cycle.clarificationResponse`}
@@ -3766,7 +3774,7 @@ export default function GeneralInformationCollege({
                             }
                             fullWidth
                             // required
-                            label="Select Grade"
+                            label={t("Select Grade")}
                             name={`previouslyAccreditedYes[${index}].grade`}
                             value={
                               formik.values.previouslyAccreditedYes?.[index]
@@ -3816,7 +3824,7 @@ export default function GeneralInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`accreditationRecords[${index}].grade.clarificationResponse`}
@@ -3914,7 +3922,7 @@ export default function GeneralInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`accreditationRecords[${index}].cgpa.clarificationResponse`}
@@ -3970,7 +3978,7 @@ export default function GeneralInformationCollege({
                                 ?.declarationDate?.isClarificationRequired ||
                               status
                             }
-                            label="Date of Declaration"
+                            label={t("Date of Declaration")}
                             name={`previouslyAccreditedYes[${index}].declarationDate`}
                             value={
                               item.declarationDate
@@ -4028,7 +4036,7 @@ export default function GeneralInformationCollege({
                               <FormControl component="fieldset" fullWidth>
                                 <TextField
                                   sx={textAreaStyle}
-                                  label="Clarification message"
+                                  label={t("Clarification_Message")}
                                   multiline
                                   rows={2}
                                   name={`accreditationRecords[${index}].declarationDate.clarificationResponse`}
@@ -4133,7 +4141,7 @@ export default function GeneralInformationCollege({
                   type="submit"
                   disabled={!hasClarificationMessage(summaryData) || status}
                 >
-                  Update
+                  {t("Update")}
                 </Button>
               </Grid>
             </Grid>

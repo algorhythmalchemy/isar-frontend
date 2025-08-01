@@ -25,6 +25,7 @@ import { useRouter } from "next/router";
 import FeildShower from "../../FeildShower";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
+import { useTranslation } from "react-i18next";
 
 export default function DeclarationPayment({
   previewData,
@@ -38,6 +39,7 @@ export default function DeclarationPayment({
   const router = useRouter();
 
   const theme = useTheme();
+  const { t } = useTranslation();
   const [fileUplodItems, setFileUplodItems] = useState({});
   const [gstNumber, setgstNumber] = useState({});
   const { notify } = useNotifier();
@@ -344,8 +346,10 @@ export default function DeclarationPayment({
           <Grid container spacing={2}>
             <Grid size={12}>
               <Typography variant="h6">
-                4.1 Upload filled and signed Affidavit as per the template
-                provided
+                4.1{" "}
+                {t(
+                  "Upload_filled_and_signed_Affidavit_as_per_the_template_provided"
+                )}
                 {requireSpan()}{" "}
               </Typography>
             </Grid>
@@ -416,7 +420,8 @@ export default function DeclarationPayment({
                   >
                     <TextField
                       sx={textAreaStyle}
-                      label="clarification message"
+                      // label="clarification message"
+                      label={t("Clarification_Message")}
                       name="affidavitUgcOthrClarificationResponse"
                       multiline
                       rows={2} // You can adjust this number based on the desired height
@@ -453,7 +458,7 @@ export default function DeclarationPayment({
 
             <Grid size={12}>
               <Typography variant="h6">
-                4.2 GST Number (if applicable)
+                4.2 {t("GST_Number")} ({t("If_applicable")})
               </Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -491,7 +496,7 @@ export default function DeclarationPayment({
                   >
                     <TextField
                       sx={textAreaStyle}
-                      label="clarification message"
+                      label={t("Clarification_Message")}
                       name="gstNumberClarificationResponse"
                       multiline
                       rows={2} // You can adjust this number based on the desired height
@@ -534,7 +539,7 @@ export default function DeclarationPayment({
                   type="submit"
                   disabled={!hasClarificationMessage(summaryData) || status}
                 >
-                  Update
+                  {t("Update")}
                 </Button>
               </Grid>
             </Grid>
