@@ -2011,6 +2011,7 @@ const Analytics = () => {
                       page={currentPage}
                       onChange={(event, value) => setCurrentPage(value)}
                       color="primary"
+                      variant="outlined"
                       shape="rounded"
                       sx={{
                         "& .MuiPaginationItem-root": {

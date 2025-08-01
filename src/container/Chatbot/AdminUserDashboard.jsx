@@ -592,6 +592,8 @@ const AdminUserDashboard = () => {
                 <Pagination
                   count={totalPages}
                   page={page}
+                  color="primary"
+                  variant="outlined"
                   onChange={(e, value) => setPage(value)}
                   size="small"
                   sx={{ justifyContent: "center", display: "flex" }}

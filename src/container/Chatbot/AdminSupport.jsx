@@ -650,6 +650,7 @@ function AdminSupport() {
                 page={page}
                 onChange={handlePageChange}
                 color="primary"
+                variant="outlined"
                 size={isMobile ? "small" : "medium"}
                 showFirstButton={!isMobile}
                 showLastButton={!isMobile}
