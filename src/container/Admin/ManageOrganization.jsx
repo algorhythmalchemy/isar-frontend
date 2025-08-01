@@ -37,7 +37,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import AddIcon from "@mui/icons-material/Add";
 import BusinessIcon from "@mui/icons-material/Business";
 import SearchIcon from "@mui/icons-material/Search";
-import { SnackbarProvider, useSnackbar } from "notistack";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   createOrganisation,
   getAllOrganisations,
@@ -74,7 +74,7 @@ const OrganisationManagement = () => {
   const [orgToDelete, setOrgToDelete] = useState(null);
   const [editingOrg, setEditingOrg] = useState(null);
   const [submitting, setSubmitting] = useState(false);
-  const { enqueueSnackbar } = useSnackbar();
+  const { notify } = useNotifier();
 
   // Table state
   const [order, setOrder] = useState("asc");
@@ -100,7 +100,14 @@ const OrganisationManagement = () => {
       }
     } catch (err) {
       console.error("Failed to fetch organisations", err);
-      enqueueSnackbar("Failed to fetch organisations", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to fetch organisations",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } finally {
       setLoading(false);
     }
@@ -117,7 +124,14 @@ const OrganisationManagement = () => {
       }
     } catch (err) {
       console.error("Failed to fetch role groups", err);
-      enqueueSnackbar("Failed to fetch role groups", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to fetch role groups",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     }
   };
 
@@ -247,8 +261,13 @@ const OrganisationManagement = () => {
           roleGroupId: formData.roleGroupId,
         };
         await updateOrganisation(payload);
-        enqueueSnackbar("Organisation updated successfully!", {
+        notify({
+          message: res?.message || "Organisation updated successfully!",
           variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
         });
         setEditDialogOpen(false);
         setEditingOrg(null);
@@ -259,8 +278,13 @@ const OrganisationManagement = () => {
           roleGroupId: formData.roleGroupId,
         };
         await createOrganisation(payload);
-        enqueueSnackbar("Organisation created successfully!", {
+        notify({
+          message: res?.message || "Organisation created successfully!",
           variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
         });
         setAddDialogOpen(false);
       }
@@ -272,7 +296,15 @@ const OrganisationManagement = () => {
       const errorMessage = editingOrg
         ? "Failed to update organisation"
         : "Failed to create organisation";
-      enqueueSnackbar(errorMessage, { variant: "error" });
+      notify({
+        message: errorMessage,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+
       console.error("Error:", err);
     } finally {
       setSubmitting(false);
@@ -298,8 +330,13 @@ const OrganisationManagement = () => {
 
     try {
       await deleteOrganisation(orgToDelete.orgId);
-      enqueueSnackbar("Organisation deleted successfully", {
+      notify({
+        message: res?.message || "Organisation deleted successfully!",
         variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
       });
       setOrganisations((prev) =>
         prev.filter((org) => org.orgId !== orgToDelete.orgId)
@@ -309,7 +346,14 @@ const OrganisationManagement = () => {
         setPage(page - 1);
       }
     } catch (err) {
-      enqueueSnackbar("Failed to delete organisation", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to delete organisations",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.error("Error:", err);
     } finally {
       setDeleteDialogOpen(false);
@@ -338,8 +382,13 @@ const OrganisationManagement = () => {
         setEditDialogOpen(true);
       }
     } catch (err) {
-      enqueueSnackbar("Failed to fetch organisation details", {
+      notify({
+        message: err?.message || "Failed to fetch organisation details",
         variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
       });
       console.error("Error:", err);
     }
@@ -373,14 +422,6 @@ const OrganisationManagement = () => {
       <Box sx={{ mt: 4, mb: 4 }}>
         {/* Header */}
         <Box sx={{ mb: 4 }}>
-          <Typography
-            variant="h4"
-            component="h1"
-            gutterBottom
-            fontWeight="bold"
-          >
-            Organisation Management
-          </Typography>
           <Typography variant="body1" color="text.secondary">
             {organisations.length === 1
               ? "Total organisation"
@@ -406,12 +447,14 @@ const OrganisationManagement = () => {
             variant="outlined"
             size="small"
             placeholder="Search organisations..."
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon />
+                  </InputAdornment>
+                ),
+              },
             }}
             value={searchTerm}
             onChange={(e) => {
@@ -608,7 +651,7 @@ const OrganisationManagement = () => {
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
               <Grid container spacing={2}>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
                     label="Organisation Name"
@@ -628,7 +671,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
                     label="Organisation Address"
@@ -652,7 +695,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
                     <InputLabel>Role Group</InputLabel>
                     <Select
@@ -719,7 +762,7 @@ const OrganisationManagement = () => {
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
               <Grid container spacing={2}>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
                     label="Organisation Name"
@@ -735,7 +778,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
                     label="Organisation Address"
@@ -756,7 +799,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
                     <InputLabel>Role Group</InputLabel>
                     <Select
@@ -841,17 +884,6 @@ const OrganisationManagement = () => {
   );
 };
 
-const ManageOrganization = () => (
-  <SnackbarProvider
-    maxSnack={3}
-    anchorOrigin={{
-      vertical: "bottom",
-      horizontal: "right",
-    }}
-    dense
-  >
-    <OrganisationManagement />
-  </SnackbarProvider>
-);
+const ManageOrganization = () => <OrganisationManagement />;
 
 export default ManageOrganization;

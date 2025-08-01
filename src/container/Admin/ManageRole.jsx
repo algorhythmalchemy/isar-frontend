@@ -31,7 +31,7 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import SearchIcon from "@mui/icons-material/Search";
-import { SnackbarProvider, useSnackbar } from "notistack";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
 import {
   getAllRoles,
@@ -75,7 +75,7 @@ const RoleGroupsTab = () => {
   const [roleGroupName, setRoleGroupName] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const { enqueueSnackbar } = useSnackbar();
+  const { notify } = useNotifier();
 
   const { userInfo } = useAuth();
   const username = userInfo?.userId?.toLowerCase();
@@ -102,7 +102,14 @@ const RoleGroupsTab = () => {
       }
     } catch (err) {
       console.error("Failed to fetch role groups", err);
-      enqueueSnackbar("Failed to fetch role groups", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to fetch role groups",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } finally {
       setLoading(false);
     }
@@ -137,15 +144,27 @@ const RoleGroupsTab = () => {
     setSubmitting(true);
     try {
       await addRoleGroup({ roleGroupName: trimmedName, createdBy: username });
-      enqueueSnackbar("Role group created successfully!", {
+      notify({
+        message: res?.message || "Role group created successfully!",
         variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
       });
       setRoleGroupName("");
       setAddDialogOpen(false);
       fetchRoleGroups();
       setPage(0);
     } catch (err) {
-      enqueueSnackbar("Failed to create role group.", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to create role group.",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.error("Error:", err);
     } finally {
       setSubmitting(false);
@@ -168,14 +187,26 @@ const RoleGroupsTab = () => {
         roleGroupId: roleGroupToEdit.roleGroupId,
         roleGroupName: trimmedName,
       });
-      enqueueSnackbar("Role group updated successfully!", {
+      notify({
+        message: res?.message || "Role group updated successfully!",
         variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
       });
       setRoleGroupName("");
       setEditDialogOpen(false);
       fetchRoleGroups();
     } catch (err) {
-      enqueueSnackbar("Failed to update role group.", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to update role group.",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       console.error("Error:", err);
     } finally {
       setSubmitting(false);
@@ -187,9 +218,15 @@ const RoleGroupsTab = () => {
 
     try {
       await deleteRoleGroup(roleGroupToDelete.roleGroupId);
-      enqueueSnackbar("Role group deleted successfully", {
+      notify({
+        message: res?.message || "Role group deleted successfully!",
         variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
       });
+
       setRoleGroups((prev) =>
         prev.filter(
           (group) => group.roleGroupId !== roleGroupToDelete.roleGroupId
@@ -199,7 +236,15 @@ const RoleGroupsTab = () => {
         setPage(page - 1);
       }
     } catch (err) {
-      enqueueSnackbar("Failed to delete role group.", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to delete role group.",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+
       console.error("Error:", err);
     } finally {
       setDeleteDialogOpen(false);
@@ -294,12 +339,14 @@ const RoleGroupsTab = () => {
             variant="outlined"
             size="small"
             placeholder="Search role groups..."
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon />
+                  </InputAdornment>
+                ),
+              },
             }}
             value={searchTerm}
             onChange={(e) => {
@@ -580,7 +627,6 @@ const RolesTab = () => {
   const [orderBy, setOrderBy] = useState("roleName");
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  const { enqueueSnackbar } = useSnackbar();
 
   useEffect(() => {
     fetchRoles();
@@ -598,7 +644,14 @@ const RolesTab = () => {
       }
     } catch (err) {
       console.error("Failed to fetch roles", err);
-      enqueueSnackbar("Failed to fetch roles", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to fetch roles",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } finally {
       setLoading(false);
     }
@@ -614,7 +667,14 @@ const RolesTab = () => {
       }
     } catch (err) {
       console.error("Failed to fetch role groups", err);
-      enqueueSnackbar("Failed to fetch role groups", { variant: "error" });
+      notify({
+        message: err?.message || "Failed to fetch role groups",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     }
   };
 
@@ -702,12 +762,14 @@ const RolesTab = () => {
             variant="outlined"
             size="small"
             placeholder="Search roles..."
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon />
+                  </InputAdornment>
+                ),
+              },
             }}
             value={searchTerm}
             onChange={(e) => {
@@ -824,17 +886,6 @@ const RolesTab = () => {
   );
 };
 
-const ManageRole = () => (
-  <SnackbarProvider
-    maxSnack={3}
-    anchorOrigin={{
-      vertical: "bottom",
-      horizontal: "right",
-    }}
-    dense
-  >
-    <RoleManagement />
-  </SnackbarProvider>
-);
+const ManageRole = () => <RoleManagement />;
 
 export default ManageRole;
