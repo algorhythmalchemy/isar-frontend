@@ -46,8 +46,6 @@ const DashboardHEI = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
 
-  console.log("DashboardHEI Role", role);
-
   useEffect(() => {
     const fetchData = async () => {
       try {

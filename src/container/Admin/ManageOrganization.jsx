@@ -104,7 +104,7 @@ const OrganisationManagement = () => {
         message: err?.message || "Failed to fetch organisations",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -128,7 +128,7 @@ const OrganisationManagement = () => {
         message: err?.message || "Failed to fetch role groups",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -206,19 +206,49 @@ const OrganisationManagement = () => {
       ? Math.max(0, (1 + page) * rowsPerPage - filteredOrganisations.length)
       : 0;
 
+  // const validateForm = (data) => {
+  //   const newErrors = {};
+
+  //   if (!data.orgName.trim()) {
+  //     newErrors.orgName = "Organisation name is required";
+  //   } else if (data.orgName.length < 3) {
+  //     newErrors.orgName = "Organisation name must be at least 3 characters";
+  //   }
+
+  //   if (!data.orgAddress.trim()) {
+  //     newErrors.orgAddress = "Organisation address is required";
+  //   }
+
+  //   if (!data.roleGroupId) {
+  //     newErrors.roleGroupId = "Role group must be selected";
+  //   }
+
+  //   return newErrors;
+  // };
+
   const validateForm = (data) => {
     const newErrors = {};
 
+    // Validate orgName (5-250 chars, A-Za-z.()/',& -)
     if (!data.orgName.trim()) {
       newErrors.orgName = "Organisation name is required";
-    } else if (data.orgName.length < 3) {
-      newErrors.orgName = "Organisation name must be at least 3 characters";
+    } else if (data.orgName.length < 5 || data.orgName.length > 250) {
+      newErrors.orgName = "Must be between 5-250 characters";
+    } else if (!/^[A-Za-z.()/',& \ -]+$/.test(data.orgName)) {
+      newErrors.orgName = "Only alphabets, spaces and .()/',&- are allowed";
     }
 
+    // Validate orgAddress (5-250 chars, A-Za-z0-9.()/',& -)
     if (!data.orgAddress.trim()) {
       newErrors.orgAddress = "Organisation address is required";
+    } else if (data.orgAddress.length < 5 || data.orgAddress.length > 250) {
+      newErrors.orgAddress = "Must be between 5-250 characters";
+    } else if (!/^[A-Za-z0-9.()/',& \ -]+$/.test(data.orgAddress)) {
+      newErrors.orgAddress =
+        "Only alphabets, numbers, spaces and .()/',&- are allowed";
     }
 
+    // Validate roleGroupId
     if (!data.roleGroupId) {
       newErrors.roleGroupId = "Role group must be selected";
     }
@@ -260,12 +290,12 @@ const OrganisationManagement = () => {
           orgAddress: formData.orgAddress.trim(),
           roleGroupId: formData.roleGroupId,
         };
-        await updateOrganisation(payload);
+        const res = await updateOrganisation(payload);
         notify({
           message: res?.message || "Organisation updated successfully!",
           variant: "success",
           anchorOrigin: {
-            vertical: "top",
+            vertical: "bottom",
             horizontal: "right",
           },
         });
@@ -277,12 +307,12 @@ const OrganisationManagement = () => {
           orgAddress: formData.orgAddress.trim(),
           roleGroupId: formData.roleGroupId,
         };
-        await createOrganisation(payload);
+        const res = await createOrganisation(payload);
         notify({
           message: res?.message || "Organisation created successfully!",
           variant: "success",
           anchorOrigin: {
-            vertical: "top",
+            vertical: "bottom",
             horizontal: "right",
           },
         });
@@ -300,7 +330,7 @@ const OrganisationManagement = () => {
         message: errorMessage,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -329,12 +359,12 @@ const OrganisationManagement = () => {
     if (!orgToDelete) return;
 
     try {
-      await deleteOrganisation(orgToDelete.orgId);
+      const res = await deleteOrganisation(orgToDelete.orgId);
       notify({
         message: res?.message || "Organisation deleted successfully!",
         variant: "success",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -350,7 +380,7 @@ const OrganisationManagement = () => {
         message: err?.message || "Failed to delete organisations",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -386,7 +416,7 @@ const OrganisationManagement = () => {
         message: err?.message || "Failed to fetch organisation details",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -479,7 +509,7 @@ const OrganisationManagement = () => {
             <Table>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "grey.50" }}>
-                  <TableCell>
+                  {/* <TableCell>
                     <TableSortLabel
                       active={orderBy === "orgId"}
                       direction={orderBy === "orgId" ? order : "asc"}
@@ -489,7 +519,7 @@ const OrganisationManagement = () => {
                         ID
                       </Typography>
                     </TableSortLabel>
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell>
                     <TableSortLabel
                       active={orderBy === "orgName"}
@@ -546,7 +576,7 @@ const OrganisationManagement = () => {
                       hover
                       sx={{ "&:hover": { backgroundColor: "action.hover" } }}
                     >
-                      <TableCell>
+                      {/* <TableCell>
                         <Chip
                           label={org.orgId}
                           size="small"
@@ -554,7 +584,7 @@ const OrganisationManagement = () => {
                           color="primary"
                           onClick={() => {}}
                         />
-                      </TableCell>
+                      </TableCell> */}
                       <TableCell>
                         <Typography variant="body2">{org.orgName}</Typography>
                       </TableCell>

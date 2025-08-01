@@ -361,9 +361,6 @@ const ManageUser = () => {
     if (user) {
       setEditMode(true);
       setSelectedUser(user);
-
-      console.log("User being edited:", user); // Check if status exists
-
       formik.setValues({
         username: user.userName,
         firstName: user.firstName,

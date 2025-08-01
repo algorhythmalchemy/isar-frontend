@@ -46,9 +46,6 @@ const RoleManagement = () => {
   return (
     <Container maxWidth="xl">
       <Box sx={{ mt: 4, mb: 4 }}>
-        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
-          Role Management
-        </Typography>
         <Tabs
           value={activeTab}
           onChange={(e, newValue) => setActiveTab(newValue)}
@@ -106,7 +103,7 @@ const RoleGroupsTab = () => {
         message: err?.message || "Failed to fetch role groups",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -119,6 +116,8 @@ const RoleGroupsTab = () => {
     if (!name.trim()) return "Role group name is required.";
     if (name.length < 3) return "Name must be at least 3 characters long.";
     if (name.length > 50) return "Name must not exceed 50 characters.";
+    if (!/^[a-zA-Z\s]+$/.test(name))
+      return "Only alphabets and spaces are allowed.";
     if (
       roleGroups.some(
         (group) =>
@@ -143,12 +142,15 @@ const RoleGroupsTab = () => {
     setError("");
     setSubmitting(true);
     try {
-      await addRoleGroup({ roleGroupName: trimmedName, createdBy: username });
+      const res = await addRoleGroup({
+        roleGroupName: trimmedName,
+        createdBy: username,
+      });
       notify({
         message: res?.message || "Role group created successfully!",
         variant: "success",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -161,7 +163,7 @@ const RoleGroupsTab = () => {
         message: err?.message || "Failed to create role group.",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -183,7 +185,7 @@ const RoleGroupsTab = () => {
     setError("");
     setSubmitting(true);
     try {
-      await updateRoleGroup({
+      const res = await updateRoleGroup({
         roleGroupId: roleGroupToEdit.roleGroupId,
         roleGroupName: trimmedName,
       });
@@ -191,7 +193,7 @@ const RoleGroupsTab = () => {
         message: res?.message || "Role group updated successfully!",
         variant: "success",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -203,7 +205,7 @@ const RoleGroupsTab = () => {
         message: err?.message || "Failed to update role group.",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -217,12 +219,12 @@ const RoleGroupsTab = () => {
     if (!roleGroupToDelete) return;
 
     try {
-      await deleteRoleGroup(roleGroupToDelete.roleGroupId);
+      const res = await deleteRoleGroup(roleGroupToDelete.roleGroupId);
       notify({
         message: res?.message || "Role group deleted successfully!",
         variant: "success",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -240,7 +242,7 @@ const RoleGroupsTab = () => {
         message: err?.message || "Failed to delete role group.",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -648,7 +650,7 @@ const RolesTab = () => {
         message: err?.message || "Failed to fetch roles",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
@@ -671,7 +673,7 @@ const RolesTab = () => {
         message: err?.message || "Failed to fetch role groups",
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
+          vertical: "bottom",
           horizontal: "right",
         },
       });
