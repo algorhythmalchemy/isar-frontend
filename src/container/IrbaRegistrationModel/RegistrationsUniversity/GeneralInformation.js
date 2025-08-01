@@ -58,6 +58,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
+import { validationSchema } from "./GeneralvalidationUniversity";
 
 function hasClarificationMessage(fieldsArray) {
   if (!Array.isArray(fieldsArray)) {
@@ -194,65 +195,65 @@ export default function GeneralInformation({
     });
   });
 
-  const validationSchema = Yup.object({
-    institutionDetails: Yup.object({
-      name: ClarificationSchema,
-      aisheCertificateDocument: ClarificationSchema,
-      addressLine1: ClarificationSchema,
-      // addressLine2: ClarificationSchema,
-      townOrCity: ClarificationSchema,
-      district: ClarificationSchema,
-      state: ClarificationSchema,
-      pincode: ClarificationSchema,
-      locationType: ClarificationSchema,
-      websiteUrl: ClarificationSchema,
-    }),
-    qualityAssuranceDetails: Yup.object({
-      iqacDirectorName: ClarificationSchema,
-      directorDesignation: ClarificationSchema,
-      primaryMobileNumber: ClarificationSchema,
-      alternateMobileNumber: ClarificationSchema,
-      officialEmailId: ClarificationSchema,
-      alternateEmailId: ClarificationSchema,
-    }),
+  // const validationSchema = Yup.object({
+  //   institutionDetails: Yup.object({
+  //     name: ClarificationSchema,
+  //     aisheCertificateDocument: ClarificationSchema,
+  //     addressLine1: ClarificationSchema,
+  //     // addressLine2: ClarificationSchema,
+  //     townOrCity: ClarificationSchema,
+  //     district: ClarificationSchema,
+  //     state: ClarificationSchema,
+  //     pincode: ClarificationSchema,
+  //     locationType: ClarificationSchema,
+  //     websiteUrl: ClarificationSchema,
+  //   }),
+  //   qualityAssuranceDetails: Yup.object({
+  //     iqacDirectorName: ClarificationSchema,
+  //     directorDesignation: ClarificationSchema,
+  //     primaryMobileNumber: ClarificationSchema,
+  //     alternateMobileNumber: ClarificationSchema,
+  //     officialEmailId: ClarificationSchema,
+  //     alternateEmailId: ClarificationSchema,
+  //   }),
 
-    communicationDetails: Yup.object({
-      headOfInstitution: ClarificationSchema,
-      headDesignation: ClarificationSchema,
-      // alternateMobileNumber: ClarificationSchema,
-      // alternateEmailId: ClarificationSchema,
-    }),
+  //   communicationDetails: Yup.object({
+  //     headOfInstitution: ClarificationSchema,
+  //     headDesignation: ClarificationSchema,
+  //     // alternateMobileNumber: ClarificationSchema,
+  //     // alternateEmailId: ClarificationSchema,
+  //   }),
 
-    classification: Yup.object({
-      natureByAct: ClarificationSchema,
-      specialStatus: ClarificationSchema,
-      natureByManagement: ClarificationSchema,
+  //   classification: Yup.object({
+  //     natureByAct: ClarificationSchema,
+  //     specialStatus: ClarificationSchema,
+  //     natureByManagement: ClarificationSchema,
 
-      genderClassification: ClarificationSchema,
-      type: ClarificationSchema,
-      discipline: ClarificationSchema,
-    }),
+  //     genderClassification: ClarificationSchema,
+  //     type: ClarificationSchema,
+  //     discipline: ClarificationSchema,
+  //   }),
 
-    minorityStatusObj: Yup.object({
-      minorityCertificateDocument: ClarificationSchema,
-    }),
+  //   minorityStatusObj: Yup.object({
+  //     minorityCertificateDocument: ClarificationSchema,
+  //   }),
 
-    studentEnrollment: Yup.object({
-      male: ClarificationSchema,
-      female: ClarificationSchema,
-      transgender: ClarificationSchema,
-      total: ClarificationSchema,
-    }),
+  //   studentEnrollment: Yup.object({
+  //     male: ClarificationSchema,
+  //     female: ClarificationSchema,
+  //     transgender: ClarificationSchema,
+  //     total: ClarificationSchema,
+  //   }),
 
-    accreditationRecords: Yup.array().of(
-      Yup.object({
-        cycle: ClarificationSchema, // only runs your clarification logic
-        grade: ClarificationSchema, // same here
-        cgpa: ClarificationSchema, // same here
-        declarationDate: ClarificationSchema, // same here
-      })
-    ),
-  });
+  //   accreditationRecords: Yup.array().of(
+  //     Yup.object({
+  //       cycle: ClarificationSchema, // only runs your clarification logic
+  //       grade: ClarificationSchema, // same here
+  //       cgpa: ClarificationSchema, // same here
+  //       declarationDate: ClarificationSchema, // same here
+  //     })
+  //   ),
+  // });
 
   const formik = useFormik({
     initialValues: {
@@ -894,7 +895,22 @@ export default function GeneralInformation({
         );
     }
   }, [previewData]);
-
+  const handleGenderSpecificChange = (e) => {
+    // Find the corresponding object to get the label text
+    const { name, value } = e.target;
+    const selectedOption = genderTypeforUniversity.find(
+      (opt) => opt.value === value
+    );
+    const selectedLabel = selectedOption ? selectedOption.label : "";
+    // First, update the value of the dropdown itself
+    setFieldValue(name, value);
+    // Now, apply the conditional logic based on the *label* of the selection
+    if (selectedLabel === "Women's University") {
+      setFieldValue("maleStudents", "0");
+    } else if (selectedLabel === "Men's College") {
+      setFieldValue("femaleStudents", "0");
+    }
+  };
   return (
     <Box>
       {/* <FeildShower
@@ -3299,7 +3315,7 @@ export default function GeneralInformation({
                 label={"Select"}
                 name={"genderSpecific"}
                 value={values["genderSpecific"]}
-                onChange={handleChange}
+                onChange={(e) => handleGenderSpecificChange(e)}
                 onBlur={formik.handleBlur}
                 error={
                   touched["genderSpecific"] && Boolean(errors["genderSpecific"])
@@ -3846,112 +3862,138 @@ export default function GeneralInformation({
                     disabled,
                     placeholder,
                     calrificationName,
-                  }) => (
-                    <Grid
-                      size={{ xs: 6, sm: 3, md: 3 }}
-                      key={name}
-                      display="flex"
-                      flexDirection="column"
-                    >
-                      <Typography variant="body1" fontWeight={500} mb={0.5}>
-                        {label}
-                      </Typography>
-                      <TextField
-                        autoComplete="off"
-                        // required
-                        type="number"
-                        fullWidth
-                        name={name}
-                        placeholder={placeholder}
-                        value={values[name]}
-                        onChange={(e) => {
-                          const value = e.target.value;
-                          if (Number(value) < 0) return;
-                          handleChange(e);
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "-" || e.key === "e" || e.key === "+") {
-                            e.preventDefault(); // block "-", "e", "+"
-                          }
-                        }}
-                        // inputProps={{ min: 0 }}
-                        onBlur={handleBlur}
-                        error={touched[name] && Boolean(errors[name])}
-                        helperText={touched[name] && errors[name]}
-                        sx={textField}
-                        disabled={
-                          !formik?.values?.studentEnrollment?.[label1]
-                            ?.isClarificationRequired || status
-                        }
-                      />
+                  }) => {
+                    const selectedGenderOption = genderTypeforUniversity.find(
+                      (opt) => opt.value === values.genderSpecific
+                    );
+                    const selectedGenderLabel = selectedGenderOption
+                      ? selectedGenderOption.label
+                      : "";
 
-                      {formik?.values?.studentEnrollment?.[label1]
-                        ?.isClarificationRequired && !status ? (
-                        <>
-                          <Typography
-                            component="div"
-                            color="error"
-                            variant="body2"
-                            sx={{ wordBreak: "break-word" }}
-                          >
-                            {
-                              formik?.values?.studentEnrollment?.[label1]
-                                ?.clarificationMessage
+                    // --- 3. Update the disabled logic to use the label ---
+                    const isFieldDisabled =
+                      disabled ||
+                      (name === "maleStudents" &&
+                        selectedGenderLabel === "Women's University") ||
+                      (name === "femaleStudents" &&
+                        selectedGenderLabel === "Men's College");
+
+                    return (
+                      <Grid
+                        size={{ xs: 6, sm: 3, md: 3 }}
+                        key={name}
+                        display="flex"
+                        flexDirection="column"
+                      >
+                        <Typography variant="body1" fontWeight={500} mb={0.5}>
+                          {label}
+                        </Typography>
+                        <TextField
+                          autoComplete="off"
+                          // required
+                          type="number"
+                          fullWidth
+                          name={name}
+                          placeholder={placeholder}
+                          value={values[name]}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            if (Number(value) < 0) return;
+                            handleChange(e);
+                          }}
+                          onKeyDown={(e) => {
+                            if (
+                              e.key === "-" ||
+                              e.key === "e" ||
+                              e.key === "+"
+                            ) {
+                              e.preventDefault(); // block "-", "e", "+"
                             }
-                          </Typography>
-                          <FormControl component="fieldset" fullWidth>
-                            <TextField
-                              sx={textAreaStyle}
-                              label="Clarification message"
-                              multiline
-                              rows={2}
-                              name={`studentEnrollment[${label1}].clarificationResponse`}
-                              value={
-                                getIn(
-                                  formik.values,
-                                  `studentEnrollment[${label1}].clarificationResponse`
-                                ) || ""
+                          }}
+                          // inputProps={{ min: 0 }}
+                          onBlur={handleBlur}
+                          error={touched[name] && Boolean(errors[name])}
+                          helperText={touched[name] && errors[name]}
+                          sx={textField}
+                          disabled={
+                            !formik?.values?.studentEnrollment?.[label1]
+                              ?.isClarificationRequired ||
+                            status ||
+                            disabled ||
+                            isFieldDisabled
+                          }
+                        />
+
+                        {formik?.values?.studentEnrollment?.[label1]
+                          ?.isClarificationRequired &&
+                        !status &&
+                        label1 !== "total" ? (
+                          <>
+                            <Typography
+                              component="div"
+                              color="error"
+                              variant="body2"
+                              sx={{ wordBreak: "break-word" }}
+                            >
+                              {
+                                formik?.values?.studentEnrollment?.[label1]
+                                  ?.clarificationMessage
                               }
-                              onChange={formik.handleChange}
-                              onBlur={formik.handleBlur}
-                              error={Boolean(
-                                getIn(
-                                  formik.touched,
-                                  `studentEnrollment[${label1}].clarificationResponse`
-                                ) &&
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="Clarification message"
+                                multiline
+                                rows={2}
+                                name={`studentEnrollment[${label1}].clarificationResponse`}
+                                value={
+                                  getIn(
+                                    formik.values,
+                                    `studentEnrollment[${label1}].clarificationResponse`
+                                  ) || ""
+                                }
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                error={Boolean(
+                                  getIn(
+                                    formik.touched,
+                                    `studentEnrollment[${label1}].clarificationResponse`
+                                  ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `studentEnrollment[${label1}].clarificationResponse`
+                                    )
+                                )}
+                                helperText={
+                                  getIn(
+                                    formik.touched,
+                                    `studentEnrollment[${label1}].clarificationResponse`
+                                  ) &&
                                   getIn(
                                     formik.errors,
                                     `studentEnrollment[${label1}].clarificationResponse`
                                   )
-                              )}
-                              helperText={
-                                getIn(
-                                  formik.touched,
-                                  `studentEnrollment[${label1}].clarificationResponse`
-                                ) &&
-                                getIn(
-                                  formik.errors,
-                                  `studentEnrollment[${label1}].clarificationResponse`
-                                )
-                              }
-                            />
-                          </FormControl>
-                        </>
-                      ) : formik?.values?.studentEnrollment?.[label1]
-                          ?.isClarificationRequired && status ? (
-                        <CommonMessageBox
-                          message={
-                            formik?.values?.studentEnrollment?.[label1]
-                              ?.clarificationMessage
-                          }
-                          reply={getIn(
-                            formik.values,
-                            `studentEnrollment[${label1}].clarificationResponse`
-                          )}
-                        />
-                      ) : null}
-                    </Grid>
-                  )
+                                }
+                              />
+                            </FormControl>
+                          </>
+                        ) : formik?.values?.studentEnrollment?.[label1]
+                            ?.isClarificationRequired && status ? (
+                          <CommonMessageBox
+                            message={
+                              formik?.values?.studentEnrollment?.[label1]
+                                ?.clarificationMessage
+                            }
+                            reply={getIn(
+                              formik.values,
+                              `studentEnrollment[${label1}].clarificationResponse`
+                            )}
+                          />
+                        ) : null}
+                      </Grid>
+                    );
+                  }
                 )}
               </Box>
             </Grid>
@@ -4486,7 +4528,7 @@ export default function GeneralInformation({
                   variant="contained"
                   color="warning"
                   type="submit"
-                  disabled={hasClarificationMessage(summaryData) || status}
+                  disabled={!hasClarificationMessage(summaryData) || status}
                 >
                   Update
                 </Button>

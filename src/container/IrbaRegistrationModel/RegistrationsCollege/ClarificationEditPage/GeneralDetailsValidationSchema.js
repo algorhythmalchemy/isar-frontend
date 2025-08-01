@@ -426,12 +426,12 @@ export const validationSchema = Yup.object({
         then: (schema) => schema.required("Clarification response is required"),
       }),
     }),
-    female: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) => schema.required("Clarification response is required"),
-      }),
-    }),
+    // female: Yup.object({
+    //   clarificationResponse: Yup.string().when("isClarificationRequired", {
+    //     is: true,
+    //     then: (schema) => schema.required("Clarification response is required"),
+    //   }),
+    // }),
     transgender: Yup.object({
       clarificationResponse: Yup.string().when("isClarificationRequired", {
         is: true,

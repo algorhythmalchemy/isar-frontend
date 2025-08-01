@@ -90,11 +90,11 @@ export default function DeclarationPayment({
       otherwise: () => Yup.string().notRequired(),
     }),
 
-    gstNumberClarificationResponse: Yup.string().when([], {
-      is: () => gstNumber.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
-      otherwise: () => Yup.string().notRequired(),
-    }),
+    // gstNumberClarificationResponse: Yup.string().when([], {
+    //   is: () => gstNumber.isClarificationRequired,
+    //   then: () => Yup.string().required("Clarification response is required"),
+    //   otherwise: () => Yup.string().notRequired(),
+    // }),
     affidavitUgcOthrFileId: Yup.string()
       .nullable() // Allows the initial value to be null without causing an error
       .required("File is required"),

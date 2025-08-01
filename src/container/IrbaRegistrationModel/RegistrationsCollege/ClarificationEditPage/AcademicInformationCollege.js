@@ -2540,11 +2540,10 @@ export default function AcademicInformationCollege({
                                 multiline
                                 rows={2}
                                 name={`ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`}
-                                value={
-                                  values[
-                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
@@ -2651,11 +2650,10 @@ export default function AcademicInformationCollege({
                                   multiline
                                   rows={2}
                                   name={`ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`}
-                                  value={
-                                    values[
-                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
-                                    ]
-                                  }
+                                  value={getIn(
+                                    values,
+                                    `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                  )}
                                   onChange={(e) =>
                                     formik.setFieldValue(
                                       `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
