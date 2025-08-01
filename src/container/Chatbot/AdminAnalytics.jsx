@@ -915,7 +915,7 @@ const Analytics = () => {
       {/* Header with Stats */}
       <Box sx={{ mb: 4 }}>
         <Grid container spacing={3} sx={{ mb: 3 }}>
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -963,7 +963,7 @@ const Analytics = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1011,7 +1011,7 @@ const Analytics = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1111,7 +1111,7 @@ const Analytics = () => {
       {/* Categories Cards */}
       {/* {activeTab === 0 && (
         <Grid container spacing={3} sx={{ mb: 4 }}>
-          <Grid item xs={12} lg={6}>
+          <Grid size={{xs:12,sm:6,md:4}}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1135,7 +1135,7 @@ const Analytics = () => {
               <CardContent>
                 <Grid container spacing={2}>
                   {Object.entries(categoryData).map(([sector, count]) => (
-                    <Grid item xs={6} sm={4} md={3} key={sector}>
+                    <Grid size={{xs:12,sm:6,md:4}} key={sector}>
                       <Card
                         sx={{
                           background:
@@ -1227,7 +1227,7 @@ const Analytics = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12} lg={6}>
+          <Grid size={{xs:12,sm:6,md:4}}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1295,7 +1295,7 @@ const Analytics = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{xs:12,sm:6,md:4}}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1379,7 +1379,7 @@ const Analytics = () => {
       {activeTab === 0 && (
         <Grid container spacing={3}>
           {/* Active Times Card */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1526,7 +1526,7 @@ const Analytics = () => {
       {activeTab === 1 && (
         <Grid container spacing={3}>
           {/* Users List Card */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Card
               sx={{
                 borderRadius: 3,
@@ -1556,16 +1556,18 @@ const Analytics = () => {
                       placeholder="Search users..."
                       value={searchTerm}
                       onChange={handleSearch}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <Search fontSize="small" />
-                          </InputAdornment>
-                        ),
-                        sx: {
-                          borderRadius: 2,
-                          bgcolor: "background.paper",
-                          width: 220,
+                      slotProps={{
+                        input: {
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <Search fontSize="small" />
+                            </InputAdornment>
+                          ),
+                          sx: {
+                            borderRadius: 2,
+                            bgcolor: "background.paper",
+                            width: 220,
+                          },
                         },
                       }}
                       variant="outlined"

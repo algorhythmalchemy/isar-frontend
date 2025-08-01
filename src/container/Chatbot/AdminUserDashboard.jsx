@@ -516,11 +516,13 @@ const AdminUserDashboard = () => {
                   placeholder="Search users..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <Search sx={{ color: "grey.400", mr: 1 }} />
-                    ),
-                    sx: { borderRadius: 2 },
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <Search sx={{ color: "grey.400", mr: 1 }} />
+                      ),
+                      sx: { borderRadius: 2 },
+                    },
                   }}
                 />
 

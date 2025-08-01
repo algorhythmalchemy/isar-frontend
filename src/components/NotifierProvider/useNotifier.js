@@ -1,12 +1,12 @@
 // hooks/useNotifier.js
-import { useSnackbar } from 'notistack';
+import { useSnackbar } from "notistack";
 
 export default function useNotifier() {
   const { enqueueSnackbar, closeSnackbar } = useSnackbar();
 
   const notify = ({
     message,
-    variant = 'default',
+    variant = "default",
     autoHideDuration = 7000,
     preventDuplicate = true,
     ...options
