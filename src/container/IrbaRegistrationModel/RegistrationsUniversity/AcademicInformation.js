@@ -55,6 +55,7 @@ import * as Yup from "yup";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
+import { useTranslation } from "react-i18next";
 
 export default function AcademicInformation({
   previewData,
@@ -67,7 +68,7 @@ export default function AcademicInformation({
 }) {
   const { userInfo } = useAuth();
   const router = useRouter();
-
+  const { t } = useTranslation();
   const userRegId = userInfo?.family_name;
 
   useEffect(() => {
@@ -348,19 +349,19 @@ export default function AcademicInformation({
       label: "Section 2(f) of the UGC Act",
       name: "section2f",
       showFileAndDate: true,
-      label: "section2f",
+      label: t("section2f"),
     },
     {
       label: "Section 12B of the UGC Act",
       name: "section12B",
       showFileAndDate: true,
-      label: "section12b",
+      label: t("section12b"),
     },
     {
       label: "Section 3 of the UGC Act",
       name: "section3",
       showFileAndDate: true,
-      label: "section3",
+      label: t("section3"),
     },
   ];
 
@@ -1135,9 +1136,11 @@ export default function AcademicInformation({
             <Grid size={12}>
               <FormControl required>
                 <Typography variant="h6">
-                  3.1 Does the university offer any programmes recognized by any
-                  other Statutory Regulatory Authority (SRA)
-                  {requireSpan()}
+                  3.1{" "}
+                  {t(
+                    "Does_the_university_offer_any_programmes_recognized_by_any_other_Statutory_Regulatory_Authority"
+                  )}{" "}
+                  ({t("SRA")}){requireSpan()}
                 </Typography>
                 <RadioGroup
                   sx={{ mt: 1, color: "grey" }}
@@ -1152,13 +1155,13 @@ export default function AcademicInformation({
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                     disabled={true}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={true}
                   />
                 </RadioGroup>
@@ -1178,7 +1181,7 @@ export default function AcademicInformation({
                         <Grid container spacing={2} rowGap={4}>
                           <Grid size={{ xs: 12, md: 6 }}>
                             <Typography variant="h6">
-                              SRA Recognition
+                              {t("SRA_Recognition")}
                               <HelpTooltip title="(Upload SRA's approval document/s for each programme)" />
                             </Typography>
                             <SelectDropdown
@@ -1188,7 +1191,7 @@ export default function AcademicInformation({
                                   ?.isClarificationRequired || status
                               }
                               fullWidth
-                              label={"Select"}
+                              label={t("select")}
                               name={`sraRecognitions[${index}].sraRecognition`}
                               value={sra?.["sraRecognition"]}
                               onChange={(e) => {
@@ -1539,8 +1542,10 @@ export default function AcademicInformation({
             <Grid size={12}>
               <FormControl required>
                 <Typography variant="h6">
-                  3.2 Does the university have a duly recognized Regional
-                  Centre/Offshore/off campus/multiple campus/PG Center
+                  3.2{" "}
+                  {t(
+                    "Does_the_university_have_a_duly_recognized_Regional_Centre_Offshore_off_campus_multiple_campus_PG_Center"
+                  )}
                   {requireSpan()}
                 </Typography>
                 <RadioGroup
@@ -1561,13 +1566,13 @@ export default function AcademicInformation({
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                     disabled={true}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={true}
                   />
                 </RadioGroup>
@@ -1586,7 +1591,7 @@ export default function AcademicInformation({
                     <Grid container spacing={2} rowGap={4}>
                       <Grid size={{ xs: 12, md: 6 }}>
                         <Typography variant="h6">
-                          Name of the Campus/Centre
+                          {t("Name_of_the_Campus_Centre")}
                         </Typography>
                         <TextField
                           disabled={true}
@@ -1611,8 +1616,9 @@ export default function AcademicInformation({
 
                       <Grid size={{ xs: 12, md: 6 }}>
                         <Typography variant="h6">
-                          Upload UGC/MoE approval letter/provision in the
-                          university act
+                          {t(
+                            "Upload_UGC_MoE_approval_letter_provision_in_the_university_act"
+                          )}
                         </Typography>
                         <Box
                           display="flex"
@@ -1693,18 +1699,18 @@ export default function AcademicInformation({
                               color="black"
                               px={1}
                             >
-                              Country
+                              {t("Country")}
                             </Typography>
                             <FormControlLabel
                               value="yes"
                               control={<Radio sx={{ color: "grey" }} />}
-                              label="India"
+                              label={t("India")}
                               disabled={true}
                             />
                             <FormControlLabel
                               value="no"
                               control={<Radio sx={{ color: "grey" }} />}
-                              label="Other"
+                              label={t("Other")}
                               disabled={true}
                             />
                           </RadioGroup>
@@ -1713,7 +1719,7 @@ export default function AcademicInformation({
                           <SelectDropdown
                             disabled={true}
                             fullWidth
-                            label="Select"
+                            label={t("select")}
                             name={`campuses[${index}].state`}
                             value={campus.state}
                             onChange={handleChange}
@@ -1763,12 +1769,12 @@ export default function AcademicInformation({
                       </Grid>
 
                       <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
-                        <Typography variant="h6">Address</Typography>
+                        <Typography variant="h6">{t("Address")}</Typography>
                         <TextField
                           disabled={true}
                           autoComplete="off"
                           fullWidth
-                          label="Address"
+                          label={t("Address")}
                           name={`campuses[${index}].address`}
                           value={campus.address}
                           onChange={handleChange}
@@ -1823,7 +1829,7 @@ export default function AcademicInformation({
             {/*3.3 Recognition Details  */}
             <Grid size={12}>
               <Typography variant="h6">
-                3.3 Recognition Details
+                3.3 {t("Recognition_Details")}
                 {requireSpan()}
               </Typography>
             </Grid>
@@ -1855,13 +1861,13 @@ export default function AcademicInformation({
                       }
                       sx={{ color: "grey" }}
                     >
-                      {["Yes", "No", "Not Applicable"].map((option) => (
+                      {["Yes", "No", "Not_Applicable"].map((option) => (
                         <FormControlLabel
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
                           disabled={true}
-                          label={option}
+                          label={t(option)}
                         />
                       ))}
                     </RadioGroup>
@@ -2076,7 +2082,8 @@ export default function AcademicInformation({
                             }
                             fullWidth
                             views={["year", "month", "day"]}
-                            label="Select date (DD-MM-YYYY)"
+                            // label="Select date (DD-MM-YYYY)"
+                            label={`${t("Select_Date")} (MM-YYYY)`}
                             name={dateKey}
                             value={
                               values[dateKey] ? dayjs(values[dateKey]) : null
@@ -2189,8 +2196,10 @@ export default function AcademicInformation({
             {/*3.4 Is the university direct under the purview of the parent Ministry/Authority?*/}
             <Grid size={12}>
               <Typography variant="h6">
-                3.4 Is the university direct under the purview of the parent
-                Ministry/Authority?
+                3.4{" "}
+                {t(
+                  "Is_the_university_direct_under_the_purview_of_the_parent_Ministry_Authority"
+                )}
                 {requireSpan()}
               </Typography>
               <FormControl component="fieldset">
@@ -2216,13 +2225,13 @@ export default function AcademicInformation({
                     disabled="true"
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled="true"
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                   />
                 </RadioGroup>
                 {touched.isUniversityministry &&
@@ -2248,7 +2257,7 @@ export default function AcademicInformation({
                     <FormControlLabel
                       value="State"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="State"
+                      label={t("State")}
                       disabled={
                         !formik?.values?.parentMinistryJurisdiction
                           ?.jurisdictionType?.isClarificationRequired || status
@@ -2257,7 +2266,7 @@ export default function AcademicInformation({
                     <FormControlLabel
                       value="Central"
                       control={<Radio sx={{ color: "grey" }} />}
-                      label="Central"
+                      label={t("Central")}
                       disabled={
                         !formik?.values?.parentMinistryJurisdiction
                           ?.jurisdictionType?.isClarificationRequired || status
@@ -2349,7 +2358,7 @@ export default function AcademicInformation({
                         .nameOfTheMinistry?.isClarificationRequired || status
                     }
                     fullWidth
-                    label="Select"
+                    label={t("select")}
                     name="nameofministry"
                     value={values.nameofministry}
                     onChange={handleChange}
@@ -2566,8 +2575,7 @@ export default function AcademicInformation({
             {values.isSRA === "yes" && (
               <Grid size={12}>
                 <Typography variant="h6">
-                  3.5 Programme Details?
-                  {requireSpan()}
+                  3.5 {t("Programme_Details")} ?{requireSpan()}
                 </Typography>
               </Grid>
             )}
@@ -2575,14 +2583,16 @@ export default function AcademicInformation({
               <Grid size={12}>
                 <Box sx={{ p: 1 }}>
                   <Typography variant="subtitle1" pb={2}>
-                    Number of programmes (level-wise).
+                    {t("Number_of_programmes")} ({t("level_wise")}).
                   </Typography>
 
                   {values.programmes?.map((prog, pIndex) => (
                     <Box key={`programme-${pIndex}`}>
                       <Grid container spacing={2} alignItems="center">
                         <Grid size={5}>
-                          <Typography variant="subtitle1">Level</Typography>
+                          <Typography variant="subtitle1">
+                            {t("Level")}
+                          </Typography>
                           <SelectDropdown
                             disabled={
                               !formik?.values?.totalProgramsByLevel?.[pIndex]?.[
@@ -2689,7 +2699,7 @@ export default function AcademicInformation({
 
                         <Grid size={5}>
                           <Typography variant="subtitle1">
-                            No. of Programmes
+                            {t("Number_of_programmes")}
                           </Typography>
                           <TextField
                             disabled={
@@ -2851,7 +2861,7 @@ export default function AcademicInformation({
                                 <Grid container spacing={2}>
                                   <Grid size={12}>
                                     <Typography variant="subtitle1" mt={2}>
-                                      List of programmes {dIndex + 1}
+                                      {t("List_of_programmes")} {dIndex + 1}
                                     </Typography>
                                   </Grid>
                                   {/* Degree (Select) */}
@@ -2865,7 +2875,7 @@ export default function AcademicInformation({
                                     }}
                                   >
                                     <Typography variant="subtitle1">
-                                      Degree
+                                      {t("Degree")}
                                     </Typography>
                                     <SelectDropdown
                                       disabled={
@@ -3012,7 +3022,7 @@ export default function AcademicInformation({
                                     }}
                                   >
                                     <Typography variant="subtitle1">
-                                      Specialization
+                                      {t("Specialization")}
                                       <HelpTooltip
                                         title={
                                           'Enter "Not Applicable" If you do not have any Specialization'
@@ -3155,7 +3165,7 @@ export default function AcademicInformation({
                                     }}
                                   >
                                     <Typography variant="subtitle1">
-                                      Department{" "}
+                                      {t("Department")}{" "}
                                       <HelpTooltip
                                         title={
                                           'Enter "Not Applicable" If you do not have any Department'
@@ -3292,7 +3302,7 @@ export default function AcademicInformation({
                                     }}
                                   >
                                     <Typography variant="subtitle1">
-                                      SRA Recognition
+                                      {t("SRA_Recognition")}
                                     </Typography>
                                     <SelectDropdown
                                       disabled={
@@ -3455,7 +3465,7 @@ export default function AcademicInformation({
                 type="submit"
                 disabled={!hasClarificationMessage(summaryData) || status}
               >
-                Update
+                {t("Update")}
               </Button>
             </Grid>
           </Grid>

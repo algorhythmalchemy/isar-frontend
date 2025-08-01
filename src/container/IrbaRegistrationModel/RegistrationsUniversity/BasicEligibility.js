@@ -46,6 +46,7 @@ import { formatToMonthInput } from "@/utils/helper";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
+import { useTranslation } from "react-i18next";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -81,6 +82,7 @@ export default function BasicEligibilityCollege({
   const userRegId = userInfo?.family_name;
   const router = useRouter();
   const institutionId = userInfo?.instituteId;
+  const { t } = useTranslation();
 
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -586,9 +588,10 @@ export default function BasicEligibilityCollege({
           <Grid container spacing={2}>
             <Grid size={12}>
               <Typography variant="h6">
-                1.1 There is a copy of Affidavit, please refer to the Affidavit
-                and read the content before proceeding and you would be required
-                to submit at the end of the registration.
+                1.1{" "}
+                {t(
+                  "There is a copy of Affidavit please refer to the Affidavit and read the content before proceeding and you would be required to submit at the end of the registration"
+                )}
               </Typography>
             </Grid>
             <Grid size={12}>
@@ -619,14 +622,14 @@ export default function BasicEligibilityCollege({
                       lineHeight: "24.3px",
                     }}
                   >
-                    Download Template
+                    {t("Download Template")}
                   </Typography>
                 </Button>
               </Box>
             </Grid>
             <Grid size={12}>
               <Typography variant="h6">
-                1.2 Month and Year of Establishment of the University{" "}
+                1.2 {t("Month and Year of Establishment of the University")}{" "}
                 {requireSpan()}
                 <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
               </Typography>
@@ -639,7 +642,8 @@ export default function BasicEligibilityCollege({
                     status
                   }
                   views={["year", "month"]} // 👈 Allows only Month-Year selection
-                  label="Select date (MM-YYYY)"
+                  // label="Select date (MM-YYYY)"
+                  label={`${t("Select_Date")} (MM-YYYY)`}
                   name="doeotuDate"
                   value={
                     values.doeotuDate
@@ -830,8 +834,10 @@ export default function BasicEligibilityCollege({
             <Grid size={12}>
               <FormControl>
                 <Typography id="demo-bostugrad" variant="h6">
-                  1.3 Whether the College has record of atleast two batches of
-                  students graduated?
+                  1.3{" "}
+                  {t(
+                    "Whether_the_College_has_record_of_atleast_two_batches_of_students_graduated"
+                  )}
                   {requireSpan()}
                 </Typography>
                 <RadioGroup
@@ -846,13 +852,13 @@ export default function BasicEligibilityCollege({
                     disabled={true}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled={true}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                   />
                 </RadioGroup>
                 {touched?.bostugrad && errors?.bostugrad && (
@@ -875,7 +881,7 @@ export default function BasicEligibilityCollege({
                         error={touched.startYear1 && Boolean(errors.startYear1)}
                       >
                         <InputLabel id="startYear1-label">
-                          Latest Batch
+                          {t("latest batch")}
                         </InputLabel>
                         <Select
                           disabled={
@@ -976,7 +982,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        Second latest Batch
+                        {t("Second latest batch")}
                       </InputLabel>
                       <Select
                         disabled={
@@ -1094,7 +1100,7 @@ export default function BasicEligibilityCollege({
                   color="warning"
                   disabled={!hasClarificationMessage(summaryData) || status}
                 >
-                  Update
+                  {t("Update")}
                 </Button>
               </Grid>
             </Grid>
