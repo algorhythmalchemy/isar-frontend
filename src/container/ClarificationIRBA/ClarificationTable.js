@@ -354,7 +354,7 @@ const ClarificationTable = ({
                             </Button>
                           )}
                       </Grid>
-                      {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
+                      {/* {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
                         <Grid size="auto">
                           <Button
                             variant="contained"
@@ -367,7 +367,7 @@ const ClarificationTable = ({
                             {t("Extend")}
                           </Button>
                         </Grid>
-                      )}
+                      )} */}
                       {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
                         index === data.length - 1 && (
                           <Grid size="auto">
