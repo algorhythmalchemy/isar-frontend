@@ -430,7 +430,7 @@ const StudentDetailsU = () => {
                 <ListItemIcon sx={{ minWidth: "20px" }}>
                   <FiberManualRecordIcon sx={{ fontSize: 8, color: "red" }} />
                 </ListItemIcon>
-                <ListItemText primary={t(item)} />
+                <ListItemText primary={item} />
               </ListItem>
             ))}
           </List>

@@ -48,7 +48,7 @@ const GlobalNotesCard = ({ noteHeading }) => {
               <ListItemIcon sx={{ minWidth: "30px" }}>
                 <FiberManualRecordIcon sx={{ fontSize: 8, color: "red" }} />
               </ListItemIcon>
-              <ListItemText primary={t(item)} />
+              <ListItemText primary={item} />
             </ListItem>
           ))}
         </List>

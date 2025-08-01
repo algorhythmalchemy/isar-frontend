@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-import { submitPaymentForISARAC } from "./ISARAffiliateCollege/ISARAffiliateAPIServices";
+import { submitPaymentForISARAFC } from "./ISARAffiliateCollege/ISARAffiliateAPIServices";
 import { submitPaymentForISARATC } from "./ISARAutonomousCollege/ISARAutonomousAPIServices";
 import { submitPaymentForISARU } from "./ISARUniversity/ISARUniversityAPIServices";
 
@@ -38,7 +38,7 @@ function PaymentForISAR({ disabledForThePayment, type }) {
           response = await submitPaymentForISARATC();
           break;
         case "affiliate":
-          response = await submitPaymentForISARAC();
+          response = await submitPaymentForISARAFC();
           break;
         case "university":
           response = await submitPaymentForISARU();
