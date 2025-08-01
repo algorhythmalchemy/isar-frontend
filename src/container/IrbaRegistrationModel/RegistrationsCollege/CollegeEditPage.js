@@ -24,6 +24,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import DialogContentText from "@mui/material/DialogContentText";
 import Divider from "@mui/material/Divider";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import { useTranslation } from "react-i18next";
 
 function CollegeEditPage({
   status,
@@ -32,6 +33,7 @@ function CollegeEditPage({
   summaryData,
 }) {
   const router = useRouter();
+  const { t } = useTranslation();
   const [requireFieldData, setRequireFieldData] = useState({});
   const { notify } = useNotifier();
   const [expandedIndex, setExpandedIndex] = useState(null);
@@ -45,10 +47,10 @@ function CollegeEditPage({
   const isCollege = institutionType === "College";
 
   const dynamicPreviewSteps = [
-    "Basic Eligibility",
-    isCollege ? "General Details" : "General Information",
-    isCollege ? "Academic Details" : "Academic Information",
-    "Declaration & Payment",
+    "Basic_Eligibility",
+    isCollege ? "General_Details" : "General_Information",
+    isCollege ? "Acadamic_Details" : "Acadamic_Information",
+    "Declaration_Payment",
   ];
 
   function hasPendingClarification(obj) {
@@ -124,7 +126,7 @@ function CollegeEditPage({
 
   const renderEditComponent = (stepName) => {
     switch (stepName) {
-      case "Basic Eligibility":
+      case "Basic_Eligibility":
         return (
           <BasicEligibilityCollege
             previewData={previewData}
@@ -140,7 +142,7 @@ function CollegeEditPage({
             }
           />
         );
-      case "General Details":
+      case "General_Details":
         return (
           <GeneralInformationCollege
             previewData={previewData}
@@ -156,7 +158,7 @@ function CollegeEditPage({
             }
           />
         );
-      case "Academic Details":
+      case "Acadamic_Details":
         return (
           <AcademicInformationCollege
             previewData={previewData}
@@ -172,7 +174,7 @@ function CollegeEditPage({
             }
           />
         );
-      case "Declaration & Payment":
+      case "Declaration_Payment":
         return (
           <DeclarationPaymentCollege
             previewData={previewData}
@@ -197,11 +199,11 @@ function CollegeEditPage({
       <Grid size={12} mt={2}>
         <Divider variant="middle">
           <Typography variant="h6" color="info">
-            IRBA{" "}
+            {t("IRBA")}{" "}
             {status == STATUS_CLARIFICATIONS?.CREATE ||
             status == STATUS_CLARIFICATIONS?.REQUIRED
-              ? "Edit Details"
-              : "Submitted history"}
+              ? t("Edit Details")
+              : t("Submitted history")}
           </Typography>
         </Divider>
         {dynamicPreviewSteps?.map((stepName, index) => (
@@ -217,7 +219,7 @@ function CollegeEditPage({
             }}
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Typography variant="h6">{stepName}</Typography>
+              <Typography variant="h6">{t(stepName)}</Typography>
             </AccordionSummary>
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
           </Accordion>

@@ -31,9 +31,11 @@ import {
   UploadImges,
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 export default function TicketRaisingPage() {
   const { userInfo } = useAuth();
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [ticketReslovdopen, setTicketReslovdopen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -189,7 +191,7 @@ export default function TicketRaisingPage() {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        Issue Management System
+        {t("Issue Management System")}
       </Typography>
 
       {/* Ticket History Table */}
@@ -201,14 +203,14 @@ export default function TicketRaisingPage() {
           <TableHead>
             <TableRow sx={{ backgroundColor: "primary.main" }}>
               {[
-                "S.No",
+                t("Number"),
                 // "Ticket Id",
-                "Category Name",
-                "Title",
-                "Description",
-                "Image",
-                "Priority",
-                "Status",
+                t("Category Name"),
+                t("Title"),
+                t("Description"),
+                t("Image"),
+                t("Priority"),
+                t("Status"),
               ].map((hdr) => (
                 <TableCell
                   key={hdr}
@@ -278,7 +280,7 @@ export default function TicketRaisingPage() {
                           sx={{ ml: 1 }}
                           onClick={handleOpen}
                         >
-                          Raise Issue
+                          {t("Raise Issue")}
                         </Button>
                       </Box>
                     )}
@@ -299,7 +301,7 @@ export default function TicketRaisingPage() {
       {/* Raise Ticket Button */}
       <Box textAlign="center">
         <Button variant="contained" onClick={handleOpen}>
-          Raise Issue
+          {t("Raise Issue")}
         </Button>
       </Box>
 

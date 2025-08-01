@@ -59,6 +59,7 @@ import * as Yup from "yup";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
 import { validationSchema } from "./GeneralvalidationUniversity";
+import { useTranslation } from "react-i18next";
 
 function hasClarificationMessage(fieldsArray) {
   if (!Array.isArray(fieldsArray)) {
@@ -83,6 +84,7 @@ export default function GeneralInformation({
   status,
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const { notify } = useNotifier();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -924,7 +926,7 @@ export default function GeneralInformation({
           <Grid container spacing={2} rowGap={3}>
             <Grid size={12}>
               <Typography variant="h6">
-                2.1 Name of the University {requireSpan()}
+                2.1 {t("Name_of_the_University")} {requireSpan()}
                 <HelpTooltip title="(This is the authorized name under which the institution is recognized and functioning)" />
               </Typography>
               <TextField
@@ -1007,7 +1009,7 @@ export default function GeneralInformation({
               ) : null}
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography variant="h6">2.2 AISHE ID</Typography>
+              <Typography variant="h6">2.2 {t("Aishe_ID")}</Typography>
               <TextField
                 autoComplete="off"
                 // required
@@ -1131,7 +1133,7 @@ export default function GeneralInformation({
               ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="h6">2.3 Address Line 1</Typography>
+              <Typography variant="h6">2.3 {t("Address_Line_One")}</Typography>
               <TextField
                 // disabled={true}
                 disabled={
@@ -1221,7 +1223,8 @@ export default function GeneralInformation({
             {/* Address Line 2 */}
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6">
-                Address Line 2 <span style={{ color: "grey" }}>(optional)</span>
+                {t("Address_Line_Two")}{" "}
+                <span style={{ color: "grey" }}>({t("Optional")})</span>
               </Typography>
               <TextField
                 // disabled={true}
@@ -1309,7 +1312,7 @@ export default function GeneralInformation({
 
             {/* State/UT */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">State/UT</Typography>
+              <Typography variant="h6">{t("State_UT")}</Typography>
 
               <SelectDropdown
                 // disabled={true}
@@ -1399,7 +1402,7 @@ export default function GeneralInformation({
 
             {/* District */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">District</Typography>
+              <Typography variant="h6">{t("District")}</Typography>
 
               <SelectDropdown
                 disabled={
@@ -1487,7 +1490,7 @@ export default function GeneralInformation({
 
             {/* Town/City */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">Town/City</Typography>
+              <Typography variant="h6">{t("Town_City")}</Typography>
               <TextField
                 autoComplete="off"
                 disabled={
@@ -1574,7 +1577,7 @@ export default function GeneralInformation({
 
             {/* Pincode */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Typography variant="h6">Pincode</Typography>
+              <Typography variant="h6">{t("Pincode")}</Typography>
               <TextField
                 disabled={
                   !formik?.values?.institutionDetails?.pincode
@@ -1673,7 +1676,7 @@ export default function GeneralInformation({
             <Grid size={12}>
               <FormControl>
                 <Typography variant="h6">
-                  2.4 Location (Type) {requireSpan()}
+                  2.4 {t("Location")} ({t("Type")}) {requireSpan()}
                 </Typography>
                 <RadioGroup
                   row
@@ -1696,7 +1699,7 @@ export default function GeneralInformation({
                           sx={{ color: "grey" }}
                         />
                       }
-                      label={loc}
+                      label={t(loc)}
                     />
                   ))}
                 </RadioGroup>
@@ -1778,7 +1781,7 @@ export default function GeneralInformation({
             {/* Website URL */}
             <Grid size={{ xs: 12 }}>
               <Typography variant="h6">
-                2.5 Website URL {requireSpan()}
+                2.5 {t("Website_Url")} {requireSpan()}
               </Typography>
               <TextField
                 autoComplete="off"
@@ -1869,13 +1872,13 @@ export default function GeneralInformation({
                 <Grid container spacing={2} rowGap={4}>
                   <Grid size={12}>
                     <Typography variant="h6">
-                      2.6 Communication Details
+                      2.6 {t("Communication_Details")}
                     </Typography>
                   </Grid>
                   {/* Head Name */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Name of the Head of the Institution
+                      {t("Name_of_the_Head_of_the_Institution")}
                     </Typography>
                     <TextField
                       disabled={
@@ -1970,7 +1973,7 @@ export default function GeneralInformation({
                   {/* Designation */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Designation
+                      {t("Designation")}
                     </Typography>
                     <TextField
                       disabled={
@@ -2064,7 +2067,7 @@ export default function GeneralInformation({
                   {/* Registered Mobile Number (with +91 and divider) */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Registered Mobile Number
+                      {t("Registered_Mobile_Number")}
                     </Typography>
                     <TextField
                       fullWidth
@@ -2117,7 +2120,7 @@ export default function GeneralInformation({
                   {/* Alternate Mobile Number (with +91 and divider) */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Alternate Number (Optional)
+                      {t("Alternate_Number")} ({t("Optional")})
                     </Typography>
                     <TextField
                       fullWidth
@@ -2250,7 +2253,7 @@ export default function GeneralInformation({
                   {/* Registered Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Registered Official e-mail
+                      {t("Registered_Official_mail")}
                     </Typography>
                     <TextField
                       fullWidth
@@ -2276,7 +2279,7 @@ export default function GeneralInformation({
                   {/* Alternate Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" mb={1}>
-                      Alternate e-mail (Optional)
+                      {t("Alternate_mail")} ({t("Optional")})
                     </Typography>
                     <TextField
                       disabled={
@@ -2376,7 +2379,7 @@ export default function GeneralInformation({
                 <Grid container spacing={2} rowGap={4}>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      2.7 Name of the IQAC Director {requireSpan()}
+                      2.7 {t("Name_of_the_IQAC_Director")} {requireSpan()}
                     </Typography>
                     <TextField
                       autoComplete="off"
@@ -2470,7 +2473,7 @@ export default function GeneralInformation({
                   {/* 2. Designation */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Designation {requireSpan()}
+                      {t("Designation")} {requireSpan()}
                     </Typography>
                     <TextField
                       disabled={
@@ -2567,7 +2570,7 @@ export default function GeneralInformation({
                   {/* 3. Mobile Number */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Mobile Number {requireSpan()}
+                      {t("Mobile_Number")} {requireSpan()}
                     </Typography>
                     <TextField
                       disabled={
@@ -2698,7 +2701,7 @@ export default function GeneralInformation({
                   {/* 4. Alternate Mobile */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Alternate Number
+                      {t("Alternate_Number")}
                     </Typography>
                     <TextField
                       disabled={
@@ -2829,7 +2832,7 @@ export default function GeneralInformation({
                   {/* 5. Official Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Official e-mail {requireSpan()}
+                      {t("Official_mail")} {requireSpan()}
                     </Typography>
                     <TextField
                       disabled={
@@ -2921,7 +2924,7 @@ export default function GeneralInformation({
                   {/* 6. Alternate Email */}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="h6" gutterBottom>
-                      Alternate e-mail
+                      {t("Alternate_mail")}
                     </Typography>
                     <TextField
                       disabled={
@@ -3016,7 +3019,7 @@ export default function GeneralInformation({
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6">
-                2.8 Nature of the University (Established as per Act){" "}
+                2.8 {t("Nature_of_the_University_Established_as_per_Act")}{" "}
                 {requireSpan()}
               </Typography>
               <SelectDropdown
@@ -3026,7 +3029,7 @@ export default function GeneralInformation({
                   !formik?.values?.classification?.natureByAct
                     ?.isClarificationRequired || status
                 }
-                label={"Select"}
+                label={t("select")}
                 name={"natureOfUniversityAct"}
                 value={values["natureOfUniversityAct"]}
                 onChange={handleChange}
@@ -3124,14 +3127,16 @@ export default function GeneralInformation({
               ) : null}
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="h6">2.9 Special Status (If any) </Typography>
+              <Typography variant="h6">
+                2.9 {t("Special_Status")} ({t("If_any")}){" "}
+              </Typography>
               <SelectDropdown
                 disabled={
                   !formik?.values?.classification?.specialStatus
                     ?.isClarificationRequired || status
                 }
                 fullWidth
-                label={"Select"}
+                label={t("select")}
                 name={"specialStatus"}
                 value={values["specialStatus"]}
                 onChange={handleChange}
@@ -3211,7 +3216,8 @@ export default function GeneralInformation({
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
-                2.10 Nature of the University (by Management) {requireSpan()}
+                2.10 {t("Nature_of_the_University")} ({t("By_Management")}){" "}
+                {requireSpan()}
               </Typography>
               <SelectDropdown
                 disabled={
@@ -3220,7 +3226,7 @@ export default function GeneralInformation({
                 }
                 fullWidth
                 // required
-                label={"Select"}
+                label={t("select")}
                 name={"natureByManagement"}
                 value={values["natureByManagement"]}
                 onChange={handleChange}
@@ -3303,7 +3309,7 @@ export default function GeneralInformation({
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
-                2.11 Specify the University by Gender {requireSpan()}
+                2.11 {t("Specify_the_University_by_Gender")} {requireSpan()}
               </Typography>
               <SelectDropdown
                 disabled={
@@ -3312,7 +3318,7 @@ export default function GeneralInformation({
                 }
                 fullWidth
                 // required
-                label={"Select"}
+                label={t("select")}
                 name={"genderSpecific"}
                 value={values["genderSpecific"]}
                 onChange={(e) => handleGenderSpecificChange(e)}
@@ -3397,7 +3403,7 @@ export default function GeneralInformation({
             <Grid size={12}>
               <FormControl>
                 <Typography variant="h6">
-                  2.12 Minority Status of the University {requireSpan()}
+                  2.12 {t("Minority_Status_of_the_University")} {requireSpan()}
                 </Typography>
                 <RadioGroup
                   row
@@ -3417,7 +3423,7 @@ export default function GeneralInformation({
                   <FormControlLabel
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
                         ?.isClarificationRequired || status
@@ -3426,7 +3432,7 @@ export default function GeneralInformation({
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={
                       !formik?.values?.minorityStatusObj?.minorityInstitution
                         ?.isClarificationRequired || status
@@ -3628,7 +3634,7 @@ export default function GeneralInformation({
             <Grid size={{ xs: 12, sm: 6 }}>
               <FormControl required>
                 <Typography variant="h6">
-                  2.13 Type of University {requireSpan()}
+                  2.13 {t("Type_of_University")} {requireSpan()}
                 </Typography>
                 <RadioGroup
                   row
@@ -3640,7 +3646,7 @@ export default function GeneralInformation({
                   <FormControlLabel
                     value="Affiliating"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Affiliating"
+                    label={t("Affiliating")}
                     disabled={
                       !formik?.values?.classification?.type
                         ?.isClarificationRequired || status
@@ -3649,7 +3655,7 @@ export default function GeneralInformation({
                   <FormControlLabel
                     value="Unitary"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Unitary"
+                    label={t("Unitary")}
                     disabled={
                       !formik?.values?.classification?.type
                         ?.isClarificationRequired || status
@@ -3730,7 +3736,8 @@ export default function GeneralInformation({
 
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h6" gutterBottom>
-                2.14 Specify Specific Type (Discipline) {requireSpan()}
+                2.14 {t("Specify_Specific_Type")} ({t("Discipline")}){" "}
+                {requireSpan()}
                 <HelpTooltip title="If the university is offering 50% and above of the programmes in a specific discipline, then it may opt for the specific discipline manual.# All other universities shall apply under general university manual" />
               </Typography>
               <SelectDropdown
@@ -3740,7 +3747,7 @@ export default function GeneralInformation({
                   !formik?.values?.classification?.discipline
                     ?.isClarificationRequired || status
                 }
-                label="Select"
+                label={t("select")}
                 name="specificType"
                 value={values?.specificType}
                 onChange={handleChange}
@@ -3820,27 +3827,27 @@ export default function GeneralInformation({
 
             <Grid size={12}>
               <Typography variant="h6" gutterBottom>
-                2.15 Number of students on roll by gender {requireSpan()}
+                2.15 {t("Number_of_students_on_roll_by_gender")} {requireSpan()}
               </Typography>
 
               <Box display="flex" gap={2} flexWrap="wrap">
                 {[
                   {
-                    label: "Male",
+                    label: t("Male"),
                     name: "maleStudents",
                     placeholder: "Enter the male count",
                     label1: "male",
                     calrificationName: "maleStudentsClarificationResponse",
                   },
                   {
-                    label: "Female",
+                    label: t("Female"),
                     name: "femaleStudents",
                     placeholder: "Enter the Female count",
                     label1: "female",
                     calrificationName: "femaleStudentsClarificationResponse",
                   },
                   {
-                    label: "Transgender",
+                    label: t("Transgender"),
                     name: "transgenderStudents",
                     placeholder: "Enter the Transgender count",
                     label1: "transgender",
@@ -3848,7 +3855,7 @@ export default function GeneralInformation({
                       "transgenderStudentsClarificationResponse",
                   },
                   {
-                    label: "Total",
+                    label: t("Total"),
                     name: "totalStudents",
                     label1: "total",
                     disabled: true,
@@ -4007,7 +4014,7 @@ export default function GeneralInformation({
                 }
               >
                 <Typography variant="h6">
-                  2.16 Are you previously accredited or not ? &nbsp;
+                  2.16 {t("Are_you_previously_accredited_or_not")} &nbsp;
                   <HelpTooltip title="NAAC Accreditation Status" />
                 </Typography>
                 <RadioGroup
@@ -4022,12 +4029,12 @@ export default function GeneralInformation({
                     disabled={true}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                     disabled={isPreviouslyAccreditedToggle}
                   />
                 </RadioGroup>
@@ -4530,7 +4537,7 @@ export default function GeneralInformation({
                   type="submit"
                   disabled={!hasClarificationMessage(summaryData) || status}
                 >
-                  Update
+                  {t("Update")}
                 </Button>
               </Grid>
             </Grid>

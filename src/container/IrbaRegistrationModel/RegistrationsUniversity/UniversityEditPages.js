@@ -27,6 +27,8 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogActions from "@mui/material/DialogActions";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import { useTranslation } from "react-i18next";
+import Divider from "@mui/material/Divider";
 
 function UniversityEditPages({
   previewData,
@@ -36,7 +38,7 @@ function UniversityEditPages({
 }) {
   const { userInfo } = useAuth();
   const [dialogOpen, setDialogOpen] = useState(false);
-
+  const { t } = useTranslation();
   const userRegId = userInfo?.family_name;
   const router = useRouter();
   const [requireFieldData, setRequireFieldData] = useState({});
@@ -49,10 +51,10 @@ function UniversityEditPages({
   const isCollege = institutionType === "College";
 
   const dynamicPreviewSteps = [
-    "Basic Eligibility",
-    isCollege ? "General Details" : "General Information",
-    isCollege ? "Academic Details" : "Academic Information",
-    "Declaration & Payment",
+    "Basic_Eligibility",
+    isCollege ? "General_Details" : "General_Information",
+    isCollege ? "Academic_Details" : "Academic_Information",
+    "Declaration_Payment",
   ];
 
   const statusClarificationUpdate = async () => {
@@ -114,7 +116,7 @@ function UniversityEditPages({
 
   const renderEditComponent = (stepName) => {
     switch (stepName) {
-      case "Basic Eligibility":
+      case "Basic_Eligibility":
         return (
           <BasicEligibility
             previewData={previewData}
@@ -130,8 +132,8 @@ function UniversityEditPages({
             }
           />
         );
-      case "General Information":
-      case "General Details":
+      case "General_Information":
+      case "General_Details":
         return (
           <GeneralInformation
             previewData={previewData}
@@ -147,8 +149,8 @@ function UniversityEditPages({
             }
           />
         );
-      case "Academic Information":
-      case "Academic Details":
+      case "Academic_Information":
+      case "Academic_Details":
         return (
           <AcademicInformation
             previewData={previewData}
@@ -164,7 +166,7 @@ function UniversityEditPages({
             }
           />
         );
-      case "Declaration & Payment":
+      case "Declaration_Payment":
         return (
           <DeclarationPayment
             previewData={previewData}
@@ -188,6 +190,15 @@ function UniversityEditPages({
   return (
     <>
       <Box>
+        <Divider variant="middle">
+          <Typography variant="h6" color="info">
+            {t("IRBA")}{" "}
+            {status == STATUS_CLARIFICATIONS?.CREATE ||
+            status == STATUS_CLARIFICATIONS?.REQUIRED
+              ? t("Edit Details")
+              : t("Submitted history")}
+          </Typography>
+        </Divider>
         {dynamicPreviewSteps?.map((stepName, index) => (
           <Accordion
             key={stepName}
@@ -201,7 +212,7 @@ function UniversityEditPages({
             }}
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Typography variant="h6">{stepName}</Typography>
+              <Typography variant="h6">{t(stepName)}</Typography>
             </AccordionSummary>
             <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
           </Accordion>
@@ -226,7 +237,7 @@ function UniversityEditPages({
                 setDialogOpen(true);
               }}
             >
-              Submit to Coordinator
+              {t("Submit to Coordinator")}
             </Button>
           </Grid>
         </Grid>
@@ -252,7 +263,7 @@ function UniversityEditPages({
             onClick={() => setDialogOpen(false)}
             variant="outlined"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             onClick={statusClarificationUpdate}
@@ -260,7 +271,7 @@ function UniversityEditPages({
             variant="contained"
             autoFocus
           >
-            Submit
+            {t("Submit")}
           </Button>
         </DialogActions>
       </Dialog>
