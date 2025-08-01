@@ -60,9 +60,8 @@ const buildClarificationPayload = (
                 levelId
               );
             } else {
-              console.warn(
-                `Could not find 'levelId' for field "${field}". The value at 'allFormValues.${base}[${index1}].level' is missing. Skipping this field.`
-              );
+              // `Could not find 'levelId' for field "${field}". The value at 'allFormValues.${base}[${index1}].level' is missing. Skipping this field.`
+
               return;
             }
           }
@@ -79,9 +78,8 @@ const buildClarificationPayload = (
     }
 
     if (!dotPath) {
-      console.warn(
-        `No mapping could be determined for clarification field: "${field}". Please check fieldPathMap.`
-      );
+      // `No mapping could be determined for clarification field: "${field}". Please check fieldPathMap.`
+
       return;
     }
     const clarificationValue = {
@@ -204,9 +202,7 @@ export const buildClarificationData = (apiData, formProgrammes = []) => {
         const pIndex = formProgrammes.findIndex((p) => p.level == levelId);
 
         if (pIndex === -1) {
-          console.warn(
-            `Could not find a programme with levelId: ${levelId} in the form state.`
-          );
+          // `Could not find a programme with levelId: ${levelId} in the form state.`
           return;
         }
 

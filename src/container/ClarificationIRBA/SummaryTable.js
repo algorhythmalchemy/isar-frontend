@@ -68,7 +68,6 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
 
   // To keep a running count for the serial number across all sections
   let serialNumber = 0;
-  console.log("groupedTableData", groupedTableData);
 
   return (
     <Grid container spacing={2} justifyContent={"center"}>

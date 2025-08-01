@@ -362,14 +362,13 @@ export default function AcademicInformation({
     const targetElement = fieldRefs.current[refKey];
 
     if (targetElement) {
-      console.log("🎯 Found target element for refKey:", refKey, targetElement);
       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
 
       // Optional: Highlight the element
       targetElement.style.transition = "background-color 0.5s ease-in-out";
       targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
     } else {
-      console.warn("Target element not found for ref key:", refKey);
+      // "Target element not found for ref key:", refKey;
     }
   }, [targetField, formik.values]); // formik.values is important to re-run when fields render
   // useEffect(() => {

@@ -26,12 +26,12 @@ const DataRow = ({ label, value }) => (
       pb: 1,
     }}
   >
-    <Grid item xs={12} md={5}>
+    <Grid size={"auto"}>
       <Typography variant="body1" sx={{ fontWeight: "bold" }}>
         {label}:
       </Typography>
     </Grid>
-    <Grid item xs={12} md={7}>
+    <Grid size="auto">
       <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
         {value}
       </Typography>
@@ -67,7 +67,6 @@ const DynamicStepsUI = ({ previewData, type }) => {
 
         try {
           const mediaId = String(value);
-          console.log("mediaId", mediaId);
 
           if (!mediaId) {
             alert("Invalid file reference.");
