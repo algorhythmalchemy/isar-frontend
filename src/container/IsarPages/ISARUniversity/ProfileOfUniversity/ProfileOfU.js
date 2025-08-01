@@ -8,20 +8,22 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
 import VisibilityIcon from "@mui/icons-material/Visibility";
+import { useTranslation } from "react-i18next";
 
 const profileSections = [
-  { title: "Basic Eligibility", answered: 1, total: 1 },
-  { title: "General Details", answered: 2, total: 2 },
-  { title: "Academic Details", answered: 8, total: 8 },
-  { title: "Declaration & Payment", answered: 8, total: 8 },
+  { title: "Basic_Eligibility", answered: 1, total: 1 },
+  { title: "General_Details", answered: 2, total: 2 },
+  { title: "Acadamic_Details", answered: 8, total: 8 },
+  { title: "Declaration_Payment", answered: 8, total: 8 },
 ];
 
 const ProfileOfU = () => {
+  const { t } = useTranslation();
   return (
     <Box p={2}>
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        Profile of Institution
+        {t("isar_profile")}
       </Typography>
 
       {/* Section List */}
@@ -42,13 +44,13 @@ const ProfileOfU = () => {
           <Box display="flex" alignItems="center">
             <Checkbox checked />
             <Typography variant="body1" fontWeight="bold" color="primary">
-              {index + 1}. {section.title}
+              {index + 1}. {t(section.title)}
             </Typography>
           </Box>
 
           <Grid container alignItems="center" justifyContent="flex-end">
             <Typography variant="body2" color="text.secondary" mr={1}>
-              No.of question Answered: {section.answered}/{section.total}
+              {t("No.of question Answered")}: {section.answered}/{section.total}
             </Typography>
             <IconButton>
               <VisibilityIcon />

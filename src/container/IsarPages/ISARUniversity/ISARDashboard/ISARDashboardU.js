@@ -9,27 +9,29 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
 import VisibilityIcon from "@mui/icons-material/Visibility";
-
-const isarSections = [
-  "Profile of University",
-  "Executive Summary",
-  "Extended Profile",
-  "Quality Attribute Framework (QAF)",
-  "Payment",
-  "Student Details for Survey",
-  "Submit ISAR",
-];
+import { useTranslation } from "react-i18next";
 
 const ISARDashboardU = () => {
+  const { t } = useTranslation();
+
+  const isarSections = [
+    t("Profile of University"),
+    t("Executive Summary"),
+    t("Extended Profile"),
+    t("Quality Attribute Framework (QAF)"),
+    t("Payment"),
+    t("Student Details for Survey"),
+    t("Submit ISAR"),
+  ];
   return (
     <Box p={2}>
       {/* Header with title and button */}
       <Grid container justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="h6" fontWeight="bold">
-          ISAR Dashboard
+          {t("isar_dashboard")}
         </Typography>
         <Button variant="outlined" size="small">
-          Instruction for Institutional Self-Assessment Report (ISAR)
+          {t("Instruction for Institutional Self-Assessment Report (ISAR)")}
         </Button>
       </Grid>
 

@@ -184,7 +184,292 @@ export default function AcademicInformation({
     return Yup.object().shape(shape);
   });
 
-  const validationSchema = Yup.object({
+  const sraFileSchema = Yup.string().required("File is required");
+
+  const sraRecognitionSchema = Yup.object().shape({
+    sraRecognition: Yup.string()
+      .required("SRA Recognition is required")
+      .min(1, "Must select a valid SRA"),
+    isSRAFileId: sraFileSchema,
+  });
+
+  const campusSchema = Yup.object().shape({
+    nameofcampus: Yup.string()
+      .required("Campus name is required")
+      .min(5, "Minimum 5 characters required")
+      .max(200, "Maximum 200 characters allowed")
+      .matches(
+        /^[A-Za-z.\-()/,'& ]+$/,
+        "Only alphabets and the characters . - ( ) / , ' & space are allowed"
+      ),
+
+    uploadUGCFileId: Yup.string().required(
+      "File is required and must be a PDF"
+    ),
+    country: Yup.string().required("Country is required"),
+
+    state: Yup.string().required("State is required"),
+    // .test('state-condition', 'Invalid or missing state', function (value) {
+    //   const { country } = this.parent;
+    //   const regex = /^[A-Za-z.\-(),\/ ]+$/;
+
+    //   if (country === 'India') {
+    //     if (!value || !value.trim()) {
+    //       return this.createError({ message: 'At least one state must be selected for India' });
+    //     }
+    //     return true;
+    //   }
+
+    //   if (!value || value.length > 100 || !regex.test(value)) {
+    //     return this.createError({
+    //       message: 'Only alphabets and . - ( ) / , spaces are allowed (max 100 chars)',
+    //     });
+    //   }
+
+    //   return true;
+    // }
+    // ),
+
+    address: Yup.string()
+      .required("Address is required")
+      .min(10, "Minimum 10 characters required")
+      .max(500, "Maximum 500 characters allowed"),
+  });
+
+  const validationSchema = Yup.object().shape({
+    // 3.1 Does the university offer any programmes...
+    isSRA: Yup.string().required("Please select an option"),
+
+    sraRecognitions: Yup.array().when("isSRA", {
+      is: "yes",
+      then: (schema) =>
+        schema
+          .of(sraRecognitionSchema)
+          .min(1, "At least one SRA recognition is required"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    // 3.2 Does the university have a duly recognized...
+    hasRegionalCentre: Yup.string().required("Please select an option"),
+
+    // FIX: Replaced the complex `.test()` with a clean `.when()` condition.
+    // This entire array is now only validated if hasRegionalCentre is 'yes'.
+
+    campuses: Yup.array().when("hasRegionalCentre", {
+      is: "yes",
+      then: (schema) =>
+        schema.of(campusSchema).min(1, "At least one campus is required"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    // 3.3 Recognition Details
+    // === Section 2(f) ===
+    section2f: Yup.string().required(
+      "Please select an option for Section 2(f) of the UGC Act"
+    ),
+
+    section2fFileId: Yup.string()
+      .nullable()
+      .when("section2f", {
+        is: "Yes",
+        then: (schema) =>
+          schema.required('PDF file is required when section 2(f) is "yes"'),
+        otherwise: (schema) => schema.nullable(),
+      }),
+
+    section2fDate: Yup.string()
+      .nullable()
+      .when("section2f", {
+        is: "Yes",
+        then: (schema) =>
+          schema
+            .required('Date is required when Section 2(f) is "yes"')
+            .test(
+              "is-one-month-after",
+              "Section 2(f) date must be at least 1 month after Date of Establishment",
+              function (value) {
+                const { doeotuDate } = this.options.context;
+                if (!doeotuDate || !value) return true;
+
+                const establishment = dayjs(doeotuDate, "MM-YYYY").startOf(
+                  "month"
+                );
+                const selected = dayjs(value);
+
+                if (!selected.isValid()) return false;
+                // Should be after (doeotu + 1 month - 1 day)
+                return selected.isAfter(
+                  establishment.add(1, "month").subtract(1, "day"),
+                  "day"
+                );
+              }
+            ),
+
+        otherwise: (schema) => schema.nullable(),
+      }),
+    // === Section 12B ===
+    section12B: Yup.string().required(
+      "Please select an option for Section 12(B) of the UGC Act"
+    ),
+    section12BFileId: Yup.string()
+      .nullable()
+      .when("section12B", {
+        is: "Yes",
+        then: (schema) =>
+          schema.required('PDF file is required when section 12(B) is "yes"'),
+        otherwise: (schema) => schema.nullable(),
+      }),
+
+    section12BDate: Yup.string()
+      .nullable()
+      .when("section12B", {
+        is: "Yes",
+        then: (schema) =>
+          schema
+            .required('Date is required when section12B is "yes"')
+            .test(
+              "is-one-month-after",
+              "Section12B date must be at least 1 month after Date of Establishment",
+              function (value) {
+                const { doeotuDate } = this.options.context;
+                if (!doeotuDate || !value) return true;
+
+                const establishment = dayjs(doeotuDate, "MM-YYYY").startOf(
+                  "month"
+                );
+                const selected = dayjs(value);
+
+                if (!selected.isValid()) return false;
+                // Should be after (doeotu + 1 month - 1 day)
+                return selected.isAfter(
+                  establishment.add(1, "month").subtract(1, "day"),
+                  "day"
+                );
+              }
+            ),
+        otherwise: (schema) => schema.nullable(),
+      }),
+
+    // === Section 3 ===
+    section3: Yup.string().required(
+      "Please select an option for Section 3 of the UGC Act"
+    ),
+    // FIX: Corrected the condition from 'section2fDuplicate' to 'section3'.
+    section3FileId: Yup.string()
+      .nullable()
+      .when("section3", {
+        is: "Yes",
+        then: (schema) =>
+          schema.required('PDF file is required when section 3 is "yes"'),
+        otherwise: (schema) => schema.nullable(),
+      }),
+    section3Date: Yup.string()
+      .nullable()
+      .when("section3", {
+        is: "Yes",
+        then: (schema) =>
+          schema
+            .required('Date is required when Section3 Date is "yes"')
+            .test(
+              "is-one-month-after",
+              "Section3 date must be at least 1 month after Date of Establishment",
+              function (value) {
+                const { doeotuDate } = this.options.context;
+                if (!doeotuDate || !value) return true;
+
+                const establishment = dayjs(doeotuDate, "MM-YYYY").startOf(
+                  "month"
+                );
+                const selected = dayjs(value);
+
+                if (!selected.isValid()) return false;
+                // Should be after (doeotu + 1 month - 1 day)
+                return selected.isAfter(
+                  establishment.add(1, "month").subtract(1, "day"),
+                  "day"
+                );
+              }
+            ),
+        otherwise: (schema) => schema.nullable(),
+      }),
+
+    // 3.4 Is the university direct under the purview...
+    isUniversityministry: Yup.string().required(
+      "Please select if the university is under a parent Ministry/Authority"
+    ),
+
+    isUniversitystatecentral: Yup.string().when("isUniversityministry", {
+      is: "yes",
+      then: (schema) => schema.required("Please select State or Center"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    nameofministry: Yup.string().when("isUniversitystatecentral", {
+      is: (val) => val === "state" || val === "central",
+      then: (schema) =>
+        schema.required("Please select the name of the ministry"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+    isministryFileId: Yup.string().when("isUniversitystatecentral", {
+      is: (val) => val === "state" || val === "central",
+      then: (schema) => schema.required("Upload proof of establishment"),
+      otherwise: (schema) => schema.nullable(),
+    }),
+
+    programmes: Yup.array()
+      .of(
+        Yup.object().shape({
+          level: Yup.string().when("numberOfProgrammes", {
+            is: (val) => !!val && parseInt(val, 10) >= 1,
+            then: (schema) => schema.required("Level is required"),
+            otherwise: (schema) => schema.notRequired(),
+          }),
+
+          numberOfProgrammes: Yup.string()
+            .required("No. of Programmes is required")
+            .matches(/^\d+$/, "Only digits are allowed")
+            .test(
+              "max-programmes",
+              "Maximum 10 programmes allowed",
+              (value) => !value || parseInt(value, 10) <= 10
+            ),
+
+          disciplines: Yup.array().when("numberOfProgrammes", {
+            is: (val) => !!val && parseInt(val, 10) >= 1,
+            then: () =>
+              Yup.array()
+                .min(1, "At least one discipline is required")
+                .of(
+                  Yup.object().shape({
+                    degree: Yup.string().required("Degree is required"),
+
+                    specialization: Yup.string()
+                      .required("Specialization is required")
+                      .min(2, "Minimum 2 characters required")
+                      .max(100, "Maximum 100 characters allowed")
+                      .matches(
+                        /^[A-Za-z.\s]+$/,
+                        "Specialization can only contain letters, spaces, and dots."
+                      ),
+
+                    department: Yup.string()
+                      .required("Department is required")
+                      .min(2, "Minimum 2 characters required")
+                      .max(100, "Maximum 100 characters allowed")
+                      .matches(
+                        /^[A-Za-z.\s]+$/,
+                        "Department can only contain letters, spaces, and dots."
+                      ),
+                    sRARecognition: Yup.string().required(
+                      "SRA Recognition is required"
+                    ),
+                  })
+                ),
+            otherwise: () => Yup.array().notRequired(),
+          }),
+        })
+      )
+      .min(1, "At least one programme is required"),
     sraCompliance: Yup.object({
       recognizedPrograms: Yup.array().of(
         Yup.object({

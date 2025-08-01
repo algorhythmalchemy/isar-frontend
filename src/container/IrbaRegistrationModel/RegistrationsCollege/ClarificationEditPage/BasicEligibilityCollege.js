@@ -44,6 +44,7 @@ import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadCompone
 import { maxDate, minYear } from "../validationSchemas";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
+import { useTranslation } from "react-i18next";
 
 /* Icon ends */
 const getAcademicYearOptions = () => {
@@ -81,6 +82,7 @@ export default function BasicEligibilityCollege({
   const userRegId = userInfo?.family_name;
 
   const theme = useTheme();
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
   const [openPopup, setOpenPopup] = useState(false);
@@ -577,10 +579,10 @@ export default function BasicEligibilityCollege({
           <Grid container spacing={2}>
             <Grid size={12}>
               <Typography variant="h6">
-                1.1 Institutions are required to submit an Affidavit related to
-                submission of valid data for IRBA and ISAR. You are required to
-                submit the signed copy of the Affidavit at the end of the IRBA
-                submission. Please read the Affidavit before proceeding further.
+                1.1{" "}
+                {t(
+                  "Institutions are required to submit an Affidavit related to submission of valid data for IRBA and ISAR You are required to submit the signed copy of the Affidavit at the end of the IRBA submission Please read the Affidavit before proceeding further"
+                )}
               </Typography>
             </Grid>
             <Grid size={12}>
@@ -611,14 +613,14 @@ export default function BasicEligibilityCollege({
                       lineHeight: "24.3px",
                     }}
                   >
-                    Download Template
+                    {t("Download Template")}
                   </Typography>
                 </Button>
               </Box>
             </Grid>
             <Grid size={12}>
               <Typography variant="h6">
-                1.2 Month and Year of Establishment of the College{" "}
+                1.2 {t("Month_and_Year_of_Establishment_of_the_College")}{" "}
                 {requireSpan()}
                 <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
               </Typography>
@@ -654,7 +656,8 @@ export default function BasicEligibilityCollege({
                   !fieldEstablishmentInfoDate?.isClarificationRequired || status
                 }
                 views={["year", "month"]} // 👈 Allows only Month-Year selection
-                label="Select date (MM-YYYY)"
+                // label="Select date (MM-YYYY)"
+                label={`${t("Select_Date")} (MM-YYYY)`}
                 name="doeotuDate"
                 value={
                   values.doeotuDate
@@ -707,7 +710,7 @@ export default function BasicEligibilityCollege({
                         fieldEstablishmentInfoDate.isClarificationRequired
                       }
                       sx={textAreaStyle}
-                      label="clarification message"
+                      label={t("Clarification_Message")}
                       name="doeotuDateClarificationResponse"
                       multiline
                       rows={2} // You can adjust this number based on the desired height
@@ -805,7 +808,7 @@ export default function BasicEligibilityCollege({
                         fieldEstablishmentInfoDocument.isClarificationRequired
                       }
                       sx={textAreaStyle}
-                      label="clarification message"
+                      label={t("Clarification_Message")}
                       name="doeotuClarificationResponse"
                       multiline
                       rows={2} // You can adjust this number based on the desired height
@@ -839,8 +842,10 @@ export default function BasicEligibilityCollege({
             <Grid size={12}>
               <FormControl>
                 <Typography id="demo-bostugrad" variant="h6">
-                  1.3 Whether the College has record of atleast two batches of
-                  students graduated?
+                  1.3
+                  {t(
+                    "Whether_the_College_has_record_of_atleast_two_batches_of_students_graduated"
+                  )}
                   {requireSpan()}
                 </Typography>
                 <RadioGroup
@@ -855,13 +860,13 @@ export default function BasicEligibilityCollege({
                     disabled={true}
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="Yes"
+                    label={t("Yes")}
                   />
                   <FormControlLabel
                     disabled={true}
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
-                    label="No"
+                    label={t("No")}
                   />
                 </RadioGroup>
                 {touched?.bostugrad && errors?.bostugrad && (
@@ -900,7 +905,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        Latest Batch
+                        {t("latest batch")}
                       </InputLabel>
                       <Select
                         disabled={
@@ -954,7 +959,7 @@ export default function BasicEligibilityCollege({
                             fieldEstablishmentInfoYear1?.isClarificationRequired
                           }
                           sx={textAreaStyle}
-                          label="clarification message"
+                          label={t("Clarification_Message")}
                           name="startYear1ClarificationResponse"
                           multiline
                           rows={2} // You can adjust this number based on the desired height
@@ -998,7 +1003,7 @@ export default function BasicEligibilityCollege({
                       error={touched.startYear1 && Boolean(errors.startYear1)}
                     >
                       <InputLabel id="startYear1-label">
-                        Second Latest Batch
+                        {t("Second latest batch")}
                       </InputLabel>
                       <Select
                         disabled={
@@ -1068,7 +1073,7 @@ export default function BasicEligibilityCollege({
                             fieldEstablishmentInfoYear2?.isClarificationRequired
                           }
                           sx={textAreaStyle}
-                          label="clarification message"
+                          label={t("Clarification_Message")}
                           name="startYear2ClarificationResponse"
                           multiline
                           rows={2} // You can adjust this number based on the desired height
@@ -1116,7 +1121,7 @@ export default function BasicEligibilityCollege({
                   color="warning"
                   disabled={!hasClarificationMessage(summaryData) || status}
                 >
-                  Update
+                  {t("Update")}
                 </Button>
               </Grid>
             </Grid>
