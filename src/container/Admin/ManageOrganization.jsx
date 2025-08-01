@@ -285,7 +285,7 @@ const OrganisationManagement = () => {
     try {
       if (editingOrg) {
         const payload = {
-          id: formData.orgId,
+          id: formData.id,
           orgName: formData.orgName.trim(),
           orgAddress: formData.orgAddress.trim(),
           roleGroupId: formData.roleGroupId,
@@ -509,7 +509,7 @@ const OrganisationManagement = () => {
             <Table>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "grey.50" }}>
-                  {/* <TableCell>
+                  <TableCell>
                     <TableSortLabel
                       active={orderBy === "orgId"}
                       direction={orderBy === "orgId" ? order : "asc"}
@@ -519,7 +519,7 @@ const OrganisationManagement = () => {
                         ID
                       </Typography>
                     </TableSortLabel>
-                  </TableCell> */}
+                  </TableCell>
                   <TableCell>
                     <TableSortLabel
                       active={orderBy === "orgName"}
@@ -576,7 +576,7 @@ const OrganisationManagement = () => {
                       hover
                       sx={{ "&:hover": { backgroundColor: "action.hover" } }}
                     >
-                      {/* <TableCell>
+                      <TableCell>
                         <Chip
                           label={org.orgId}
                           size="small"
@@ -584,7 +584,7 @@ const OrganisationManagement = () => {
                           color="primary"
                           onClick={() => {}}
                         />
-                      </TableCell> */}
+                      </TableCell>
                       <TableCell>
                         <Typography variant="body2">{org.orgName}</Typography>
                       </TableCell>

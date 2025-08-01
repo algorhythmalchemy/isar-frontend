@@ -122,30 +122,30 @@ const userValidationSchema = Yup.object({
   firstName: Yup.string()
     .matches(
       /^[A-Za-z.()/',& \-\s]{5,250}$/,
-      "Alphabet with space and special character like . ( ) / ' , & - are allowed."
+      "Must be 5-250 characters long and contain only letters, spaces, and special characters (.()/',&-)"
     )
     .required("First name is required"),
   lastName: Yup.string()
     .matches(
       /^[A-Za-z.()/',& \-\s]{5,250}$/,
-      "Alphabet with space and special character like . ( ) / ' , & - are allowed."
+      "Must be 5-250 characters long and contain only letters, spaces, and special characters (.()/',&-)"
     )
     .required("Last name is required"),
   email: Yup.string()
     .matches(
       /[A-Za-z0-9\._%+\-]+@[A-Za-z0-9\.\-]+\.[A-Za-z]{2,}/,
-      "Enter the proper email address"
+      "Must be a valid email address (e.g., user@example.com)"
     )
     .required("Email is required"),
   mobile: Yup.string()
-    .matches(/^[0-9]{10}$/, "Only 10 digit mobile no are allowed")
+    .matches(/^[0-9]{10}$/, "Must be exactly 10 digits (no spaces or symbols)")
     .required("Mobile number is required"),
   orgId: Yup.number()
     .required("Organization is required")
-    .min(1, "Please select an organization"),
+    .min(1, "Must select a valid organization"),
   roleId: Yup.number()
     .required("Role is required")
-    .min(1, "Please select a role"),
+    .min(1, "Must select a valid role"),
   status: Yup.string().required("Status is required"),
 });
 
@@ -182,6 +182,7 @@ const ManageUser = () => {
         ...values,
         mobile: values.mobile.toString(),
         updateBy: userId,
+        status: values.status || "ACTIVE",
       };
 
       if (editMode) {
@@ -405,7 +406,6 @@ const ManageUser = () => {
       setEditMode(false);
       setSelectedUser(null);
       formik.resetForm();
-      formik.setFieldValue("status", "ACTIVE"); // Reset to default
       setFilteredRoles([]);
     }
     setDialogOpen(true);
@@ -997,7 +997,6 @@ const ManageUser = () => {
                   }}
                 />
               </Grid>
-
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
@@ -1019,7 +1018,6 @@ const ManageUser = () => {
                   }}
                 />
               </Grid>
-
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
@@ -1047,7 +1045,6 @@ const ManageUser = () => {
                   }}
                 />
               </Grid>
-
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
@@ -1079,13 +1076,11 @@ const ManageUser = () => {
                   )}
                 </FormControl>
               </Grid>
-
               <input
                 type="hidden"
                 name="roleGroupId"
                 value={formik.values.roleGroupId || ""}
               />
-
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
@@ -1122,46 +1117,57 @@ const ManageUser = () => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                <FormControl
-                  fullWidth
-                  size="small"
-                  error={formik.touched.status && Boolean(formik.errors.status)}
-                >
-                  <InputLabel>Status</InputLabel>
-                  <Select
-                    name="status"
-                    value={formik.values.status}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    label="Status"
-                    sx={{
-                      borderRadius: "12px",
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "12px",
-                      },
-                    }}
+              {editMode && (
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                  <FormControl
+                    fullWidth
+                    size="small"
+                    error={
+                      formik.touched.status && Boolean(formik.errors.status)
+                    }
                   >
-                    {statusOptions.map((option) => (
-                      <MenuItem key={option.value} value={option.value}>
-                        <Box
-                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                        >
-                          {option.value === "ACTIVE" ? (
-                            <CheckCircleIcon color="success" fontSize="small" />
-                          ) : (
-                            <CancelIcon color="error" fontSize="small" />
-                          )}
-                          {option.label}
-                        </Box>
-                      </MenuItem>
-                    ))}
-                  </Select>
-                  {formik.touched.status && formik.errors.status && (
-                    <FormHelperText>{formik.errors.status}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
+                    <InputLabel>Status</InputLabel>
+                    <Select
+                      name="status"
+                      value={formik.values.status}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      label="Status"
+                      sx={{
+                        borderRadius: "12px",
+                        "& .MuiOutlinedInput-root": {
+                          borderRadius: "12px",
+                        },
+                      }}
+                    >
+                      {statusOptions.map((option) => (
+                        <MenuItem key={option.value} value={option.value}>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 1,
+                            }}
+                          >
+                            {option.value === "ACTIVE" ? (
+                              <CheckCircleIcon
+                                color="success"
+                                fontSize="small"
+                              />
+                            ) : (
+                              <CancelIcon color="error" fontSize="small" />
+                            )}
+                            {option.label}
+                          </Box>
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {formik.touched.status && formik.errors.status && (
+                      <FormHelperText>{formik.errors.status}</FormHelperText>
+                    )}
+                  </FormControl>
+                </Grid>
+              )}
             </Grid>
           </DialogContent>
 
