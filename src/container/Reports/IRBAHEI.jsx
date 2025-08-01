@@ -333,7 +333,7 @@ const IRBAReportHEI = () => {
           </Box>
           <Grid container spacing={2}>
             {[...Array(4)].map((_, i) => (
-              <Grid item xs={12} sm={6} key={i}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i}>
                 <Skeleton variant="text" width="80%" height={20} />
                 <Skeleton variant="text" width="60%" height={40} />
               </Grid>
@@ -463,25 +463,25 @@ const IRBAReportHEI = () => {
           <Divider sx={{ my: 2 }} />
 
           <Grid container spacing={3} sx={{ mb: 2 }}>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem
                 label={t("Institution_Type")}
                 value={institute.institutionType}
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem
                 label={t("Sub_Category")}
                 value={institute.subCategory}
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem
                 label={t("Institute_Discipline")}
                 value={institute.instituteDiscipline}
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem label={t("Aishe_ID")} value={institute.mhrdAisheId} />
             </Grid>
           </Grid>

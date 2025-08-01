@@ -70,40 +70,11 @@ export const sidebarItems = [
       },
     ],
   },
-  // {
-  //   text: "Manage DVV",
-  //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
-  // },
-  // {
-  //   text: "Manage Assessment",
-  //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
-  // },
-  // {
-  //   text: "Manage Appeal",
-  //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
-  // },
-  // {
-  //   text: "Manage AQAR",
-  //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
-  // },
   {
     text: "reports",
     type: "accordion",
-    roles: [ROLES?.ALL],
+    roles: [ROLES?.ADMIN, ROLES?.FINANCE],
     children: [
-      // {
-      //   text: "Transaction",
-      //   path: routes?.TRANSACTIONREPORT,
-      //   roles: [ROLES?.ADMIN],
-      // },
       {
         text: "reports_irba",
         path: routes?.IRBAREPORT,
@@ -158,6 +129,31 @@ export const sidebarItems = [
       // },
     ],
   },
+
+  // {
+  //   text: "Manage DVV",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
+  // {
+  //   text: "Manage Assessment",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
+  // {
+  //   text: "Manage Appeal",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
+  // {
+  //   text: "Manage AQAR",
+  //   type: "accordion",
+  //   children: [],
+  //   roles: [ROLES?.ADMIN],
+  // },
 
   // { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
   // {

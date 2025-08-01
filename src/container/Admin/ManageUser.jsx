@@ -666,26 +666,28 @@ const ManageUser = () => {
                 placeholder="Search users..."
                 value={searchTerm}
                 onChange={handleSearchChange}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <SearchIcon color="action" />
-                    </InputAdornment>
-                  ),
-                  endAdornment: searchTerm && (
-                    <InputAdornment position="end">
-                      <IconButton
-                        size="small"
-                        onClick={() => setSearchTerm("")}
-                        edge="end"
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                  sx: {
-                    borderRadius: "12px",
-                    backgroundColor: theme.palette.background.paper,
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon color="action" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: searchTerm && (
+                      <InputAdornment position="end">
+                        <IconButton
+                          size="small"
+                          onClick={() => setSearchTerm("")}
+                          edge="end"
+                        >
+                          <CloseIcon fontSize="small" />
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                    sx: {
+                      borderRadius: "12px",
+                      backgroundColor: theme.palette.background.paper,
+                    },
                   },
                 }}
                 sx={{
@@ -954,7 +956,7 @@ const ManageUser = () => {
         <form onSubmit={formik.handleSubmit}>
           <DialogContent sx={{ py: 3, px: 3 }}>
             <Grid container spacing={3}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="firstName"
@@ -970,12 +972,14 @@ const ManageUser = () => {
                   }
                   variant="outlined"
                   size="small"
-                  InputProps={{
-                    sx: { borderRadius: "12px" },
+                  slotProps={{
+                    input: {
+                      sx: { borderRadius: "12px" },
+                    },
                   }}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="lastName"
@@ -989,13 +993,15 @@ const ManageUser = () => {
                   helperText={formik.touched.lastName && formik.errors.lastName}
                   variant="outlined"
                   size="small"
-                  InputProps={{
-                    sx: { borderRadius: "12px" },
+                  slotProps={{
+                    input: {
+                      sx: { borderRadius: "12px" },
+                    },
                   }}
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="email"
@@ -1009,13 +1015,15 @@ const ManageUser = () => {
                   variant="outlined"
                   size="small"
                   disabled={editMode}
-                  InputProps={{
-                    sx: { borderRadius: "12px" },
+                  slotProps={{
+                    input: {
+                      sx: { borderRadius: "12px" },
+                    },
                   }}
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   name="mobile"
@@ -1032,16 +1040,18 @@ const ManageUser = () => {
                   helperText={formik.touched.mobile && formik.errors.mobile}
                   variant="outlined"
                   size="small"
-                  InputProps={{
-                    sx: { borderRadius: "12px" },
-                    startAdornment: (
-                      <InputAdornment position="start">+91</InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      sx: { borderRadius: "12px" },
+                      startAdornment: (
+                        <InputAdornment position="start">+91</InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
                   size="small"
@@ -1079,7 +1089,7 @@ const ManageUser = () => {
                 value={formik.values.roleGroupId || ""}
               />
 
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
                   size="small"
@@ -1115,7 +1125,7 @@ const ManageUser = () => {
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <FormControl
                   fullWidth
                   size="small"

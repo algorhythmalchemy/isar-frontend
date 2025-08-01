@@ -316,26 +316,28 @@ const ViewCoordinator = () => {
             placeholder="Search coordinators..."
             value={searchTerm}
             onChange={handleSearch}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon color="action" />
-                </InputAdornment>
-              ),
-              endAdornment: searchTerm && (
-                <InputAdornment position="end">
-                  <IconButton
-                    size="small"
-                    onClick={() => setSearchTerm("")}
-                    edge="end"
-                  >
-                    <CloseIcon fontSize="small" />
-                  </IconButton>
-                </InputAdornment>
-              ),
-              sx: {
-                borderRadius: "12px",
-                backgroundColor: theme.palette.background.paper,
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon color="action" />
+                  </InputAdornment>
+                ),
+                endAdornment: searchTerm && (
+                  <InputAdornment position="end">
+                    <IconButton
+                      size="small"
+                      onClick={() => setSearchTerm("")}
+                      edge="end"
+                    >
+                      <CloseIcon fontSize="small" />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+                sx: {
+                  borderRadius: "12px",
+                  backgroundColor: theme.palette.background.paper,
+                },
               },
             }}
             sx={{
@@ -365,7 +367,7 @@ const ViewCoordinator = () => {
       {/* Summary Cards */}
       {!searchTerm && (
         <Grid container spacing={3} sx={{ mb: 4 }}>
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <StyledCard>
               <CardContent>
                 <Box
@@ -399,7 +401,7 @@ const ViewCoordinator = () => {
               </CardContent>
             </StyledCard>
           </Grid>
-          {/* <Grid item xs={12} sm={6} md={3}>
+          {/* <Grid size={{xs:12,sm:6,md:4}}>
             <StyledCard>
               <CardContent>
                 <Box
@@ -439,7 +441,7 @@ const ViewCoordinator = () => {
               </CardContent>
             </StyledCard>
           </Grid> */}
-          {/* <Grid item xs={12} sm={6} md={3}>
+          {/* <Grid size={{xs:12,sm:6,md:4}}>
             <StyledCard>
               <CardContent>
                 <Box
@@ -481,7 +483,7 @@ const ViewCoordinator = () => {
               </CardContent>
             </StyledCard>
           </Grid> */}
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <StyledCard>
               <CardContent>
                 <Box

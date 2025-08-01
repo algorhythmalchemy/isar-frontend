@@ -96,7 +96,7 @@ const DashboardHEI = () => {
     };
 
     fetchData();
-  }, [theme]);
+  }, []);
 
   const COLORS = [
     theme.palette.primary.main,
@@ -528,14 +528,15 @@ const DashboardHEI = () => {
         >
           {/* Registration Overview */}
           <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%",
-            }}
+            size={{ xs: 12, sm: 6, md: 4 }}
+            // item
+            // xs={12}
+            // md={4}
+            // sx={{
+            //   display: "flex",
+            //   flexDirection: "column",
+            //   minWidth: isSmallScreen ? "100%" : "32%",
+            // }}
           >
             <Card
               sx={{
@@ -621,14 +622,15 @@ const DashboardHEI = () => {
 
           {/* Institution Distribution */}
           <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%",
-            }}
+            size={{ xs: 12, sm: 6, md: 4 }}
+            // item
+            // xs={12}
+            // md={4}
+            // sx={{
+            //   display: "flex",
+            //   flexDirection: "column",
+            //   minWidth: isSmallScreen ? "100%" : "32%",
+            // }}
           >
             <Card
               sx={{
@@ -690,14 +692,15 @@ const DashboardHEI = () => {
 
           {/* Notifications (10 activities) */}
           <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "32%",
-            }}
+            size={{ xs: 12, sm: 6, md: 4 }}
+            // item
+            // xs={12}
+            // md={4}
+            // sx={{
+            //   display: "flex",
+            //   flexDirection: "column",
+            //   minWidth: isSmallScreen ? "100%" : "32%",
+            // }}
           >
             <Card
               sx={{
