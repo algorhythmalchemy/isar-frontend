@@ -26,10 +26,12 @@ import { useAuth } from "@/context/AuthContext";
 import {
   getAdminTicketes,
   ReslovedDataAdmin,
-  ReslovedTicket,
   UploadImges,
   PreviewFile,
+  ReplayMeassageTicket,
+  GetReplayDataAdmin,
 } from "@/lib/axiosApiServices";
+import AdminReplyDialog from "./AdminReplyDialog";
 
 export default function TicketPage() {
   const { userInfo } = useAuth();
@@ -43,6 +45,7 @@ export default function TicketPage() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [seeImage, setSeeImage] = useState("");
   const fileInputRef = useRef(null);
+  const [replayData, setReplayData] = useState([]);
 
   const handleOpenView = (data) => {
     setTicketReslovdopen(data);
@@ -69,7 +72,7 @@ export default function TicketPage() {
 
   const ReplayMessage = async (payload) => {
     try {
-      await ReslovedTicket(payload);
+      await ReplayMeassageTicket(payload);
       fetchTickets();
     } catch (error) {
       console.error(error);
@@ -125,7 +128,14 @@ export default function TicketPage() {
   });
 
   const handleFilterChange = (e) => setFilter(e.target.value);
-  const handleReplyClick = (ticket) => {
+
+  const handleReplyClick = async (ticket) => {
+    try {
+      const res = await GetReplayDataAdmin(ticket?.ticketId);
+      setReplayData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
     setSelectedTicket(ticket);
     setOpen(true);
   };
@@ -253,8 +263,14 @@ export default function TicketPage() {
         </Table>
       </TableContainer>
 
+      <AdminReplyDialog
+        open={open}
+        handleToCloseReplay={handleClose}
+        data={replayData}
+      />
+
       {/* Reply Dialog */}
-      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+      {/* <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
         <DialogTitle>Reply to {selectedTicket?.ticketId}</DialogTitle>
         <DialogContent>
           <Box
@@ -304,7 +320,7 @@ export default function TicketPage() {
             Send
           </Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
 
       {/* Image Preview Dialog */}
       <Dialog

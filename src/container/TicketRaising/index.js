@@ -24,6 +24,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import {
   CreateTicket,
+  GetReplayDataUser,
   getReslovedData,
   getTicketCategory,
   getUserTickets,
@@ -32,6 +33,7 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
+import ReplyDialog from "./ReplyDialog";
 
 export default function TicketRaisingPage() {
   const { userInfo } = useAuth();
@@ -47,6 +49,13 @@ export default function TicketRaisingPage() {
   const fileInputRef = useRef(null);
   const [seeImage, setSeeImage] = useState("");
   const [seeDiscrption, setSeeDiscrption] = useState("");
+
+  const [replayMeassage, setReplayMeassage] = useState(false);
+  const [replayData, setReplayData] = useState([]);
+
+  const handleToCloseReplay = () => {
+    setReplayMeassage(false);
+  };
 
   // Toggle description dialog
   const handleToDiscrptionOpen = (data) => {
@@ -80,6 +89,17 @@ export default function TicketRaisingPage() {
       const res = await getReslovedData(ticketId);
       setReslovedData(res);
       setTicketReslovdopen(true);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  //Fetch Replay Data
+  const ShowReplayData = async (ticketId) => {
+    try {
+      const res = await GetReplayDataUser(ticketId);
+      setReplayMeassage(true);
+      setReplayData(res?.data);
     } catch (error) {
       console.error(error);
     }
@@ -265,25 +285,12 @@ export default function TicketRaisingPage() {
                     {row.priority}
                   </TableCell>
                   <TableCell>
-                    {row.status === "OPEN" ? (
-                      "Pending"
-                    ) : (
-                      <Box sx={{ display: "flex" }}>
-                        <Button
-                          variant="contained"
-                          onClick={() => fetchReslovedDataUser(row.ticketId)}
-                        >
-                          View Responses
-                        </Button>
-                        <Button
-                          variant="contained"
-                          sx={{ ml: 1 }}
-                          onClick={handleOpen}
-                        >
-                          {t("Raise Issue")}
-                        </Button>
-                      </Box>
-                    )}
+                    <Button
+                      variant="contained"
+                      onClick={() => ShowReplayData(row.ticketId)}
+                    >
+                      View Responses
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))
@@ -557,6 +564,14 @@ export default function TicketRaisingPage() {
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* Replay Message Dialog */}
+
+      <ReplyDialog
+        open={replayMeassage}
+        handleToCloseReplay={handleToCloseReplay}
+        data={replayData}
+      />
     </Box>
   );
 }

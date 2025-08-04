@@ -1190,7 +1190,7 @@ export const getAdminTicketes = async (userId) => {
   return res && res.data ? res.data : null;
 };
 
-export const ReslovedTicket = async (payload) => {
+export const ReplayMeassageTicket = async (payload) => {
   const token = getAuthToken();
   const path = `/ticketing/comments/create`;
   const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
@@ -1201,6 +1201,27 @@ export const ReslovedDataAdmin = async (ticketId) => {
   const token = getAuthToken();
   const path = `/ticketing/comments/fetch/${ticketId}/admin/`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const GetReplayDataUser = async (ticketId) => {
+  const token = getAuthToken();
+  const path = `/ticketing/tickets/fetch/${ticketId}/user`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const GetReplayDataAdmin = async (ticketId) => {
+  const token = getAuthToken();
+  const path = `/ticketing/tickets/fetch/${ticketId}/admin`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const ClosingIssue = async (ticketId) => {
+  const token = getAuthToken();
+  const path = `/ticketing/tickets/close/${ticketId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path);
   return res && res.data ? res.data : null;
 };
 
