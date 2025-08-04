@@ -38,7 +38,7 @@ const table1 = [
   { id: 6, label: "Playground" },
   { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
   { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Potable drinking water facilities" },
+  { id: 9, label: "Smart class rooms" },
 ];
 
 const table2 = [
