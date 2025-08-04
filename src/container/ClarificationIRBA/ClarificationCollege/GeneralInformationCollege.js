@@ -1306,18 +1306,25 @@ export default function GeneralInformationCollege({
                   name: "maleStudents",
                   refId: "male",
                   placeholder: "Enter the male count",
+                  disabled:
+                    values["genderSpecific"] === "Women's College"
+                      ? true
+                      : false,
                 },
                 {
                   label: "Female",
                   name: "femaleStudents",
                   refId: "female",
                   placeholder: "Enter the female count",
+                  disabled:
+                    values["genderSpecific"] === "Men's College" ? true : false,
                 },
                 {
                   label: "Transgender",
                   name: "transgenderStudents",
                   refId: "transgender",
                   placeholder: "Enter the transgender count",
+                  disabled: false,
                 },
                 {
                   label: "Total",
@@ -1336,25 +1343,42 @@ export default function GeneralInformationCollege({
                     {t(label)}
                   </Typography>
                   <Box ref={(el) => (fieldRefs.current[refId] = el)}>
-                    <ClarifiableField
-                      viewOnly={viewOnly}
-                      fieldName={name}
-                      fieldLabel={label}
-                      values={values}
-                      openClarificationDialog={openClarificationDialog}
-                    >
-                      <TextField
-                        disabled={clarificationId}
-                        autoComplete="off"
-                        required
-                        type="number"
-                        fullWidth
-                        name={name}
-                        placeholder={placeholder}
-                        value={values[name] || 0}
-                        sx={textField}
-                      />
-                    </ClarifiableField>
+                    {disabled ? (
+                      <Box>
+                        <TextField
+                          disabled={clarificationId}
+                          autoComplete="off"
+                          required
+                          type="number"
+                          fullWidth
+                          name={name}
+                          placeholder={placeholder}
+                          value={values[name] || 0}
+                          sx={textField}
+                        />
+                      </Box>
+                    ) : (
+                      <ClarifiableField
+                        viewOnly={viewOnly}
+                        fieldName={name}
+                        fieldLabel={label}
+                        values={values}
+                        openClarificationDialog={openClarificationDialog}
+                      >
+                        {" "}
+                        <TextField
+                          disabled={clarificationId}
+                          autoComplete="off"
+                          required
+                          type="number"
+                          fullWidth
+                          name={name}
+                          placeholder={placeholder}
+                          value={values[name] || 0}
+                          sx={textField}
+                        />
+                      </ClarifiableField>
+                    )}
                   </Box>
                 </Grid>
               ))}

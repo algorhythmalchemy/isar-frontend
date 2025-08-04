@@ -71,6 +71,7 @@ const ClarificationDialog = ({
           You’re entering clarification for: <strong>{fieldLabel}</strong>
         </Typography>
         <TextField
+          autoComplete="off"
           fullWidth
           multiline
           autoFocus
