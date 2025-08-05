@@ -165,11 +165,11 @@ export default function TicketPage() {
                 // "Ticket Id",
                 "Category",
                 "Title",
-                "Subject",
+                // "Subject",
                 "Description",
                 "Image",
                 "Priority",
-                "Status",
+                // "Status",
                 "Action",
               ].map((h) => (
                 <TableCell
@@ -201,9 +201,9 @@ export default function TicketPage() {
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.title}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.subject}
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.description}
                   </TableCell>
@@ -230,25 +230,17 @@ export default function TicketPage() {
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.priority}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.status}
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell>
-                    {row.status === "OPEN" ? (
-                      <Button
-                        size="small"
-                        onClick={() => handleReplyClick(row)}
-                      >
-                        Reply
-                      </Button>
-                    ) : (
-                      <Button
-                        size="small"
-                        onClick={() => fetchReslovedDataAdmin(row.ticketId)}
-                      >
-                        Resolved
-                      </Button>
-                    )}
+                    <Button
+                      size="small"
+                      onClick={() => handleReplyClick(row)}
+                      variant="contained"
+                    >
+                      View
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))
