@@ -48,7 +48,6 @@ const AdminDashboard = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
-  // console.log("AdminDashboard Role", role);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -56,22 +55,36 @@ const AdminDashboard = () => {
         setLoading(true);
         const responseData = await getDashboardStatistics();
         const response = responseData.data.dashboard;
-        // console.log(response);
         if (response && response.success) {
           const transformedData = {
-            cards: response.data.cards.map((card) => ({
-              ...card,
-              bgColor:
-                card.title === "Total IRBA"
-                  ? theme.palette.warning.main
-                  : theme.palette.success.main,
-              icon:
-                card.title === "Total IRBA" ? (
-                  <SchoolIcon />
-                ) : (
-                  <CheckCircleIcon />
-                ),
-            })),
+            cards: [
+              // First card - Total IRBA
+              {
+                ...response.data.cards[0],
+                title: "Total IRBA",
+                bgColor: theme.palette.warning.main,
+                icon: <SchoolIcon />,
+                college: response.data.cards[0].college,
+                university: response.data.cards[0].university,
+                value: response.data.cards[0].value,
+              },
+              // Second card - Total ISAR
+              {
+                ...response.data.cards[1],
+                title: "Total ISAR",
+                bgColor: theme.palette.success.main,
+                icon: <CheckCircleIcon />,
+                college: response.data.cards[1].college,
+                university: response.data.cards[1].university,
+                value: response.data.cards[1].value,
+              },
+
+              ...response.data.cards.slice(2).map((card) => ({
+                ...card,
+                bgColor: theme.palette.info.main,
+                icon: <EventIcon />,
+              })),
+            ],
             registrationData: response.data.registrationData,
             recentActivities: response.data.recentActivities,
             institutionDistribution: response.data.institutionDistribution || [
@@ -85,7 +98,6 @@ const AdminDashboard = () => {
               },
             ],
           };
-
           setDashboardData(transformedData);
         } else {
           setError("Failed to fetch dashboard data");
@@ -96,7 +108,6 @@ const AdminDashboard = () => {
         setLoading(false);
       }
     };
-
     fetchData();
   }, []);
 
@@ -341,183 +352,389 @@ const AdminDashboard = () => {
             width: "100%",
           }}
         >
-          {dashboardData.cards.map((card, index) => (
-            <Grid
-              item
-              xs={12}
-              sm={4} // Changed from sm={6} to sm={4} to make 3 equal columns
-              key={index}
+          {/* First Card - Total IRBA */}
+          <Grid
+            size={{ xs: 12, sm: 6, md: 4 }}
+            key="irba-card"
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "48%",
+            }}
+          >
+            <Card
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                minWidth: isSmallScreen ? "100%" : "32%", // Adjusted from 48% to 32%
+                height: "100%",
+                minHeight: isSmallScreen ? "180px" : "220px",
+                boxShadow: theme.shadows[1],
+                transition: "all 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: theme.shadows[3],
+                },
+                borderRadius: "12px",
+                background: `linear-gradient(135deg, ${theme.palette.warning.main} 0%, ${theme.palette.background.paper} 100%)`,
+                position: "relative",
+                overflow: "hidden",
+                "&:before": {
+                  content: '""',
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: "4px",
+                  backgroundColor: theme.palette.warning.main,
+                },
               }}
             >
-              <Card
+              <CardContent
                 sx={{
-                  height: "100%",
-                  minHeight: isSmallScreen ? "180px" : "220px",
-                  boxShadow: theme.shadows[1],
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    transform: "translateY(-2px)",
-                    boxShadow: theme.shadows[3],
-                  },
-                  borderRadius: "12px",
-                  background: `linear-gradient(135deg, ${card.bgColor} 0%, ${theme.palette.background.paper} 100%)`,
+                  p: isSmallScreen ? 2 : 3,
                   position: "relative",
-                  overflow: "hidden",
-                  "&:before": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: "4px",
-                    backgroundColor: card.bgColor,
-                  },
+                  zIndex: 1,
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
                 }}
               >
-                <CardContent
+                {/* Card content for IRBA */}
+                <Box
                   sx={{
-                    p: isSmallScreen ? 2 : 3,
-                    position: "relative",
-                    zIndex: 1,
-                    height: "100%",
                     display: "flex",
-                    flexDirection: "column",
                     justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    mb: 1,
                   }}
                 >
+                  <Box>
+                    <Typography
+                      variant="subtitle1"
+                      color="text.secondary"
+                      gutterBottom
+                      sx={{
+                        fontWeight: 600,
+                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
+                      }}
+                    >
+                      Total IRBA
+                    </Typography>
+                    <Typography
+                      variant={isSmallScreen ? "h4" : "h3"}
+                      component="div"
+                      sx={{
+                        fontWeight: 700,
+                        color: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {dashboardData.cards[0]?.value || 0}
+                    </Typography>
+                  </Box>
+                  <Avatar
+                    sx={{
+                      bgcolor: theme.palette.background.paper,
+                      color: theme.palette.warning.main,
+                      width: isSmallScreen ? 40 : 44,
+                      height: isSmallScreen ? 40 : 44,
+                      boxShadow: theme.shadows[1],
+                    }}
+                  >
+                    <SchoolIcon fontSize={isSmallScreen ? "medium" : "large"} />
+                  </Avatar>
+                </Box>
+
+                {/* College/University stats */}
+                <Box sx={{ mb: 1 }}>
                   <Box
                     sx={{
                       display: "flex",
                       justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      mb: 1,
+                      alignItems: "center",
+                      mb: 0.5,
                     }}
                   >
-                    <Box>
-                      <Typography
-                        variant="subtitle1"
-                        color="text.secondary"
-                        gutterBottom
-                        sx={{
-                          fontWeight: 600,
-                          fontSize: isSmallScreen ? "0.875rem" : "1rem",
-                          color: theme.palette.getContrastText(card.bgColor),
-                        }}
-                      >
-                        {card.title}
-                      </Typography>
-                      <Typography
-                        variant={isSmallScreen ? "h4" : "h3"}
-                        component="div"
-                        sx={{
-                          fontWeight: 700,
-                          color: theme.palette.getContrastText(card.bgColor),
-                          lineHeight: 1.2,
-                        }}
-                      >
-                        {card.value}
-                      </Typography>
-                    </Box>
-                    <Avatar
+                    <Typography
+                      variant="body2"
                       sx={{
-                        bgcolor: theme.palette.background.paper,
-                        color: card.bgColor,
-                        width: isSmallScreen ? 40 : 44,
-                        height: isSmallScreen ? 40 : 44,
-                        boxShadow: theme.shadows[1],
+                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
+                        opacity: 0.9,
                       }}
                     >
-                      {React.cloneElement(card.icon, {
-                        fontSize: isSmallScreen ? "medium" : "large",
-                      })}
-                    </Avatar>
+                      College
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      fontWeight="bold"
+                      sx={{
+                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
+                      }}
+                    >
+                      {dashboardData.cards[0]?.college || 0}
+                    </Typography>
                   </Box>
-
-                  <Box sx={{ mb: 1 }}>
-                    <Box
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <Typography
+                      variant="body2"
                       sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        mb: 0.5,
+                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
+                        opacity: 0.9,
                       }}
                     >
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
-                          color: theme.palette.getContrastText(card.bgColor),
-                          opacity: 0.9,
-                        }}
-                      >
-                        College
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        fontWeight="bold"
-                        sx={{
-                          fontSize: isSmallScreen ? "0.875rem" : "1rem",
-                          color: theme.palette.getContrastText(card.bgColor),
-                        }}
-                      >
-                        {card.college}
-                      </Typography>
-                    </Box>
-                    <Box
+                      University
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      fontWeight="bold"
                       sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
+                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
                       }}
                     >
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
-                          color: theme.palette.getContrastText(card.bgColor),
-                          opacity: 0.9,
-                        }}
-                      >
-                        University
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        fontWeight="bold"
-                        sx={{
-                          fontSize: isSmallScreen ? "0.875rem" : "1rem",
-                          color: theme.palette.getContrastText(card.bgColor),
-                        }}
-                      >
-                        {card.university}
-                      </Typography>
-                    </Box>
+                      {dashboardData.cards[0]?.university || 0}
+                    </Typography>
                   </Box>
+                </Box>
 
-                  <Box sx={{ display: "flex", alignItems: "center" }}>
-                    <LinearProgress
-                      variant="determinate"
-                      value={(card.college / (card.value || 1)) * 100}
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <LinearProgress
+                    variant="determinate"
+                    value={
+                      (dashboardData.cards[0]?.college /
+                        (dashboardData.cards[0]?.value || 1)) *
+                      100
+                    }
+                    sx={{
+                      flexGrow: 1,
+                      height: 6,
+                      borderRadius: 3,
+                      backgroundColor: "rgba(255,255,255,0.2)",
+                      "& .MuiLinearProgress-bar": {
+                        backgroundColor: theme.palette.getContrastText(
+                          theme.palette.warning.main
+                        ),
+                      },
+                    }}
+                  />
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Second Card - Total ISAR */}
+          <Grid
+            size={{ xs: 12, sm: 6, md: 4 }}
+            key="isar-card"
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: isSmallScreen ? "100%" : "48%",
+            }}
+          >
+            <Card
+              sx={{
+                height: "100%",
+                minHeight: isSmallScreen ? "180px" : "220px",
+                boxShadow: theme.shadows[1],
+                transition: "all 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: theme.shadows[3],
+                },
+                borderRadius: "12px",
+                background: `linear-gradient(135deg, ${theme.palette.success.main} 0%, ${theme.palette.background.paper} 100%)`,
+                position: "relative",
+                overflow: "hidden",
+                "&:before": {
+                  content: '""',
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: "4px",
+                  backgroundColor: theme.palette.success.main,
+                },
+              }}
+            >
+              <CardContent
+                sx={{
+                  p: isSmallScreen ? 2 : 3,
+                  position: "relative",
+                  zIndex: 1,
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                {/* Card content for ISAR */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    mb: 1,
+                  }}
+                >
+                  <Box>
+                    <Typography
+                      variant="subtitle1"
+                      color="text.secondary"
+                      gutterBottom
                       sx={{
-                        flexGrow: 1,
-                        height: 6,
-                        borderRadius: 3,
-                        backgroundColor: "rgba(255,255,255,0.2)",
-                        "& .MuiLinearProgress-bar": {
-                          backgroundColor: theme.palette.getContrastText(
-                            card.bgColor
-                          ),
-                        },
+                        fontWeight: 600,
+                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
                       }}
+                    >
+                      Total ISAR
+                    </Typography>
+                    <Typography
+                      variant={isSmallScreen ? "h4" : "h3"}
+                      component="div"
+                      sx={{
+                        fontWeight: 700,
+                        color: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {dashboardData.cards[1]?.value || 0}
+                    </Typography>
+                  </Box>
+                  <Avatar
+                    sx={{
+                      bgcolor: theme.palette.background.paper,
+                      color: theme.palette.success.main,
+                      width: isSmallScreen ? 40 : 44,
+                      height: isSmallScreen ? 40 : 44,
+                      boxShadow: theme.shadows[1],
+                    }}
+                  >
+                    <CheckCircleIcon
+                      fontSize={isSmallScreen ? "medium" : "large"}
                     />
+                  </Avatar>
+                </Box>
+
+                {/* College/University stats */}
+                <Box sx={{ mb: 1 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      mb: 0.5,
+                    }}
+                  >
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
+                        opacity: 0.9,
+                      }}
+                    >
+                      College
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      fontWeight="bold"
+                      sx={{
+                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
+                      }}
+                    >
+                      {dashboardData.cards[1]?.college || 0}
+                    </Typography>
                   </Box>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
+                        opacity: 0.9,
+                      }}
+                    >
+                      University
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      fontWeight="bold"
+                      sx={{
+                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
+                        color: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
+                      }}
+                    >
+                      {dashboardData.cards[1]?.university || 0}
+                    </Typography>
+                  </Box>
+                </Box>
+
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <LinearProgress
+                    variant="determinate"
+                    value={
+                      (dashboardData.cards[1]?.college /
+                        (dashboardData.cards[1]?.value || 1)) *
+                      100
+                    }
+                    sx={{
+                      flexGrow: 1,
+                      height: 6,
+                      borderRadius: 3,
+                      backgroundColor: "rgba(255,255,255,0.2)",
+                      "& .MuiLinearProgress-bar": {
+                        backgroundColor: theme.palette.getContrastText(
+                          theme.palette.success.main
+                        ),
+                      },
+                    }}
+                  />
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
         </Grid>
 
         {/* Bottom Row - Three Cards */}
@@ -530,17 +747,7 @@ const AdminDashboard = () => {
           }}
         >
           {/* Registration Overview */}
-          <Grid
-            size={{ xs: 12, sm: 6, md: 4 }}
-            // item
-            // xs={12}
-            // md={4}
-            // sx={{
-            //   display: "flex",
-            //   flexDirection: "column",
-            //   minWidth: isSmallScreen ? "100%" : "32%",
-            // }}
-          >
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
               sx={{
                 height: "100%",
@@ -624,17 +831,7 @@ const AdminDashboard = () => {
           </Grid>
 
           {/* Institution Distribution */}
-          <Grid
-            size={{ xs: 12, sm: 6, md: 4 }}
-            // item
-            // xs={12}
-            // md={4}
-            // sx={{
-            //   display: "flex",
-            //   flexDirection: "column",
-            //   minWidth: isSmallScreen ? "100%" : "32%",
-            // }}
-          >
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
               sx={{
                 height: "100%",
@@ -728,17 +925,7 @@ const AdminDashboard = () => {
           </Grid>
 
           {/* Notifications (10 activities) */}
-          <Grid
-            size={{ xs: 12, sm: 6, md: 4 }}
-            // item
-            // xs={12}
-            // md={4}
-            // sx={{
-            //   display: "flex",
-            //   flexDirection: "column",
-            //   minWidth: isSmallScreen ? "100%" : "32%",
-            // }}
-          >
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
               sx={{
                 height: "100%",
