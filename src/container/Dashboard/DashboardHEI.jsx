@@ -525,17 +525,7 @@ const DashboardHEI = () => {
           }}
         >
           {/* Registration Overview */}
-          <Grid
-            size={{ xs: 12, sm: 6, md: 4 }}
-            // item
-            // xs={12}
-            // md={4}
-            // sx={{
-            //   display: "flex",
-            //   flexDirection: "column",
-            //   minWidth: isSmallScreen ? "100%" : "32%",
-            // }}
-          >
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
               sx={{
                 height: "100%",
