@@ -4,56 +4,14 @@ import Box from "@mui/system/Box";
 import Checkbox from "@mui/material/Checkbox";
 import Container from "@mui/material/Container";
 import FormControlLabel from "@mui/material/FormControlLabel";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-
-import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 
-import PaymentForISAR from "../PaymentForISAR";
+import GlobalNotesCard from "@/components/GlobalNotesCard";
 
-const noteItems = [
-  <>
-    <strong>Payment Details:</strong> All payments will be processed through a
-    secure payment gateway. You must provide accurate and complete payment
-    information to complete the transaction.
-  </>,
-  <>
-    <strong>Transaction Security:</strong> Your payment details are encrypted
-    using industry-standard security protocols to ensure safe and secure
-    processing.
-  </>,
-  <>
-    <strong>Pricing and Currency:</strong> Prices are subject to change without
-    notice. All amounts are quoted in Rupees unless otherwise specified. Taxes
-    and additional fees may apply depending on your location.
-  </>,
-  <>
-    <strong>Order Confirmation:</strong> Upon successful payment, you will
-    receive an order confirmation via email. Please ensure that your email
-    address is correct at the time of checkout.
-  </>,
-  <>
-    <strong>Eligibility:</strong> You confirm that you are authorized to make
-    the payment and that the payment method you are using is valid and legal for
-    use.
-  </>,
-  <>
-    <strong>Changes to Terms:</strong> We reserve the right to update or modify
-    these terms at any time. You will be notified of any significant changes
-    prior to the completion of your payment.
-  </>,
-  <>
-    By clicking <strong>“Checkbox”</strong>, you indicate that you have read,
-    understood, and agree to these terms and conditions.
-  </>,
-];
+import PaymentForISAR from "../PaymentForISAR";
 
 const ISARPayment = () => {
   const { t } = useTranslation();
@@ -66,36 +24,59 @@ const ISARPayment = () => {
     setChecked(event.target.checked);
   };
 
+  const noteItems = [
+    <>
+      <strong>{t("Payment Details")}:</strong>{" "}
+      {t(
+        "All payments will be processed through a secure payment gateway. You must provide accurate and complete payment information to complete the transaction."
+      )}
+    </>,
+    <>
+      <strong>{t("Transaction Security")}:</strong>{" "}
+      {t(
+        "Your payment details are encrypted using industry-standard security protocols to ensure safe and secure processing."
+      )}
+    </>,
+    <>
+      <strong>{t("Pricing and Currency")}:</strong>{" "}
+      {t(
+        "Prices are subject to change without notice. All amounts are quoted in Rupees unless otherwise specified. Taxes and additional fees may apply depending on your location."
+      )}
+    </>,
+    <>
+      <strong>{t("Order Confirmation")}:</strong>{" "}
+      {t(
+        "Upon successful payment, you will receive an order confirmation via email. Please ensure that your email address is correct at the time of checkout."
+      )}
+    </>,
+    <>
+      <strong>{t("Eligibility")}:</strong>{" "}
+      {t(
+        "You confirm that you are authorized to make the payment and that the payment method you are using is valid and legal for use."
+      )}
+    </>,
+    <>
+      <strong>{t("Changes to Terms")}:</strong>{" "}
+      {t(
+        "We reserve the right to update or modify these terms at any time. You will be notified of any significant changes prior to the completion of your payment."
+      )}
+    </>,
+    <>
+      {t("By clicking")} <strong>{t("“Checkbox”")}</strong>{" "}
+      {t(
+        "you indicate that you have read, understood, and agree to these terms and conditions."
+      )}
+    </>,
+  ];
+
   return (
-    <Container maxWidth="lg" sx={{ padding: 4 }}>
-      <Box sx={{ backgroundColor: "#f5f8fc", p: 2 }}>
-        <Typography variant="h6" color="text.secondary" gutterBottom>
-          {t("Terms and Conditions")}
-        </Typography>
-        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {t("Important Notes")}
-        </Typography>
-        <Paper
-          variant="outlined"
-          sx={{ p: 2, backgroundColor: "#fff", borderRadius: 2 }}
-        >
-          <List sx={{ pl: 1 }}>
-            {noteItems.map((item, index) => (
-              <ListItem
-                key={index}
-                alignItems="center"
-                disableGutters
-                sx={{ padding: 0, marginBottom: 0 }}
-              >
-                <ListItemIcon sx={{ minWidth: "20px" }}>
-                  <FiberManualRecordIcon sx={{ fontSize: 8, color: "red" }} />
-                </ListItemIcon>
-                <ListItemText primary={item} />
-              </ListItem>
-            ))}
-          </List>
-        </Paper>
-      </Box>
+    <Container maxWidth="lg" sx={{ padding: 2 }}>
+      <GlobalNotesCard
+        noteHeading={t("Terms and Conditions")}
+        noteTitle={t("Important Notes")}
+        noteItems={noteItems}
+      />
+
       <Box>
         <FormControlLabel
           control={

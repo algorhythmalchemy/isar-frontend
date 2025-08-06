@@ -107,14 +107,14 @@ function PaymentForISAR({ disabledForThePayment, type }) {
   };
 
   return (
-    <Box>
+    <Box display={"flex"} justifyContent={"center"} alignItems={"center"}>
       <Button
         onClick={() => paymentForCourse()}
         variant="contained"
         color="primary"
         disabled={disabledForThePayment || loader}
         loading={loader}
-        fullWidth
+        // fullWidth
         sx={{ marginTop: 2 }}
       >
         {t("Make Payment")}

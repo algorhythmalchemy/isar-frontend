@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
@@ -162,9 +163,33 @@ const ExecutiveSummaryU = () => {
     router.push(routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY);
   };
 
+  const noteItems = [
+    t(
+      "The ISAR has to be filled in an online format available on the NAAC portal."
+    ),
+    t(
+      "The QAF given below presents the Metrics for all the eleven Attributes."
+    ),
+    <>
+      {t(
+        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+      )}{" "}
+      <Typography component="span" fontStyle="italic" display="inline">
+        {t(
+          "The actual online format seeks only data in specified manner which will be processed digitally."
+        )}
+      </Typography>
+    </>,
+    t("Metric wise score is also given."),
+  ];
+
   return (
     <Box p={2}>
-      <GlobalNotesCard noteHeading="Executive Summary" />
+      <GlobalNotesCard
+        noteHeading={t("Executive Summary")}
+        noteTitle={t("Important Notes")}
+        noteItems={noteItems}
+      />
       <form onSubmit={formik.handleSubmit}>
         <Grid container spacing={3} mt={2}>
           {/* Section 1 */}
