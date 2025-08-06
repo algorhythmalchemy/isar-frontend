@@ -2,14 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import ButtonGroup from "@mui/material/ButtonGroup";
 import Grid from "@mui/system/Grid";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
 import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -23,8 +18,6 @@ import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ClearIcon from "@mui/icons-material/Clear";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import DownloadIcon from "@mui/icons-material/Download";
-import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { FieldArray, FormikProvider, useFormik } from "formik";
@@ -32,6 +25,7 @@ import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
 
+import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -52,44 +46,6 @@ import {
 } from "@/lib/apiConstant";
 
 import routes from "@/utils/routes";
-
-const noteItems = [
-  "Please use only .xls OR .xlsx format for uploading.",
-  "Please Upload Maximum 500 entries per one Excel File.",
-  "Please Ensure that Excel File contain only 1 Sheet.",
-  "Sample images of Excel File: Correct ✅ Wrong ❌",
-  "All fields are Mandatory",
-  '"Email ID" and "Enrollment ID" must be unique',
-  "Do not use formulas in excel sheet.",
-  "Do not use single quotes or special characters in excel sheet.",
-  "Please enter Year of joining in yyyy format.",
-];
-
-const studentDownloads = [
-  {
-    label: "(.xlsx)",
-    filePath: SAMPLE_SURVEY_FILE_STUDENT_XLSX,
-    fileName: "studentfile.xlsx",
-  },
-  {
-    label: "(.xls)",
-    filePath: SAMPLE_SURVEY_FILE_STUDENT_XLS,
-    fileName: "studentfile.xlsx",
-  },
-];
-
-const alumniDownloads = [
-  {
-    label: "(.xlsx)",
-    filePath: SAMPLE_SURVEY_FILE_ALUMNI_XLSX,
-    fileName: "alumnifile.xlsx",
-  },
-  {
-    label: "(.xls)",
-    filePath: SAMPLE_SURVEY_FILE_ALUMNI_XLS,
-    fileName: "alumnifile.xlsx",
-  },
-];
 
 const StudentDetailsATC = () => {
   const { t } = useTranslation();
@@ -405,115 +361,64 @@ const StudentDetailsATC = () => {
     router.push(routes?.ISAR_AUTO_COLLEGE_QAF);
   };
 
+  const noteItems = [
+    t("Please use only .xls OR .xlsx format for uploading."),
+    t("Please Upload Maximum 500 entries per one Excel File."),
+    t("Please Ensure that Excel File contain only 1 Sheet."),
+    t("Sample images of Excel File: Correct ✅ Wrong ❌"),
+    t("All fields are Mandatory"),
+    t('"Email ID" and "Enrollment ID" must be unique'),
+    t("Do not use formulas in excel sheet."),
+    t("Do not use single quotes or special characters in excel sheet."),
+    t("Please enter Year of joining in yyyy format."),
+  ];
+
+  const buttonGroupOptions = {
+    isButtonGroup: true,
+    downloadData: [
+      {
+        label: "Student File Downloads",
+        files: [
+          {
+            label: "(.xlsx)",
+            path: SAMPLE_SURVEY_FILE_STUDENT_XLSX,
+            name: "studentfile.xlsx",
+          },
+          {
+            label: "(.xls)",
+            path: SAMPLE_SURVEY_FILE_STUDENT_XLS,
+            name: "studentfile.xlsx",
+          },
+        ],
+      },
+      {
+        label: "Alumni File Downloads",
+        files: [
+          {
+            label: "(.xlsx)",
+            path: SAMPLE_SURVEY_FILE_ALUMNI_XLSX,
+            name: "alumnifile.xlsx",
+          },
+          {
+            label: "(.xls)",
+            path: SAMPLE_SURVEY_FILE_ALUMNI_XLS,
+            name: "alumnifile.xlsx",
+          },
+        ],
+      },
+    ],
+    onDownloadClick: handleDownloadSample,
+  };
+
   return (
     <Box p={2}>
       {/* Instructions & Download sample section */}
-      <Box sx={{ backgroundColor: "#f5f8fc", p: 2 }}>
-        <Typography variant="h6" color="text.secondary" gutterBottom>
-          {t("Student details for satisfaction survey")}
-        </Typography>
-        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {t("Instructions")}
-        </Typography>
-        <Paper
-          variant="outlined"
-          sx={{ p: 2, backgroundColor: "#fff", borderRadius: 2 }}
-        >
-          <List sx={{ pl: 1 }}>
-            {noteItems.map((item, index) => (
-              <ListItem
-                key={index}
-                alignItems="center"
-                disableGutters
-                sx={{ padding: 0, marginBottom: 0 }}
-              >
-                <ListItemIcon sx={{ minWidth: "20px" }}>
-                  <FiberManualRecordIcon sx={{ fontSize: 8, color: "red" }} />
-                </ListItemIcon>
-                <ListItemText primary={item} />
-              </ListItem>
-            ))}
-          </List>
-          <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-            {t("Please Download the prescribed excel format")}
-          </Typography>
-          <Grid container spacing={2}>
-            {/* Student Downloads */}
-            <Grid size={{ xs: 12 }}>
-              <Typography
-                variant="subtitle1"
-                sx={{ fontWeight: 600 }}
-                gutterBottom
-              >
-                {t("Student File Downloads")}
-              </Typography>
-              <ButtonGroup
-                orientation="horizontal"
-                variant="contained"
-                sx={{
-                  flexWrap: "wrap",
-                }}
-              >
-                {studentDownloads.map(
-                  ({ label, filePath, fileName }, index) => (
-                    <Button
-                      key={`student-${index}`}
-                      startIcon={<DownloadIcon />}
-                      onClick={() => handleDownloadSample(filePath, fileName)}
-                      sx={{
-                        backgroundColor: "#dbeafe",
-                        color: "#1e3a8a",
-                        textTransform: "none",
-                        "&:hover": {
-                          backgroundColor: "#bfdbfe",
-                        },
-                      }}
-                    >
-                      {t(label)}
-                    </Button>
-                  )
-                )}
-              </ButtonGroup>
-            </Grid>
-
-            {/* Alumni Downloads */}
-            <Grid size={{ xs: 12 }}>
-              <Typography
-                variant="subtitle1"
-                sx={{ fontWeight: 600 }}
-                gutterBottom
-              >
-                {t("Alumni File Downloads")}
-              </Typography>
-              <ButtonGroup
-                orientation="horizontal"
-                variant="contained"
-                sx={{
-                  flexWrap: "wrap",
-                }}
-              >
-                {alumniDownloads.map(({ label, filePath, fileName }, index) => (
-                  <Button
-                    key={`alumni-${index}`}
-                    startIcon={<DownloadIcon />}
-                    onClick={() => handleDownloadSample(filePath, fileName)}
-                    sx={{
-                      backgroundColor: "#dbeafe",
-                      color: "#1e3a8a",
-                      textTransform: "none",
-                      "&:hover": {
-                        backgroundColor: "#bfdbfe",
-                      },
-                    }}
-                  >
-                    {t(label)}
-                  </Button>
-                ))}
-              </ButtonGroup>
-            </Grid>
-          </Grid>
-        </Paper>
-      </Box>
+      <GlobalNotesCard
+        noteHeading={"Student details for satisfaction survey"}
+        noteTitle={t("Instructions")}
+        noteItems={noteItems}
+        buttonGroupOptions={buttonGroupOptions}
+      />
 
       {/* Upload Section */}
       <Box mt={2}>

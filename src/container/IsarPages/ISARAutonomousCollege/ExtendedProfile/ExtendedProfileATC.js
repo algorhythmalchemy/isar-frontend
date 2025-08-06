@@ -240,10 +240,34 @@ const ExtendedProfileATC = () => {
     router.push(routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
+  const noteItems = [
+    t(
+      "The ISAR has to be filled in an online format available on the NAAC portal."
+    ),
+    t(
+      "The QAF given below presents the Metrics for all the eleven Attributes."
+    ),
+    <>
+      {t(
+        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+      )}{" "}
+      <Typography component="span" fontStyle="italic" display="inline">
+        {t(
+          "The actual online format seeks only data in specified manner which will be processed digitally."
+        )}
+      </Typography>
+    </>,
+    t("Metric wise score is also given."),
+  ];
+
   return (
     <FormikProvider value={formik}>
       <Box p={2}>
-        <GlobalNotesCard noteHeading="Extended Profile" />
+        <GlobalNotesCard
+          noteHeading={t("Extended Profile")}
+          noteTitle={t("Important Notes")}
+          noteItems={noteItems}
+        />
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
