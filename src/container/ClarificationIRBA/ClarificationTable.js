@@ -324,7 +324,7 @@ const ClarificationTable = ({
                 <StyledTableRow key={row.id}>
                   <StyledTableCell>{row.number}</StyledTableCell>
                   <StyledTableCell>
-                    {getClarificationStatusLabel(row.status)}
+                    {t(`${getClarificationStatusLabel(row.status)}`)}
                   </StyledTableCell>
                   <StyledTableCell>{row.createdAt}</StyledTableCell>
                   <StyledTableCell>{row.updatedAt}</StyledTableCell>
