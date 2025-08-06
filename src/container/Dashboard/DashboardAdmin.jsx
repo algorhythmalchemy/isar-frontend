@@ -1049,7 +1049,8 @@ const AdminDashboard = () => {
                                 lineHeight: 1.4,
                               }}
                             >
-                              {activity.title}
+                              {t(activity.title)}
+                              {/* {activity.title} */}
                               {activity.unread && (
                                 <Box
                                   component="span"
