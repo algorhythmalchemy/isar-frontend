@@ -297,7 +297,7 @@ export default function TicketRaisingPage() {
             ) : (
               <TableRow>
                 <TableCell colSpan={8} align="center">
-                  No Data Found
+                  {t("No Data Found")}
                 </TableCell>
               </TableRow>
             )}
