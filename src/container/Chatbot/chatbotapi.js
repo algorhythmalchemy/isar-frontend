@@ -37,7 +37,7 @@ const axiosInstance = (
 };
 
 export const chatBotBaseApi = async (data) => {
-  const path = `/api/chatbot`;
+  const path = `/public/chatbot`;
   const res = await axiosInstance(BASE_URL).post(path, data);
   return res && res.data ? res.data : null;
 };
