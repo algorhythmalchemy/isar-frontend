@@ -275,7 +275,7 @@ export default function TicketRaisingPage() {
                           )
                         }
                       >
-                        View Image
+                        {t("View Image")}
                       </Button>
                     ) : (
                       "NA"
@@ -289,7 +289,7 @@ export default function TicketRaisingPage() {
                       variant="contained"
                       onClick={() => ShowReplayData(row.ticketId)}
                     >
-                      View Responses
+                      {t("View Responses")}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -314,11 +314,11 @@ export default function TicketRaisingPage() {
 
       {/* New Ticket Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-        <DialogTitle>Issue Form</DialogTitle>
+        <DialogTitle>{t("Issue Form")}</DialogTitle>
         <DialogContent>
           <Box mt={2} component="form" onSubmit={formik.handleSubmit}>
             <FormControl fullWidth sx={{ mb: 2 }}>
-              <InputLabel id="category-label">Category *</InputLabel>
+              <InputLabel id="category-label">{t("Category")} *</InputLabel>
               <Select
                 labelId="category-label"
                 id="category"
@@ -345,7 +345,7 @@ export default function TicketRaisingPage() {
             </FormControl>
 
             <FormControl fullWidth sx={{ mb: 2 }}>
-              <InputLabel id="priority-label">Priority *</InputLabel>
+              <InputLabel id="priority-label">{t("Priority")} *</InputLabel>
               <Select
                 labelId="priority-label"
                 id="priority"
@@ -375,7 +375,7 @@ export default function TicketRaisingPage() {
               fullWidth
               id="title"
               name="title"
-              label="Title *"
+              label={t("Title")}
               value={formik.values.title}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -388,7 +388,7 @@ export default function TicketRaisingPage() {
               fullWidth
               id="description"
               name="description"
-              label="Description *"
+              label={t("Description")}
               multiline
               rows={4}
               value={formik.values.description}
@@ -405,7 +405,7 @@ export default function TicketRaisingPage() {
 
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Button variant="outlined" component="label">
-                Upload Image (optional)
+                {t("Upload Image")} ({t("Optional")})
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -420,16 +420,16 @@ export default function TicketRaisingPage() {
                   variant="text"
                   onClick={(e) => handlePreview(e, formik.values.image)}
                 >
-                  Preview Image
+                  {t("Preview Image")}
                 </Button>
               )}
             </Box>
           </Box>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
+          <Button onClick={handleClose}>{t("Cancel")}</Button>
           <Button onClick={formik.handleSubmit} variant="contained">
-            Send
+            {t("Send")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -440,7 +440,7 @@ export default function TicketRaisingPage() {
         onClose={() => setPreviewOpen(false)}
         maxWidth="xs"
       >
-        <DialogTitle>Image Preview</DialogTitle>
+        <DialogTitle>{t("Image Preview")}</DialogTitle>
         <DialogContent>
           {seeImage ? (
             <Box
@@ -450,13 +450,13 @@ export default function TicketRaisingPage() {
               sx={{ width: "100%" }}
             />
           ) : (
-            <Typography>No image to preview</Typography>
+            <Typography>{t("No image to preview")}</Typography>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCancelImage}>Cancel Image</Button>
+          <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button>
           <Button onClick={() => setPreviewOpen(false)} variant="contained">
-            Close
+            {t("Close")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -467,7 +467,7 @@ export default function TicketRaisingPage() {
         onClose={() => handleOpenView(false)}
         maxWidth="md"
       >
-        <DialogTitle>Issue Resolved</DialogTitle>
+        <DialogTitle>{t("Issue Resolved")}</DialogTitle>
         <DialogContent>
           <TableContainer
             component={Paper}
@@ -510,7 +510,7 @@ export default function TicketRaisingPage() {
                             )
                           }
                         >
-                          View
+                          {t("View")}
                         </Button>
                       ) : (
                         "NA"
@@ -524,7 +524,7 @@ export default function TicketRaisingPage() {
         </DialogContent>
         <DialogActions>
           <Button onClick={() => handleOpenView(false)} variant="contained">
-            Close
+            {t("Close")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -535,15 +535,15 @@ export default function TicketRaisingPage() {
         onClose={() => handleToDiscrptionOpen(false)}
         maxWidth="md"
       >
-        <DialogTitle>View More</DialogTitle>
+        <DialogTitle>{t("View more")}</DialogTitle>
         <DialogContent>
           <Typography variant="h6" gutterBottom>
-            Description
+            {t("Description")}
           </Typography>
           <Typography>{seeDiscrption}</Typography>
 
           <Typography variant="h6" gutterBottom sx={{ mt: 2 }}>
-            Uploaded Image
+            {t("Uploaded Image")}
           </Typography>
           <Box>
             <img
@@ -560,7 +560,7 @@ export default function TicketRaisingPage() {
             onClick={() => handleToDiscrptionOpen(false)}
             variant="contained"
           >
-            Close
+            {t("Close")}
           </Button>
         </DialogActions>
       </Dialog>

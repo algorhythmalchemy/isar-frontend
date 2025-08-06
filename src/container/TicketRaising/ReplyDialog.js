@@ -23,10 +23,12 @@ import {
   UploadImges,
 } from "@/lib/axiosApiServices";
 import PreviewImageDialog from "../Admin/TicketReslove/PreviewImageDialog";
+import { useTranslation } from "react-i18next";
 
 const NAVY = "#e6e6e6";
 
 export default function ReplyDialog({ open, handleToCloseReplay, data }) {
+  const { t } = useTranslation();
   const [replyText, setReplyText] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const isDisabled = data?.status !== "OPEN";
@@ -173,7 +175,7 @@ export default function ReplyDialog({ open, handleToCloseReplay, data }) {
                             variant="outlined"
                             onClick={(e) => handlePreview(e, c.mediaIds[0])}
                           >
-                            View Image
+                            {t("View Image")}
                           </Button>
                         </Box>
                       )}
@@ -220,7 +222,7 @@ export default function ReplyDialog({ open, handleToCloseReplay, data }) {
           >
             <TextField
               fullWidth
-              placeholder="Type your reply…"
+              placeholder={t("Type your reply")}
               size="small"
               value={replyText}
               onChange={(e) => setReplyText(e.target.value)}
@@ -236,7 +238,7 @@ export default function ReplyDialog({ open, handleToCloseReplay, data }) {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  Upload Image
+                  {t("Upload Image")}
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -252,7 +254,7 @@ export default function ReplyDialog({ open, handleToCloseReplay, data }) {
                   variant="contained"
                   disabled={isDisabled}
                 >
-                  Preview Image
+                  {t("Preview Image")}
                 </Button>
               )}
             </Box>
@@ -264,7 +266,7 @@ export default function ReplyDialog({ open, handleToCloseReplay, data }) {
             disabled={isDisabled || !replyText.trim()}
             variant="contained"
           >
-            Reply
+            {t("Reply")}
           </Button>
           <Button
             color="error"
@@ -272,7 +274,7 @@ export default function ReplyDialog({ open, handleToCloseReplay, data }) {
             onClick={openConfirm}
             disabled={isDisabled}
           >
-            Issue Resolved
+            {t("Issue Resolved")}
           </Button>
         </DialogActions>
       </Dialog>
