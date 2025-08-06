@@ -745,6 +745,9 @@
   "Progress": "Progress",
   "No payments found": "No payments found",
   "Clear filters": "Clear filters",
+  "Confirm Organisation Deletion": "Confirm Organisation Deletion",
+  "Are you sure you want to delete the organisation": "Are you sure you want to delete the organisation",
+  "This action cannot be undone and may affect users associated with this organisation": "This action cannot be undone and may affect users associated with this organisation",
 
   "PreviewPage------------------": "PreviewPage",
   "College Form Preview": "College Form Preview",

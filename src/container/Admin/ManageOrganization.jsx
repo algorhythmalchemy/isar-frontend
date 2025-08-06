@@ -861,18 +861,21 @@ const OrganisationManagement = () => {
           aria-labelledby="delete-dialog-title"
         >
           <DialogTitle id="delete-dialog-title">
-            Confirm Organisation Deletion
+            {t("Confirm Organisation Deletion")}
           </DialogTitle>
           <DialogContent>
             <DialogContentText>
-              Are you sure you want to delete the organisation "
-              {orgToDelete?.orgName}"? This action cannot be undone and may
-              affect users associated with this organisation.
+              {t("Are you sure you want to delete the organisation")} "
+              {orgToDelete?.orgName}"?{" "}
+              {t(
+                "This action cannot be undone and may affect users associated with this organisation"
+              )}
+              .
             </DialogContentText>
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2 }}>
             <Button onClick={handleDeleteCancel} variant="outlined">
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               onClick={handleDeleteConfirm}
@@ -880,7 +883,7 @@ const OrganisationManagement = () => {
               variant="contained"
               autoFocus
             >
-              Delete
+              {t("Delete")}
             </Button>
           </DialogActions>
         </Dialog>

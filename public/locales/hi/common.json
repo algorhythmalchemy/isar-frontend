@@ -746,6 +746,9 @@
   "Progress": "प्रगति",
   "No payments found": "कोई भुगतान नहीं मिला",
   "Clear filters": "फ़िल्टर साफ़ करें",
+  "Confirm Organisation Deletion": "संगठन हटाने की पुष्टि करें",
+  "Are you sure you want to delete the organisation": "क्या आप सुनिश्चित हैं कि आप संगठन को हटाना चाहते हैं",
+  "This action cannot be undone and may affect users associated with this organisation": "इस कार्रवाई को पूर्ववत नहीं किया जा सकता है और यह इस संगठन से जुड़े उपयोगकर्ताओं को प्रभावित कर सकता है",
 
   "PreviewPage------------------------------------------------------------": "PreviewPage---------------------------------------------------------------------------",
   "College Form Preview": "महाविद्यालय प्रपत्र पूर्वावलोकन",
