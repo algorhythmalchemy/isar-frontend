@@ -485,12 +485,14 @@ export default function Answer({ className, chatMessage }) {
       <Paper
         key={index}
         sx={{
-          p: 2,
-          mb: 1,
-          bgcolor: "background.paper",
+          p: 1.5,
+          bgcolor: "primary.light",
+          color: "white",
           borderRadius: 2,
           border: "1px solid",
           borderColor: "divider",
+          display: "inline-block",
+          maxWidth: "90%",
         }}
       >
         <Typography variant="body2" color="text.primary">

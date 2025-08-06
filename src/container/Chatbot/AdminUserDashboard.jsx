@@ -211,6 +211,7 @@ const AdminUserDashboard = () => {
               size="small"
               variant="outlined"
               sx={{ textTransform: "capitalize" }}
+              onClick={() => {}}
             />
             <Typography variant="caption">
               {formatRelativeTime(user.lastActiveAt)}
@@ -259,46 +260,7 @@ const AdminUserDashboard = () => {
             alignItems="flex-start"
             sx={{ px: 0, justifyContent: "flex-end" }}
           >
-            <Box sx={{ maxWidth: "90%", textAlign: "right" }}>
-              <Paper
-                elevation={0}
-                sx={{
-                  p: 1.5,
-                  bgcolor: "background.paper",
-                  border: "1px solid",
-                  borderColor: "divider",
-                  borderRadius: 2,
-                  display: "inline-block",
-                }}
-              >
-                <Answer chatMessage={chat.answer} />
-              </Paper>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "flex-end",
-                }}
-              >
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{ mr: 0.5 }}
-                >
-                  {formatTime(chat.answeredTime)}
-                </Typography>
-                <Avatar
-                  sx={{
-                    bgcolor: "secondary.main",
-                    width: 24,
-                    height: 24,
-                    ml: 0.5,
-                  }}
-                >
-                  <SmartToy fontSize="small" />
-                </Avatar>
-              </Box>
-            </Box>
+            <Answer chatMessage={chat.answer} />
           </ListItem>
         )}
       </Box>
@@ -313,6 +275,7 @@ const AdminUserDashboard = () => {
           color={isCurrent ? "primary" : "default"}
           size="small"
           sx={{ fontWeight: 600 }}
+          onClick={() => {}}
         />
       </Divider>
       <List sx={{ py: 0 }}>{messages.map(renderChatMessage)}</List>
@@ -343,6 +306,7 @@ const AdminUserDashboard = () => {
             label={`${messages.length} messages`}
             size="small"
             variant="outlined"
+            onClick={() => {}}
           />
         </Stack>
       </AccordionSummary>
