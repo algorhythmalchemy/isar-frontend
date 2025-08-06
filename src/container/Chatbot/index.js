@@ -61,6 +61,7 @@ import {
 // import { uploadFile } from "@/lib/axiosApiServices";
 import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
 import { getAuthToken } from "@/utils/authTokenManager";
+import { useAuth } from "@/context/AuthContext";
 
 const ChatBot = () => {
   // const { domainInfo, setDomain } = useContext(DomainSwitchContext);
@@ -73,6 +74,7 @@ const ChatBot = () => {
 
   // const { t } = useTranslation(" ");
 
+  const { userInfo } = useAuth();
   const chatBotlgn = { en: "en", hi: "hi", te: "te" };
   const storedLanguage =
     typeof window !== "undefined" && sessionStorage.getItem("sessionLgn");
@@ -96,30 +98,6 @@ const ChatBot = () => {
   const chatContainerRef = useRef(null);
   const [botResponseCount, setBotResponseCount] = useState(0);
   const currentAudio = useRef(null);
-  // const {
-  //   isAuthenticated,
-  //   userDetails,
-  //   myRole,
-  //   myLangOptions,
-  //   token,
-  //   logoutFromCookie,
-  // } = useCombinedAuth();
-
-  // let userName = userDetails;
-
-  // Define your token cookie name
-  const TOKEN_COOKIE_NAME = "_sdfo#k35xxcvdfs";
-  // Your existing getCookie function
-  // function getCookie(name) {
-  //   if (typeof document !== 'undefined') {
-  //     const cookies = cookie.parse(document.cookie || '');
-  //     return cookies[name] || null;
-  //   }
-  //   return null;
-  // }
-  // Get the token using the function
-  const token = getAuthToken();
-  // console.log("Extracted TOKEN_COOKIE_NAME FROM COOKIE :", token);
 
   const timerRef = useRef(null); // Use useRef to persist the timer
   let [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -334,25 +312,25 @@ const ChatBot = () => {
     sendMessage();
   };
 
-  const ChatBotOpen = () => {
+  const ChatBotOpen = async () => {
     if (botResponseCount === 0) {
       showChatbot = true;
       setShowChatbot(showChatbot);
       messages = [];
       setMessages(messages);
-      // try {
-      //   const chatResponse = await initiateChat(token);
-      //   // Store the user and session information
-      //   const chatUser = chatResponse?.data;
-      //   // Store in session storage
-      //   sessionStorage.setItem("chatUserId", chatUser?.userId);
-      //   sessionStorage.setItem(
-      //     "chatSessionId",
-      //     chatUser?.currentSession.chatSessionId
-      //   );
-      // } catch (error) {
-      //   console.error("error");
-      // }
+      try {
+        const chatResponse = await initiateChat();
+        // Store the user and session information
+        const chatUser = chatResponse?.data;
+        // Store in session storage
+        sessionStorage.setItem("chatUserId", chatUser?.userId);
+        sessionStorage.setItem(
+          "chatSessionId",
+          chatUser?.currentSession.chatSessionId
+        );
+      } catch (error) {
+        console.error("error");
+      }
     } else {
       showChatbot = true;
       setShowChatbot(showChatbot);
@@ -370,7 +348,7 @@ const ChatBot = () => {
     // setFeedbackOpen(feedbackOpen);
   };
 
-  const CloseTheChatBot = () => {
+  const CloseTheChatBot = async () => {
     showChatbot = false;
     setShowChatbot(showChatbot);
     rating = 0;
@@ -382,12 +360,12 @@ const ChatBot = () => {
 
     // ******************* End User chat session ***************** //
     const userId = sessionStorage.getItem("chatUserId");
-    // const token = sessionStorage.getItem("token");
-    // try {
-    //   const responseResponse = await endUserChatSession(userId, token);
-    // } catch (error) {
-    //   console.error(error);
-    // }
+    const token = sessionStorage.getItem("token");
+    try {
+      const responseResponse = await endUserChatSession(userId);
+    } catch (error) {
+      console.error(error);
+    }
 
     // ******************* End User chat session ***************** //
     if (currentAudio.current) {
@@ -788,8 +766,8 @@ const ChatBot = () => {
         }`,
         sessionId: "4567891",
         languageCode: language,
-        userName: "",
-        userId: sessionStorage.getItem("chatUserId"),
+        userName: userInfo?.username || "Gust",
+        userId: userInfo?.userId || sessionStorage.getItem("chatUserId"),
         chatSessionId: sessionStorage.getItem("chatSessionId"),
       });
       data = [...messages];
@@ -1332,27 +1310,27 @@ const ChatBot = () => {
 
       // ****************************** Handle new chat session for reload ****************************** //
 
-      // if (options.isReload) {
-      //   try {
-      //     const userId = sessionStorage.getItem("chatUserId");
-      //     // const token = sessionStorage.getItem("token");
-      //     const chatResponse = await startNewChatSession(userId, token);
+      if (options.isReload) {
+        try {
+          const userId = sessionStorage.getItem("chatUserId");
+          // const token = sessionStorage.getItem("token");
+          const chatResponse = await startNewChatSession(userId);
 
-      //     // Store the user and session information
-      //     const chatUser = chatResponse.data;
-      //     sessionStorage.setItem(
-      //       "chatSessionId",
-      //       chatUser.currentSession.chatSessionId
-      //     );
-      //     // console.log(
-      //     //   "New chat session started after reload : ",
-      //     //   userId,
-      //     //   token
-      //     // );
-      //   } catch (error) {
-      //     console.error("Error starting new chat session:", error);
-      //   }
-      // }
+          // Store the user and session information
+          const chatUser = chatResponse.data;
+          sessionStorage.setItem(
+            "chatSessionId",
+            chatUser.currentSession.chatSessionId
+          );
+          // console.log(
+          //   "New chat session started after reload : ",
+          //   userId,
+          //   token
+          // );
+        } catch (error) {
+          console.error("Error starting new chat session:", error);
+        }
+      }
     } catch (error) {
       console.error("Error communicating with Dialogflow", error);
     }

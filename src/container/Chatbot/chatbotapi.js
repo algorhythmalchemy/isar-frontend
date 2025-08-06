@@ -1,4 +1,5 @@
 import { BASE_URL } from "@/lib/apiConstant";
+import { getAuthToken } from "@/utils/authTokenManager";
 import axios from "axios";
 // const BASE_URL_CHATBOT = `https://data.vikaspedia.in/`;
 const BASE_URL_CHATBOT = `http://10.244.2.211:8081/`;
@@ -73,18 +74,23 @@ export const getAdminTransilateKey = async (popularSearchInput, lgn) => {
 // ************************ Chat Operations ************************ //
 
 const apiClient = axios.create({
-  baseURL: BASE_URL_CHATBOT,
+  baseURL: BASE_URL,
   timeout: 120000,
 });
 
 // Chatbot Logo button
-export const initiateChat = async (token) => {
+export const initiateChat = async () => {
+  const token = getAuthToken();
   try {
-    const response = await apiClient.post("/api/chatbot/initiate-chat", null, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await apiClient.post(
+      "/public/chatbot/initiate-chat",
+      null,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
     return response.data;
   } catch (error) {
     console.error("Error initiating chat:", error);
@@ -93,10 +99,12 @@ export const initiateChat = async (token) => {
 };
 
 // Clear Button to start a new session
-export const startNewChatSession = async (userId, token) => {
+export const startNewChatSession = async (userId) => {
+  const token = getAuthToken();
+
   try {
     const response = await apiClient.post(
-      "/api/chatbot/start-new-chat-session",
+      "/public/chatbot/start-new-chat-session",
       null,
       {
         headers: {
@@ -113,10 +121,12 @@ export const startNewChatSession = async (userId, token) => {
 };
 
 // Close button to close the chat and so that a new chat can be initiated
-export const endUserChatSession = async (userId, token) => {
+export const endUserChatSession = async (userId) => {
+  const token = getAuthToken();
+
   try {
     const response = await apiClient.post(
-      "/api/chatbot/end-user-chat-session",
+      "/public/chatbot/end-user-chat-session",
       null,
       {
         headers: {
