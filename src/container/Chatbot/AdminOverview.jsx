@@ -31,6 +31,7 @@ import {
   orange,
   lightBlue,
 } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 ChartJS.register(
   CategoryScale,
@@ -146,6 +147,7 @@ const MetricCard = ({ title, children }) => {
 };
 
 const Overview = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [colors] = useState(generateColorPalette());
   const [visitorCounts, setVisitorCounts] = useState({
@@ -269,7 +271,7 @@ const Overview = () => {
         },
         title: {
           display: true,
-          text: "Time Period",
+          text: t("Time Period"),
           font: {
             size: 12,
           },
@@ -286,7 +288,7 @@ const Overview = () => {
         },
         title: {
           display: true,
-          text: "Number of Users",
+          text: t("Number of Users"),
           font: {
             size: 12,
           },
@@ -315,10 +317,10 @@ const Overview = () => {
   });
 
   const generateAreaChartData = () => ({
-    labels: ["Today", "Last Week", "Last Month"],
+    labels: [t("Today"), t("Last Week"), t("Last Month")],
     datasets: [
       {
-        label: "Chat Volume",
+        label: t("Chat Volume"),
         data: [
           chatCounts?.today || 0,
           chatCounts?.lastWeek || 0,
@@ -339,10 +341,10 @@ const Overview = () => {
   });
 
   const generateVisitorBarData = () => ({
-    labels: ["Today", "Last Week", "Last Month"],
+    labels: [t("Today"), t("Last Week"), t("Last Month")],
     datasets: [
       {
-        label: "Visitors",
+        label: t("Visitors"),
         data: [
           visitorCounts?.today || 0,
           visitorCounts?.lastWeek || 0,
@@ -358,10 +360,10 @@ const Overview = () => {
   });
 
   const generateGrowthComparisonData = () => ({
-    labels: ["Weekly Growth", "Monthly Growth"],
+    labels: [t("Weekly Growth"), t("Monthly Growth")],
     datasets: [
       {
-        label: "User Growth",
+        label: t("User Growth"),
         data: [visitData.weeklyVisits || 0, visitData.monthlyVisits || 0],
         backgroundColor: [colors.success, colors.secondary],
         borderWidth: 0,
@@ -375,7 +377,7 @@ const Overview = () => {
   const generateUserTypeBarData = () => {
     if (!userCountsTypeWise) {
       return {
-        labels: ["Today", "Last Week", "Last Month"],
+        labels: [t("Today"), t("Last Week"), t("Last Month")],
         datasets: [
           {
             label: "Guest",
@@ -416,10 +418,10 @@ const Overview = () => {
     }
 
     return {
-      labels: ["Today", "Last Week", "Last Month"],
+      labels: [t("Today"), t("Last Week"), t("Last Month")],
       datasets: [
         {
-          label: "Guest",
+          label: t("Guest"),
           data: [
             userCountsTypeWise.data.today.guest || 0,
             userCountsTypeWise.data.lastWeek.guest || 0,
@@ -431,7 +433,7 @@ const Overview = () => {
           borderRadius: 4,
         },
         {
-          label: "Login",
+          label: t("Login"),
           data: [
             userCountsTypeWise.data.today.login || 0,
             userCountsTypeWise.data.lastWeek.login || 0,
@@ -449,7 +451,7 @@ const Overview = () => {
   const generateUserTrendData = () => {
     if (!userCountsTypeWise) {
       return {
-        labels: ["Today", "Last Week", "Last Month"],
+        labels: [t("Today"), t("Last Week"), t("Last Month")],
         datasets: [],
       };
     }
@@ -485,10 +487,10 @@ const Overview = () => {
     }
 
     return {
-      labels: ["Today", "Last Week", "Last Month"],
+      labels: [t("Today"), t("Last Week"), t("Last Month")],
       datasets: [
         {
-          label: "Guest Users",
+          label: t("Guest Users"),
           data: [
             userCountsTypeWise.data.today.guest || 0,
             userCountsTypeWise.data.lastWeek.guest || 0,
@@ -503,7 +505,7 @@ const Overview = () => {
           pointRadius: 4,
         },
         {
-          label: "Login Users",
+          label: t("Login Users"),
           data: [
             userCountsTypeWise.data.today.login || 0,
             userCountsTypeWise.data.lastWeek.login || 0,
@@ -557,7 +559,7 @@ const Overview = () => {
         }}
       >
         {/* New Visitors Card with Bar Chart */}
-        <MetricCard title="New Visitors">
+        <MetricCard title={t("New Visitors")}>
           <Box sx={{ width: "100%", height: "160px", mx: "auto" }}>
             <Bar
               data={generateVisitorBarData()}
@@ -582,7 +584,7 @@ const Overview = () => {
         </MetricCard>
 
         {/* Total Chat Card with Area Chart */}
-        <MetricCard title="Chat Activity">
+        <MetricCard title={t("Chat Activity")}>
           <Box sx={{ width: "100%", height: "160px", mx: "auto" }}>
             <Line
               data={generateAreaChartData()}
@@ -607,7 +609,7 @@ const Overview = () => {
         </MetricCard>
 
         {/* User Growth Card with Horizontal Bar */}
-        <MetricCard title="User Growth">
+        <MetricCard title={t("User Growth")}>
           <Box sx={{ width: "100%", height: "160px", mx: "auto" }}>
             <Bar
               data={generateGrowthComparisonData()}
@@ -633,7 +635,7 @@ const Overview = () => {
         </MetricCard>
 
         {/* Visitors by Device Card with Doughnut Chart */}
-        <MetricCard title="Visitors by Device">
+        <MetricCard title={t("Visitors by Device")}>
           <Box sx={{ width: "100%", height: "160px", mx: "auto" }}>
             {Object.keys(visitDevices).length === 0 ? (
               <Box
@@ -685,7 +687,7 @@ const Overview = () => {
         }}
       >
         {/* User Type Distribution Card */}
-        <MetricCard title="User Type Distribution">
+        <MetricCard title={t("User Type Distribution")}>
           <Box
             sx={{
               width: "100%",
@@ -711,7 +713,7 @@ const Overview = () => {
                     component="label"
                     htmlFor="start-date"
                   >
-                    Start Date
+                    {t("Start Date")}
                   </Typography>
                   <TextField
                     id="start-date"
@@ -732,7 +734,7 @@ const Overview = () => {
                     component="label"
                     htmlFor="end-date"
                   >
-                    End Date
+                    {t("End Date")}
                   </Typography>
                   <TextField
                     id="end-date"
@@ -755,7 +757,7 @@ const Overview = () => {
                   disabled={!dateRange.start || !dateRange.end}
                   fullWidth
                 >
-                  Apply Filter
+                  {t("Apply Filter")}
                 </Button>
                 <Button
                   variant="outlined"
@@ -766,7 +768,7 @@ const Overview = () => {
                   }
                   fullWidth
                 >
-                  Clear
+                  {t("Clear")}
                 </Button>
               </Box>
             </Box>
@@ -831,7 +833,7 @@ const Overview = () => {
         </MetricCard>
 
         {/* User Trend Comparison Card */}
-        <MetricCard title="User Trend Comparison">
+        <MetricCard title={t("User Trend Comparison")}>
           <Box sx={{ width: "100%", height: "100%", minHeight: "450px" }}>
             <Line
               data={generateUserTrendData()}
@@ -845,7 +847,9 @@ const Overview = () => {
                     },
                     title: {
                       display: true,
-                      text: isFilterApplied ? "Date Range" : "Time Period",
+                      text: isFilterApplied
+                        ? t("Date Range")
+                        : t("Time Period"),
                       font: {
                         size: 12,
                       },
@@ -858,7 +862,7 @@ const Overview = () => {
                     },
                     title: {
                       display: true,
-                      text: "Number of Users",
+                      text: t("Number of Users"),
                       font: {
                         size: 12,
                       },

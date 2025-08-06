@@ -51,6 +51,7 @@ import {
 import { visuallyHidden } from "@mui/utils";
 
 import { getPerformanceAllCoordinator } from "@/lib/axiosApiServices";
+import { useTranslation } from "react-i18next";
 
 const StyledCard = styled(Card)(({ theme }) => ({
   borderRadius: "12px",
@@ -102,6 +103,7 @@ const AssignmentCount = ({ count, type }) => {
 };
 
 const ViewCoordinator = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [coordinators, setCoordinators] = useState([]);
@@ -298,7 +300,7 @@ const ViewCoordinator = () => {
       >
         <Box>
           <Typography variant="h4" component="h1" fontWeight="bold">
-            Coordinator Performance
+            {t("Coordinator Performance")}
           </Typography>
         </Box>
 
@@ -313,7 +315,7 @@ const ViewCoordinator = () => {
           <TextField
             variant="outlined"
             size="small"
-            placeholder="Search coordinators..."
+            placeholder={t("Search Coordinator")}
             value={searchTerm}
             onChange={handleSearch}
             slotProps={{
@@ -383,7 +385,7 @@ const ViewCoordinator = () => {
                       color="textSecondary"
                       gutterBottom
                     >
-                      Total Coordinators
+                      {t("Total Coordinators")}
                     </Typography>
                     <Typography variant="h4" fontWeight="bold">
                       {coordinators.length}
@@ -499,7 +501,7 @@ const ViewCoordinator = () => {
                       color="textSecondary"
                       gutterBottom
                     >
-                      Active Current Load
+                      {t("Active Current Load")}
                     </Typography>
                     <Typography variant="h4" fontWeight="bold">
                       {coordinators.reduce(
@@ -541,7 +543,7 @@ const ViewCoordinator = () => {
                     direction={orderBy === "name" ? order : "asc"}
                     onClick={() => handleRequestSort("name")}
                   >
-                    Coordinator
+                    {t("Coordinator")}
                     {orderBy === "name" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -555,19 +557,19 @@ const ViewCoordinator = () => {
                   align="center"
                   sx={{ backgroundColor: theme.palette.background.paper }}
                 >
-                  Total Assign
+                  {t("Total Assign")}
                 </TableCell>
                 <TableCell
                   align="center"
                   sx={{ backgroundColor: theme.palette.background.paper }}
                 >
-                  Total Completed
+                  {t("Total Completed")}
                 </TableCell>
                 <TableCell
                   align="center"
                   sx={{ backgroundColor: theme.palette.background.paper }}
                 >
-                  Total Pending
+                  {t("Total Pending")}
                 </TableCell>
                 <TableCell
                   align="center"
@@ -578,7 +580,7 @@ const ViewCoordinator = () => {
                     direction={orderBy === "currentLoad" ? order : "asc"}
                     onClick={() => handleRequestSort("currentLoad")}
                   >
-                    Current Load
+                    {t("Current Load")}
                     {orderBy === "currentLoad" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -636,7 +638,7 @@ const ViewCoordinator = () => {
                     direction={orderBy === "lastActivityDate" ? order : "asc"}
                     onClick={() => handleRequestSort("lastActivityDate")}
                   >
-                    Last Active
+                    {t("Last Active")}
                     {orderBy === "lastActivityDate" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -650,7 +652,7 @@ const ViewCoordinator = () => {
                   align="center"
                   sx={{ backgroundColor: theme.palette.background.paper }}
                 >
-                  Actions
+                  {t("Actions")}
                 </TableCell>
               </TableRow>
             </TableHead>

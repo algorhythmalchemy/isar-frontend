@@ -48,6 +48,7 @@ import {
 } from "@/lib/axiosApiServices";
 
 import * as yup from "yup";
+import { useTranslation } from "react-i18next";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -61,6 +62,7 @@ const MenuProps = {
 };
 
 const OrganisationManagement = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     orgName: "",
     orgAddress: "",
@@ -427,9 +429,9 @@ const OrganisationManagement = () => {
         <Box sx={{ mb: 4 }}>
           <Typography variant="body1" color="text.secondary">
             {organisations.length === 1
-              ? "Total organisation"
-              : "Total organisations"}{" "}
-            count : {organisations.length}
+              ? t("Total organisation")
+              : t("Total organisations")}{" "}
+            {t("count")} : {organisations.length}
             {searchTerm &&
               filteredOrganisations.length !== organisations.length &&
               ` (${filteredOrganisations.length} matching your search)`}
@@ -449,7 +451,7 @@ const OrganisationManagement = () => {
           <TextField
             variant="outlined"
             size="small"
-            placeholder="Search organisations..."
+            placeholder={t("Search organisations")}
             slotProps={{
               input: {
                 startAdornment: (
@@ -473,7 +475,7 @@ const OrganisationManagement = () => {
             onClick={handleAddDialogOpen}
             sx={{ minWidth: 180 }}
           >
-            Add Organisation
+            {t("Add Organisation")}
           </Button>
         </Box>
         {/* Organisations List */}
@@ -489,7 +491,7 @@ const OrganisationManagement = () => {
                       onClick={() => handleRequestSort("orgId")}
                     >
                       <Typography variant="subtitle2" fontWeight="bold">
-                        ID
+                        {t("Id")}
                       </Typography>
                     </TableSortLabel>
                   </TableCell>
@@ -500,23 +502,23 @@ const OrganisationManagement = () => {
                       onClick={() => handleRequestSort("orgName")}
                     >
                       <Typography variant="subtitle2" fontWeight="bold">
-                        Name
+                        {t("Name")}
                       </Typography>
                     </TableSortLabel>
                   </TableCell>
                   <TableCell>
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Address
+                      {t("Address")}
                     </Typography>
                   </TableCell>
                   <TableCell>
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Role Group
+                      {t("Role Group")}
                     </Typography>
                   </TableCell>
                   <TableCell align="center">
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Actions
+                      {t("Actions")}
                     </Typography>
                   </TableCell>
                 </TableRow>
@@ -648,7 +650,7 @@ const OrganisationManagement = () => {
           <DialogTitle id="add-dialog-title">
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <BusinessIcon color="primary" />
-              <Typography variant="h6">Add New Organisation</Typography>
+              <Typography variant="h6">{t("Add New Organisation")}</Typography>
             </Box>
           </DialogTitle>
           <DialogContent>
@@ -657,7 +659,7 @@ const OrganisationManagement = () => {
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
-                    label="Organisation Name"
+                    label={t("Organisation Name")}
                     variant="outlined"
                     value={formData.orgName}
                     onChange={(e) =>
@@ -665,7 +667,7 @@ const OrganisationManagement = () => {
                     }
                     error={!!errors.orgName}
                     helperText={
-                      errors.orgName || "Enter the full organisation name"
+                      errors.orgName || t("Enter the full organisation name")
                     }
                     required
                     disabled={submitting}
@@ -677,7 +679,7 @@ const OrganisationManagement = () => {
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
-                    label="Organisation Address"
+                    label={t("Organisation Address")}
                     variant="outlined"
                     multiline
                     rows={2}
@@ -690,7 +692,7 @@ const OrganisationManagement = () => {
                     }
                     error={!!errors.orgAddress}
                     helperText={
-                      errors.orgAddress || "Enter the organisation's address"
+                      errors.orgAddress || t("Enter the organisation's address")
                     }
                     required
                     disabled={submitting}
@@ -700,7 +702,7 @@ const OrganisationManagement = () => {
 
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
-                    <InputLabel>Role Group</InputLabel>
+                    <InputLabel>{t("Role Group")}</InputLabel>
                     <Select
                       value={formData.roleGroupId}
                       onChange={(e) =>
@@ -734,7 +736,7 @@ const OrganisationManagement = () => {
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2 }}>
             <Button onClick={handleAddDialogClose} variant="outlined">
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               onClick={handleSubmit}
@@ -743,7 +745,7 @@ const OrganisationManagement = () => {
               disabled={submitting}
               sx={{ minWidth: 120 }}
             >
-              {submitting ? "Creating..." : "Create"}
+              {submitting ? t("Creating") : t("Create")}
             </Button>
           </DialogActions>
         </Dialog>
@@ -759,7 +761,7 @@ const OrganisationManagement = () => {
           <DialogTitle id="edit-dialog-title">
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <BusinessIcon color="primary" />
-              <Typography variant="h6">Edit Organisation</Typography>
+              <Typography variant="h6">{t("Edit Organisation")}</Typography>
             </Box>
           </DialogTitle>
           <DialogContent>
@@ -768,7 +770,7 @@ const OrganisationManagement = () => {
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
-                    label="Organisation Name"
+                    label={t("Organisation Name")}
                     variant="outlined"
                     value={formData.orgName}
                     onChange={(e) =>
@@ -784,7 +786,7 @@ const OrganisationManagement = () => {
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
-                    label="Organisation Address"
+                    label={t("Organisation Address")}
                     variant="outlined"
                     multiline
                     rows={2}
@@ -804,7 +806,7 @@ const OrganisationManagement = () => {
 
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
-                    <InputLabel>Role Group</InputLabel>
+                    <InputLabel>{t("Role Group")}</InputLabel>
                     <Select
                       value={formData.roleGroupId}
                       onChange={(e) =>
@@ -838,7 +840,7 @@ const OrganisationManagement = () => {
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2 }}>
             <Button onClick={handleEditDialogClose} variant="outlined">
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               onClick={handleSubmit}
@@ -847,7 +849,7 @@ const OrganisationManagement = () => {
               disabled={submitting}
               sx={{ minWidth: 120 }}
             >
-              {submitting ? "Updating..." : "Update"}
+              {submitting ? t("Updating") : t("Update")}
             </Button>
           </DialogActions>
         </Dialog>

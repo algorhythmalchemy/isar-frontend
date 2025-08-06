@@ -37,8 +37,10 @@ import {
 import { useRouter } from "next/router";
 import routes from "@/utils/routes";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
+import { useTranslation } from "react-i18next";
 
 const AdminDashboard = () => {
+  const { t } = useTranslation();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("all");
   const [dashboardData, setDashboardData] = useState(null);
@@ -420,7 +422,7 @@ const AdminDashboard = () => {
                         ),
                       }}
                     >
-                      Total IRBA
+                      {t("Total IRBA")}
                     </Typography>
                     <Typography
                       variant={isSmallScreen ? "h4" : "h3"}
@@ -469,7 +471,7 @@ const AdminDashboard = () => {
                         opacity: 0.9,
                       }}
                     >
-                      College
+                      {t("College")}
                     </Typography>
                     <Typography
                       variant="body2"
@@ -501,7 +503,7 @@ const AdminDashboard = () => {
                         opacity: 0.9,
                       }}
                     >
-                      University
+                      {t("University")}
                     </Typography>
                     <Typography
                       variant="body2"
@@ -611,7 +613,7 @@ const AdminDashboard = () => {
                         ),
                       }}
                     >
-                      Total ISAR
+                      {t("Total ISAR")}
                     </Typography>
                     <Typography
                       variant={isSmallScreen ? "h4" : "h3"}
@@ -662,7 +664,7 @@ const AdminDashboard = () => {
                         opacity: 0.9,
                       }}
                     >
-                      College
+                      {t("College")}
                     </Typography>
                     <Typography
                       variant="body2"
@@ -694,7 +696,7 @@ const AdminDashboard = () => {
                         opacity: 0.9,
                       }}
                     >
-                      University
+                      {t("University")}
                     </Typography>
                     <Typography
                       variant="body2"
@@ -782,7 +784,7 @@ const AdminDashboard = () => {
                       fontSize: isSmallScreen ? "1rem" : "1.25rem",
                     }}
                   >
-                    Registration Overview
+                    {t("Registration Overview")}
                   </Typography>
                 </Box>
 
@@ -810,10 +812,10 @@ const AdminDashboard = () => {
                       },
                     }}
                   >
-                    <Tab label="All" value="all" />
-                    <Tab label="Today" value="today" />
-                    <Tab label="Last Week" value="lastWeek" />
-                    <Tab label="Last Month" value="lastMonth" />
+                    <Tab label={t("All")} value="all" />
+                    <Tab label={t("Today")} value="today" />
+                    <Tab label={t("Last Week")} value="lastWeek" />
+                    <Tab label={t("Last Month")} value="lastMonth" />
                   </Tabs>
                 </Box>
 
@@ -878,7 +880,7 @@ const AdminDashboard = () => {
                       fontSize: isSmallScreen ? "1rem" : "1.25rem",
                     }}
                   >
-                    Institution Distribution
+                    {t("Institution Distribution")}
                   </Typography>
                   <Button
                     size="small"
@@ -891,7 +893,7 @@ const AdminDashboard = () => {
                       router.push(routes.ALLINSTITUTES);
                     }}
                   >
-                    View All Institution
+                    {t("View All Institution")}
                   </Button>
                 </Box>
 
@@ -960,7 +962,7 @@ const AdminDashboard = () => {
                       fontSize: isSmallScreen ? "1rem" : "1.25rem",
                     }}
                   >
-                    Notifications
+                    {t("Notifications")}
                   </Typography>
                   <Button
                     size="small"
@@ -972,7 +974,7 @@ const AdminDashboard = () => {
                     onClick={() => setShowAllActivities(!showAllActivities)}
                     disabled={dashboardData.recentActivities.length <= 5}
                   >
-                    {showAllActivities ? "Show Less" : "View All"}
+                    {showAllActivities ? t("Show less") : t("View All")}
                   </Button>
                 </Box>
                 <Box

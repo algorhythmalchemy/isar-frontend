@@ -49,8 +49,10 @@ import {
   getPaymentDetailsMediaId,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
+import { useTranslation } from "react-i18next";
 
 const IRBAReport = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [institutes, setInstitutes] = useState([]);
@@ -67,6 +69,17 @@ const IRBAReport = () => {
   const [orderBy, setOrderBy] = useState("nameOfInstitute");
   const [loadingStates, setLoadingStates] = useState({});
   const [errorStates, setErrorStates] = useState({});
+  const columnLabels = {
+    name: t("Institute Name"),
+    type: t("Type"),
+    subCategory: t("Sub Category"),
+    instituteDiscipline: t("Institute_Discipline"),
+    aisheId: t("Aishe_ID"),
+    trackingId: t("TRACKING_ID"),
+    email: t("Email"),
+    mobile: t("Mobile"),
+    status: t("Status"),
+  };
   const [visibleColumns, setVisibleColumns] = useState({
     name: true,
     type: true,
@@ -403,7 +416,7 @@ const IRBAReport = () => {
         <TextField
           variant="outlined"
           size="small"
-          placeholder="Search institutes..."
+          placeholder={t("Search Institutes")}
           value={searchTerm}
           onChange={handleSearch}
           slotProps={{
@@ -426,7 +439,7 @@ const IRBAReport = () => {
         />
 
         <Box sx={{ display: "flex", gap: 1 }}>
-          <Tooltip title="Filter">
+          <Tooltip title={t("Filter")}>
             <IconButton
               onClick={handleFilterClick}
               color={selectedStatuses.length > 0 ? "primary" : "default"}
@@ -437,19 +450,19 @@ const IRBAReport = () => {
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Columns">
+          <Tooltip title={t("Columns")}>
             <IconButton onClick={handleColumnClick}>
               <ViewColumnIcon />
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Refresh">
+          <Tooltip title={t("Refresh")}>
             <IconButton onClick={handleRefresh}>
               <RefreshIcon />
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Dense padding">
+          <Tooltip title={t("Dense padding")}>
             <FormControlLabel
               control={
                 <Switch
@@ -458,7 +471,7 @@ const IRBAReport = () => {
                   size="small"
                 />
               }
-              label="Dense"
+              label={t("Dense")}
               labelPlacement="start"
               sx={{ ml: 1, mr: 0 }}
             />
@@ -474,7 +487,7 @@ const IRBAReport = () => {
         TransitionComponent={Fade}
       >
         <MenuItem disabled>
-          <Typography variant="subtitle2">Filter by Status</Typography>
+          <Typography variant="subtitle2">{t("Filter by Status")}</Typography>
         </MenuItem>
         {statusOptions.map((status) => (
           <MenuItem key={status}>
@@ -485,7 +498,8 @@ const IRBAReport = () => {
               size="small"
             />
             <Chip
-              label={formatStatus(status)}
+              // label={formatStatus(status)}
+              label={t(status)}
               size="small"
               color={getStatusColor(status)}
               variant="outlined"
@@ -502,7 +516,7 @@ const IRBAReport = () => {
             onClick={handleResetFilters}
             fullWidth
           >
-            Reset Filters
+            {t("Reset Filters")}
           </Button>
         </MenuItem>
       </Menu>
@@ -515,7 +529,7 @@ const IRBAReport = () => {
         TransitionComponent={Fade}
       >
         <MenuItem disabled>
-          <Typography variant="subtitle2">Visible Columns</Typography>
+          <Typography variant="subtitle2">{t("Visible Columns")}</Typography>
         </MenuItem>
         {Object.entries(visibleColumns).map(([key, visible]) => (
           <MenuItem key={key}>
@@ -525,7 +539,7 @@ const IRBAReport = () => {
               color="primary"
               size="small"
             />
-            <Typography variant="body2">
+            {/* <Typography variant="body2">
               {key === "name"
                 ? "Institute Name"
                 : key === "aisheId"
@@ -545,7 +559,8 @@ const IRBAReport = () => {
                 : key === "instituteDiscipline"
                 ? "Institute Discipline"
                 : key}
-            </Typography>
+            </Typography> */}
+            <Typography variant="body2">{columnLabels[key] || key}</Typography>
           </MenuItem>
         ))}
       </Menu>
@@ -567,7 +582,7 @@ const IRBAReport = () => {
                     direction={orderBy === "nameOfInstitute" ? order : "asc"}
                     onClick={() => handleRequestSort("nameOfInstitute")}
                   >
-                    Institute Name
+                    {t("Institute Name")}
                     {orderBy === "nameOfInstitute" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -587,7 +602,7 @@ const IRBAReport = () => {
                     direction={orderBy === "institutionType" ? order : "asc"}
                     onClick={() => handleRequestSort("institutionType")}
                   >
-                    Type
+                    {t("Type")}
                     {orderBy === "institutionType" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -607,7 +622,7 @@ const IRBAReport = () => {
                     direction={orderBy === "subCategory" ? order : "asc"}
                     onClick={() => handleRequestSort("subCategory")}
                   >
-                    Sub Category
+                    {t("Sub Category")}
                     {orderBy === "subCategory" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -631,7 +646,7 @@ const IRBAReport = () => {
                     }
                     onClick={() => handleRequestSort("instituteDiscipline")}
                   >
-                    Institute Discipline
+                    {t("Institute_Discipline")}
                     {orderBy === "instituteDiscipline" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -651,7 +666,7 @@ const IRBAReport = () => {
                     direction={orderBy === "mhrdAisheId" ? order : "asc"}
                     onClick={() => handleRequestSort("mhrdAisheId")}
                   >
-                    AISHE ID
+                    {t("Aishe_ID")}
                     {orderBy === "mhrdAisheId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -675,7 +690,7 @@ const IRBAReport = () => {
                     }
                     onClick={() => handleRequestSort("instituteTrackingId")}
                   >
-                    Tracking ID
+                    {t("TRACKING_ID")}
                     {orderBy === "instituteTrackingId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -697,7 +712,7 @@ const IRBAReport = () => {
                     direction={orderBy === "institutionEmailId" ? order : "asc"}
                     onClick={() => handleRequestSort("institutionEmailId")}
                   >
-                    Email
+                    {t("Email")}
                     {orderBy === "institutionEmailId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -717,7 +732,7 @@ const IRBAReport = () => {
                     direction={orderBy === "mobileNo" ? order : "asc"}
                     onClick={() => handleRequestSort("mobileNo")}
                   >
-                    Mobile
+                    {t("Mobile")}
                     {orderBy === "mobileNo" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -735,7 +750,7 @@ const IRBAReport = () => {
                     direction={orderBy === "status" ? order : "asc"}
                     onClick={() => handleRequestSort("status")}
                   >
-                    Status
+                    {t("Status")}
                     {orderBy === "status" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -746,7 +761,7 @@ const IRBAReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              <TableCell>Actions</TableCell>
+              <TableCell>{t("Actions")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -822,7 +837,8 @@ const IRBAReport = () => {
                     {visibleColumns.status && (
                       <TableCell>
                         <Chip
-                          label={formatStatus(institute.status) || "N/A"}
+                          // label={formatStatus(institute.status) || "N/A"}
+                          label={t(institute.status)}
                           size="small"
                           color={getStatusColor(institute.status)}
                           onClick={() => {}}

@@ -42,9 +42,11 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { getChatbotAllUsers, getUserChatHistory } from "@/lib/axiosApiServices";
 import dayjs from "dayjs";
 import Answer from "@/components/Answer/Answer";
+import { useTranslation } from "react-i18next";
 
 const AdminUserDashboard = () => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   // State management
@@ -372,7 +374,7 @@ const AdminUserDashboard = () => {
             <Person sx={{ color: "grey.400" }} />
           </Avatar>
           <Typography variant="body1" color="text.secondary">
-            No users found
+            {t("No users found")}
           </Typography>
         </Box>
       );
@@ -406,10 +408,10 @@ const AdminUserDashboard = () => {
             <Person sx={{ color: "primary.main", fontSize: 32 }} />
           </Avatar>
           <Typography variant="h6" color="text.secondary" gutterBottom>
-            Select a user to view chat history
+            {t("Select a user to view chat history")}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Choose from the list to see conversation details
+            {t("Choose from the list to see conversation details")}
           </Typography>
         </Box>
       );
@@ -502,8 +504,8 @@ const AdminUserDashboard = () => {
               variant="fullWidth"
               sx={{ borderBottom: "1px solid", borderColor: "divider" }}
             >
-              <Tab label="Guest Users" sx={{ fontWeight: 900 }} />
-              <Tab label="Login Users" sx={{ fontWeight: 900 }} />
+              <Tab label={t("Guest Users")} sx={{ fontWeight: 900 }} />
+              <Tab label={t("Login Users")} sx={{ fontWeight: 900 }} />
             </Tabs>
 
             <Box
@@ -513,7 +515,7 @@ const AdminUserDashboard = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Search users..."
+                  placeholder={t("Search users")}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   slotProps={{
@@ -534,7 +536,7 @@ const AdminUserDashboard = () => {
                     variant={showFilters ? "contained" : "outlined"}
                     sx={{ borderRadius: 2 }}
                   >
-                    Filters
+                    {t("Filter")}
                   </Button>
                   <Button
                     size="small"
@@ -547,20 +549,20 @@ const AdminUserDashboard = () => {
                     variant="outlined"
                     sx={{ borderRadius: 2 }}
                   >
-                    Refresh
+                    {t("Refresh")}
                   </Button>
                 </Stack>
 
                 <Collapse in={showFilters}>
                   <Stack spacing={2}>
                     <DatePicker
-                      label="Start Date"
+                      label={t("Start Date")}
                       value={startDate}
                       onChange={setStartDate}
                       slotProps={{ textField: { size: "small" } }}
                     />
                     <DatePicker
-                      label="End Date"
+                      label={t("End Date")}
                       value={endDate}
                       onChange={setEndDate}
                       minDate={startDate}
@@ -574,7 +576,7 @@ const AdminUserDashboard = () => {
                       }}
                       variant="text"
                     >
-                      Clear Dates
+                      {t("Clear Dates")}
                     </Button>
                   </Stack>
                 </Collapse>

@@ -67,6 +67,7 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useTranslation } from "react-i18next";
 
 // Styled Components
 const StyledCard = styled(Card)(({ theme }) => ({
@@ -140,6 +141,7 @@ const userValidationSchema = Yup.object({
 });
 
 const ManageUser = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const { notify } = useNotifier();
   const [users, setUsers] = useState([]);
@@ -475,10 +477,10 @@ const ManageUser = () => {
           title={
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
               <Typography variant="h6" fontWeight="bold">
-                Users Directory
+                {t("Users Directory")}
               </Typography>
               <Chip
-                label={`${users.length} users`}
+                label={`${users.length} ${t("Users")}`}
                 size="small"
                 color="primary"
                 variant="outlined"
@@ -489,7 +491,7 @@ const ManageUser = () => {
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 1 }}>
               <FilterListIcon color="action" fontSize="small" />
               <Typography variant="body2" color="text.secondary">
-                Filter and manage user accounts
+                {t("Filter and manage user accounts")}
               </Typography>
             </Box>
           }
@@ -500,7 +502,7 @@ const ManageUser = () => {
               onClick={() => handleDialogOpen()}
               sx={{ borderRadius: "12px", textTransform: "none", px: 3, py: 1 }}
             >
-              New User
+              {t("New User")}
             </Button>
           }
           sx={{
@@ -544,12 +546,12 @@ const ManageUser = () => {
               }}
             >
               <Tab
-                label="All Users"
+                label={t("All Users")}
                 icon={<GroupIcon fontSize="small" />}
                 iconPosition="start"
               />
               <Tab
-                label="By Organization"
+                label={t("By Organization")}
                 icon={<BusinessIcon fontSize="small" />}
                 iconPosition="start"
               />
@@ -564,7 +566,7 @@ const ManageUser = () => {
             >
               {tabValue === 1 && (
                 <FormControl sx={{ minWidth: 200 }} size="small">
-                  <InputLabel>Organization</InputLabel>
+                  <InputLabel>{t("Organization")}</InputLabel>
                   <Select
                     value={filterOrg}
                     onChange={(e) => {
@@ -589,7 +591,7 @@ const ManageUser = () => {
               <TextField
                 variant="outlined"
                 size="small"
-                placeholder="Search users..."
+                placeholder={t("Search users")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 slotProps={{
@@ -637,7 +639,7 @@ const ManageUser = () => {
                       direction={orderBy === "name" ? order : "asc"}
                       onClick={() => setOrderBy("name")}
                     >
-                      User
+                      {t("User")}
                     </TableSortLabel>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>
@@ -646,7 +648,7 @@ const ManageUser = () => {
                       direction={orderBy === "email" ? order : "asc"}
                       onClick={() => setOrderBy("email")}
                     >
-                      Email
+                      {t("Email")}
                     </TableSortLabel>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>
@@ -655,7 +657,7 @@ const ManageUser = () => {
                       direction={orderBy === "mobile" ? order : "asc"}
                       onClick={() => setOrderBy("mobile")}
                     >
-                      Contact
+                      {t("Contact")}
                     </TableSortLabel>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>
@@ -664,7 +666,7 @@ const ManageUser = () => {
                       direction={orderBy === "orgName" ? order : "asc"}
                       onClick={() => setOrderBy("orgName")}
                     >
-                      Organization
+                      {t("Organization")}
                     </TableSortLabel>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>
@@ -673,7 +675,7 @@ const ManageUser = () => {
                       direction={orderBy === "role" ? order : "asc"}
                       onClick={() => setOrderBy("role")}
                     >
-                      Role
+                      {t("Role")}
                     </TableSortLabel>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>
@@ -682,11 +684,11 @@ const ManageUser = () => {
                       direction={orderBy === "status" ? order : "asc"}
                       onClick={() => setOrderBy("status")}
                     >
-                      Status
+                      {t("Status")}
                     </TableSortLabel>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }} align="right">
-                    Actions
+                    {t("Actions")}
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -836,7 +838,7 @@ const ManageUser = () => {
       >
         <DialogHeader>
           <PersonIcon />
-          {editMode ? "Edit User Details" : "Create New User"}
+          {editMode ? t("Edit User Details") : t("Create New User")}
         </DialogHeader>
 
         <form onSubmit={formik.handleSubmit}>
@@ -846,7 +848,7 @@ const ManageUser = () => {
                 <TextField
                   fullWidth
                   name="firstName"
-                  label="First Name"
+                  label={t("First Name")}
                   value={formik.values.firstName}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -864,7 +866,7 @@ const ManageUser = () => {
                 <TextField
                   fullWidth
                   name="lastName"
-                  label="Last Name"
+                  label={t("Last Name")}
                   value={formik.values.lastName}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -880,7 +882,7 @@ const ManageUser = () => {
                 <TextField
                   fullWidth
                   name="email"
-                  label="Email"
+                  label={t("Email")}
                   type="email"
                   value={formik.values.email}
                   onChange={formik.handleChange}
@@ -896,7 +898,7 @@ const ManageUser = () => {
                 <TextField
                   fullWidth
                   name="mobile"
-                  label="Mobile Number"
+                  label={t("Mobile Number")}
                   value={formik.values.mobile}
                   onChange={(e) =>
                     formik.setFieldValue(
@@ -924,7 +926,7 @@ const ManageUser = () => {
                   size="small"
                   error={formik.touched.orgId && Boolean(formik.errors.orgId)}
                 >
-                  <InputLabel>Organization</InputLabel>
+                  <InputLabel>{t("Organization")}</InputLabel>
                   <Select
                     name="orgId"
                     value={formik.values.orgId}
@@ -950,7 +952,7 @@ const ManageUser = () => {
                   error={formik.touched.roleId && Boolean(formik.errors.roleId)}
                   disabled={!formik.values.orgId || isOrgRolesLoading}
                 >
-                  <InputLabel>Role</InputLabel>
+                  <InputLabel>{t("Role")}</InputLabel>
                   <Select
                     name="roleId"
                     value={formik.values.roleId}
@@ -982,7 +984,7 @@ const ManageUser = () => {
                       formik.touched.status && Boolean(formik.errors.status)
                     }
                   >
-                    <InputLabel>Status</InputLabel>
+                    <InputLabel>{t("Status")}</InputLabel>
                     <Select
                       name="status"
                       value={formik.values.status}
@@ -1023,7 +1025,7 @@ const ManageUser = () => {
 
           <DialogActions sx={{ p: 3, pt: 1 }}>
             <Button onClick={handleDialogClose} color="inherit">
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               type="submit"
@@ -1033,9 +1035,9 @@ const ManageUser = () => {
               {formik.isSubmitting ? (
                 <CircularProgress size={24} color="inherit" />
               ) : editMode ? (
-                "Update User"
+                t("Update User")
               ) : (
-                "Create User"
+                t("Create User")
               )}
             </Button>
           </DialogActions>

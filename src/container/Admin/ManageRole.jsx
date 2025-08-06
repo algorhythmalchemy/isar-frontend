@@ -42,8 +42,10 @@ import {
   updateRoleGroup,
   deleteRoleGroup,
 } from "@/lib/axiosApiServices";
+import { useTranslation } from "react-i18next";
 
 const RoleManagement = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(0);
   return (
     <Container maxWidth="xl">
@@ -53,8 +55,8 @@ const RoleManagement = () => {
           onChange={(e, newValue) => setActiveTab(newValue)}
           sx={{ mt: 3, mb: 3 }}
         >
-          <Tab label="Role Groups" />
-          <Tab label="Roles" />
+          <Tab label={t("Role Groups")} />
+          <Tab label={t("Roles")} />
         </Tabs>
 
         {activeTab === 0 ? <RoleGroupsTab /> : <RolesTab />}
@@ -64,6 +66,7 @@ const RoleManagement = () => {
 };
 
 const RoleGroupsTab = () => {
+  const { t } = useTranslation();
   const [roleGroups, setRoleGroups] = useState([]);
   const [loading, setLoading] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -362,7 +365,7 @@ const RoleGroupsTab = () => {
           <TextField
             variant="outlined"
             size="small"
-            placeholder="Search role groups..."
+            placeholder={t("Search role groups")}
             slotProps={{
               input: {
                 startAdornment: (
@@ -381,7 +384,7 @@ const RoleGroupsTab = () => {
           />
           <Typography variant="body2" color="text.secondary">
             {filteredGroups.length}{" "}
-            {filteredGroups.length === 1 ? "Total group" : "Total groups"}
+            {filteredGroups.length === 1 ? t("Total group") : t("Total groups")}
           </Typography>
         </Box>
         <Button
@@ -395,7 +398,7 @@ const RoleGroupsTab = () => {
           }}
           sx={{ minWidth: 150 }}
         >
-          Add Role Group
+          {t("Add Role Group")}
         </Button>
       </Box>
 
@@ -412,13 +415,13 @@ const RoleGroupsTab = () => {
                     onClick={() => handleRequestSort("roleGroupName")}
                   >
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Group Name
+                      {t("Group Name")}
                     </Typography>
                   </TableSortLabel>
                 </TableCell>
                 <TableCell align="center">
                   <Typography variant="subtitle2" fontWeight="bold">
-                    Actions
+                    {t("Actions")}
                   </Typography>
                 </TableCell>
               </TableRow>
@@ -506,14 +509,14 @@ const RoleGroupsTab = () => {
         <DialogTitle id="add-group-dialog-title">
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <AddIcon color="primary" />
-            <Typography variant="h6">Add New Role Group</Typography>
+            <Typography variant="h6">{t("Add New Role Group")}</Typography>
           </Box>
         </DialogTitle>
         <DialogContent>
           <Box component="form" onSubmit={handleAddSubmit} sx={{ mt: 2 }}>
             <TextField
               fullWidth
-              label="Role Group Name"
+              label={t("Roll Group Name")}
               variant="outlined"
               value={roleGroupName}
               onChange={(e) => {
@@ -521,7 +524,7 @@ const RoleGroupsTab = () => {
                 if (error) setError("");
               }}
               error={!!error}
-              helperText={error || "Enter a unique role group name"}
+              helperText={error || t("Enter a unique role group name")}
               required
               margin="normal"
               disabled={submitting}
@@ -536,7 +539,7 @@ const RoleGroupsTab = () => {
             variant="outlined"
             disabled={submitting}
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             onClick={handleAddSubmit}
@@ -546,7 +549,7 @@ const RoleGroupsTab = () => {
             startIcon={<AddIcon />}
             sx={{ minWidth: 120 }}
           >
-            {submitting ? "Creating..." : "Create Group"}
+            {submitting ? t("Creating...") : t("Create Group")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -562,14 +565,14 @@ const RoleGroupsTab = () => {
         <DialogTitle id="edit-group-dialog-title">
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <EditIcon color="primary" />
-            <Typography variant="h6">Edit Role Group</Typography>
+            <Typography variant="h6">{t("Edit Role Group")}</Typography>
           </Box>
         </DialogTitle>
         <DialogContent>
           <Box component="form" onSubmit={handleEditSubmit} sx={{ mt: 2 }}>
             <TextField
               fullWidth
-              label="Role Group Name"
+              label={t("Roll Group Name")}
               variant="outlined"
               value={roleGroupName}
               onChange={(e) => {
@@ -577,7 +580,7 @@ const RoleGroupsTab = () => {
                 if (error) setError("");
               }}
               error={!!error}
-              helperText={error || "Enter a unique role group name"}
+              helperText={error || t("Enter a unique role group name")}
               required
               margin="normal"
               disabled={submitting}
@@ -591,7 +594,7 @@ const RoleGroupsTab = () => {
             variant="outlined"
             disabled={submitting}
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             onClick={handleEditSubmit}
@@ -601,7 +604,7 @@ const RoleGroupsTab = () => {
             startIcon={<EditIcon />}
             sx={{ minWidth: 120 }}
           >
-            {submitting ? "Updating..." : "Update Group"}
+            {submitting ? t("Updating") : t("Update Group")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -641,6 +644,7 @@ const RoleGroupsTab = () => {
 };
 
 const RolesTab = () => {
+  const { t } = useTranslation();
   const [roles, setRoles] = useState([]);
   const [roleGroups, setRoleGroups] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -785,7 +789,7 @@ const RolesTab = () => {
           <TextField
             variant="outlined"
             size="small"
-            placeholder="Search roles..."
+            placeholder={t("Search role")}
             slotProps={{
               input: {
                 startAdornment: (
@@ -804,7 +808,7 @@ const RolesTab = () => {
           />
           <Typography variant="body2" color="text.secondary">
             {filteredRoles.length}{" "}
-            {filteredRoles.length === 1 ? "role" : "roles"} total
+            {filteredRoles.length === 1 ? t("Role") : t("Roles")} {t("Total")}
           </Typography>
         </Box>
       </Box>
@@ -822,7 +826,7 @@ const RolesTab = () => {
                     onClick={() => handleRequestSort("roleName")}
                   >
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Role Name
+                      {t("Role Name")}
                     </Typography>
                   </TableSortLabel>
                 </TableCell>
@@ -833,7 +837,7 @@ const RolesTab = () => {
                     onClick={() => handleRequestSort("roleGroupName")}
                   >
                     <Typography variant="subtitle2" fontWeight="bold">
-                      Role Group
+                      {t("Role Group")}
                     </Typography>
                   </TableSortLabel>
                 </TableCell>

@@ -48,8 +48,10 @@ import {
   PreviewFilePdf,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
+import { useTranslation } from "react-i18next";
 
 const TransactionReport = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [payments, setPayments] = useState([]);
@@ -66,6 +68,16 @@ const TransactionReport = () => {
   const [orderBy, setOrderBy] = useState("heiId");
   const [loadingStates, setLoadingStates] = useState({});
   const [errorStates, setErrorStates] = useState({});
+  const columnLabels = {
+    orderId: t("orderId"),
+    heiId: t("heiId"),
+    serviceId: t("serviceId"),
+    amount: t("amount"),
+    date: t("date"),
+    transactionId: t("transactionId"),
+    paymentMode: t("paymentMode"),
+    status: t("Status"),
+  };
   const [visibleColumns, setVisibleColumns] = useState({
     orderId: true,
     heiId: true,
@@ -327,7 +339,7 @@ const TransactionReport = () => {
         <TextField
           variant="outlined"
           size="small"
-          placeholder="Search payments..."
+          placeholder={t("Search payments")}
           value={searchTerm}
           onChange={handleSearch}
           slotProps={{
@@ -350,7 +362,7 @@ const TransactionReport = () => {
         />
 
         <Box sx={{ display: "flex", gap: 1 }}>
-          <Tooltip title="Filter">
+          <Tooltip title={t("Filter")}>
             <IconButton
               onClick={handleFilterClick}
               color={selectedStatuses.length > 0 ? "primary" : "default"}
@@ -361,19 +373,19 @@ const TransactionReport = () => {
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Columns">
+          <Tooltip title={t("Columns")}>
             <IconButton onClick={handleColumnClick}>
               <ViewColumnIcon />
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Refresh">
+          <Tooltip title={t("Refresh")}>
             <IconButton onClick={handleRefresh}>
               <RefreshIcon />
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Dense padding">
+          <Tooltip title={t("Dense padding")}>
             <FormControlLabel
               control={
                 <Switch
@@ -382,7 +394,7 @@ const TransactionReport = () => {
                   size="small"
                 />
               }
-              label="Dense"
+              label={t("Dense")}
               labelPlacement="start"
               sx={{ ml: 1, mr: 0 }}
             />
@@ -398,7 +410,7 @@ const TransactionReport = () => {
         TransitionComponent={Fade}
       >
         <MenuItem disabled>
-          <Typography variant="subtitle2">Filter by Status</Typography>
+          <Typography variant="subtitle2">{t("Filter by Status")}</Typography>
         </MenuItem>
         {statusOptions.map((status) => (
           <MenuItem key={status}>
@@ -409,7 +421,7 @@ const TransactionReport = () => {
               size="small"
             />
             <Chip
-              label={status}
+              label={t(status)}
               size="small"
               color={getStatusColor(status.toUpperCase)}
               variant="outlined"
@@ -426,7 +438,7 @@ const TransactionReport = () => {
             onClick={handleResetFilters}
             fullWidth
           >
-            Reset Filters
+            {t("Reset Filters")}
           </Button>
         </MenuItem>
       </Menu>
@@ -439,7 +451,7 @@ const TransactionReport = () => {
         TransitionComponent={Fade}
       >
         <MenuItem disabled>
-          <Typography variant="subtitle2">Visible Columns</Typography>
+          <Typography variant="subtitle2">{t("Visible Columns")}</Typography>
         </MenuItem>
         {Object.entries(visibleColumns).map(([key, visible]) => (
           <MenuItem key={key}>
@@ -449,7 +461,7 @@ const TransactionReport = () => {
               color="primary"
               size="small"
             />
-            <Typography variant="body2">
+            {/* <Typography variant="body2">
               {key === "orderId"
                 ? "Order ID"
                 : key === "heiId"
@@ -467,7 +479,8 @@ const TransactionReport = () => {
                 : key === "status"
                 ? "Status"
                 : key}
-            </Typography>
+            </Typography> */}
+            <Typography variant="body2">{columnLabels[key] || key}</Typography>
           </MenuItem>
         ))}
       </Menu>
@@ -489,7 +502,7 @@ const TransactionReport = () => {
                     direction={orderBy === "orderId" ? order : "asc"}
                     onClick={() => handleRequestSort("orderId")}
                   >
-                    Order ID
+                    {t("Order ID")}
                     {orderBy === "orderId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -507,7 +520,7 @@ const TransactionReport = () => {
                     direction={orderBy === "heiId" ? order : "asc"}
                     onClick={() => handleRequestSort("heiId")}
                   >
-                    Institution
+                    {t("Institution")}
                     {orderBy === "heiId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -527,7 +540,7 @@ const TransactionReport = () => {
                     direction={orderBy === "serviceId" ? order : "asc"}
                     onClick={() => handleRequestSort("serviceId")}
                   >
-                    Service
+                    {t("Service")}
                     {orderBy === "serviceId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -549,7 +562,7 @@ const TransactionReport = () => {
                     direction={orderBy === "transactionAmount" ? order : "asc"}
                     onClick={() => handleRequestSort("transactionAmount")}
                   >
-                    Amount
+                    {t("Amount")}
                     {orderBy === "transactionAmount" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -569,7 +582,7 @@ const TransactionReport = () => {
                     direction={orderBy === "transactionDate" ? order : "asc"}
                     onClick={() => handleRequestSort("transactionDate")}
                   >
-                    Date
+                    {t("Date")}
                     {orderBy === "transactionDate" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -589,7 +602,7 @@ const TransactionReport = () => {
                     direction={orderBy === "transactionId" ? order : "asc"}
                     onClick={() => handleRequestSort("transactionId")}
                   >
-                    Transaction ID
+                    {t("Transaction Id")}
                     {orderBy === "transactionId" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -609,7 +622,7 @@ const TransactionReport = () => {
                     direction={orderBy === "paymentMode" ? order : "asc"}
                     onClick={() => handleRequestSort("paymentMode")}
                   >
-                    Payment Mode
+                    {t("Payment Mode")}
                     {orderBy === "paymentMode" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -631,7 +644,7 @@ const TransactionReport = () => {
                     direction={orderBy === "transactionStatus" ? order : "asc"}
                     onClick={() => handleRequestSort("transactionStatus")}
                   >
-                    Status
+                    {t("Status")}
                     {orderBy === "transactionStatus" ? (
                       <Box component="span" sx={visuallyHidden}>
                         {order === "desc"
@@ -642,7 +655,7 @@ const TransactionReport = () => {
                   </TableSortLabel>
                 </TableCell>
               )}
-              <TableCell>Actions</TableCell>
+              <TableCell>{t("Actions")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -749,7 +762,7 @@ const TransactionReport = () => {
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
                         {payment.transactionStatus === "Success" && (
-                          <Tooltip title="View Transaction Receipt">
+                          <Tooltip title={t("View Transaction Receipt")}>
                             <IconButton
                               size="small"
                               onClick={() =>
