@@ -766,8 +766,8 @@ const ChatBot = () => {
         }`,
         sessionId: "4567891",
         languageCode: language,
-        userName: userInfo?.username || "Gust",
-        userId: userInfo?.userId || sessionStorage.getItem("chatUserId"),
+        userName: userInfo?.username || "Guest",
+        userId: sessionStorage.getItem("chatUserId"),
         chatSessionId: sessionStorage.getItem("chatSessionId"),
       });
       data = [...messages];
