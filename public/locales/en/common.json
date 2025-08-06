@@ -738,6 +738,13 @@
   "No users found": "No users found",
   "Select a user to view chat history": "Select a user to view chat history",
   "Choose from the list to see conversation details": "Choose from the list to see conversation details",
+  "Recent Assignments": "Recent Assignments",
+  "Assigned Date": "Assigned Date",
+  "Completion Date": "Completion Date",
+  "Days Pending": "Days Pending",
+  "Progress": "Progress",
+  "No payments found": "No payments found",
+  "Clear filters": "Clear filters",
 
   "PreviewPage------------------": "PreviewPage",
   "College Form Preview": "College Form Preview",

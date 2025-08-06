@@ -850,7 +850,7 @@ const IRBAReport = () => {
                         {/* For accepted status - show both receipt and report icons */}
                         {institute.status === "accepted" && (
                           <>
-                            <Tooltip title="View Payment Receipt">
+                            <Tooltip title={t("View Payment Receipt")}>
                               <IconButton
                                 size="small"
                                 onClick={() =>
@@ -906,7 +906,7 @@ const IRBAReport = () => {
                           "clarification_under_review",
                           "clarification_closed",
                         ].includes(institute.status) && (
-                          <Tooltip title="View Payment Receipt">
+                          <Tooltip title={t("View Payment Receipt")}>
                             <IconButton
                               size="small"
                               onClick={() =>

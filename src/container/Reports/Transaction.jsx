@@ -803,7 +803,7 @@ const TransactionReport = () => {
                   >
                     <InfoIcon color="disabled" fontSize="large" />
                     <Typography variant="body1" color="textSecondary">
-                      No payments found
+                      {t("No payments found")}
                     </Typography>
                     {selectedStatuses.length > 0 || searchTerm ? (
                       <Button
@@ -812,7 +812,7 @@ const TransactionReport = () => {
                         size="small"
                         onClick={handleResetFilters}
                       >
-                        Clear filters
+                        {t("Clear filters")}
                       </Button>
                     ) : null}
                   </Box>

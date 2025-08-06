@@ -911,18 +911,20 @@ const ViewCoordinator = () => {
                                 }}
                               >
                                 <InfoIcon color="primary" />
-                                Recent Assignments
+                                {t("Recent Assignments")}
                               </Typography>
                               <Divider sx={{ mb: 2 }} />
                               <Table size="small">
                                 <TableHead>
                                   <TableRow>
-                                    <TableCell>Institute</TableCell>
-                                    <TableCell>Status</TableCell>
-                                    <TableCell>Assigned Date</TableCell>
-                                    <TableCell>Completion Date</TableCell>
-                                    <TableCell>Days Pending</TableCell>
-                                    <TableCell>Progress</TableCell>
+                                    <TableCell>{t("Institute")}</TableCell>
+                                    <TableCell>{t("Status")}</TableCell>
+                                    <TableCell>{t("Assigned Date")}</TableCell>
+                                    <TableCell>
+                                      {t("Completion Date")}
+                                    </TableCell>
+                                    <TableCell>{t("Days Pending")}</TableCell>
+                                    <TableCell>{t("Progress")}</TableCell>
                                   </TableRow>
                                 </TableHead>
                                 <TableBody>
