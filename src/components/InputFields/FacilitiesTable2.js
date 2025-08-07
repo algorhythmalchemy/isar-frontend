@@ -202,7 +202,7 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
                     size="small"
                     fullWidth
                     multiline
-                    rows={1}
+                    rows={2}
                     inputProps={{ maxLength: 250 }}
                     placeholder={fac.detailsHint || ""}
                     name={`${name}[${idx}].details`}
