@@ -864,7 +864,7 @@ export default function AcademicInformation({
                       value={values[section.name]}
                       sx={{ color: "grey" }}
                     >
-                      {["Yes", "No", "Not_Applicable"].map((option) => (
+                      {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
                           disabled={clarificationId}
                           key={option}

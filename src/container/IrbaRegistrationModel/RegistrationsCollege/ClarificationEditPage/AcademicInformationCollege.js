@@ -2373,7 +2373,7 @@ export default function AcademicInformationCollege({
                       }
                       sx={{ color: "grey" }}
                     >
-                      {["Yes", "No", "Not_Applicable"].map((option) => (
+                      {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
                           key={option}
                           value={option}
