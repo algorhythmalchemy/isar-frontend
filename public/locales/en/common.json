@@ -271,7 +271,6 @@
   "Translated page available in": "Translated page available in",
   "Trending Topics": "Trending Topics",
   "Twitter": "Twitter",
-
   "Type Manually": "Type Manually",
   "U": "U",
   "Update": "Update",
@@ -397,7 +396,6 @@
   "switchToLight": "Switch to Light Mode",
   "switchToDark": "Switch to Dark Mode",
   "accessibilityIcon": "Accessibility Icon",
-
   "NAAAC------------------------------------------------------------------------------": "NAAAC------------------------------------------------------------------------------",
   "IRBA": "IRBA",
   "Acadamic_Year_One": "Acadamic Year 1",
@@ -489,6 +487,7 @@
   "Specialization": "Specialization",
   "Department": "Department",
   "Declaration_Payment": "Declaration Details",
+  "Declaration Details": "Declaration Details",
   "Upload_a_filled_and_signed_Affidavit_as_per_the_template_provided": "Upload a filled and signed Affidavit as per the template provided",
   "GST_Number": "GST Number",
   "If_applicable": "if applicable",
@@ -760,7 +759,6 @@
   "Uploaded Image": "Uploaded Image",
   "Type your reply": "Type your reply...",
   "No Data Found": "No Data Found",
-
   "PreviewPage------------------": "PreviewPage",
   "College Form Preview": "College Form Preview",
   "Document_for_Establishment_of_Institution": "Document for Establishment of Institution",
@@ -855,9 +853,7 @@
   "Section3 Document": "Section3 Document",
   "Date of Recognition under Section3": "Date of Recognition under Section3",
   "University Form Preview": "University Form Preview",
-
   "Sidenav--------------------------------------": "Sidenav---------------------------------------",
-
   "dashboard": "Dashboard",
   "irba": "IRBA",
   "irba_preview": "Preview",

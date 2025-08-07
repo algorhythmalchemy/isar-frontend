@@ -61,41 +61,36 @@ const ManageIrbaTable = () => {
 
   const router = useRouter();
 
-  const handleView = (institution) => {
-    const payload = {
-      rejectionMessage: "",
-    };
+  function routingCheck(institution) {
+    switch (institution?.orgType) {
+      case "College":
+        dispatch(setIrbainstitutionData(institution));
+        router.push(routes?.COORDINATOR_CLARIFICATION_COLLEGE);
 
-    function routingCheck() {
-      switch (institution?.orgType) {
-        case "College":
-          dispatch(setIrbainstitutionData(institution));
-          router.push(routes?.COORDINATOR_CLARIFICATION_COLLEGE);
+        break;
+      case "University":
+        dispatch(setIrbainstitutionData(institution));
+        router.push(routes?.COORDINATOR_CLARIFICATION_UNIVERSITY);
 
-          break;
-        case "University":
-          dispatch(setIrbainstitutionData(institution));
-          router.push(routes?.COORDINATOR_CLARIFICATION_UNIVERSITY);
-
-          break;
-        default:
-          notify({
-            message: "Warning: Check your inputs.",
-            variant: "warning",
-          });
-          break;
-      }
+        break;
+      default:
+        notify({
+          message: "Warning: Check your inputs.",
+          variant: "warning",
+        });
+        break;
     }
+  }
 
+  const handleView = (institution) => {
     if (institution?.status === STATUS_INSTITUTE?.ASSIGNED) {
+      dispatch(setLoader(true));
       statusForAssignedInstitutes(
         institution?.instituteId,
-        STATUS_INSTITUTE?.REVIEW,
-        payload
+        STATUS_INSTITUTE?.REVIEW
       )
         .then((res) => {
           if (res) {
-            routingCheck();
             notify({
               message: `${res?.message}`,
               variant: "success",
@@ -104,7 +99,7 @@ const ManageIrbaTable = () => {
                 horizontal: "center",
               },
             });
-            initFetch();
+            initFetch(institution);
           }
         })
         .catch((err) => {
@@ -120,20 +115,32 @@ const ManageIrbaTable = () => {
               horizontal: "center",
             },
           });
+          initFetch(institution);
         })
         .finally(() => {
           dispatch(setLoader(false));
         });
     } else {
-      routingCheck();
+      routingCheck(institution);
     }
   };
 
-  const initFetch = () => {
+  const initFetch = (institution = null) => {
+    dispatch(setLoader(true));
     getAssignedInstitutes(userInfo?.subId)
       .then((res) => {
         if (res) {
           setInstitutesData(res);
+
+          if (institution && res?.data?.length > 0) {
+            const updatedInstitution = res?.data.find(
+              (el) => el.instituteId === institution?.instituteId
+            );
+
+            if (updatedInstitution) {
+              routingCheck(updatedInstitution);
+            }
+          }
         }
       })
       .catch((err) => {

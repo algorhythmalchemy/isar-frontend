@@ -400,41 +400,41 @@ export default function AcademicInformationCollege({
               {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["collegeType"] = el)}>
-              <ClarifiableField
+              {/* <ClarifiableField
                 viewOnly={viewOnly}
                 fieldName="typeOfCollege"
                 fieldLabel="Type of College"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              >
-                <FormControl component="fieldset">
-                  <RadioGroup
-                    sx={{ mt: 1, color: "grey" }}
-                    row
-                    name="typeOfCollege"
-                    value={values.typeOfCollege}
-                  >
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="Affiliated College"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label={t("Affiliated_College")}
-                    />
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="Autonomous College"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label={t("Autonomous_College")}
-                    />
-                    <FormControlLabel
-                      disabled={clarificationId}
-                      value="Stand-alone Institution"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label={t("Stand_alone_Institution")}
-                    />
-                  </RadioGroup>
-                </FormControl>
-              </ClarifiableField>
+              > */}
+              <FormControl component="fieldset">
+                <RadioGroup
+                  sx={{ mt: 1, color: "grey" }}
+                  row
+                  name="typeOfCollege"
+                  value={values.typeOfCollege}
+                >
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="Affiliated College"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label={t("Affiliated_College")}
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="Autonomous College"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label={t("Autonomous_College")}
+                  />
+                  <FormControlLabel
+                    disabled={clarificationId}
+                    value="Stand-alone Institution"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label={t("Stand_alone_Institution")}
+                  />
+                </RadioGroup>
+              </FormControl>
+              {/* </ClarifiableField> */}
             </Box>
             <Box
               ref={(el) =>
@@ -833,7 +833,7 @@ export default function AcademicInformationCollege({
                       value={values[section.name]}
                       sx={{ color: "grey" }}
                     >
-                      {["Yes", "No", "Not_Applicable"].map((option) => (
+                      {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
                           disabled={clarificationId}
                           key={option}

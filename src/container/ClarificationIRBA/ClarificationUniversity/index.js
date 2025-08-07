@@ -52,7 +52,7 @@ const steps = [
   "Basic_Eligibility",
   "General_Details",
   "Acadamic_Details",
-  "Declaration_Payment",
+  "Declaration Details",
 ];
 
 const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
@@ -601,7 +601,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             onUnsavedChanges={academicInformationCollegeOnUnSavedChangeMemoize}
           />
         );
-      case "Declaration_Payment":
+      case "Declaration Details":
         return (
           <DeclarationPayment
             {...componentProps}

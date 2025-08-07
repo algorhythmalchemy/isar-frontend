@@ -399,7 +399,6 @@
   "switchToLight": "लाइट मोड पर जाएँ",
   "switchToDark": "डार्क मोड पर जाएँ",
   "accessibilityIcon": "सुलभता प्रतीक",
-
   "NAAAC------------------------------------------------------------------------------": "NAAAC------------------------------------------------------------------------------",
   "IRBA": "आईआरबीए",
   "Acadamic_Year_One": "शैक्षणिक वर्ष 1",
@@ -490,6 +489,7 @@
   "Specialization": "विशेषज्ञता",
   "Department": "विभाग",
   "Declaration_Payment": "घोषणा विवरण",
+  "Declaration Details": "घोषणा विवरण",
   "Upload_a_filled_and_signed_Affidavit_as_per_the_template_provided": "दिए गए टेम्पलेट के अनुसार भरा हुआ और हस्ताक्षरित शपथ पत्र अपलोड करें",
   "GST_Number": "जीएसटी संख्या",
   "If_applicable": "यदि लागू हो",
@@ -761,7 +761,6 @@
   "Uploaded Image": "छवि अपलोड की गई",
   "Type your reply": "अपना जवाब टाइप करें...",
   "No Data Found": "कोई डेटा नहीं मिला",
-
   "PreviewPage------------------------------------------------------------": "PreviewPage---------------------------------------------------------------------------",
   "College Form Preview": "महाविद्यालय प्रपत्र पूर्वावलोकन",
   "Document_for_Establishment_of_Institution": "संस्थान की स्थापना के लिए दस्तावेज़",
@@ -856,9 +855,7 @@
   "Section3 Document": "धारा 3 दस्तावेज़",
   "Date of Recognition under Section3": "धारा 3 के तहत मान्यता की तिथि",
   "University Form Preview": "विश्वविद्यालय प्रपत्र पूर्वावलोकन",
-
   "Sidenav--------------------------------------": "Sidenav---------------------------------------",
-
   "dashboard": "डैशबोर्ड",
   "irba": "आईआरबीए",
   "irba_preview": "पूर्वावलोकन",

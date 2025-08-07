@@ -87,11 +87,11 @@ const ClarificationActions = ({
         <DialogTitle>Confirm Action</DialogTitle>
         <DialogContent>
           <Typography variant="h6" gutterBottom>
-            Are you sure you want to{" "}
+            Are you sure you want to proceed with
             <strong>
               {actionType === "CLOSED"
                 ? "close this clarification"
-                : "submit this clarification"}
+                : "submitting this clarification to the HEI?"}
               ?
             </strong>
           </Typography>
@@ -99,7 +99,7 @@ const ClarificationActions = ({
             {" "}
             <Divider />
             <span>
-              <i>Total Clarification Added{" : "}</i>
+              <i>Total Clarifications Requested are {" : "}</i>
               <b>
                 {" "}
                 <u>

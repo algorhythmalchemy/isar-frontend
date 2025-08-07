@@ -49,7 +49,7 @@ const steps = [
   "Basic_Eligibility",
   "General_Details",
   "Acadamic_Details",
-  "Declaration_Payment",
+  "Declaration Details",
 ];
 
 const DynamicStepsUI = ({ previewData, type }) => {
@@ -1351,7 +1351,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
       type === "College" ? renderGeneralDetails : renderGeneralInformation,
     Acadamic_Details:
       type === "College" ? renderAcademicDetails : renderAcademicInformation,
-    Declaration_Payment: renderDeclarationPayment,
+    "Declaration Details": renderDeclarationPayment,
   };
 
   return (

@@ -21,6 +21,7 @@ const cellWrapStyle = {
 
 // Helper function to format section keys into readable titles
 const formatSectionTitle = (key) => {
+  if (key === "declarationAndPayment") return "Declaration Details";
   const result = key.replace(/([A-Z])/g, " $1");
   return result.charAt(0).toUpperCase() + result.slice(1);
 };

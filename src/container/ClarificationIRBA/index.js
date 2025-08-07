@@ -1,9 +1,9 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import React from "react";
-import ManageIrbaTable from "./manageIrbaTable";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
+import ManageIrbaTable from "./ManageIrbaTable";
 
 export default function ClarificationIRBA() {
   const { t } = useTranslation();

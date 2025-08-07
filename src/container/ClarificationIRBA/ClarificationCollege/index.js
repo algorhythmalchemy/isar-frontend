@@ -77,7 +77,7 @@ const ClarificationCollege = () => {
     "Basic_Eligibility",
     "General_Details",
     "Acadamic_Details",
-    "Declaration_Payment",
+    "Declaration Details",
   ];
   const institutionData = useSelector(
     (state) => state?.irbaClarification?.institutionData
@@ -255,7 +255,7 @@ const ClarificationCollege = () => {
             onUnsavedChanges={academicInformationCollegeOnUnSavedChangeMemoize}
           />
         );
-      case "Declaration_Payment":
+      case "Declaration Details":
         return (
           <DeclarationPaymentCollege
             {...componentProps}
