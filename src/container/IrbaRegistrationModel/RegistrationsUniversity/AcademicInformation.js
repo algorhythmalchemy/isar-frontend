@@ -66,6 +66,7 @@ export default function AcademicInformation({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const { userInfo } = useAuth();
   const router = useRouter();
@@ -691,6 +692,7 @@ export default function AcademicInformation({
         institutionId
       );
       onUpdate?.();
+      setUIsUpadte("Academic details is Update");
 
       notify({
         message: `Successfully Updated`,

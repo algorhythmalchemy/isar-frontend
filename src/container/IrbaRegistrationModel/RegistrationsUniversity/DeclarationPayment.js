@@ -40,6 +40,7 @@ export default function DeclarationPayment({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -282,6 +283,7 @@ export default function DeclarationPayment({
         institutionId
       );
       onUpdate();
+      setUIsUpadte("Declaration Payment is Update");
 
       notify({
         message: `Successfully Updated`,

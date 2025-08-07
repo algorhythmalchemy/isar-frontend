@@ -83,6 +83,7 @@ export default function GeneralInformation({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -557,6 +558,7 @@ export default function GeneralInformation({
         institutionId
       );
       onUpdate();
+      setUIsUpadte("General Information is Update");
 
       notify({
         message: `Successfully Updated`,

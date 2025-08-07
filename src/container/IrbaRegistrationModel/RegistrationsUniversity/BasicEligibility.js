@@ -80,6 +80,7 @@ export default function BasicEligibilityCollege({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const { userInfo } = useAuth();
 
@@ -329,6 +330,7 @@ export default function BasicEligibilityCollege({
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
         institutionId
       );
+      setUIsUpadte("Basic details is Update");
       onUpdate();
 
       notify({

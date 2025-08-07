@@ -44,6 +44,8 @@ function UniversityEditPages({
   const [requireFieldData, setRequireFieldData] = useState({});
   const { notify } = useNotifier();
   const [expandedIndex, setExpandedIndex] = useState(null);
+  const [showSubmitButton, setShowSubmitButton] = useState(true);
+  const [isUpadte, setUIsUpadte] = useState("");
 
   const institutionType = previewData?.basicDetails?.institutionType;
   const institutionId = userInfo?.instituteId;
@@ -93,6 +95,7 @@ function UniversityEditPages({
   const getClarificationStepAllDataSummary = async (clarificationId) => {
     try {
       const res = await getSummaryData(clarificationId, institutionId);
+      setShowSubmitButton(validateClarifications(res)?.valid);
     } catch (error) {
       console.error(error);
     }
@@ -107,12 +110,34 @@ function UniversityEditPages({
     }
   };
 
+  let validateClarifications = (data) => {
+    for (const key of Object.keys(data)) {
+      const arr = data[key];
+      if (!Array.isArray(arr)) continue;
+
+      for (const obj of arr) {
+        if (
+          !obj.clarificationResponse ||
+          obj.clarificationResponse.trim() === ""
+        ) {
+          return { valid: false, fieldName: obj.fieldName };
+        }
+      }
+    }
+
+    return { valid: true };
+  };
+
   useEffect(() => {
     if (clarificationId !== undefined) {
       getClarificationStepAllData(clarificationId);
       getClarificationStepAllDataSummary(clarificationId);
     }
   }, [clarificationId]);
+
+  useMemo(() => {
+    getClarificationStepAllDataSummary(clarificationId);
+  }, [isUpadte]);
 
   const renderEditComponent = (stepName) => {
     switch (stepName) {
@@ -130,6 +155,7 @@ function UniversityEditPages({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       case "General_Information":
@@ -147,6 +173,7 @@ function UniversityEditPages({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       case "Academic_Information":
@@ -164,6 +191,7 @@ function UniversityEditPages({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       case "Declaration_Payment":
@@ -180,6 +208,7 @@ function UniversityEditPages({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       default:
@@ -229,7 +258,8 @@ function UniversityEditPages({
               disabled={
                 status == STATUS_CLARIFICATIONS?.SUBMITTED ||
                 status == STATUS_CLARIFICATIONS?.CLOSED ||
-                status == STATUS_CLARIFICATIONS?.REVIEW
+                status == STATUS_CLARIFICATIONS?.REVIEW ||
+                !showSubmitButton
               }
               variant="contained"
               color="success"
