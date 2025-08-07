@@ -75,7 +75,7 @@ const MuiFileUploadComponent = ({
     if (!file) return "No file selected.";
     const maxSizeBytes = maxFileSizeMB * 1024 * 1024;
     if (file.size > maxSizeBytes) {
-      return `File is too large. Max size:2MB.`;
+      return `File is too large. Max size:${maxFileSizeMB}MB.`;
     }
 
     const allowedTypes = acceptedFileTypes
@@ -416,9 +416,15 @@ const MuiFileUploadComponent = ({
           {uploadStatus.message}
         </Typography>
       )}
-      {/* <Box mx={1} mt={1.5} gap={1}>
-        <CheckCircleIcon color="success" fontSize="small" />
-      </Box> */}
+
+      {!value && !mediaId && !uploading && (
+        <Typography
+          variant="body2"
+          sx={{ mt: 0.5, pl: 1, fontWeight: "10", color: "#D52A5A" }}
+        >
+          {`Only PDF files are allowed, and the maximum file size is ${maxFileSizeMB}MB.`}
+        </Typography>
+      )}
     </Box>
   );
 };

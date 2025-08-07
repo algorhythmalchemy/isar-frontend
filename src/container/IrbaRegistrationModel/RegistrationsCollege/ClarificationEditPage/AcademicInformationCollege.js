@@ -416,7 +416,7 @@ export default function AcademicInformationCollege({
           sraRecognitionClarificationResponse: "",
         },
       ],
-      isSRAFileSize: 2,
+      isSRAFileSize: 10,
       isSRAFileType: ".pdf",
       affiliations: "",
       affiliationsFileId: null,

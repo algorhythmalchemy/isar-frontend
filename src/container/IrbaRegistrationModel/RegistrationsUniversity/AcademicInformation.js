@@ -524,7 +524,7 @@ export default function AcademicInformation({
           sraRecognitionClarificationResponse: "",
         },
       ],
-      isSRAFileSize: 2,
+      isSRAFileSize: 10,
       isSRAFileType: ".pdf",
 
       sraCompliance: {
