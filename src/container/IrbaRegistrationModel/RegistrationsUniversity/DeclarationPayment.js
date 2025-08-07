@@ -7,7 +7,11 @@ import Grid from "@mui/material/Grid";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import { textAreaStyle, textField } from "../TextFieldStyle";
+import {
+  clarificationMessageStyle,
+  textAreaStyle,
+  textField,
+} from "../TextFieldStyle";
 import { getIn, useFormik } from "formik";
 import { fallbackSchema } from "./validationSchemas";
 import * as Yup from "yup";
@@ -408,11 +412,8 @@ export default function DeclarationPayment({
               {fileUplodItems?.isClarificationRequired && !status ? (
                 <>
                   {" "}
-                  <Typography
-                    sx={{
-                      color: "red",
-                    }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {fileUplodItems?.clarificationMessage}
                   </Typography>
                   <FormControl
@@ -482,12 +483,8 @@ export default function DeclarationPayment({
               />
               {gstNumber?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    sx={{
-                      color: "red",
-                    }}
-                  >
-                    {gstNumber?.clarificationMessage}
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested: {gstNumber?.clarificationMessage}
                   </Typography>
                   <FormControl
                     component="fieldset"

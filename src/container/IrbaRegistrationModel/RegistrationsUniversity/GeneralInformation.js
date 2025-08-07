@@ -8,6 +8,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../HelpToolTip";
 import {
+  clarificationMessageStyle,
   styeleTextDropdwon,
   textAreaStyle,
   textField,
@@ -1069,12 +1070,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.aisheCertificateDocument
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails
                         ?.aisheCertificateDocument?.clarificationMessage
@@ -1155,12 +1152,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.addressLine1
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.addressLine1
                         ?.clarificationMessage
@@ -1246,12 +1239,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.addressLine2
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.addressLine2
                         ?.clarificationMessage
@@ -1335,12 +1324,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.state
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.state
                         ?.clarificationMessage
@@ -1424,12 +1409,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.district
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.district
                         ?.clarificationMessage
@@ -1511,12 +1492,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.townOrCity
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.townOrCity
                         ?.clarificationMessage
@@ -1609,12 +1586,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.pincode
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.pincode
                         ?.clarificationMessage
@@ -1707,12 +1680,8 @@ export default function GeneralInformation({
                 {formik?.values?.institutionDetails?.locationType
                   ?.isClarificationRequired && !status ? (
                   <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
+                    <Typography sx={clarificationMessageStyle}>
+                      Clarification Requested:{" "}
                       {
                         formik?.values?.institutionDetails?.locationType
                           ?.clarificationMessage
@@ -1803,12 +1772,8 @@ export default function GeneralInformation({
               {formik?.values?.institutionDetails?.websiteUrl
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.websiteUrl
                         ?.clarificationMessage
@@ -1905,12 +1870,8 @@ export default function GeneralInformation({
                     {formik?.values?.communicationDetails?.headOfInstitution
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.headOfInstitution?.clarificationMessage
@@ -2000,12 +1961,8 @@ export default function GeneralInformation({
                     {formik?.values?.communicationDetails?.headDesignation
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.headDesignation?.clarificationMessage
@@ -2185,12 +2142,8 @@ export default function GeneralInformation({
                     {formik?.values?.communicationDetails?.alternateMobileNumber
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.alternateMobileNumber?.clarificationMessage
@@ -2306,12 +2259,8 @@ export default function GeneralInformation({
                     {formik?.values?.communicationDetails?.alternateEmailId
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.alternateEmailId?.clarificationMessage
@@ -2404,12 +2353,8 @@ export default function GeneralInformation({
                     {formik?.values?.qualityAssuranceDetails?.iqacDirectorName
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.iqacDirectorName?.clarificationMessage
@@ -2502,12 +2447,8 @@ export default function GeneralInformation({
                       ?.directorDesignation?.isClarificationRequired &&
                     !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.directorDesignation?.clarificationMessage
@@ -2633,12 +2574,8 @@ export default function GeneralInformation({
                       ?.primaryMobileNumber?.isClarificationRequired &&
                     !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.primaryMobileNumber?.clarificationMessage
@@ -2764,12 +2701,8 @@ export default function GeneralInformation({
                       ?.alternateMobileNumber?.isClarificationRequired &&
                     !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.alternateMobileNumber?.clarificationMessage
@@ -2857,12 +2790,8 @@ export default function GeneralInformation({
                     {formik?.values?.qualityAssuranceDetails?.officialEmailId
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.officialEmailId?.clarificationMessage
@@ -2950,12 +2879,8 @@ export default function GeneralInformation({
                     {formik?.values?.qualityAssuranceDetails?.alternateEmailId
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.alternateEmailId?.clarificationMessage
@@ -3062,12 +2987,8 @@ export default function GeneralInformation({
               {formik?.values?.classification?.natureByAct
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification?.natureByAct
                         .clarificationMessage
@@ -3151,12 +3072,8 @@ export default function GeneralInformation({
               {formik?.values?.classification?.specialStatus
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification?.specialStatus
                         .clarificationMessage
@@ -3244,12 +3161,8 @@ export default function GeneralInformation({
               {formik?.values?.classification?.natureByManagement
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification?.natureByManagement
                         ?.clarificationMessage
@@ -3335,12 +3248,8 @@ export default function GeneralInformation({
               {formik?.values?.classification?.genderClassification
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification?.genderClassification
                         ?.clarificationMessage
@@ -3442,12 +3351,8 @@ export default function GeneralInformation({
                 {formik?.values?.minorityStatusObj?.minorityInstitution
                   ?.isClarificationRequired && !status ? (
                   <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
+                    <Typography sx={clarificationMessageStyle}>
+                      Clarification Requested:{" "}
                       {
                         formik?.values?.minorityStatusObj?.minorityInstitution
                           ?.clarificationMessage
@@ -3564,12 +3469,8 @@ export default function GeneralInformation({
                 {formik?.values?.minorityStatusObj?.minorityCertificateDocument
                   ?.isClarificationRequired && !status ? (
                   <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
+                    <Typography sx={clarificationMessageStyle}>
+                      Clarification Requested:{" "}
                       {
                         formik?.values?.minorityStatusObj
                           ?.minorityCertificateDocument?.clarificationMessage
@@ -3672,12 +3573,8 @@ export default function GeneralInformation({
               {formik?.values?.classification?.type?.isClarificationRequired &&
               !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {formik?.values?.classification?.type?.clarificationMessage}
                   </Typography>
                   <FormControl component="fieldset" fullWidth>
@@ -3760,12 +3657,8 @@ export default function GeneralInformation({
               {formik?.values?.classification?.discipline
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification?.discipline
                         ?.clarificationMessage
@@ -3936,12 +3829,8 @@ export default function GeneralInformation({
                         !status &&
                         label1 !== "total" ? (
                           <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
                               {
                                 formik?.values?.studentEnrollment?.[label1]
                                   ?.clarificationMessage
@@ -4085,12 +3974,8 @@ export default function GeneralInformation({
                           {formik?.values?.accreditationRecords?.[index]?.cycle
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.cycle?.clarificationMessage
@@ -4205,12 +4090,8 @@ export default function GeneralInformation({
                           {formik?.values?.accreditationRecords?.[index]?.grade
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.grade?.clarificationMessage
@@ -4303,12 +4184,8 @@ export default function GeneralInformation({
                           {formik?.values?.accreditationRecords?.[index]?.cgpa
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.cgpa?.clarificationMessage
@@ -4419,12 +4296,8 @@ export default function GeneralInformation({
                             ?.declarationDate?.isClarificationRequired &&
                           !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.declarationDate?.clarificationMessage

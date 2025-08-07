@@ -16,6 +16,7 @@ import IconButton from "@mui/material/IconButton";
 import SelectDropdown from "@/components/SelectDropdown";
 import MuiFileUploadComponent from "@/components/FileUpload/MuiFileUploadComponent";
 import {
+  clarificationMessageStyle,
   styeleTextDropdwon,
   textAreaStyle,
   textField,
@@ -1545,12 +1546,8 @@ export default function AcademicInformation({
                               ?.recognizedPrograms?.[index]?.selectedSra
                               ?.isClarificationRequired && !status ? (
                               <>
-                                <Typography
-                                  component="div"
-                                  color="error"
-                                  variant="body2"
-                                  sx={{ wordBreak: "break-word" }}
-                                >
+                                <Typography sx={clarificationMessageStyle}>
+                                  Clarification Requested:{" "}
                                   {
                                     formik?.values?.sraCompliance
                                       ?.recognizedPrograms?.[index].selectedSra
@@ -1698,12 +1695,8 @@ export default function AcademicInformation({
                             ]?.recognitionDocument?.isClarificationRequired &&
                             !status ? (
                               <>
-                                <Typography
-                                  component="div"
-                                  color="error"
-                                  variant="body2"
-                                  sx={{ wordBreak: "break-word" }}
-                                >
+                                <Typography sx={clarificationMessageStyle}>
+                                  Clarification Requested:{" "}
                                   {
                                     formik?.values?.sraCompliance
                                       .recognizedPrograms[index]
@@ -2166,7 +2159,7 @@ export default function AcademicInformation({
                           component="div"
                           color="error"
                           variant="body2"
-                          sx={{ wordBreak: "break-word" }}
+                          sx={clarificationMessageStyle}
                         >
                           {
                             formik?.values?.ugcRecognitionDetails?.[
@@ -2287,12 +2280,8 @@ export default function AcademicInformation({
                           ?.recognitionDocument?.isClarificationRequired &&
                         !status ? (
                           <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
                               {
                                 formik?.values?.ugcRecognitionDetails?.[
                                   section.label
@@ -2404,12 +2393,8 @@ export default function AcademicInformation({
                           ]?.dateOfRecognition?.isClarificationRequired &&
                           !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.ugcRecognitionDetails?.[
                                     section.label
@@ -2569,12 +2554,8 @@ export default function AcademicInformation({
                   {formik?.values?.parentMinistryJurisdiction?.jurisdictionType
                     ?.isClarificationRequired && !status ? (
                     <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
+                      <Typography sx={clarificationMessageStyle}>
+                        Clarification Requested:{" "}
                         {
                           formik?.values?.parentMinistryJurisdiction
                             ?.jurisdictionType?.clarificationMessage
@@ -2674,12 +2655,8 @@ export default function AcademicInformation({
                   {formik?.values?.parentMinistryJurisdiction?.nameOfTheMinistry
                     ?.isClarificationRequired && !status ? (
                     <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
+                      <Typography sx={clarificationMessageStyle}>
+                        Clarification Requested:{" "}
                         {
                           formik?.values?.parentMinistryJurisdiction
                             ?.nameOfTheMinistry?.clarificationMessage
@@ -2789,12 +2766,8 @@ export default function AcademicInformation({
                     ?.jurisdictionDocument?.isClarificationRequired &&
                   !status ? (
                     <>
-                      <Typography
-                        component="div"
-                        color="error"
-                        variant="body2"
-                        sx={{ wordBreak: "break-word" }}
-                      >
+                      <Typography sx={clarificationMessageStyle}>
+                        Clarification Requested:{" "}
                         {
                           formik?.values?.parentMinistryJurisdiction
                             ?.jurisdictionDocument?.clarificationMessage
@@ -2918,12 +2891,8 @@ export default function AcademicInformation({
                           {formik?.values?.totalProgramsByLevel?.[pIndex]?.level
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.totalProgramsByLevel?.[pIndex]
                                     ?.level?.clarificationMessage
@@ -3034,12 +3003,8 @@ export default function AcademicInformation({
                             ?.numberOfPrograms?.isClarificationRequired &&
                           !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.totalProgramsByLevel?.[pIndex]
                                     ?.numberOfPrograms?.clarificationMessage
@@ -3223,11 +3188,9 @@ export default function AcademicInformation({
                                       ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
-                                          component="div"
-                                          color="error"
-                                          variant="body2"
-                                          sx={{ wordBreak: "break-word" }}
+                                          sx={clarificationMessageStyle}
                                         >
+                                          Clarification Requested:{" "}
                                           {
                                             formik?.values
                                               ?.programDisciplinesByLevel?.[
@@ -3365,11 +3328,9 @@ export default function AcademicInformation({
                                       ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
-                                          component="div"
-                                          color="error"
-                                          variant="body2"
-                                          sx={{ wordBreak: "break-word" }}
+                                          sx={clarificationMessageStyle}
                                         >
+                                          Clarification Requested:{" "}
                                           {
                                             formik?.values
                                               ?.programDisciplinesByLevel?.[
@@ -3504,11 +3465,9 @@ export default function AcademicInformation({
                                       ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
-                                          component="div"
-                                          color="error"
-                                          variant="body2"
-                                          sx={{ wordBreak: "break-word" }}
+                                          sx={clarificationMessageStyle}
                                         >
+                                          Clarification Requested:{" "}
                                           {
                                             formik?.values
                                               ?.programDisciplinesByLevel?.[
@@ -3652,11 +3611,9 @@ export default function AcademicInformation({
                                       ?.isClarificationRequired && !status ? (
                                       <>
                                         <Typography
-                                          component="div"
-                                          color="error"
-                                          variant="body2"
-                                          sx={{ wordBreak: "break-word" }}
+                                          sx={clarificationMessageStyle}
                                         >
+                                          Clarification Requested:{" "}
                                           {
                                             formik?.values
                                               ?.programDisciplinesByLevel?.[
