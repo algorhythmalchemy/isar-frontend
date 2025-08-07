@@ -702,7 +702,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
               elevation={3}
             >
               <Typography variant="h6" color="info">
-                No Clarification Found
+                {t("No Clarification Found")}
               </Typography>
               <Box display={"flex"} gap={1}>
                 <InstitutionActionButtons
@@ -716,7 +716,7 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                   color="warning"
                   sx={{ textTransform: "capitalize" }}
                 >
-                  Start Clarification
+                  {t("Start Clarification")}
                 </Button>
               </Box>
             </Paper>
