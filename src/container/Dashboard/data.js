@@ -14,7 +14,7 @@ export const sidebarItems = [
     roles: [ROLES?.HEI],
     children: [
       { text: "irba_preview", path: routes?.MAINCONTENT },
-      { text: "irba_clarification", path: routes?.CLARIFICATION },
+      { text: "View Clarifications", path: routes?.CLARIFICATION },
       { text: "irba_report", path: routes?.IRBAREPORT },
     ],
   },

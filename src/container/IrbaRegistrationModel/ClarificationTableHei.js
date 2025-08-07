@@ -121,7 +121,9 @@ const ClarificationTableHei = () => {
   return (
     <Grid container direction={"column"}>
       <Grid item>
-        <Typography variant="h5">{t("Clarification")}</Typography>
+        <Typography variant="h5">
+          {t("Clarifications requested by Coordinator")}
+        </Typography>
       </Grid>
 
       {clarificationHistData.length !== 0 ? (
@@ -150,7 +152,9 @@ const ClarificationTableHei = () => {
                     return filtered.map((row, idx) => (
                       <TableRow key={idx} hover>
                         <TableCell>
-                          {getClarificationStatusLabel(row.status)}
+                          {row?.status === STATUS_CLARIFICATIONS?.REQUIRED
+                            ? "Clarification Requested"
+                            : getClarificationStatusLabel(row.status)}
                         </TableCell>
                         <TableCell>{row.createdAt}</TableCell>
                         <TableCell>{row.updatedAt}</TableCell>

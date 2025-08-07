@@ -62,6 +62,10 @@ const ClarificationDialog = ({
     setError("");
     onSubmit();
   };
+  // const handleClear = async () => {
+  //   await onChange("");
+  //   onSubmit();
+  // };
 
   return (
     <Dialog open={open} onClose={onClose}>
@@ -83,6 +87,10 @@ const ClarificationDialog = ({
         />
       </DialogContent>
       <DialogActions>
+        {/* <Button onClick={handleClear} color="warning">
+          Clear
+        </Button> */}
+
         <Button onClick={onClose}>Cancel</Button>
         <Button variant="contained" onClick={handleSubmit}>
           Save
