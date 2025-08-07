@@ -42,9 +42,9 @@ const SupportingDocument = ({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const MAX_SIZE = 2 * 1024 * 1024; // 2 MB
+    const MAX_SIZE = 5 * 1024 * 1024; // 2 MB
     if (file.size > MAX_SIZE) {
-      setMessage("Please upload a file below 2 MB.");
+      setMessage("Please upload a file below 5 MB.");
       clearSelection();
       return;
     }

@@ -21,15 +21,17 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import ClearIcon from "@mui/icons-material/Clear";
 import {
   uploadFile,
+  uploadExcelFile,
   PreviewFilePdf,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
-// Your facilities metadata with per‑row rules
+// Your facilities metadata with per-row rules
 
 export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
-  const fileInputRefs = useRef([]);
+  const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
+  const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
 
   const existing = Array.isArray(values[name]) ? values[name] : [];
@@ -62,12 +64,31 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
     if (!file) return;
 
     // size validation (max 2MB)
-    if (file.size > 2 * 1024 * 1024) {
-      setMessages((m) => ({ ...m, [idx]: "File must be less than 2 MB." }));
+    if (file.size > 5 * 1024 * 1024) {
+      setMessages((m) => ({ ...m, [idx]: "File must be less than 5 MB." }));
+      return;
+    }
+
+    // determine type
+    const type =
+      file.type === "application/pdf"
+        ? "pdf"
+        : [
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          ].includes(file.type)
+        ? "excel"
+        : null;
+    if (!type) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Only PDF or Excel files are allowed.",
+      }));
       return;
     }
 
     setFileObjs((f) => ({ ...f, [idx]: file }));
+    setFileTypes((f) => ({ ...f, [idx]: type }));
     setMessages((m) => ({ ...m, [idx]: "Click the upload icon to finalize." }));
 
     const next = [...facilitiesArr];
@@ -76,7 +97,7 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
     setFieldValue(name, next);
   };
 
-  const handleUploadClick = async (idx, Id, e) => {
+  const handleUploadClick = (idx) => async (e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
     if (!file) {
@@ -87,10 +108,14 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
     const formData = new FormData();
     formData.append("mediaPurpose", `supporting document${QuestionId}-${idx}`);
     formData.append("file", file);
-    console.log(Id);
 
     try {
-      const res = await uploadFile(formData);
+      let res;
+      if (fileTypes[idx] === "excel") {
+        res = await uploadExcelFile(formData);
+      } else {
+        res = await uploadFile(formData);
+      }
       const { mediaId, previewUrl } = res.data;
       setMessages((m) => ({ ...m, [idx]: "File uploaded successfully." }));
       const next = [...facilitiesArr];
@@ -99,10 +124,8 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
         fileId: mediaId,
         previewUrl,
         document: file,
-        optionId: Id,
+        optionId: FACILITIES[idx].id,
       };
-
-      console.log(next);
       setFieldValue(name, next);
     } catch {
       setMessages((m) => ({ ...m, [idx]: "Upload failed. Try again." }));
@@ -111,7 +134,7 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
 
   const triggerInput = (idx) => fileInputRefs.current[idx]?.click();
 
-  const handleViewFile = async (idx) => {
+  const handleViewFile = (idx) => async () => {
     try {
       const mediaId = facilitiesArr[idx].supportingDocuments.fileId;
       if (!mediaId) return alert("Invalid file reference.");
@@ -127,6 +150,7 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
 
   const handleClear = (idx) => {
     setFileObjs((f) => ({ ...f, [idx]: null }));
+    setFileTypes((f) => ({ ...f, [idx]: null }));
     const next = [...facilitiesArr];
     next[idx].fileName = "";
     next[idx].supportingDocuments = {
@@ -173,7 +197,9 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
             const detErr =
               getIn(touched, `${name}[${idx}].details`) &&
               getIn(errors, `${name}[${idx}].details`);
-            const fileErr = messages[idx] === "File must be less than 2 MB.";
+            const fileErr =
+              messages[idx] === "File must be less than 2 MB." ||
+              messages[idx]?.startsWith("Only PDF or Excel");
 
             return (
               <TableRow key={fac.id}>
@@ -225,7 +251,7 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
                       <Button
                         variant="outlined"
                         startIcon={<VisibilityIcon />}
-                        onClick={() => handleViewFile(idx)}
+                        onClick={handleViewFile(idx)}
                       >
                         View
                       </Button>
@@ -241,10 +267,10 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
                     <>
                       <input
                         type="file"
+                        accept=".pdf,.xls,.xlsx"
                         style={{ display: "none" }}
                         ref={(el) => (fileInputRefs.current[idx] = el)}
                         onChange={handleFileChange(idx)}
-                        accept="application/pdf"
                       />
                       <TextField
                         size="small"
@@ -258,16 +284,14 @@ export default function FacilitiesTable2({ name, QuestionId, FACILITIES }) {
                           endAdornment: (
                             <InputAdornment position="end">
                               <IconButton
-                                onClick={(e) =>
-                                  handleUploadClick(idx, fac.id, e)
-                                }
+                                onClick={(e) => handleUploadClick(idx)(e)}
                               >
                                 <CloudUploadIcon />
                               </IconButton>
                             </InputAdornment>
                           ),
                         }}
-                        error={fileErr}
+                        error={Boolean(fileErr)}
                         helperText={fileErr ? messages[idx] : ""}
                       />
                     </>

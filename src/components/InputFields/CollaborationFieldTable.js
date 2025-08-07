@@ -22,6 +22,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import ClearIcon from "@mui/icons-material/Clear";
 import {
   uploadFile,
+  uploadExcelFile,
   PreviewFilePdf,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
@@ -36,20 +37,22 @@ const ITEMS = [
 
 export default function CollaborationTable({ name, QuestionId }) {
   const { values, errors, touched, setFieldValue } = useFormikContext();
-  const fileInputRefs = useRef([]);
+  const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
+  const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
 
   const existing = Array.isArray(values[name]) ? values[name] : [];
   const rows = ITEMS.map((item, idx) => {
     const entry = existing[idx] || {};
+    const docs = entry.supportingDocuments || [];
     return {
       collaborationId: item.id,
       national: entry.national || false,
       international: entry.international || false,
-      supportingDocuments: entry.supportingDocuments || [],
-      fileName: entry.supportingDocuments?.[0]?.fileName || "",
-      previewUrl: entry.supportingDocuments?.[0]?.previewUrl || "",
+      supportingDocuments: docs,
+      fileName: docs[0]?.fileName || "",
+      previewUrl: docs[0]?.previewUrl || "",
     };
   });
 
@@ -71,37 +74,55 @@ export default function CollaborationTable({ name, QuestionId }) {
       next[idx].fileName = "";
       next[idx].previewUrl = "";
     }
-    setFieldValue(`${name}[${idx}].${field}`, e.target.checked, true);
     writeBack(next);
   };
 
-  // <-- updated -->
   const handleFileChange = (idx) => (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    // 1) Enforce max‑2MB
-    if (file.size > 2 * 1024 * 1024) {
+    if (file.size > 5 * 1024 * 1024) {
       setMessages((m) => ({
         ...m,
-        [idx]: "File too large: must be under 2 MB.",
+        [idx]: "File too large: must be under 5 MB.",
       }));
-      // clear any previous doc so validation triggers
-      setFieldValue(`${name}[${idx}].supportingDocuments`, [], true);
+      // clear docs
+      const next = [...rows];
+      next[idx].supportingDocuments = [];
+      next[idx].fileName = "";
+      next[idx].previewUrl = "";
+      writeBack(next);
       return;
     }
-
-    // 2) Temporarily persist the filename to Formik so it renders
+    // determine type
+    const type =
+      file.type === "application/pdf"
+        ? "pdf"
+        : [
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          ].includes(file.type)
+        ? "excel"
+        : null;
+    if (!type) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Only PDF or Excel files are allowed.",
+      }));
+      return;
+    }
     setFileObjs((f) => ({ ...f, [idx]: file }));
-    setMessages((m) => ({ ...m, [idx]: "Click upload icon to finish upload" }));
+    setFileTypes((f) => ({ ...f, [idx]: type }));
+    setMessages((m) => ({
+      ...m,
+      [idx]: "Click upload icon to finish upload.",
+    }));
     const next = [...rows];
     next[idx].supportingDocuments = [{ fileName: file.name }];
     next[idx].fileName = file.name;
     writeBack(next);
   };
-  // <-- /updated -->
 
-  const handleUploadClick = async (idx, e) => {
+  const handleUploadClick = (idx) => async (e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
     if (!file) {
@@ -112,7 +133,12 @@ export default function CollaborationTable({ name, QuestionId }) {
     formData.append("mediaPurpose", `supporting document ${QuestionId}-${idx}`);
     formData.append("file", file);
     try {
-      const res = await uploadFile(formData);
+      let res;
+      if (fileTypes[idx] === "excel") {
+        res = await uploadExcelFile(formData);
+      } else {
+        res = await uploadFile(formData);
+      }
       const { mediaId, previewUrl } = res.data;
       setMessages((m) => ({ ...m, [idx]: "Uploaded successfully." }));
       const next = [...rows];
@@ -133,10 +159,10 @@ export default function CollaborationTable({ name, QuestionId }) {
   };
 
   const handleViewFile = async (idx) => {
+    const docs = rows[idx].supportingDocuments;
+    const mediaId = docs[0]?.fileId;
+    if (!mediaId) return alert("Invalid file reference.");
     try {
-      const docs = rows[idx].supportingDocuments;
-      const mediaId = docs[0]?.fileId;
-      if (!mediaId) return alert("Invalid file reference.");
       const result = await PreviewFilePdf(String(mediaId));
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
@@ -156,9 +182,7 @@ export default function CollaborationTable({ name, QuestionId }) {
     writeBack(next);
   };
 
-  const triggerInput = (idx) => {
-    fileInputRefs.current[idx]?.click();
-  };
+  const triggerInput = (idx) => fileInputRefs.current[idx]?.click();
 
   return (
     <TableContainer component={Paper} sx={{ mt: 2 }}>
@@ -179,8 +203,6 @@ export default function CollaborationTable({ name, QuestionId }) {
             const docsPath = `${basePath}.supportingDocuments`;
             const docsError = getIn(errors, docsPath);
             const docsTouched = getIn(touched, docsPath);
-            const objError = getIn(errors, basePath);
-            const objTouched = getIn(touched, basePath);
 
             return (
               <TableRow key={row.collaborationId}>
@@ -228,7 +250,7 @@ export default function CollaborationTable({ name, QuestionId }) {
                             style={{ display: "none" }}
                             ref={(el) => (fileInputRefs.current[idx] = el)}
                             onChange={handleFileChange(idx)}
-                            accept="application/pdf"
+                            accept=".pdf,.xls,.xlsx"
                           />
                           <TextField
                             size="small"
@@ -241,7 +263,7 @@ export default function CollaborationTable({ name, QuestionId }) {
                               endAdornment: (
                                 <InputAdornment position="end">
                                   <IconButton
-                                    onClick={(e) => handleUploadClick(idx, e)}
+                                    onClick={(e) => handleUploadClick(idx)(e)}
                                   >
                                     <CloudUploadIcon />
                                   </IconButton>
@@ -259,11 +281,6 @@ export default function CollaborationTable({ name, QuestionId }) {
                           </FormHelperText>
                         </>
                       )}
-                      {objTouched &&
-                        objError &&
-                        typeof objError === "string" && (
-                          <FormHelperText>{objError}</FormHelperText>
-                        )}
                     </FormControl>
                   )}
                 </TableCell>

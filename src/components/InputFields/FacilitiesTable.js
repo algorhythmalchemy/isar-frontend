@@ -23,15 +23,15 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import ClearIcon from "@mui/icons-material/Clear";
 import {
   uploadFile,
+  uploadExcelFile,
   PreviewFilePdf,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
-// Your facilities metadata
-
 export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
   const { values, setFieldValue } = useFormikContext();
-  const fileInputRefs = useRef([]);
+  const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
+  const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
 
   // Ensure we always have an array in formik
@@ -44,9 +44,9 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
       purpose: fac.label,
       questionId: QuestionId,
       fileId: null,
-      document: null,
+      fileName: "",
       previewUrl: null,
-      optionId: fac?.id,
+      optionId: fac.id,
     };
     return {
       number: row.number || "",
@@ -56,7 +56,6 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
     };
   });
 
-  // Handle change for number/details fields
   const handleChange = (idx, field) => (e) => {
     const arr = Array.isArray(values[name]) ? [...values[name]] : [];
     const item = { ...facilitiesArr[idx] };
@@ -65,19 +64,36 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
     setFieldValue(name, arr);
   };
 
-  // File selection handler with size validation
   const handleFileChange = (idx) => (e) => {
     const file = e.target.files?.[0] || null;
     if (!file) return;
 
     // size validation (max 2MB)
-    if (file.size > 2 * 1024 * 1024) {
-      setMessages((m) => ({ ...m, [idx]: "File should be less than 2 MB." }));
+    if (file.size > 5 * 1024 * 1024) {
+      setMessages((m) => ({ ...m, [idx]: "File should be less than 5 MB." }));
       return;
     }
 
-    // store locally
+    // Determine type
+    const type =
+      file.type === "application/pdf"
+        ? "pdf"
+        : [
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          ].includes(file.type)
+        ? "excel"
+        : null;
+    if (!type) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Only PDF or Excel files are allowed.",
+      }));
+      return;
+    }
+
     setFileObjs((f) => ({ ...f, [idx]: file }));
+    setFileTypes((f) => ({ ...f, [idx]: type }));
     setMessages((m) => ({
       ...m,
       [idx]: "Click upload icon to finalize upload.",
@@ -87,15 +103,15 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
     const arr = Array.isArray(values[name]) ? [...values[name]] : [];
     const item = { ...facilitiesArr[idx] };
     item.fileName = file.name;
-    arr[idx] = {
-      ...item,
-      supportingDocuments: { ...item.supportingDocuments, fileName: file.name },
+    item.supportingDocuments = {
+      ...item.supportingDocuments,
+      fileName: file.name,
     };
+    arr[idx] = item;
     setFieldValue(name, arr);
   };
 
-  // Upload handler
-  const handleUploadClick = async (idx, e) => {
+  const handleUploadClick = (idx) => async (e) => {
     e.stopPropagation();
     const file = fileObjs[idx];
     if (!file) {
@@ -108,7 +124,12 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
     formData.append("mediaPurpose", `supporting document${QuestionId}-${idx}`);
 
     try {
-      const res = await uploadFile(formData);
+      let res;
+      if (fileTypes[idx] === "excel") {
+        res = await uploadExcelFile(formData);
+      } else {
+        res = await uploadFile(formData);
+      }
       const { mediaId, previewUrl } = res.data;
       setMessages((m) => ({ ...m, [idx]: "Uploaded successfully." }));
 
@@ -119,7 +140,6 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
         fileId: mediaId,
         previewUrl,
         fileName: file.name,
-        optionId: idx + 1,
       };
       arr[idx] = item;
       setFieldValue(name, arr);
@@ -129,8 +149,7 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
     }
   };
 
-  // Preview file
-  const handleViewFile = async (idx) => {
+  const handleViewFile = (idx) => async () => {
     const mediaId = facilitiesArr[idx].supportingDocuments.fileId;
     if (!mediaId) {
       alert("Invalid file reference.");
@@ -150,9 +169,9 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
     }
   };
 
-  // Clear file selection
   const handleClear = (idx) => {
     setFileObjs((f) => ({ ...f, [idx]: null }));
+    setFileTypes((f) => ({ ...f, [idx]: null }));
     const arr = Array.isArray(values[name]) ? [...values[name]] : [];
     const item = { ...facilitiesArr[idx] };
     item.fileName = "";
@@ -196,6 +215,8 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
         <TableBody>
           {FACILITIES.map((fac, idx) => {
             const doc = facilitiesArr[idx].supportingDocuments;
+            const hasPreview = Boolean(doc.previewUrl);
+
             return (
               <TableRow key={fac.id}>
                 <TableCell>{idx + 1}</TableCell>
@@ -244,13 +265,13 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                     onChange={handleChange(idx, "details")}
                   />
                 </TableCell>
-                <TableCell sx={{ position: "relative" }}>
-                  {doc.previewUrl ? (
+                <TableCell>
+                  {hasPreview ? (
                     <Box display="flex" gap={1} alignItems="center">
                       <Button
                         variant="outlined"
                         startIcon={<VisibilityIcon />}
-                        onClick={() => handleViewFile(idx)}
+                        onClick={handleViewFile(idx)}
                       >
                         View
                       </Button>
@@ -266,15 +287,15 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                     <>
                       <input
                         type="file"
+                        accept=".pdf,.xls,.xlsx"
                         style={{ display: "none" }}
                         ref={(el) => (fileInputRefs.current[idx] = el)}
                         onChange={handleFileChange(idx)}
-                        accept="application/pdf"
                       />
                       <TextField
                         size="small"
                         fullWidth
-                        variant="outlined"
+                        variant={"outlined"}
                         label="Upload File"
                         value={facilitiesArr[idx].fileName}
                         onClick={() => fileInputRefs.current[idx]?.click()}
@@ -283,7 +304,7 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                           endAdornment: (
                             <InputAdornment position="end">
                               <IconButton
-                                onClick={(e) => handleUploadClick(idx, e)}
+                                onClick={(e) => handleUploadClick(idx)(e)}
                                 color="primary"
                               >
                                 <CloudUploadIcon />
@@ -295,8 +316,8 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                       {messages[idx] && (
                         <Typography
                           variant="body2"
-                          sx={{ mt: 0.5 }}
                           color="error"
+                          sx={{ mt: 0.5 }}
                         >
                           {messages[idx]}
                         </Typography>

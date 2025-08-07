@@ -85,9 +85,9 @@ function MultiSelectCheckboxField({
     if (!file) return;
 
     // Validate size
-    const MAX_SIZE = 2 * 1024 * 1024;
+    const MAX_SIZE = 5 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
-      setMessages((m) => ({ ...m, [idx]: "Please upload a file below 2 MB." }));
+      setMessages((m) => ({ ...m, [idx]: "Please upload a file below 5 MB." }));
       return;
     }
 
