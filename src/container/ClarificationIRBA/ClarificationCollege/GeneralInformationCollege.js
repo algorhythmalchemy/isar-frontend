@@ -112,7 +112,6 @@ export default function GeneralInformationCollege({
     minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
     minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatusFileUrl: "graduationRecord.latestGraduationYear", //nf
-    iqacAlternateEmail: "graduationRecord.secondLatestGraduationYear", //nf
     minorityStatusFileType: "graduationRecord.latestGraduationYear", //nf
     typeOfUniversity: "graduationRecord.secondLatestGraduationYear", //nf
     specificType: "graduationRecord.secondLatestGraduationYear", //nf
@@ -134,7 +133,26 @@ export default function GeneralInformationCollege({
     const field = clarificationDialog.fieldName;
     const message = clarificationDialog.message;
 
-    if (!field || !message?.trim()) return;
+    if (!field || !message?.trim()) {
+      const removedClarificationData = {
+        ...formik.values.clarificationData,
+        [field]: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+        },
+      };
+
+      // Update formik's state so the UI reflects the change
+      await formik.setFieldValue("clarificationData", removedClarificationData);
+
+      const savePayload = getClarificationPayload(removedClarificationData);
+
+      setPayload(savePayload);
+
+      closeClarificationDialog();
+
+      return;
+    }
 
     const newClarificationData = {
       ...formik.values.clarificationData,
@@ -143,11 +161,14 @@ export default function GeneralInformationCollege({
         clarificationMessage: message,
       },
     };
+
+    // Update formik's state so the UI reflects the change
     await formik.setFieldValue("clarificationData", newClarificationData);
 
     const savePayload = getClarificationPayload(newClarificationData);
+
     setPayload(savePayload);
-    // 3. Close dialog
+
     closeClarificationDialog();
   };
 

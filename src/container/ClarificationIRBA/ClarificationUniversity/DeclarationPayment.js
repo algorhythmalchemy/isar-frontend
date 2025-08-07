@@ -94,15 +94,27 @@ export default function DeclarationPayment({
     const field = clarificationDialog.fieldName;
     const message = clarificationDialog.message;
 
-    if (!field || !message?.trim()) return;
+    if (!field || !message?.trim()) {
+      const removedClarificationData = {
+        ...formik.values.clarificationData,
+        [field]: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+        },
+      };
 
-    // 1. Update Formik state (optional for UI)
-    await formik.setFieldValue(`clarificationData.${field}`, {
-      isClarificationRequired: true,
-      clarificationMessage: message,
-    });
+      // Update formik's state so the UI reflects the change
+      await formik.setFieldValue("clarificationData", removedClarificationData);
 
-    // 2. Build payload using combined data (old + new message)
+      const savePayload = getClarificationPayload(removedClarificationData);
+
+      setPayload(savePayload);
+
+      closeClarificationDialog();
+
+      return;
+    }
+
     const newClarificationData = {
       ...formik.values.clarificationData,
       [field]: {
@@ -111,8 +123,13 @@ export default function DeclarationPayment({
       },
     };
 
+    // Update formik's state so the UI reflects the change
+    await formik.setFieldValue("clarificationData", newClarificationData);
+
     const savePayload = getClarificationPayload(newClarificationData);
+
     setPayload(savePayload);
+
     closeClarificationDialog();
   };
 

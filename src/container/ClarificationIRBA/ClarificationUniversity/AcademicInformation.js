@@ -27,7 +27,6 @@ import {
   buildClarificationDataForAcadamicInfoUni,
   useClarificationMapperForUniAcadanicInfo,
 } from "@/components/Clarification/clarificationmapperForUniAcadamicInfo";
-import { setLoader } from "@/store/uiHelperSlice";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
 import { useTranslation } from "react-i18next";
@@ -134,7 +133,29 @@ export default function AcademicInformation({
     const field = clarificationDialog.fieldName;
     const message = clarificationDialog.message;
 
-    if (!field || !message?.trim()) return;
+    if (!field || !message?.trim()) {
+      const removedClarificationData = {
+        ...formik.values.clarificationData,
+        [field]: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+        },
+      };
+
+      const updatedFormikValues = {
+        ...formik.values,
+        clarificationData: removedClarificationData,
+      };
+
+      const savePayload = getClarificationPayload(updatedFormikValues);
+
+      setPayload(savePayload);
+      // Update formik's state so the UI reflects the change
+      await formik.setFieldValue("clarificationData", removedClarificationData);
+      closeClarificationDialog();
+
+      return;
+    }
 
     const newClarificationData = {
       ...formik.values.clarificationData,
@@ -143,14 +164,16 @@ export default function AcademicInformation({
         clarificationMessage: message,
       },
     };
-    const updatedFormikValues = {
+    const updatedFormikValues2 = {
       ...formik.values,
       clarificationData: newClarificationData,
     };
-    const savePayload = getClarificationPayload(updatedFormikValues);
+
+    const savePayload = getClarificationPayload(updatedFormikValues2);
+    console.log("savePayload", savePayload);
+
     setPayload(savePayload);
     await formik.setFieldValue("clarificationData", newClarificationData);
-    // 3. Close dialog
     closeClarificationDialog();
   };
 

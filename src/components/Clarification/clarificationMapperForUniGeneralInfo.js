@@ -30,7 +30,7 @@ const buildClarificationPayload = (
     }));
 
   Object.entries(clarificationData).forEach(([field, val]) => {
-    if (!val?.isClarificationRequired) return;
+    // if (!val?.isClarificationRequired) return;
     let dotPath = null;
     if (fieldPathMap[field]) {
       dotPath = fieldPathMap[field];
@@ -50,8 +50,8 @@ const buildClarificationPayload = (
       return;
     }
     const clarificationValue = {
-      isClarificationRequired: true,
-      clarificationMessage: val.clarificationMessage,
+      isClarificationRequired: val?.isClarificationRequired,
+      clarificationMessage: val?.clarificationMessage,
     };
     deepSet(result, dotPath, clarificationValue);
   });

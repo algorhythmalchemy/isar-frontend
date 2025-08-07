@@ -84,36 +84,47 @@ export default function BasicEligibilityCollege({
   const getClarificationPayload = useClarificationMapper(
     clarificationFieldPathMap
   );
+
   const saveClarificationMessage = async () => {
     const field = clarificationDialog.fieldName;
-    const message = clarificationDialog.message || ""; // Ensure message is a string
+    const message = clarificationDialog.message;
 
-    // This is the only guard we need.
-    if (!field) return;
+    if (!field || !message?.trim()) {
+      const removedClarificationData = {
+        ...formik.values.clarificationData,
+        [field]: {
+          isClarificationRequired: false,
+          clarificationMessage: "",
+        },
+      };
 
-    // Determine if clarification is truly needed based on the message content.
-    const isClarificationNeeded = message.trim().length > 0;
+      // Update formik's state so the UI reflects the change
+      await formik.setFieldValue("clarificationData", removedClarificationData);
 
-    // 1. Update Formik state so the UI reflects the change immediately.
-    const newClarificationForField = {
-      isClarificationRequired: isClarificationNeeded,
-      clarificationMessage: message, // Save the raw message (even if empty)
-    };
-    await formik.setFieldValue(
-      `clarificationData.${field}`,
-      newClarificationForField
-    );
+      const savePayload = getClarificationPayload(removedClarificationData);
 
-    // 2. Build the payload for the main "Save" button using the most recent Formik data.
-    const updatedFullClarificationData = {
+      setPayload(savePayload);
+
+      closeClarificationDialog();
+
+      return;
+    }
+
+    const newClarificationData = {
       ...formik.values.clarificationData,
-      [field]: newClarificationForField,
+      [field]: {
+        isClarificationRequired: true,
+        clarificationMessage: message,
+      },
     };
 
-    const savedPayload = getClarificationPayload(updatedFullClarificationData);
-    setPayload(savedPayload);
+    // Update formik's state so the UI reflects the change
+    await formik.setFieldValue("clarificationData", newClarificationData);
 
-    // 3. Close the dialog
+    const savePayload = getClarificationPayload(newClarificationData);
+
+    setPayload(savePayload);
+
     closeClarificationDialog();
   };
 
