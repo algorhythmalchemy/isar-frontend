@@ -8,6 +8,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 const ClarificationDialog = ({
   open,
@@ -18,6 +19,7 @@ const ClarificationDialog = ({
   onSubmit,
 }) => {
   const [error, setError] = useState("");
+  const { t } = useTranslation();
 
   // const handleChange = (e) => {
   //   const newValue = e.target.value;
@@ -45,7 +47,7 @@ const ClarificationDialog = ({
       trimmedValue.length > 0 &&
       (trimmedValue.length < 5 || trimmedValue.length > 500)
     ) {
-      setError("Clarification message must be between 5 and 500 characters.");
+      setError(t("Clarification message must be between 5 and 500 characters"));
     } else {
       setError("");
     }
@@ -56,7 +58,7 @@ const ClarificationDialog = ({
       trimmedValue.length > 0 &&
       (trimmedValue.length < 5 || trimmedValue.length > 500)
     ) {
-      setError("Clarification message must be between 5 and 500 characters");
+      setError(t("Clarification message must be between 5 and 500 characters"));
       return;
     }
     setError("");
@@ -69,17 +71,18 @@ const ClarificationDialog = ({
 
   return (
     <Dialog open={open} onClose={onClose}>
-      <DialogTitle>Add Clarification</DialogTitle>
+      <DialogTitle>{t("Add Clarification")}</DialogTitle>
       <DialogContent>
         <Typography variant="subtitle2" sx={{ mb: 1 }}>
-          You’re entering clarification for: <strong>{fieldLabel}</strong>
+          {t("You’re entering clarification for:")}{" "}
+          <strong>{fieldLabel}</strong>
         </Typography>
         <TextField
           autoComplete="off"
           fullWidth
           multiline
           autoFocus
-          label="Clarification Message"
+          label={t("Clarification Message")}
           value={value}
           onChange={handleChange}
           error={!!error}
@@ -91,9 +94,9 @@ const ClarificationDialog = ({
           Clear
         </Button> */}
 
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{t("Cancel")}</Button>
         <Button variant="contained" onClick={handleSubmit}>
-          Save
+          {t("save")}
         </Button>
       </DialogActions>
     </Dialog>

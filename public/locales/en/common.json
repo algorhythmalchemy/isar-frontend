@@ -761,6 +761,11 @@
   "No Data Found": "No Data Found",
   "No Clarification Found": "No Clarification Found",
   "Start Clarification": "Start Clarification",
+  "Clarification message must be between 5 and 500 characters": "Clarification message must be between 5 and 500 characters",
+  "Add Clarification": "Add Clarification",
+  "You’re entering clarification for:": "You’re entering clarification for:",
+  "Clarification Message": "Clarification Message",
+
   "PreviewPage------------------": "PreviewPage",
   "College Form Preview": "College Form Preview",
   "Document_for_Establishment_of_Institution": "Document for Establishment of Institution",
