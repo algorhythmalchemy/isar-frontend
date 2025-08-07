@@ -499,7 +499,7 @@ export const handleAcademicInfoUni = async (
         address: rec?.address,
       };
     });
-
+    console.log("campusData", campusData);
     formik.setFieldValue("campuses", campusData);
   }
 

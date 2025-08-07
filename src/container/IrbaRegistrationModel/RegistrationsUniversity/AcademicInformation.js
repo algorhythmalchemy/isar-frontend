@@ -1410,6 +1410,8 @@ export default function AcademicInformation({
         );
     }
   }, [previewData]);
+  const doeotuDate =
+    previewData?.basicEligibility?.establishmentInfo?.establishmentDate;
   return (
     <Box>
       {/* <FeildShower
@@ -2360,7 +2362,8 @@ export default function AcademicInformation({
                             fullWidth
                             views={["year", "month", "day"]}
                             // label="Select date (DD-MM-YYYY)"
-                            label={`${t("Select_Date")} (MM-YYYY)`}
+                            format="DD-MM-YYYY"
+                            label={`${t("Select_Date")} (DD-MM-YYYY)`}
                             name={dateKey}
                             value={
                               values[dateKey] ? dayjs(values[dateKey]) : null
@@ -2369,8 +2372,14 @@ export default function AcademicInformation({
                               formik.setFieldValue(dateKey, value)
                             }
                             onBlur={() => formik.setFieldTouched(dateKey, true)}
-                            minDate={dayjs(minYear)}
-                            maxDate={dayjs(maxDate)}
+                            minDate={
+                              doeotuDate
+                                ? dayjs(doeotuDate, "MM-YYYY")
+                                    .add(1, "month")
+                                    .startOf("month")
+                                : null
+                            }
+                            maxDate={dayjs()}
                             slotProps={{
                               textField: {
                                 required: true,

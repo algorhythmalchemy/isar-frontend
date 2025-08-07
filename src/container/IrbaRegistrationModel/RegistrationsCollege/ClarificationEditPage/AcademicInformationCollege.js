@@ -52,6 +52,7 @@ import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
 import { AcademicValidationSchema } from "./GeneralDetailsValidationSchema";
 import { useTranslation } from "react-i18next";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -1196,6 +1197,8 @@ export default function AcademicInformationCollege({
       return acc;
     }, []);
   }, [values?.sraRecognitions, sraFirstOption]);
+  const doeotuDate =
+    previewData?.basicEligibility?.establishmentInfo?.establishmentDate;
   return (
     <Box>
       {/* <FeildShower
@@ -2577,7 +2580,7 @@ export default function AcademicInformationCollege({
 
                         {/* Date Picker */}
                         <Box>
-                          <TextField
+                          {/* <TextField
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
@@ -2609,6 +2612,52 @@ export default function AcademicInformationCollege({
                             }
                             sx={textField}
                             fullWidth
+                          /> */}
+
+                          <DatePicker
+                            disabled={
+                              !formik?.values?.ugcRecognitionDetails?.[
+                                section.label
+                              ]?.recognitionDocument?.isClarificationRequired ||
+                              status
+                            }
+                            fullWidth
+                            format="DD-MM-YYYY"
+                            views={["year", "month", "day"]}
+                            // label="Select date (DD-MM-YYYY)"
+                            label={`${t("Select_Date")} (DD-MM-YYYY)`}
+                            name={dateKey}
+                            value={
+                              values[dateKey] ? dayjs(values[dateKey]) : null
+                            }
+                            onChange={(value) =>
+                              formik.setFieldValue(dateKey, value)
+                            }
+                            onBlur={() => formik.setFieldTouched(dateKey, true)}
+                            minDate={
+                              doeotuDate
+                                ? dayjs(doeotuDate, "MM-YYYY")
+                                    .add(1, "month")
+                                    .startOf("month")
+                                : null
+                            }
+                            maxDate={dayjs()}
+                            slotProps={{
+                              textField: {
+                                required: true,
+                                helperText:
+                                  formik.touched?.[dateKey] &&
+                                  formik.errors?.[dateKey]
+                                    ? formik.errors?.[dateKey]
+                                    : " ",
+                                error: Boolean(
+                                  formik.touched?.[dateKey] &&
+                                    formik.errors?.[dateKey]
+                                ),
+                                size: "small",
+                                style: textField,
+                              },
+                            }}
                           />
 
                           {/* Clarification on date */}
