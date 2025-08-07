@@ -394,7 +394,7 @@ const ViewCoordinator = () => {
                   <Avatar
                     sx={{
                       backgroundColor: theme.palette.primary.light,
-                      color: theme.palette.primary.main,
+                      color: theme.palette.primary.contrastText,
                     }}
                   >
                     <PersonIcon />
@@ -512,8 +512,8 @@ const ViewCoordinator = () => {
                   </Box>
                   <Avatar
                     sx={{
-                      backgroundColor: theme.palette.warning.light,
-                      color: theme.palette.warning.main,
+                      backgroundColor: theme.palette.warning.main,
+                      color: theme.palette.warning.contrastText,
                     }}
                   >
                     <WorkIcon />
