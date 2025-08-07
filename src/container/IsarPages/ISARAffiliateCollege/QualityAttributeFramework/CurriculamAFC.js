@@ -19,11 +19,11 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getCurriculum } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const CurriculamAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -199,7 +199,7 @@ const CurriculamAFC = ({ setCountValue }) => {
                       namepreviewUrl={`form1CurriculumAcademicDoc[${idx}].previewUrl`}
                       namePurpose={`form1CurriculumAcademicDoc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

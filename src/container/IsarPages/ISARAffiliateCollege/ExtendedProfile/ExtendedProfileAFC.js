@@ -15,7 +15,6 @@ import { useTranslation } from "react-i18next";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -36,6 +35,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ExtendedProfileAFC = () => {
   const { t } = useTranslation();

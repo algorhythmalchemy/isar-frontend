@@ -21,11 +21,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function SustainabilityOutcomesAFC({ setCountValue }) {
   const { t } = useTranslation();
@@ -326,7 +326,8 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="10.1.2.2"
                       nameFile={`form10Field10Doc[${idx}].fileId`}
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}

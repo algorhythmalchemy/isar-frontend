@@ -12,11 +12,11 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getUniquenessImpact } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const UniquenessImpactAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -345,12 +345,12 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             errorForm11IUPartASD?.touched && errorForm11IUPartASD?.error
           )}
         >
-          <SuportingDocument
+          <SupportingDocument
             QuestionId={"entryA"}
             namePurpose={`form11IUPartASD[0].purpose`}
             nameFile={`form11IUPartASD[0].fileId`}
             namepreviewUrl={`form11IUPartASD[0].previewUrl`}
-            acceptedFileTypes=".pdf"
+            acceptedFileTypes=".pdf,.xls,.xlsx"
             maxFileSizeMB={10}
             fullWidth
             title="Choose a file"
@@ -494,12 +494,12 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             errorForm11IUPartBSD?.touched && errorForm11IUPartBSD?.error
           )}
         >
-          <SuportingDocument
+          <SupportingDocument
             QuestionId={"entryB"}
             namePurpose={`form11IUPartBSD[0].purpose`}
             nameFile={`form11IUPartBSD[0].fileId`}
             namepreviewUrl={`form11IUPartBSD[0].previewUrl`}
-            acceptedFileTypes=".pdf"
+            acceptedFileTypes=".pdf,.xls,.xlsx"
             maxFileSizeMB={10}
             fullWidth
             title="Choose a file"
@@ -611,12 +611,12 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             errorForm11IUPartCSD?.touched && errorForm11IUPartCSD?.error
           )}
         >
-          <SuportingDocument
+          <SupportingDocument
             QuestionId={"entryC"}
             namePurpose={`form11IUPartCSD[0].purpose`}
             nameFile={`form11IUPartCSD[0].fileId`}
             namepreviewUrl={`form11IUPartCSD[0].previewUrl`}
-            acceptedFileTypes=".pdf"
+            acceptedFileTypes=".pdf,.xls,.xlsx"
             maxFileSizeMB={10}
             fullWidth
             title="Choose a file"
@@ -695,12 +695,12 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             errorForm11SPartASD?.touched && errorForm11SPartASD?.error
           )}
         >
-          <SuportingDocument
+          <SupportingDocument
             QuestionId={"entryA"}
             namePurpose={`form11SPartASD[0].purpose`}
             nameFile={`form11SPartASD[0].fileId`}
             namepreviewUrl={`form11SPartASD[0].previewUrl`}
-            acceptedFileTypes=".pdf"
+            acceptedFileTypes=".pdf,.xls,.xlsx"
             maxFileSizeMB={10}
             fullWidth
             title="Choose a file"
@@ -826,12 +826,12 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             errorForm11SPartBSD?.touched && errorForm11SPartBSD?.error
           )}
         >
-          <SuportingDocument
+          <SupportingDocument
             QuestionId={"entryB"}
             namePurpose={`form11SPartBSD[0].purpose`}
             nameFile={`form11SPartBSD[0].fileId`}
             namepreviewUrl={`form11SPartBSD[0].previewUrl`}
-            acceptedFileTypes=".pdf"
+            acceptedFileTypes=".pdf,.xls,.xlsx"
             maxFileSizeMB={10}
             fullWidth
             title="Choose a file"
@@ -941,12 +941,12 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             errorForm11SPartCSD?.touched && errorForm11SPartCSD?.error
           )}
         >
-          <SuportingDocument
+          <SupportingDocument
             QuestionId={"entryC"}
             namePurpose={`form11SPartCSD[0].purpose`}
             nameFile={`form11SPartCSD[0].fileId`}
             namepreviewUrl={`form11SPartCSD[0].previewUrl`}
-            acceptedFileTypes=".pdf"
+            acceptedFileTypes=".pdf,.xls,.xlsx"
             maxFileSizeMB={10}
             fullWidth
             title="Choose a file"

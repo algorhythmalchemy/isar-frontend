@@ -23,12 +23,12 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 import YearField from "@/components/InputFields/YearField";
 
 import { getInfrastructure } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
@@ -469,13 +469,13 @@ export default function InfrastructureForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
                       namePurpose={`form3Infrastructure2Doc[${idx}].purpose`}
                       value={item.fileItem}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -634,13 +634,13 @@ export default function InfrastructureForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       QuestionId={"3.4"}
                       nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure4Doc[${idx}].previewUrl`}
                       namePurpose={`form3Infrastructure4Doc[${idx}].purpose`}
                       value={item.fileItem}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

@@ -20,11 +20,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 import { getLearningTeaching } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 export default function LearningSectionForm({ setCountValue }) {
   const { t } = useTranslation();
@@ -581,7 +581,7 @@ export default function LearningSectionForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
                       QuestionId={"5.7"}
                       namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}

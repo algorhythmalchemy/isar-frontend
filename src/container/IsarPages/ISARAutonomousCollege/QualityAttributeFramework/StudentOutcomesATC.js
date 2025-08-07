@@ -16,11 +16,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getStudentOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const StudentOutcomesATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -268,13 +268,13 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     position: "relative",
                   }}
                 >
-                  <SuportingDocument
+                  <SupportingDocument
                     QuestionId={"8.1"}
                     nameFile={`form8Student1Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student1Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student1Doc[${idx}].purpose`}
                     value={item.fileId}
-                    acceptedFileTypes=".pdf"
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
@@ -396,13 +396,13 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     position: "relative",
                   }}
                 >
-                  <SuportingDocument
+                  <SupportingDocument
                     QuestionId={"1.8"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student2Doc[${idx}].purpose`}
                     value={item.fileId}
-                    acceptedFileTypes=".pdf"
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
@@ -493,13 +493,13 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                         position: "relative",
                       }}
                     >
-                      <SuportingDocument
+                      <SupportingDocument
                         QuestionId={"1.8"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student3Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".pdf"
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
@@ -577,13 +577,13 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                         position: "relative",
                       }}
                     >
-                      <SuportingDocument
+                      <SupportingDocument
                         QuestionId={"1.8"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student4Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".pdf"
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"

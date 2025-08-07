@@ -307,7 +307,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student4Doc[${idx}].purpose`}
                     value={item.fileItem}
-                    acceptedFileTypes=".pdf"
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -465,7 +465,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     namepreviewUrl={`form8Student8Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student8Doc[${idx}].purpose`}
                     value={item.fileItem}
-                    acceptedFileTypes=".pdf"
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -604,7 +604,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     namepreviewUrl={`form8Student12Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student12Doc[${idx}].purpose`}
                     value={item.fileItem}
-                    acceptedFileTypes=".pdf"
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -718,7 +718,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                         namepreviewUrl={`form8Student15Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student15Doc[${idx}].purpose`}
                         value={item.fileItem}
-                        acceptedFileTypes=".pdf"
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -822,7 +822,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                         namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student16Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".pdf"
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

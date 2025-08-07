@@ -19,11 +19,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 import { getResearchInnovationOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function ResearchAndInnovationAFC({ setCountValue }) {
   const { t } = useTranslation();
@@ -204,7 +204,8 @@ function ResearchAndInnovationAFC({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId={"9.1.1"}
                       nameFile={`form9External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
@@ -354,7 +355,8 @@ function ResearchAndInnovationAFC({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.2.2.1"
                       nameFile={`form9External5Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
                       namePurpose={`form9External5Doc[${idx}].purpose`}

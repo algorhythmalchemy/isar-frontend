@@ -21,13 +21,12 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getCurriculum } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const CurriculamATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -286,12 +285,12 @@ const CurriculamATC = ({ setCountValue }) => {
                     )}
                   />
                 </Box>
-                <SuportingDocument
+                <SupportingDocument
                   QuestionId={"1.1"}
                   namePurpose={`${form1Curriculum1Doc.name}.purpose`}
                   nameFile={`${form1Curriculum1Doc.name}.fileId`}
                   namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf"
+                  acceptedFileTypes=".pdf,.xls,.xlsx"
                   maxFileSizeMB={10}
                   fullWidth
                   title="Choose a file"
@@ -522,7 +521,7 @@ const CurriculamATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
                       QuestionId={"1.4"}
                       nameFile={`form1Curriculum4Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
@@ -746,13 +745,13 @@ const CurriculamATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       QuestionId={"1.7"}
                       nameFile={`form1Curriculum7Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Curriculum7Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum7Doc[${idx}].purpose`}
                       value={item.fileItem}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
@@ -903,13 +902,13 @@ const CurriculamATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       QuestionId={"1.8"}
                       nameFile={`form1Curriculum84[${idx}].fileId`}
                       namepreviewUrl={`form1Curriculum84[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum84[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"

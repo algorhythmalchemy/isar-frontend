@@ -16,11 +16,11 @@ import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFinancialResourcesManagement } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const FinancialResourcesATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -186,12 +186,12 @@ const FinancialResourcesATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial21Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
@@ -283,12 +283,12 @@ const FinancialResourcesATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial22Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"

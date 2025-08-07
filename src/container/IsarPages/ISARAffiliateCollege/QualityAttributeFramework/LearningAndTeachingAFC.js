@@ -17,11 +17,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 import { getLearningTeaching } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const LearningAndTeachingAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -296,7 +296,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
                       QuestionId={"5.7"}
                       namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}

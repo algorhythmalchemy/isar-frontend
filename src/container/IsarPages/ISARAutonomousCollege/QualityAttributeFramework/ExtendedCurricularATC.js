@@ -21,12 +21,10 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
-
 import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ExtendedCurricularATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -390,12 +388,12 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field6Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
@@ -528,7 +526,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
                       QuestionId={"6.5"}
                       nameFile={`form6Field9Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}

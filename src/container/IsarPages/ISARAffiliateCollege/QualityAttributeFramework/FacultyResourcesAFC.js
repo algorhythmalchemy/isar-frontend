@@ -19,11 +19,11 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import SuportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFacultyResources } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const FacultyResourcesAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -329,12 +329,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form2FacultyQualityDoctoralDoc1[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyQualityDoctoralDoc1[${idx}].previewUrl`}
                       namePurpose={`form2FacultyQualityDoctoralDoc1[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -453,12 +453,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form2FacultyQualityExperienceDoc2[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyQualityExperienceDoc2[${idx}].previewUrl`}
                       namePurpose={`form2FacultyQualityExperienceDoc2[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -636,12 +636,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form2FacultyDevelopmentDoc[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyDevelopmentDoc[${idx}].previewUrl`}
                       namePurpose={`form2FacultyDevelopmentDoc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -755,12 +755,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SuportingDocument
+                    <SupportingDocument
                       nameFile={`form2FacultyDevelopmentTrainingDoc2[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyDevelopmentTrainingDoc2[${idx}].previewUrl`}
                       namePurpose={`form2FacultyDevelopmentTrainingDoc2[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

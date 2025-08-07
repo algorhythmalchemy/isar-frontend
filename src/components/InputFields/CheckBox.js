@@ -18,6 +18,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import {
   PreviewFilePdf,
   uploadFile,
+  uploadExcelFile,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 
 /**
@@ -39,22 +40,19 @@ function MultiSelectCheckboxField({
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
   const raw = getIn(values, name) || [];
-
   const selected = raw
-    // 1) drop null/undefined items and those missing optionId
     .filter((item) => item != null && item.optionId != null)
-    // 2) only keep the *first* occurrence of each optionId
     .filter(
       (item, idx, arr) =>
         idx === arr.findIndex((other) => other.optionId == item.optionId)
     );
 
-  // array-level validation state
   const arrayTouched = getIn(touched, name) || [];
   const arrayErrors = getIn(errors, name) || [];
 
   const inputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
+  const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
   const [disabledUpload, setDisabledUpload] = useState({});
 
@@ -85,11 +83,39 @@ function MultiSelectCheckboxField({
   const handleFileChange = (idx, e) => {
     const file = e.target.files?.[0] || null;
     if (!file) return;
+
+    // Validate size
+    const MAX_SIZE = 2 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      setMessages((m) => ({ ...m, [idx]: "Please upload a file below 2 MB." }));
+      return;
+    }
+
+    // Determine type
+    const type =
+      file.type === "application/pdf"
+        ? "pdf"
+        : [
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          ].includes(file.type)
+        ? "excel"
+        : null;
+    if (!type) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Only PDF or Excel files are allowed.",
+      }));
+      return;
+    }
+
     setFileObjs((f) => ({ ...f, [idx]: file }));
+    setFileTypes((f) => ({ ...f, [idx]: type }));
     setMessages((m) => ({
       ...m,
-      [idx]: "Please click the upload icon to finalize your upload.",
+      [idx]: "Click upload icon to finalize upload.",
     }));
+    // Update Formik entry temporarily
     setFieldValue(
       name,
       selected.map((item) =>
@@ -110,13 +136,19 @@ function MultiSelectCheckboxField({
 
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("mediaPurpose", `supporting document${QuestionId}-${idx}`);
+    formData.append("mediaPurpose", `supporting document ${QuestionId}-${idx}`);
 
     try {
-      const res = await uploadFile(formData);
+      let res;
+      if (fileTypes[idx] === "excel") {
+        res = await uploadExcelFile(formData);
+      } else {
+        res = await uploadFile(formData);
+      }
       const { mediaId, previewUrl } = res.data;
       setMessages((m) => ({ ...m, [idx]: "File uploaded successfully." }));
       setDisabledUpload((d) => ({ ...d, [idx]: true }));
+      // Update Formik with returned IDs
       setFieldValue(
         name,
         selected.map((item) =>
@@ -139,19 +171,43 @@ function MultiSelectCheckboxField({
     }
   };
 
-  const openFileDialog = (idx) => {
-    inputRefs.current[idx]?.click();
+  const handleViewFile = async (e, idx) => {
+    e.preventDefault();
+    const entryList = getIn(values, name) || [];
+    const entry = entryList.find((item) => item.optionId == idx);
+    const mediaId = entry?.documents?.fileId;
+    if (!mediaId) {
+      alert("Invalid file reference.");
+      return;
+    }
+    try {
+      const result = await PreviewFilePdf(String(mediaId));
+      if (result instanceof Blob) {
+        const blobUrl = URL.createObjectURL(result);
+        window.open(blobUrl, "_blank", "noopener,noreferrer");
+      } else {
+        alert("File not available for preview.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to preview file.");
+    }
   };
 
   const handleClear = (idx) => {
     setFileObjs((f) => {
-      const copy = { ...f };
-      delete copy[idx];
-      return copy;
+      const c = { ...f };
+      delete c[idx];
+      return c;
+    });
+    setFileTypes((f) => {
+      const c = { ...f };
+      delete c[idx];
+      return c;
     });
     setDisabledUpload((d) => ({ ...d, [idx]: false }));
     setMessages((m) => ({ ...m, [idx]: null }));
-
+    // Clear in Formik
     setFieldValue(
       name,
       selected.map((item) =>
@@ -170,29 +226,7 @@ function MultiSelectCheckboxField({
     );
   };
 
-  const handleViewFile = async (e, idx) => {
-    e.preventDefault();
-    const entryList = getIn(values, name) || [];
-    const entry = entryList.find((item) => item.optionId == idx);
-    const mediaId = entry?.documents?.fileId;
-    if (!mediaId) {
-      alert("Invalid file reference.");
-      return;
-    }
-
-    try {
-      const result = await PreviewFilePdf(String(mediaId));
-      if (result instanceof Blob) {
-        const blobUrl = URL.createObjectURL(result);
-        window.open(blobUrl, "_blank", "noopener,noreferrer");
-      } else {
-        alert("File not available for preview.");
-      }
-    } catch (err) {
-      console.error("Error previewing file:", err);
-      alert("Failed to preview file.");
-    }
-  };
+  const openFileDialog = (idx) => inputRefs.current[idx]?.click();
 
   return (
     <FormControl
@@ -200,7 +234,6 @@ function MultiSelectCheckboxField({
       error={Boolean(arrayTouched && typeof arrayErrors === "string")}
       sx={{ color: "#7A7A7A" }}
     >
-      {/* Array-level error */}
       {arrayTouched && typeof arrayErrors === "string" && (
         <FormHelperText sx={{ mb: 1 }}>{arrayErrors}</FormHelperText>
       )}
@@ -211,7 +244,6 @@ function MultiSelectCheckboxField({
         const file = fileObjs[idx];
         const displayName = file?.name || "";
         const previewUrl = entry?.documents?.previewUrl;
-
         const selectedIndex = selected.findIndex(
           (item) => item.optionId == idx
         );
@@ -230,7 +262,6 @@ function MultiSelectCheckboxField({
               }
               label={purpose}
             />
-
             {isSelected && (
               <Box width="100%">
                 {previewUrl ? (
@@ -254,7 +285,7 @@ function MultiSelectCheckboxField({
                   <>
                     <input
                       type="file"
-                      accept=".pdf"
+                      accept=".pdf,.xls,.xlsx"
                       ref={(el) => (inputRefs.current[idx] = el)}
                       style={{ display: "none" }}
                       onChange={(e) => handleFileChange(idx, e)}
@@ -296,7 +327,6 @@ function MultiSelectCheckboxField({
                     )}
                   </>
                 )}
-
                 {purpose === "Any other, please specify" && (
                   <TextField
                     label="Please specify"

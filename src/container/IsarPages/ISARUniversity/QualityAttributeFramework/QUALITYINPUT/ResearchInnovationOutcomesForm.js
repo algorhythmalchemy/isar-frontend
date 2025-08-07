@@ -19,11 +19,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 import { getResearchInnovationOutcomes } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function ResearchInnovationOutcomesForm({ setCountValue }) {
   const { t } = useTranslation();
@@ -326,7 +326,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.1.2"
                       nameFile={`form9External1Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
@@ -476,7 +477,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.2.2.1"
                       nameFile={`form9External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
@@ -666,7 +668,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.4.2"
                       nameFile={`form9External4Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External4Doc[${idx}].previewUrl`}
                       namePurpose={`form9External4Doc[${idx}].purpose`}
@@ -815,7 +818,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.5.2"
                       nameFile={`form9External5Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
                       namePurpose={`form9External5Doc[${idx}].purpose`}
@@ -942,7 +946,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                         position: "relative",
                       }}
                     >
-                      <SupportingExcelDocument
+                      <SupportingDocument
                         QuestionId={"1.8"}
                         nameFile={`form9External6Doc[${idx}].fileId`}
                         namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
@@ -1122,7 +1126,8 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.7.2.2"
                       nameFile={`form9External7Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}

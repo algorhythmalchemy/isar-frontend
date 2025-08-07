@@ -14,47 +14,58 @@ import { getIn, useFormikContext } from "formik";
 import {
   PreviewFilePdf,
   uploadFile,
+  uploadExcelFile,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+
+// Allowed MIME types
+const PDF_MIME = "application/pdf";
+const EXCEL_MIMES = [
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+];
 
 const SupportingDocument = ({
   QuestionId,
   namePurpose,
   namepreviewUrl,
   nameFile,
+  acceptedFileTypes = ".pdf,.xls,.xlsx",
 }) => {
   const fileInputRef = useRef(null);
   const [fileName, setFileName] = useState("");
   const [fileObj, setFileObj] = useState(null);
+  const [fileType, setFileType] = useState("");
   const [message, setMessage] = useState("");
   const { setFieldValue, values, errors, touched } = useFormikContext();
-  const [fileUpload, setFileUpload] = useState(false);
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const MAX_SIZE = 2 * 1024 * 1024; // 2 MB in bytes
+    if (!file) return;
 
-      // Check file size
-      if (file.size > MAX_SIZE) {
-        setMessage("Please upload a file below 2 MB.");
-
-        setFileObj(null);
-        setFileName("");
-
-        setFieldValue(nameFile, "");
-        return;
-      }
-
-      // All good—set state
-      setFileObj(file);
-      setFileName(file.name);
-      setMessage("Please click the upload icon to finalize your upload.");
-      setFieldValue(nameFile, file);
+    const MAX_SIZE = 2 * 1024 * 1024; // 2 MB
+    if (file.size > MAX_SIZE) {
+      setMessage("Please upload a file below 2 MB.");
+      clearSelection();
+      return;
     }
+
+    if (file.type !== PDF_MIME && !EXCEL_MIMES.includes(file.type)) {
+      setMessage("Only PDF or Excel (.xls, .xlsx) files are allowed.");
+      return;
+    }
+
+    setFileObj(file);
+    setFileName(file.name);
+    setFileType(file.type === PDF_MIME ? "pdf" : "excel");
+    setMessage("Click upload icon to finalize upload.");
+    // Clear previous values
+    setFieldValue(nameFile, "");
+    setFieldValue(namepreviewUrl, "");
+    setFieldValue(namePurpose, "");
   };
 
   const handleUploadClick = async (e) => {
-    e.stopPropagation(); // prevent TextField click handler
+    e.stopPropagation();
     if (!fileObj) {
       setMessage("Please select a file first.");
       return;
@@ -62,23 +73,23 @@ const SupportingDocument = ({
 
     const formData = new FormData();
     formData.append("file", fileObj);
-    formData.append("mediaPurpose", `supporting document${QuestionId}`);
+    formData.append("mediaPurpose", `supporting document ${QuestionId}`);
 
     try {
-      const res = await uploadFile(formData);
+      let res;
+      if (fileType === "pdf") {
+        res = await uploadFile(formData);
+      } else {
+        res = await uploadExcelFile(formData);
+      }
       setMessage("File uploaded successfully.");
-      setFieldValue(nameFile, res?.data?.mediaId);
-      setFieldValue(namepreviewUrl, res?.data?.previewUrl);
-      setFieldValue(namePurpose, fileObj?.name);
-      setFileUpload(true);
+      setFieldValue(nameFile, res.data.mediaId);
+      setFieldValue(namepreviewUrl, res.data.previewUrl);
+      setFieldValue(namePurpose, fileObj.name);
     } catch (error) {
       console.error(error);
       setMessage("Upload failed. Please try again.");
     }
-  };
-
-  const openFileDialog = () => {
-    fileInputRef.current?.click();
   };
 
   const handleViewFile = async (e) => {
@@ -92,30 +103,35 @@ const SupportingDocument = ({
       const result = await PreviewFilePdf(mediaIdStr);
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
-        window.open(blobUrl, "_blank", "noopener,noreferrer");
+        window.open(blobUrl, "_blank");
       } else {
         alert("File not available for preview.");
       }
     } catch (err) {
-      console.error("Error previewing file:", err);
+      console.error(err);
       alert("Failed to preview file.");
     }
   };
 
-  const handleClear = () => {
+  const clearSelection = () => {
     setFileObj(null);
     setFileName("");
-    setFileUpload(false);
+    setFileType("");
     setMessage("");
     setFieldValue(nameFile, "");
     setFieldValue(namepreviewUrl, "");
     setFieldValue(namePurpose, "");
   };
 
+  const openFileDialog = () => {
+    fileInputRef.current?.click();
+  };
+
+  const hasPreview = Boolean(getIn(values, namepreviewUrl));
+
   return (
     <Box display="flex" flexDirection="column" gap={1}>
-      {/* View and Clear Buttons */}
-      {getIn(values, namepreviewUrl) ? (
+      {hasPreview ? (
         <Box display="flex" gap={2}>
           <Button
             variant="outlined"
@@ -127,60 +143,54 @@ const SupportingDocument = ({
           <Button
             variant="text"
             startIcon={<ClearIcon />}
-            onClick={handleClear}
+            onClick={clearSelection}
           >
             Clear
           </Button>
         </Box>
       ) : (
         <>
-          <Box display="flex" gap={2} alignItems="flex-start">
-            <Box width="100%">
-              <input
-                type="file"
-                ref={fileInputRef}
-                style={{ display: "none" }}
-                accept="application/pdf"
-                onChange={handleFileChange}
-                disabled={fileUpload}
-              />
-              <TextField
-                disabled={fileUpload}
-                name={nameFile}
-                label="Select File"
-                variant="outlined"
-                fullWidth
-                value={fileName}
-                onClick={openFileDialog}
-                error={Boolean(
-                  getIn(touched, nameFile) && getIn(errors, nameFile)
-                )}
-                helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
-                InputProps={{
-                  readOnly: true,
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        onClick={handleUploadClick}
-                        color="primary"
-                        disabled={fileUpload}
-                      >
-                        <CloudUploadIcon />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                }}
-                sx={{
-                  cursor: "pointer",
-                  "& .MuiOutlinedInput-root": { borderRadius: "10px" },
-                }}
-              />
-            </Box>
-          </Box>
-
-          {/* Message below inputs */}
+          <input
+            type="file"
+            ref={fileInputRef}
+            style={{ display: "none" }}
+            accept={acceptedFileTypes}
+            onChange={handleFileChange}
+          />
+          <TextField
+            disabled={Boolean(fileObj && !message.startsWith("Click upload"))}
+            name={nameFile}
+            label="Select File"
+            variant="outlined"
+            fullWidth
+            value={fileName}
+            onClick={openFileDialog}
+            error={Boolean(getIn(touched, nameFile) && getIn(errors, nameFile))}
+            helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
+            InputProps={{
+              readOnly: true,
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={handleUploadClick} color="primary">
+                    <CloudUploadIcon />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+            sx={{
+              cursor: "pointer",
+              "& .MuiOutlinedInput-root": { borderRadius: 2 },
+            }}
+          />
           {message && (
-            <Typography variant="body2" color="error">
+            <Typography
+              variant="body2"
+              color={
+                message.includes("upload") || message.includes("failed")
+                  ? "error"
+                  : "textPrimary"
+              }
+            >
               {message}
             </Typography>
           )}

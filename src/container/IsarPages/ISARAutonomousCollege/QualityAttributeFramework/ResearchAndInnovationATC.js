@@ -19,11 +19,11 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import SupportingExcelDocument from "@/components/InputFields/SupportingExcelDocumenet";
 
 import { getResearchInnovationOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ResearchAndInnovationATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -271,7 +271,8 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.1"
                       nameFile={`form9External1Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
@@ -425,7 +426,8 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.2.2"
                       nameFile={`form9External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
@@ -679,7 +681,8 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                       position: "relative",
                     }}
                   >
-                    <SupportingExcelDocument
+                    <SupportingDocument
+                      QuestionId="9.4.2.2"
                       nameFile={`form9External7Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
