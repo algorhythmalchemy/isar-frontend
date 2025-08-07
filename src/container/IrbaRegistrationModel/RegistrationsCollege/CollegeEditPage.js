@@ -249,12 +249,12 @@ function CollegeEditPage({
         aria-labelledby="delete-dialog-title"
       >
         <DialogTitle id="delete-dialog-title">
-          Confirmation of Clarification Submission
+          Confirmation Message:
         </DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Are you sure you want to submit the clarification to the
-            coordinator? Once submitted, it can not be edited.
+            You are about to submit the clarifications response to the
+            coordinator. No changes are allowed once submitted.
           </DialogContentText>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
