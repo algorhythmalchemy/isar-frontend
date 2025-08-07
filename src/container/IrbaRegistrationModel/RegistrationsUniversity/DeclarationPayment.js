@@ -88,13 +88,21 @@ export default function DeclarationPayment({
   const dynamicSchema = Yup.object({
     affidavitUgcOthrClarificationResponse: Yup.string().when([], {
       is: () => fileUplodItems.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
+      then: () =>
+        Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     gstNumberClarificationResponse: Yup.string().when([], {
       is: () => gstNumber.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
+      then: () =>
+        Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
     affidavitUgcOthrFileId: Yup.string()

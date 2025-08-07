@@ -129,25 +129,41 @@ export default function BasicEligibilityCollege({
   const dynamicSchema = Yup.object({
     doeotuDateClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoDate.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
+      then: () =>
+        Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     doeotuClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoDocument.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
+      then: () =>
+        Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     startYear1ClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoYear1.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
+      then: () =>
+        Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 
     startYear2ClarificationResponse: Yup.string().when([], {
       is: () => fieldEstablishmentInfoYear2.isClarificationRequired,
-      then: () => Yup.string().required("Clarification response is required"),
+      then: () =>
+        Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
 

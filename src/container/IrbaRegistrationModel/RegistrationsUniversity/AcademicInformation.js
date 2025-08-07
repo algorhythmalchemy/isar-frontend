@@ -147,9 +147,10 @@ export default function AcademicInformation({
         isClarificationRequired: Yup.boolean().required(
           "Must specify if Clarification is required"
         ),
-        clarificationResponse: Yup.string().required(
-          "Must specify if Clarification is required"
-        ),
+        clarificationResponse: Yup.string()
+          .min(5, "Clarification response must be at least 5 characters")
+          .max(500, "Clarification response cannot exceed 500 characters")
+          .required("Must specify if Clarification is required"),
       });
     }
 
