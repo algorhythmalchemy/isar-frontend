@@ -39,6 +39,7 @@ export default function DeclarationPayment({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const router = useRouter();
 
@@ -278,6 +279,7 @@ export default function DeclarationPayment({
         institutionId
       );
       onUpdate();
+      setUIsUpadte("Declartion payment");
 
       notify({
         message: `Successfully Updated`,

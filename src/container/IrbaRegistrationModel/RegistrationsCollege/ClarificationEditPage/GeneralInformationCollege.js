@@ -61,6 +61,7 @@ export default function GeneralInformationCollege({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const router = useRouter();
 
@@ -356,6 +357,7 @@ export default function GeneralInformationCollege({
         institutionId
       );
       onUpdate();
+      setUIsUpadte("General details update");
 
       notify({
         message: `Successfully Updated`,

@@ -17,6 +17,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import {
   getClarificationStepAll,
+  getSummaryData,
   statusClarification,
 } from "@/lib/axiosApiServices"; // Assuming this is your API service
 import { useRouter } from "next/router";
@@ -52,6 +53,9 @@ function CollegeEditPage({
     isCollege ? "Acadamic_Details" : "Acadamic_Information",
     "Declaration_Payment",
   ];
+
+  const [showSubmitButton, setShowSubmitButton] = useState(true);
+  const [isUpadte, setUIsUpadte] = useState("");
 
   function hasPendingClarification(obj) {
     if (obj && typeof obj === "object") {
@@ -116,13 +120,42 @@ function CollegeEditPage({
     }
   };
 
+  let validateClarifications = (data) => {
+    for (const key of Object.keys(data)) {
+      const arr = data[key];
+      if (!Array.isArray(arr)) continue;
+
+      for (const obj of arr) {
+        if (
+          !obj.clarificationResponse ||
+          obj.clarificationResponse.trim() === ""
+        ) {
+          return { valid: false, fieldName: obj.fieldName };
+        }
+      }
+    }
+
+    return { valid: true };
+  };
+
+  const getClarificationStepAllDataSummary = async (clarificationId) => {
+    try {
+      const res = await getSummaryData(clarificationId, institutionId);
+      setShowSubmitButton(validateClarifications(res)?.valid);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
     if (clarificationId !== undefined) {
       getClarificationStepAllData(clarificationId);
     }
   }, [clarificationId]);
 
-  useEffect(() => {}, []);
+  useMemo(() => {
+    getClarificationStepAllDataSummary(clarificationId);
+  }, [isUpadte]);
 
   const renderEditComponent = (stepName) => {
     switch (stepName) {
@@ -140,6 +173,7 @@ function CollegeEditPage({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       case "General_Details":
@@ -156,6 +190,7 @@ function CollegeEditPage({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       case "Acadamic_Details":
@@ -172,6 +207,7 @@ function CollegeEditPage({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       case "Declaration_Payment":
@@ -188,6 +224,7 @@ function CollegeEditPage({
               status == STATUS_CLARIFICATIONS?.CLOSED ||
               status == STATUS_CLARIFICATIONS?.REVIEW
             }
+            setUIsUpadte={setUIsUpadte}
           />
         );
       default:
@@ -231,7 +268,8 @@ function CollegeEditPage({
             disabled={
               status == STATUS_CLARIFICATIONS?.SUBMITTED ||
               status == STATUS_CLARIFICATIONS?.CLOSED ||
-              status == STATUS_CLARIFICATIONS?.REVIEW
+              status == STATUS_CLARIFICATIONS?.REVIEW ||
+              !showSubmitButton
             }
             variant="contained"
             color="success"

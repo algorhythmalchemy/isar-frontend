@@ -61,6 +61,7 @@ export default function AcademicInformationCollege({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   // const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
   //   formik;
@@ -523,6 +524,9 @@ export default function AcademicInformationCollege({
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
         institutionId
       );
+      onUpdate();
+
+      setUIsUpadte("Academic details");
 
       notify({
         message: `Successfully Updated`,
@@ -654,8 +658,6 @@ export default function AcademicInformationCollege({
         academicInformationForCollege
       );
       UpdateMeassageResponse();
-
-      onUpdate();
 
       notify({
         message: saveDataStep1.message || `Successfully Updated`,

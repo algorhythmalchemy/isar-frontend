@@ -79,6 +79,7 @@ export default function BasicEligibilityCollege({
   setExpandedIndex,
   summaryData,
   status,
+  setUIsUpadte,
 }) {
   const { userInfo } = useAuth();
   const router = useRouter();
@@ -328,6 +329,7 @@ export default function BasicEligibilityCollege({
         institutionId
       );
       onUpdate();
+      setUIsUpadte("basic deatils");
 
       notify({
         message: `Successfully Updated`,
