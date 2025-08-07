@@ -84,3 +84,9 @@ export const textAreaStyle = {
     backgroundColor: "#fff", // optional: for visibility
   },
 };
+
+export const clarificationMessageStyle = {
+  mt: 1,
+  mb: 1,
+  color: "#162F6A",
+};

@@ -8,6 +8,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../../HelpToolTip";
 import {
+  clarificationMessageStyle,
   styeleTextDropdwon,
   textAreaStyle,
   textField,
@@ -822,7 +823,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.name
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography color="error" variant="body2" mt={1}>
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.name
                         ?.clarificationMessage
@@ -945,12 +947,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.aisheCertificateDocument
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails
                         ?.aisheCertificateDocument?.clarificationMessage
@@ -1031,12 +1029,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.addressLine1
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.addressLine1
                         ?.clarificationMessage
@@ -1122,12 +1116,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.addressLine2
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.addressLine2
                         ?.clarificationMessage
@@ -1211,12 +1201,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.state
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.state
                         ?.clarificationMessage
@@ -1300,12 +1286,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.district
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.district
                         ?.clarificationMessage
@@ -1387,12 +1369,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.townOrCity
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.townOrCity
                         ?.clarificationMessage
@@ -1485,12 +1463,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.pincode
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.pincode
                         ?.clarificationMessage
@@ -1583,12 +1557,8 @@ export default function GeneralInformationCollege({
                 {formik?.values?.institutionDetails?.locationType
                   ?.isClarificationRequired && !status ? (
                   <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
+                    <Typography sx={clarificationMessageStyle}>
+                      Clarification Requested:{" "}
                       {
                         formik?.values?.institutionDetails?.locationType
                           ?.clarificationMessage
@@ -1679,12 +1649,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.institutionDetails?.websiteUrl
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.institutionDetails?.websiteUrl
                         ?.clarificationMessage
@@ -1782,12 +1748,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.communicationDetails?.headOfInstitution
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.headOfInstitution?.clarificationMessage
@@ -1877,12 +1839,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.communicationDetails?.headDesignation
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.headDesignation?.clarificationMessage
@@ -2062,12 +2020,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.communicationDetails?.alternateMobileNumber
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.alternateMobileNumber?.clarificationMessage
@@ -2183,12 +2137,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.communicationDetails?.alternateEmailId
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.communicationDetails
                               ?.alternateEmailId?.clarificationMessage
@@ -2281,12 +2231,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.qualityAssuranceDetails?.iqacDirectorName
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.iqacDirectorName?.clarificationMessage
@@ -2379,12 +2325,8 @@ export default function GeneralInformationCollege({
                       ?.directorDesignation?.isClarificationRequired &&
                     !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.directorDesignation?.clarificationMessage
@@ -2510,12 +2452,8 @@ export default function GeneralInformationCollege({
                       ?.primaryMobileNumber?.isClarificationRequired &&
                     !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.primaryMobileNumber?.clarificationMessage
@@ -2641,12 +2579,8 @@ export default function GeneralInformationCollege({
                       ?.alternateMobileNumber?.isClarificationRequired &&
                     !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.alternateMobileNumber?.clarificationMessage
@@ -2734,12 +2668,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.qualityAssuranceDetails?.officialEmailId
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.officialEmailId?.clarificationMessage
@@ -2827,12 +2757,8 @@ export default function GeneralInformationCollege({
                     {formik?.values?.qualityAssuranceDetails?.alternateEmailId
                       ?.isClarificationRequired && !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={{ wordBreak: "break-word" }}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.qualityAssuranceDetails
                               ?.alternateEmailId?.clarificationMessage
@@ -2931,12 +2857,8 @@ export default function GeneralInformationCollege({
                 {formik?.values?.minorityStatusObj?.minorityInstitution
                   ?.isClarificationRequired && !status ? (
                   <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
+                    <Typography sx={clarificationMessageStyle}>
+                      Clarification Requested:{" "}
                       {
                         formik?.values?.minorityStatusObj?.minorityInstitution
                           ?.clarificationMessage
@@ -3051,12 +2973,8 @@ export default function GeneralInformationCollege({
                         ?.minorityCertificateDocument
                         ?.isClarificationRequired && !status ? (
                         <>
-                          <Typography
-                            component="div"
-                            color="error"
-                            variant="body2"
-                            sx={{ wordBreak: "break-word" }}
-                          >
+                          <Typography sx={clarificationMessageStyle}>
+                            Clarification Requested:{" "}
                             {
                               formik?.values?.minorityStatusObj
                                 ?.minorityCertificateDocument
@@ -3167,12 +3085,8 @@ export default function GeneralInformationCollege({
                 {formik?.values?.classification.natureByManagement?.ownership
                   .isClarificationRequired && !status ? (
                   <>
-                    <Typography
-                      component="div"
-                      color="error"
-                      variant="body2"
-                      sx={{ wordBreak: "break-word" }}
-                    >
+                    <Typography sx={clarificationMessageStyle}>
+                      Clarification Requested:{" "}
                       {
                         formik?.values?.classification.natureByManagement
                           ?.ownership?.clarificationMessage
@@ -3271,12 +3185,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.classification?.natureByManagement
                 ?.privateCategory?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification.natureByManagement
                         ?.privateCategory?.clarificationMessage
@@ -3364,12 +3274,8 @@ export default function GeneralInformationCollege({
               {formik?.values?.classification?.genderClassification
                 ?.isClarificationRequired && !status ? (
                 <>
-                  <Typography
-                    component="div"
-                    color="error"
-                    variant="body2"
-                    sx={{ wordBreak: "break-word" }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {
                       formik?.values?.classification?.genderClassification
                         ?.clarificationMessage
@@ -3541,12 +3447,8 @@ export default function GeneralInformationCollege({
                         !status &&
                         label1 !== "total" ? (
                           <>
-                            <Typography
-                              component="div"
-                              color="error"
-                              variant="body2"
-                              sx={{ wordBreak: "break-word" }}
-                            >
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
                               {
                                 formik?.values?.studentEnrollment?.[label1]
                                   ?.clarificationMessage
@@ -3690,12 +3592,8 @@ export default function GeneralInformationCollege({
                           {formik?.values?.accreditationRecords?.[index]?.cycle
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.cycle?.clarificationMessage
@@ -3810,12 +3708,8 @@ export default function GeneralInformationCollege({
                           {formik?.values?.accreditationRecords?.[index]?.grade
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.grade?.clarificationMessage
@@ -3908,12 +3802,8 @@ export default function GeneralInformationCollege({
                           {formik?.values?.accreditationRecords?.[index]?.cgpa
                             ?.isClarificationRequired && !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.cgpa?.clarificationMessage
@@ -4022,12 +3912,8 @@ export default function GeneralInformationCollege({
                             ?.declarationDate?.isClarificationRequired &&
                           !status ? (
                             <>
-                              <Typography
-                                component="div"
-                                color="error"
-                                variant="body2"
-                                sx={{ wordBreak: "break-word" }}
-                              >
+                              <Typography sx={clarificationMessageStyle}>
+                                Clarification Requested:{" "}
                                 {
                                   formik?.values?.accreditationRecords?.[index]
                                     ?.declarationDate?.clarificationMessage

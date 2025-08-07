@@ -19,7 +19,11 @@ import dayjs from "dayjs";
 import { useDispatch, useSelector } from "react-redux";
 import { setUploadFileTitle } from "@/store/universityBasicEligibilitySlice";
 import { useFormik } from "formik";
-import { textAreaStyle, textField } from "../../TextFieldStyle";
+import {
+  clarificationMessageStyle,
+  textAreaStyle,
+  textField,
+} from "../../TextFieldStyle";
 import PopupDialog from "@/container/Auth/PoppupDialog";
 import { setBasicEligibility } from "../../formikHelpers";
 import { useSnackbarContext } from "@/context/SnackBarContext";
@@ -707,11 +711,8 @@ export default function BasicEligibilityCollege({
               {fieldEstablishmentInfoDate?.isClarificationRequired &&
               !status ? (
                 <>
-                  <Typography
-                    sx={{
-                      color: "red",
-                    }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {fieldEstablishmentInfoDate?.clarificationMessage}
                   </Typography>
                   <FormControl
@@ -805,12 +806,8 @@ export default function BasicEligibilityCollege({
               {fieldEstablishmentInfoDocument?.isClarificationRequired &&
               !status ? (
                 <>
-                  {" "}
-                  <Typography
-                    sx={{
-                      color: "red",
-                    }}
-                  >
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
                     {fieldEstablishmentInfoDocument?.clarificationMessage}
                   </Typography>
                   <FormControl
@@ -955,11 +952,8 @@ export default function BasicEligibilityCollege({
                   {fieldEstablishmentInfoYear1?.isClarificationRequired &&
                   !status ? (
                     <>
-                      <Typography
-                        sx={{
-                          color: "red",
-                        }}
-                      >
+                      <Typography sx={clarificationMessageStyle}>
+                        Clarification Requested:{" "}
                         {fieldEstablishmentInfoYear1?.clarificationMessage}
                       </Typography>
                       <FormControl
@@ -1069,11 +1063,8 @@ export default function BasicEligibilityCollege({
                   {fieldEstablishmentInfoYear2?.isClarificationRequired &&
                   !status ? (
                     <>
-                      <Typography
-                        sx={{
-                          color: "red",
-                        }}
-                      >
+                      <Typography sx={clarificationMessageStyle}>
+                        Clarification Requested:{" "}
                         {fieldEstablishmentInfoYear2?.clarificationMessage}
                       </Typography>
                       <FormControl
