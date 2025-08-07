@@ -66,6 +66,9 @@ const routes = {
   //tickets Rasing Routes
   TICKET_RAISING: "/ticket/ticketraising",
   TICKET_RESLOVED: "/ticket/ticketresloved",
+
+  //admin support 24/7
+  ADMIN_24_7: "/admin/adminsupport",
 };
 
 export default routes;

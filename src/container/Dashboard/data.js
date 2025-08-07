@@ -177,6 +177,13 @@ export const sidebarItems = [
     roles: [ROLES?.IRBAADMIN],
     path: routes?.TICKET_RESLOVED,
   },
+
+  {
+    text: "support_24/7",
+    type: "text",
+    roles: [ROLES?.SUPPORT],
+    path: routes?.ADMIN_24_7,
+  },
 ];
 
 export const registrationSteps = [

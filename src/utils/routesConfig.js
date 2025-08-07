@@ -26,6 +26,7 @@ const routesConfig = {
       ROLES?.HEI,
       ROLES?.IRBAADMIN,
       ROLES?.FINANCE,
+      ROLES?.SUPPORT,
     ],
   },
 
@@ -270,6 +271,11 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.IRBAADMIN],
+  },
+  [routes?.ADMIN_24_7]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.SUPPORT],
   },
 };
 
