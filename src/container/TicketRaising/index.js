@@ -314,7 +314,7 @@ export default function TicketRaisingPage() {
 
       {/* New Ticket Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-        <DialogTitle>{t("Issue Form")}</DialogTitle>
+        <DialogTitle>{t("Ticket Raising")}</DialogTitle>
         <DialogContent>
           <Box mt={2} component="form" onSubmit={formik.handleSubmit}>
             <FormControl fullWidth sx={{ mb: 2 }}>
