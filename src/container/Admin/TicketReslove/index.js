@@ -63,7 +63,7 @@ export default function TicketPage() {
 
   const fetchTickets = async () => {
     try {
-      const res = await getAdminTicketes(userInfo?.userId);
+      const res = await getAdminTicketes(userInfo?.family_name);
       setTicketData(res?.data);
     } catch (error) {
       console.error(error);
@@ -145,8 +145,8 @@ export default function TicketPage() {
   };
 
   useEffect(() => {
-    if (userInfo?.userId) fetchTickets();
-  }, [userInfo?.userId]);
+    if (userInfo?.family_name) fetchTickets();
+  }, [userInfo?.family_name]);
 
   return (
     <Box p={3}>
