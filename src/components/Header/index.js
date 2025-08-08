@@ -11,8 +11,6 @@ import {
   ListItemIcon,
   ListItemText,
   Box,
-  TextField,
-  InputAdornment,
   Button,
   Menu,
   MenuItem,
@@ -21,7 +19,6 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-  capitalize,
 } from "@mui/material";
 
 // MUI Icons
@@ -29,11 +26,9 @@ import MenuIcon from "@mui/icons-material/Menu";
 import HomeIcon from "@mui/icons-material/Home";
 import InfoIcon from "@mui/icons-material/Info";
 import ContactMailIcon from "@mui/icons-material/ContactMail";
-import SearchIcon from "@mui/icons-material/Search";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
+
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import Dashboard from "@/container/Dashboard";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
@@ -51,11 +46,6 @@ const emblemUrl = "/logos/nationalemblem.png";
 const collegeLogoUrl = "/logos/college.png";
 
 const drawerWidth = 240;
-
-const mockUser = {
-  name: "N.M.S.M. GOVERNMENT COLLEGE, KALPETTA",
-  email: "college@example.com",
-};
 
 const Header = () => {
   const { t } = useTranslation();
@@ -392,9 +382,7 @@ const Header = () => {
                   Login
                 </Button>
               )}
-              <IconButton size="small" sx={{ color: "grey.700" }}>
-                <MailOutlineIcon />
-              </IconButton>
+
               <IconButton size="small" sx={{ color: "grey.700" }}>
                 <NotificationsNoneIcon />
               </IconButton>
