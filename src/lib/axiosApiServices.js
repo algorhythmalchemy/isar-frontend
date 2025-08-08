@@ -261,6 +261,7 @@ export const getStateMinistry = async () => {
 };
 
 export const getInstituteDetails = async (instituteId) => {
+  const token = getAuthToken();
   const path = `im/getinstitutedetailsbyid?instituteId=${instituteId}`;
   const header = "X-REALM";
   const headerValue = "naac2";
