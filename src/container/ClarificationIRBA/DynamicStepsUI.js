@@ -87,7 +87,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
       };
 
       return (
-        <Box>
+        <React.Fragment>
           {isPreviewing && <NaaCLoader />}
           <Button
             variant="outlined"
@@ -98,7 +98,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
           >
             {t("View_File")}
           </Button>
-        </Box>
+        </React.Fragment>
       );
     }
     if (fieldType === "date") {
