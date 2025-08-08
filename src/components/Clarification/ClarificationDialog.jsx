@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -7,8 +7,10 @@ import {
   Button,
   TextField,
   Typography,
+  IconButton,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import CloseIcon from "@mui/icons-material/Close";
 
 const ClarificationDialog = ({
   open,
@@ -20,23 +22,7 @@ const ClarificationDialog = ({
 }) => {
   const [error, setError] = useState("");
   const { t } = useTranslation();
-
-  // const handleChange = (e) => {
-  //   const newValue = e.target.value;
-  //   onChange(newValue);
-  //   if (newValue.length >= 5 && newValue.length <= 500) {
-  //     setError("");
-  //   }
-  // };
-
-  // const handleSubmit = () => {
-  //   if (value.length < 5 || value.length > 500) {
-  //     setError("Clarification message must be between 5 and 500 characters");
-  //     return;
-  //   }
-  //   setError("");
-  //   onSubmit();
-  // };
+  const [clearing, setClearing] = useState(false); // new flag
 
   const handleChange = (e) => {
     const newValue = e.target.value;
@@ -52,6 +38,7 @@ const ClarificationDialog = ({
       setError("");
     }
   };
+
   const handleSubmit = () => {
     const trimmedValue = value.trim();
     if (
@@ -64,14 +51,29 @@ const ClarificationDialog = ({
     setError("");
     onSubmit();
   };
-  // const handleClear = async () => {
-  //   await onChange("");
-  //   onSubmit();
-  // };
+
+  const handleClear = () => {
+    setError("");
+    setClearing(true); // trigger effect to wait
+    onChange(""); // ask parent to clear it
+  };
+
+  // ✅ Wait until value becomes "" and clearing is true
+  useEffect(() => {
+    if (clearing && value === "") {
+      setClearing(false);
+      onSubmit(); // now value is confirmed to be ""
+    }
+  }, [clearing, value, onSubmit]);
 
   return (
-    <Dialog open={open} onClose={onClose}>
-      <DialogTitle>{t("Add Clarification")}</DialogTitle>
+    <Dialog open={open}>
+      <DialogTitle sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Typography variant="h6">{t("Add Clarification")}</Typography>
+        <IconButton onClick={onClose} color="error">
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
       <DialogContent>
         <Typography variant="subtitle2" sx={{ mb: 1 }}>
           {t("You’re entering clarification for:")}{" "}
@@ -90,11 +92,12 @@ const ClarificationDialog = ({
         />
       </DialogContent>
       <DialogActions>
-        {/* <Button onClick={handleClear} color="warning">
-          Clear
-        </Button> */}
+        {value && (
+          <Button onClick={handleClear} color="warning">
+            {t("Clear")}
+          </Button>
+        )}
 
-        <Button onClick={onClose}>{t("Cancel")}</Button>
         <Button variant="contained" onClick={handleSubmit}>
           {t("save")}
         </Button>
