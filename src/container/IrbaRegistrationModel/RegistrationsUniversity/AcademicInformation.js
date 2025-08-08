@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react";
 import Box from "@mui/material/Box";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import FeildShower from "../FeildShower";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -209,9 +209,15 @@ export default function AcademicInformation({
     uploadUGCFileId: Yup.string().required(
       "File is required and must be a PDF"
     ),
-    country: Yup.string().required("Country is required"),
+    country: Yup.string()
+      .required("Country is required")
+      .min(10, "Minimum 10 characters required")
+      .max(500, "Maximum 500 characters allowed"),
 
-    state: Yup.string().required("State is required"),
+    state: Yup.string()
+      .required("State is required")
+      .min(2, "Minimum 2 characters required")
+      .max(50, "Maximum 50 characters allowed"),
     // .test('state-condition', 'Invalid or missing state', function (value) {
     //   const { country } = this.parent;
     //   const regex = /^[A-Za-z.\-(),\/ ]+$/;
@@ -1410,6 +1416,23 @@ export default function AcademicInformation({
         );
     }
   }, [previewData]);
+  const selectedSRARecognitionOptions = useMemo(() => {
+    const seen = new Set();
+    if (!Array.isArray(values?.sraRecognitions)) return [];
+
+    return values.sraRecognitions.reduce((acc, sra) => {
+      if (sra?.sraRecognition && Array.isArray(sraFirstOption)) {
+        const selected = sraFirstOption.find(
+          (opt) => opt.value === sra.sraRecognition
+        );
+        if (selected && !seen.has(selected.value)) {
+          acc.push({ label: selected.label, value: selected.value });
+          seen.add(selected.value);
+        }
+      }
+      return acc;
+    }, []);
+  }, [values?.sraRecognitions, sraFirstOption]);
   const doeotuDate =
     previewData?.basicEligibility?.establishmentInfo?.establishmentDate;
   return (
@@ -3600,10 +3623,17 @@ export default function AcademicInformation({
                                           ?.disciplines?.[dIndex]
                                           ?.sRARecognition
                                       }
-                                      options={
-                                        values?.programmes[pIndex]
-                                          .SRARecognitionOptions || []
-                                      }
+                                      options={[
+                                        {
+                                          label: "Not Applicable",
+                                          value: "NA",
+                                        },
+                                        ...selectedSRARecognitionOptions,
+                                      ]}
+                                      // options={
+                                      //   values?.programmes[pIndex]
+                                      //     .SRARecognitionOptions || []
+                                      // }
                                       // options={(
                                       //   values.programmes[pIndex].SRARecognitionOptions || []
                                       // ).filter(

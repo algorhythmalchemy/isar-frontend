@@ -143,8 +143,8 @@ export const handleGeneralInfo = async (
       ?.managementTypeId || ""
   );
 
-  formik.setFieldValue("maleStudents", studentEnrollment.male || "");
-  formik.setFieldValue("femaleStudents", studentEnrollment.female || "");
+  formik.setFieldValue("maleStudents", studentEnrollment.male || 0);
+  formik.setFieldValue("femaleStudents", studentEnrollment.female || 0);
   formik.setFieldValue(
     "transgenderStudents",
     studentEnrollment.transgender || ""
@@ -418,8 +418,8 @@ export const handleGeneralInfoUni = async (
   formik.setFieldValue("typeOfUniversity", classification.type);
   formik.setFieldValue("specificType", classification.discipline?.disciplineId);
 
-  formik.setFieldValue("maleStudents", studentEnrollment.male || "");
-  formik.setFieldValue("femaleStudents", studentEnrollment.female || "");
+  formik.setFieldValue("maleStudents", studentEnrollment.male || 0);
+  formik.setFieldValue("femaleStudents", studentEnrollment.female || 0);
   formik.setFieldValue(
     "transgenderStudents",
     studentEnrollment.transgender || ""
@@ -490,16 +490,15 @@ export const handleAcademicInfoUni = async (
     recogReg?.isRecognized &&
     recogReg?.recognizedRegionalUnitsList.length > 0
   ) {
-    const campusData = recogReg?.recognizedRegionalUnitsList.map((rec, idx) => {
+    const campusData = campuses?.recognizedRegionalUnitsList.map((rec, idx) => {
       return {
         nameofcampus: rec?.campusName,
         uploadUGCFileId: rec?.approvalDocument?.fileId,
         country: rec?.country === "India" ? "yes" : "no",
-        state: rec?.state?.stateId,
+        state: rec?.state?.stateId || rec?.state,
         address: rec?.address,
       };
     });
-    console.log("campusData", campusData);
     formik.setFieldValue("campuses", campusData);
   }
 
@@ -532,7 +531,8 @@ export const handleAcademicInfoUni = async (
   );
   formik.setFieldValue(
     "nameofministry",
-    parentMini?.nameOfTheMinistry?.stateMinistryId
+    parentMini?.nameOfTheMinistry?.stateMinistryId ||
+      parentMini?.nameOfTheMinistry?.centralMinistryId
   );
 
   formik.setFieldValue(
