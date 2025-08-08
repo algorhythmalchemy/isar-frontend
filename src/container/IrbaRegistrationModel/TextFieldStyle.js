@@ -88,5 +88,5 @@ export const textAreaStyle = {
 export const clarificationMessageStyle = {
   mt: 1,
   mb: 1,
-  color: "#162F6A",
+  color: "red",
 };
