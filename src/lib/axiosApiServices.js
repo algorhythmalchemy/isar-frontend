@@ -22,9 +22,6 @@ import { getAuthToken } from "@/utils/authTokenManager";
 
 // ==================== IMPORTS & SETUP ==================== //
 
-const token = getAuthToken();
-console.log("token fron api services", token);
-
 export const axiosInstance = (
   baseURL,
   token,
@@ -77,6 +74,7 @@ export const VerifyOtp = async (payload) => {
 
 // establish
 export const getEstablishUniFetchAll = async (state) => {
+  const token = getAuthToken();
   const path = `establish/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
@@ -84,6 +82,7 @@ export const getEstablishUniFetchAll = async (state) => {
 
 // special-status
 export const getSpecialStatus = async () => {
+  const token = getAuthToken();
   const path = `special-status/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
@@ -91,6 +90,7 @@ export const getSpecialStatus = async () => {
 
 // university-management
 export const getUniversityManagementTypes = async () => {
+  const token = getAuthToken();
   const path = `university-management/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
@@ -98,6 +98,7 @@ export const getUniversityManagementTypes = async () => {
 
 // genderwise-university
 export const getUniversityGenderType = async () => {
+  const token = getAuthToken();
   const path = `genderwise-university/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
@@ -105,6 +106,7 @@ export const getUniversityGenderType = async () => {
 
 // discipline-university
 export const getDisciplineUniversity = async (state) => {
+  const token = getAuthToken();
   const path = `university-discipline/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
@@ -142,8 +144,9 @@ export const makePaymentForIRBA = async (payload) => {
 };
 
 export const getinstitutedetails = async (registrationId) => {
+  const token = getAuthToken();
   const path = `getinstitutedetails?registrationId=${registrationId}`;
-  const res = await axiosInstance(AUTH_URL).get(path);
+  const res = await axiosInstance(AUTH_URL, token).get(path);
   return res && res.data ? res.data : null;
 };
 
@@ -211,18 +214,21 @@ export const PreviewFile = async (mediaId) => {
 };
 //Gender by college
 export const getCollegeByGender = async () => {
+  const token = getAuthToken();
   const path = `college-by-gender/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const getCollegeByManagement = async () => {
+  const token = getAuthToken();
   const path = `/college-management-type/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const getCollegeByDisciplines = async () => {
+  const token = getAuthToken();
   const path = `/college-discipline/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
@@ -241,12 +247,14 @@ export const getStatusOfAllitation = async () => {
 };
 
 export const getCentralMinistry = async () => {
+  const token = getAuthToken();
   const path = `central-ministry/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const getStateMinistry = async () => {
+  const token = getAuthToken();
   const path = `state-ministry/fetchAll`;
   const res = await axiosInstance(BASE_URL_MASTER, token).get(path);
   return res && res.data ? res.data : null;
