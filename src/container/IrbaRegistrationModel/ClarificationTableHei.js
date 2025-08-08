@@ -93,19 +93,19 @@ const ClarificationTableHei = () => {
       })
       .catch((err) => {
         setClarificationHistData([]);
-        notify({
-          message: ` ${
-            err?.response?.data?.message ||
-            err?.message ||
-            err ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "center",
-          },
-        });
+        // notify({
+        //   message: ` ${
+        //     err?.response?.data?.message ||
+        //     err?.message ||
+        //     err ||
+        //     "An unexpected server error occurred."
+        //   }`,
+        //   variant: "error",
+        //   anchorOrigin: {
+        //     vertical: "top",
+        //     horizontal: "center",
+        //   },
+        // });
       })
       .finally(() => {
         dispatch(setLoader(false));
