@@ -9,9 +9,11 @@ import {
   Typography,
   Tooltip,
   Divider,
+  IconButton,
 } from "@mui/material";
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
 import { useTranslation } from "react-i18next";
+import CloseIcon from "@mui/icons-material/Close";
 
 const ClarificationActions = ({
   clarificationId,
@@ -83,22 +85,26 @@ const ClarificationActions = ({
         </Box>
       )}
 
-      <Dialog open={open} onClose={handleCancel}>
-        <DialogTitle>Confirm Action</DialogTitle>
+      <Dialog open={open}>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography variant="h6">{"Confirm Action"}</Typography>
+          <IconButton onClick={handleCancel} color="error">
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
         <DialogContent>
           <Typography variant="h6" gutterBottom>
-            Are you sure you want to proceed with
+            Please confirm whether you&apos;d like to{" "}
             <strong>
               {actionType === "CLOSED"
                 ? "close this clarification"
-                : "submitting this clarification to the HEI?"}
+                : "submit this clarification to HEI"}
               ?
             </strong>
           </Typography>
-          <Typography color="info">
-            {" "}
-            <Divider />
-            <span>
+          <Divider />
+          {status === STATUS_CLARIFICATIONS?.CREATE && (
+            <Typography color="info">
               <i>Total Clarifications Requested are {" : "}</i>
               <b>
                 {" "}
@@ -112,11 +118,10 @@ const ClarificationActions = ({
                   )}
                 </u>
               </b>
-            </span>
-          </Typography>
+            </Typography>
+          )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCancel}>Cancel</Button>
           <Button
             onClick={handleConfirm}
             variant="contained"
