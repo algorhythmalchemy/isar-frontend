@@ -136,9 +136,9 @@ export default function BasicEligibilityCollege({
       is: () => fieldEstablishmentInfoDate.isClarificationRequired,
       then: () =>
         Yup.string()
-          .min(5, "Clarification response must be at least 5 characters")
-          .max(500, "Clarification response cannot exceed 500 characters")
-          .required("Clarification response is required"),
+          .min(5, t("Clarification response must be at least 5 characters"))
+          .max(500, t("Clarification response cannot exceed 500 characters"))
+          .required(t("Clarification response is required")),
       otherwise: () => Yup.string().notRequired(),
     }),
 
@@ -146,9 +146,9 @@ export default function BasicEligibilityCollege({
       is: () => fieldEstablishmentInfoDocument.isClarificationRequired,
       then: () =>
         Yup.string()
-          .min(5, "Clarification response must be at least 5 characters")
-          .max(500, "Clarification response cannot exceed 500 characters")
-          .required("Clarification response is required"),
+          .min(5, t("Clarification response must be at least 5 characters"))
+          .max(500, t("Clarification response cannot exceed 500 characters"))
+          .required(t("Clarification response is required")),
       otherwise: () => Yup.string().notRequired(),
     }),
 
@@ -156,8 +156,8 @@ export default function BasicEligibilityCollege({
       is: () => fieldEstablishmentInfoYear1.isClarificationRequired,
       then: () =>
         Yup.string()
-          .min(5, "Clarification response must be at least 5 characters")
-          .max(500, "Clarification response cannot exceed 500 characters")
+          .min(5, t("Clarification response must be at least 5 characters"))
+          .max(500, t("Clarification response cannot exceed 500 characters"))
           .required("Clarification response is required"),
       otherwise: () => Yup.string().notRequired(),
     }),
@@ -166,20 +166,20 @@ export default function BasicEligibilityCollege({
       is: () => fieldEstablishmentInfoYear2.isClarificationRequired,
       then: () =>
         Yup.string()
-          .min(5, "Clarification response must be at least 5 characters")
-          .max(500, "Clarification response cannot exceed 500 characters")
-          .required("Clarification response is required"),
+          .min(5, t("Clarification response must be at least 5 characters"))
+          .max(500, t("Clarification response cannot exceed 500 characters"))
+          .required(t("Clarification response is required")),
       otherwise: () => Yup.string().notRequired(),
     }),
 
-    doeotuFileId: Yup.string().required("File is required"),
+    doeotuFileId: Yup.string().required(t("File is required")),
 
     doeotuDate: Yup.string()
-      .required("Date is required")
+      .required(t("Date is required"))
       .nullable()
-      .matches(/^(0[1-9]|1[0-2])-\d{4}$/, "Invalid date format"),
+      .matches(/^(0[1-9]|1[0-2])-\d{4}$/, t("Invalid date format")),
 
-    bostugrad: Yup.string().required("This field is required"),
+    bostugrad: Yup.string().required(t("This field is required")),
 
     startYear1: Yup.string()
       .nullable()
@@ -187,10 +187,10 @@ export default function BasicEligibilityCollege({
         is: "yes",
         then: (schema) =>
           schema
-            .required("Academic Year 1 is required.")
+            .required(t("Academic Year 1 is required."))
             .test(
-              "is-after-establishment",
-              "Year 1 must be >= 2 years after establishment.",
+              t("is-after-establishment"),
+              t("Year 1 must be >= 2 years after establishment."),
               function (value) {
                 const { doeotuDate } = this.parent;
                 if (!value || !doeotuDate) return true;
@@ -200,8 +200,8 @@ export default function BasicEligibilityCollege({
               }
             )
             .test(
-              "is-greater-than-year2",
-              "Academic Year 1 must be greater than Academic Year 2.",
+              t("is-greater-than-year2"),
+              t("Academic Year 1 must be greater than Academic Year 2."),
               function (value) {
                 const { startYear2 } = this.parent;
                 if (!value || !startYear2) return true;
@@ -217,10 +217,10 @@ export default function BasicEligibilityCollege({
         is: "yes",
         then: (schema) =>
           schema
-            .required("Academic Year 2 is required.")
+            .required(t("Academic Year 2 is required."))
             .test(
-              "is-after-establishment",
-              "Year 2 must be >= 2 years after establishment.",
+              t("is-after-establishment"),
+              t("Year 2 must be >= 2 years after establishment."),
               function (value) {
                 const { doeotuDate } = this.parent;
                 if (!value || !doeotuDate) return true;
@@ -230,8 +230,8 @@ export default function BasicEligibilityCollege({
               }
             )
             .test(
-              "is-not-same-as-year1",
-              "Academic Years cannot be the same.",
+              t("is-not-same-as-year1"),
+              t("Academic Years cannot be the same."),
               function (value) {
                 const { startYear1 } = this.parent;
                 if (!value || !startYear1) return true;
@@ -320,7 +320,7 @@ export default function BasicEligibilityCollege({
 
     try {
       if (clarificationId === undefined) {
-        throw new Error("clarification ID is required");
+        throw new Error(t("clarification ID is required"));
       }
       const data = await submitStep1Status(
         clarificationId,
@@ -332,7 +332,7 @@ export default function BasicEligibilityCollege({
       setUIsUpadte("basic deatils");
 
       notify({
-        message: `Successfully Updated`,
+        message: t(`Successfully Updated`),
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -344,7 +344,7 @@ export default function BasicEligibilityCollege({
         message: `${
           err?.response?.data?.message ||
           err?.message ||
-          "An unexpected server error occurred."
+          t("An unexpected server error occurred.")
         }`,
         variant: "error",
         anchorOrigin: {
@@ -358,12 +358,12 @@ export default function BasicEligibilityCollege({
   const saveBasicEligibilityData = async (payload, userRegId) => {
     try {
       if (userRegId === undefined) {
-        throw new Error("Institute ID is required");
+        throw new Error(t("Institute ID is required"));
       }
       const saveDataStep1 = await submitCollegeStep1(userRegId, payload);
 
       notify({
-        message: saveDataStep1.message || `Successfully Updated`,
+        message: saveDataStep1.message || t(`Successfully Updated`),
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -376,7 +376,7 @@ export default function BasicEligibilityCollege({
         message: `${
           err?.response?.data?.message ||
           err?.message ||
-          "An unexpected server error occurred."
+          t("An unexpected server error occurred.")
         }`,
         variant: "error",
         anchorOrigin: {
@@ -474,7 +474,7 @@ export default function BasicEligibilityCollege({
     setPopupTitle(
       "Whether the College has record of atleast two batches of students graduated?"
     );
-    setPopupMessage("You are not eligible for submission.");
+    setPopupMessage(t("You are not eligible for submission."));
     setOpenPopup(true);
   };
   const handleChangeForNo = (event) => {
@@ -506,7 +506,7 @@ export default function BasicEligibilityCollege({
         file.type === "application/pdf" &&
         file.name.toLowerCase().endsWith(".pdf");
       if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
+        formik.setFieldError(fieldName, t("Only PDF files are allowed"));
         formik.setFieldValue(fieldName, null);
       } else {
         formik.setFieldValue(fieldName, file);
@@ -550,7 +550,7 @@ export default function BasicEligibilityCollege({
       } else {
         return {
           success: false,
-          error: res?.message || "Unexpected server error.",
+          error: res?.message || t("Unexpected server error."),
         };
       }
     } catch (error) {
@@ -559,8 +559,8 @@ export default function BasicEligibilityCollege({
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
+            ? t("Unauthorized. Please log in again.")
+            : error?.message || t("File upload failed.")),
         "error"
       );
 

@@ -169,19 +169,19 @@ export default function AcademicInformationCollege({
     if (value && value?.isClarificationRequired) {
       return Yup.object({
         isClarificationRequired: Yup.boolean().required(
-          "Clarification response is required"
+          t("Clarification response is required")
         ),
         clarificationResponse: Yup.string()
-          .min(5, "Clarification response must be at least 5 characters")
-          .max(500, "Clarification response cannot exceed 500 characters")
-          .required("Clarification response is required"),
+          .min(5, t("Clarification response must be at least 5 characters"))
+          .max(500, t("Clarification response cannot exceed 500 characters"))
+          .required(t("Clarification response is required")),
       });
     }
 
     // otherwise clarificationResponse is optional
     return Yup.object({
       isClarificationRequired: Yup.boolean().required(
-        "Clarification response is required"
+        t("Clarification response is required")
       ),
       clarificationResponse: Yup.string().notRequired(),
     });
@@ -213,13 +213,13 @@ export default function AcademicInformationCollege({
 
   const validationSchema = Yup.object({
     typeOfCollege: Yup.string().required(
-      "Please select an option of Type of College"
+      t("Please select an option of Type of College")
     ),
     typeOfCollegeFileId: Yup.string().when("typeOfCollege", {
       is: (val) => !!val, // is: true if a college type is selected
       then: (schema) =>
         schema.required(
-          "Please select the type of college option and upload the file"
+          t("Please select the type of college option and upload the file")
         ),
       otherwise: (schema) => schema.notRequired(),
     }),
@@ -227,7 +227,7 @@ export default function AcademicInformationCollege({
     isSRA: Yup.string().when("typeOfCollege", {
       is: "Stand-alone Institution",
       then: (schema) =>
-        schema.required("Please select an option for SRA Recognition"),
+        schema.required(t("Please select an option for SRA Recognition")),
       otherwise: (schema) => schema.notRequired(),
     }),
 
@@ -239,12 +239,12 @@ export default function AcademicInformationCollege({
           .of(
             Yup.object().shape({
               sraRecognition: Yup.string().required(
-                "SRA Recognition is required"
+                t("SRA Recognition is required")
               ),
-              isSRAFileId: Yup.string().required("File is required"),
+              isSRAFileId: Yup.string().required(t("File is required")),
             })
           )
-          .min(1, "At least one SRA recognition is required"),
+          .min(1, t("At least one SRA recognition is required")),
       otherwise: (schema) => schema.notRequired(),
     }),
 
@@ -255,67 +255,71 @@ export default function AcademicInformationCollege({
         schema
           .of(
             Yup.object().shape({
-              state: Yup.string().required("State is required"),
-              university: Yup.string().required("University is required"),
-              fileFileId: Yup.string().required("File is required"),
+              state: Yup.string().required(t("State is required")),
+              university: Yup.string().required(t("University is required")),
+              fileFileId: Yup.string().required(t("File is required")),
             })
           )
-          .min(1, "At least one affiliation is required"),
+          .min(1, t("At least one affiliation is required")),
       otherwise: (schema) => schema.notRequired(),
     }),
 
     //3.4 Specific Type of College(Discipline)
-    specTypeOfCollege: Yup.string().required("Please select an option"),
+    specTypeOfCollege: Yup.string().required(t("Please select an option")),
 
     // 3.5 Recognition Details (UGC)
     section2fFileId: Yup.string().when("section2f", {
       is: "yes",
-      then: (s) => s.required("File is required for Section 2(f)"),
+      then: (s) => s.required(t("File is required for Section 2(f)")),
     }),
     section2fDate: Yup.string()
       .nullable()
       .when("section2f", {
         is: "yes",
-        then: (s) => s.required("Date is required for Section 2(f)"),
+        then: (s) => s.required(t("Date is required for Section 2(f)")),
       }),
 
     section12B: Yup.string().required(
-      "Please select an option for Section 12(B)"
+      t("Please select an option for Section 12(B)")
     ),
     section12BFileId: Yup.string().when("section12B", {
       is: "yes",
-      then: (s) => s.required("File is required for Section 12(B)"),
+      then: (s) => s.required(t("File is required for Section 12(B)")),
     }),
     section12BDate: Yup.string()
       .nullable()
       .when("section12B", {
         is: "yes",
-        then: (s) => s.required("Date is required for Section 12(B)"),
+        then: (s) => s.required(t("Date is required for Section 12(B)")),
       }),
 
     // 3.6 Programmes
     programmes: Yup.array()
       .of(
         Yup.object({
-          level: Yup.string().required("Program level is required"),
+          level: Yup.string().required(t("Program level is required")),
           numberOfProgrammes: Yup.string()
-            .required("Number of Programmes is required")
-            .matches(/^\d+$/, "Only digits are allowed")
-            .test("max-10", "Max 10", (val) => !val || parseInt(val) <= 10),
+            .required(t("Number of Programmes is required"))
+            .matches(/^\d+$/, t("Only digits are allowed"))
+            .test(
+              t("max-10"),
+              t("Max 10"),
+              (val) => !val || parseInt(val) <= 10
+            ),
 
           // Clarification for level and numberOfProgrammes
           levelClarificationResponse: Yup.string().when(
             "level_isClarificationRequired",
             {
               is: true,
-              then: (s) => s.required("Clarification is required"),
+              then: (s) => s.required(t("Clarification is required")),
             }
           ),
           numberOfProgrammesClarificationResponse: Yup.string().when(
             "numberOfProgrammes_isClarificationRequired",
             {
               is: true,
-              then: (s) => s.required("Clarification is required"),
+              then: (s) => s.required(t("Clarification is required")),
             }
           ),
 
@@ -327,9 +331,9 @@ export default function AcademicInformationCollege({
                 .of(
                   Yup.object({
                     // Your existing discipline schema fields...
-                    degree: Yup.string().required("Degree is required"),
+                    degree: Yup.string().required(t("Degree is required")),
                     specialization: Yup.string().required(
-                      "Specialization is required"
+                      t("Specialization is required")
                     ),
                     // ...etc.
 
@@ -337,11 +341,11 @@ export default function AcademicInformationCollege({
                     // e.g., degreeClarificationResponse: Yup.string().when(...)
                   })
                 )
-                .min(1, "At least one discipline is required"),
+                .min(1, t("At least one discipline is required")),
           }),
         })
       )
-      .min(1, "At least one programme level is required"),
+      .min(1, t("At least one programme level is required")),
 
     sraCompliance: Yup.object({
       recognizedPrograms: Yup.array().of(
@@ -530,7 +534,7 @@ export default function AcademicInformationCollege({
       setUIsUpadte("Academic details");
 
       notify({
-        message: `Successfully Updated`,
+        message: t(`Successfully Updated`),
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -542,7 +546,7 @@ export default function AcademicInformationCollege({
         message: `${
           err?.response?.data?.message ||
           err?.message ||
-          "An unexpected server error occurred."
+          t("An unexpected server error occurred")
         }`,
         variant: "error",
         anchorOrigin: {
@@ -555,7 +559,7 @@ export default function AcademicInformationCollege({
   const saveAcademicInformationData = async () => {
     try {
       if (userRegId === undefined) {
-        throw new Error("Institute ID is required");
+        throw new Error(t("Institute ID is required"));
       }
 
       const academicInformationForCollege = {
@@ -661,7 +665,7 @@ export default function AcademicInformationCollege({
       UpdateMeassageResponse();
 
       notify({
-        message: saveDataStep1.message || `Successfully Updated`,
+        message: saveDataStep1.message || t(`Successfully Updated`),
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -673,7 +677,7 @@ export default function AcademicInformationCollege({
         message: `${
           err?.response?.data?.message ||
           err?.message ||
-          "An unexpected server error occurred."
+          t("An unexpected server error occurred")
         }`,
         variant: "error",
         anchorOrigin: {
@@ -1102,7 +1106,7 @@ export default function AcademicInformationCollege({
         file.type === "application/pdf" &&
         file.name.toLowerCase().endsWith(".pdf");
       if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
+        formik.setFieldError(fieldName, t("Only PDF files are allowed"));
         formik.setFieldValue(fieldName, null);
       } else {
         formik.setFieldValue(fieldName, file);
@@ -1149,7 +1153,7 @@ export default function AcademicInformationCollege({
       } else {
         return {
           success: false,
-          error: res?.message || "Unexpected server error.",
+          error: res?.message || t("Unexpected server error"),
         };
       }
     } catch (error) {
@@ -1158,8 +1162,8 @@ export default function AcademicInformationCollege({
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
+            ? t("Unauthorized. Please log in again.")
+            : error?.message || t("File upload failed")),
         "error"
       );
 

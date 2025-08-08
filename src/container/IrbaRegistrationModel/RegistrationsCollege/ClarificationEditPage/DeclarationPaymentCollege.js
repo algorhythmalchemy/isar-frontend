@@ -95,9 +95,9 @@ export default function DeclarationPayment({
       is: () => fileUplodItems.isClarificationRequired,
       then: () =>
         Yup.string()
-          .min(5, "Clarification response must be at least 5 characters")
-          .max(500, "Clarification response cannot exceed 500 characters")
-          .required("Clarification response is required"),
+          .min(5, t("Clarification response must be at least 5 characters"))
+          .max(500, t("Clarification response cannot exceed 500 characters"))
+          .required(t("Clarification response is required")),
       otherwise: () => Yup.string().notRequired(),
     }),
 
@@ -108,7 +108,7 @@ export default function DeclarationPayment({
     // }),
     affidavitUgcOthrFileId: Yup.string()
       .nullable() // Allows the initial value to be null without causing an error
-      .required("File is required"),
+      .required(t("File is required")),
     gstNumber: Yup.string()
       .trim()
       .matches(
@@ -118,8 +118,8 @@ export default function DeclarationPayment({
       .nullable()
       .notRequired()
       .test(
-        "gst-optional-valid",
-        "Invalid GST number format",
+        t("gst-optional-valid"),
+        t("Invalid GST number format"),
         (value) =>
           !value ||
           value.length === 0 ||
@@ -188,7 +188,7 @@ export default function DeclarationPayment({
         file.type === "application/pdf" &&
         file.name.toLowerCase().endsWith(".pdf");
       if (!isPdf) {
-        formik.setFieldError(fieldName, "Only PDF files are allowed");
+        formik.setFieldError(fieldName, t("Only PDF files are allowed"));
         formik.setFieldValue(fieldName, null);
       } else {
         formik.setFieldValue(fieldName, file);
@@ -233,7 +233,7 @@ export default function DeclarationPayment({
       } else {
         return {
           success: false,
-          error: res?.message || "Unexpected server error.",
+          error: res?.message || t("Unexpected server error."),
         };
       }
     } catch (error) {
@@ -242,8 +242,8 @@ export default function DeclarationPayment({
       showSnackbar(
         error?.response?.data?.message ||
           (error?.response?.status === 401
-            ? "Unauthorized. Please log in again."
-            : error?.message || "File upload failed."),
+            ? t("Unauthorized. Please log in again.")
+            : error?.message || t("File upload failed.")),
         "error"
       );
 
@@ -270,7 +270,7 @@ export default function DeclarationPayment({
 
     try {
       if (clarificationId === undefined) {
-        throw new Error("clarification ID is required");
+        throw new Error(t("clarification ID is required"));
       }
       const data = await submitStep4Status(
         clarificationId,
@@ -282,7 +282,7 @@ export default function DeclarationPayment({
       setUIsUpadte("Declartion payment");
 
       notify({
-        message: `Successfully Updated`,
+        message: t(`Successfully Updated`),
         variant: "success",
         anchorOrigin: {
           vertical: "top",
@@ -294,7 +294,7 @@ export default function DeclarationPayment({
         message: `${
           err?.response?.data?.message ||
           err?.message ||
-          "An unexpected server error occurred."
+          t("An unexpected server error occurred.")
         }`,
         variant: "error",
         anchorOrigin: {
@@ -308,7 +308,7 @@ export default function DeclarationPayment({
   const saveDeclationPaymentData = async (payload) => {
     try {
       if (userRegId == undefined) {
-        throw new Error("Institute ID is required");
+        throw new Error(t("Institute ID is required"));
       }
       const saveDataStep4 = await submitCollegeStep4(userRegId, payload);
       notify({ message: saveDataStep4?.message, variant: "success" });
@@ -318,7 +318,7 @@ export default function DeclarationPayment({
         message: `${
           err?.response?.data?.message ||
           err?.message ||
-          "An unexpected server error occurred."
+          t("An unexpected server error occurred.")
         }`,
         variant: "error",
         anchorOrigin: {
