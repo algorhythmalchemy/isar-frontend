@@ -82,21 +82,18 @@ export const persistTokenInCookie = (token) => {
       sameSite: "Lax",
       path: "/",
     });
-    console.log("Token persisted in cookie.");
   }
 };
 
 export const getTokenFromCookie = () => {
   const token = getCookie(TOKEN_COOKIE_NAME);
   if (token) {
-    console.log("Token retrieved from cookie.");
   }
   return token;
 };
 
 export const clearTokenCookie = () => {
   removeCookie(TOKEN_COOKIE_NAME, { path: "/" });
-  console.log("Token cookie cleared.");
 };
 
 export const setTokenGetter = (getter) => {
