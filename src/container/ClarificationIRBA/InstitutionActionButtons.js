@@ -178,8 +178,8 @@ const InstitutionActionButtons = ({
         <DialogTitle align="center">Confirm Acceptance</DialogTitle>
         <DialogContent>
           <Typography>
-            Are you sure you want to <strong>accept</strong>{" "}
-            <em>{institution?.firstName}</em>?
+            Are you sure you want to accept the IRBA application of &quot;
+            <em>{institution?.firstName}</em> &quot;?
           </Typography>
         </DialogContent>
         <DialogActions>

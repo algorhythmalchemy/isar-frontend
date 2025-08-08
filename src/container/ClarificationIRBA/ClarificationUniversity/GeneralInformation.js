@@ -394,23 +394,15 @@ export default function GeneralInformation({
           <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant="h6">2.2 {t("Aishe_ID")}</Typography>
             <Box ref={(el) => (fieldRefs.current["aisheId"] = el)}>
-              <ClarifiableField
-                viewOnly={viewOnly}
-                fieldName="aisheId"
-                fieldLabel="AISHE ID"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              >
-                <TextField
-                  disabled={clarificationId}
-                  autoComplete="off"
-                  // required
-                  fullWidth
-                  value={values?.aisheId}
-                  size="small"
-                  sx={textField}
-                />
-              </ClarifiableField>
+              <TextField
+                disabled={clarificationId}
+                autoComplete="off"
+                // required
+                fullWidth
+                value={values?.aisheId}
+                size="small"
+                sx={textField}
+              />
             </Box>
           </Grid>
 
@@ -737,50 +729,42 @@ export default function GeneralInformation({
                       (fieldRefs.current["instiRegisteredMobile"] = el)
                     }
                   >
-                    <ClarifiableField
-                      viewOnly={viewOnly}
-                      fieldName="instiRegisteredMobile"
-                      fieldLabel=" Registered Mobile Number"
-                      values={values}
-                      openClarificationDialog={openClarificationDialog}
-                    >
-                      <TextField
-                        disabled={clarificationId}
-                        fullWidth
-                        name="instiRegisteredMobile"
-                        autoComplete="off"
-                        value={formik.values?.instiRegisteredMobile}
-                        sx={textField}
-                        slotProps={{
-                          maxLength: 10,
-                          input: {
-                            inputMode: "numeric",
-                            startAdornment: (
-                              <InputAdornment position="start">
-                                <span
-                                  style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    fontWeight: 500,
+                    <TextField
+                      disabled={clarificationId}
+                      fullWidth
+                      name="instiRegisteredMobile"
+                      autoComplete="off"
+                      value={formik.values?.instiRegisteredMobile}
+                      sx={textField}
+                      slotProps={{
+                        maxLength: 10,
+                        input: {
+                          inputMode: "numeric",
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <span
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  fontWeight: 500,
+                                }}
+                              >
+                                +91
+                                <Divider
+                                  orientation="vertical"
+                                  flexItem
+                                  sx={{
+                                    mx: 1,
+                                    height: 28,
+                                    bgcolor: theme.palette.divider,
                                   }}
-                                >
-                                  +91
-                                  <Divider
-                                    orientation="vertical"
-                                    flexItem
-                                    sx={{
-                                      mx: 1,
-                                      height: 28,
-                                      bgcolor: theme.palette.divider,
-                                    }}
-                                  />
-                                </span>
-                              </InputAdornment>
-                            ),
-                          },
-                        }}
-                      />
-                    </ClarifiableField>
+                                />
+                              </span>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
+                    />
                   </Box>
                 </Grid>
 
@@ -862,22 +846,14 @@ export default function GeneralInformation({
                       (fieldRefs.current["instiRegisteredEmail"] = el)
                     }
                   >
-                    <ClarifiableField
-                      viewOnly={viewOnly}
-                      fieldName="instiRegisteredEmail"
-                      fieldLabel="Registered Official e-mail"
-                      values={values}
-                      openClarificationDialog={openClarificationDialog}
-                    >
-                      <TextField
-                        disabled={clarificationId}
-                        fullWidth
-                        name="instiRegisteredEmail"
-                        autoComplete="off"
-                        value={formik.values?.instiRegisteredEmail}
-                        sx={textField}
-                      />
-                    </ClarifiableField>
+                    <TextField
+                      disabled={clarificationId}
+                      fullWidth
+                      name="instiRegisteredEmail"
+                      autoComplete="off"
+                      value={formik.values?.instiRegisteredEmail}
+                      sx={textField}
+                    />
                   </Box>
                 </Grid>
 
