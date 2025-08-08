@@ -3,7 +3,7 @@ import Grid from "@mui/material/Grid";
 import React from "react";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
-import ManageIrbaTable from "./ManageIrbaTable";
+import ManageIrbaTable from "./manageIrbaTable";
 
 export default function ClarificationIRBA() {
   const { t } = useTranslation();

@@ -24,6 +24,7 @@ const DataRow = ({ label, value }) => (
       mb: 1.5,
       borderBottom: "1px solid #eee",
       pb: 1,
+      alignItems: "flex-start",
     }}
   >
     <Grid size={"auto"}>
@@ -31,7 +32,7 @@ const DataRow = ({ label, value }) => (
         {label}:
       </Typography>
     </Grid>
-    <Grid size="auto">
+    <Grid item xs>
       <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
         {value}
       </Typography>
