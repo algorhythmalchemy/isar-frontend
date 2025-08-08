@@ -909,7 +909,7 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
                   )}
                   {stepName === "General_Details" &&
                     renderAccreditationHistory()}
-                  {stepName === "Acadamic_Details" && renderSraRecognitions()}
+                  {/* {stepName === "Acadamic_Details" && renderSraRecognitions()} */}
                   {stepName === "Acadamic_Details" && renderProgrammes()}
                 </>
               )}
