@@ -92,14 +92,20 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
 
       return <FilePreviewButton fileId={value} />;
     }
-    if (fieldType === "date") {
-      if (!value) return "N/A";
-      // Handles various date-like strings from your API
-      if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true)?.isValid()) {
-        return value;
-      }
-      if (dayjs(value)?.isValid()) return dayjs(value).format("DD-MM-YYYY");
-      return String(value);
+    // if (fieldType === "date") {
+    //   if (!value) return "N/A";
+    //   // Handles various date-like strings from your API
+    //   if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true)?.isValid()) {
+    //     return value;
+    //   }
+    //   if (dayjs(value)?.isValid()) return dayjs(value).format("DD-MM-YYYY");
+    //   return String(value);
+    // }
+    if (
+      fieldType === "date" &&
+      dayjs(value, ["DD-MM-YYYY", "MM-DD-YYYY"]).isValid()
+    ) {
+      return dayjs(value, ["DD-MM-YYYY", "MM-DD-YYYY"]).format("DD-MM-YYYY");
     }
     if (fieldType === "boolean") return value ? "Yes" : "No";
 

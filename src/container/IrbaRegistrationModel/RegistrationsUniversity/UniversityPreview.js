@@ -97,8 +97,12 @@ const UniversityPreview = ({
 
       return <FilePreviewButton fileId={fileId} />;
     }
-    if (fieldType === "date" && dayjs(value)?.isValid())
-      return dayjs(value).format("DD-MM-YYYY");
+    if (
+      fieldType === "date" &&
+      dayjs(value, ["DD-MM-YYYY", "MM-DD-YYYY"]).isValid()
+    ) {
+      return dayjs(value, ["DD-MM-YYYY", "MM-DD-YYYY"]).format("DD-MM-YYYY");
+    }
     if (fieldType === "boolean") return value ? "Yes" : "No";
     if (fieldType === "selectYesNo") {
       const lowerValue = String(value).toLowerCase();
