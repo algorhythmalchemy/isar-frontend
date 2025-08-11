@@ -52,7 +52,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-const ManageIrbaTable = () => {
+const IrbaTable = () => {
   const { userInfo } = useAuth();
   const { t } = useTranslation();
   const [institutesData, setInstitutesData] = useState(null);
@@ -253,4 +253,4 @@ const ManageIrbaTable = () => {
   );
 };
 
-export default ManageIrbaTable;
+export default IrbaTable;
