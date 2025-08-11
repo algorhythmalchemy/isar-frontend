@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import Button from "@mui/material/Button";
-import Box from "@mui/system/Box";
+import Box from "@mui/material/Box";
 
 import { useTranslation } from "react-i18next";
 
@@ -10,6 +10,8 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { submitPaymentForISARAFC } from "./ISARAffiliateCollege/ISARAffiliateAPIServices";
 import { submitPaymentForISARATC } from "./ISARAutonomousCollege/ISARAutonomousAPIServices";
 import { submitPaymentForISARU } from "./ISARUniversity/ISARUniversityAPIServices";
+
+import { GATEWAY_URL } from "@/lib/apiConstant";
 
 function PaymentForISAR({ disabledForThePayment, type }) {
   const { t } = useTranslation();
@@ -59,7 +61,7 @@ function PaymentForISAR({ disabledForThePayment, type }) {
         });
         const form = document.createElement("form");
         form.method = "post";
-        form.action = `https://pilot.surepay.ndml.in/SurePayPayment/sp/processRequest`;
+        form.action = GATEWAY_URL;
         const key = Object.keys(response?.data)[0];
         const payload = response?.data?.[key];
 
