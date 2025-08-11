@@ -2,14 +2,18 @@
 // export const BASE_URL = "http://10.244.3.37:8000";
 // export const PAYMENT_URL = "http://10.244.3.79:80/payment/api/";
 // export const BASE_URL_PAYMENT_ISAR = "http://10.244.2.154:8069/api/payment";
+// export const GATEWAY_URL ="https://pilot.surepay.ndml.in/SurePayPayment/sp/processRequest"
 
 // --------------------- ALL STAGING URLS ---------------------
 export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in";
+export const GATEWAY_URL =
+  "https://pilot.surepay.ndml.in/SurePayPayment/sp/processRequest";
 
 // --------------------- ALL LIVE URLS AWS ---------------------
 // export const BASE_URL = "http://3.7.73.140";
 // --------------------- ALL LIVE URLS Production ---------------------
 // export const BASE_URL = "https://assessmentonline-basic.naac.gov.in";
+// export const GATEWAY_URL ="https://surepay.ndml.in/SurePayPayment/sp/processRequest";
 
 // --------------------- ALL COMMON URLS ---------------------
 export const AUTH_URL = BASE_URL + "/api/im/";
