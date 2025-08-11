@@ -707,15 +707,18 @@ const ClarificationCollege = () => {
                   institution={institutionData}
                   getInitData={getInitData}
                 />
-                <Button
-                  size="small"
-                  variant="contained"
-                  onClick={handleCreateClarification}
-                  color="warning"
-                  sx={{ textTransform: "capitalize" }}
-                >
-                  {t("Start Clarification")}
-                </Button>
+                {clarificationHistData?.additionalData?.institutionStatus !==
+                  STATUS_INSTITUTE?.ACCEPT && (
+                  <Button
+                    size="small"
+                    variant="contained"
+                    onClick={handleCreateClarification}
+                    color="warning"
+                    sx={{ textTransform: "capitalize" }}
+                  >
+                    {t("Start Clarification")}
+                  </Button>
+                )}
               </Box>
             </Paper>
           )}
