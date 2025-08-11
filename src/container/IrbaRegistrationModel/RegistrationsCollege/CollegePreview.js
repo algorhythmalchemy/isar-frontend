@@ -254,7 +254,7 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
         }
       />
       <DataRow
-        label={t("Head_of_Institution_Name")}
+        label={t("Name of the Head of the Institution")}
         value={
           (previewData &&
             previewData?.generalInformationForClg?.communicationDetails

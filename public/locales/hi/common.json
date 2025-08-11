@@ -909,7 +909,6 @@
   "Department can only contain letters, spaces, and dots": "विभाग में केवल अक्षर, स्थान और बिंदु हो सकते हैं",
   "At least one programme is required": "कम से कम एक कार्यक्रम की आवश्यकता है।",
   "Clarifications requested by Coordinator": "समन्वयक द्वारा अनुरोधित स्पष्टीकरण",
-
   "PreviewPage------------------------------------------------------------": "PreviewPage---------------------------------------------------------------------------",
   "College Form Preview": "महाविद्यालय प्रपत्र पूर्वावलोकन",
   "Document_for_Establishment_of_Institution": "संस्थान की स्थापना के लिए दस्तावेज़",
@@ -919,6 +918,7 @@
   "Year_of_Graduation_Second_Latest_Batch": "स्नातक का वर्ष (दूसरा नवीनतम बैच)",
   "AISHE_Certificate": "ए.आई.एस.एच.ई प्रमाणपत्र",
   "Head_of_Institution_Name": "संस्थान के प्रमुख का नाम",
+  "Name of the Head of the Institution": "संस्थान के प्रमुख का नाम",
   "Nature_by_Management": "प्रबंधन द्वारा प्रकृति",
   "Gender_Classification": "लिंग वर्गीकरण",
   "Is_it_a_Minority_Institution": "क्या यह एक अल्पसंख्यक संस्थान है ?",

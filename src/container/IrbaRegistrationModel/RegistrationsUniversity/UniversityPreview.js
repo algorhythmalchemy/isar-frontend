@@ -222,7 +222,7 @@ const UniversityPreview = ({
           value={generalInfo?.institutionDetails?.websiteUrl || "N/A"}
         />
         <DataRow
-          label={t("Head_of_Institution_Name")}
+          label={t("Name of the Head of the Institution")}
           value={generalInfo?.communicationDetails?.headOfInstitution || "N/A"}
         />
         <DataRow

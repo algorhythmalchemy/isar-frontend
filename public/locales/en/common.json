@@ -907,7 +907,6 @@
   "Department can only contain letters, spaces, and dots": "Department can only contain letters, spaces, and dots",
   "At least one programme is required": "At least one programme is required",
   "Clarifications requested by Coordinator": "Clarifications requested by Coordinator",
-
   "PreviewPage------------------": "PreviewPage",
   "College Form Preview": "College Form Preview",
   "Document_for_Establishment_of_Institution": "Document for Establishment of Institution",
@@ -917,6 +916,7 @@
   "Year_of_Graduation_Second_Latest_Batch": "Year of Graduation (Second Latest Batch)",
   "AISHE_Certificate": "AISHE Certificate",
   "Head_of_Institution_Name": "Head of Institution Name",
+  "Name of the Head of the Institution": "Name of the Head of the Institution",
   "Nature_by_Management": "Nature by Management",
   "Gender_Classification": "Gender Classification",
   "Is_it_a_Minority_Institution": "Is it a Minority Institution",
