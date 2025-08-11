@@ -387,7 +387,7 @@ const RoleGroupsTab = () => {
             {filteredGroups.length === 1 ? t("Total group") : t("Total groups")}
           </Typography>
         </Box>
-        <Button
+        {/* <Button
           variant="contained"
           color="primary"
           startIcon={<AddIcon />}
@@ -399,7 +399,7 @@ const RoleGroupsTab = () => {
           sx={{ minWidth: 150 }}
         >
           {t("Add Role Group")}
-        </Button>
+        </Button> */}
       </Box>
 
       {/* Role Groups List */}
@@ -419,11 +419,11 @@ const RoleGroupsTab = () => {
                     </Typography>
                   </TableSortLabel>
                 </TableCell>
-                <TableCell align="center">
+                {/* <TableCell align="center">
                   <Typography variant="subtitle2" fontWeight="bold">
                     {t("Actions")}
                   </Typography>
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -450,7 +450,7 @@ const RoleGroupsTab = () => {
                         {group.roleGroupName}
                       </Typography>
                     </TableCell>
-                    <TableCell align="center">
+                    {/* <TableCell align="center">
                       <IconButton
                         color="primary"
                         onClick={() => handleEditClick(group)}
@@ -459,7 +459,7 @@ const RoleGroupsTab = () => {
                       >
                         <EditIcon />
                       </IconButton>
-                    </TableCell>
+                    </TableCell> */}
                   </TableRow>
                 ))
               ) : (
