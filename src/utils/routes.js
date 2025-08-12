@@ -61,6 +61,8 @@ const routes = {
   ISAR_AUTO_COLLEGE_EXTENDED_PROFILE: "/isar/autonomouscollege/extendedprofile",
   ISAR_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/qaf",
   ISAR_AUTO_COLLEGE_STUDENT_DETAILS: "/isar/autonomouscollege/studentdetails",
+
+  // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
 
   //tickets Rasing Routes
