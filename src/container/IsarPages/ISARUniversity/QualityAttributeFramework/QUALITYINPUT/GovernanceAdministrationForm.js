@@ -398,7 +398,6 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   otherDetailsName={"form7Field7OtherDetails"}
                   options={[
                     "Subsidized interest/interest free loans for student and employee welfare",
-                    "Subsidized interest/interest free loans for student and employee welfare",
                     "Health and life insurance schemes",
                     "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
                     "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
