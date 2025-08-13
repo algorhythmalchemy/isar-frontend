@@ -1,4 +1,4 @@
-import ManageUser from "@/container/Admin/ManageUser";
+import ManageUser from "@/container/Admin/AdminUser";
 import Box from "@mui/material/Box";
 import Head from "next/head";
 import React from "react";

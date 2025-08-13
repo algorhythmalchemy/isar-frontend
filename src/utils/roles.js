@@ -1,10 +1,12 @@
 export const ROLES = {
-  HEI: "hei",
-  COORDINATOR: "coordinator",
-  ADMIN: "admin",
-  DIRECTOR: "Director",
   ALL: "all",
-  IRBAADMIN: "irbaadmin",
+  ADMIN: "admin",
+  COORDINATOR: "coordinator",
+  DEAN: "dean",
+  TEAMLEAD: "teamlead",
+  DIRECTOR: "Director",
   FINANCE: "finance",
+  HEI: "hei",
+  IRBAADMIN: "irbaadmin",
   SUPPORT: "support",
 };
