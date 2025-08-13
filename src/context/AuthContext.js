@@ -7,6 +7,8 @@ import {
   persistTokenInCookie,
   setTokenGetter,
 } from "@/utils/authTokenManager"; // Token getter registration
+import { getInstitutestatusByType } from "@/lib/axiosApiServices";
+import { ROLES } from "@/utils/roles";
 
 const AuthContext = createContext();
 
@@ -74,6 +76,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true); // Start in loading state
   const [profile, setProfile] = useState(null);
   const [roles, setRoles] = useState([]);
+  const [instituteData, setInstituteData] = useState(null);
   const [userInfo, setUserInfo] = useState({
     username: null,
     userId: null,
@@ -114,6 +117,15 @@ export const AuthProvider = ({ children }) => {
             token?.resource_access?.[keycloak.clientId]?.roles || [];
 
           setRoles([...clientRoles]);
+
+          if (clientRoles?.[0] === ROLES.HEI && token?.family_name) {
+            try {
+              const res = await getInstitutestatusByType(token?.family_name);
+              setInstituteData(res);
+            } catch (error) {
+              console.log(error);
+            }
+          }
 
           setUserInfo({
             ...token,
@@ -190,6 +202,7 @@ export const AuthProvider = ({ children }) => {
         profile,
         roles,
         userInfo,
+        instituteData,
         login,
         logout,
       }}
