@@ -395,9 +395,9 @@ const InfrastructureATC = ({ setCountValue }) => {
               />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              {
-                "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs) "
-              }
+              {t(
+                "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+              )}
             </Typography>
             <AutoFieldText
               name={form3Infrastructure2.name}

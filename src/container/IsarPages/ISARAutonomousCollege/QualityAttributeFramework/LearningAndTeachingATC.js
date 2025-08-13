@@ -513,7 +513,7 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   name={form5ExamToResultDays.name}
                   value={form5ExamToResultDays.value}
                   option={["Number of days"]}
-                  label={t("handleRemove")}
+                  label={t("Academic Year")}
                 />
               </Grid>
             </Grid>

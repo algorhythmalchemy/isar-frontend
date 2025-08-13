@@ -337,7 +337,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

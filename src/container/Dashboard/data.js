@@ -50,8 +50,6 @@ export const sidebarItems = [
     text: "manage_isar",
     type: "accordion",
     roles: [ROLES?.HEI],
-
-    // University
     children: [
       {
         text: "isar_dashboard",
@@ -61,65 +59,12 @@ export const sidebarItems = [
         text: "isar_profile",
         path: routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY,
       },
-      { text: "isar_executive_summary", path: routes?.ISAR }, // can be replaced --> routes?.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY
-      {
-        text: "isar_extended_profile",
-        path: routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE,
-      },
-      { text: "isar_qaf", path: routes?.ISAR_UNIVERSITY_QAF },
+      { text: "isar_executive_summary", path: routes?.ISAR },
+      { text: "isar_extended_profile", path: "" },
+      { text: "isar_qaf", path: "" },
       {
         text: "isar_sss",
-        path: routes?.ISAR_UNIVERSITY_STUDENT_DETAILS,
-      },
-    ],
-
-    // Affiliate
-    children: [
-      {
-        text: "isar_dashboard",
-        path: routes?.ISAR_COLLEGE_DASHBOARD,
-      },
-      {
-        text: "isar_profile",
-        path: routes?.ISAR_COLLEGE_PROFILE_OF_COLLEGE,
-      },
-      {
-        text: "isar_executive_summary",
-        path: routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY,
-      },
-      {
-        text: "isar_extended_profile",
-        path: routes?.ISAR_COLLEGE_EXTENDED_PROFILE,
-      },
-      { text: "isar_qaf", path: routes?.ISAR_COLLEGE_QAF },
-      {
-        text: "isar_sss",
-        path: routes?.ISAR_COLLEGE_STUDENT_DETAILS,
-      },
-    ],
-
-    // Autonomous
-    children: [
-      {
-        text: "isar_dashboard",
-        path: routes?.ISAR_AUTO_COLLEGE_DASHBOARD,
-      },
-      {
-        text: "isar_profile",
-        path: routes?.ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE,
-      },
-      {
-        text: "isar_executive_summary",
-        path: routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY,
-      },
-      {
-        text: "isar_extended_profile",
-        path: routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE,
-      },
-      { text: "isar_qaf", path: routes?.ISAR_AUTO_COLLEGE_QAF },
-      {
-        text: "isar_sss",
-        path: routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS,
+        path: "",
       },
     ],
   },

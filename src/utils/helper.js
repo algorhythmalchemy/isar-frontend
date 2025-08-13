@@ -29,3 +29,18 @@ export const getOrdinalSuffix = (n) => {
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
+
+// Converts 'YYYY-MM-DD' to 'DD-MM-YYYY'
+export const formatToDDMMYYYY = (dateStr) => {
+  if (!dateStr) return "";
+  const [year, month, day] = dateStr.split("-");
+  return `${day}-${month}-${year}`;
+};
+
+// Converts 'DD-MM-YYYY' to 'YYYY-MM-DD' for <input type="date" />
+export const formatToInputDate = (dateStr) => {
+  if (!dateStr) return "";
+  const parts = dateStr.split("-");
+  if (parts.length !== 3) return dateStr;
+  return `${parts[2]}-${parts[1]}-${parts[0]}`; // YYYY-MM-DD
+};
