@@ -64,6 +64,8 @@ const routes = {
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
+  ISAR_PROFILE: "/isar/profile",
+  ISAR_STUDENT_DETAILS: "/isar/studentdetails",
 
   //tickets Rasing Routes
   TICKET_RAISING: "/ticket/ticketraising",

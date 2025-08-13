@@ -52,19 +52,15 @@ export const sidebarItems = [
     roles: [ROLES?.HEI],
     children: [
       {
-        text: "isar_dashboard",
-        path: routes?.ISAR_UNIVERSITY_DASHBOARD,
-      },
-      {
         text: "isar_profile",
-        path: routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY,
+        path: routes?.ISAR_PROFILE,
       },
       { text: "isar_executive_summary", path: routes?.ISAR },
-      { text: "isar_extended_profile", path: "" },
-      { text: "isar_qaf", path: "" },
+      { text: "isar_extended_profile", path: routes?.ISAR },
+      { text: "isar_qaf", path: routes?.ISAR },
       {
         text: "isar_sss",
-        path: "",
+        path: routes?.ISAR_STUDENT_DETAILS,
       },
     ],
   },

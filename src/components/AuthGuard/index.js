@@ -141,7 +141,16 @@ export default function AuthGuard({ children }) {
         const isPayment =
           path === "/isar/payment" || path.startsWith("/isar/payment/");
 
-        if (!(isIsarRoot || isPayment)) {
+        const isProfileDetails =
+          path === "/isar/profile" || path.startsWith("/isar/profile/");
+
+        const isStudentDetails =
+          path === "/isar/studentdetails" ||
+          path.startsWith("/isar/studentdetails/");
+
+        if (
+          !(isIsarRoot || isPayment || isProfileDetails || isStudentDetails)
+        ) {
           const norm = (s = "") =>
             s
               .toLowerCase()

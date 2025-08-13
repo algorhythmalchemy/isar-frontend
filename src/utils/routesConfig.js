@@ -196,6 +196,18 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+
+  [routes?.ISAR_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
   // Admin
   [routes?.MANAGEROLE]: {
     guestOnly: false,
