@@ -163,7 +163,7 @@ export default function AuthGuard({ children }) {
 
           const isarAccessMap = {
             university: "/isar/university",
-            "affiliate college": "/isar/affiliatecollege",
+            "affiliated college": "/isar/affiliatecollege",
             "autonomous college": "/isar/autonomouscollege",
             "stand-alone institution": "/isar/autonomouscollege",
           };
