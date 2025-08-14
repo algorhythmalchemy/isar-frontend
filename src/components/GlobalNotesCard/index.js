@@ -1,9 +1,9 @@
 import React from "react";
 
-import Box from "@mui/system/Box";
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
-import Grid from "@mui/system/Grid";
+import Grid from "@mui/material/Grid";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -13,6 +13,7 @@ import Typography from "@mui/material/Typography";
 
 import DownloadIcon from "@mui/icons-material/Download";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
+
 import { useTranslation } from "react-i18next";
 
 const GlobalNotesCard = ({
