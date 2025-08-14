@@ -181,7 +181,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.1 Ratio of Capital Income Vs Capital Expenditure
+                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -190,9 +190,9 @@ export default function FinancialResourcesForm({ setCountValue }) {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.1 The amount received towards Capital- Government grants,
-                  management contributions, loans, endowments, etc. (INR in
-                  lakhs)
+                  {t(
+                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -222,7 +222,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -301,9 +301,9 @@ export default function FinancialResourcesForm({ setCountValue }) {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.2 The expenditure on various infrastructure like academic
-                  infrastructure, library, hostels, laboratory, equipments,
-                  residence, amenities, payment of rentals (INR in lakhs)
+                  {t(
+                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -333,7 +333,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -422,7 +422,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.2 Ratio of Revenue Income Vs Revenue Expenditure
+                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -431,9 +431,9 @@ export default function FinancialResourcesForm({ setCountValue }) {
               {/* 4.2.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.2.1 The revenue income from multiple sources like fees, R&D
-                  grants, salary grants, alumni contribution, consultancy,
-                  endowments, donations, scholarships, etc., (INR in lakhs)
+                  {t(
+                    "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -463,7 +463,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -542,11 +542,9 @@ export default function FinancialResourcesForm({ setCountValue }) {
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.2.2 The revenue expenditure on various heads like salaries,
-                  maintenance, administration, scholarships and assistance,
-                  electricity, transport, career guidance and skilling, employee
-                  benefits, extracurricular and cocurricular activities, etc.,
-                  (INR in lakhs)
+                  {t(
+                    "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -576,7 +574,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -665,7 +663,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.3 Financial Sustainability and Controls
+                {t("4.3 Financial Sustainability and Controls")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -673,15 +671,17 @@ export default function FinancialResourcesForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Strategies for financial sustainability and Controls include:
+                  {t(
+                    "Strategies for financial sustainability and Controls include:"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
-                    "Funds kept for exigencies",
-                    "Internal audits",
-                    "External/statutory audit",
+                    t("Funds kept for exigencies"),
+                    t("Internal audits"),
+                    t("External/statutory audit"),
                   ]}
                 />
               </Grid>

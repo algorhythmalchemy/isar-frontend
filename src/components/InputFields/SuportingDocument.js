@@ -16,6 +16,7 @@ import {
   uploadFile,
   uploadExcelFile,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { useTranslation } from "react-i18next";
 
 // Allowed MIME types
 const PDF_MIME = "application/pdf";
@@ -32,6 +33,7 @@ const SupportingDocument = ({
   acceptedFileTypes = ".pdf,.xls,.xlsx",
 }) => {
   const fileInputRef = useRef(null);
+  const { t } = useTranslation();
   const [fileName, setFileName] = useState("");
   const [fileObj, setFileObj] = useState(null);
   const [fileType, setFileType] = useState("");
@@ -44,20 +46,20 @@ const SupportingDocument = ({
 
     const MAX_SIZE = 5 * 1024 * 1024; // 2 MB
     if (file.size > MAX_SIZE) {
-      setMessage("Please upload a file below 5 MB.");
+      setMessage(t("Please upload a file below 5 MB."));
       clearSelection();
       return;
     }
 
     if (file.type !== PDF_MIME && !EXCEL_MIMES.includes(file.type)) {
-      setMessage("Only PDF or Excel (.xls, .xlsx) files are allowed.");
+      setMessage(t("Only PDF or Excel (.xls, .xlsx) files are allowed."));
       return;
     }
 
     setFileObj(file);
     setFileName(file.name);
     setFileType(file.type === PDF_MIME ? "pdf" : "excel");
-    setMessage("Click upload icon to finalize upload.");
+    setMessage(t("Click upload icon to finalize upload."));
     // Clear previous values
     setFieldValue(nameFile, "");
     setFieldValue(namepreviewUrl, "");
@@ -67,7 +69,7 @@ const SupportingDocument = ({
   const handleUploadClick = async (e) => {
     e.stopPropagation();
     if (!fileObj) {
-      setMessage("Please select a file first.");
+      setMessage(t("Please select a file first."));
       return;
     }
 
@@ -82,13 +84,13 @@ const SupportingDocument = ({
       } else {
         res = await uploadExcelFile(formData);
       }
-      setMessage("File uploaded successfully.");
+      setMessage(t("File uploaded successfully."));
       setFieldValue(nameFile, res.data.mediaId);
       setFieldValue(namepreviewUrl, res.data.previewUrl);
       setFieldValue(namePurpose, fileObj.name);
     } catch (error) {
       console.error(error);
-      setMessage("Upload failed. Please try again.");
+      setMessage(t("Upload failed. Please try again."));
     }
   };
 
@@ -97,7 +99,7 @@ const SupportingDocument = ({
     try {
       const mediaIdStr = String(getIn(values, nameFile));
       if (!mediaIdStr) {
-        alert("Invalid file reference.");
+        alert(t("Invalid file reference."));
         return;
       }
       const result = await PreviewFilePdf(mediaIdStr);
@@ -105,11 +107,11 @@ const SupportingDocument = ({
         const blobUrl = URL.createObjectURL(result);
         window.open(blobUrl, "_blank");
       } else {
-        alert("File not available for preview.");
+        alert(t("File not available for preview."));
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to preview file.");
+      alert(t("Failed to preview file."));
     }
   };
 
@@ -138,14 +140,14 @@ const SupportingDocument = ({
             startIcon={<VisibilityIcon />}
             onClick={handleViewFile}
           >
-            View File
+            {t("View_File")}
           </Button>
           <Button
             variant="text"
             startIcon={<ClearIcon />}
             onClick={clearSelection}
           >
-            Clear
+            {t("Clear")}
           </Button>
         </Box>
       ) : (
@@ -160,13 +162,18 @@ const SupportingDocument = ({
           <TextField
             disabled={Boolean(fileObj && !message.startsWith("Click upload"))}
             name={nameFile}
-            label="Select File"
+            label={t("Select File")}
             variant="outlined"
             fullWidth
             value={fileName}
             onClick={openFileDialog}
             error={Boolean(getIn(touched, nameFile) && getIn(errors, nameFile))}
-            helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
+            // helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
+            helperText={
+              getIn(touched, nameFile) && getIn(errors, nameFile)
+                ? t(getIn(errors, nameFile))
+                : ""
+            }
             InputProps={{
               readOnly: true,
               endAdornment: (

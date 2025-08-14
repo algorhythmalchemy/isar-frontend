@@ -121,7 +121,7 @@ const ExtendedProfileU = () => {
     submitExtendedProfile(payload, InstId)
       .then((res) => {
         notify({
-          message: res?.message || "Submitted Successfully",
+          message: res?.message || `${t("Submitted Successfully")}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -134,7 +134,7 @@ const ExtendedProfileU = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: err?.message || `${t("Something went wrong")}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -273,7 +273,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "1. Number of students on roll year-wise during the last three years"
+                "Number of students on roll year-wise during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -313,7 +313,12 @@ const ExtendedProfileU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
@@ -340,7 +345,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "2. Number of full-time teachers on rolls year-wise during the last three years"
+                "Number of full-time teachers on rolls year-wise during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -380,7 +385,12 @@ const ExtendedProfileU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
@@ -407,7 +417,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
+                "Number of full-time teachers on rolls (without repeat count) during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -424,7 +434,7 @@ const ExtendedProfileU = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Number of full-time teachers"
+                  placeholder={t("Number of full-time teachers")}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -435,9 +445,15 @@ const ExtendedProfileU = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -464,7 +480,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "4. Number of courses (without repeat count) across all the programmes during the last three years."
+                "Number of courses (without repeat count) across all the programmes during the last three years."
               )}
               <HelpTooltip
                 title={
@@ -490,9 +506,15 @@ const ExtendedProfileU = () => {
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
                   }
+                  // helperText={
+                  //   formik.touched.numberOfCoursesWithoutRepeatCount &&
+                  //   formik.errors.numberOfCoursesWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     formik.errors.numberOfCoursesWithoutRepeatCount
+                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -523,7 +545,9 @@ const ExtendedProfileU = () => {
                         ]);
                       } else {
                         notify({
-                          message: "You can upload a maximum of 5 files.",
+                          message: `${t(
+                            "You can upload a maximum of 5 files."
+                          )}`,
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",

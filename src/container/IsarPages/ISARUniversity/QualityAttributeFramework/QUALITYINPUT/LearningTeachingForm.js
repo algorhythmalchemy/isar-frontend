@@ -222,25 +222,27 @@ export default function LearningSectionForm({ setCountValue }) {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
+              <Typography variant="h6">
+                {t("5.1 Pedagogical Approaches")}
+              </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Teaching-learning strategies include
+                  {t("Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
-                    "Individual learning/self-study",
-                    "Technology-based learning",
-                    "Peer teaching",
-                    "Problem-based Learning",
-                    "Any other, please specify",
+                    t("Collaborative and Cooperative Learning"),
+                    t("Individual learning/self-study"),
+                    t("Technology-based learning"),
+                    t("Peer teaching"),
+                    t("Problem-based Learning"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -258,7 +260,7 @@ export default function LearningSectionForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.2 Learning Management System
+                {t("5.2 Learning Management System")}
               </Typography>
               <HelpTooltip
                 title={
@@ -276,18 +278,19 @@ export default function LearningSectionForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Effective use of the Institution’s LMS is reflected through
-                  the following:
+                  {t(
+                    "Effective use of the Institution’s LMS is reflected through the following:"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    "Sharing teaching materials",
-                    "Discussion forum and chat rooms",
-                    "Submission of Assignments",
-                    "Assessment of outcomes",
-                    "Blended learning support",
+                    t("Sharing teaching materials"),
+                    t("Discussion forum and chat rooms"),
+                    t("Submission of Assignments"),
+                    t("Assessment of outcomes"),
+                    t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -305,23 +308,26 @@ export default function LearningSectionForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.3 Industry -Academia Linkage
+                {t("5.3 Industry -Academia Linkage")}
               </Typography>
               <HelpTooltip title="Sample evaluative report submitted by the students upon completion of field/industry visits may be" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Nature of industry-academia collaborations and activities
-                  including the following:
+                  {t(
+                    "Nature of industry-academia collaborations and activities including the following:"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    "Lectures from Industry experts",
-                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
-                    "Field/Industry visit",
+                    t("Lectures from Industry experts"),
+                    t(
+                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
+                    ),
+                    t("Field/Industry visit"),
                   ]}
                 />
               </Grid>
@@ -338,25 +344,29 @@ export default function LearningSectionForm({ setCountValue }) {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.4 Assessment Components</Typography>
+              <Typography variant="h6">
+                {t("5.4 Assessment Components")}
+              </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The Continuous Evaluation system involves the following:
+                  {t(
+                    "The Continuous Evaluation system involves the following:"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    "Quiz with MCQ",
-                    "Case Study",
-                    "Projects",
-                    "Assignments",
-                    "Seminar Presentations",
-                    "Any other, please specify",
+                    t("Quiz with MCQ"),
+                    t("Case Study"),
+                    t("Projects"),
+                    t("Assignments"),
+                    t("Seminar Presentations"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -374,25 +384,25 @@ export default function LearningSectionForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.5 Catering to Learning Diversity
+                {t("5.5 Catering to Learning Diversity")}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Support for Differential Learning includes:
+                  {t("Support for Differential Learning includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    "Remedial Teaching",
-                    "Bridge Courses",
-                    "Advanced Courses",
-                    "Language Proficiency Courses",
-                    "Teaching and writing examinations in Bharatiya Bhashas",
-                    "Providing textbooks in Bharatiya Bhashas",
+                    t("Remedial Teaching"),
+                    t("Bridge Courses"),
+                    t("Advanced Courses"),
+                    t("Language Proficiency Courses"),
+                    t("Teaching and writing examinations in Bharatiya Bhashas"),
+                    t("Providing textbooks in Bharatiya Bhashas"),
                   ]}
                 />
               </Grid>
@@ -410,23 +420,23 @@ export default function LearningSectionForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.6 Academic Grievances Redressal
+                {t("5.6 Academic Grievances Redressal")}
               </Typography>
               <HelpTooltip title="Sample documents for each option may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Academic-related grievance redressal includes:
+                  {t("Academic-related grievance redressal includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
-                    "Sharing copies of answer-scripts",
-                    "Re-totaling",
-                    "Re-evaluation",
-                    "Condonation of Shortage of attendance",
+                    t("Sharing copies of answer-scripts"),
+                    t("Re-totaling"),
+                    t("Re-evaluation"),
+                    t("Condonation of Shortage of attendance"),
                   ]}
                 />
               </Grid>
@@ -451,7 +461,7 @@ export default function LearningSectionForm({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  5.7 Adherence to Academic Calendar
+                  {t("5.7 Adherence to Academic Calendar")}
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
@@ -466,8 +476,9 @@ export default function LearningSectionForm({ setCountValue }) {
               {/* 5.7.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.1 Average number of teaching days during the last three
-                  years
+                  {t(
+                    "5.7.1 Average number of teaching days during the last three years"
+                  )}
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -480,8 +491,9 @@ export default function LearningSectionForm({ setCountValue }) {
               {/* 5.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.1.1 Number of teaching days year-wise during the last
-                  three years
+                  {t(
+                    "5.7.1.1 Number of teaching days year-wise during the last three years"
+                  )}
                 </Typography>
                 <FinancialYearField
                   name={form5TeachingDays.name}
@@ -494,9 +506,9 @@ export default function LearningSectionForm({ setCountValue }) {
               {/* 5.7.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.2 Average number of days from the date of last
-                  semester-end/ year-end examination till the last date of
-                  declaration of results during the last three years
+                  {t(
+                    "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
+                  )}
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -509,9 +521,9 @@ export default function LearningSectionForm({ setCountValue }) {
               {/* 5.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.2.1 Number of days from the date of last semester-end/
-                  year-end examination till the last date declaration of results
-                  year-wise during the last three years
+                  {t(
+                    "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
+                  )}
                 </Typography>
                 <FinancialYearField
                   name={form5ExamToResultDays.name}
@@ -524,9 +536,9 @@ export default function LearningSectionForm({ setCountValue }) {
               {/* 5.7.3 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.3 Average number of days taken from declaration of results
-                  to handing over the degree certificate to the student during
-                  the last three years
+                  {t(
+                    "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
+                  )}
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -539,9 +551,9 @@ export default function LearningSectionForm({ setCountValue }) {
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.3.1 . Number of days taken from declaration of results to
-                  handing over the degree certificate to the students’ year-wise
-                  during the last three years
+                  {t(
+                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the students’ year-wise during the last three years"
+                  )}
                 </Typography>
                 <FinancialYearField
                   name={form5ResultToDegreeDays.name}
@@ -553,7 +565,7 @@ export default function LearningSectionForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

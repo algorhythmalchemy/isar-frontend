@@ -26,8 +26,10 @@ import {
   uploadExcelFile,
   PreviewFilePdf,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { useTranslation } from "react-i18next";
 
 export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
+  const { t } = useTranslation();
   const { values, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
@@ -191,25 +193,25 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>Sr. No</TableCell>
-            <TableCell>Facilities</TableCell>
+            <TableCell>{t("Sr. No")}</TableCell>
+            <TableCell>{t("Facilities")}</TableCell>
             <TableCell>
               <Typography>
-                Number{" "}
+                {t("Number (Max. 2 digits)")}{" "}
                 <Box component="span" color="error.main" fontSize="0.875rem">
-                  (Max. 2 digits)
+                  {/* (Max. 2 digits) */}
                 </Box>
               </Typography>
             </TableCell>
             <TableCell>
               <Typography>
-                Details{" "}
+                {t("Details (Max. 250 characters)")}{" "}
                 <Box component="span" color="error.main" fontSize="0.875rem">
-                  (Max. 250 characters)
+                  {/* (Max. 250 characters) */}
                 </Box>
               </Typography>
             </TableCell>
-            <TableCell>Supporting Document</TableCell>
+            <TableCell>{t("Supporting Document")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -232,12 +234,12 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                       <FormControlLabel
                         value={true}
                         control={<Radio />}
-                        label="Yes"
+                        label={t("Yes")}
                       />
                       <FormControlLabel
                         value={false}
                         control={<Radio />}
-                        label="No"
+                        label={t("No")}
                       />
                     </RadioGroup>
                   ) : (
@@ -273,14 +275,14 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                         startIcon={<VisibilityIcon />}
                         onClick={handleViewFile(idx)}
                       >
-                        View
+                        {t("View")}
                       </Button>
                       <Button
                         variant="text"
                         startIcon={<ClearIcon />}
                         onClick={() => handleClear(idx)}
                       >
-                        Clear
+                        {t("Clear")}
                       </Button>
                     </Box>
                   ) : (

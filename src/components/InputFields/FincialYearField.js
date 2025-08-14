@@ -11,6 +11,7 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 /**
  * FinancialYearField
@@ -27,6 +28,7 @@ export default function FinancialYearField({
   label = "Financial Year",
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
+  const { t } = useTranslation();
 
   // Determine which keys to use for the 3 columns
   const getKeys = () => {
@@ -49,10 +51,10 @@ export default function FinancialYearField({
       <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
         <TableHead>
           <TableRow>
-            <TableCell>{label}</TableCell>
-            <TableCell>Year-1</TableCell>
-            <TableCell>Year-2</TableCell>
-            <TableCell>Year-3</TableCell>
+            <TableCell>{t(label)}</TableCell>
+            <TableCell>{t("Year-1")}</TableCell>
+            <TableCell>{t("Year-2")}</TableCell>
+            <TableCell>{t("Year-3")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -63,7 +65,7 @@ export default function FinancialYearField({
             return (
               <TableRow key={rowIndex}>
                 <TableCell>
-                  <Typography variant="body2">{label}</Typography>
+                  <Typography variant="body2">{t(label)}</Typography>
                 </TableCell>
 
                 {fieldKeys.map((fieldKey, colIndex) => {

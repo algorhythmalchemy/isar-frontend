@@ -25,6 +25,7 @@ import {
   uploadExcelFile,
   PreviewFilePdf,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { useTranslation } from "react-i18next";
 
 const ITEMS = [
   { id: "a", label: "Student exchange" },
@@ -36,6 +37,7 @@ const ITEMS = [
 ];
 
 export default function CollaborationTable({ name, QuestionId }) {
+  const { t } = useTranslation();
   const { values, errors, touched, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
@@ -189,11 +191,11 @@ export default function CollaborationTable({ name, QuestionId }) {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>Sr.no</TableCell>
-            <TableCell>Items</TableCell>
-            <TableCell>National</TableCell>
-            <TableCell>International</TableCell>
-            <TableCell>Supporting Document</TableCell>
+            <TableCell>{t("Sr. No")}</TableCell>
+            <TableCell>{t("Items")}</TableCell>
+            <TableCell>{t("National")}</TableCell>
+            <TableCell>{t("International")}</TableCell>
+            <TableCell>{t("Supporting Document")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>

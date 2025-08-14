@@ -196,7 +196,7 @@ const ExecutiveSummaryU = () => {
           <Grid size={{ xs: 12 }}>
             <GlobalSectionHeader
               title={t(
-                "1. State the Vision, Mission, and History of the institution"
+                "State the Vision, Mission, and History of the institution"
               )}
             />
             <GlobalEditor
@@ -222,7 +222,7 @@ const ExecutiveSummaryU = () => {
           <Grid size={{ xs: 12 }}>
             <GlobalSectionHeader
               title={t(
-                "2. Major achievements in academics, research and development, community engagements etc."
+                "Major achievements in academics, research and development, community engagements etc."
               )}
             />
             <GlobalEditor
@@ -248,7 +248,7 @@ const ExecutiveSummaryU = () => {
           <Grid size={{ xs: 12 }}>
             <GlobalSectionHeader
               title={t(
-                "3. Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution"
+                "Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution"
               )}
             />
             <GlobalEditor
@@ -278,7 +278,7 @@ const ExecutiveSummaryU = () => {
 
           {/* Section 4 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title={t("4. Future strategic initiatives")} />
+            <GlobalSectionHeader title={t("Future strategic initiatives")} />
             <GlobalEditor
               value={formik.values.futureStrategicInititives}
               onChange={(value) =>
