@@ -686,6 +686,18 @@ export const updateUser = async (payload) => {
   }
 };
 
+// ************ DEAN AND TEAMLEAD USERS LISTING *************************//
+
+export const getListOfAllUsers = async (orgId, userId) => {
+  const token = getAuthToken();
+  const path = "/user/" + orgId + "/list/" + userId;
+  console.log(orgId, userId);
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res?.data ?? null;
+};
+
+// ************ TEAMLEAD *********************//
+
 // ***************** START ADMIN DASHBOARD ***************** //
 // Admin Dashboard
 export const getDashboardStatistics = async () => {
@@ -1159,6 +1171,7 @@ export const getInstitutestatusByType = async (instituteId) => {
 
 export const getUserInfo = async () => {
   const token = getAuthToken();
+  // const path = `um/user/get-by-id`;
   const path = `api/um/user/get-by-id`;
   const res = await axiosInstance(BASE_URL, token).get(path);
   return res && res.data ? res.data : null;

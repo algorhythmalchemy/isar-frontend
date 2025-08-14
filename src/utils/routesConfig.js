@@ -27,6 +27,8 @@ const routesConfig = {
       ROLES?.IRBAADMIN,
       ROLES?.FINANCE,
       ROLES?.SUPPORT,
+      ROLES?.DEAN,
+      ROLES?.TEAMLEAD,
     ],
   },
 
@@ -46,6 +48,9 @@ const routesConfig = {
       ROLES?.COORDINATOR,
       ROLES?.HEI,
       ROLES?.IRBAADMIN,
+      ROLES?.FINANCE,
+      ROLES?.DEAN,
+      ROLES?.TEAMLEAD,
     ],
   },
 
@@ -196,7 +201,8 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
-  // Admin
+
+  // Admin , Dean , TeamLead
   [routes?.MANAGEROLE]: {
     guestOnly: false,
     protected: true,
@@ -206,6 +212,16 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.DEAN_TEAMLEAD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.DEAN],
+  },
+  [routes?.TL_REVIEWER]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.TEAMLEAD],
   },
   [routes?.MANAGEORGANIZATION]: {
     guestOnly: false,

@@ -26,7 +26,7 @@ export const sidebarItems = [
   },
   {
     text: "settings",
-    roles: [ROLES?.ADMIN],
+    roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
     type: "accordion",
     children: [
       {
@@ -43,6 +43,16 @@ export const sidebarItems = [
         text: "settings_manage_users",
         path: routes?.MANAGEUSER,
         roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "settings_manage_users",
+        path: routes?.DEAN_TEAMLEAD,
+        roles: [ROLES?.DEAN],
+      },
+      {
+        text: "settings_manage_users",
+        path: routes?.TL_REVIEWER,
+        roles: [ROLES?.TEAMLEAD],
       },
     ],
   },
