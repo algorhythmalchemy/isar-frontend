@@ -28,17 +28,17 @@ import {
   getUniquenessImpact,
 } from "../ISARUniversityAPIServices";
 
-import PreviewCurriculamATC from "./PreviewCurriculamU";
-import PreviewExtendedCurricularATC from "./PreviewExtendedCurricularU";
-import PreviewFacultyResourcesATC from "./PreviewFacultyResourcesU";
-import PreviewFinancialResourcesATC from "./PreviewFinancialResourcesU";
-import PreviewGovernanceAndAdministrationATC from "./PreviewGovernanceAndAdministrationU";
-import PreviewInfrastructureATC from "./PreviewInfrastructureU";
-import PreviewLearningAndTeachingATC from "./PreviewLearningAndTeachingU";
-import PreviewResearchAndInnovationATC from "./PreviewResearchAndInnovationU";
-import PreviewStudentOutcomesATC from "./PreviewStudentOutcomesU";
-import PreviewSustainabilityOutcomesATC from "./PreviewSustainabilityOutcomesU";
-import PreviewUniquenessImpactATC from "./PreviewUniquenessImpactU";
+import PreviewCurriculamU from "./PreviewCurriculamU";
+import PreviewExtendedCurricularU from "./PreviewExtendedCurricularU";
+import PreviewFacultyResourcesU from "./PreviewFacultyResourcesU";
+import PreviewFinancialResourcesU from "./PreviewFinancialResourcesU";
+import PreviewGovernanceAndAdministrationU from "./PreviewGovernanceAndAdministrationU";
+import PreviewInfrastructureU from "./PreviewInfrastructureU";
+import PreviewLearningAndTeachingU from "./PreviewLearningAndTeachingU";
+import PreviewResearchAndInnovationU from "./PreviewResearchAndInnovationU";
+import PreviewStudentOutcomesU from "./PreviewStudentOutcomesU";
+import PreviewSustainabilityOutcomesU from "./PreviewSustainabilityOutcomesU";
+import PreviewUniquenessImpactU from "./PreviewUniquenessImpactU";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -58,39 +58,39 @@ const PreviewQAFU = () => {
     if (isExpanded) {
       switch (panel) {
         case "curriculum":
-          if (!previewData?.curriculum) fetchCurriculumATC();
+          if (!previewData?.curriculum) fetchCurriculumU();
           break;
         case "faculty":
-          if (!previewData?.faculty) fetchFacultyResourcesATC();
+          if (!previewData?.faculty) fetchFacultyResourcesU();
           break;
         case "infrastructure":
-          if (!previewData?.infrastructure) fetchInfrasturctureATC();
+          if (!previewData?.infrastructure) fetchInfrasturctureU();
           break;
         case "financialResource":
-          if (!previewData?.financialResource) fetchFinancialResourcesATC();
+          if (!previewData?.financialResource) fetchFinancialResourcesU();
           break;
         case "learningTeaching":
-          if (!previewData?.learningTeaching) fetchLearningAndTeachingATC();
+          if (!previewData?.learningTeaching) fetchLearningAndTeachingU();
           break;
         case "extendedCurricular":
-          if (!previewData?.extendedCurricular) fetchExtendedCurricularATC();
+          if (!previewData?.extendedCurricular) fetchExtendedCurricularU();
           break;
         case "governanceAdministration":
           if (!previewData?.governanceAdministration)
-            fetchGovernanceAndAdministrationATC();
+            fetchGovernanceAndAdministrationU();
           break;
         case "studentOutcome":
-          if (!previewData?.studentOutcome) fetchStudentOutcomesATC();
+          if (!previewData?.studentOutcome) fetchStudentOutcomesU();
           break;
         case "researchInnovation":
-          if (!previewData?.researchInnovation) fetchResearchAndInnovationATC();
+          if (!previewData?.researchInnovation) fetchResearchAndInnovationU();
           break;
         case "sustainabilityOutcomes":
           if (!previewData?.sustainabilityOutcomes)
-            fetchSustainabilityOutcomesATC();
+            fetchSustainabilityOutcomesU();
           break;
         case "uniquenessImpact":
-          if (!previewData?.uniquenessImpact) fetchUniquenessImpactATC();
+          if (!previewData?.uniquenessImpact) fetchUniquenessImpactU();
           break;
         default:
           break;
@@ -98,7 +98,7 @@ const PreviewQAFU = () => {
     }
   };
 
-  const fetchCurriculumATC = () => {
+  const fetchCurriculumU = () => {
     if (!InstId) return;
     setLoading(true);
     getCurriculum(InstId)
@@ -126,7 +126,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchFacultyResourcesATC = () => {
+  const fetchFacultyResourcesU = () => {
     if (!InstId) return;
     setLoading(true);
     getFacultyResources(InstId)
@@ -154,7 +154,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchInfrasturctureATC = () => {
+  const fetchInfrasturctureU = () => {
     if (!InstId) return;
     setLoading(true);
     getInfrastructure(InstId)
@@ -182,7 +182,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchFinancialResourcesATC = () => {
+  const fetchFinancialResourcesU = () => {
     if (!InstId) return;
     setLoading(true);
     getFinancialResourcesManagement(InstId)
@@ -210,7 +210,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchLearningAndTeachingATC = () => {
+  const fetchLearningAndTeachingU = () => {
     if (!InstId) return;
     setLoading(true);
     getLearningTeaching(InstId)
@@ -238,7 +238,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchExtendedCurricularATC = () => {
+  const fetchExtendedCurricularU = () => {
     if (!InstId) return;
     setLoading(true);
     getExtendedCurricularEngagements(InstId)
@@ -266,7 +266,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchGovernanceAndAdministrationATC = () => {
+  const fetchGovernanceAndAdministrationU = () => {
     if (!InstId) return;
     setLoading(true);
     getGovernanceAdministration(InstId)
@@ -297,7 +297,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchStudentOutcomesATC = () => {
+  const fetchStudentOutcomesU = () => {
     if (!InstId) return;
     setLoading(true);
     getStudentOutcomes(InstId)
@@ -328,7 +328,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchResearchAndInnovationATC = () => {
+  const fetchResearchAndInnovationU = () => {
     if (!InstId) return;
     setLoading(true);
     getResearchInnovationOutcomes(InstId)
@@ -359,7 +359,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchSustainabilityOutcomesATC = () => {
+  const fetchSustainabilityOutcomesU = () => {
     if (!InstId) return;
     setLoading(true);
     getSustainabilityOutcomes(InstId)
@@ -390,7 +390,7 @@ const PreviewQAFU = () => {
       });
   };
 
-  const fetchUniquenessImpactATC = () => {
+  const fetchUniquenessImpactU = () => {
     if (!InstId) return;
     setLoading(true);
     getUniquenessImpact(InstId)
@@ -447,7 +447,7 @@ const PreviewQAFU = () => {
             <Typography>{t("1. Curriculum")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewCurriculamATC formData={previewData?.curriculum} />
+            <PreviewCurriculamU formData={previewData?.curriculum} />
           </AccordionDetails>
         </Accordion>
 
@@ -468,7 +468,7 @@ const PreviewQAFU = () => {
             <Typography>{t("2. Faculty Resources")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewFacultyResourcesATC formData={previewData?.faculty} />
+            <PreviewFacultyResourcesU formData={previewData?.faculty} />
           </AccordionDetails>
         </Accordion>
 
@@ -489,7 +489,7 @@ const PreviewQAFU = () => {
             <Typography>{t("3. Infrastructure")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewInfrastructureATC formData={previewData?.infrastructure} />
+            <PreviewInfrastructureU formData={previewData?.infrastructure} />
           </AccordionDetails>
         </Accordion>
 
@@ -510,7 +510,7 @@ const PreviewQAFU = () => {
             <Typography>{t("4. Financial Resources & Management")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewFinancialResourcesATC
+            <PreviewFinancialResourcesU
               formData={previewData?.financialResource}
             />
           </AccordionDetails>
@@ -538,7 +538,7 @@ const PreviewQAFU = () => {
             <Typography>{t("5. Learning & Teaching")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewLearningAndTeachingATC
+            <PreviewLearningAndTeachingU
               formData={previewData?.learningTeaching}
             />
           </AccordionDetails>
@@ -561,7 +561,7 @@ const PreviewQAFU = () => {
             <Typography>{t("6. Extended Curricular Engagements")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewExtendedCurricularATC
+            <PreviewExtendedCurricularU
               formData={previewData?.extendedCurricular}
             />
           </AccordionDetails>
@@ -584,7 +584,7 @@ const PreviewQAFU = () => {
             <Typography>{t("7. Governance & Administration")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewGovernanceAndAdministrationATC
+            <PreviewGovernanceAndAdministrationU
               formData={previewData?.governanceAdministration}
             />
           </AccordionDetails>
@@ -612,7 +612,7 @@ const PreviewQAFU = () => {
             <Typography>{t("8. Student Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewStudentOutcomesATC formData={previewData?.studentOutcome} />
+            <PreviewStudentOutcomesU formData={previewData?.studentOutcome} />
           </AccordionDetails>
         </Accordion>
 
@@ -633,7 +633,7 @@ const PreviewQAFU = () => {
             <Typography>{t("9. Research & Innovation Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewResearchAndInnovationATC
+            <PreviewResearchAndInnovationU
               formData={previewData?.researchInnovation}
             />
           </AccordionDetails>
@@ -658,7 +658,7 @@ const PreviewQAFU = () => {
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewSustainabilityOutcomesATC
+            <PreviewSustainabilityOutcomesU
               formData={previewData?.sustainabilityOutcomes}
             />
           </AccordionDetails>
@@ -686,7 +686,7 @@ const PreviewQAFU = () => {
             <Typography>{t("11. Uniqueness-Impact/Situatedness")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewUniquenessImpactATC
+            <PreviewUniquenessImpactU
               formData={previewData?.uniquenessImpact}
             />
           </AccordionDetails>
