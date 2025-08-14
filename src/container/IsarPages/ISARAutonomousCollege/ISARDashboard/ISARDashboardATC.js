@@ -1,13 +1,25 @@
-import React from "react";
+import React, { useState } from "react";
 
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
+import Dialog from "@mui/material/Dialog";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
+import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+
+import { useTranslation } from "react-i18next";
+
+import PreviewExecutiveSummaryATC from "./PreviewExecutiveSummaryATC";
+import PreviewExtendedProfileATC from "./PreviewExtendedProfileATC";
+import PreviewProfileOfATC from "./PreviewProfileOfATC";
+import PreviewQAFATC from "./PreviewQAFATC";
+import PreviewStudentDetailsATC from "./PreviewStudentDetailsATC";
 
 const isarSections = [
   "Profile of Autonomous College",
@@ -20,12 +32,78 @@ const isarSections = [
 ];
 
 const ISARDashboardATC = () => {
+  const { t } = useTranslation();
+  const [openDialog, setOpenDialog] = useState(false);
+  const [currentSection, setCurrentSection] = useState(null);
+
+  // Function to handle opening the dialog for a specific section
+  const handleOpenDialog = (section) => {
+    setCurrentSection(section);
+    setOpenDialog(true);
+  };
+
+  // Function to handle closing the dialog
+  const handleCloseDialog = () => {
+    setOpenDialog(false);
+    setCurrentSection(null);
+  };
+
+  const renderProfileOfATC = () => {
+    return <PreviewProfileOfATC />;
+  };
+
+  const renderExecutiveSummaryATC = () => {
+    return <PreviewExecutiveSummaryATC />;
+  };
+
+  const renderExtendedProfileATC = () => {
+    return <PreviewExtendedProfileATC />;
+  };
+
+  const renderQAFATC = () => {
+    return <PreviewQAFATC />;
+  };
+
+  const renderPaymentATC = () => {
+    return <p>Payment</p>;
+  };
+
+  const renderStudentDetailsATC = () => {
+    return <PreviewStudentDetailsATC />;
+  };
+
+  const renderSubmitISARATC = () => {
+    return <p>Successfully Submitted</p>;
+  };
+
+  // Function to dynamically render the correct section content
+  const renderSectionContent = () => {
+    switch (currentSection) {
+      case "Profile of Autonomous College":
+        return renderProfileOfATC();
+      case "Executive Summary":
+        return renderExecutiveSummaryATC();
+      case "Extended Profile":
+        return renderExtendedProfileATC();
+      case "Quality Attribute Framework (QAF)":
+        return renderQAFATC();
+      case "Payment":
+        return renderPaymentATC();
+      case "Student Details for Survey":
+        return renderStudentDetailsATC();
+      case "Submit ISAR":
+        return renderSubmitISARATC();
+      default:
+        return <p>Section content not found.</p>;
+    }
+  };
+
   return (
     <Box p={2}>
       {/* Header with title */}
       <Grid container justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="h6" fontWeight="bold">
-          ISAR Dashboard
+          {t("ISAR Dashboard")}
         </Typography>
       </Grid>
 
@@ -47,15 +125,48 @@ const ISARDashboardATC = () => {
             <Box display="flex" alignItems="center">
               <Checkbox checked />
               <Typography variant="body1" fontWeight="bold">
-                {index + 1}. {section}
+                {index + 1}. {t(section)}
               </Typography>
             </Box>
-            <IconButton>
+            <IconButton
+              title="Preview"
+              onClick={() => handleOpenDialog(section)}
+            >
               <VisibilityIcon />
             </IconButton>
           </Box>
         ))}
       </Paper>
+
+      {/* Dialog for preview */}
+      <Dialog
+        open={openDialog}
+        // onClose={handleCloseDialog}
+        maxWidth="md" // Makes the dialog width responsive
+        fullWidth={true} // Takes full width on smaller screens
+      >
+        <DialogTitle
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Box>
+            <Typography variant="h6" fontWeight="bold">
+              {t(currentSection)}
+            </Typography>
+          </Box>
+          <IconButton
+            onClick={handleCloseDialog}
+            sx={{ position: "absolute", right: 10, top: 10 }}
+            title="Close"
+          >
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>{renderSectionContent()}</DialogContent>
+      </Dialog>
     </Box>
   );
 };

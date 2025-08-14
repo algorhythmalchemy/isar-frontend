@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import Box from "@mui/system/Box";
+import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import Container from "@mui/material/Container";
 import FormControlLabel from "@mui/material/FormControlLabel";

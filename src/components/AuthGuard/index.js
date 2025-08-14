@@ -4,6 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 import routesConfig from "@/utils/routesConfig";
 import routes from "@/utils/routes";
 import { CircularProgress, Box, Typography, Button } from "@mui/material";
+import { ROLES } from "@/utils/roles";
 
 const debug = process.env.NODE_ENV === "development";
 const AUTH_TIMEOUT = 15000;
@@ -21,7 +22,7 @@ const normalizePath = (path) => {
 
 export default function AuthGuard({ children }) {
   const router = useRouter();
-  const { authenticated, loading, keycloak, login } = useAuth();
+  const { authenticated, loading, keycloak, login, instituteData } = useAuth();
 
   const [authError, setAuthError] = useState(null);
   const [isTimeout, setIsTimeout] = useState(false);
@@ -125,6 +126,58 @@ export default function AuthGuard({ children }) {
     if (routeConfig.protected && routeConfig.allowedRoles?.length > 0) {
       const userRoles =
         keycloak?.tokenParsed?.resource_access?.[clientId]?.roles;
+
+      // ISAR restriction applies only to HEI users navigating under /isar
+      if (
+        userRoles?.[0] === ROLES.HEI &&
+        instituteData &&
+        router.pathname.startsWith("/isar")
+      ) {
+        // Normalize path: strip trailing slashes except root
+        const rawPath = router.pathname;
+        const path = rawPath !== "/" ? rawPath.replace(/\/+$/, "") : rawPath;
+
+        const isIsarRoot = path === "/isar";
+        const isPayment =
+          path === "/isar/payment" || path.startsWith("/isar/payment/");
+
+        const isProfileDetails =
+          path === "/isar/profile" || path.startsWith("/isar/profile/");
+
+        const isStudentDetails =
+          path === "/isar/studentdetails" ||
+          path.startsWith("/isar/studentdetails/");
+
+        if (
+          !(isIsarRoot || isPayment || isProfileDetails || isStudentDetails)
+        ) {
+          const norm = (s = "") =>
+            s
+              .toLowerCase()
+              .replace(/\s+/g, " ")
+              .trim()
+              .replace(/stand[ -]?alone/g, "stand-alone");
+
+          const institutionType = norm(instituteData.institutionType);
+          const subCategory = norm(instituteData.subCategory);
+
+          const isarAccessMap = {
+            university: "/isar/university",
+            "affiliated college": "/isar/affiliatecollege",
+            "autonomous college": "/isar/autonomouscollege",
+            "stand-alone institution": "/isar/autonomouscollege",
+          };
+
+          const typeKey =
+            institutionType === "college" ? subCategory : institutionType;
+          const allowedPrefix = isarAccessMap[typeKey];
+
+          if (!allowedPrefix || !path.startsWith(allowedPrefix)) {
+            return false; // block if route not allowed for this institution type/subcategory
+          }
+        }
+      }
+
       if (!userRoles) {
         if (debug) console.warn(`[AuthGuard] No roles for ${clientId}`);
         return false;
@@ -133,7 +186,15 @@ export default function AuthGuard({ children }) {
     }
 
     return true;
-  }, [routeConfig, authenticated, keycloak, clientId, validateRoles]);
+  }, [
+    routeConfig,
+    authenticated,
+    keycloak,
+    clientId,
+    validateRoles,
+    instituteData,
+    router,
+  ]);
 
   const safeRouterReplace = useCallback(
     async (path, reason = "") => {

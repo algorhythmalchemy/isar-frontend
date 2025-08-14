@@ -12,11 +12,13 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getUniquenessImpact } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
 const UniquenessImpactATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -283,7 +285,7 @@ const UniquenessImpactATC = ({ setCountValue }) => {
           }}
         >
           <Typography variant="subtitle1" gutterBottom>
-            5. Period of implementation
+            {t("5. Period of implementation")}
           </Typography>
 
           <Grid container spacing={2} mt={2}>
@@ -296,10 +298,12 @@ const UniquenessImpactATC = ({ setCountValue }) => {
                   fullWidth
                   InputLabelProps={{ shrink: true }}
                   name="form11IUPartA5"
-                  value={values.form11IUPartA5}
-                  onChange={(e) =>
-                    setFieldValue("form11IUPartA5", e.target.value)
-                  }
+                  value={formatToInputDate(values.form11IUPartA5)}
+                  onChange={(e) => {
+                    const rawDate = e.target.value;
+                    const formattedDate = formatToDDMMYYYY(rawDate);
+                    setFieldValue("form11IUPartA5", formattedDate);
+                  }}
                 />
               </Grid>
 
@@ -326,12 +330,14 @@ const UniquenessImpactATC = ({ setCountValue }) => {
                   name="form11IUPartA6"
                   disabled={!values.form11IUPartA5}
                   inputProps={{
-                    min: values.form11IUPartA5 || undefined,
+                    min: formatToInputDate(values.form11IUPartA5),
                   }}
-                  value={values.form11IUPartA6}
-                  onChange={(e) =>
-                    setFieldValue("form11IUPartA6", e.target.value)
-                  }
+                  value={formatToInputDate(values.form11IUPartA6)}
+                  onChange={(e) => {
+                    const rawDate = e.target.value;
+                    const formattedDate = formatToDDMMYYYY(rawDate);
+                    setFieldValue("form11IUPartA6", formattedDate);
+                  }}
                 />
               </Grid>
             </Grid>

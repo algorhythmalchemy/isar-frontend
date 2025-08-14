@@ -387,7 +387,7 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.2.1 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                    "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -577,7 +577,7 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               {/* 9.4.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1">
+                <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
                     "9.4.1 Number of consultancy projects and their revenue during the last three years"
                   )}

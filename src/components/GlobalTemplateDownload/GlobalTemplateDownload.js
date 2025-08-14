@@ -1,7 +1,7 @@
 import React from "react";
 
 import Button from "@mui/material/Button";
-import Box from "@mui/system/Box";
+import Box from "@mui/material/Box";
 
 import DownloadIcon from "@mui/icons-material/Download";
 
