@@ -133,20 +133,8 @@ const CoordinatorDashboard = () => {
     { ALL: 0, ASSIGNED: 0, COMPLETE: 0, PENDING: 0 }
   ) || { ALL: 0, ASSIGNED: 0, COMPLETE: 0, PENDING: 0 };
 
-  const getPriorityColor = (priority) => {
-    switch (priority) {
-      case "ASSIGNED":
-        return theme.palette.error.main;
-      case "COMPLETE":
-        return theme.palette.success.main;
-      case "PENDING":
-        return theme.palette.warning.main;
-      default:
-        return theme.palette.text.secondary;
-    }
-  };
-
   const formatDaysPending = (days) => {
+    if (days === null) return "N/A";
     if (days === 0) return "Today";
     if (days === 1) return "1 day ago";
     return `${days} days ago`;
