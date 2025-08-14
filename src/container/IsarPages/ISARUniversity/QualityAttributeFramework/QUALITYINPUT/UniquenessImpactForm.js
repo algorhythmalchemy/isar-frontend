@@ -12,11 +12,13 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { getUniquenessImpact } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { getUniquenessImpact } from "../../ISARUniversityAPIServices";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
 const UniquenessImpactForm = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -113,6 +115,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     getUniquenessImpact(InstId)
       .then((res) => {
         if (res) {
+          setCountValue(1);
+
           setFieldValue("form11AttributeType", res?.reportAttributeType);
 
           if (res?.reportAttributeType === "institutional") {
@@ -187,7 +191,6 @@ const UniquenessImpactForm = ({ setCountValue }) => {
             setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
 
             setCurrentPageSituatedness(1);
-            setCountValue(4);
           }
         } else {
           console.error("Error fetching uniqueness impact");
@@ -203,7 +206,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          Part: A
+          {t("Part: A")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -211,7 +214,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           name={form11IUPartA1.name}
           value={form11IUPartA1.value}
           fullWidth
-          label="1. Title"
+          label={t("1. Title")}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA1)}
           error={Boolean(
@@ -227,7 +230,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="2. A brief note on the institution’s uniqueness"
+          label={t("2. A brief note on the institution’s uniqueness")}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA2)}
           error={Boolean(
@@ -243,7 +246,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="3. Context of Uniqueness – explain the rationale, institutional opportunities and other related aspects"
+          label={t(
+            "3. Context of Uniqueness – explain the rationale, institutional opportunities and other related aspects"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA3)}
           error={Boolean(
@@ -259,7 +264,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="4. Describe how this uniqueness was conceptualised and integrated with the institutional vision and plan"
+          label={t(
+            "4. Describe how this uniqueness was conceptualised and integrated with the institutional vision and plan"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartA4)}
           error={Boolean(
@@ -278,7 +285,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           }}
         >
           <Typography variant="subtitle1" gutterBottom>
-            5. Period of implementation
+            {t("5. Period of implementation")}
           </Typography>
 
           <Grid container spacing={2} mt={2}>
@@ -291,10 +298,12 @@ const UniquenessImpactForm = ({ setCountValue }) => {
                   fullWidth
                   InputLabelProps={{ shrink: true }}
                   name="form11IUPartA5"
-                  value={values.form11IUPartA5}
-                  onChange={(e) =>
-                    setFieldValue("form11IUPartA5", e.target.value)
-                  }
+                  value={formatToInputDate(values.form11IUPartA5)}
+                  onChange={(e) => {
+                    const rawDate = e.target.value;
+                    const formattedDate = formatToDDMMYYYY(rawDate);
+                    setFieldValue("form11IUPartA5", formattedDate);
+                  }}
                 />
               </Grid>
 
@@ -321,12 +330,14 @@ const UniquenessImpactForm = ({ setCountValue }) => {
                   name="form11IUPartA6"
                   disabled={!values.form11IUPartA5}
                   inputProps={{
-                    min: values.form11IUPartA5 || undefined,
+                    min: formatToInputDate(values.form11IUPartA5),
                   }}
-                  value={values.form11IUPartA6}
-                  onChange={(e) =>
-                    setFieldValue("form11IUPartA6", e.target.value)
-                  }
+                  value={formatToInputDate(values.form11IUPartA6)}
+                  onChange={(e) => {
+                    const rawDate = e.target.value;
+                    const formattedDate = formatToDDMMYYYY(rawDate);
+                    setFieldValue("form11IUPartA6", formattedDate);
+                  }}
                 />
               </Grid>
             </Grid>
@@ -335,8 +346,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>Supporting Document</Typography>
-          <HelpTooltip title="Upload supporting document" />
+          <Typography>{t("Supporting Document")}</Typography>
+          <HelpTooltip title={t("Upload supporting document")} />
         </Box>
         <FormControl
           component="fieldset"
@@ -367,7 +378,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          Part: B
+          {t("Part: B")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -377,7 +388,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="1. Stakeholders identified/impacted by the initiative taken (indicate the relevance of the stakeholders for the chosen initiative)"
+          label={t(
+            "1. Stakeholders identified/impacted by the initiative taken (indicate the relevance of the stakeholders for the chosen initiative)"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB1)}
           error={Boolean(
@@ -393,7 +406,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="2. Identified areas of focus for improving the stakeholder’s taken"
+          label={t(
+            "2. Identified areas of focus for improving the stakeholder’s taken"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB2)}
           error={Boolean(
@@ -409,7 +424,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="3. Specific steps taken to identify and validate the activities taken up under the unique initiatives"
+          label={t(
+            "3. Specific steps taken to identify and validate the activities taken up under the unique initiatives"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB3)}
           error={Boolean(
@@ -425,7 +442,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="4. Resources committed or required including finance, people, etc. for this initiative"
+          label={t(
+            "4. Resources committed or required including finance, people, etc. for this initiative"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB4)}
           error={Boolean(
@@ -441,7 +460,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="5. Communication strategy adopted for involving external and internal stakeholders"
+          label={t(
+            "5. Communication strategy adopted for involving external and internal stakeholders"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB5)}
           error={Boolean(
@@ -457,7 +478,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="6. Collaboration with Govt./industry/community /NGOs, etc. if any"
+          label={t(
+            "6. Collaboration with Govt./industry/community /NGOs, etc. if any"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB6)}
           error={Boolean(
@@ -473,7 +496,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="7. Challenges faced, if any and strategies adopted to overcome them"
+          label={t(
+            "7. Challenges faced, if any and strategies adopted to overcome them"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartB7)}
           error={Boolean(
@@ -484,8 +509,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>Supporting Document</Typography>
-          <HelpTooltip title="Upload supporting document" />
+          <Typography>{t("Supporting Document")}</Typography>
+          <HelpTooltip title={t("Upload supporting document")} />
         </Box>
         <FormControl
           component="fieldset"
@@ -516,7 +541,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          Part: C
+          {t("Part: C")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -526,7 +551,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="1. Sample success stories of individuals who were impacted (provide one-page signed sample testimonials with contact details)"
+          label={t(
+            "1. Sample success stories of individuals who were impacted (provide one-page signed sample testimonials with contact details)"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC1)}
           error={Boolean(
@@ -542,7 +569,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="2. Plan for sustaining the initiative"
+          label={t("2. Plan for sustaining the initiative")}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC2)}
           error={Boolean(
@@ -558,7 +585,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="3. Impact of the initiative on the institution in areas such as image and branding, attracting more students, campus placements, getting contributions, financial incentives, etc."
+          label={t(
+            "3. Impact of the initiative on the institution in areas such as image and branding, attracting more students, campus placements, getting contributions, financial incentives, etc."
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC3)}
           error={Boolean(
@@ -574,7 +603,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="4. Comment on the potential replicability of the initiative"
+          label={t(
+            "4. Comment on the potential replicability of the initiative"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC4)}
           error={Boolean(
@@ -590,7 +621,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="5. Names and contact details of 3 referees (including the collaborators, if any) for validating the claims made during the assessment"
+          label={t(
+            "5. Names and contact details of 3 referees (including the collaborators, if any) for validating the claims made during the assessment"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11IUPartC5)}
           error={Boolean(
@@ -601,8 +634,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>Supporting Document</Typography>
-          <HelpTooltip title="Upload supporting document" />
+          <Typography>{t("Supporting Document")}</Typography>
+          <HelpTooltip title={t("Upload supporting document")} />
         </Box>
         <FormControl
           component="fieldset"
@@ -634,7 +667,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          Part: A
+          {t("Part: A")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -642,7 +675,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           name={form11SPartA1.name}
           value={form11SPartA1.value}
           fullWidth
-          label="1. Title"
+          label={t("1. Title")}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA1)}
           error={Boolean(
@@ -658,7 +691,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="2. Brief description of the challenges faced for the progress of the institution"
+          label={t(
+            "2. Brief description of the challenges faced for the progress of the institution"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA2)}
           error={Boolean(
@@ -674,7 +709,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="3. Limitations posed by Situatedness affecting specific aspects related to the growth of the institution"
+          label={t(
+            "3. Limitations posed by Situatedness affecting specific aspects related to the growth of the institution"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartA3)}
           error={Boolean(
@@ -685,8 +722,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>Supporting Document</Typography>
-          <HelpTooltip title="Upload supporting document" />
+          <Typography>{t("Supporting Document")}</Typography>
+          <HelpTooltip title={t("Upload supporting document")} />
         </Box>
         <FormControl
           component="fieldset"
@@ -717,7 +754,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          Part: B
+          {t("Part: B")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -725,7 +762,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           name={form11SPartB1.name}
           value={form11SPartB1.value}
           fullWidth
-          label="1. Identified areas of focus for overcoming the challenges faced due to Situatedness"
+          label={t(
+            "1. Identified areas of focus for overcoming the challenges faced due to Situatedness"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB1)}
           error={Boolean(
@@ -741,7 +780,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="2. Stakeholders identified/impacted by Situatedness (indicate the relevance of the stakeholders impacted by the challenge)"
+          label={t(
+            "2. Stakeholders identified/impacted by Situatedness (indicate the relevance of the stakeholders impacted by the challenge)"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB2)}
           error={Boolean(
@@ -757,7 +798,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="3. Specific steps taken to identify and validate the activities taken /to be taken to address the challenges"
+          label={t(
+            "3. Specific steps taken to identify and validate the activities taken /to be taken to address the challenges"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB3)}
           error={Boolean(
@@ -773,7 +816,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="4. Potential collaboration with Govt./industry/community /NGOs, etc."
+          label={t(
+            "4. Potential collaboration with Govt./industry/community /NGOs, etc."
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB4)}
           error={Boolean(
@@ -789,7 +834,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="5. Resources committed or required such as finance, people, etc. for overcoming the challenges"
+          label={t(
+            "5. Resources committed or required such as finance, people, etc. for overcoming the challenges"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB5)}
           error={Boolean(
@@ -805,7 +852,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="6. Communication strategy adopted for involving external and internal stakeholders"
+          label={t(
+            "6. Communication strategy adopted for involving external and internal stakeholders"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartB6)}
           error={Boolean(
@@ -816,8 +865,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>Supporting Document</Typography>
-          <HelpTooltip title="Upload supporting document" />
+          <Typography>{t("Supporting Document")}</Typography>
+          <HelpTooltip title={t("Upload supporting document")} />
         </Box>
         <FormControl
           component="fieldset"
@@ -848,7 +897,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          Part: C
+          {t("Part: C")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -856,7 +905,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           name={form11SPartC1.name}
           value={form11SPartC1.value}
           fullWidth
-          label="1. Improvements achieved/ envisaged through the proposed activity for overcoming the challenges"
+          label={t(
+            "1. Improvements achieved/ envisaged through the proposed activity for overcoming the challenges"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC1)}
           error={Boolean(
@@ -872,7 +923,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="2. Plan for sustaining the intervention to overcome the challenges in a defined period of time"
+          label={t(
+            "2. Plan for sustaining the intervention to overcome the challenges in a defined period of time"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC2)}
           error={Boolean(
@@ -888,7 +941,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="3. Trajectory of the initiative /intervention which is likely to strengthen the institution"
+          label={t(
+            "3. Trajectory of the initiative /intervention which is likely to strengthen the institution"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC3)}
           error={Boolean(
@@ -904,7 +959,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="4. Comment on the potential replicability of the initiative, if applicable"
+          label={t(
+            "4. Comment on the potential replicability of the initiative, if applicable"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC4)}
           error={Boolean(
@@ -920,7 +977,9 @@ const UniquenessImpactForm = ({ setCountValue }) => {
           fullWidth
           multiline
           minRows={3}
-          label="5. Names and contact details of 3 referees (including the collaborators, if any) for validating the claims made during the assessment"
+          label={t(
+            "5. Names and contact details of 3 referees (including the collaborators, if any) for validating the claims made during the assessment"
+          )}
           variant="outlined"
           onChange={(e) => handleTextFieldChange(e, form11SPartC5)}
           error={Boolean(
@@ -931,8 +990,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>Supporting Document</Typography>
-          <HelpTooltip title="Upload supporting document" />
+          <Typography>{t("Supporting Document")}</Typography>
+          <HelpTooltip title={t("Upload supporting document")} />
         </Box>
         <FormControl
           component="fieldset"
@@ -989,10 +1048,10 @@ const UniquenessImpactForm = ({ setCountValue }) => {
             px: 2,
           }}
         >
-          Institutional Uniqueness
+          {t("Institutional Uniqueness")}
         </Button>
         <Typography mx={1} fontWeight="bold">
-          OR
+          {t("OR")}
         </Typography>
         <Button
           variant={
@@ -1017,7 +1076,7 @@ const UniquenessImpactForm = ({ setCountValue }) => {
             px: 2,
           }}
         >
-          Situatedness
+          {t("Situatedness")}
         </Button>
       </Box>
 
@@ -1033,17 +1092,17 @@ const UniquenessImpactForm = ({ setCountValue }) => {
               disabled={currentPageInstitutional === 1}
               onClick={handlePrevInstitutional}
             >
-              Previous
+              {t("Previous")}
             </Button>
             <Typography fontWeight="bold">
-              Page {currentPageInstitutional} of 3
+              {t("Page")} {currentPageInstitutional} {t("of")} 3
             </Typography>
             <Button
               variant="contained"
               onClick={handleNextInstitutional}
               disabled={currentPageInstitutional === 3}
             >
-              Next
+              {t("Next")}
             </Button>
           </Box>
         </Box>
@@ -1061,17 +1120,17 @@ const UniquenessImpactForm = ({ setCountValue }) => {
               disabled={currentPageSituatedness === 1}
               onClick={handlePrevSituatedness}
             >
-              Previous
+              {t("Previous")}
             </Button>
             <Typography fontWeight="bold">
-              Page {currentPageSituatedness} of 3
+              {t("Page")} {currentPageSituatedness} {t("of")} 3
             </Typography>
             <Button
               variant="contained"
               onClick={handleNextSituatedness}
               disabled={currentPageSituatedness === 3}
             >
-              Next
+              {t("Next")}
             </Button>
           </Box>
         </Box>

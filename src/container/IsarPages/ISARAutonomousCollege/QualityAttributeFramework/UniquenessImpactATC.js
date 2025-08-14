@@ -12,11 +12,11 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getUniquenessImpact } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 

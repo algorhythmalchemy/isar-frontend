@@ -290,7 +290,7 @@ const PreviewExtendedProfileATC = () => {
             </AccordionSummary>
             <AccordionDetails>
               <Typography variant="body1">
-                {t("Teachers Count")}:{" "}
+                {t("Number of full-time teachers")}:{" "}
                 {previewData.lastThreeYearTeachersWithoutRepeatCount}
               </Typography>
               <Typography variant="body2" mt={1.5}>
@@ -330,7 +330,7 @@ const PreviewExtendedProfileATC = () => {
             </AccordionSummary>
             <AccordionDetails>
               <Typography variant="body1">
-                {t("Courses Count")}:{" "}
+                {t("Number of courses")}:{" "}
                 {previewData.numberOfCoursesWithoutRepeatCount}
               </Typography>
               <Typography variant="body2" mt={1.5}>
