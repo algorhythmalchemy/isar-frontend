@@ -62,7 +62,7 @@ const ISARPayment = () => {
       )}
     </>,
     <>
-      {t("By clicking")} <strong>{t("“Checkbox”")}</strong>{" "}
+      {t("By clicking")} <strong>{t("Checkbox")}</strong>{" "}
       {t(
         "you indicate that you have read, understood, and agree to these terms and conditions."
       )}

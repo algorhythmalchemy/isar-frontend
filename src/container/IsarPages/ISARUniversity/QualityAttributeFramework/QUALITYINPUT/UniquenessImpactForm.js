@@ -206,7 +206,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {t("Part: A")}
+          {/* {t("Part: A")} */}
+          {`${t("Part")} : ${t("A")}`}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -378,7 +379,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {t("Part: B")}
+          {/* {t("Part: B")} */}
+          {`${t("Part")} : ${t("B")}`}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -541,7 +543,8 @@ const UniquenessImpactForm = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {t("Part: C")}
+          {/* {t("Part: C")} */}
+          {`${t("Part")} : ${t("C")}`}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>

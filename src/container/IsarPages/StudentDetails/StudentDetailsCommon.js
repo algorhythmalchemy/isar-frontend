@@ -366,7 +366,7 @@ const StudentDetailsCommon = () => {
     t("Please Ensure that Excel File contain only 1 Sheet."),
     t("Sample images of Excel File: Correct ✅ Wrong ❌"),
     t("All fields are Mandatory"),
-    t('"Email ID" and "Enrollment ID" must be unique'),
+    t("Email ID and Enrollment ID must be unique"),
     t("Do not use formulas in excel sheet."),
     t("Do not use single quotes or special characters in excel sheet."),
     t("Please enter Year of joining in yyyy format."),
@@ -376,7 +376,7 @@ const StudentDetailsCommon = () => {
     isButtonGroup: true,
     downloadData: [
       {
-        label: "Student File Downloads",
+        label: t("Student File Downloads"),
         files: [
           {
             label: "(.xlsx)",
@@ -391,7 +391,7 @@ const StudentDetailsCommon = () => {
         ],
       },
       {
-        label: "Alumni File Downloads",
+        label: t("Alumni File Downloads"),
         files: [
           {
             label: "(.xlsx)",

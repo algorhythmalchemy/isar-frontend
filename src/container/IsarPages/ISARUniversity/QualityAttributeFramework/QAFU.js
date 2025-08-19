@@ -1,7 +1,9 @@
 import { Box, Typography } from "@mui/material";
 import QualityInput from "./QUALITYINPUT/QualityFormContainer";
+import { useTranslation } from "react-i18next";
 
 function QAFU() {
+  const { t } = useTranslation();
   return (
     <Box>
       <Typography
@@ -10,7 +12,7 @@ function QAFU() {
           fontSize: "22px",
         }}
       >
-        Attributes of Quality (AoQ)
+        {t("Attributes of Quality (AoQ)")}
       </Typography>
       <Box>
         <QualityInput />

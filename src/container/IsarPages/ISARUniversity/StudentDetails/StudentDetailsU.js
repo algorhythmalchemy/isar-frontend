@@ -68,7 +68,7 @@ const StudentDetailsU = () => {
     uploads: Yup.array().of(
       Yup.object().shape({
         file: Yup.mixed()
-          .required("File is required")
+          .required(t("File is required"))
           .test("fileFormat", "Only .xls or .xlsx allowed", (value) =>
             value ? /\.(xls|xlsx)$/i.test(value.name) : false
           ),
@@ -367,7 +367,7 @@ const StudentDetailsU = () => {
     t("Please Ensure that Excel File contain only 1 Sheet."),
     t("Sample images of Excel File: Correct ✅ Wrong ❌"),
     t("All fields are Mandatory"),
-    t('"Email ID" and "Enrollment ID" must be unique'),
+    t("Email ID and Enrollment ID must be unique"),
     t("Do not use formulas in excel sheet."),
     t("Do not use single quotes or special characters in excel sheet."),
     t("Please enter Year of joining in yyyy format."),
@@ -377,7 +377,7 @@ const StudentDetailsU = () => {
     isButtonGroup: true,
     downloadData: [
       {
-        label: "Student File Downloads",
+        label: t("Student File Downloads"),
         files: [
           {
             label: "(.xlsx)",
@@ -392,7 +392,7 @@ const StudentDetailsU = () => {
         ],
       },
       {
-        label: "Alumni File Downloads",
+        label: t("Alumni File Downloads"),
         files: [
           {
             label: "(.xlsx)",
@@ -461,7 +461,7 @@ const StudentDetailsU = () => {
                           />
                           <TextField
                             fullWidth
-                            placeholder="Choose a file"
+                            placeholder={t("Choose a file")}
                             name={`uploads.${index}.file`}
                             value={upload.file ? upload.file.name : ""}
                             onClick={() => {
@@ -493,7 +493,7 @@ const StudentDetailsU = () => {
                               !uploadStatus[index]?.success &&
                               !uploadStatus[index]?.errorMessages?.length &&
                               upload.file
-                                ? "Click the upload icon to upload the file"
+                                ? t("Click the upload icon to upload the file")
                                 : formik.touched.uploads?.[index]?.file &&
                                   formik.errors.uploads?.[index]?.file
                             }
