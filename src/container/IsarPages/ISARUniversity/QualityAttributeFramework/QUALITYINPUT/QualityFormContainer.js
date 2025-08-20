@@ -1297,11 +1297,11 @@ export default function QualityFormContainer() {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: "A. Input Attribute",
+      header: t("A. Input Attribute"),
       sections: [
         {
           key: "curriculum",
-          title: "1. Curriculum",
+          title: t("1. Curriculum"),
           questions: 8,
           total: curriculumFormCount,
           form: CurriculumForm,
@@ -1309,7 +1309,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "faculty",
-          title: "2. Faculty Resources",
+          title: t("2. Faculty Resources"),
           questions: 3,
           total: facultyFormCount,
           form: FacultyForm,
@@ -1317,7 +1317,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "infrastructure",
-          title: "3. Infrastructure",
+          title: t("3. Infrastructure"),
           questions: 6,
           total: infrastructureFormCount,
           form: InfrastructureForm,
@@ -1325,7 +1325,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "financial",
-          title: "4. Financial Resources & Management",
+          title: t("4. Financial Resources & Management"),
           questions: 3,
           total: financialFormCount,
           form: FinancialResourcesForm,
@@ -1334,11 +1334,11 @@ export default function QualityFormContainer() {
       ],
     },
     {
-      header: "B. Process Attribute",
+      header: t("B. Process Attribute"),
       sections: [
         {
           key: "learningTeaching",
-          title: "5. Learning & Teaching",
+          title: t("5. Learning & Teaching"),
           questions: 7,
           total: learningTeachingFormCount,
           form: LearningTeachingForm,
@@ -1346,7 +1346,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "Extended",
-          title: "6. Extended Curricular Engagements",
+          title: t("6. Extended Curricular Engagements"),
           questions: 7,
           total: extendedFormCount,
           form: ExtendedCurricularForm,
@@ -1354,7 +1354,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "Governance",
-          title: "7. Governance & Administration",
+          title: t("7. Governance & Administration"),
           questions: 7,
           total: governanceFormCount,
           form: GovernanceAdministrationForm,
@@ -1363,11 +1363,11 @@ export default function QualityFormContainer() {
       ],
     },
     {
-      header: "C. Outcome Attribute",
+      header: t("C. Outcome Attribute"),
       sections: [
         {
           key: "studentOutcomes",
-          title: "8. Student Outcomes",
+          title: t("8. Student Outcomes"),
           questions: 10,
           total: studentOutcomesFormCount,
           form: StudentOutcomesForm,
@@ -1375,7 +1375,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "researchInnovation",
-          title: "9. Research & Innovation Outcomes",
+          title: t("9. Research & Innovation Outcomes"),
           questions: 7,
           total: researchInnovationFormCount,
           form: ResearchInnovationOutcomesForm,
@@ -1383,7 +1383,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "Sustainability",
-          title: "10. Sustainability Outcomes including Green Initiatives",
+          title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 7,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesForm,
@@ -1392,11 +1392,11 @@ export default function QualityFormContainer() {
       ],
     },
     {
-      header: "D. Extended Attribute",
+      header: t("D. Extended Attribute"),
       sections: [
         {
           key: "uniqueness",
-          title: "11. Uniqueness‑Impact/Situatedness",
+          title: t("11. Uniqueness‑Impact/Situatedness"),
           questions: 4,
           total: uniquenessFormCount,
           form: UniquenessImpactForm,
@@ -2578,7 +2578,7 @@ export default function QualityFormContainer() {
                           </Box>
                           {item.questions == item?.total && (
                             <Typography>
-                              Answered: {item?.total} / {item.questions}
+                              {t("Answered")}: {item?.total} / {item.questions}
                             </Typography>
                           )}
                         </Box>

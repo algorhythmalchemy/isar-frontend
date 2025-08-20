@@ -243,7 +243,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  9.1 External Research Grants
+                  {t("9.1 External Research Grants")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -270,10 +270,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.1 Number of externally funded research projects through
-                  Government and Non-Government sources such as industry,
-                  corporate houses, international bodies (for non-govt. grants
-                  not less than Rs. 1 lakh each) during the last three years
+                  {t(
+                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -285,10 +284,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.2 Total grants received from government/non-government
-                  sources such as industry, corporate houses, national and
-                  international bodies (for non-govt. grants not less than Rs. 1
-                  lakh each) for research project during the last three years
+                  {t(
+                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -301,7 +299,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -391,7 +389,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.2 Research Publications</Typography>
+                <Typography variant="h6">
+                  {t("9.2 Research Publications")}
+                </Typography>
                 <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
               </Box>
               <Box mb={2}>
@@ -405,16 +405,14 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1 Publications per teacher in peer-reviewed journals
-                  listed in Scopus/WoS, journals identified by the university as
-                  per UGC guidelines and in indexed conference proceedings
-                  (external) during the last three years.
+                  {t(
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1.1 Total number of publications in peer-reviewed journals
-                  listed in Scopus/WoS, journals identified by the university as
-                  per UGC guidelines and in indexed conference proceedings
-                  (external) during the last three years
+                  {t(
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -428,16 +426,14 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2 Number of books published per teacher including Op-Ed
-                  articles, Research Reports/ Policy documents /book chapters
-                  and/or translated in Bhartiya Bhashas during the last three
-                  years
+                  {t(
+                    "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2.1 Total Number of books published per teacher including
-                  Op-Ed articles, Research Reports/ Policy documents /book
-                  chapters and/or translated in Bhartiya Bhashas during the last
-                  three years
+                  {t(
+                    "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -450,7 +446,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -537,35 +533,38 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.3 Research Quality</Typography>
+              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.3.1 Institutional h-indices from Scopus and Web of Science
+                  {t(
+                    "9.3.1 Institutional h-indices from Scopus and Web of Science"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External3.name}
                     value={form9External3.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  9.3.2 Institutional citation indices from Scopus and Web of
-                  Science
+                  {t(
+                    "9.3.2 Institutional citation indices from Scopus and Web of Science"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External31.name}
                     value={form9External31.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -584,7 +583,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.4 PhDs Awarded</Typography>
+                <Typography variant="h6">{t("9.4 PhDs Awarded")}</Typography>
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -597,18 +596,21 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  PhDs awarded per recognized guide during the last three years
+                  {t(
+                    "PhDs awarded per recognized guide during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  9.4.1 Number of PhDs awarded by the institution during the
-                  last three years
+                  {t(
+                    "9.4.1 Number of PhDs awarded by the institution during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External4.name}
                     value={form9External4.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -620,7 +622,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
-                      9.4.2 Number of full-time teachers recognized as guides
+                      {t(
+                        "9.4.2 Number of full-time teachers recognized as guides"
+                      )}
                     </Typography>
                   </Box>
                   <Box mb={2}>
@@ -635,14 +639,14 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   <InputTextField
                     name={form9External41.name}
                     value={form9External41.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -745,7 +749,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.5 Research Fellowships</Typography>
+                <Typography variant="h6">
+                  {t("9.5 Research Fellowships")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -770,41 +776,44 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Percentage of JRFs and SRFs among the enrolled PhD scholars in
-                  the institution during the last three years
+                  {t(
+                    "Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  9.5.1 The number of JRFs and SRFs among the enrolled PhD
-                  scholars in the institution during the last three years
+                  {t(
+                    "9.5.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External5.name}
                     value={form9External5.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  9.5.2 Number of PhD Scholars enrolled during the last three
-                  years
+                  {t(
+                    "9.5.2 Number of PhD Scholars enrolled during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External51.name}
                     value={form9External51.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
                 </Box>
 
@@ -884,7 +893,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.6 Intellectual Property</Typography>
+                <Typography variant="h6">
+                  {t("9.6 Intellectual Property")}
+                </Typography>
                 <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
               </Box>
               <Box mb={2}>
@@ -898,9 +909,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.6.1 Total number of IPR including published/granted patents,
-                  copyrights, trademarks, Geographical Indication (GI) and
-                  Design Registrations during the last three years
+                  {t(
+                    "9.6.1 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
+                  )}
                 </Typography>
               </Grid>
 
@@ -909,7 +920,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
+                    `No. of IPRs granted: ${t(
+                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
+                    )}`,
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
                   ]}
                 />
@@ -917,7 +930,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.6.2 Total number of OER contributed in the last three years
+                  {t(
+                    "9.6.2 Total number of OER contributed in the last three years"
+                  )}
                 </Typography>
               </Grid>
 
@@ -932,7 +947,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
+                    <Typography>{t("Supporting Document")}</Typography>
                     <HelpTooltip title="e-copies of certificate of registration of patents, copyright, trademark, Geographical Indication (GI) and Design Registration" />
                   </Box>
 
@@ -1003,7 +1018,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  9.7 Consultancy and Training
+                  {t("9.7 Consultancy and Training")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1030,8 +1045,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.7.1.1 Number of consultancy projects year-wise during the
-                  last three years
+                  {t(
+                    "9.7.1.1 Number of consultancy projects year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1045,8 +1061,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               {/* 9.7.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.7.1.2 Revenue generated through consultancy projects
-                  year-wise during the last three years
+                  {t(
+                    "9.7.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1062,13 +1079,14 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.)
-                  in respective disciplines conducted and revenue generated
-                  during the last three years
+                  {t(
+                    "9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  9.7.2.1 Number of training programmes year-wise during the
-                  last three years
+                  {t(
+                    "9.7.2.1 Number of training programmes year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1082,8 +1100,9 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               {/* 9.7.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.7.2.2 Revenue generated through training programmes
-                  year-wise during the last three years
+                  {t(
+                    "9.7.2.2 Revenue generated through training programmes year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1099,7 +1118,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
