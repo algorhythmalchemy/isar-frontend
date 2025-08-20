@@ -313,7 +313,12 @@ const ExtendedProfileATC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
+                    // helperText={formik.touched[field] && formik.errors[field]}
                   />
                 </Grid>
               ))}
@@ -380,7 +385,12 @@ const ExtendedProfileATC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
@@ -435,9 +445,15 @@ const ExtendedProfileATC = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -490,9 +506,15 @@ const ExtendedProfileATC = () => {
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
                   }
+                  // helperText={
+                  //   formik.touched.numberOfCoursesWithoutRepeatCount &&
+                  //   formik.errors.numberOfCoursesWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     formik.errors.numberOfCoursesWithoutRepeatCount
+                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>

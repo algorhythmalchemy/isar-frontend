@@ -224,10 +224,16 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    "Domain Clubs",
-                    "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    t("Domain Clubs"),
+                    t(
+                      "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                    ),
                   ]}
                 />
               </Grid>
@@ -252,16 +258,22 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs,")}
+                  {t("Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    "Cultural Clubs",
-                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    t("Cultural Clubs"),
+                    t(
+                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                    ),
                   ]}
                 />
               </Grid>
@@ -298,11 +310,11 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    "Yoga",
-                    "Counselling",
-                    "Meditation",
-                    "Mentoring",
-                    "Availability of trained counsellors",
+                    t("Yoga"),
+                    t("Counselling"),
+                    t("Meditation"),
+                    t("Mentoring"),
+                    t("Availability of trained counsellors"),
                   ]}
                 />
               </Grid>
@@ -477,9 +489,9 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {
+                  {t(
                     "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
-                  }
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -499,10 +511,10 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
-                    "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
+                    t("Level"),
+                    t("State W1 (0.4)"),
+                    t("Regional W2 (0.3)"),
+                    t("National W3 (0.3)"),
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
@@ -615,19 +627,19 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    "Improved gender ratio",
-                    "Improved GER",
-                    "Clean Village",
-                    "Disease-free village",
-                    "Awareness on finiteness of resources",
-                    "Constitutional awareness",
-                    "Eco-friendly communities/villages",
-                    "Improved literacy levels",
-                    "Empowered women communities",
-                    "School reach-out programmes",
-                    "Energy literacy awareness",
-                    "Electoral literacy",
-                    "Any other, please specify",
+                    t("Improved gender ratio"),
+                    t("Improved GER"),
+                    t("Clean Village"),
+                    t("Disease-free village"),
+                    t("Awareness on finiteness of resources"),
+                    t("Constitutional awareness"),
+                    t("Eco-friendly communities/villages"),
+                    t("Improved literacy levels"),
+                    t("Empowered women communities"),
+                    t("School reach-out programmes"),
+                    t("Energy literacy awareness"),
+                    t("Electoral literacy"),
+                    t("Any other, please specify"),
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -640,10 +652,10 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    "Medical camps",
-                    "Blood donation camps",
-                    "Promoting village sports",
-                    "Educating rural students",
+                    t("Medical camps"),
+                    t("Blood donation camps"),
+                    t("Promoting village sports"),
+                    t("Educating rural students"),
                   ]}
                   QuestionId="6.6.2"
                 />
@@ -655,7 +667,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                 <MultiSelectCheckboxField
                   name="form6Field12"
                   value={form6Field12.value}
-                  options={["Adoption of villages (such as UBA)"]}
+                  options={[t("Adoption of villages (such as UBA)")]}
                   QuestionId="6.6.3"
                 />
               </Grid>

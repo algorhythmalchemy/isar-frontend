@@ -333,10 +333,10 @@ const CurriculamATC = ({ setCountValue }) => {
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      "Students",
-                      "Teachers",
-                      "Employers / Industry",
-                      "Alumni",
+                      t("Students"),
+                      t("Teachers"),
+                      t("Employers / Industry"),
+                      t("Alumni"),
                     ]}
                   />
                 </FormControl>
@@ -372,12 +372,12 @@ const CurriculamATC = ({ setCountValue }) => {
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  "Choice Based Credit System (CBCS)",
-                  "Multiple Entry and Multiple Exit (MEME)",
-                  "Academic Bank of Credits",
-                  "Major / Minor Options",
-                  "Use of Bharatiya Bhashas in Learning and Teaching",
-                  "Open Electives",
+                  t("Choice Based Credit System (CBCS)"),
+                  t("Multiple Entry and Multiple Exit (MEME)"),
+                  t("Academic Bank of Credits"),
+                  t("Major / Minor Options"),
+                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
+                  t("Open Electives"),
                 ]}
               />
             </FormControl>
@@ -598,7 +598,11 @@ const CurriculamATC = ({ setCountValue }) => {
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}
-                    options={["NSQF only", "NHEQF only", "NSQF & NHEQF"]}
+                    options={[
+                      t("NSQF only"),
+                      t("NHEQF only"),
+                      t("NSQF & NHEQF"),
+                    ]}
                   />
                 </FormControl>
               </Grid>
@@ -644,9 +648,9 @@ const CurriculamATC = ({ setCountValue }) => {
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      "Guest lectures on IKS",
-                      "Workshops/seminars on IKS",
-                      "Components of IKS in core curriculum",
+                      t("Guest lectures on IKS"),
+                      t("Workshops/seminars on IKS"),
+                      t("Components of IKS in core curriculum"),
                     ]}
                   />
                 </FormControl>

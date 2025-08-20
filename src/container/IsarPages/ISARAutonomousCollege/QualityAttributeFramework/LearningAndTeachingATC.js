@@ -207,12 +207,12 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
-                    "Individual learning/self-study",
-                    "Technology-based learning",
-                    "Peer teaching",
-                    "Problem-based Learning",
-                    "Any other, please specify",
+                    t("Collaborative and Cooperative Learning"),
+                    t("Individual learning/self-study"),
+                    t("Technology-based learning"),
+                    t("Peer teaching"),
+                    t("Problem-based Learning"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -256,11 +256,11 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    "Sharing teaching materials",
-                    "Discussion forum and chat rooms",
-                    "Submission of Assignments",
-                    "Assessment of outcomes",
-                    "Blended learning support",
+                    t("Sharing teaching materials"),
+                    t("Discussion forum and chat rooms"),
+                    t("Submission of Assignments"),
+                    t("Assessment of outcomes"),
+                    t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -297,9 +297,11 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    "Lectures from Industry experts",
-                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
-                    "Field/Industry visit",
+                    t("Lectures from Industry experts"),
+                    t(
+                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
+                    ),
+                    t("Field/Industry visit"),
                   ]}
                 />
               </Grid>
@@ -333,12 +335,12 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    "Quiz with MCQ",
-                    "Case Study",
-                    "Projects",
-                    "Assignments",
-                    "Seminar Presentations",
-                    "Any other, please specify",
+                    t("Quiz with MCQ"),
+                    t("Case Study"),
+                    t("Projects"),
+                    t("Assignments"),
+                    t("Seminar Presentations"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -369,12 +371,12 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    "Remedial Teaching",
-                    "Bridge Courses",
-                    "Advanced Courses",
-                    "Language Proficiency Courses",
-                    "Teaching and writing examinations in Bharatiya Bhashas",
-                    "Providing textbooks in Bharatiya Bhashas",
+                    t("Remedial Teaching"),
+                    t("Bridge Courses"),
+                    t("Advanced Courses"),
+                    t("Language Proficiency Courses"),
+                    t("Teaching and writing examinations in Bharatiya Bhashas"),
+                    t("Providing textbooks in Bharatiya Bhashas"),
                   ]}
                 />
               </Grid>
@@ -409,10 +411,10 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
-                    "Sharing copies of answer-scripts",
-                    "Re-totaling",
-                    "Re-evaluation",
-                    "Condonation of Shortage of attendance",
+                    t("Sharing copies of answer-scripts"),
+                    t("Re-totaling"),
+                    t("Re-evaluation"),
+                    t("Condonation of Shortage of attendance"),
                   ]}
                 />
               </Grid>

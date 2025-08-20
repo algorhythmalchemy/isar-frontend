@@ -183,10 +183,18 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
-                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
-                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    t(
+                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
+                    ),
+                    t(
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
+                    ),
+                    t(
+                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
+                    ),
+                    t(
+                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                    ),
                   ]}
                 />
               </Grid>
@@ -219,11 +227,15 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    "Adequate representation of stakeholders in decision-making",
-                    "Delegation of administrative powers",
-                    "Delegation of financial powers",
-                    "Effective feedback system",
-                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    t(
+                      "Adequate representation of stakeholders in decision-making"
+                    ),
+                    t("Delegation of administrative powers"),
+                    t("Delegation of financial powers"),
+                    t("Effective feedback system"),
+                    t(
+                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
+                    ),
                   ]}
                 />
               </Grid>
@@ -252,18 +264,26 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
+                    "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
-                    "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
-                    "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution",
-                    "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
-                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
-                    "Practice of Quality Circles",
+                    t(
+                      "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
+                    ),
+                    t(
+                      "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution"
+                    ),
+                    t(
+                      "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
+                    ),
+                    t(
+                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                    ),
+                    t("Practice of Quality Circles"),
                   ]}
                 />
               </Grid>
@@ -289,7 +309,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and nonteaching staff which include the following:"
+                    "The Institution has effective welfare measures for teaching and nonteaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -297,15 +317,27 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
                   options={[
-                    "Subsidized interest/interest free loans for student and employee welfare",
-                    "Provisions/Reservations for employees' dependents in admission",
-                    "Health and life insurance schemes",
-                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
-                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
-                    "CAS and other promotion avenues for faculty and staff",
-                    "Safety audit and resultant maintenance for continuous quality living and ambience",
-                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
-                    "Any other, please specify",
+                    t(
+                      "Subsidized interest/interest free loans for student and employee welfare"
+                    ),
+                    t(
+                      "Provisions/Reservations for employees' dependents in admission"
+                    ),
+                    t("Health and life insurance schemes"),
+                    t(
+                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
+                    ),
+                    t(
+                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
+                    ),
+                    t("CAS and other promotion avenues for faculty and staff"),
+                    t(
+                      "Safety audit and resultant maintenance for continuous quality living and ambience"
+                    ),
+                    t(
+                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
+                    ),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -349,14 +381,16 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
                   options={[
-                    "Aptitude development",
-                    "Communication development",
-                    "Personality development",
-                    "Life Skills workshops",
-                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
-                    "Mentoring/Career counseling for Employability",
-                    "Job-Ready Courses",
-                    "Any other, please specify",
+                    t("Aptitude development"),
+                    t("Communication development"),
+                    t("Personality development"),
+                    t("Life Skills workshops"),
+                    t(
+                      "Organizing pooled campus interviews / Job Fair/Placement Drives"
+                    ),
+                    t("Mentoring/Career counseling for Employability"),
+                    t("Job-Ready Courses"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -376,7 +410,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {"7.6 Grievance Handling"}
+                    {t("7.6 Grievance Handling")}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -401,12 +435,12 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
                   options={[
-                    "Complaints committee",
-                    "Anti-Ragging Cell",
-                    "Grievance redressal Cell",
-                    "Access to e-Samadhan portal",
-                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
-                    "Any other, please specify",
+                    t("Complaints committee"),
+                    t("Anti-Ragging Cell"),
+                    t("Grievance redressal Cell"),
+                    t("Access to e-Samadhan portal"),
+                    t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -442,15 +476,21 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
                   options={[
-                    "NAD implementation",
-                    "ABC implementation",
-                    "Administration including complaint management and paperless office",
-                    "Finance and Accounts through digital systems",
-                    "Student Admission and Support through e-governance platforms",
-                    "Digital services in augmenting examination section",
-                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                    "Secured IT System",
-                    "Any other, please specify",
+                    t("NAD implementation"),
+                    t("ABC implementation"),
+                    t(
+                      "Administration including complaint management and paperless office"
+                    ),
+                    t("Finance and Accounts through digital systems"),
+                    t(
+                      "Student Admission and Support through e-governance platforms"
+                    ),
+                    t("Digital services in augmenting examination section"),
+                    t(
+                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
+                    ),
+                    t("Secured IT System"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>

@@ -65,7 +65,7 @@ const ISARDashboardATC = () => {
   };
 
   const renderPaymentATC = () => {
-    return <p>Payment</p>;
+    return <p>{t("Payment")}</p>;
   };
 
   const renderStudentDetailsATC = () => {
@@ -73,7 +73,7 @@ const ISARDashboardATC = () => {
   };
 
   const renderSubmitISARATC = () => {
-    return <p>Successfully Submitted</p>;
+    return <p>{t("Successfully Submitted")}</p>;
   };
 
   // Function to dynamically render the correct section content
