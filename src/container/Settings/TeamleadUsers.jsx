@@ -117,6 +117,33 @@ export default function TeamLeadUsersPage() {
       .required("Mobile is required"),
   });
 
+  // Reusable fetch function
+  const fetchReviewers = async () => {
+    try {
+      const leads = await getListOfAllUsers(userOrgId, userId);
+
+      if (!leads || leads.status === "error" || leads?.statusCode >= 400) {
+        notify({
+          message: leads?.message || "Failed to fetch team leads",
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+        setReviewers([]);
+        return;
+      }
+
+      setReviewers(leads?.data || []);
+    } catch (err) {
+      console.error("Error fetching team leads:", err);
+      notify({
+        message: err?.message || "Failed to fetch team leads",
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      setReviewers([]);
+    }
+  };
+
   // Fetch organisation info & roles
   useEffect(() => {
     (async () => {
@@ -164,35 +191,7 @@ export default function TeamLeadUsersPage() {
   // Fetch reviewer only when orgId is available
   useEffect(() => {
     if (!userOrgId) return;
-    (async () => {
-      try {
-        const reviewers = await getListOfAllUsers(userOrgId, userId);
-
-        if (
-          !reviewers ||
-          reviewers.status === "error" ||
-          reviewers?.statusCode >= 400
-        ) {
-          notify({
-            message: reviewers?.message || "Failed to fetch reviewer",
-            variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-          setReviewers([]);
-          return;
-        }
-
-        setReviewers(reviewers?.data || []);
-      } catch (err) {
-        console.error("Error fetching reviewer:", err);
-        notify({
-          message: err?.message || "Failed to fetch reviewer",
-          variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
-        setReviewers([]);
-      }
-    })();
+    fetchReviewers();
   }, [userOrgId, userId]);
 
   const formik = useFormik({
@@ -218,7 +217,6 @@ export default function TeamLeadUsersPage() {
 
         const createdUser = await createUser(payload);
 
-        // Handle backend errors
         if (
           !createdUser ||
           createdUser?.status === "error" ||
@@ -243,10 +241,11 @@ export default function TeamLeadUsersPage() {
         });
 
         resetForm();
+
+        // Refresh table immediately
+        fetchReviewers();
       } catch (error) {
         console.log("Error creating user:", error);
-
-        // Handle network or unexpected errors
         notify({
           message:
             error?.response?.data?.message ||

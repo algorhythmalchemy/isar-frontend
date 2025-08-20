@@ -117,6 +117,33 @@ export default function DeanUsersPage() {
       .required("Mobile is required"),
   });
 
+  // Reusable fetch function
+  const fetchTeamLeads = async () => {
+    try {
+      const leads = await getListOfAllUsers(userOrgId, userId);
+
+      if (!leads || leads.status === "error" || leads?.statusCode >= 400) {
+        notify({
+          message: leads?.message || "Failed to fetch team leads",
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+        setTeamLeads([]);
+        return;
+      }
+
+      setTeamLeads(leads?.data || []);
+    } catch (err) {
+      console.error("Error fetching team leads:", err);
+      notify({
+        message: err?.message || "Failed to fetch team leads",
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      setTeamLeads([]);
+    }
+  };
+
   // Fetch organisation info & roles
   useEffect(() => {
     (async () => {
@@ -164,31 +191,7 @@ export default function DeanUsersPage() {
   // Fetch team leads only when orgId is available
   useEffect(() => {
     if (!userOrgId) return;
-    (async () => {
-      try {
-        const leads = await getListOfAllUsers(userOrgId, userId);
-
-        if (!leads || leads.status === "error" || leads?.statusCode >= 400) {
-          notify({
-            message: leads?.message || "Failed to fetch team leads",
-            variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-          setTeamLeads([]);
-          return;
-        }
-
-        setTeamLeads(leads?.data || []);
-      } catch (err) {
-        console.error("Error fetching team leads:", err);
-        notify({
-          message: err?.message || "Failed to fetch team leads",
-          variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
-        setTeamLeads([]);
-      }
-    })();
+    fetchTeamLeads();
   }, [userOrgId, userId]);
 
   const formik = useFormik({
@@ -214,7 +217,6 @@ export default function DeanUsersPage() {
 
         const createdUser = await createUser(payload);
 
-        // Handle backend errors
         if (
           !createdUser ||
           createdUser?.status === "error" ||
@@ -239,10 +241,11 @@ export default function DeanUsersPage() {
         });
 
         resetForm();
+
+        // Refresh table immediately
+        fetchTeamLeads();
       } catch (error) {
         console.log("Error creating user:", error);
-
-        // Handle network or unexpected errors
         notify({
           message:
             error?.response?.data?.message ||
