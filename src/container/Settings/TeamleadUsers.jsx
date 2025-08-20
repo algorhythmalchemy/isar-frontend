@@ -303,7 +303,7 @@ export default function TeamLeadUsersPage() {
               </Typography>
               <Box component="form" noValidate onSubmit={formik.handleSubmit}>
                 <Grid container spacing={3}>
-                  {["firstName", "lastName", "email"].map((field) => (
+                  {["first Name", "last Name", "email"].map((field) => (
                     <Grid key={field} size={{ xs: 12 }}>
                       <TextField
                         fullWidth
