@@ -23,6 +23,7 @@ import {
   TablePagination,
   ListItem,
   ListItemText,
+  List,
 } from "@mui/material";
 import { styled, useTheme } from "@mui/system";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -61,6 +62,8 @@ export default function TeamLeadUsersPage() {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
+  const { notify } = useNotifier();
+
   const handleSort = (column) => {
     const isAsc = orderBy === column && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
@@ -90,7 +93,6 @@ export default function TeamLeadUsersPage() {
     const start = page * rowsPerPage;
     return sortedData.slice(start, start + rowsPerPage);
   }, [sortedData, page, rowsPerPage]);
-  const { notify } = useNotifier();
 
   const validationSchema = Yup.object({
     firstName: Yup.string()
@@ -111,7 +113,6 @@ export default function TeamLeadUsersPage() {
       .required("Email is required"),
 
     mobile: Yup.string()
-      .matches(/^[0-9]+$/, "Mobile number must contain digits only")
       .matches(/^[6-9][0-9]{9}$/, "Mobile must be a valid 10-digit number")
       .required("Mobile is required"),
   });
@@ -122,11 +123,21 @@ export default function TeamLeadUsersPage() {
       try {
         const userData = await getUserInfo();
         const orgId = userData?.data?.orgId;
-        setUserOrgId(orgId);
 
         if (!orgId) throw new Error("No organisation ID found");
+        setUserOrgId(orgId);
 
         const orgDataRes = await getOrganisationById(orgId);
+        if (
+          !orgDataRes ||
+          orgDataRes.status === "error" ||
+          orgDataRes?.statusCode >= 400
+        ) {
+          throw new Error(
+            orgDataRes?.message || "Failed to fetch organisation"
+          );
+        }
+
         const orgData = orgDataRes?.data;
         setOrgOptions([orgData]);
         setRoleList(orgData?.roleList || []);
@@ -139,24 +150,50 @@ export default function TeamLeadUsersPage() {
         setDefaultRoleGroupId(defaultRole?.roleGroup?.roleGroupId || "");
         setDefaultRoleGroupName(defaultRole?.roleGroup?.roleGroupName || "N/A");
       } catch (err) {
-        console.error(err);
+        console.error("Error fetching organisation info:", err);
         setOrgOptions([]);
+        notify({
+          message: err?.message || "Failed to fetch organisation info",
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
       }
     })();
   }, []);
 
-  // Fetch Reviewer only when orgId is available
+  // Fetch reviewer only when orgId is available
   useEffect(() => {
     if (!userOrgId) return;
     (async () => {
       try {
-        const leads = await getListOfAllUsers(userOrgId, userId);
-        setReviewers(leads.data || []);
+        const reviewers = await getListOfAllUsers(userOrgId, userId);
+
+        if (
+          !reviewers ||
+          reviewers.status === "error" ||
+          reviewers?.statusCode >= 400
+        ) {
+          notify({
+            message: reviewers?.message || "Failed to fetch reviewer",
+            variant: "error",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+          setReviewers([]);
+          return;
+        }
+
+        setReviewers(reviewers?.data || []);
       } catch (err) {
-        console.error(err);
+        console.error("Error fetching reviewer:", err);
+        notify({
+          message: err?.message || "Failed to fetch reviewer",
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+        setReviewers([]);
       }
     })();
-  }, [userOrgId, userId, newUserId]);
+  }, [userOrgId, userId]);
 
   const formik = useFormik({
     enableReinitialize: true,
@@ -180,37 +217,73 @@ export default function TeamLeadUsersPage() {
         };
 
         const createdUser = await createUser(payload);
+
+        // Handle backend errors
+        if (
+          !createdUser ||
+          createdUser?.status === "error" ||
+          createdUser?.statusCode >= 400 ||
+          createdUser?.statusType === "BAD_REQUEST"
+        ) {
+          notify({
+            message:
+              createdUser?.message ||
+              "Failed to create Reviewer. Please try again.",
+            variant: "error",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+
+        // Success case
         setNewUserId(createdUser?.id);
         notify({
           message: createdUser?.message || "Reviewer created successfully!",
           variant: "success",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "right",
-          },
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
+
         resetForm();
       } catch (error) {
-        console.error(error);
+        console.log("Error creating user:", error);
+
+        // Handle network or unexpected errors
         notify({
-          message: error?.message || "Error creating Reviewer",
+          message:
+            error?.response?.data?.message ||
+            error?.message ||
+            "An unexpected error occurred while creating Reviewer.",
           variant: "error",
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "right",
-          },
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
       }
     },
   });
 
   const handleCheckAssignments = async () => {
-    if (!newUserId) return;
+    if (!newUserId) {
+      notify({
+        message: "No new user ID found. Please create a user first.",
+        variant: "warning",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      return;
+    }
     try {
       const institutes = await getListOfAllUsers(userOrgId, newUserId);
-      setAssignedInstitutes(institutes || []);
+
+      if (!institutes || institutes?.status === "error") {
+        throw new Error(institutes?.message || "Failed to fetch institutes");
+      }
+
+      setAssignedInstitutes(institutes?.data || []);
     } catch (err) {
-      console.error(err);
+      console.error("Error fetching assigned institutes:", err);
+      notify({
+        message: err?.message || "Failed to fetch assigned institutes",
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      setAssignedInstitutes([]);
     }
   };
 
@@ -231,28 +304,48 @@ export default function TeamLeadUsersPage() {
               </Typography>
               <Box component="form" noValidate onSubmit={formik.handleSubmit}>
                 <Grid container spacing={3}>
-                  {["first Name", "last Name", "email", "mobile"].map(
-                    (field) => (
-                      <Grid key={field} size={{ xs: 12 }}>
-                        <TextField
-                          fullWidth
-                          id={field}
-                          name={field}
-                          label={field.replace(/^\w/, (c) => c.toUpperCase())}
-                          value={formik.values[field]}
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={
-                            formik.touched[field] &&
-                            Boolean(formik.errors[field])
-                          }
-                          helperText={
-                            formik.touched[field] && formik.errors[field]
-                          }
-                        />
-                      </Grid>
-                    )
-                  )}
+                  {["firstName", "lastName", "email"].map((field) => (
+                    <Grid key={field} size={{ xs: 12 }}>
+                      <TextField
+                        fullWidth
+                        id={field}
+                        name={field}
+                        label={field.replace(/^\w/, (c) => c.toUpperCase())}
+                        value={formik.values[field]}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          formik.touched[field] && Boolean(formik.errors[field])
+                        }
+                        helperText={
+                          formik.touched[field] && formik.errors[field]
+                        }
+                      />
+                    </Grid>
+                  ))}
+
+                  {/* Mobile with digit restriction */}
+                  <Grid size={{ xs: 12 }}>
+                    <TextField
+                      fullWidth
+                      id="mobile"
+                      name="mobile"
+                      label="Mobile"
+                      value={formik.values.mobile}
+                      onChange={(e) => {
+                        const value = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 10);
+                        formik.setFieldValue("mobile", value);
+                      }}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.mobile && Boolean(formik.errors.mobile)
+                      }
+                      helperText={formik.touched.mobile && formik.errors.mobile}
+                      inputProps={{ maxLength: 10 }}
+                    />
+                  </Grid>
 
                   {/* Organisation */}
                   <Grid size={{ xs: 12 }}>
@@ -383,12 +476,20 @@ export default function TeamLeadUsersPage() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {paginatedData.map((lead) => (
-                    <TableRow key={lead.id}>
-                      <TableCell>{lead.userId || ""}</TableCell>
-                      <TableCell>{lead.mobile || ""}</TableCell>
+                  {paginatedData.length > 0 ? (
+                    paginatedData.map((lead) => (
+                      <TableRow key={lead.id}>
+                        <TableCell>{lead.userId || ""}</TableCell>
+                        <TableCell>{lead.mobile || ""}</TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={2} align="center">
+                        No user found
+                      </TableCell>
                     </TableRow>
-                  ))}
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>

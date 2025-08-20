@@ -614,23 +614,18 @@ export const deleteOrganisation = async (orgId) => {
     const res = await axiosInstance(BASE_URL_UM, token).post(path);
     return res?.data ?? null;
   } catch (error) {
-    console.error(`Error deleting organisation ${orgId}:`, error);
-    throw error;
+    console.log(`Error deleting organisation ${orgId}:`, error);
+    // throw error;
   }
 };
 
 // ==================== USER APIs ==================== //
 
 export const createUser = async (payload) => {
-  try {
-    const token = getAuthToken();
-    const path = "user/create";
-    const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
-    return res?.data ?? null;
-  } catch (error) {
-    console.error("Error creating user:", error);
-    throw error;
-  }
+  const token = getAuthToken();
+  const path = "user/create";
+  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  return res?.data ?? null;
 };
 
 export const getAllUsers = async () => {
