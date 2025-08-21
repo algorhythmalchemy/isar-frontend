@@ -886,11 +886,11 @@ const QAFAFC = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: "A. Input Attribute",
+      header: t("A. Input Attribute"),
       sections: [
         {
           key: "curriculum",
-          title: "1. Curriculum",
+          title: t("1. Curriculum"),
           questions: 3,
           form: CurriculamAFC,
           total: curriculumFormCount,
@@ -898,7 +898,7 @@ const QAFAFC = () => {
         },
         {
           key: "faculty",
-          title: "2. Faculty Resources",
+          title: t("2. Faculty Resources"),
           questions: 3,
           form: FacultyResourcesAFC,
           total: facultyFormCount,
@@ -906,7 +906,7 @@ const QAFAFC = () => {
         },
         {
           key: "infrastructure",
-          title: "3. Infrastructure",
+          title: t("3. Infrastructure"),
           questions: 4,
           form: InfrastructureAFC,
           total: infrastructureFormCount,
@@ -914,7 +914,7 @@ const QAFAFC = () => {
         },
         {
           key: "financial",
-          title: "4. Financial Resources & Management",
+          title: t("4. Financial Resources & Management"),
           questions: 1,
           form: FinancialResourcesAFC,
           total: financialFormCount,
@@ -923,11 +923,11 @@ const QAFAFC = () => {
       ],
     },
     {
-      header: "B. Process Attribute",
+      header: t("B. Process Attribute"),
       sections: [
         {
           key: "learningTeaching",
-          title: "5. Learning & Teaching",
+          title: t("5. Learning & Teaching"),
           questions: 4,
           form: LearningAndTeachingAFC,
           total: learningTeachingFormCount,
@@ -935,7 +935,7 @@ const QAFAFC = () => {
         },
         {
           key: "Extended",
-          title: "6. Extended Curricular Engagements",
+          title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularAFC,
           total: extendedFormCount,
@@ -943,7 +943,7 @@ const QAFAFC = () => {
         },
         {
           key: "Governance",
-          title: "7. Governance & Administration",
+          title: t("7. Governance & Administration"),
           questions: 7,
           form: GovernanceAndAdministrationAFC,
           total: governanceFormCount,
@@ -952,11 +952,11 @@ const QAFAFC = () => {
       ],
     },
     {
-      header: "C. Outcome Attribute",
+      header: t("C. Outcome Attribute"),
       sections: [
         {
           key: "studentOutcomes",
-          title: "8. Student Outcomes",
+          title: t("8. Student Outcomes"),
           questions: 5,
           form: StudentOutcomesAFC,
           total: studentOutcomesFormCount,
@@ -964,7 +964,7 @@ const QAFAFC = () => {
         },
         {
           key: "researchInnovation",
-          title: "9. Research & Innovation Outcomes",
+          title: t("9. Research & Innovation Outcomes"),
           questions: 2,
           form: ResearchAndInnovationAFC,
           total: researchInnovationFormCount,
@@ -972,7 +972,7 @@ const QAFAFC = () => {
         },
         {
           key: "Sustainability",
-          title: "10. Sustainability Outcomes including Green Initiatives",
+          title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesAFC,
           total: sustainabilityFormCount,
@@ -981,11 +981,11 @@ const QAFAFC = () => {
       ],
     },
     {
-      header: "D. Extended Attribute",
+      header: t("D. Extended Attribute"),
       sections: [
         {
           key: "uniqueness",
-          title: "11. Uniqueness-Impact/Situatedness",
+          title: t("11. Uniqueness‑Impact/Situatedness"),
           questions: 1,
           form: UniquenessImpactAFC,
           total: uniquenessFormCount,
@@ -1908,7 +1908,8 @@ const QAFAFC = () => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                Answered: {item?.total} / {item.questions}
+                                {t("Answered")}: {item?.total} /{" "}
+                                {item.questions}
                               </Typography>
                             )}
                           </Box>

@@ -683,7 +683,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("11. Uniqueness-Impact/Situatedness")}</Typography>
+            <Typography>{t("11. Uniqueness‑Impact/Situatedness")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewUniquenessImpactAFC

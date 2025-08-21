@@ -224,13 +224,19 @@ function StudentOutcomesAFC({ setCountValue }) {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.1 Student Enrollment</Typography>
+              <Typography variant="h6">
+                {t("8.1 Student Enrollment")}
+              </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                      t(
+                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
+                      ),
+                      t(
+                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -248,8 +254,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.1 Total number students admitted in the first year of
-                various programmes year-wise, during the last three years
+                {t(
+                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student2.name}
@@ -262,8 +269,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.2 Total number of sanctioned seats in the first year of
-                various programmes year-wise, during the last three years
+                {t(
+                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student3.name}
@@ -276,13 +284,15 @@ function StudentOutcomesAFC({ setCountValue }) {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>Supporting Document</Typography>
+                <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
-                        "Approvals of sanctioned strength for admission",
+                        t(
+                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
+                        ),
+                        t("Approvals of sanctioned strength for admission"),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -375,7 +385,7 @@ function StudentOutcomesAFC({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">8.2 Pass Percentage</Typography>
+                <Typography variant="h6">{t("8.2 Pass Percentage")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -406,8 +416,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.1 Number of final year students who passed the university
-                examination year-wise during the last three years
+                {t(
+                  "8.2.1 Number of final year students who passed the university examination year-wise during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student6.name}
@@ -420,8 +431,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.2 Number of final year students who appeared for the
-                university examination year-wise during the last three years
+                {t(
+                  "8.2.2 Number of final year students who appeared for the university examination year-wise during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student7.name}
@@ -434,13 +446,15 @@ function StudentOutcomesAFC({ setCountValue }) {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>Supporting Document</Typography>
+                <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
-                        "Approvals of sanctioned strength for admission",
+                        t(
+                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
+                        ),
+                        t("Approvals of sanctioned strength for admission"),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -522,8 +536,14 @@ function StudentOutcomesAFC({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">8.3 Graduate Progression</Typography>
-                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+                <Typography variant="h6">
+                  {t("8.3 Graduate Progression")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
+                  )}
+                />
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -542,9 +562,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.1 Number of graduates progressing to higher education/
-                placement/ employment, self-employment /entrepreneur/ research
-                and social work during the last three years
+                {t(
+                  "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                )}
               </Typography>
 
               <FinancialYearField
@@ -560,8 +580,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.2 Number of students graduated year-wise, during the last
-                three years
+                {t(
+                  "8.3.2 Number of students graduated year-wise, during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student11.name}
@@ -572,14 +593,20 @@ function StudentOutcomesAFC({ setCountValue }) {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>Supporting Document</Typography>
+                <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "List of students progressing to higher education, certified by the competent authority",
-                        "Placement records of the assessment period certified by the competent authority",
-                        "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority",
+                        t(
+                          "List of students progressing to higher education, certified by the competent authority"
+                        ),
+                        t(
+                          "Placement records of the assessment period certified by the competent authority"
+                        ),
+                        t(
+                          "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -657,33 +684,38 @@ function StudentOutcomesAFC({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                8.4 Awards/Prizes/Recognitions in curricular and extended
-                curricular areas.
+                {t(
+                  "8.4 Awards/Prizes/Recognitions in curricular and extended curricular areas."
+                )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              <HelpTooltip
+                title={t(
+                  "Only awards received from or in collaboration with universities, government and certified associations to be considered"
+                )}
+              />
             </Box>
 
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  8.4.1 Number of external academic awards and recognitions
-                  received by the students during the last three years
+                  {t(
+                    "8.4.1 Number of external academic awards and recognitions received by the students during the last three years"
+                  )}
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
                     name={form8Student13.name}
                     value={form8Student13.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography>
-                  8.4.2 Number of external awards/ medals for extended
-                  curricular activities and sports at
-                  Inter-University/State/National events for students during the
-                  last three years
+                  {t(
+                    "8.4.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                  )}
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
@@ -691,15 +723,19 @@ function StudentOutcomesAFC({ setCountValue }) {
                   <InputTextField
                     name={form8Student14.name}
                     value={form8Student14.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
-                    <HelpTooltip title="Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students" />
+                    <Typography>{t("Supporting Document")}</Typography>
+                    <HelpTooltip
+                      title={t(
+                        "Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students"
+                      )}
+                    />
                   </Box>
 
                   {form8Student15Doc.value.map((item, idx) => (
@@ -781,7 +817,9 @@ function StudentOutcomesAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  8.5 Learning Experience (Student and Alumni Feedback survey)
+                  {t(
+                    "8.5 Learning Experience (Student and Alumni Feedback survey)"
+                  )}
                 </Typography>
               </Box>
               <Box mb={2}>
@@ -794,15 +832,17 @@ function StudentOutcomesAFC({ setCountValue }) {
             <Grid container>
               <Grid>
                 <Typography>
-                  (Database of all students on roll and alumni during the last
-                  three years needs to be prepared as per data template and
-                  shared with NAAFC along with the online submission of QAF)
+                  (
+                  {t(
+                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAFC along with the online submission of QAF"
+                  )}
+                  )
                 </Typography>
               </Grid>
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
+                    <Typography>{t("Supporting Document")}</Typography>
                     {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
 

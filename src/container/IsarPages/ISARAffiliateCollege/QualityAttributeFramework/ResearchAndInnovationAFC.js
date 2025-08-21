@@ -136,15 +136,21 @@ function ResearchAndInnovationAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  9.1 External Research Grants
+                  {t("9.1 External Research Grants")}
                 </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "Grants other than research projects not to be considered",
-                        "Sponsorship to conferences / seminars, etc. to be avoided",
-                        "The duration of the grant period should fall within the assessment period",
+                        t(
+                          "Grants other than research projects not to be considered"
+                        ),
+                        t(
+                          "Sponsorship to conferences / seminars, etc. to be avoided"
+                        ),
+                        t(
+                          "The duration of the grant period should fall within the assessment period"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -163,10 +169,9 @@ function ResearchAndInnovationAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.1 Number of externally funded research projects through
-                  Government and Non-Government sources such as industry,
-                  corporate houses, international bodies (for non-govt. grants
-                  not less than Rs. 1 lakh each) during the last three years
+                  {t(
+                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -179,7 +184,7 @@ function ResearchAndInnovationAFC({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -269,8 +274,14 @@ function ResearchAndInnovationAFC({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.2 Research Publications</Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                <Typography variant="h6">
+                  {t("9.2 Research Publications")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Calendar year publications to be considered (Jan-Dec)"
+                  )}
+                />
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -283,16 +294,14 @@ function ResearchAndInnovationAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1 Publications per teacher in peer-reviewed journals
-                  listed in Scopus/WoS, journals identified by the university as
-                  per UGC guidelines and in indexed conference proceedings
-                  (external) during the last three years.
+                  {t(
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1.1 Total number of publications in peer-reviewed journals
-                  listed in Scopus/WoS, journals identified by the university as
-                  per UGC guidelines and in indexed conference proceedings
-                  (external) during the last three years
+                  {t(
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -306,16 +315,14 @@ function ResearchAndInnovationAFC({ setCountValue }) {
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2 Number of books published per teacher including Op-Ed
-                  articles, Research Reports/ Policy documents /book chapters
-                  and/or translated in Bhartiya Bhashas during the last three
-                  years
+                  {t(
+                    "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2.1 Total Number of books published per teacher including
-                  Op-Ed articles, Research Reports/ Policy documents /book
-                  chapters and/or translated in Bhartiya Bhashas during the last
-                  three years
+                  {t(
+                    "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -328,15 +335,21 @@ function ResearchAndInnovationAFC({ setCountValue }) {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings",
-                          "Links directing to the journal source-cite website in case of digital journals ",
-                          "First page of books/chapters showing author affiliation and ISBN to be provided",
-                          "any other document in support the claim, if any",
+                          t(
+                            "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings"
+                          ),
+                          t(
+                            "Links directing to the journal source-cite website in case of digital journals"
+                          ),
+                          t(
+                            "First page of books/chapters showing author affiliation and ISBN to be provided"
+                          ),
+                          t("any other document in support the claim, if any"),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

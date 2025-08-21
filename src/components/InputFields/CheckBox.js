@@ -20,6 +20,7 @@ import {
   uploadFile,
   uploadExcelFile,
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { useTranslation } from "react-i18next";
 
 /**
  * Stores values[name] as an array of objects:
@@ -38,7 +39,7 @@ function MultiSelectCheckboxField({
   otherDetailsName,
 }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
-
+  const { t } = useTranslation();
   const raw = getIn(values, name) || [];
   const selected = raw
     .filter((item) => item != null && item.optionId != null)
@@ -271,14 +272,14 @@ function MultiSelectCheckboxField({
                       startIcon={<VisibilityIcon />}
                       onClick={(e) => handleViewFile(e, idx)}
                     >
-                      View File
+                      {t("View_File")}
                     </Button>
                     <Button
                       variant="text"
                       startIcon={<ClearIcon />}
                       onClick={() => handleClear(idx)}
                     >
-                      Clear
+                      {t("Clear")}
                     </Button>
                   </Box>
                 ) : (

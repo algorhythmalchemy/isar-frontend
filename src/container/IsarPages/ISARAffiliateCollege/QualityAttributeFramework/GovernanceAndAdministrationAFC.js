@@ -146,23 +146,31 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.1 Institutional Development Plan
+                    {t("7.1 Institutional Development Plan")}
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.1 The Institution has clearly stated its vision and mission
-                  which are aligned with the Institutional Development Plan
-                  (IDP) / strategic plan through:
+                  {t(
+                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
-                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
-                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    t(
+                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
+                    ),
+                    t(
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
+                    ),
+                    t(
+                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
+                    ),
+                    t(
+                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                    ),
                   ]}
                 />
               </Grid>
@@ -180,22 +188,29 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.2 Effective Leadership</Typography>
+                  <Typography variant="h6">
+                    {t("7.2 Effective Leadership")}
+                  </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.2.1 Effective leadership is reflected in various
-                  Institutional practices through:
+                  {t(
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    "Adequate representation of stakeholders in decision-making",
-                    "Delegation of administrative powers",
-                    "Delegation of financial powers",
-                    "Effective feedback system",
-                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    t(
+                      "Adequate representation of stakeholders in decision-making"
+                    ),
+                    t("Delegation of administrative powers"),
+                    t("Delegation of financial powers"),
+                    t("Effective feedback system"),
+                    t(
+                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
+                    ),
                   ]}
                 />
               </Grid>
@@ -214,23 +229,33 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.3 Quality Assurance System
+                    {t("7.3 Quality Assurance System")}
                   </Typography>
                   <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The institution has a dynamic Internal Quality Assurance Cell
-                  /System and its facets are:
+                  {t(
+                    "The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
-                    "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution",
-                    "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
-                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
-                    "Practice of Quality Circles",
+                    t(
+                      "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
+                    ),
+
+                    t(
+                      "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution"
+                    ),
+                    t(
+                      "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
+                    ),
+                    t(
+                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                    ),
+                    t("Practice of Quality Circles"),
                   ]}
                 />
               </Grid>
@@ -251,27 +276,38 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.4 Student and Employee Welfare
+                    {t("7.4 Student and Employee Welfare")}
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and nonteaching staff which include the following:
+                  {t(
+                    "The Institution has effective welfare measures for teaching and nonteaching staff which include the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field4"
                   value={form7Field4.value}
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
-                    "Subsidized interest/interest free loans for student and employee welfare",
-                    "Health and life insurance schemes",
-                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
-                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
-                    "CAS and other promotion avenues for faculty and staff",
-                    "Safety audit and resultant maintenance for continuous quality living and ambience",
-                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
-                    "Any other, please specify",
+                    t(
+                      "Subsidized interest/interest free loans for student and employee welfare"
+                    ),
+                    t("Health and life insurance schemes"),
+                    t(
+                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
+                    ),
+                    t(
+                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
+                    ),
+                    t("CAS and other promotion avenues for faculty and staff"),
+                    t(
+                      "Safety audit and resultant maintenance for continuous quality living and ambience"
+                    ),
+                    t(
+                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
+                    ),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -290,14 +326,18 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.5 Efforts for Employability
+                    {t("7.5 Efforts for Employability")}
                   </Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
-                          "Avoid programmes conducted as part of the curriculum",
+                          t(
+                            "Attendance and sample certificates of selected activities for the claims made may be sought during verification"
+                          ),
+                          t(
+                            "Avoid programmes conducted as part of the curriculum"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -314,14 +354,16 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   value={form7Field5.value}
                   otherDetailsName="form7Field5OtherDetails"
                   options={[
-                    "Aptitude development",
-                    "Communication development",
-                    "Personality development",
-                    "Life Skills workshops",
-                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
-                    "Mentoring/Career counseling for Employability",
-                    "Job-Ready Courses",
-                    "Any other, please specify",
+                    t("Aptitude development"),
+                    t("Communication development"),
+                    t("Personality development"),
+                    t("Life Skills workshops"),
+                    t(
+                      "Organizing pooled campus interviews / Job Fair/Placement Drives"
+                    ),
+                    t("Mentoring/Career counseling for Employability"),
+                    t("Job-Ready Courses"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -339,13 +381,19 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.6 Grievance Handling</Typography>
+                  <Typography variant="h6">
+                    {t("7.6 Grievance Handling")}
+                  </Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Reports of the management of grievances from the concerned committee/Cell may be sought",
-                          "The mechanism of redressal document to be uploaded and should be available as a document and preferably hosted on the HEI’s website",
+                          t(
+                            "Reports of the management of grievances from the concerned committee/Cell may be sought"
+                          ),
+                          t(
+                            "The mechanism of redressal document to be uploaded and should be available as a document and preferably hosted on the HEI’s website"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -354,21 +402,22 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has the following redressal cells to resolve
-                  grievances
+                  {t(
+                    "The Institution has the following redressal cells to resolve grievances"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field6"
                   value={form7Field6.value}
                   otherDetailsName="form7Field6OtherDetails"
                   options={[
-                    "Complaints committee",
-                    "Anti-Ragging Cell",
-                    "Grievance redressal Cell",
-                    "Ombudsperson",
-                    "Access to e-Samadhan portal",
-                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
-                    "Any other, please specify",
+                    t("Complaints committee"),
+                    t("Anti-Ragging Cell"),
+                    t("Grievance redressal Cell"),
+                    t("Ombudsperson"),
+                    t("Access to e-Samadhan portal"),
+                    t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -386,27 +435,38 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.7 e-Governance</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
+                  <Typography variant="h6">{t("7.7 e-Governance")}</Typography>
+                  <HelpTooltip
+                    title={t(
+                      "Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be"
+                    )}
+                  />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has implemented the policy on Digital India
-                  and its egovernance activities are reflected through:
+                  {t(
+                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName="form7Field7OtherDetails"
                   options={[
-                    "NAD implementation",
-                    "ABC implementation",
-                    "Administration including complaint management and paperless office",
-                    "Finance and Accounts through digital systems",
-                    "Student Admission and Support through e-governance platforms",
-                    "Digital services in augmenting examination section",
-                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                    "Secured IT System",
-                    "Any other, please specify",
+                    t("NAD implementation"),
+                    t("ABC implementation"),
+                    t(
+                      "Administration including complaint management and paperless office"
+                    ),
+                    t("Finance and Accounts through digital systems"),
+                    t(
+                      "Student Admission and Support through e-governance platforms"
+                    ),
+                    t("Digital services in augmenting examination section"),
+                    t(
+                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
+                    ),
+                    t("Secured IT System"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
