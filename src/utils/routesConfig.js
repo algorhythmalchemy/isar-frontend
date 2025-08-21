@@ -203,17 +203,12 @@ const routesConfig = {
   },
   [routes?.ISAR_PROFILE]: {
     guestOnly: false,
-
     protected: true,
-
     allowedRoles: [ROLES?.HEI],
   },
-
   [routes?.ISAR_STUDENT_DETAILS]: {
     guestOnly: false,
-
     protected: true,
-
     allowedRoles: [ROLES?.HEI],
   },
 
@@ -293,6 +288,13 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.COORDINATOR],
   },
+  // TEAMLEAD : IRBA_INSTITUTES_ASSIGN
+  [routes?.IRBAINSTITUTESASSIGN]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.TEAMLEAD],
+  },
+
   [routes?.TICKET_RAISING]: {
     guestOnly: false,
     protected: true,

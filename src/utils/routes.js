@@ -36,6 +36,7 @@ const routes = {
   CHATBOTAGENT: "/chatbot/agent",
   DEAN_TEAMLEAD: "/settings/dean",
   TL_REVIEWER: "/settings/teamlead",
+  IRBAINSTITUTESASSIGN: "/isar/isarassignInstitutes",
 
   // ISAR - University
   ISAR_UNIVERSITY_DASHBOARD: "/isar/university/isardashboard",

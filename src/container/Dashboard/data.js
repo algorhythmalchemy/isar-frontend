@@ -25,6 +25,17 @@ export const sidebarItems = [
     children: [{ text: "manage_irba_assigned", path: routes?.IRBATABLE }],
   },
   {
+    text: "manageisar",
+    type: "accordion",
+    roles: [ROLES?.TEAMLEAD],
+    children: [
+      {
+        text: "manage_isar_assigned_institute",
+        path: routes?.IRBAINSTITUTESASSIGN,
+      },
+    ],
+  },
+  {
     text: "settings",
     roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
     type: "accordion",
