@@ -106,6 +106,7 @@ const routesConfig = {
     guestOnly: false,
     allowedRoles: [ROLES?.HEI],
   },
+
   // ISAR - University
   [routes?.ISAR_UNIVERSITY_DASHBOARD]: {
     guestOnly: false,
@@ -133,6 +134,38 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
   [routes?.ISAR_UNIVERSITY_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Health Science University
+  [routes?.ISAR_HS_UNIVERSITY_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HS_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HS_UNIVERSITY_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HS_UNIVERSITY_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HS_UNIVERSITY_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HS_UNIVERSITY_STUDENT_DETAILS]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.HEI],
