@@ -243,7 +243,7 @@ const IrbaTable = () => {
           ) : (
             <TableRow>
               <StyledTableCell colSpan={8} align="center">
-                Institutes are not yet assigned
+                {t("Institutes are not yet assigned")}
               </StyledTableCell>
             </TableRow>
           )}

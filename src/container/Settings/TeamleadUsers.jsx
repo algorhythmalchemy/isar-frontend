@@ -34,6 +34,7 @@ import {
   createUser,
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 const StyledPaper = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(4),
@@ -43,6 +44,7 @@ const StyledPaper = styled(Paper)(({ theme }) => ({
 }));
 
 export default function TeamLeadUsersPage() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const { userInfo } = useAuth();
   const userId = userInfo?.userId?.toLowerCase();
@@ -299,29 +301,32 @@ export default function TeamLeadUsersPage() {
                 gutterBottom
                 fontWeight={600}
               >
-                Create Reviewer
+                {t("Create Reviewer")}
               </Typography>
               <Box component="form" noValidate onSubmit={formik.handleSubmit}>
                 <Grid container spacing={3}>
-                  {["first Name", "last Name", "email"].map((field) => (
-                    <Grid key={field} size={{ xs: 12 }}>
-                      <TextField
-                        fullWidth
-                        id={field}
-                        name={field}
-                        label={field.replace(/^\w/, (c) => c.toUpperCase())}
-                        value={formik.values[field]}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        error={
-                          formik.touched[field] && Boolean(formik.errors[field])
-                        }
-                        helperText={
-                          formik.touched[field] && formik.errors[field]
-                        }
-                      />
-                    </Grid>
-                  ))}
+                  {[t("First Name"), t("Last Name"), t("Email")].map(
+                    (field) => (
+                      <Grid key={field} size={{ xs: 12 }}>
+                        <TextField
+                          fullWidth
+                          id={field}
+                          name={field}
+                          label={field.replace(/^\w/, (c) => c.toUpperCase())}
+                          value={formik.values[field]}
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          error={
+                            formik.touched[field] &&
+                            Boolean(formik.errors[field])
+                          }
+                          helperText={
+                            formik.touched[field] && formik.errors[field]
+                          }
+                        />
+                      </Grid>
+                    )
+                  )}
 
                   {/* Mobile with digit restriction */}
                   <Grid size={{ xs: 12 }}>
@@ -329,7 +334,7 @@ export default function TeamLeadUsersPage() {
                       fullWidth
                       id="mobile"
                       name="mobile"
-                      label="Mobile"
+                      label={t("Mobile")}
                       value={formik.values.mobile}
                       onChange={(e) => {
                         const value = e.target.value
@@ -350,7 +355,7 @@ export default function TeamLeadUsersPage() {
                   <Grid size={{ xs: 12 }}>
                     <TextField
                       fullWidth
-                      label="Organisation"
+                      label={t("Organisation")}
                       value={orgOptions.length ? orgOptions[0]?.orgName : ""}
                       disabled
                     />
@@ -360,7 +365,7 @@ export default function TeamLeadUsersPage() {
                   <Grid size={{ xs: 12 }}>
                     <TextField
                       fullWidth
-                      label="Role Group"
+                      label={t("Role Group")}
                       value={defaultRoleGroupName}
                       disabled
                     />
@@ -369,7 +374,7 @@ export default function TeamLeadUsersPage() {
                   {/* Role */}
                   <Grid size={{ xs: 12 }}>
                     <FormControl fullWidth>
-                      <InputLabel id="roleId-label">Role</InputLabel>
+                      <InputLabel id="roleId-label">{t("Role")}</InputLabel>
                       <Select
                         labelId="roleId-label"
                         id="roleId"
@@ -401,7 +406,7 @@ export default function TeamLeadUsersPage() {
                         textTransform: "none",
                       }}
                     >
-                      Create Reviewer
+                      {t("Create Reviewer")}
                     </Button>
                   </Grid>
                 </Grid>
@@ -440,7 +445,7 @@ export default function TeamLeadUsersPage() {
               gutterBottom
               fontWeight={600}
             >
-              List of Reviewers
+              {t("List of Reviewers")}
             </Typography>
 
             {/* Search Box */}
@@ -449,7 +454,7 @@ export default function TeamLeadUsersPage() {
                 fullWidth
                 variant="outlined"
                 size="small"
-                placeholder="Search by User ID or Mobile..."
+                placeholder={t("Search by User ID or Mobile...")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -467,7 +472,7 @@ export default function TeamLeadUsersPage() {
                           onClick={() => handleSort(col)}
                         >
                           <strong>
-                            {col === "userId" ? "User ID" : "Mobile"}
+                            {col === "userId" ? t("User ID") : t("Mobile")}
                           </strong>
                         </TableSortLabel>
                       </TableCell>

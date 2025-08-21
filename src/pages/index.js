@@ -7,8 +7,10 @@ import Coordinator from "@/container/CoordiratorDashboard";
 import AdminDashboard from "@/container/Dashboard/DashboardAdmin";
 import CoordinatorDashboard from "@/container/Dashboard/DashboardCoordinator";
 import HEIDashboard from "@/container/Dashboard/DashboardHEI";
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
+  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
 
@@ -24,7 +26,7 @@ export default function Home() {
 
       {/* Optional fallback for unknown roles */}
       {!["admin", "coordinator", "hei", "finance"].includes(userRole) && (
-        <div>No dashboard available for this role.</div>
+        <div>{t("No dashboard available for this role.")}</div>
       )}
     </>
   );

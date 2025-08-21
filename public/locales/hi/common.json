@@ -1666,5 +1666,14 @@
   "8.4.1 Number of external academic awards and recognitions received by the students during the last three years": "8.4.1 पिछले तीन वर्षों के दौरान छात्रों द्वारा प्राप्त बाहरी शैक्षणिक पुरस्कारों और मान्यताओं की संख्या",
   "8.4.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years": "8.4.2 पिछले तीन वर्षों के दौरान छात्रों के लिए अंतर-विश्वविद्यालय/राज्य/राष्ट्रीय कार्यक्रमों में विस्तारित पाठ्यक्रम गतिविधियों और खेलों के लिए बाहरी पुरस्कारों/पदक की संख्या",
   "8.5 Learning Experience (Student and Alumni Feedback survey)": "8.5 सीखने का अनुभव (छात्र और पूर्व छात्र प्रतिक्रिया सर्वेक्षण)",
-  "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAFC along with the online submission of QAF": "पिछले तीन वर्षों के दौरान रोल पर सभी छात्रों और पूर्व छात्रों के डेटाबेस को डेटा टेम्पलेट के अनुसार तैयार करने और क्यूएएफ के ऑनलाइन जमा करने के साथ-साथ एनएएएफसी के साथ साझा करने की आवश्यकता है"
+  "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAFC along with the online submission of QAF": "पिछले तीन वर्षों के दौरान रोल पर सभी छात्रों और पूर्व छात्रों के डेटाबेस को डेटा टेम्पलेट के अनुसार तैयार करने और क्यूएएफ के ऑनलाइन जमा करने के साथ-साथ एनएएएफसी के साथ साझा करने की आवश्यकता है",
+  "No dashboard available for this role.": "इस भूमिका के लिए कोई डैशबोर्ड उपलब्ध नहीं है",
+  "Create Team Lead": "टीम लीड बनाएँ",
+  "Organisation": "संगठन",
+  "List of Team Leads": "टीम लीड्स की सूची",
+  "Search by User ID or Mobile...": "यूजर आईडी या मोबाइल से खोजें",
+  "User ID": "उपयोगकर्ता आईडी",
+  "Institutes are not yet assigned": "संस्थान अभी तक आवंटित नहीं किए गए हैं",
+  "Create Reviewer": "समीक्षक बनाएँ",
+  "List of Reviewers": "समीक्षकों की सूची"
 }
