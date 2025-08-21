@@ -30,7 +30,7 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
-} from "../ISARAffiliateAPIServices.js";
+} from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -39,17 +39,15 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import routes from "@/utils/routes";
 
 // Section A Forms
-const CurriculamAFC = lazy(() => import("./CurriculamAFC.js"));
-const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesAFC.js"));
-const InfrastructureAFC = lazy(() => import("./InfrastructureAFC.js"));
-const FinancialResourcesAFC = lazy(() => import("./FinancialResourcesAFC.js"));
+const CurriculamAFC = lazy(() => import("./CurriculamAFC"));
+const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesAFC"));
+const InfrastructureAFC = lazy(() => import("./InfrastructureAFC"));
+const FinancialResourcesAFC = lazy(() => import("./FinancialResourcesAFC"));
 // Section B Forms
-const LearningAndTeachingAFC = lazy(() =>
-  import("./LearningAndTeachingAFC.js")
-);
-const ExtendedCurricularAFC = lazy(() => import("./ExtendedCurricularAFC.js"));
+const LearningAndTeachingAFC = lazy(() => import("./LearningAndTeachingAFC"));
+const ExtendedCurricularAFC = lazy(() => import("./ExtendedCurricularAFC"));
 const GovernanceAndAdministrationAFC = lazy(() =>
-  import("./GovernanceAndAdministrationAFC.js")
+  import("./GovernanceAndAdministrationAFC")
 );
 // Section C Forms
 const StudentOutcomesAFC = lazy(() => import("./StudentOutcomesAFC"));

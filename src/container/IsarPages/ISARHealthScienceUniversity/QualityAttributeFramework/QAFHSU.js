@@ -30,7 +30,7 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
-} from "../ISARHealthSeienceUniversityAPIServices.js";
+} from "../ISARHealthSeienceUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -39,15 +39,15 @@ import { setHSUniversityStep } from "@/store/isarHSUSlice";
 import routes from "@/utils/routes";
 
 // Section A Forms
-const CurriculamHSU = lazy(() => import("./CurriculamHSU.js"));
-const FacultyResourcesHSU = lazy(() => import("./FacultyResourcesHSU.js"));
-const InfrastructureHSU = lazy(() => import("./InfrastructureHSU.js"));
-const FinancialResourcesHSU = lazy(() => import("./FinancialResourcesHSU.js"));
+const CurriculamHSU = lazy(() => import("./CurriculamHSU"));
+const FacultyResourcesHSU = lazy(() => import("./FacultyResourcesHSU"));
+const InfrastructureHSU = lazy(() => import("./InfrastructureHSU"));
+const FinancialResourcesHSU = lazy(() => import("./FinancialResourcesHSU"));
 // Section B Forms
-const LearningTeachingHSU = lazy(() => import("./LearningAndTeachingHSU.js"));
-const ExtendedCurricularHSU = lazy(() => import("./ExtendedCurricularHSU.js"));
+const LearningTeachingHSU = lazy(() => import("./LearningAndTeachingHSU"));
+const ExtendedCurricularHSU = lazy(() => import("./ExtendedCurricularHSU"));
 const GovernanceAndAdministrationHSU = lazy(() =>
-  import("./GovernanceAndAdministrationHSU.js")
+  import("./GovernanceAndAdministrationHSU")
 );
 // Section C Forms
 const StudentOutcomesHSU = lazy(() => import("./StudentOutcomesHSU"));
