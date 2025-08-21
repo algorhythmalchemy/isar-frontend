@@ -46,6 +46,18 @@ const routes = {
   ISAR_UNIVERSITY_QAF: "/isar/university/qaf",
   ISAR_UNIVERSITY_STUDENT_DETAILS: "/isar/university/studentdetails",
 
+  // ISAR - Health Science University
+  ISAR_HS_UNIVERSITY_DASHBOARD: "/isar/healthscienceuniversity/isardashboard",
+  ISAR_HS_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/healthscienceuniversity/profileofuniversity",
+  ISAR_HS_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/healthscienceuniversity/executivesummary",
+  ISAR_HS_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/healthscienceuniversity/extendedprofile",
+  ISAR_HS_UNIVERSITY_QAF: "/isar/healthscienceuniversity/qaf",
+  ISAR_HS_UNIVERSITY_STUDENT_DETAILS:
+    "/isar/healthscienceuniversity/studentdetails",
+
   // ISAR - Affiliate College
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
   ISAR_COLLEGE_PROFILE_OF_COLLEGE:

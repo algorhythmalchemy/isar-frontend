@@ -68,7 +68,7 @@ const StudentDetailsAFC = () => {
     uploads: Yup.array().of(
       Yup.object().shape({
         file: Yup.mixed()
-          .required("File is required")
+          .required(t("File is required"))
           .test("fileFormat", "Only .xls or .xlsx allowed", (value) =>
             value ? /\.(xls|xlsx)$/i.test(value.name) : false
           ),
@@ -80,6 +80,22 @@ const StudentDetailsAFC = () => {
     initialValues,
     validationSchema,
     onSubmit: (values) => {
+      // Prevent submit if any upload is missing/failed
+      const hasErrors = values.uploads.some((_, index) => {
+        const status = uploadStatus[index];
+        return !status?.success;
+      });
+
+      if (hasErrors) {
+        notify({
+          message: "Please fix all upload errors before submitting.",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "right" },
+        });
+        return;
+      }
+
+      // Build payload only when all uploads are valid
       const payload = {
         studentData: [],
         alumniData: [],
@@ -87,24 +103,22 @@ const StudentDetailsAFC = () => {
 
       values.uploads.forEach((upload, index) => {
         const status = uploadStatus[index];
-        if (status?.success) {
-          if (upload.purpose === "STUDENT_SURVEY") {
-            payload.studentData.push({
-              purpose: upload.purpose,
-              fileId: status.mediaId,
-              previewUrl: status.previewUrl,
-              optionId: "0",
-              questionId: "0",
-            });
-          } else if (upload.purpose === "ALUMNI_SURVEY") {
-            payload.alumniData.push({
-              purpose: upload.purpose,
-              fileId: status.mediaId,
-              previewUrl: status.previewUrl,
-              optionId: "1",
-              questionId: "1",
-            });
-          }
+        if (upload.purpose === "STUDENT_SURVEY") {
+          payload.studentData.push({
+            purpose: upload.purpose,
+            fileId: status.mediaId,
+            previewUrl: status.previewUrl,
+            optionId: "0",
+            questionId: "0",
+          });
+        } else if (upload.purpose === "ALUMNI_SURVEY") {
+          payload.alumniData.push({
+            purpose: upload.purpose,
+            fileId: status.mediaId,
+            previewUrl: status.previewUrl,
+            optionId: "1",
+            questionId: "1",
+          });
         }
       });
 
@@ -367,7 +381,7 @@ const StudentDetailsAFC = () => {
     t("Please Ensure that Excel File contain only 1 Sheet."),
     t("Sample images of Excel File: Correct ✅ Wrong ❌"),
     t("All fields are Mandatory"),
-    t('"Email ID" and "Enrollment ID" must be unique'),
+    t("Email ID and Enrollment ID must be unique"),
     t("Do not use formulas in excel sheet."),
     t("Do not use single quotes or special characters in excel sheet."),
     t("Please enter Year of joining in yyyy format."),
@@ -377,7 +391,7 @@ const StudentDetailsAFC = () => {
     isButtonGroup: true,
     downloadData: [
       {
-        label: "Student File Downloads",
+        label: t("Student File Downloads"),
         files: [
           {
             label: "(.xlsx)",
@@ -392,7 +406,7 @@ const StudentDetailsAFC = () => {
         ],
       },
       {
-        label: "Alumni File Downloads",
+        label: t("Alumni File Downloads"),
         files: [
           {
             label: "(.xlsx)",
@@ -409,6 +423,11 @@ const StudentDetailsAFC = () => {
     ],
     onDownloadClick: handleDownloadSample,
   };
+
+  // Disable submit if any file is missing/failed
+  const isSubmitDisabled =
+    formik.isSubmitting ||
+    formik.values.uploads.some((_, index) => !uploadStatus[index]?.success);
 
   return (
     <Box p={2}>
@@ -461,7 +480,7 @@ const StudentDetailsAFC = () => {
                           />
                           <TextField
                             fullWidth
-                            placeholder="Choose a file"
+                            placeholder={t("Choose a file")}
                             name={`uploads.${index}.file`}
                             value={upload.file ? upload.file.name : ""}
                             onClick={() => {
@@ -471,6 +490,7 @@ const StudentDetailsAFC = () => {
                               readOnly: true,
                               endAdornment: (
                                 <InputAdornment position="end">
+                                  {/* Upload button */}
                                   <IconButton
                                     onClick={(e) => {
                                       e.stopPropagation();
@@ -482,6 +502,19 @@ const StudentDetailsAFC = () => {
                                   >
                                     <CloudUploadIcon />
                                   </IconButton>
+
+                                  {/* Clear button */}
+                                  {upload.file && (
+                                    <IconButton
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleRemoveFile(index);
+                                      }}
+                                      color="error"
+                                    >
+                                      <ClearIcon />
+                                    </IconButton>
+                                  )}
                                 </InputAdornment>
                               ),
                             }}
@@ -493,7 +526,7 @@ const StudentDetailsAFC = () => {
                               !uploadStatus[index]?.success &&
                               !uploadStatus[index]?.errorMessages?.length &&
                               upload.file
-                                ? "Click the upload icon to upload the file"
+                                ? t("Click the upload icon to upload the file")
                                 : formik.touched.uploads?.[index]?.file &&
                                   formik.errors.uploads?.[index]?.file
                             }
@@ -616,6 +649,7 @@ const StudentDetailsAFC = () => {
                   type="submit"
                   variant="contained"
                   endIcon={<ArrowForwardIcon />}
+                  disabled={isSubmitDisabled}
                 >
                   {t("Save & Next")}
                 </Button>

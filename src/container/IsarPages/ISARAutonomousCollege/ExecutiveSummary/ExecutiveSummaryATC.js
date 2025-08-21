@@ -44,7 +44,7 @@ const ExecutiveSummaryATC = () => {
     },
     validationSchema: Yup.object({
       visionMissionHistory: Yup.string()
-        .required("This section is required")
+        .required(t("This section is required"))
         .test(
           "maxWords",
           `Maximum ${maxWords} words allowed`,
@@ -54,7 +54,7 @@ const ExecutiveSummaryATC = () => {
           }
         ),
       achievementResearchDevelopment: Yup.string()
-        .required("This section is required")
+        .required(t("This section is required"))
         .test(
           "maxWords",
           `Maximum ${maxWords} words allowed`,
@@ -64,7 +64,7 @@ const ExecutiveSummaryATC = () => {
           }
         ),
       strengthWeaknessOpportunitiesChallenges: Yup.string()
-        .required("This section is required")
+        .required(t("This section is required"))
         .test(
           "maxWords",
           `Maximum ${maxWords} words allowed`,
@@ -74,7 +74,7 @@ const ExecutiveSummaryATC = () => {
           }
         ),
       futureStrategicInititives: Yup.string()
-        .required("This section is required")
+        .required(t("This section is required"))
         .test(
           "maxWords",
           `Maximum ${maxWords} words allowed`,

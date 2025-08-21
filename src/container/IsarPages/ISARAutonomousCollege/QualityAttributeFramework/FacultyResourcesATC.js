@@ -538,9 +538,9 @@ const FacultyResourcesATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {
+                  {t(
                     "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  }
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText

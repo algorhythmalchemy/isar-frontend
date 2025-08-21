@@ -1118,11 +1118,11 @@ const QAFATC = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: "A. Input Attribute",
+      header: t("A. Input Attribute"),
       sections: [
         {
           key: "curriculum",
-          title: "1. Curriculum",
+          title: t("1. Curriculum"),
           questions: 8,
           form: CurriculamATC,
           total: curriculumFormCount,
@@ -1130,7 +1130,7 @@ const QAFATC = () => {
         },
         {
           key: "faculty",
-          title: "2. Faculty Resources",
+          title: t("2. Faculty Resources"),
           questions: 3,
           form: FacultyResourcesATC,
           total: facultyFormCount,
@@ -1138,7 +1138,7 @@ const QAFATC = () => {
         },
         {
           key: "infrastructure",
-          title: "3. Infrastructure",
+          title: t("3. Infrastructure"),
           questions: 5,
           form: InfrastructureATC,
           total: infrastructureFormCount,
@@ -1146,7 +1146,7 @@ const QAFATC = () => {
         },
         {
           key: "financial",
-          title: "4. Financial Resources & Management",
+          title: t("4. Financial Resources & Management"),
           questions: 1,
           form: FinancialResourcesATC,
           total: financialFormCount,
@@ -1155,11 +1155,11 @@ const QAFATC = () => {
       ],
     },
     {
-      header: "B. Process Attribute",
+      header: t("B. Process Attribute"),
       sections: [
         {
           key: "learningTeaching",
-          title: "5. Learning & Teaching",
+          title: t("5. Learning & Teaching"),
           questions: 7,
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
@@ -1167,7 +1167,7 @@ const QAFATC = () => {
         },
         {
           key: "extendedCurricular",
-          title: "6. Extended Curricular Engagements",
+          title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularATC,
           total: extendedFormCount,
@@ -1175,7 +1175,7 @@ const QAFATC = () => {
         },
         {
           key: "Governance",
-          title: "7. Governance & Administration",
+          title: t("7. Governance & Administration"),
           questions: 8,
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
@@ -1184,11 +1184,11 @@ const QAFATC = () => {
       ],
     },
     {
-      header: "C. Outcome Attribute",
+      header: t("C. Outcome Attribute"),
       sections: [
         {
           key: "studentOutcomes",
-          title: "8. Student Outcomes",
+          title: t("8. Student Outcomes"),
           questions: 4,
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
@@ -1196,7 +1196,7 @@ const QAFATC = () => {
         },
         {
           key: "researchInnovationOutcomes",
-          title: "9. Research & Innovation Outcomes",
+          title: t("9. Research & Innovation Outcomes"),
           questions: 4,
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
@@ -1204,7 +1204,7 @@ const QAFATC = () => {
         },
         {
           key: "sustainabilityOutcomes",
-          title: "10. Sustainability Outcomes",
+          title: t("10. Sustainability Outcomes"),
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
@@ -1213,11 +1213,11 @@ const QAFATC = () => {
       ],
     },
     {
-      header: "D. Extended Attribute",
+      header: t("D. Extended Attribute"),
       sections: [
         {
           key: "uniquenessImpact",
-          title: "11. Uniqueness & Impact",
+          title: t("11. Uniqueness & Impact"),
           questions: 1,
           form: UniquenessImpactATC,
           total: uniquenessFormCount,

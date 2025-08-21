@@ -80,6 +80,22 @@ const StudentDetailsU = () => {
     initialValues,
     validationSchema,
     onSubmit: (values) => {
+      // Prevent submit if any upload is missing/failed
+      const hasErrors = values.uploads.some((_, index) => {
+        const status = uploadStatus[index];
+        return !status?.success;
+      });
+
+      if (hasErrors) {
+        notify({
+          message: "Please fix all upload errors before submitting.",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "right" },
+        });
+        return;
+      }
+
+      // Build payload only when all uploads are valid
       const payload = {
         studentData: [],
         alumniData: [],
@@ -87,24 +103,22 @@ const StudentDetailsU = () => {
 
       values.uploads.forEach((upload, index) => {
         const status = uploadStatus[index];
-        if (status?.success) {
-          if (upload.purpose === "STUDENT_SURVEY") {
-            payload.studentData.push({
-              purpose: upload.purpose,
-              fileId: status.mediaId,
-              previewUrl: status.previewUrl,
-              optionId: "0",
-              questionId: "0",
-            });
-          } else if (upload.purpose === "ALUMNI_SURVEY") {
-            payload.alumniData.push({
-              purpose: upload.purpose,
-              fileId: status.mediaId,
-              previewUrl: status.previewUrl,
-              optionId: "1",
-              questionId: "1",
-            });
-          }
+        if (upload.purpose === "STUDENT_SURVEY") {
+          payload.studentData.push({
+            purpose: upload.purpose,
+            fileId: status.mediaId,
+            previewUrl: status.previewUrl,
+            optionId: "0",
+            questionId: "0",
+          });
+        } else if (upload.purpose === "ALUMNI_SURVEY") {
+          payload.alumniData.push({
+            purpose: upload.purpose,
+            fileId: status.mediaId,
+            previewUrl: status.previewUrl,
+            optionId: "1",
+            questionId: "1",
+          });
         }
       });
 
@@ -410,6 +424,11 @@ const StudentDetailsU = () => {
     onDownloadClick: handleDownloadSample,
   };
 
+  // Disable submit if any file is missing/failed
+  const isSubmitDisabled =
+    formik.isSubmitting ||
+    formik.values.uploads.some((_, index) => !uploadStatus[index]?.success);
+
   return (
     <Box p={2}>
       {/* Instructions & Download sample section */}
@@ -471,6 +490,7 @@ const StudentDetailsU = () => {
                               readOnly: true,
                               endAdornment: (
                                 <InputAdornment position="end">
+                                  {/* Upload button */}
                                   <IconButton
                                     onClick={(e) => {
                                       e.stopPropagation();
@@ -482,6 +502,19 @@ const StudentDetailsU = () => {
                                   >
                                     <CloudUploadIcon />
                                   </IconButton>
+
+                                  {/* Clear button */}
+                                  {upload.file && (
+                                    <IconButton
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleRemoveFile(index);
+                                      }}
+                                      color="error"
+                                    >
+                                      <ClearIcon />
+                                    </IconButton>
+                                  )}
                                 </InputAdornment>
                               ),
                             }}
@@ -616,6 +649,7 @@ const StudentDetailsU = () => {
                   type="submit"
                   variant="contained"
                   endIcon={<ArrowForwardIcon />}
+                  disabled={isSubmitDisabled}
                 >
                   {t("Save & Next")}
                 </Button>

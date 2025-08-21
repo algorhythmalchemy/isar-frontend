@@ -557,7 +557,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "(Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF)"
+                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
                   )}
                 </Typography>
               </Grid>

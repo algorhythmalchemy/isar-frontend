@@ -383,7 +383,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution effectively implements measures to conserve resources and manage waste through:"
+                    "The institution effectively implements measures to conserve resources and manage waste through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -391,12 +391,14 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
-                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
-                    "Waste water recycling and management",
-                    "Segregation of Solid Waste at Source",
-                    "Bio-Waste Management",
-                    "e-Waste Management",
-                    "Paper waste recycling",
+                    t(
+                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
+                    ),
+                    t("Waste water recycling and management"),
+                    t("Segregation of Solid Waste at Source"),
+                    t("Bio-Waste Management"),
+                    t("e-Waste Management"),
+                    t("Paper waste recycling"),
                   ]}
                 />
               </Grid>
@@ -433,7 +435,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -442,11 +444,11 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    "Solar energy",
-                    "Biogas plant",
-                    "Sensor-based energy conservation",
-                    "Use of LED bulbs/ power efficient equipment",
-                    "Any other, please specify",
+                    t("Solar energy"),
+                    t("Biogas plant"),
+                    t("Sensor-based energy conservation"),
+                    t("Use of LED bulbs/ power efficient equipment"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -472,7 +474,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -480,10 +482,10 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    "Green Audit",
-                    "Energy Audit",
-                    "Maintaining Clean and Green Campus",
-                    "Use of electric vehicles",
+                    t("Green Audit"),
+                    t("Energy Audit"),
+                    t("Maintaining Clean and Green Campus"),
+                    t("Use of electric vehicles"),
                   ]}
                 />
               </Grid>

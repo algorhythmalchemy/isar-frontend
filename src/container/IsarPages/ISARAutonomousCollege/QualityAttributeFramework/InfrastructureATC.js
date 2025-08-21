@@ -543,13 +543,13 @@ const InfrastructureATC = ({ setCountValue }) => {
               value={form3Infrastructure3.value}
               otherDetailsName="form3Infrastructure3Other"
               options={[
-                "e – journals / consortia membership/subscription",
-                "Membership/subscription of e – Shodh Sindhu",
-                "Discipline-specific Databases",
-                "Plagiarism Check software",
-                "Licensed statistical software",
-                "Discipline-specific simulation software",
-                "Any other, please specify",
+                t("e – journals / consortia membership/subscription"),
+                t("Membership/subscription of e – Shodh Sindhu"),
+                t("Discipline-specific Databases"),
+                t("Plagiarism Check software"),
+                t("Licensed statistical software"),
+                t("Discipline-specific simulation software"),
+                t("Any other, please specify"),
               ]}
             />
           </CardContent>
@@ -586,7 +586,7 @@ const InfrastructureATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form3Infrastructure4.name}
                     value={form3Infrastructure4.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -619,7 +619,7 @@ const InfrastructureATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form3Infrastructure42.name}
                     value={form3Infrastructure42.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -722,19 +722,27 @@ const InfrastructureATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
+                "The institution has Divyangjan-friendly, barrier- free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                "Divyangjan-friendly washrooms",
-                "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                "website, screen-reading software, mechanized equipment",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                t(
+                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
+                ),
+                t("Divyangjan-friendly washrooms"),
+                t(
+                  "Signage including tactile path, lights, display boards and sign posts"
+                ),
+                t(
+                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                ),
+                t("website, screen-reading software, mechanized equipment"),
+                t(
+                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                ),
               ]}
             />
           </CardContent>
