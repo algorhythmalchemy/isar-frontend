@@ -85,6 +85,7 @@ const routes = {
   //tickets Rasing Routes
   TICKET_RAISING: "/ticket/ticketraising",
   TICKET_RESLOVED: "/ticket/ticketresloved",
+  TICKET_VIEW: "/ticket/viewticket",
 
   //admin support 24/7
   ADMIN_24_7: "/admin/adminsupport",

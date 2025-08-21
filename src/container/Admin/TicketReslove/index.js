@@ -2,10 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Box,
   Typography,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
   Table,
   TableContainer,
   Paper,
@@ -18,6 +14,13 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Select,
+  MenuItem,
+  InputLabel,
+  FormControl,
+  OutlinedInput,
+  Checkbox,
+  ListItemText,
   TextField,
 } from "@mui/material";
 import { useFormik } from "formik";
@@ -30,12 +33,14 @@ import {
   PreviewFile,
   ReplayMeassageTicket,
   GetReplayDataAdmin,
+  getTicketCategory,
 } from "@/lib/axiosApiServices";
 import AdminReplyDialog from "./AdminReplyDialog";
+import { useRouter } from "next/router";
 
+const priorityOptions = ["low", "medium", "high", "urgent"];
 export default function TicketPage() {
   const { userInfo } = useAuth();
-
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState(null);
@@ -46,6 +51,60 @@ export default function TicketPage() {
   const [seeImage, setSeeImage] = useState("");
   const fileInputRef = useRef(null);
   const [replayData, setReplayData] = useState([]);
+  const [expandedRows, setExpandedRows] = React.useState({});
+  const [searchText, setSearchText] = React.useState("");
+  const [selectedPriorities, setSelectedPriorities] = React.useState([]);
+  const [selectedCategories, setSelectedCategories] = React.useState([]);
+  const [categoryOptions, setCategoryOptions] = React.useState([]);
+
+  const router = useRouter();
+
+  const priorityColors = {
+    low: "#198754 ",
+    medium: " #ffc107",
+    high: "#0d6efd ",
+    urgent: "#dc3545 ",
+  };
+  const statusColors = {
+    open: "#198754 ",
+    closed: "#ffc107",
+  };
+
+  // Filter tickets based on selected filters
+  const filteredTickets = ticketData.filter((ticket) => {
+    const matchesSearch = ticket.ticketId
+      .toLowerCase()
+      .includes(searchText.toLowerCase());
+
+    const matchesPriority =
+      selectedPriorities.length === 0 ||
+      selectedPriorities.includes(ticket.priority.toLowerCase());
+
+    const matchesCategory =
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(ticket.categoryId); // Use ticket.categoryId instead of categoryName
+
+    return matchesSearch && matchesPriority && matchesCategory;
+  });
+
+  const formik = useFormik({
+    initialValues: { response: "", image: null },
+    validationSchema: Yup.object({
+      response: Yup.string().required("Message is required"),
+    }),
+    onSubmit: (values, { resetForm }) => {
+      const payload = {
+        ticketId: selectedTicket?.ticketId,
+        userId: selectedTicket?.createdByUserId,
+        message: values.response,
+        isInternal: false,
+        mediaIds: values.image ? [values.image] : [],
+      };
+      ReplayMessage(payload);
+      resetForm();
+      setOpen(false);
+    },
+  });
 
   const handleOpenView = (data) => {
     setTicketReslovdopen(data);
@@ -108,51 +167,133 @@ export default function TicketPage() {
     }
   };
 
-  const formik = useFormik({
-    initialValues: { response: "", image: null },
-    validationSchema: Yup.object({
-      response: Yup.string().required("Message is required"),
-    }),
-    onSubmit: (values, { resetForm }) => {
-      const payload = {
-        ticketId: selectedTicket?.ticketId,
-        userId: selectedTicket?.createdByUserId,
-        message: values.response,
-        isInternal: false,
-        mediaIds: values.image ? [values.image] : [],
-      };
-      ReplayMessage(payload);
-      resetForm();
-      setOpen(false);
-    },
-  });
-
-  const handleFilterChange = (e) => setFilter(e.target.value);
-
-  const handleReplyClick = async (ticket) => {
-    try {
-      const res = await GetReplayDataAdmin(ticket?.ticketId);
-      setReplayData(res?.data);
-    } catch (error) {
-      console.error(error);
-    }
-    setSelectedTicket(ticket);
-    setOpen(true);
-  };
   const handleClose = () => {
     setOpen(false);
     formik.resetForm();
+  };
+
+  const toggleShow = (ticketId, field) => {
+    const key = `${ticketId}-${field}`;
+    setExpandedRows((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
+
+  // Handle multi-select changes
+  const handlePriorityChange = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setSelectedPriorities(typeof value === "string" ? value.split(",") : value);
+  };
+
+  const handleCategoryChange = (event) => {
+    const {
+      target: { value },
+    } = event;
+    const selected = typeof value === "string" ? value.split(",") : value;
+    setSelectedCategories(selected);
+  };
+
+  const handleSearchChange = (event) => {
+    setSearchText(event.target.value);
   };
 
   useEffect(() => {
     if (userInfo?.family_name) fetchTickets();
   }, [userInfo?.family_name]);
 
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const res = await getTicketCategory("all"); // not undefined
+        setCategoryOptions(res.data); // depends on your API structure
+      } catch (error) {
+        console.error("Failed to fetch categories", error);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
         Issue Management System
       </Typography>
+      {/* Filters */}
+      <Box
+        sx={{
+          display: "flex",
+          gap: 2,
+          mb: 3,
+          flexWrap: "wrap",
+          alignItems: "center",
+        }}
+      >
+        <TextField
+          label="Search"
+          variant="outlined"
+          value={searchText}
+          onChange={handleSearchChange}
+          sx={{ minWidth: 200 }}
+          placeholder="Search by Ticket Id..."
+        />{" "}
+        <FormControl sx={{ minWidth: 200 }}>
+          {" "}
+          <InputLabel id="priority-multi-select-label">
+            Priority
+          </InputLabel>{" "}
+          <Select
+            labelId="priority-multi-select-label"
+            multiple
+            value={selectedPriorities}
+            onChange={handlePriorityChange}
+            input={<OutlinedInput label="Priority" />}
+            renderValue={(selected) => selected.join(", ")}
+          >
+            {" "}
+            {priorityOptions.map((priority) => (
+              <MenuItem key={priority} value={priority}>
+                {" "}
+                <Checkbox
+                  checked={selectedPriorities.indexOf(priority) > -1}
+                />{" "}
+                <ListItemText
+                  primary={priority.charAt(0).toUpperCase() + priority.slice(1)}
+                />{" "}
+              </MenuItem>
+            ))}{" "}
+          </Select>{" "}
+        </FormControl>{" "}
+        <FormControl sx={{ minWidth: 200 }}>
+          <InputLabel id="category-multi-select-label">Category</InputLabel>
+          <Select
+            labelId="category-multi-select-label"
+            multiple
+            value={selectedCategories}
+            onChange={handleCategoryChange}
+            input={<OutlinedInput label="Category" />}
+            renderValue={(selected) =>
+              categoryOptions
+                .filter((cat) => selected.includes(cat.categoryId))
+                .map((cat) => cat.name)
+                .join(", ")
+            }
+          >
+            {categoryOptions.map((category) => (
+              <MenuItem key={category.categoryId} value={category.categoryId}>
+                <Checkbox
+                  checked={selectedCategories.includes(category.categoryId)}
+                />
+                <ListItemText primary={category.name} />
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </Box>
+
       <TableContainer
         component={Paper}
         sx={{ border: 1, borderColor: "divider" }}
@@ -162,14 +303,14 @@ export default function TicketPage() {
             <TableRow sx={{ backgroundColor: "primary.main" }}>
               {[
                 "S.No",
-                // "Ticket Id",
+                "Ticket Id",
                 "Category",
                 "Title",
                 // "Subject",
-                "Description",
-                "Image",
+                // "Description",
+                // "Image",
                 "Priority",
-                // "Status",
+                "Status",
                 "Action",
               ].map((h) => (
                 <TableCell
@@ -186,58 +327,108 @@ export default function TicketPage() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {ticketData.length > 0 ? (
-              ticketData.map((row, idx) => (
+            {filteredTickets.length > 0 ? (
+              filteredTickets.map((row, idx) => (
                 <TableRow key={row.id}>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {idx + 1}
                   </TableCell>
-                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.ticketId}
-                  </TableCell> */}
+                  </TableCell>
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.categoryName}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {row.title}
-                  </TableCell>
                   {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {row.subject}
+                    {row.title}
                   </TableCell> */}
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {row.description}
-                  </TableCell>
+                    {(() => {
+                      const isLong = row.title.length > 10;
+                      const key = `${row.ticketId}-title`;
+                      const showFull = expandedRows[key] || false;
+                      const displayedText =
+                        showFull || !isLong
+                          ? row.title
+                          : `${row.title.slice(0, 50)}...`;
 
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
-                    {row.mediaIds?.length > 0 ? (
-                      <Button
-                        size="small"
-                        sx={{ ml: 1 }}
-                        onClick={(e) =>
-                          handlePreview(
-                            e,
-                            row.mediaIds[row.mediaIds.length - 1]
-                          )
-                        }
-                      >
-                        View Image
-                      </Button>
-                    ) : (
-                      "NA"
-                    )}
+                      return (
+                        <>
+                          {displayedText}
+                          {isLong && (
+                            <Button
+                              onClick={() => toggleShow(row.ticketId, "title")}
+                              variant="text"
+                              size="small"
+                            >
+                              {showFull ? "Show Less" : "Show More"}
+                            </Button>
+                          )}
+                        </>
+                      );
+                    })()}
                   </TableCell>
+                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                    {(() => {
+                      const isLong = row.description?.length > 30;
+                      const key = `${row.ticketId}-description`;
+                      const showFull = expandedRows[key] || false;
+                      const displayedText =
+                        showFull || !isLong
+                          ? row.description
+                          : `${row.description.slice(0, 10)}...`;
 
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                      return (
+                        <>
+                          {displayedText}
+                          {isLong && (
+                            <Button
+                              onClick={() =>
+                                toggleShow(row.ticketId, "description")
+                              }
+                              variant="text"
+                              size="small"
+                              sx={{ marginLeft: 1, textTransform: "none" }}
+                            >
+                              {showFull ? "Show Less" : "Show More"}
+                            </Button>
+                          )}
+                        </>
+                      );
+                    })()}
+                  </TableCell> */}
+
+                  <TableCell
+                    sx={{
+                      borderRight: 1,
+                      borderColor: "divider",
+                      color: priorityColors[row.priority.toLowerCase()],
+                    }}
+                  >
                     {row.priority}
                   </TableCell>
-                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+
+                  <TableCell
+                    sx={{
+                      borderRight: 1,
+                      borderColor: "divider",
+                      color: statusColors[row.status.toLowerCase()],
+                    }}
+                  >
                     {row.status}
-                  </TableCell> */}
+                  </TableCell>
                   <TableCell>
                     <Button
                       size="small"
-                      onClick={() => handleReplyClick(row)}
                       variant="contained"
+                      onClick={() => {
+                        router.push({
+                          pathname: "/ticket/viewticket",
+                          query: {
+                            ticketId: row.ticketId,
+                          },
+                        });
+                      }}
                     >
                       View
                     </Button>
@@ -266,7 +457,7 @@ export default function TicketPage() {
         <DialogTitle>Reply to {selectedTicket?.ticketId}</DialogTitle>
         <DialogContent>
           <Box
-            component="form"
+            component="form"ticket/ticketresloved/
             onSubmit={formik.handleSubmit}
             noValidate
             sx={{ mt: 1 }}
