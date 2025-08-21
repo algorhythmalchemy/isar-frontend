@@ -27,11 +27,11 @@ const PreviewProfileOfHSU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForHSU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForHSU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {
