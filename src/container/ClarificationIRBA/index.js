@@ -1,21 +1,77 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import React from "react";
+import React, { useState } from "react";
+import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import IrbaTable from "./IrbaTable";
+import IrbaTableCompleted from "./irbaTableCompleted";
+import Divider from "@mui/material/Divider";
 
 export default function ClarificationIRBA() {
   const { t } = useTranslation();
+  const [showCompleted, setShowCompleted] = useState(false);
+
   return (
     <Box>
-      <Grid container spacing={2}>
+      <Grid container spacing={1}>
         <Grid size={12}>
-          <Typography variant="h4">{t("IRBA List")}</Typography>
-        </Grid>
-        <Grid size={12}>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+          >
+            <Typography variant="h5">
+              {t("List of assigned institutes (IRBA)")}
+            </Typography>
+            {showCompleted === false && (
+              <Button
+                size="small"
+                sx={{ textTransform: "none" }}
+                variant="contained"
+                color="primary"
+                onClick={() => setShowCompleted((prev) => !prev)}
+              >
+                {showCompleted ? t("Hide Completed") : t("View Completed")}
+              </Button>
+            )}
+          </Box>
+        </Grid>{" "}
+        <Grid size={12} mb={2}>
           <IrbaTable />
         </Grid>
+        {showCompleted && (
+          <Grid size={12}>
+            <Divider />
+            <Box
+              display="flex"
+              justifyContent="space-between"
+              alignItems="center"
+              mt={2}
+            >
+              <Typography variant="h5">
+                {" "}
+                {t("List of completed institutes (IRBA)")}
+              </Typography>
+              {showCompleted === true && (
+                <Button
+                  size="small"
+                  sx={{ textTransform: "none" }}
+                  variant="contained"
+                  color="primary"
+                  onClick={() => setShowCompleted((prev) => !prev)}
+                >
+                  {showCompleted ? t("Hide Completed") : t("View Completed")}
+                </Button>
+              )}
+            </Box>
+          </Grid>
+        )}{" "}
+        {showCompleted && (
+          <Grid size={12}>
+            <IrbaTableCompleted />
+          </Grid>
+        )}
       </Grid>
     </Box>
   );

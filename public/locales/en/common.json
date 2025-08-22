@@ -1749,5 +1749,9 @@
   "Diesel generator set as backup cannot be considered in this metric": "Diesel generator set as backup cannot be considered in this metric",
   "Bills for the purchase of equipments for the facilities claimed may be sought during verification": "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
   "Upload supporting document": "Upload supporting document",
-  "Form": "Form"
+  "Form": "Form",
+  "Hide Completed Status": "Hide Completed Status",
+  "View Completed Status": "View Completed Status",
+  "List of assigned institutes (IRBA)": "List of assigned institutes (IRBA)",
+  "List of completed institutes (IRBA)": "List of completed institutes (IRBA)"
 }

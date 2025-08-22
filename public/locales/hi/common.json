@@ -1747,5 +1747,9 @@
   "Diesel generator set as backup cannot be considered in this metric": "इस मीट्रिक में डीजल जनरेटर सेट को बैकअप के रूप में नहीं माना जा सकता है",
   "Bills for the purchase of equipments for the facilities claimed may be sought during verification": "दावा की गई सुविधाओं के लिए उपकरणों की खरीद के लिए बिल सत्यापन के दौरान मांगे जा सकते हैं",
   "Upload supporting document": "सहायक दस्तावेज़ अपलोड करें",
-  "Form": "फॉर्म"
+  "Form": "फॉर्म",
+  "Hide Completed Status": "पूर्ण स्थिति छिपाएँ",
+  "View Completed Status": "पूर्ण स्थिति देखें",
+  "List of assigned institutes (IRBA)": "निर्दिष्ट संस्थानों की सूची (आईआरबीए)",
+  "List of completed institutes (IRBA)": "पूर्ण हो चुके संस्थानों की सूची (आईआरबीए)"
 }

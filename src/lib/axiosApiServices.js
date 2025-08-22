@@ -464,6 +464,12 @@ export const getAssignedInstitutes = async (username) => {
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
 };
+export const getCompletedInstitutes = async (username) => {
+  const token = getAuthToken();
+  const path = `irba/getCompletedInstitutes?username=${username}`;
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res && res.data ? res.data : null;
+};
 
 export const getSummaryData = async (clarificationId, institutionId) => {
   const token = getAuthToken();
