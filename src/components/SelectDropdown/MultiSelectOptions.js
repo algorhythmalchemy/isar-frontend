@@ -146,3 +146,31 @@ const MultiSelectOptions = (props) => {
 };
 
 export default MultiSelectOptions;
+
+/* how to use multiselect checkbox component
+<MultiSelectOptions
+  showChips={true}
+  showCheckboxes={true}
+  id={"domain1"}
+  options={domainOptions1}
+  label="Domain For First Language"
+  name="domain1"
+  value={[...formik.values.domain1]}
+  selectedValues={[...formik.values.domain1]}
+  onChange={formik.handleChange}
+  onBlur={formik.handleBlur}
+  variant="outlined"
+  size="small"
+  fullWidth
+  required
+  error={
+    formik.touched.domain1 &&
+    Boolean(formik.errors.domain1)
+  }
+  errorMessage={
+    (formik.touched.domain1 && formik.errors.domain1) ||
+    " "
+  }
+  disabled={isReadOnly}
+/> 
+*/

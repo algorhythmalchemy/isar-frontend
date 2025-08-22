@@ -463,7 +463,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
       ?.length > 0 && (
       <Box sx={{ mt: 2, p: 2, border: "1px solid #ccc", borderRadius: 1 }}>
         <Typography variant="h6" gutterBottom>
-          Accreditation History
+          {t("Accreditation History")}
         </Typography>
         {previewData &&
           previewData?.generalInformation.previousAccreditation.accreditationRecords?.map(
@@ -473,12 +473,15 @@ const DynamicStepsUI = ({ previewData, type }) => {
                 sx={{ mb: 2, p: 1, borderBottom: "1px solid #ddd" }}
               >
                 <DataRow
-                  label={`Cycle ${item.cycle || index + 1} Grade`}
+                  // label={`Cycle ${item.cycle || index + 1} Grade`}
+                  label={`${t("Cycle")} ${item.cycle || index + 1} ${t(
+                    "Grade"
+                  )}`}
                   value={item.grade?.gradeName || "N/A"}
                 />
-                <DataRow label="CGPA" value={item.cgpa || "N/A"} />
+                <DataRow label={t("CGPA")} value={item.cgpa || "N/A"} />
                 <DataRow
-                  label="Date of Declaration"
+                  label={t("Date of Declaration")}
                   value={formatDisplayValue(item.declarationDate, "date")}
                 />
               </Box>

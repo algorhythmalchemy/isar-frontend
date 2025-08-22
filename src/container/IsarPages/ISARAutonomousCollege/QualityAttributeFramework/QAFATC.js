@@ -45,7 +45,7 @@ const InfrastructureATC = lazy(() => import("./InfrastructureATC"));
 const FinancialResourcesATC = lazy(() => import("./FinancialResourcesATC"));
 // Section B Forms
 const LearningTeachingATC = lazy(() => import("./LearningAndTeachingATC"));
-const ExtendedCurricularATC = lazy(() => import("./ExtendedCurricularATC.js"));
+const ExtendedCurricularATC = lazy(() => import("./ExtendedCurricularATC"));
 const GovernanceAndAdministrationATC = lazy(() =>
   import("./GovernanceAndAdministrationATC")
 );

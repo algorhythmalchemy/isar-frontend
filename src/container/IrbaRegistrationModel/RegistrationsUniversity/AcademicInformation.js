@@ -2389,7 +2389,7 @@ export default function AcademicInformation({
                             disabled={
                               !formik?.values?.ugcRecognitionDetails?.[
                                 section.label
-                              ]?.recognitionDocument?.isClarificationRequired ||
+                              ]?.dateOfRecognition?.isClarificationRequired ||
                               status
                             }
                             fullWidth

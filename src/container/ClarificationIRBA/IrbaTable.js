@@ -172,7 +172,7 @@ const IrbaTable = () => {
   }, [userInfo]);
 
   return (
-    <TableContainer component={Paper} sx={{ mt: 4 }}>
+    <TableContainer component={Paper}>
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
@@ -181,7 +181,7 @@ const IrbaTable = () => {
             <StyledTableCell>{t("Institute_Name")}</StyledTableCell>
             <StyledTableCell>{t("Institute_Type")}</StyledTableCell>
             <StyledTableCell>{t("Assign_Date")}</StyledTableCell>
-            <StyledTableCell>{t("Due_Date")}</StyledTableCell>
+            {/* <StyledTableCell>{t("Due_Date")}</StyledTableCell> */}
             <StyledTableCell>{t("Status")}</StyledTableCell>
             <StyledTableCell>{t("Actions")}</StyledTableCell>
           </TableRow>
@@ -199,9 +199,9 @@ const IrbaTable = () => {
                     "DD/MM/YYYY, hh:mm A"
                   )}
                 </StyledTableCell>
-                <StyledTableCell>
+                {/* <StyledTableCell>
                   {dayjs(institution?.dueDate).format("DD/MM/YYYY, hh:mm A")}
-                </StyledTableCell>
+                </StyledTableCell> */}
                 <StyledTableCell>
                   {institution?.status === "IN_PROGRESS"
                     ? "IN PROGRESS"
@@ -243,7 +243,7 @@ const IrbaTable = () => {
           ) : (
             <TableRow>
               <StyledTableCell colSpan={8} align="center">
-                Institutes are not yet assigned
+                {t("Institutes are not yet assigned")}
               </StyledTableCell>
             </TableRow>
           )}

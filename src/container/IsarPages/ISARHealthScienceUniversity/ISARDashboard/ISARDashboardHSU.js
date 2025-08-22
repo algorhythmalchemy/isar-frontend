@@ -15,11 +15,11 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { useTranslation } from "react-i18next";
 
-import PreviewExecutiveSummaryATC from "./PreviewExecutiveSummaryHSU";
-import PreviewExtendedProfileATC from "./PreviewExtendedProfileHSU";
-import PreviewProfileOfATC from "./PreviewProfileOfHSU";
-import PreviewQAFATC from "./PreviewQAFHSU";
-import PreviewStudentDetailsATC from "./PreviewStudentDetailsHSU";
+import PreviewExecutiveSummaryHSU from "./PreviewExecutiveSummaryHSU";
+import PreviewExtendedProfileHSU from "./PreviewExtendedProfileHSU";
+import PreviewProfileOfHSU from "./PreviewProfileOfHSU";
+import PreviewQAFHSU from "./PreviewQAFHSU";
+import PreviewStudentDetailsHSU from "./PreviewStudentDetailsHSU";
 
 const isarSections = [
   "Profile of Health Science University",
@@ -48,31 +48,31 @@ const ISARDashboardHSU = () => {
     setCurrentSection(null);
   };
 
-  const renderProfileOfATC = () => {
-    return <PreviewProfileOfATC />;
+  const renderProfileOfHSU = () => {
+    return <PreviewProfileOfHSU />;
   };
 
-  const renderExecutiveSummaryATC = () => {
-    return <PreviewExecutiveSummaryATC />;
+  const renderExecutiveSummaryHSU = () => {
+    return <PreviewExecutiveSummaryHSU />;
   };
 
-  const renderExtendedProfileATC = () => {
-    return <PreviewExtendedProfileATC />;
+  const renderExtendedProfileHSU = () => {
+    return <PreviewExtendedProfileHSU />;
   };
 
-  const renderQAFATC = () => {
-    return <PreviewQAFATC />;
+  const renderQAFHSU = () => {
+    return <PreviewQAFHSU />;
   };
 
-  const renderPaymentATC = () => {
+  const renderPaymentHSU = () => {
     return <p>Payment</p>;
   };
 
-  const renderStudentDetailsATC = () => {
-    return <PreviewStudentDetailsATC />;
+  const renderStudentDetailsHSU = () => {
+    return <PreviewStudentDetailsHSU />;
   };
 
-  const renderSubmitISARATC = () => {
+  const renderSubmitISARHSU = () => {
     return <p>Successfully Submitted</p>;
   };
 
@@ -80,19 +80,19 @@ const ISARDashboardHSU = () => {
   const renderSectionContent = () => {
     switch (currentSection) {
       case "Profile of Health Science University":
-        return renderProfileOfATC();
+        return renderProfileOfHSU();
       case "Executive Summary":
-        return renderExecutiveSummaryATC();
+        return renderExecutiveSummaryHSU();
       case "Extended Profile":
-        return renderExtendedProfileATC();
+        return renderExtendedProfileHSU();
       case "Quality Attribute Framework (QAF)":
-        return renderQAFATC();
+        return renderQAFHSU();
       case "Payment":
-        return renderPaymentATC();
+        return renderPaymentHSU();
       case "Student Details for Survey":
-        return renderStudentDetailsATC();
+        return renderStudentDetailsHSU();
       case "Submit ISAR":
-        return renderSubmitISARATC();
+        return renderSubmitISARHSU();
       default:
         return <p>Section content not found.</p>;
     }

@@ -234,12 +234,15 @@ const InfrastructureAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.1 Physical Infrastructure</Typography>
-              <HelpTooltip title="Physical infrastructure facilities" />
+              <Typography variant="h6">
+                {t("3.1 Physical Infrastructure")}
+              </Typography>
+              <HelpTooltip title={t("Physical infrastructure facilities")} />
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              The physical infrastructure facilities available in the
-              institution include:
+              {t(
+                "The physical infrastructure facilities available in the institution include"
+              )}
             </Typography>
 
             <Box
@@ -261,7 +264,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Essential");
                   }}
                 >
-                  Essential
+                  {t("Essential")}
                 </Button>
                 {getIn(touched, "form3Infrastructure1") &&
                   typeof getIn(errors, "form3Infrastructure1") === "string" && (
@@ -282,7 +285,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Auxilliary");
                   }}
                 >
-                  Auxilliary
+                  {t("Auxilliary")}
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
@@ -316,12 +319,15 @@ const InfrastructureAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.2 Learning Resources</Typography>
-              <HelpTooltip title="Resources expenditure" />
+              <Typography variant="h6">
+                {t("3.2 Learning Resources")}
+              </Typography>
+              <HelpTooltip title={t("Resources expenditure")} />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on books, e-books and digital resources
-              (INR in lakhs)
+              {t(
+                "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
+              )}
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -341,7 +347,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
             </FormControl> */}
 
             <Typography>
-              3.2.2 Total revenue expenditure excluding salary year-wise
+              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
@@ -354,7 +360,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 
@@ -437,24 +443,33 @@ const InfrastructureAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                3.3 Divyangjan-friendly Facilities
+                {t("3.3 Divyangjan-friendly Facilities")}
               </Typography>
               <HelpTooltip title="Accessibility facilities" />
             </Box>
             <Typography variant="h6">
-              The institution has Divyangjan-friendly, barrierfree environment
-              facilities like:
+              {t(
+                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+              )}
             </Typography>
 
             <MultiSelectCheckboxField
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                "Divyangjan-friendly washrooms",
-                "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                t(
+                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
+                ),
+                t("Divyangjan-friendly washrooms"),
+                t(
+                  "Signage including tactile path, lights, display boards and sign posts"
+                ),
+                t(
+                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                ),
+                t(
+                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                ),
               ]}
             />
           </CardContent>
@@ -466,19 +481,22 @@ const InfrastructureAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.4 IT Infrastructure</Typography>
+              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
               <HelpTooltip title="IT infrastructure facilities" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              The IT infrastructure facilities available in the institution viz:
+              {t(
+                "The IT infrastructure facilities available in the institution viz:"
+              )}
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  3.4.1 Total available bandwidth of internet connection in the
-                  Institution (in MBPS) for the latest completed academic year
+                  {t(
+                    "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -490,7 +508,9 @@ const InfrastructureAFC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  3.4.2.1 Number of desktops/laptops available for student usage
+                  {t(
+                    "3.4.2.1 Number of desktops/laptops available for student usage"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -501,21 +521,22 @@ const InfrastructureAFC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography>
-                  3.4.2.1 Number of desktops/laptops available for student’s
-                  usage
+                  {t(
+                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
                 </Box>
 

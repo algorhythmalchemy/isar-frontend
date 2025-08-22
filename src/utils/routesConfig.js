@@ -171,6 +171,38 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
+  // ISAR - Legal Education University
+  [routes?.ISAR_LE_UNIVERSITY_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_LE_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_LE_UNIVERSITY_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_LE_UNIVERSITY_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_LE_UNIVERSITY_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_LE_UNIVERSITY_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
   // ISAR - Affiliate College
   [routes?.ISAR_COLLEGE_DASHBOARD]: {
     guestOnly: false,
@@ -337,6 +369,11 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.IRBAADMIN],
+  },
+  [routes?.TICKET_VIEW]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.IRBAADMIN, ROLES?.HEI],
   },
   [routes?.ADMIN_24_7]: {
     guestOnly: false,

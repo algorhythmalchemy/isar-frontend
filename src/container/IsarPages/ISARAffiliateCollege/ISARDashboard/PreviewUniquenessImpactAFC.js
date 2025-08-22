@@ -189,7 +189,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {t("Supporting Documents")}:
+                    {t("Supporting Document")}:
                   </Typography>
                   {renderDocuments(formData?.entryA?.supportingDocuments)}
                 </Box>
@@ -334,7 +334,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {t("Supporting Documents")}:
+                    {t("Supporting Document")}:
                   </Typography>
                   {renderDocuments(formData?.entryB?.supportingDocuments)}
                 </Box>
@@ -441,7 +441,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {t("Supporting Documents")}:
+                    {t("Supporting Document")}:
                   </Typography>
                   {renderDocuments(formData?.entryC?.supportingDocuments)}
                 </Box>
@@ -458,7 +458,8 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
             <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
-                  {t("Part: A")}
+                  {/* {t("Part: A")} */}
+                  {`${t("Part")} ${t("A")}`}
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
@@ -516,7 +517,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {t("Supporting Documents")}:
+                    {t("Supporting Document")}:
                   </Typography>
                   {renderDocuments(formData?.entryA?.supportingDocuments)}
                 </Box>
@@ -643,7 +644,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {t("Supporting Documents")}:
+                    {t("Supporting Document")}:
                   </Typography>
                   {renderDocuments(formData?.entryB?.supportingDocuments)}
                 </Box>
@@ -752,7 +753,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {t("Supporting Documents")}:
+                    {t("Supporting Document")}:
                   </Typography>
                   {renderDocuments(formData?.entryC?.supportingDocuments)}
                 </Box>

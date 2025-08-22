@@ -7,10 +7,10 @@ export default function TicketResloved() {
   return (
     <Box>
       <Head>
-        <title>Test | NAAC</title>
-        <meta name="description" content="NAAC Test" />
-        <meta property="og:title" content="Test" />
-        <meta property="og:description" content="NAAC Test" />
+        <title>NAAC</title>
+        <meta name="description" content="NAAC" />
+        <meta property="og:title" content="NAAC" />
+        <meta property="og:description" content="NAAC" />
       </Head>
       <TicketPage />
 

@@ -66,7 +66,7 @@ const ISARDashboardAFC = () => {
   };
 
   const renderPaymentAFC = () => {
-    return <p>Payment</p>;
+    return <p>{t("Payment")}</p>;
   };
 
   const renderStudentDetailsAFC = () => {
@@ -74,7 +74,7 @@ const ISARDashboardAFC = () => {
   };
 
   const renderSubmitISARAFC = () => {
-    return <p>Successfully Submitted</p>;
+    return <p>{t("Successfully Submitted")}</p>;
   };
 
   // Function to dynamically render the correct section content

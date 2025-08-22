@@ -139,18 +139,22 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.1 Ratio of Capital Income Vs Capital Expenditure
+                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              <HelpTooltip
+                title={t(
+                  "Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh"
+                )}
+              />
             </Box>
 
             <Grid container direction="column" spacing={2}>
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.1 The amount received towards Capital- Government grants,
-                  management contributions, loans, endowments, etc. (INR in
-                  lakhs)
+                  {t(
+                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -179,13 +183,17 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                          t(
+                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
+                          ),
+                          t(
+                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -258,9 +266,9 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.2 The expenditure on various infrastructure like academic
-                  infrastructure, library, hostels, laboratory, equipments,
-                  residence, amenities, payment of rentals (INR in lakhs)
+                  {t(
+                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -289,13 +297,17 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                          t(
+                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
+                          ),
+                          t(
+                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
