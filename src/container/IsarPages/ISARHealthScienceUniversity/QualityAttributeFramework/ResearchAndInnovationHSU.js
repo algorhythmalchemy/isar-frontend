@@ -895,7 +895,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.6.2.2 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
