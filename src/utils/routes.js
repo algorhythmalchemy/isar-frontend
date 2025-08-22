@@ -58,6 +58,18 @@ const routes = {
   ISAR_HS_UNIVERSITY_STUDENT_DETAILS:
     "/isar/healthscienceuniversity/studentdetails",
 
+  // ISAR - Legal Education University
+  ISAR_LE_UNIVERSITY_DASHBOARD: "/isar/legaleducationuniversity/isardashboard",
+  ISAR_LE_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/legaleducationuniversity/profileofuniversity",
+  ISAR_LE_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/legaleducationuniversity/executivesummary",
+  ISAR_LE_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/legaleducationuniversity/extendedprofile",
+  ISAR_LE_UNIVERSITY_QAF: "/isar/legaleducationuniversity/qaf",
+  ISAR_LE_UNIVERSITY_STUDENT_DETAILS:
+    "/isar/legaleducationuniversity/studentdetails",
+
   // ISAR - Affiliate College
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
   ISAR_COLLEGE_PROFILE_OF_COLLEGE:

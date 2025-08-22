@@ -1,13 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
-import uiHelperSlice from "./uiHelperSlice";
-import instituteSlice from "./instituteSlice";
+
 import alertReducer from "./alertSlice";
-import isarqualityform from "./isarQualitySlice";
-import irbaClarificationReducer from "./irbaClarificationSlice";
-import universityBasicSlice from "./universityBasicEligibilitySlice";
+import instituteSlice from "./instituteSlice";
 import isarAFCSlice from "./isarAFCSlice";
 import isarATCSlice from "./isarATCSlice";
 import isarHSUSlice from "./isarHSUSlice";
+import isarLEUSlice from "./isarLEUSlice";
+import isarqualityform from "./isarQualitySlice";
+import irbaClarificationReducer from "./irbaClarificationSlice";
+import universityBasicSlice from "./universityBasicEligibilitySlice";
+import uiHelperSlice from "./uiHelperSlice";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -23,6 +25,7 @@ const store = configureStore({
     isarafcform: isarAFCSlice,
     isaratcform: isarATCSlice,
     isarhsuform: isarHSUSlice,
+    isarleuform: isarLEUSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,
