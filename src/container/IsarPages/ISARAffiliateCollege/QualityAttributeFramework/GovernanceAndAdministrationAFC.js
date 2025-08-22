@@ -231,7 +231,11 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  <HelpTooltip
+                    title={t(
+                      "Academic Administrative Audit (AAA) to be conducted only by external experts"
+                    )}
+                  />
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(

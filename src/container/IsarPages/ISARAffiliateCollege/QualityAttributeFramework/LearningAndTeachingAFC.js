@@ -187,8 +187,12 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                 title={
                   <ul>
                     {[
-                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
-                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
+                      t(
+                        "Screen shots/Web-link of selected LMS modules should reflect institution name"
+                      ),
+                      t(
+                        "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -238,7 +242,11 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("5.3 Internships,Projects, etc.")}
                 </Typography>
-                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+                <HelpTooltip
+                  title={t(
+                    "Relevant proof showing timely handing over of degree certificates"
+                  )}
+                />
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload

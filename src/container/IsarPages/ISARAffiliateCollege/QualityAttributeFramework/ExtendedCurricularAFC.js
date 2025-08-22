@@ -298,7 +298,11 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              <HelpTooltip title="Attendance certificates of selected students’ and faculty members may be sought during verification" />
+              <HelpTooltip
+                title={t(
+                  "Attendance certificates of selected students’ and faculty members may be sought during verification"
+                )}
+              />
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -536,7 +540,11 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
+                  <HelpTooltip
+                    title={t(
+                      "Certified list of students who participated in sports events organized by other institutions at the State, Regional and National"
+                    )}
+                  />
                 </Box>
 
                 {form6Field9Doc.value.map((item, idx) => (

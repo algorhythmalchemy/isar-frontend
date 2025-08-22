@@ -189,8 +189,12 @@ function ResearchAndInnovationAFC({ setCountValue }) {
                     title={
                       <ul>
                         {[
-                          "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies",
-                          "Proof of bank transaction for grants received from non-government sources",
+                          t(
+                            "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies"
+                          ),
+                          t(
+                            "Proof of bank transaction for grants received from non-government sources"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

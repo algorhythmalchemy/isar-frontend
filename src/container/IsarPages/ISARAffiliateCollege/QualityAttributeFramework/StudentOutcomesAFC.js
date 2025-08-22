@@ -390,8 +390,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   title={
                     <ul>
                       {[
-                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                        t(
+                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
+                        ),
+                        t(
+                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
