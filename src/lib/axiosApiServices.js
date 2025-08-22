@@ -460,7 +460,7 @@ export const getClarificationStep3University = async (
 
 export const getAssignedInstitutes = async (username) => {
   const token = getAuthToken();
-  const path = `irba/getAssignedInstitutes?username=${username}`;
+  const path = `isar/getAssignedInstitutes?username=${username}`;
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -693,14 +693,29 @@ export const getListOfAllUsers = async (orgId, userId) => {
 
 // ************ TEAMLEAD *********************//
 
+// TEAMLEAD : um/institute-to-be-reviewer
+export const getListOfInstituteToBeReviewed = async (orgId, userId) => {
+  const token = getAuthToken();
+  const path = "/institute-reviewer/" + orgId + "/get/" + userId;
+  console.log(orgId, userId);
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res?.data ?? null;
+};
+
+// Assigned Reviewer of Institute : um/institute-reviewer/save
+export const assignReviewer = async (payload) => {
+  const token = getAuthToken();
+  const path = "institute-reviewer/save";
+  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  return res?.data ?? null;
+};
+
 // ***************** START ADMIN DASHBOARD ***************** //
 // Admin Dashboard
 export const getDashboardStatistics = async () => {
   try {
     const token = getAuthToken();
     const path = `/statistic`;
-    // console.log("DASHBOARD ROLEWISE >> " + role);
-
     // dashboard(role:"${role}", userId:"${userId}"){
     const graphqlQuery = `query {
       dashboard {
@@ -754,7 +769,7 @@ export const getDashboardStatistics = async () => {
 
     const res = await axiosInstance(DASHBOARD_BASE_URL, token).post(
       path,
-      graphqlQuery, // Send as raw text
+      graphqlQuery,
       {
         headers: {
           "Content-Type": "text/plain",
@@ -775,7 +790,9 @@ export const getDashboardStatistics = async () => {
   }
 };
 
-// Performance All Coordinator
+// ***************** END ADMIN DASHBOARD ***************** //
+
+// ADMIN : Performance All Coordinator
 export const getPerformanceAllCoordinator = async () => {
   try {
     const token = getAuthToken();
@@ -836,8 +853,6 @@ export const getAllInstitutes = async () => {
   }
 };
 
-// ***************** END ADMIN DASHBOARD ***************** //
-
 // ***************** REPORTS START *********************** //
 
 // All Institute Status List
@@ -852,19 +867,6 @@ export const getInstituteStatusList = async () => {
     throw error;
   }
 };
-
-// Institute Status List By InstituteId
-// export const getInstituteStatusByInstituteId = async (instituteId) => {
-//   try {
-//     const token = getAuthToken();
-//     const path = `getinstitutestatusbyinstid?instituteId=${instituteId}`;
-//     const res = await axiosInstance(AUTH_URL, token).get(path);
-//     return res?.data ?? null;
-//   } catch (error) {
-//     console.error("Error fetching user institute by institute Id:", error);
-//     throw error;
-//   }
-// };
 
 // All Institute IRBA Report
 export const getInstituteIRBAReport = async (instituteId) => {
@@ -1037,7 +1039,7 @@ export const getPreviousChats = async (agentId, page, perPage) => {
   return res && res.data ? res.data : null;
 };
 
-// ***************** START ADMIN CHATBOT ***************** //
+// ***************** END ADMIN CHATBOT ***************** //
 
 export const submitCollegeStep1 = async (id, payload) => {
   const token = getAuthToken();
