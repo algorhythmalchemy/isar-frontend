@@ -44,6 +44,7 @@ import { useTranslation } from "react-i18next";
 const redLogoUrl = "/logos/naac.png";
 const emblemUrl = "/logos/nationalemblem.png";
 const collegeLogoUrl = "/logos/college.png";
+const universityLogoUrl = "/logos/university.png";
 
 const drawerWidth = 240;
 
@@ -108,6 +109,11 @@ const Header = () => {
       }
     }
   }, [InstId]);
+
+  const institutionLogo =
+    dashboardInstitutionDetails?.institutionType === "College"
+      ? collegeLogoUrl
+      : universityLogoUrl;
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -272,9 +278,9 @@ const Header = () => {
             {/* Left side - Logo and text */}
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <img
-                src={collegeLogoUrl}
-                alt="College Logo"
-                style={{ height: "40px" }}
+                src={institutionLogo}
+                alt="Institution Logo"
+                style={{ height: "25px" }}
               />
               <Typography
                 variant="subtitle1"
@@ -352,9 +358,9 @@ const Header = () => {
             {/* Right Section */}
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
               <img
-                src={collegeLogoUrl}
-                alt="College Logo"
-                style={{ height: "25px" }}
+                src={institutionLogo}
+                alt="Institution Logo"
+                style={{ height: "30px" }}
               />
               {(authenticated && userInfo) || user ? (
                 <>

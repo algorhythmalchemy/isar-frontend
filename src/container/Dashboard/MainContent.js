@@ -138,13 +138,13 @@ const MainContent = ({ activeView, clarificationData }) => {
         sx={{ mb: 4 }}
       >
         <Link underline="hover" color="inherit" href="#">
-          Home
+          {t("Home")}
         </Link>
         <Link underline="hover" color="inherit" href="#">
-          IRBA
+          {t("IRBA")}
         </Link>
         <Typography color="text.primary" fontWeight="bold">
-          {activeView}
+          {t(activeView)}
         </Typography>
       </Breadcrumbs>
 
