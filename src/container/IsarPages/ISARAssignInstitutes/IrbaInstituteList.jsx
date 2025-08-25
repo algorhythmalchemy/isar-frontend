@@ -47,11 +47,12 @@ import {
   getListOfInstituteToBeReviewed,
   assignReviewer,
 } from "@/lib/axiosApiServices";
+import * as Yup from "yup";
+import { Formik, Form } from "formik";
 import { setLoader } from "@/store/uiHelperSlice";
 import { useTranslation } from "react-i18next";
 
 const USE_DUMMY_DATA = false;
-// const USE_DUMMY_DATA = true;
 
 const StyledCard = styled(Card)(({ theme }) => ({
   borderRadius: 12,
@@ -76,7 +77,6 @@ const AssignedInstitutes = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [order, setOrder] = useState("desc");
   const [orderBy, setOrderBy] = useState("lastActivityDate");
-  const [expandedRow, setExpandedRow] = useState(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedReviewer, setSelectedReviewer] = useState(null);
   const [detailsLoading, setDetailsLoading] = useState(false);
@@ -85,9 +85,15 @@ const AssignedInstitutes = () => {
   const { notify } = useNotifier();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  const [reviewerSelections, setReviewerSelections] = useState({
-    reviewer1: null,
-    reviewer2: null,
+
+  const reviewerSchema = Yup.object().shape({
+    reviewer1: Yup.string().required("Reviewer 1 is required"),
+    reviewer2: Yup.string()
+      .required("Reviewer 2 is required")
+      .notOneOf(
+        [Yup.ref("reviewer1")],
+        "Reviewer 1 and Reviewer 2 cannot be the same"
+      ),
   });
 
   const fetchReviewers = async () => {
@@ -131,8 +137,6 @@ const AssignedInstitutes = () => {
 
       const userDetails = await getUserInfo();
 
-      console.log(userDetails);
-
       if (USE_DUMMY_DATA) {
         setSelectedReviewer(dummyInstituteReviewerData);
         setDialogOpen(true);
@@ -142,8 +146,6 @@ const AssignedInstitutes = () => {
           orgId,
           teamleadId
         );
-
-        // ensure it's an array
         setSelectedReviewer(response?.data || []);
         setDialogOpen(true);
       }
@@ -161,59 +163,6 @@ const AssignedInstitutes = () => {
     }
   };
 
-  const handleReviewerSelect = (reviewerId, role) => {
-    setReviewerSelections((prev) => {
-      if (prev[role] === reviewerId) {
-        return { ...prev, [role]: null };
-      }
-      return { ...prev, [role]: reviewerId };
-    });
-  };
-
-  const handleSaveAssignment = async (selectedInstituteId) => {
-    try {
-      dispatch(setLoader(true));
-
-      const coordinatorDetails = await getUserInfo();
-      const teamLeadId = userInfo?.sub;
-
-      const payload = {
-        orgId: coordinatorDetails.data.orgId,
-        instituteId: selectedInstituteId,
-        teamLeadId: teamLeadId,
-        reviewer1: reviewerSelections?.reviewer1,
-        reviewer2: reviewerSelections?.reviewer2,
-      };
-
-      const response = await assignReviewer(payload);
-
-      notify({
-        message: t("Reviewer assigned successfully."),
-        variant: "success",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "right",
-        },
-      });
-
-      console.log("assignReviewer response:", response);
-
-      // 👇 close dialog after successful assignment
-      setDialogOpen(false);
-    } catch (err) {
-      notify({
-        message: err?.message || t("Failed to assign reviewers."),
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "right",
-        },
-      });
-    } finally {
-      dispatch(setLoader(false));
-    }
-  };
-
   useEffect(() => {
     if (USE_DUMMY_DATA) {
       fetchReviewers();
@@ -221,12 +170,6 @@ const AssignedInstitutes = () => {
       if (userInfo?.sub) fetchReviewers();
     }
   }, [userInfo]);
-
-  const handleRequestSort = (property) => {
-    const isAsc = orderBy === property && order === "asc";
-    setOrder(isAsc ? "desc" : "asc");
-    setOrderBy(property);
-  };
 
   const stableSort = (array, comparator) => {
     const stabilized = array.map((el, idx) => [el, idx]);
@@ -262,10 +205,6 @@ const AssignedInstitutes = () => {
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
     setPage(0);
-  };
-
-  const handleRowExpand = (reviewerId) => {
-    setExpandedRow(expandedRow === reviewerId ? null : reviewerId);
   };
 
   const filteredReviewers = reviewers.filter(
@@ -389,7 +328,18 @@ const AssignedInstitutes = () => {
                         page * rowsPerPage + rowsPerPage
                       )
                       .map((institute) => (
-                        <TableRow key={institute.instituteId} hover>
+                        <TableRow
+                          key={institute.instituteId}
+                          hover
+                          sx={{
+                            cursor: "pointer",
+                            "&:hover": {
+                              backgroundColor: theme.palette.action.hover,
+                              transform: "scale(1.01)",
+                              transition: "all 0.2s ease-in-out",
+                            },
+                          }}
+                        >
                           <TableCell>{institute.firstName}</TableCell>
                           <TableCell>{institute.aisheId}</TableCell>
                           <TableCell>{institute.orgType}</TableCell>
@@ -404,7 +354,6 @@ const AssignedInstitutes = () => {
                                   : "warning"
                               }
                               size="small"
-                              onClick={() => {}}
                             />
                           </TableCell>
                           <TableCell>
@@ -423,6 +372,16 @@ const AssignedInstitutes = () => {
                                     institute.firstName
                                   )
                                 }
+                                sx={{
+                                  borderRadius: "50px",
+                                  textTransform: "none",
+                                  transition: "all 0.2s ease-in-out",
+                                  "&:hover": {
+                                    backgroundColor: theme.palette.primary.main,
+                                    color: theme.palette.primary.contrastText,
+                                    transform: "scale(1.05)",
+                                  },
+                                }}
                               >
                                 {t("Details")}
                               </Button>
@@ -463,140 +422,249 @@ const AssignedInstitutes = () => {
             maxWidth="lg"
             fullWidth
           >
-            <DialogTitle>
+            <DialogTitle
+              sx={{
+                textAlign: "center",
+                fontWeight: "bold",
+                color: "primary.main",
+              }}
+            >
               <em>
                 {selectedInstituteName ? ` ${selectedInstituteName}` : ""}
               </em>
             </DialogTitle>
 
-            <DialogContent dividers>
-              {detailsLoading ? (
-                <Box display="flex" justifyContent="center" py={3}>
-                  <CircularProgress />
-                </Box>
-              ) : (
-                <TableContainer component={Paper}>
-                  <Table>
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>{t("Reviewer")}</TableCell>
-                        <TableCell>
-                          {t("Institutes assigned to Reviewer 1")}
-                        </TableCell>
-                        <TableCell>
-                          {t("Institutes assigned to Reviewer 2")}
-                        </TableCell>
-                        <TableCell>{t("Select Reviewer")}</TableCell>
-                      </TableRow>
-                    </TableHead>
+            <Formik
+              initialValues={{ reviewer1: "", reviewer2: "" }}
+              validationSchema={reviewerSchema}
+              onSubmit={async (values, { setSubmitting }) => {
+                try {
+                  dispatch(setLoader(true));
+                  const coordinatorDetails = await getUserInfo();
+                  const teamLeadId = userInfo?.sub;
 
-                    <TableBody>
-                      {(USE_DUMMY_DATA
-                        ? dummyInstituteReviewerData
-                        : selectedReviewer
-                      )?.map((reviewer) => (
-                        <TableRow key={reviewer.reviewerId}>
-                          <TableCell>{reviewer.reviewerUserId}</TableCell>
-                          <TableCell>{reviewer.reviewer1Count}</TableCell>
-                          <TableCell>{reviewer.reviewer2Count}</TableCell>
-                          <TableCell>
-                            <Select
-                              variant="outlined"
-                              size="small"
-                              value={
-                                reviewerSelections.reviewer1 ===
-                                reviewer.reviewerId
-                                  ? "reviewer1"
-                                  : reviewerSelections.reviewer2 ===
-                                    reviewer.reviewerId
-                                  ? "reviewer2"
-                                  : ""
-                              }
-                              onChange={(e) => {
-                                const value = e.target.value;
-                                if (value === "") {
-                                  if (
-                                    reviewerSelections.reviewer1 ===
-                                    reviewer.reviewerId
-                                  ) {
-                                    setReviewerSelections((prev) => ({
-                                      ...prev,
-                                      reviewer1: null,
-                                    }));
-                                  }
-                                  if (
-                                    reviewerSelections.reviewer2 ===
-                                    reviewer.reviewerId
-                                  ) {
-                                    setReviewerSelections((prev) => ({
-                                      ...prev,
-                                      reviewer2: null,
-                                    }));
-                                  }
-                                } else {
-                                  handleReviewerSelect(
-                                    reviewer.reviewerId,
-                                    value
-                                  );
-                                }
-                              }}
-                              displayEmpty
+                  const payload = {
+                    orgId: coordinatorDetails.data.orgId,
+                    instituteId: selectedInstituteId,
+                    teamLeadId,
+                    reviewer1: values.reviewer1,
+                    reviewer2: values.reviewer2,
+                  };
+
+                  await assignReviewer(payload);
+
+                  notify({
+                    message: t("Reviewer assigned successfully."),
+                    variant: "success",
+                    anchorOrigin: { vertical: "bottom", horizontal: "right" },
+                  });
+
+                  setDialogOpen(false);
+                } catch (err) {
+                  notify({
+                    message: err?.message || t("Failed to assign reviewers."),
+                    variant: "error",
+                    anchorOrigin: { vertical: "bottom", horizontal: "right" },
+                  });
+                } finally {
+                  dispatch(setLoader(false));
+                  setSubmitting(false);
+                }
+              }}
+            >
+              {({ values, errors, touched, handleChange, isSubmitting }) => (
+                <Form>
+                  <DialogContent dividers>
+                    {detailsLoading ? (
+                      <Box display="flex" justifyContent="center" py={3}>
+                        <CircularProgress />
+                      </Box>
+                    ) : (
+                      <TableContainer component={Paper}>
+                        <Table>
+                          <TableHead>
+                            <TableRow
                               sx={{
-                                minWidth: 140,
-                                height: 36,
-                                fontSize: "0.85rem",
-                              }} // 👈 tweak width & height
+                                backgroundColor: "grey.800", // dark background
+                                "& th": {
+                                  color: "common.white", // make all header cells white
+                                  fontWeight: "bold",
+                                },
+                                transition: "all 0.2s ease-in-out",
+                                "&:hover": {
+                                  backgroundColor: "grey.700", // slightly lighter on hover
+                                },
+                              }}
                             >
-                              <MenuItem value="">
-                                {t("Select Reviewer")}
-                              </MenuItem>
-                              <MenuItem
-                                value="reviewer1"
-                                disabled={
-                                  reviewerSelections.reviewer1 !== null &&
-                                  reviewerSelections.reviewer1 !==
-                                    reviewer.reviewerId
-                                }
-                              >
-                                {t("Reviewer 1")}
-                              </MenuItem>
-                              <MenuItem
-                                value="reviewer2"
-                                disabled={
-                                  reviewerSelections.reviewer2 !== null &&
-                                  reviewerSelections.reviewer2 !==
-                                    reviewer.reviewerId
-                                }
-                              >
-                                {t("Reviewer 2")}
-                              </MenuItem>
-                            </Select>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
+                              <TableCell>{t("Reviewer")}</TableCell>
+                              <TableCell>
+                                {t("Institutes assigned to Reviewer 1")}
+                              </TableCell>
+                              <TableCell>
+                                {t("Institutes assigned to Reviewer 2")}
+                              </TableCell>
+                              <TableCell>{t("Select Reviewer")}</TableCell>
+                            </TableRow>
+                          </TableHead>
+
+                          <TableBody>
+                            {(USE_DUMMY_DATA
+                              ? dummyInstituteReviewerData
+                              : selectedReviewer
+                            )?.map((reviewer) => (
+                              <TableRow key={reviewer.reviewerId}>
+                                <TableCell>{reviewer.reviewerUserId}</TableCell>
+                                <TableCell>{reviewer.reviewer1Count}</TableCell>
+                                <TableCell>{reviewer.reviewer2Count}</TableCell>
+                                <TableCell>
+                                  <Select
+                                    value={
+                                      values.reviewer1 === reviewer.reviewerId
+                                        ? "reviewer1"
+                                        : values.reviewer2 ===
+                                          reviewer.reviewerId
+                                        ? "reviewer2"
+                                        : ""
+                                    }
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      if (val === "reviewer1") {
+                                        handleChange({
+                                          target: {
+                                            name: "reviewer1",
+                                            value: reviewer.reviewerId,
+                                          },
+                                        });
+                                        if (
+                                          values.reviewer2 ===
+                                          reviewer.reviewerId
+                                        ) {
+                                          handleChange({
+                                            target: {
+                                              name: "reviewer2",
+                                              value: "",
+                                            },
+                                          });
+                                        }
+                                      } else if (val === "reviewer2") {
+                                        handleChange({
+                                          target: {
+                                            name: "reviewer2",
+                                            value: reviewer.reviewerId,
+                                          },
+                                        });
+                                        if (
+                                          values.reviewer1 ===
+                                          reviewer.reviewerId
+                                        ) {
+                                          handleChange({
+                                            target: {
+                                              name: "reviewer1",
+                                              value: "",
+                                            },
+                                          });
+                                        }
+                                      } else {
+                                        if (
+                                          values.reviewer1 ===
+                                          reviewer.reviewerId
+                                        ) {
+                                          handleChange({
+                                            target: {
+                                              name: "reviewer1",
+                                              value: "",
+                                            },
+                                          });
+                                        }
+                                        if (
+                                          values.reviewer2 ===
+                                          reviewer.reviewerId
+                                        ) {
+                                          handleChange({
+                                            target: {
+                                              name: "reviewer2",
+                                              value: "",
+                                            },
+                                          });
+                                        }
+                                      }
+                                    }}
+                                    displayEmpty
+                                    size="small"
+                                    sx={{ minWidth: 140 }}
+                                  >
+                                    <MenuItem value="">
+                                      {t("Select Reviewer")}
+                                    </MenuItem>
+                                    <MenuItem
+                                      value="reviewer1"
+                                      disabled={
+                                        values.reviewer1 !== "" &&
+                                        values.reviewer1 !== reviewer.reviewerId
+                                      }
+                                    >
+                                      {t("Reviewer 1")}
+                                    </MenuItem>
+                                    <MenuItem
+                                      value="reviewer2"
+                                      disabled={
+                                        values.reviewer2 !== "" &&
+                                        values.reviewer2 !== reviewer.reviewerId
+                                      }
+                                    >
+                                      {t("Reviewer 2")}
+                                    </MenuItem>
+                                  </Select>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </TableContainer>
+                    )}
+
+                    {/* Safe error rendering */}
+                    <Box mt={2}>
+                      {typeof errors.reviewer1 === "string" &&
+                        touched.reviewer1 && (
+                          <Typography color="error">
+                            {errors.reviewer1}
+                          </Typography>
+                        )}
+                      {typeof errors.reviewer2 === "string" &&
+                        touched.reviewer2 && (
+                          <Typography color="error">
+                            {errors.reviewer2}
+                          </Typography>
+                        )}
+                    </Box>
+                  </DialogContent>
+
+                  <DialogActions sx={{ justifyContent: "center", gap: 2 }}>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="success"
+                      sx={{ borderRadius: "50px", px: 3 }}
+                      disabled={
+                        isSubmitting || !values.reviewer1 || !values.reviewer2
+                      }
+                    >
+                      {t("Assign Reviewer")}
+                    </Button>
+
+                    <Button
+                      onClick={() => setDialogOpen(false)}
+                      variant="outlined"
+                      color="error"
+                      sx={{ borderRadius: "50px", px: 3 }}
+                    >
+                      {t("Close")}
+                    </Button>
+                  </DialogActions>
+                </Form>
               )}
-            </DialogContent>
-
-            <DialogActions>
-              <Button
-                onClick={() => handleSaveAssignment(selectedInstituteId)}
-                variant="contained"
-                color="success"
-              >
-                {t("Assign Reviewer")}
-              </Button>
-
-              <Button
-                onClick={() => setDialogOpen(false)}
-                variant="outlined"
-                color="error"
-              >
-                {t("Close")}
-              </Button>
-            </DialogActions>
+            </Formik>
           </Dialog>
         </Box>
       )}
