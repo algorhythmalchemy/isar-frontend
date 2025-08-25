@@ -65,14 +65,14 @@ function StudentOutcomesForm({ setCountValue }) {
     try {
       const res = await getStudentOutcomes(InstId);
 
-      setFieldValue(
-        "form8Student1",
-        res?.studentEnrollment?.studentsEnrollmentPercentage
-      );
-      setFieldValue(
-        "form8Student2",
-        res?.graduateProgression?.graduateProgressionPercentage
-      );
+      // setFieldValue(
+      //   "form8Student1",
+      //   res?.studentEnrollment?.studentsEnrollmentPercentage
+      // );
+      // setFieldValue(
+      //   "form8Student2",
+      //   res?.graduateProgression?.graduateProgressionPercentage
+      // );
 
       setFieldValue(
         "form8Student12",

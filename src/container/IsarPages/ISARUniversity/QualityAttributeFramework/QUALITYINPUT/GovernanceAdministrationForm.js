@@ -11,6 +11,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -170,7 +171,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
 
       setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
 
-      setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+      // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
       setCountValue(7);
     } catch (err) {
       console.error(err);
@@ -690,10 +691,9 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField
+                  <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
-                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
