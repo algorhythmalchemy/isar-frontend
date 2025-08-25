@@ -182,18 +182,18 @@ export default function LearningSectionForm({ setCountValue }) {
           : { year1: "", year2: "", year3: "" },
       ]);
 
-      setFieldValue(
-        "form5Learning7",
-        res?.academicCalendarAdherence?.averageTeachingDays
-      );
-      setFieldValue(
-        "form5Learning72",
-        res?.academicCalendarAdherence?.examToResultAvg
-      );
-      setFieldValue(
-        "form5Learning74",
-        res?.academicCalendarAdherence?.resultToDegreeAvg
-      );
+      // setFieldValue(
+      //   "form5Learning7",
+      //   res?.academicCalendarAdherence?.averageTeachingDays
+      // );
+      // setFieldValue(
+      //   "form5Learning72",
+      //   res?.academicCalendarAdherence?.examToResultAvg
+      // );
+      // setFieldValue(
+      //   "form5Learning74",
+      //   res?.academicCalendarAdherence?.resultToDegreeAvg
+      // );
 
       setFieldValue(
         "form5Learning7Doc",

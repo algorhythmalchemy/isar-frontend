@@ -144,14 +144,14 @@ export default function CurriculumForm({ setCountValue }) {
         );
 
         // 1.4 Practical and Industry Focus
-        setFieldValue(
-          "form1Curriculum41",
-          data.practicalAndIndustryFocus?.skillBasedPercentage || 0
-        );
-        setFieldValue(
-          "form1Curriculum43",
-          data.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-        );
+        // setFieldValue(
+        //   "form1Curriculum41",
+        //   data.practicalAndIndustryFocus?.skillBasedPercentage || 0
+        // );
+        // setFieldValue(
+        //   "form1Curriculum43",
+        //   data.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+        // );
 
         setFieldValue(
           "form1Curriculum42",
@@ -199,10 +199,10 @@ export default function CurriculumForm({ setCountValue }) {
           "form1Curriculum71",
           data?.onlineAndBlendedLearning?.onlineCoursesCount
         );
-        setFieldValue(
-          "form1Curriculum7",
-          data?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-        );
+        // setFieldValue(
+        //   "form1Curriculum7",
+        //   data?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
+        // );
         setFieldValue(
           "form1Curriculum7Doc",
           data?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -211,10 +211,10 @@ export default function CurriculumForm({ setCountValue }) {
         );
 
         // 1.8 Curriculum Revision
-        setFieldValue(
-          "form1Curriculum8",
-          data?.curriculumRevision?.revisedCoursesPercentage
-        );
+        // setFieldValue(
+        //   "form1Curriculum8",
+        //   data?.curriculumRevision?.revisedCoursesPercentage
+        // );
         setFieldValue(
           "form1Curriculum81",
           data?.curriculumRevision?.revisedCoursesCount

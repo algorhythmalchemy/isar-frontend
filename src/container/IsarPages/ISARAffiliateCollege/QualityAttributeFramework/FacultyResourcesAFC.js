@@ -189,7 +189,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
   return (
     <Grid container direction="column" spacing={3}>
       {/* 2.1 Outcome-based curriculum */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -209,7 +209,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
             </FormControl>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
 
       {/* 2.2 Faculty Quality */}
       <Grid size={{ xs: 12 }}>
@@ -284,7 +284,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.name
@@ -293,7 +293,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.value
                     }
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -420,12 +420,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                     "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultyAverageExperienceYears.name}
                     value={form2FacultyAverageExperienceYears.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -607,7 +607,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={
                       form2FacultyTeachersInDevelopmentProgramsPercentage.name
@@ -616,7 +616,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       form2FacultyTeachersInDevelopmentProgramsPercentage.value
                     }
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -733,12 +733,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultySponsoredForTrainingPercentage.name}
                     value={form2FacultySponsoredForTrainingPercentage.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>

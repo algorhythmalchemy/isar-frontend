@@ -198,7 +198,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
 
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
@@ -218,7 +218,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                     <FormHelperText>{errorForm10Field1.error}</FormHelperText>
                   )}
                 </FormControl>
-              </Grid>
+              </Grid> */}
 
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>

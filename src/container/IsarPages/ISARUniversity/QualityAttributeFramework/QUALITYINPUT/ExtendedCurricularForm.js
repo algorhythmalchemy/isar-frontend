@@ -87,10 +87,10 @@ function ExtendedCurricularForm({ setCountValue }) {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
 
-      setFieldValue(
-        "form6Field7",
-        res?.sportsParticipation?.percentageOfStudentParticipated
-      );
+      // setFieldValue(
+      //   "form6Field7",
+      //   res?.sportsParticipation?.percentageOfStudentParticipated
+      // );
 
       setFieldValue(
         "form6Field1",

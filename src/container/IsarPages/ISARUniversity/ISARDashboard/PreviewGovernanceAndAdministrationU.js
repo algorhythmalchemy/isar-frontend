@@ -457,14 +457,17 @@ const PreviewGovernanceAndAdministrationU = ({ formData }) => {
                 "Percentage of full-time teachers retained during the last three years"
               )}
             </Typography>
-            <Typography
+            <Typography variant="subtitle2" gutterBottom>
+              (Auto-calculated value based on the formula)
+            </Typography>
+            {/* <Typography
               variant="h5"
               sx={{ fontWeight: 600, color: "text.secondary" }}
             >
               {formData?.facultyRetention?.retentionPercentage.toFixed(2) ||
                 "0"}
               %
-            </Typography>
+            </Typography> */}
           </CardContent>
         </Card>
       </Grid>

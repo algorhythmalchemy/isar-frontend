@@ -1283,3 +1283,31 @@ export const UpadateSupportAnswer = async (payload) => {
   const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
+
+export const UpadateIsarHeiResponse = async (
+  institutionId = "db9c6f63-f346-446a-b6f8-1027e6f6be1d",
+  groupId,
+  sectionId,
+  questionId,
+  payload
+) => {
+  const token = getAuthToken();
+  const path = `/clarification/v4.1.2/update-question/hei/v1?institutionId=${institutionId}&groupId=${groupId}&sectionId=${sectionId}&questionId=${questionId}`;
+  const res = await axiosInstance(
+    "http://10.244.3.37:6002/features",
+    token
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getIsarHeiResponse = async (
+  institutionId = "db9c6f63-f346-446a-b6f8-1027e6f6be1d"
+) => {
+  const token = getAuthToken();
+  const path = `/clarification/v4.1.3/get-hei-data/v1?institutionId=${institutionId}`;
+  const res = await axiosInstance(
+    `http://10.244.3.37:6002/features`,
+    token
+  ).get(path);
+  return res && res.data ? res.data : null;
+};

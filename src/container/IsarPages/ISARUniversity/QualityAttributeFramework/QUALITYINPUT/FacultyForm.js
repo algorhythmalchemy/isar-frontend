@@ -84,14 +84,14 @@ export default function FacultyForm({ setCountValue }) {
       setCountValue(3);
       if (data) {
         // Faculty-Student Ratio
-        setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
+        // setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
 
         // 2.2.1 Percentage of teachers with doctoral degrees
-        setFieldValue(
-          "form2Faculty2",
-          data?.facultyQualityDoctoralDto
-            ?.teachersWithDoctoralOrEquivalentPercentage || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty2",
+        //   data?.facultyQualityDoctoralDto
+        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
+        // );
         setFieldValue(
           "form2Faculty3",
           data?.facultyQualityDoctoralDto
@@ -105,10 +105,10 @@ export default function FacultyForm({ setCountValue }) {
         );
 
         // 2.2.2 Average Experience
-        setFieldValue(
-          "form2Faculty5",
-          data?.facultyQualityExperienceDto?.averageExperienceYears || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty5",
+        //   data?.facultyQualityExperienceDto?.averageExperienceYears || ""
+        // );
         setFieldValue(
           "form2Faculty6",
           data?.facultyQualityExperienceDto
@@ -122,11 +122,11 @@ export default function FacultyForm({ setCountValue }) {
         );
 
         // 2.3.1 Teachers in development programs
-        setFieldValue(
-          "form2Faculty8",
-          data?.facultyDevelopmentDto
-            ?.teachersInDevelopmentProgramsPercentage || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty8",
+        //   data?.facultyDevelopmentDto
+        //     ?.teachersInDevelopmentProgramsPercentage || ""
+        // );
         setFieldValue(
           "form2Faculty9",
           data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -139,11 +139,11 @@ export default function FacultyForm({ setCountValue }) {
         );
 
         // 2.3.2 Faculty Sponsored for Training
-        setFieldValue(
-          "form2Faculty11",
-          data?.facultyDevelopmentTrainingDto
-            ?.facultySponsoredForTrainingPercentage || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty11",
+        //   data?.facultyDevelopmentTrainingDto
+        //     ?.facultySponsoredForTrainingPercentage || ""
+        // );
         setFieldValue(
           "form2Faculty12",
           data?.facultyDevelopmentTrainingDto
