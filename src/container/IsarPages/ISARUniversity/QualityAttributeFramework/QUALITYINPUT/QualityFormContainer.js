@@ -660,9 +660,6 @@ const stepSchemas = [
   }),
   // Form 7 Validations
   Yup.object().shape({
-    form7Field12: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
     form7Field1: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -2405,7 +2402,7 @@ export default function QualityFormContainer() {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
