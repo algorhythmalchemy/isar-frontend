@@ -460,7 +460,7 @@ export const getClarificationStep3University = async (
 
 export const getAssignedInstitutes = async (username) => {
   const token = getAuthToken();
-  const path = `ibra/getAssignedInstitutes?username=${username}`;
+  const path = `irba/getAssignedInstitutes?username=${username}`;
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
 };
