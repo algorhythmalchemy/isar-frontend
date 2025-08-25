@@ -245,12 +245,12 @@ function StudentOutcomesAFC({ setCountValue }) {
               />
             </Box>
             {/* % admitted */}
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1Auto.name}
                 value={form8Student1Auto.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -411,12 +411,12 @@ function StudentOutcomesAFC({ setCountValue }) {
               </Box>
             </Box>
             {/* % admitted */}
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student5Auto.name}
                 value={form8Student5Auto.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -557,12 +557,12 @@ function StudentOutcomesAFC({ setCountValue }) {
               </Box>
             </Box>
             {/* % progressing */}
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student9Auto.name}
                 value={form8Student9Auto.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
