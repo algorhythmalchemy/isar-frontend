@@ -188,7 +188,7 @@ const AssignedInstitutes = () => {
       const response = await assignReviewer(payload);
 
       notify({
-        message: t("Reviewer assignment saved successfully."),
+        message: t("Reviewer assigned successfully."),
         variant: "success",
         anchorOrigin: {
           vertical: "bottom",
