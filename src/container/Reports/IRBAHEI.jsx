@@ -199,8 +199,10 @@ const IRBAReportHEI = () => {
       }
     };
 
-    fetchData();
-  }, [instituteId]);
+    if (userInfo?.instRole === "hei" && instituteId !== undefined) {
+      fetchData();
+    }
+  }, [instituteId, userInfo?.instRole]);
 
   const handleViewReport = async () => {
     if (!instituteId) return;

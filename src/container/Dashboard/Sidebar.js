@@ -38,16 +38,26 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
   };
 
   useEffect(() => {
-    if (InstId !== undefined) {
+    if (userInfo?.instRole === "hei" && InstId !== undefined) {
       getInstitutestatusType();
     }
-  }, [InstId]);
+  }, [InstId, userInfo?.instRole]);
+
+  // useEffect(() => {
+  //   if (InstId !== undefined) {
+  //     getInstitutestatusType();
+  //   }
+  // }, [InstId]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       setCurrentPath(window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    setCurrentPath(pathname);
+  }, [pathname]);
 
   // Filter the sidebar items based on user's role
   const filteredItems = items
@@ -92,6 +102,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
 
   const handleChildClick = (childData) => {
     routes.push(childData?.path);
+    setCurrentPath(childData?.path);
   };
 
   return (
@@ -184,9 +195,14 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
                               position: "relative",
                               borderRadius: 1.5,
                               // Style active child to look like the 'Form' item
-                              bgcolor: isActive ? "#F4F6F8" : "transparent",
+                              bgcolor: isActive ? "#eff5fcff" : "transparent",
+                              border: isActive
+                                ? "2px solid #e3ecf7ff"
+                                : "2px solid transparent",
                               "&:hover": {
-                                bgcolor: isActive ? "#F4F6F8" : "action.hover",
+                                bgcolor: isActive
+                                  ? "#ffffffff"
+                                  : "action.hover",
                               },
                             }}
                           >

@@ -33,10 +33,16 @@ function IsarPages() {
   };
 
   useEffect(() => {
-    if (InstId !== undefined) {
+    if (userInfo?.instRole === "hei" && InstId !== undefined) {
       getInstitutestatusType();
     }
-  }, [InstId]);
+  }, [InstId, userInfo?.instRole]);
+
+  // useEffect(() => {
+  //   if (InstId !== undefined) {
+  //     getInstitutestatusType();
+  //   }
+  // }, [InstId]);
   return <></>;
 }
 
