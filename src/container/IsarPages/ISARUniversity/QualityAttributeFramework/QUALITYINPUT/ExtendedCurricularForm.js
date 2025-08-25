@@ -524,7 +524,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
