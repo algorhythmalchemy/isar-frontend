@@ -253,7 +253,10 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                       "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -261,7 +264,7 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
