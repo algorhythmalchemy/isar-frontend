@@ -373,7 +373,7 @@ const AssignedInstitutes = () => {
                 <TableHead>
                   <TableRow>
                     <TableCell>{t("Institute Name")}</TableCell>
-                    <TableCell>{t("AISHE ID")}</TableCell>
+                    <TableCell>{t("Aishe_ID")}</TableCell>
                     <TableCell>{t("Org Type")}</TableCell>
                     <TableCell>{t("Status")}</TableCell>
                     <TableCell>{t("Assignment Date")}</TableCell>
