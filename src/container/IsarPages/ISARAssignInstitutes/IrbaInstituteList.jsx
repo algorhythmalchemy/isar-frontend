@@ -43,7 +43,7 @@ import {
 } from "@/utils/dummyData";
 import {
   getUserInfo,
-  getAssignedInstitutes,
+  getISARAssignedInstitutes,
   getListOfInstituteToBeReviewed,
   assignReviewer,
 } from "@/lib/axiosApiServices";
@@ -100,7 +100,7 @@ const AssignedInstitutes = () => {
         setReviewers(dummyInstitutesData);
       } else {
         const username = userInfo?.sub;
-        const response = await getAssignedInstitutes(username);
+        const response = await getISARAssignedInstitutes(username);
         if (response?.data) setReviewers(response.data);
       }
     } catch (error) {
