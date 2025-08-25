@@ -867,6 +867,8 @@ export const getAllInstitutes = async () => {
   }
 };
 
+// ***************** END ADMIN DASHBOARD ***************** //
+
 // ***************** REPORTS START *********************** //
 
 // All Institute Status List
@@ -1188,13 +1190,6 @@ export const getUserInfo = async () => {
   return res && res.data ? res.data : null;
 };
 
-export const getTicketCategory = async (categoryId = "all") => {
-  const token = getAuthToken();
-  const path = `/ticketing/categories/fetch/${categoryId}`;
-  const res = await axiosInstance(BASE_URL_STG, token).get(path);
-  return res && res.data ? res.data : null;
-};
-
 export const CreateTicket = async (payload) => {
   const token = getAuthToken();
   const path = `/ticketing/tickets/create`;
@@ -1310,4 +1305,39 @@ export const getIsarHeiResponse = async (
     token
   ).get(path);
   return res && res.data ? res.data : null;
+};
+
+// ==================== Ticket Category APIs ==================== //
+
+export const createTicketCategory = async (payload) => {
+  const token = getAuthToken();
+  const path = "api/ticketing/categories/create";
+  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const getTicketCategory = async (categoryId = "all") => {
+  const token = getAuthToken();
+  const path = `/ticketing/categories/fetch/${categoryId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const updateTicketCategory = async (categoryId, payload) => {
+  try {
+    const token = getAuthToken();
+    const path = `api/ticketing/categories/update/${categoryId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error updating category:", error);
+    throw error;
+  }
+};
+
+export const deleteTicketCategory = async (categoryId) => {
+  const token = getAuthToken();
+  const path = `ticketing/categories/delete/${categoryId}`;
+  const res = await axiosInstance(BASE_URL_MEDIA, token).post(path);
+  return res?.data ?? null;
 };

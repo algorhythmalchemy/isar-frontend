@@ -37,10 +37,11 @@ import {
 } from "@/lib/axiosApiServices";
 import AdminReplyDialog from "./AdminReplyDialog";
 import { useRouter } from "next/router";
-
+import { useTranslation } from "react-i18next";
 const priorityOptions = ["low", "medium", "high", "urgent"];
 export default function TicketPage() {
   const { userInfo } = useAuth();
+  const { t } = useTranslation();
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState(null);
@@ -220,7 +221,7 @@ export default function TicketPage() {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        Issue Management System
+        {t("Issue Management System")}
       </Typography>
       {/* Filters */}
       <Box
@@ -233,17 +234,17 @@ export default function TicketPage() {
         }}
       >
         <TextField
-          label="Search"
+          label={t("Search")}
           variant="outlined"
           value={searchText}
           onChange={handleSearchChange}
           sx={{ minWidth: 200 }}
-          placeholder="Search by Ticket Id..."
+          placeholder={t("Search by Ticket Id...")}
         />{" "}
         <FormControl sx={{ minWidth: 200 }}>
           {" "}
           <InputLabel id="priority-multi-select-label">
-            Priority
+            {t("Priority")}
           </InputLabel>{" "}
           <Select
             labelId="priority-multi-select-label"
@@ -268,7 +269,9 @@ export default function TicketPage() {
           </Select>{" "}
         </FormControl>{" "}
         <FormControl sx={{ minWidth: 200 }}>
-          <InputLabel id="category-multi-select-label">Category</InputLabel>
+          <InputLabel id="category-multi-select-label">
+            {t("Category")}
+          </InputLabel>
           <Select
             labelId="category-multi-select-label"
             multiple
@@ -302,16 +305,16 @@ export default function TicketPage() {
           <TableHead>
             <TableRow sx={{ backgroundColor: "primary.main" }}>
               {[
-                "S.No",
-                "Ticket Id",
-                "Category",
-                "Title",
+                t("S.No"),
+                t("Ticket Id"),
+                t("Category"),
+                t("Title"),
                 // "Subject",
                 // "Description",
                 // "Image",
-                "Priority",
-                "Status",
-                "Action",
+                t("Priority"),
+                t("Status"),
+                t("Action"),
               ].map((h) => (
                 <TableCell
                   key={h}

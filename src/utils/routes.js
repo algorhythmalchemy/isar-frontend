@@ -104,6 +104,9 @@ const routes = {
 
   //admin support 24/7
   ADMIN_24_7: "/admin/adminsupport",
+
+  //Category Routes
+  CATEGORY: "/ticket/category",
 };
 
 export default routes;

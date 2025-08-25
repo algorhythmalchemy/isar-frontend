@@ -34,6 +34,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
 import ReplyDialog from "./ReplyDialog";
+import { useRouter } from "next/router";
 
 export default function TicketRaisingPage() {
   const { userInfo } = useAuth();
@@ -52,7 +53,7 @@ export default function TicketRaisingPage() {
 
   const [replayMeassage, setReplayMeassage] = useState(false);
   const [replayData, setReplayData] = useState([]);
-
+  const router = useRouter();
   const handleToCloseReplay = () => {
     setReplayMeassage(false);
   };
@@ -213,6 +214,12 @@ export default function TicketRaisingPage() {
       <Typography variant="h4" gutterBottom>
         {t("Issue Management System")}
       </Typography>
+      {/* Raise Ticket Button */}
+      <Box textAlign="right" p={3}>
+        <Button variant="contained" onClick={handleOpen}>
+          {t("Raise Issue")}
+        </Button>
+      </Box>
 
       {/* Ticket History Table */}
       <TableContainer
@@ -227,7 +234,7 @@ export default function TicketRaisingPage() {
                 // "Ticket Id",
                 t("Category Name"),
                 t("Title"),
-                t("Description"),
+                // t("Description"),
                 t("Image"),
                 t("Priority"),
                 t("Status"),
@@ -261,9 +268,9 @@ export default function TicketRaisingPage() {
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.title}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  {/* <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     <Box>{row.description}</Box>
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
                     {row.mediaIds?.length > 0 ? (
                       <Button
@@ -286,10 +293,18 @@ export default function TicketRaisingPage() {
                   </TableCell>
                   <TableCell>
                     <Button
+                      size="small"
                       variant="contained"
-                      onClick={() => ShowReplayData(row.ticketId)}
+                      onClick={() => {
+                        router.push({
+                          pathname: "/ticket/viewticket",
+                          query: {
+                            ticketId: row.ticketId,
+                          },
+                        });
+                      }}
                     >
-                      {t("View Responses")}
+                      View Responses
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -305,16 +320,9 @@ export default function TicketRaisingPage() {
         </Table>
       </TableContainer>
 
-      {/* Raise Ticket Button */}
-      <Box textAlign="center">
-        <Button variant="contained" onClick={handleOpen}>
-          {t("Raise Issue")}
-        </Button>
-      </Box>
-
       {/* New Ticket Dialog */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-        <DialogTitle>{t("Ticket Raising")}</DialogTitle>
+        <DialogTitle>{t("Issue Creation")}</DialogTitle>
         <DialogContent>
           <Box mt={2} component="form" onSubmit={formik.handleSubmit}>
             <FormControl fullWidth sx={{ mb: 2 }}>
