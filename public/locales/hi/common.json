@@ -1751,5 +1751,15 @@
   "Hide Completed Status": "पूर्ण स्थिति छिपाएँ",
   "View Completed Status": "पूर्ण स्थिति देखें",
   "List of assigned institutes (IRBA)": "निर्दिष्ट संस्थानों की सूची (आईआरबीए)",
-  "List of completed institutes (IRBA)": "पूर्ण हो चुके संस्थानों की सूची (आईआरबीए)"
+  "List of completed institutes (IRBA)": "पूर्ण हो चुके संस्थानों की सूची (आईआरबीए)",
+  "Assign Reviewers to Institute": "संस्थान को समीक्षक नियुक्त करें",
+  "Org Type": "संगठन का प्रकार",
+  "Assignment Date": "समनुदेशन तिथि",
+  "Due Date": "नियत तिथि",
+  "Search reviewer": "समीक्षक खोजें",
+  "Reviewer": "समीक्षक",
+  "Institutes assigned to Reviewer 1": "समीक्षक 1 को सौंपे गए संस्थान",
+  "Institutes assigned to Reviewer 2": "समीक्षक 2 को सौंपे गए संस्थान",
+  "Select Reviewer": "समीक्षक चुनें",
+  "Assign Reviewer": "समीक्षक नियुक्त करें"
 }
