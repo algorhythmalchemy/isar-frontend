@@ -12,6 +12,8 @@ import {
   styled,
   tableCellClasses,
   TableCell,
+  TablePagination,
+  TableFooter,
 } from "@mui/material";
 import dayjs from "dayjs";
 import { useRouter } from "next/router";
@@ -60,6 +62,17 @@ const IrbaTable = () => {
   const dispatch = useDispatch();
 
   const router = useRouter();
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0); // Reset to the first page when rows per page changes
+  };
 
   function routingCheck(institution) {
     switch (institution?.orgType) {
@@ -171,6 +184,14 @@ const IrbaTable = () => {
     }
   }, [userInfo]);
 
+  const emptyRows =
+    page > 0
+      ? Math.max(
+          0,
+          (1 + page) * rowsPerPage - (institutesData?.data?.length || 0)
+        )
+      : 0;
+
   return (
     <TableContainer component={Paper}>
       <Table size="small" stickyHeader>
@@ -188,58 +209,64 @@ const IrbaTable = () => {
         </TableHead>
         <TableBody>
           {institutesData && institutesData?.data?.length > 0 ? (
-            institutesData?.data.map((institution, index) => (
-              <StyledTableRow key={institution?.instituteId}>
-                <StyledTableCell>{index + 1}</StyledTableCell>
-                <StyledTableCell>{institution?.aisheId}</StyledTableCell>
-                <StyledTableCell>{institution?.firstName}</StyledTableCell>
-                <StyledTableCell>{institution?.orgType}</StyledTableCell>
-                <StyledTableCell>
-                  {dayjs(institution?.assignmentDate).format(
-                    "DD/MM/YYYY, hh:mm A"
-                  )}
-                </StyledTableCell>
-                {/* <StyledTableCell>
+            institutesData.data
+              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+              .map((institution, index) => (
+                <StyledTableRow key={institution?.instituteId}>
+                  <StyledTableCell>
+                    {" "}
+                    {page * rowsPerPage + index + 1}
+                  </StyledTableCell>
+                  <StyledTableCell>{institution?.aisheId}</StyledTableCell>
+                  <StyledTableCell>{institution?.firstName}</StyledTableCell>
+                  <StyledTableCell>{institution?.orgType}</StyledTableCell>
+                  <StyledTableCell>
+                    {dayjs(institution?.assignmentDate).format(
+                      "DD/MM/YYYY, hh:mm A"
+                    )}
+                  </StyledTableCell>
+                  {/* <StyledTableCell>
                   {dayjs(institution?.dueDate).format("DD/MM/YYYY, hh:mm A")}
                 </StyledTableCell> */}
-                <StyledTableCell>
-                  {institution?.status === "IN_PROGRESS"
-                    ? "IN PROGRESS"
-                    : institution?.status}
-                </StyledTableCell>
-                <StyledTableCell>
-                  <Grid container spacing={1}>
-                    <Grid size={12}>
-                      <Button
-                        variant={
-                          institution?.status !== STATUS_INSTITUTE?.ASSIGNED
-                            ? "contained"
-                            : "outlined"
-                        }
-                        size="small"
-                        color={
-                          institution?.status === STATUS_INSTITUTE?.ASSIGNED
-                            ? "info"
+                  <StyledTableCell>
+                    {institution?.status === "IN_PROGRESS"
+                      ? "IN PROGRESS"
+                      : institution?.status}
+                  </StyledTableCell>
+                  <StyledTableCell>
+                    <Grid container spacing={1}>
+                      <Grid size={12}>
+                        <Button
+                          variant={
+                            institution?.status !== STATUS_INSTITUTE?.ASSIGNED
+                              ? "contained"
+                              : "outlined"
+                          }
+                          size="small"
+                          color={
+                            institution?.status === STATUS_INSTITUTE?.ASSIGNED
+                              ? "info"
+                              : institution?.status ===
+                                STATUS_INSTITUTE?.INPROGRESS
+                              ? "warning"
+                              : "success"
+                          }
+                          onClick={() => {
+                            handleView(institution);
+                          }}
+                        >
+                          {institution?.status === STATUS_INSTITUTE?.ASSIGNED
+                            ? t("Review")
                             : institution?.status ===
                               STATUS_INSTITUTE?.INPROGRESS
-                            ? "warning"
-                            : "success"
-                        }
-                        onClick={() => {
-                          handleView(institution);
-                        }}
-                      >
-                        {institution?.status === STATUS_INSTITUTE?.ASSIGNED
-                          ? t("Review")
-                          : institution?.status === STATUS_INSTITUTE?.INPROGRESS
-                          ? t("Check")
-                          : t("View")}
-                      </Button>
+                            ? t("Check")
+                            : t("View")}
+                        </Button>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                </StyledTableCell>
-              </StyledTableRow>
-            ))
+                  </StyledTableCell>
+                </StyledTableRow>
+              ))
           ) : (
             <TableRow>
               <StyledTableCell colSpan={8} align="center">
@@ -247,7 +274,31 @@ const IrbaTable = () => {
               </StyledTableCell>
             </TableRow>
           )}
+          {emptyRows > 0 && (
+            <TableRow style={{ height: 41 * emptyRows }}>
+              <TableCell colSpan={7} />
+            </TableRow>
+          )}
         </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TablePagination
+              rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
+              colSpan={7}
+              count={institutesData?.data?.length || 0}
+              rowsPerPage={rowsPerPage}
+              page={page}
+              SelectProps={{
+                inputProps: {
+                  "aria-label": "rows per page",
+                },
+                native: true,
+              }}
+              onPageChange={handleChangePage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+            />
+          </TableRow>
+        </TableFooter>
       </Table>
     </TableContainer>
   );
