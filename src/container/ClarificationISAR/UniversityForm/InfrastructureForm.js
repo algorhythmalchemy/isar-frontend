@@ -1,0 +1,933 @@
+import React, { useEffect } from "react";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import FormControl from "@mui/material/FormControl";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+import AddIcon from "@mui/icons-material/Add";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { useDispatch } from "react-redux";
+import { getIn, useField, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
+import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
+import FinancialYearField from "@/components/InputFields/FincialYearField";
+import HelpTooltip from "@/components/InputFields/HelpTool";
+import InputTextField from "@/components/InputFields/InputTextField";
+import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import YearField from "@/components/InputFields/YearField";
+import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getInfrastructure } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+const table1 = [
+  { id: 1, label: "Teaching Laboratories" },
+  { id: 2, label: "Research labs" },
+  { id: 3, label: "Smart classrooms" },
+  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
+  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
+  { id: 6, label: "Sports facilities" },
+  { id: 7, label: "Playgrounds" },
+  { id: 8, label: "Separate, clean washrooms for girls & boys" },
+  { id: 9, label: "Potable drinking water facilities", type: "radio" },
+  { id: 10, label: "Ladies Common Room" },
+];
+
+const table2 = [
+  { id: 11, label: "Language lab", maxDigits: 2 },
+  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  { id: 13, label: "Gymnasium", maxDigits: 1 },
+  {
+    id: 14,
+    label: "Seminar halls",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 15,
+    label: "Health and wellness center",
+    maxDigits: 1,
+    detailsHint: "Facilities: (Max.250 characters)",
+  },
+  {
+    id: 16,
+    label: "Guest House",
+    maxDigits: 1,
+    detailsHint: "Number of rooms:",
+  },
+  {
+    id: 17,
+    label: "Transportation facilities",
+    maxDigits: 2,
+    detailsHint: "Max.250 characters",
+  },
+  {
+    id: 18,
+    label: "Museum",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
+  {
+    id: 19,
+    label:
+      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
+    maxDigits: 1,
+    detailsHint: "Max.250 characters",
+  },
+  { id: 20, label: "Ladies Common Room", maxDigits: 1 },
+];
+
+export default function InfrastructureForm({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+}) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  const { values, setFieldValue, touched, errors } = useFormikContext();
+
+  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+    "form3InfrastructureType"
+  );
+
+  const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
+    "form3Infrastructure1"
+  );
+  const [form3InfrastructureAuxilliary, errorform3InfrastructureAuxilliary] =
+    useField("form3InfrastructureAuxilliary");
+
+  const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
+    "form3Infrastructure2"
+  );
+  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
+    "form3Infrastructure2Year1"
+  );
+  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
+    "form3Infrastructure2Year2"
+  );
+  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
+    "form3Infrastructure2Year3"
+  );
+  const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
+    "form3Infrastructure21"
+  );
+  const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
+    "form3Infrastructure2Doc"
+  );
+  const [form3Infrastructure3, errorForm3Infrastructure3] = useField(
+    "form3Infrastructure3"
+  );
+  const [form3Infrastructure3Other, errorForm3Infrastructure3Other] = useField(
+    "form3Infrastructure3Other"
+  );
+
+  const [form3Infrastructure4, errorForm3Infrastructure4] = useField(
+    "form3Infrastructure4"
+  );
+  const [form3Infrastructure41, errorForm3Infrastructure41] = useField(
+    "form3Infrastructure41"
+  );
+  const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
+    "form3Infrastructure42"
+  );
+  const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
+    "form3Infrastructure4Doc"
+  );
+
+  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
+    "form3Infrastructure5"
+  );
+
+  const [form3Infrastructures6, errorForm3Infrastructures6] = useField(
+    "form3Infrastructures6"
+  );
+  const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
+    useField("form3Infrastructures6Other");
+
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchInfrastructure();
+    }
+  }, [InstId]);
+
+  const fetchInfrastructure = async () => {
+    try {
+      const res = await getInfrastructure(InstId);
+
+      const essentials = res?.physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "ESSENTIAL")
+        .map((item, idx) => {
+          // now `idx` is the index *within* the filtered list
+          if (idx == 3 || idx == 4) {
+            return {
+              number: item.details?.capacity,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          } else if (idx == 8) {
+            return {
+              number: item.booleanValue?.isAvailable.toString(),
+              details: item.booleanValue?.details,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          } else {
+            return {
+              number: item.details?.text,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          }
+        });
+
+      const auxiliaries = res?.physicalInfrastructure?.facilities
+        .filter((item) => item.facilityType === "AUXILIARY")
+        .map((item, idx) => {
+          // you can consolidate the multiple `index === ...` checks here too
+          const useCapacity = idx >= 3 && idx <= 8;
+          return {
+            number: useCapacity ? item.details?.capacity : item.details?.text,
+            details: item.details?.facilitiesDescription,
+            supportingDocuments: item.supportingDocuments[0],
+          };
+        });
+
+      setFieldValue("form3Infrastructure1", essentials);
+      setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
+
+      setFieldValue(
+        "form3Infrastructure2",
+        res?.learningResources?.percentageOfExpenditure
+      );
+
+      setFieldValue(
+        "form3Infrastructure2Year1",
+        res?.learningResources?.expenditureOnBooks?.year1
+      );
+      setFieldValue(
+        "form3Infrastructure2Year2",
+        res?.learningResources?.expenditureOnBooks?.year2
+      );
+      setFieldValue(
+        "form3Infrastructure2Year3",
+        res?.learningResources?.expenditureOnBooks?.year3
+      );
+      setFieldValue("form3Infrastructure21", [
+        res?.learningResources?.totalExpenditureExcludingSalary,
+      ]);
+      setFieldValue(
+        "form3Infrastructure2Doc",
+        res?.learningResources?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "3.2",
+            previewUrl: "",
+          },
+        ]
+      );
+      setFieldValue(
+        "form3Infrastructure3",
+        res?.researchResources?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form3Infrastructure3Other",
+        res?.researchResources?.otherResourceDetails
+      );
+
+      setFieldValue(
+        "form3Infrastructure41",
+        res?.itInfrastructure?.studentComputerRatio
+      );
+
+      setFieldValue(
+        "form3Infrastructure4",
+        res?.itInfrastructure?.totalBandwidthMbps
+      );
+      setFieldValue(
+        "form3Infrastructure42",
+        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+      );
+      setFieldValue(
+        "form3Infrastructure4Doc",
+        res?.itInfrastructure?.supportingDocuments || [
+          {
+            purpose: "",
+            fileId: "",
+            questionId: "3.4",
+            previewUrl: "",
+          },
+        ]
+      );
+      setFieldValue(
+        "form3Infrastructure5",
+        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form3Infrastructures6",
+        res?.innovationResources?.supportingDocuments.map((item) => ({
+          optionId: item?.optionId,
+          documents: item,
+        }))
+      );
+      setFieldValue(
+        "form3Infrastructures6Other",
+        res?.innovationResources?.otherResourcesdetails
+      );
+      setCountValue(6);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  return (
+    <Grid container direction="column" spacing={3}>
+      {/* 3.1 Physical Infrastructure */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">3.1 Physical Infrastructure</Typography>
+              <HelpTooltip title="Physical infrastructure facilities" />
+            </Box>
+            <Typography variant="body1" sx={{ mb: 2 }}>
+              The physical infrastructure facilities available in the
+              institution include:
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: 1, // optional spacing between buttons
+                mt: 2, // optional margin‑top
+              }}
+            >
+              <Box>
+                <Button
+                  variant={
+                    values?.form3InfrastructureType === "Essential"
+                      ? "contained"
+                      : "outlined"
+                  }
+                  onClick={() => {
+                    setFieldValue("form3InfrastructureType", "Essential");
+                  }}
+                >
+                  Essential
+                </Button>
+                {getIn(touched, "form3Infrastructure1") &&
+                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                      {getIn(errors, "form3Infrastructure1")}
+                    </Typography>
+                  )}
+              </Box>
+
+              <Box>
+                <Button
+                  variant={
+                    values?.form3InfrastructureType === "Auxilliary"
+                      ? "contained"
+                      : "outlined"
+                  }
+                  onClick={() => {
+                    setFieldValue("form3InfrastructureType", "Auxilliary");
+                  }}
+                >
+                  Auxilliary
+                </Button>
+                {getIn(touched, "form3InfrastructureAuxilliary") &&
+                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                    "string" && (
+                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                      {getIn(errors, "form3InfrastructureAuxilliary")}
+                    </Typography>
+                  )}
+              </Box>
+            </Box>
+
+            {values?.form3InfrastructureType === "Essential" ? (
+              <FacilitiesTable
+                name={form3Infrastructure1.name}
+                value={form3Infrastructure1.value}
+                FACILITIES={table1}
+                disabled={
+                  disabled ||
+                  QuestionData["3.1"]?.review2?.reviewer2Decision != false
+                }
+              />
+            ) : (
+              <FacilitiesTable2
+                name={form3InfrastructureAuxilliary.name}
+                value={form3InfrastructureAuxilliary.value}
+                FACILITIES={table2}
+                disabled={
+                  disabled ||
+                  QuestionData["3.1"]?.review2?.reviewer2Decision != false
+                }
+              />
+            )}
+          </CardContent>
+
+          {QuestionData["3.1"]?.review2?.reviewer2Decision == false &&
+            !disabled && (
+              <CommonClarificationField
+                SubmitForm={SubmitForm}
+                FormName={`3.questions[3.1]clarification.heiResponse`}
+                ClarificationMessage={
+                  QuestionData["3.1"]?.review2?.reviewer2Message
+                }
+              />
+            )}
+          {QuestionData["3.1"]?.review2?.reviewer2Decision === false &&
+            disabled && (
+              <CommonCalrificationReplay
+                message={QuestionData["3.1"]?.review2?.reviewer2Message}
+                reply={QuestionData["3.1"]?.review2?.heiResponse}
+              />
+            )}
+        </Card>
+      </Grid>
+
+      {/* 3.2 Learning Resources */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">3.2 Learning Resources</Typography>
+              <HelpTooltip title="Resources expenditure" />
+            </Box>
+            <Typography sx={{ mt: 1 }}>
+              Percentage of expenditure on books, e-books and digital resources
+              (INR in lakhs)
+            </Typography>
+            <AutoFieldText
+              name={form3Infrastructure2.name}
+              value={form3Infrastructure2.value}
+            />
+
+            <Typography sx={{ mt: 2 }}>
+              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            </Typography>
+            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
+              <YearField
+                name={form3Infrastructure2Year1.name}
+                value={form3Infrastructure2Year1.value}
+                label="Year 1"
+                disabled={
+                  disabled ||
+                  QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                }
+              />
+              <YearField
+                name={form3Infrastructure2Year2.name}
+                value={form3Infrastructure2Year2.value}
+                label="Year 2"
+                disabled={
+                  disabled ||
+                  QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                }
+              />
+              <YearField
+                name={form3Infrastructure2Year3.name}
+                value={form3Infrastructure2Year3.value}
+                label="Year 3"
+                disabled={
+                  disabled ||
+                  QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                }
+              />
+            </Box>
+
+            <Typography>
+              3.2.2 Total revenue expenditure excluding salary year-wise
+            </Typography>
+            <FinancialYearField
+              name={form3Infrastructure21.name}
+              value={form3Infrastructure21.value}
+              option={[
+                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+              ]}
+              label="Financial Year"
+              disabled={
+                disabled ||
+                QuestionData["3.2"]?.review2?.reviewer2Decision != false
+              }
+            />
+
+            <Grid container>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                </Box>
+
+                {form3Infrastructure2Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                      }
+                      QuestionId={"3.2"}
+                      nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
+                      namePurpose={`form3Infrastructure2Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form3Infrastructure2Doc.value.map(
+                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
+                        );
+                        dispatch(
+                          saveStep({ form3Infrastructure2Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form3Infrastructure2Doc.value.map(
+                          (d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(
+                          saveStep({ form3Infrastructure2Doc: updated })
+                        );
+                      }}
+                    />
+
+                    {form3Infrastructure2Doc.value.length > 1 && (
+                      <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData["3.2"]?.review2?.reviewer2Decision !=
+                            false
+                        }
+                        size="small"
+                        onClick={() =>
+                          handleRemove("form3Infrastructure2Doc", idx)
+                        }
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form3Infrastructure2Doc.value.length - 1 &&
+                      form3Infrastructure2Doc.value.length < 5 && (
+                        <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData["3.2"]?.review2?.reviewer2Decision !=
+                              false
+                          }
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form3Infrastructure2Doc", "3.2")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+            {QuestionData["3.2"]?.review2?.reviewer2Decision == false &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData["3.2"]?.review2?.reviewer2Message
+                  }
+                />
+              )}
+
+            {QuestionData["3.2"]?.review2?.reviewer2Decision === false &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData["3.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData["3.2"]?.review2?.heiResponse}
+                />
+              )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 3.3 Research Resources */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">3.3 Research Resources</Typography>
+              <HelpTooltip title="Research resources" />
+            </Box>
+
+            <MultiSelectCheckboxField
+              disabled={
+                disabled ||
+                QuestionData["3.3"]?.review2?.reviewer2Decision != false
+              }
+              QuestionId="3.3"
+              name="form3Infrastructure3"
+              value={form3Infrastructure3.value}
+              otherDetailsName="form3Infrastructure3Other"
+              options={[
+                "e – journals / consortia membership/subscription",
+                "Membership/subscription of e – Shodh Sindhu",
+                "Discipline-specific Databases",
+                "Plagiarism Check software",
+                "Licensed statistical software",
+                "Discipline-specific simulation software",
+                "Any other, please specify",
+              ]}
+            />
+
+            {QuestionData["3.3"]?.review2?.reviewer2Decision == false &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData["3.3"]?.review2?.reviewer2Message
+                  }
+                />
+              )}
+
+            {QuestionData["3.3"]?.review2?.reviewer2Decision === false &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData["3.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData["3.3"]?.review2?.heiResponse}
+                />
+              )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 3.4 IT Infrastructure */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">3.4 IT Infrastructure</Typography>
+              <HelpTooltip title="IT infrastructure facilities" />
+            </Box>
+
+            <Typography sx={{ mt: 1 }}>
+              The IT infrastructure facilities available in the institution viz:
+            </Typography>
+
+            <Grid container direction={"column"} spacing={2}>
+              <Grid>
+                <Typography>
+                  3.4.1 Total available bandwidth of internet connection in the
+                  Institution (in MBPS) for the latest completed academic year
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form3Infrastructure4.name}
+                    value={form3Infrastructure4.value}
+                    label={"Please Enter Number"}
+                    disabled={
+                      disabled ||
+                      QuestionData["3.4"]?.review2?.reviewer2Decision != false
+                    }
+                  />
+                </FormControl>
+              </Grid>
+              <Grid>
+                <Typography sx={{ mt: 2 }}>
+                  3.4.2.1 Number of desktops/laptops available for student usage
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form3Infrastructure41.name}
+                    value={form3Infrastructure41.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid>
+                <Typography>
+                  3.4.2.1 Number of desktops/laptops available for student’s
+                  usage
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm3Infrastructure42.touched &&
+                      errorForm3Infrastructure42.error
+                  )}
+                >
+                  <InputTextField
+                    name={form3Infrastructure42.name}
+                    value={form3Infrastructure42.value}
+                    label={"Please Enter Number"}
+                    disabled={
+                      disabled ||
+                      QuestionData["3.4"]?.review2?.reviewer2Decision != false
+                    }
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>Supporting Document</Typography>
+                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                </Box>
+
+                {form3Infrastructure4Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData["3.4"]?.review2?.reviewer2Decision != false
+                      }
+                      QuestionId={"3.4"}
+                      nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form3Infrastructure4Doc[${idx}].previewUrl`}
+                      namePurpose={`form3Infrastructure4Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form3Infrastructure4Doc.value.map(
+                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
+                        );
+                        dispatch(
+                          saveStep({ form3Infrastructure4Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form3Infrastructure4Doc.value.map(
+                          (d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(
+                          saveStep({ form3Infrastructure4Doc: updated })
+                        );
+                      }}
+                    />
+
+                    {form3Infrastructure4Doc.value.length > 1 && (
+                      <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData["3.4"]?.review2?.reviewer2Decision !=
+                            false
+                        }
+                        size="small"
+                        onClick={() =>
+                          handleRemove("form3Infrastructure4Doc", idx)
+                        }
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form3Infrastructure4Doc.value.length - 1 &&
+                      form3Infrastructure4Doc.value.length < 5 && (
+                        <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData["3.4"]?.review2?.reviewer2Decision !=
+                              false
+                          }
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form3Infrastructure4Doc", "3.4")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+            </Grid>
+            {QuestionData["3.4"]?.review2?.reviewer2Decision == false &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData["3.4"]?.review2?.reviewer2Message
+                  }
+                />
+              )}
+
+            {QuestionData["3.4"]?.review2?.reviewer2Decision === false &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData["3.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData["3.4"]?.review2?.heiResponse}
+                />
+              )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 3.5 Divyangjan-friendly Facilities */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                3.5 Divyangjan-friendly Facilities
+              </Typography>
+              <HelpTooltip title="Accessibility facilities" />
+            </Box>
+
+            <MultiSelectCheckboxField
+              disabled={
+                disabled ||
+                QuestionData["3.5"]?.review2?.reviewer2Decision != false
+              }
+              QuestionId="3.5"
+              name="form3Infrastructure5"
+              value={form3Infrastructure5.value}
+              options={[
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+              ]}
+            />
+            {QuestionData["3.5"]?.review2?.reviewer2Decision == false &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData["3.5"]?.review2?.reviewer2Message
+                  }
+                />
+              )}
+            {QuestionData["3.5"]?.review2?.reviewer2Decision === false &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData["3.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData["3.5"]?.review2?.heiResponse}
+                />
+              )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 3.6 Innovation Resources */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">3.6 Innovation Resources</Typography>
+              <HelpTooltip title="Innovation resources" />
+            </Box>
+
+            <MultiSelectCheckboxField
+              disabled={
+                disabled ||
+                QuestionData["3.6"]?.review2?.reviewer2Decision != false
+              }
+              name="form3Infrastructures6"
+              value={form3Infrastructures6.value}
+              options={[
+                "Innovation/tinkering labs",
+                "Any other, please specify",
+              ]}
+              otherDetailsName="form3Infrastructures6Other"
+            />
+
+            {QuestionData["3.6"]?.review2?.reviewer2Decision == false &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData["3.6"]?.review2?.reviewer2Message
+                  }
+                />
+              )}
+
+            {QuestionData["3.6"]?.review2?.reviewer2Decision === false &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData["3.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData["3.6"]?.review2?.heiResponse}
+                />
+              )}
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
+  );
+}
