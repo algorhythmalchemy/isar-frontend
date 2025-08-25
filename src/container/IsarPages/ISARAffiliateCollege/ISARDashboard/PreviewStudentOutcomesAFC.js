@@ -100,7 +100,10 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -108,7 +111,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -243,7 +246,10 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       "Pass percentage of students during last three years (excluding backlog students) during the last three years"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -251,7 +257,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -366,7 +372,10 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -374,7 +383,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>

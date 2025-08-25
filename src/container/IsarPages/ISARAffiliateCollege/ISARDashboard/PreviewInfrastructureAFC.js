@@ -247,7 +247,10 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                       "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -255,7 +258,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -469,7 +472,10 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                       "3.4.2 Student-Computer ratio for the latest completed academic year"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -477,7 +483,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>

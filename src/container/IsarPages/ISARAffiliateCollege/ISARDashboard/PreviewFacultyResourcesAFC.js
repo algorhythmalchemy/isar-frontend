@@ -85,12 +85,15 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {t("2.1 Faculty-Student Ratio")}
             </Typography>
-            <Typography
+            <Typography variant="subtitle2" gutterBottom>
+              (Auto-calculated value based on the formula)
+            </Typography>
+            {/* <Typography
               variant="h5"
               sx={{ fontWeight: 600, color: "text.secondary" }}
             >
               {formData?.facultyStudentRatio?.toFixed(2) || "0"}%
-            </Typography>
+            </Typography> */}
           </CardContent>
         </Card>
       </Grid>
@@ -115,7 +118,10 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
                       "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B-Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -123,7 +129,7 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -160,7 +166,10 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
                       "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -168,7 +177,7 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -215,7 +224,10 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
                       "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -223,7 +235,7 @@ const PreviewFacultyResourcesAFC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
