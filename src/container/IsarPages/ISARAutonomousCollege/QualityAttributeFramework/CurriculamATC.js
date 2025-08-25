@@ -147,18 +147,18 @@ const CurriculamATC = ({ setCountValue }) => {
           );
 
           // 1.4 Practical and Industry Focus
-          setFieldValue(
-            "form1Curriculum41",
-            res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
-          );
+          // setFieldValue(
+          //   "form1Curriculum41",
+          //   res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
+          // );
           setFieldValue(
             "form1Curriculum42",
             res?.practicalAndIndustryFocus?.skillBasedCoursesCount
           );
-          setFieldValue(
-            "form1Curriculum43",
-            res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-          );
+          // setFieldValue(
+          //   "form1Curriculum43",
+          //   res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+          // );
           setFieldValue(
             "form1Curriculum44",
             res?.practicalAndIndustryFocus?.programsWithProjectsCount
@@ -201,10 +201,10 @@ const CurriculamATC = ({ setCountValue }) => {
             "form1Curriculum71",
             res?.onlineAndBlendedLearning?.onlineCoursesCount
           );
-          setFieldValue(
-            "form1Curriculum7",
-            res?.onlineAndBlendedLearning?.onlineCoursesCount || 0
-          );
+          // setFieldValue(
+          //   "form1Curriculum7",
+          //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
+          // );
           setFieldValue(
             "form1Curriculum7Doc",
             res?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -213,14 +213,14 @@ const CurriculamATC = ({ setCountValue }) => {
           );
 
           // 1.8 Curriculum Revision
+          // setFieldValue(
+          //   "form1Curriculum8",
+          //   res?.curriculumRevision?.revisedCoursesPercentage
+          // ),
           setFieldValue(
-            "form1Curriculum8",
-            res?.curriculumRevision?.revisedCoursesPercentage
-          ),
-            setFieldValue(
-              "form1Curriculum81",
-              res?.curriculumRevision?.revisedCoursesCount
-            );
+            "form1Curriculum81",
+            res?.curriculumRevision?.revisedCoursesCount
+          );
           setFieldValue(
             "form1Curriculum84",
             res?.curriculumRevision?.supportingDocuments || [

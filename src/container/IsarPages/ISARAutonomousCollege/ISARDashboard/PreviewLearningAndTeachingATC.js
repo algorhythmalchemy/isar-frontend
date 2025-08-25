@@ -279,7 +279,10 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
                       "5.7.1 Average number of teaching days during the last three years"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -287,7 +290,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -347,7 +350,10 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
                       "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
                     )}
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -355,7 +361,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>

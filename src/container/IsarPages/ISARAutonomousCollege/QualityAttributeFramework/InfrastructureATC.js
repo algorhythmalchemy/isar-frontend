@@ -217,9 +217,9 @@ const InfrastructureATC = ({ setCountValue }) => {
           setFieldValue("form3Infrastructure1", essentials);
           setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-          setFieldValue("form3Infrastructure2", [
-            res?.learningResources?.percentageOfExpenditure,
-          ]);
+          // setFieldValue("form3Infrastructure2", [
+          //   res?.learningResources?.percentageOfExpenditure,
+          // ]);
 
           setFieldValue("form3Infrastructure21", [
             res?.learningResources?.expenditureOnBooks,
@@ -250,10 +250,10 @@ const InfrastructureATC = ({ setCountValue }) => {
             res?.researchResources?.otherResourceDetails
           );
 
-          setFieldValue(
-            "form3Infrastructure41",
-            res?.itInfrastructure?.studentComputerRatio
-          );
+          // setFieldValue(
+          //   "form3Infrastructure41",
+          //   res?.itInfrastructure?.studentComputerRatio
+          // );
 
           setFieldValue(
             "form3Infrastructure4",

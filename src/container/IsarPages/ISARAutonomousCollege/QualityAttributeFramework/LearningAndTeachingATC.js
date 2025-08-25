@@ -164,14 +164,14 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           ]);
 
           //  5.7.1
-          setFieldValue(
-            "form5Learning7",
-            res?.academicCalendarAdherence?.averageTeachingDays
-          );
-          setFieldValue(
-            "form5Learning72",
-            res?.academicCalendarAdherence?.examToResultAvg
-          );
+          // setFieldValue(
+          //   "form5Learning7",
+          //   res?.academicCalendarAdherence?.averageTeachingDays
+          // );
+          // setFieldValue(
+          //   "form5Learning72",
+          //   res?.academicCalendarAdherence?.examToResultAvg
+          // );
         } else {
           console.error("No data found");
         }

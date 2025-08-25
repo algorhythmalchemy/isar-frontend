@@ -85,15 +85,15 @@ const FacultyResourcesATC = ({ setCountValue }) => {
 
         if (res) {
           // 2.1 Faculty-Student Ratio
-          setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
+          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
 
           // 2.2 Faculty Quality
           // 2.2.1 Percentage of teachers with doctoral degrees
-          setFieldValue(
-            "form2Faculty2",
-            res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentPercentage || ""
-          );
+          // setFieldValue(
+          //   "form2Faculty2",
+          //   res?.facultyQualityDoctoralDto
+          //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
+          // );
           setFieldValue(
             "form2Faculty3",
             res?.facultyQualityDoctoralDto
@@ -112,10 +112,10 @@ const FacultyResourcesATC = ({ setCountValue }) => {
           );
 
           // 2.2.2 Average Experience
-          setFieldValue(
-            "form2Faculty5",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-          );
+          // setFieldValue(
+          //   "form2Faculty5",
+          //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
+          // );
           setFieldValue(
             "form2Faculty6",
             res?.facultyQualityExperienceDto
@@ -135,11 +135,11 @@ const FacultyResourcesATC = ({ setCountValue }) => {
 
           // 2.3 Faculty Development
           // 2.3.1 Teachers in development programs
-          setFieldValue(
-            "form2Faculty8",
-            res?.facultyDevelopmentDto
-              ?.teachersInDevelopmentProgramsPercentage || ""
-          );
+          // setFieldValue(
+          //   "form2Faculty8",
+          //   res?.facultyDevelopmentDto
+          //     ?.teachersInDevelopmentProgramsPercentage || ""
+          // );
           setFieldValue(
             "form2Faculty9",
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""

@@ -84,10 +84,10 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
         if (res) {
           setCountValue(6);
 
-          setFieldValue(
-            "form6Field7",
-            res?.sportsParticipation?.percentageOfStudentParticipated
-          );
+          // setFieldValue(
+          //   "form6Field7",
+          //   res?.sportsParticipation?.percentageOfStudentParticipated
+          // );
 
           setFieldValue(
             "form6Field1",

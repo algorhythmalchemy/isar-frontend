@@ -64,14 +64,14 @@ const StudentOutcomesATC = ({ setCountValue }) => {
         if (res) {
           setCountValue(4);
 
-          setFieldValue(
-            "form8Student1",
-            res?.studentEnrollment?.studentsEnrollmentPercentage
-          );
-          setFieldValue(
-            "form8Student2",
-            res?.graduateProgression?.graduateProgressionPercentage
-          );
+          // setFieldValue(
+          //   "form8Student1",
+          //   res?.studentEnrollment?.studentsEnrollmentPercentage
+          // );
+          // setFieldValue(
+          //   "form8Student2",
+          //   res?.graduateProgression?.graduateProgressionPercentage
+          // );
 
           setFieldValue(
             "form8Student12",
