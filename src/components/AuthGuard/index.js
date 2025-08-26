@@ -144,12 +144,22 @@ export default function AuthGuard({ children }) {
         const isProfileDetails =
           path === "/isar/profile" || path.startsWith("/isar/profile/");
 
+        const isClarification =
+          path === "/isar/clarification" ||
+          path.startsWith("/isar/clarification");
+
         const isStudentDetails =
           path === "/isar/studentdetails" ||
           path.startsWith("/isar/studentdetails/");
 
         if (
-          !(isIsarRoot || isPayment || isProfileDetails || isStudentDetails)
+          !(
+            isIsarRoot ||
+            isPayment ||
+            isProfileDetails ||
+            isStudentDetails ||
+            isClarification
+          )
         ) {
           const norm = (s = "") =>
             s
