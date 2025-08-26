@@ -159,10 +159,8 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
+                    "The IDP/strategic plan along with long-term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
                     "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
-                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
                   ]}
                 />
               </Grid>
@@ -265,12 +263,10 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
                     "Subsidized interest/interest free loans for student and employee welfare",
+                    "Provisions/Reservations for employees' dependents in admission",
                     "Health and life insurance schemes",
-                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
-                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
-                    "CAS and other promotion avenues for faculty and staff",
-                    "Safety audit and resultant maintenance for continuous quality living and ambience",
                     "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "CAS and other promotion avenues for faculty and staff",
                     "Any other, please specify",
                   ]}
                 />
@@ -402,10 +398,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                     "ABC implementation",
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-                    "Student Admission and Support through e-governance platforms",
-                    "Digital services in augmenting examination section",
                     "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                    "Secured IT System",
                     "Any other, please specify",
                   ]}
                 />

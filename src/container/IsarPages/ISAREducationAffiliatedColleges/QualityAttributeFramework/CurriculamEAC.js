@@ -348,7 +348,7 @@ const CurriculamEAC = ({ setCountValue }) => {
                 options={[
                   "Students",
                   "Teachers",
-                  "Employers / Industry",
+                  "Law firms, Judges/ Sr. Counsels/ Employers/ Civil Societies",
                   "Alumni",
                 ]}
               />

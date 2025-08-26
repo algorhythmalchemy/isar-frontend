@@ -239,12 +239,12 @@ function StudentOutcomesEAC({ setCountValue }) {
               />
             </Box>
             {/* % admitted */}
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1Auto.name}
                 value={form8Student1Auto.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -252,6 +252,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                 various programmes year-wise, during the last three years
               </Typography>
               <FinancialYearField
+                label={"Academic year "}
                 name={form8Student2.name}
                 value={form8Student2.value}
                 option={[
@@ -266,6 +267,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                 various programmes year-wise, during the last three years
               </Typography>
               <FinancialYearField
+                label={"Academic year "}
                 name={form8Student3.name}
                 value={form8Student3.value}
                 option={[
@@ -397,12 +399,12 @@ function StudentOutcomesEAC({ setCountValue }) {
               </Box>
             </Box>
             {/* % admitted */}
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student5Auto.name}
                 value={form8Student5Auto.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -410,10 +412,11 @@ function StudentOutcomesEAC({ setCountValue }) {
                 examination year-wise during the last three years
               </Typography>
               <FinancialYearField
+                label={"Academic year "}
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of students admitted in the first year of various programmes",
+                  "Number of final year students who passed the university examination.",
                 ]}
               />
             </Box>
@@ -424,10 +427,11 @@ function StudentOutcomesEAC({ setCountValue }) {
                 university examination year-wise during the last three years
               </Typography>
               <FinancialYearField
+                label={"Academic year "}
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of final year students who appeared for the university examination ",
                 ]}
               />
             </Box>
@@ -533,12 +537,12 @@ function StudentOutcomesEAC({ setCountValue }) {
               </Box>
             </Box>
             {/* % progressing */}
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student9Auto.name}
                 value={form8Student9Auto.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -548,12 +552,14 @@ function StudentOutcomesEAC({ setCountValue }) {
               </Typography>
 
               <FinancialYearField
+                label={"Academic year "}
                 name={form8Student10.name}
                 value={form8Student10.value}
                 option={[
                   "Number of graduates who Progressed to higher education and research",
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
+                  "No. of students registered as independent Law practitioners ",
                 ]}
               />
             </Box>
@@ -564,6 +570,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                 three years
               </Typography>
               <FinancialYearField
+                label={"Academic year "}
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}

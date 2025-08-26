@@ -192,7 +192,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
 
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   10.1.1 Percentage of student’s participation in community
                   activities during the last three years
@@ -211,7 +211,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
                     <FormHelperText>{errorForm10Field1.error}</FormHelperText>
                   )}
                 </FormControl>
-              </Grid>
+              </Grid> */}
 
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
@@ -225,6 +225,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
               {/* fiscal-year picker for field3 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  label="Academic Year"
                   name={form10Field3.name}
                   value={form10Field3.value}
                   option={[
@@ -245,6 +246,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
               {/* fiscal-year picker for field5 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  label="Academic Year"
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
@@ -269,6 +271,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
               {/* fiscal-year picker for field7 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  label="Academic Year"
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
@@ -289,6 +292,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
               {/* fiscal-year picker for field9 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  label="Academic Year"
                   name={form10Field9.name}
                   value={form10Field9.value}
                   option={[
@@ -409,7 +413,6 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
                     "Segregation of Solid Waste at Source",
                     "Bio-Waste Management",
                     "e-Waste Management",
-                    "Bio-Medical Waste management",
                     "Paper waste recycling",
                   ]}
                 />
@@ -495,10 +498,8 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    "Green Audit",
                     "Energy Audit",
                     "Maintaining Clean and Green Campus",
-                    "Use of electric vehicles",
                   ]}
                 />
               </Grid>

@@ -31,7 +31,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
-  { id: 2, label: "Teaching Laboratories" },
+  { id: 2, label: "Moot Court" },
   { id: 3, label: "Hostel" },
   { id: 4, label: "Canteen" },
   { id: 5, label: "Sports 	facilities" },
@@ -320,8 +320,9 @@ const InfrastructureEAC = ({ setCountValue }) => {
               <HelpTooltip title="Resources expenditure" />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on books, e-books and digital resources
-              (INR in lakhs)
+              Percentage of expenditure on purchase/subscription of books,
+              e-books and digital resources during last three years (INR in
+              lakhs)
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -347,6 +348,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)",
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
               ]}
             />
@@ -451,10 +453,10 @@ const InfrastructureEAC = ({ setCountValue }) => {
               value={form3Infrastructure7.value}
               options={[
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                "Divyangjan-friendly washrooms",
-                "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                "Divyangjan-friendly washrooms.",
+                "Signage including tactile path, lights, display boards and sign posts.",
+                "Assistive technology and facilities for Divyangjan-accessible.",
+                "website, screen-reading software, mechanized equipment.",
               ]}
             />
           </CardContent>
@@ -488,7 +490,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Typography sx={{ mt: 2 }}>
                   3.4.2.1 Number of desktops/laptops available for student usage
                 </Typography>
@@ -498,7 +500,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
                     value={form3Infrastructure9Auto.value}
                   />
                 </FormControl>
-              </Grid>
+              </Grid> */}
               <Grid>
                 <Typography>
                   3.4.2.1 Number of desktops/laptops available for student’s

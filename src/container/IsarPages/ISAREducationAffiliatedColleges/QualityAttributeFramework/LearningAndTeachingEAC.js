@@ -156,9 +156,7 @@ const LearningAndTeachingEAC = ({ setCountValue }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
-                    "Individual learning/self-study",
-                    "Technology-based learning",
+                    "Individual learning/self study",
                     "Peer teaching",
                     "Problem-based Learning",
                     "Any other, please specify",
@@ -208,7 +206,6 @@ const LearningAndTeachingEAC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
-                    "Blended learning support",
                   ]}
                 />
               </Grid>
@@ -374,7 +371,6 @@ const LearningAndTeachingEAC = ({ setCountValue }) => {
                   options={[
                     "Remedial Teaching",
                     "Bridge Courses",
-                    "Advanced Courses",
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",
