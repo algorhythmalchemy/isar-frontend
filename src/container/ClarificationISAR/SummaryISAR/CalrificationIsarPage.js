@@ -5,6 +5,14 @@ import Box from "@mui/system/Box";
 import UniversityForm from "../UniversityForm";
 import { useAuth } from "@/context/AuthContext";
 import { getIsarHeiResponse, getIsarHeiSummary } from "@/lib/axiosApiServices";
+import Grid from "@mui/system/Grid";
+import { useTranslation } from "react-i18next";
+import TableContainer from "@mui/material/TableContainer";
+import Table from "@mui/material/Table";
+import Paper from "@mui/material/Paper";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import TableCell from "@mui/material/TableCell";
 
 let data = {
   a: {
@@ -913,6 +921,8 @@ let data = {
 };
 
 function CalrificationIsarPage() {
+  const { t } = useTranslation();
+
   const [initialValues, setInitialValues] = useState({});
 
   const { userInfo } = useAuth();
@@ -942,17 +952,42 @@ function CalrificationIsarPage() {
   }, []);
 
   return (
-    <Box p={3}>
-      <Typography variant="h4" gutterBottom>
-        ISAR Clarification
-      </Typography>
-      <Divider />
-      <UniversityForm
-        disabled={false}
-        data={heiData}
-        InitialValues={initialValues}
-      />
-    </Box>
+    <Grid container direction={"column"}>
+      <Grid item>
+        <Typography variant="h5">
+          {t("Clarifications requested by Reviewr")}
+        </Typography>
+      </Grid>
+
+      <Grid item>
+        <TableContainer component={Paper} sx={{ mt: 2 }}>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell>S.NO</TableCell>
+                <TableCell>Created At</TableCell>
+                <TableCell>Updated At</TableCell>
+                <TableCell align="center">Action</TableCell>
+              </TableRow>
+            </TableHead>
+          </Table>
+        </TableContainer>
+      </Grid>
+
+      <Grid item>
+        <Box p={3}>
+          <Typography variant="h4" gutterBottom>
+            ISAR Clarification
+          </Typography>
+          <Divider />
+          <UniversityForm
+            disabled={false}
+            data={heiData}
+            InitialValues={initialValues}
+          />
+        </Box>
+      </Grid>
+    </Grid>
   );
 }
 
