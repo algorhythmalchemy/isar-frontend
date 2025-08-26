@@ -222,7 +222,7 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["6.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.1"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field1"
                   value={form6Field1.value}
@@ -235,21 +235,21 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["6.1"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.1]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["6.1"]?.review2?.reviewer2Message
+                    QuestionData?.["6.1"]?.review2?.reviewer2Message
                   }
                 />
               )}
-            {QuestionData["6.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["6.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData["6.1"]?.review2?.heiResponse}
+                  message={QuestionData?.["6.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.1"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -277,7 +277,7 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["6.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.2"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field2"
                   value={form6Field2.value}
@@ -290,22 +290,22 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["6.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["6.2"]?.review2?.reviewer2Message
+                    QuestionData?.["6.2"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["6.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["6.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["6.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["6.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -334,7 +334,7 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["6.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.3"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field3"
                   value={form6Field3.value}
@@ -348,22 +348,22 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["6.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["6.3"]?.review2?.reviewer2Message
+                    QuestionData?.["6.3"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["6.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["6.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["6.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["6.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -400,7 +400,7 @@ function ExtendedCurricularForm({
                     label="Please Enter Number"
                     disabled={
                       disabled ||
-                      QuestionData["6.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["6.4"]?.review2?.reviewer2Decision != false
                     }
                   />
                 </FormControl>
@@ -418,7 +418,7 @@ function ExtendedCurricularForm({
                     label="Please Enter Number"
                     disabled={
                       disabled ||
-                      QuestionData["6.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["6.4"]?.review2?.reviewer2Decision != false
                     }
                   />
                 </FormControl>
@@ -454,7 +454,8 @@ function ExtendedCurricularForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["6.4"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
@@ -482,7 +483,7 @@ function ExtendedCurricularForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["6.4"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -499,7 +500,7 @@ function ExtendedCurricularForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["6.4"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -514,22 +515,22 @@ function ExtendedCurricularForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["6.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision == false &&
               disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.4]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["6.4"]?.review2?.reviewer2Message
+                    QuestionData?.["6.4"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["6.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["6.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData["6.4"]?.review2?.heiResponse}
+                  message={QuestionData?.["6.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.4"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -586,7 +587,7 @@ function ExtendedCurricularForm({
                 <LevelTableField
                   disabled={
                     disabled ||
-                    QuestionData["6.5"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.5"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field8"
                   value={values.form6Field8}
@@ -619,7 +620,8 @@ function ExtendedCurricularForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["6.5"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId={"6.5"}
                       nameFile={`form6Field9Doc[${idx}].fileId`}
@@ -648,7 +650,7 @@ function ExtendedCurricularForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["6.5"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -665,7 +667,7 @@ function ExtendedCurricularForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["6.5"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -680,22 +682,22 @@ function ExtendedCurricularForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["6.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.5]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["6.5"]?.review2?.reviewer2Message
+                    QuestionData?.["6.5"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["6.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["6.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData["6.5"]?.review2?.heiResponse}
+                  message={QuestionData?.["6.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.5"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -736,7 +738,7 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["6.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field10"
                   value={form6Field10.value}
@@ -767,7 +769,7 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["6.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field11"
                   value={form6Field11.value}
@@ -788,7 +790,7 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["6.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision != false
                   }
                   name="form6Field12"
                   value={form6Field12.value}
@@ -797,22 +799,22 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["6.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.6"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.6]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["6.6"]?.review2?.reviewer2Message
+                    QuestionData?.["6.6"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["6.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.6"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["6.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData["6.6"]?.review2?.heiResponse}
+                  message={QuestionData?.["6.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.6"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

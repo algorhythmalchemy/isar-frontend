@@ -282,7 +282,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External12.name}
                   value={form9External12.value}
@@ -301,7 +301,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External14.name}
                   value={form9External14.value}
@@ -339,7 +339,8 @@ function ResearchInnovationOutcomesForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["9.1"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId="9.1.2"
                       nameFile={`form9External1Doc[${idx}].fileId`}
@@ -368,7 +369,7 @@ function ResearchInnovationOutcomesForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["9.1"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -385,7 +386,7 @@ function ResearchInnovationOutcomesForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["9.1"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -400,22 +401,22 @@ function ResearchInnovationOutcomesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["9.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.1]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.1"]?.review2?.reviewer2Message
+                    QuestionData?.["9.1"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.1"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.1"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -462,7 +463,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External2.name}
                     value={form9External2.value}
@@ -489,7 +490,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External21.name}
                     value={form9External21.value}
@@ -530,7 +531,8 @@ function ResearchInnovationOutcomesForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["9.2"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId="9.2.2.1"
                       nameFile={`form9External2Doc[${idx}].fileId`}
@@ -559,7 +561,7 @@ function ResearchInnovationOutcomesForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["9.2"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -576,7 +578,7 @@ function ResearchInnovationOutcomesForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["9.2"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -591,22 +593,22 @@ function ResearchInnovationOutcomesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["9.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.2"]?.review2?.reviewer2Message
+                    QuestionData?.["9.2"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -633,7 +635,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.3"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External3.name}
                     value={form9External3.value}
@@ -651,7 +653,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.3"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External31.name}
                     value={form9External31.value}
@@ -660,22 +662,22 @@ function ResearchInnovationOutcomesForm({
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData["9.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.3"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.3"]?.review2?.reviewer2Message
+                    QuestionData?.["9.3"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.3"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -716,7 +718,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.4"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External4.name}
                     value={form9External4.value}
@@ -747,7 +749,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.4"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External41.name}
                     value={form9External41.value}
@@ -787,7 +789,8 @@ function ResearchInnovationOutcomesForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["9.4"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId="9.4.2"
                       nameFile={`form9External4Doc[${idx}].fileId`}
@@ -816,7 +819,7 @@ function ResearchInnovationOutcomesForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["9.4"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -833,7 +836,7 @@ function ResearchInnovationOutcomesForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["9.4"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -848,22 +851,22 @@ function ResearchInnovationOutcomesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["9.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.4"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.4]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.4"]?.review2?.reviewer2Message
+                    QuestionData?.["9.4"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.4"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.4"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.4"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -930,7 +933,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.5"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.5"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External5.name}
                     value={form9External5.value}
@@ -949,7 +952,7 @@ function ResearchInnovationOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["9.5"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["9.5"]?.review2?.reviewer2Decision != false
                     }
                     name={form9External51.name}
                     value={form9External51.value}
@@ -977,7 +980,8 @@ function ResearchInnovationOutcomesForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["9.5"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId="9.5.2"
                       nameFile={`form9External5Doc[${idx}].fileId`}
@@ -1006,7 +1010,7 @@ function ResearchInnovationOutcomesForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["9.5"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -1023,7 +1027,7 @@ function ResearchInnovationOutcomesForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["9.5"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -1038,22 +1042,22 @@ function ResearchInnovationOutcomesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["9.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.5"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.5]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.5"]?.review2?.reviewer2Message
+                    QuestionData?.["9.5"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.5"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.5"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.5"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1096,7 +1100,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.6"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External61.name}
                   value={form9External61.value}
@@ -1117,7 +1121,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.6"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External64.name}
                   value={form9External64.value}
@@ -1145,7 +1149,7 @@ function ResearchInnovationOutcomesForm({
                       <SupportingDocument
                         disabled={
                           disabled ||
-                          QuestionData["9.6"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["9.6"]?.review2?.reviewer2Decision !=
                             false
                         }
                         QuestionId={"9.6"}
@@ -1175,22 +1179,22 @@ function ResearchInnovationOutcomesForm({
                 </Box>
               </Grid>
             </Grid>
-            {QuestionData["9.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.6"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.6]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.6"]?.review2?.reviewer2Message
+                    QuestionData?.["9.6"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.6"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.6"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.6"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1257,7 +1261,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External71.name}
                   value={form9External71.value}
@@ -1276,7 +1280,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External73.name}
                   value={form9External73.value}
@@ -1302,7 +1306,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External75.name}
                   value={form9External75.value}
@@ -1321,7 +1325,7 @@ function ResearchInnovationOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["9.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form9External77.name}
                   value={form9External77.value}
@@ -1364,7 +1368,8 @@ function ResearchInnovationOutcomesForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["9.7"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId="9.7.2.2"
                       nameFile={`form9External7Doc[${idx}].fileId`}
@@ -1393,7 +1398,7 @@ function ResearchInnovationOutcomesForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["9.7"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -1410,7 +1415,7 @@ function ResearchInnovationOutcomesForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["9.7"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -1425,22 +1430,22 @@ function ResearchInnovationOutcomesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["9.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.7"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`9.questions[9.7]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["9.7"]?.review2?.reviewer2Message
+                    QuestionData?.["9.7"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["9.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["9.7"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["9.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData["9.7"]?.review2?.heiResponse}
+                  message={QuestionData?.["9.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.7"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

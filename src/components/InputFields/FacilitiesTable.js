@@ -28,8 +28,14 @@ import {
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 import { useTranslation } from "react-i18next";
 
-export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
+export default function FacilitiesTable({
+  name,
+  QuestionId,
+  FACILITIES,
+  disabled = false,
+}) {
   const { t } = useTranslation();
+
   const { values, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
@@ -232,18 +238,21 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                       onChange={handleChange(idx, "number")}
                     >
                       <FormControlLabel
+                        disabled={disabled}
                         value={true}
                         control={<Radio />}
-                        label={t("Yes")}
+                        label="Yes"
                       />
                       <FormControlLabel
+                        disabled={disabled}
                         value={false}
                         control={<Radio />}
-                        label={t("No")}
+                        label="No"
                       />
                     </RadioGroup>
                   ) : (
                     <TextField
+                      disabled={disabled}
                       size="small"
                       fullWidth
                       type="number"
@@ -256,6 +265,7 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                 </TableCell>
                 <TableCell>
                   <TextField
+                    disabled={disabled}
                     size="small"
                     fullWidth
                     multiline
@@ -278,6 +288,7 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                         {t("View")}
                       </Button>
                       <Button
+                        disabled={disabled}
                         variant="text"
                         startIcon={<ClearIcon />}
                         onClick={() => handleClear(idx)}
@@ -288,6 +299,7 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                   ) : (
                     <>
                       <input
+                        disabled={disabled}
                         type="file"
                         accept=".pdf,.xls,.xlsx"
                         style={{ display: "none" }}
@@ -295,6 +307,7 @@ export default function FacilitiesTable({ name, QuestionId, FACILITIES }) {
                         onChange={handleFileChange(idx)}
                       />
                       <TextField
+                        disabled={disabled}
                         size="small"
                         fullWidth
                         variant={"outlined"}

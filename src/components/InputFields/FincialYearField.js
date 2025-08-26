@@ -26,6 +26,7 @@ export default function FinancialYearField({
   value,
   option,
   label = "Financial Year",
+  disabled = false,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   const { t } = useTranslation();
@@ -77,6 +78,7 @@ export default function FinancialYearField({
                   return (
                     <TableCell key={colIndex}>
                       <TextField
+                        disabled={disabled}
                         required
                         name={fieldName}
                         type="text"

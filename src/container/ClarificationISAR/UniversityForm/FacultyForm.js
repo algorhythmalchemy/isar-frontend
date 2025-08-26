@@ -274,7 +274,7 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["2.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision != false
                     }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
@@ -312,7 +312,8 @@ export default function FacultyForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["2.2"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
@@ -341,7 +342,7 @@ export default function FacultyForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["2.2"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -359,7 +360,7 @@ export default function FacultyForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["2.2"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -399,7 +400,7 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["2.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision != false
                     }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
@@ -437,7 +438,8 @@ export default function FacultyForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["2.2"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
@@ -466,7 +468,7 @@ export default function FacultyForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["2.2"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -484,7 +486,7 @@ export default function FacultyForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["2.2"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -501,22 +503,22 @@ export default function FacultyForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["2.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`2.questions[2.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["2.2"]?.review2?.reviewer2Message
+                    QuestionData?.["2.2"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["2.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["2.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["2.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -598,7 +600,7 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["2.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision != false
                     }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
@@ -636,7 +638,8 @@ export default function FacultyForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["2.3"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
@@ -665,7 +668,7 @@ export default function FacultyForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["2.3"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -683,7 +686,7 @@ export default function FacultyForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["2.3"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -724,7 +727,7 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["2.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision != false
                     }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
@@ -763,7 +766,8 @@ export default function FacultyForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["2.3"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
@@ -792,7 +796,7 @@ export default function FacultyForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["2.3"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -810,7 +814,7 @@ export default function FacultyForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["2.3"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -827,22 +831,22 @@ export default function FacultyForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["2.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`2.questions[2.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["2.3"]?.review2?.reviewer2Message
+                    QuestionData?.["2.3"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["2.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["2.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["2.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

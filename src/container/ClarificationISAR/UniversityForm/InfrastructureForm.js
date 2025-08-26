@@ -394,7 +394,7 @@ export default function InfrastructureForm({
                 FACILITIES={table1}
                 disabled={
                   disabled ||
-                  QuestionData["3.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.1"]?.review2?.reviewer2Decision != false
                 }
               />
             ) : (
@@ -404,27 +404,27 @@ export default function InfrastructureForm({
                 FACILITIES={table2}
                 disabled={
                   disabled ||
-                  QuestionData["3.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.1"]?.review2?.reviewer2Decision != false
                 }
               />
             )}
           </CardContent>
 
-          {QuestionData["3.1"]?.review2?.reviewer2Decision == false &&
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision == false &&
             !disabled && (
               <CommonClarificationField
                 SubmitForm={SubmitForm}
                 FormName={`3.questions[3.1]clarification.heiResponse`}
                 ClarificationMessage={
-                  QuestionData["3.1"]?.review2?.reviewer2Message
+                  QuestionData?.["3.1"]?.review2?.reviewer2Message
                 }
               />
             )}
-          {QuestionData["3.1"]?.review2?.reviewer2Decision === false &&
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision === false &&
             disabled && (
               <CommonCalrificationReplay
-                message={QuestionData["3.1"]?.review2?.reviewer2Message}
-                reply={QuestionData["3.1"]?.review2?.heiResponse}
+                message={QuestionData?.["3.1"]?.review2?.reviewer2Message}
+                reply={QuestionData?.["3.1"]?.review2?.heiResponse}
               />
             )}
         </Card>
@@ -457,7 +457,7 @@ export default function InfrastructureForm({
                 label="Year 1"
                 disabled={
                   disabled ||
-                  QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
                 }
               />
               <YearField
@@ -466,7 +466,7 @@ export default function InfrastructureForm({
                 label="Year 2"
                 disabled={
                   disabled ||
-                  QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
                 }
               />
               <YearField
@@ -475,7 +475,7 @@ export default function InfrastructureForm({
                 label="Year 3"
                 disabled={
                   disabled ||
-                  QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
                 }
               />
             </Box>
@@ -492,7 +492,7 @@ export default function InfrastructureForm({
               label="Financial Year"
               disabled={
                 disabled ||
-                QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
               }
             />
 
@@ -516,7 +516,8 @@ export default function InfrastructureForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["3.2"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
@@ -550,7 +551,7 @@ export default function InfrastructureForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["3.2"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -569,7 +570,7 @@ export default function InfrastructureForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["3.2"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -586,22 +587,22 @@ export default function InfrastructureForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["3.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`3.questions[3.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["3.2"]?.review2?.reviewer2Message
+                    QuestionData?.["3.2"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["3.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["3.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["3.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["3.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -620,7 +621,7 @@ export default function InfrastructureForm({
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
-                QuestionData["3.3"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.3"]?.review2?.reviewer2Decision != false
               }
               QuestionId="3.3"
               name="form3Infrastructure3"
@@ -637,22 +638,22 @@ export default function InfrastructureForm({
               ]}
             />
 
-            {QuestionData["3.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`3.questions[3.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["3.3"]?.review2?.reviewer2Message
+                    QuestionData?.["3.3"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["3.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["3.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["3.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["3.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -685,7 +686,7 @@ export default function InfrastructureForm({
                     label={"Please Enter Number"}
                     disabled={
                       disabled ||
-                      QuestionData["3.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision != false
                     }
                   />
                 </FormControl>
@@ -719,7 +720,7 @@ export default function InfrastructureForm({
                     label={"Please Enter Number"}
                     disabled={
                       disabled ||
-                      QuestionData["3.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision != false
                     }
                   />
                 </FormControl>
@@ -744,7 +745,8 @@ export default function InfrastructureForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["3.4"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId={"3.4"}
                       nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
@@ -778,7 +780,7 @@ export default function InfrastructureForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["3.4"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -797,7 +799,7 @@ export default function InfrastructureForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["3.4"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -814,22 +816,22 @@ export default function InfrastructureForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["3.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`3.questions[3.4]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["3.4"]?.review2?.reviewer2Message
+                    QuestionData?.["3.4"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["3.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["3.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData["3.4"]?.review2?.heiResponse}
+                  message={QuestionData?.["3.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.4"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -850,7 +852,7 @@ export default function InfrastructureForm({
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
-                QuestionData["3.5"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.5"]?.review2?.reviewer2Decision != false
               }
               QuestionId="3.5"
               name="form3Infrastructure5"
@@ -863,21 +865,21 @@ export default function InfrastructureForm({
                 "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
               ]}
             />
-            {QuestionData["3.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.5"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`3.questions[3.5]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["3.5"]?.review2?.reviewer2Message
+                    QuestionData?.["3.5"]?.review2?.reviewer2Message
                   }
                 />
               )}
-            {QuestionData["3.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.5"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["3.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData["3.5"]?.review2?.heiResponse}
+                  message={QuestionData?.["3.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.5"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -896,7 +898,7 @@ export default function InfrastructureForm({
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
-                QuestionData["3.6"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.6"]?.review2?.reviewer2Decision != false
               }
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
@@ -907,22 +909,22 @@ export default function InfrastructureForm({
               otherDetailsName="form3Infrastructures6Other"
             />
 
-            {QuestionData["3.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.6"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`3.questions[3.6]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["3.6"]?.review2?.reviewer2Message
+                    QuestionData?.["3.6"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["3.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.6"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["3.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData["3.6"]?.review2?.heiResponse}
+                  message={QuestionData?.["3.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.6"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

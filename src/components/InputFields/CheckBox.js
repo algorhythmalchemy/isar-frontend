@@ -37,6 +37,7 @@ function MultiSelectCheckboxField({
   name,
   options = [],
   otherDetailsName,
+  disabled = false,
 }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
@@ -259,6 +260,7 @@ function MultiSelectCheckboxField({
                 <Checkbox
                   checked={isSelected}
                   onChange={() => handleToggle(purpose, idx)}
+                  disabled={disabled}
                 />
               }
               label={purpose}
@@ -275,6 +277,7 @@ function MultiSelectCheckboxField({
                       {t("View_File")}
                     </Button>
                     <Button
+                      disabled={disabled}
                       variant="text"
                       startIcon={<ClearIcon />}
                       onClick={() => handleClear(idx)}
@@ -290,9 +293,10 @@ function MultiSelectCheckboxField({
                       ref={(el) => (inputRefs.current[idx] = el)}
                       style={{ display: "none" }}
                       onChange={(e) => handleFileChange(idx, e)}
-                      disabled={disabledUpload[idx]}
+                      disabled={disabledUpload[idx] || disabled}
                     />
                     <TextField
+                      disabled={disabled}
                       name={fieldName}
                       label={`Upload document for ${purpose}`}
                       variant="outlined"
@@ -330,6 +334,7 @@ function MultiSelectCheckboxField({
                 )}
                 {purpose === "Any other, please specify" && (
                   <TextField
+                    disabled={disabled}
                     label="Please specify"
                     name={otherDetailsName}
                     variant="outlined"

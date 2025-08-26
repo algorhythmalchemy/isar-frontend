@@ -238,7 +238,7 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["5.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision != false
                   }
                   name="form5Strategy"
                   value={form5Strategy.value}
@@ -254,22 +254,22 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["5.1"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.1]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.1"]?.review2?.reviewer2Message
+                    QuestionData?.["5.1"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.1"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.1"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -309,7 +309,7 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["5.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.2"]?.review2?.reviewer2Decision != false
                   }
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
@@ -323,22 +323,22 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["5.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.2"]?.review2?.reviewer2Message
+                    QuestionData?.["5.2"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -367,7 +367,7 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["5.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision != false
                   }
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
@@ -379,22 +379,22 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["5.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.3"]?.review2?.reviewer2Message
+                    QuestionData?.["5.3"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -420,7 +420,7 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["5.4"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.4"]?.review2?.reviewer2Decision != false
                   }
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
@@ -436,22 +436,22 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["5.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.4]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.4"]?.review2?.reviewer2Message
+                    QuestionData?.["5.4"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.4"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.4"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -479,7 +479,7 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["5.5"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision != false
                   }
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
@@ -494,22 +494,22 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["5.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.5]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.5"]?.review2?.reviewer2Message
+                    QuestionData?.["5.5"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.5"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.5"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -537,7 +537,7 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData["5.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.6"]?.review2?.reviewer2Decision != false
                   }
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
@@ -550,22 +550,22 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData["5.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.6]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.6"]?.review2?.reviewer2Message
+                    QuestionData?.["5.6"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.6"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.6"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -623,7 +623,7 @@ export default function LearningSectionForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["5.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form5TeachingDays.name}
                   value={form5TeachingDays.value}
@@ -657,7 +657,7 @@ export default function LearningSectionForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["5.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form5ExamToResultDays.name}
                   value={form5ExamToResultDays.value}
@@ -691,7 +691,7 @@ export default function LearningSectionForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData["5.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision != false
                   }
                   name={form5ResultToDegreeDays.name}
                   value={form5ResultToDegreeDays.value}
@@ -733,7 +733,8 @@ export default function LearningSectionForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["5.7"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
+                          false
                       }
                       QuestionId={"5.7"}
                       namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
@@ -762,7 +763,7 @@ export default function LearningSectionForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["5.7"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
                             false
                         }
                         size="small"
@@ -779,7 +780,7 @@ export default function LearningSectionForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["5.7"]?.review2?.reviewer2Decision !=
+                            QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
                               false
                           }
                           size="small"
@@ -794,22 +795,22 @@ export default function LearningSectionForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["5.7"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.7"]?.review2?.reviewer2Decision == false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`5.questions[5.7]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["5.7"]?.review2?.reviewer2Message
+                    QuestionData?.["5.7"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["5.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.7"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["5.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData["5.7"]?.review2?.heiResponse}
+                  message={QuestionData?.["5.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.7"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

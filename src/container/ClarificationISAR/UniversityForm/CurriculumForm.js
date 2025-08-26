@@ -265,7 +265,10 @@ export default function CurriculumForm({
               <YesNoField
                 disabled={
                   disabled ||
-                  QuestionData["1.1"]?.review2?.reviewer2Decision !== false
+                  QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                    undefined ||
+                  QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                    "rejected"
                 }
                 name={form1Curriculum1.name}
                 value={form1Curriculum1.value}
@@ -283,7 +286,10 @@ export default function CurriculumForm({
                 <SupportingDocument
                   disabled={
                     disabled ||
-                    QuestionData["1.1"]?.review2?.reviewer2Decision !== false
+                    QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                      undefined ||
+                    QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                      "rejected"
                   }
                   QuestionId={"1.1"}
                   namePurpose={`${form1Curriculum1Doc.name}.purpose`}
@@ -298,13 +304,13 @@ export default function CurriculumForm({
               </Box>
             )}
 
-            {QuestionData["1.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.1]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.1"]?.review2?.reviewer2Message
+                    QuestionData?.["1.1"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -312,11 +318,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.1"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.1"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -359,7 +365,10 @@ export default function CurriculumForm({
                   <MultiSelectCheckboxField
                     disabled={
                       disabled ||
-                      QuestionData["1.2"]?.review2?.reviewer2Decision !== false
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision !==
+                        "rejected"
                     }
                     QuestionId={"1.2"}
                     name="form1Curriculum2"
@@ -375,13 +384,13 @@ export default function CurriculumForm({
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData["1.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.2"]?.review2?.reviewer2Message
+                    QuestionData?.["1.2"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -389,11 +398,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -419,7 +428,10 @@ export default function CurriculumForm({
               <MultiSelectCheckboxField
                 disabled={
                   disabled ||
-                  QuestionData["1.3"]?.review2?.reviewer2Decision !== false
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision ===
+                    undefined ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision !==
+                    "rejected"
                 }
                 QuestionId={"1.3"}
                 name="form1Curriculum3"
@@ -435,13 +447,13 @@ export default function CurriculumForm({
               />
             </FormControl>
 
-            {QuestionData["1.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.3"]?.review2?.reviewer2Message
+                    QuestionData?.["1.3"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -449,11 +461,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -507,7 +519,10 @@ export default function CurriculumForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["1.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form1Curriculum42.name}
                     value={form1Curriculum42.value}
@@ -551,7 +566,10 @@ export default function CurriculumForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["1.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form1Curriculum44.name}
                     value={form1Curriculum44.value}
@@ -568,7 +586,10 @@ export default function CurriculumForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["1.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form1Curriculum45.name}
                     value={form1Curriculum45.value}
@@ -596,7 +617,10 @@ export default function CurriculumForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["1.4"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["1.4"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
                       }
                       QuestionId={"1.4"}
                       nameFile={`form1Curriculum4Doc[${idx}].fileId`}
@@ -625,8 +649,10 @@ export default function CurriculumForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["1.4"]?.review2?.reviewer2Decision !=
-                            false
+                          QuestionData?.["1.4"]?.review2?.reviewer2Decision ===
+                            undefined ||
+                          QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form1Curriculum4Doc", idx)}
@@ -642,8 +668,10 @@ export default function CurriculumForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["1.4"]?.review2?.reviewer2Decision !=
-                              false
+                            QuestionData?.["1.4"]?.review2
+                              ?.reviewer2Decision === undefined ||
+                            QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -659,13 +687,13 @@ export default function CurriculumForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["1.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.4"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.4]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.4"]?.review2?.reviewer2Message
+                    QuestionData?.["1.4"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -673,11 +701,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.4"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.4"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.4"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -705,7 +733,10 @@ export default function CurriculumForm({
                   <MultiSelectCheckboxField
                     disabled={
                       disabled ||
-                      QuestionData["1.5"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.5"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.5"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
@@ -715,13 +746,13 @@ export default function CurriculumForm({
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData["1.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.5"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.5]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.5"]?.review2?.reviewer2Message
+                    QuestionData?.["1.5"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -729,11 +760,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.5"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.5"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.5"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -771,7 +802,10 @@ export default function CurriculumForm({
                   <MultiSelectCheckboxField
                     disabled={
                       disabled ||
-                      QuestionData["1.6"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.6"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.6"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     QuestionId={"1.6"}
                     name="form1Curriculum6"
@@ -785,24 +819,24 @@ export default function CurriculumForm({
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData["1.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.6"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.6]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.6"]?.review2?.reviewer2Message
+                    QuestionData?.["1.6"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
                   questionId="1.6"
                 />
               )}
-            {QuestionData["1.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.6"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.6"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.6"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -860,7 +894,10 @@ export default function CurriculumForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["1.7"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.7"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
@@ -899,7 +936,10 @@ export default function CurriculumForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["1.7"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["1.7"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                          "rejected"
                       }
                       QuestionId={"1.7"}
                       nameFile={`form1Curriculum7Doc[${idx}].fileId`}
@@ -928,8 +968,10 @@ export default function CurriculumForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["1.7"]?.review2?.reviewer2Decision !=
-                            false
+                          QuestionData?.["1.7"]?.review2?.reviewer2Decision ===
+                            undefined ||
+                          QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form1Curriculum7Doc", idx)}
@@ -945,8 +987,10 @@ export default function CurriculumForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["1.7"]?.review2?.reviewer2Decision !=
-                              false
+                            QuestionData?.["1.7"]?.review2
+                              ?.reviewer2Decision === undefined ||
+                            QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -962,13 +1006,13 @@ export default function CurriculumForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["1.7"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.7"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.7]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.7"]?.review2?.reviewer2Message
+                    QuestionData?.["1.7"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -976,11 +1020,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.7"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.7"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.7"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1054,7 +1098,10 @@ export default function CurriculumForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["1.7"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["1.7"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form1Curriculum81.name}
                     value={form1Curriculum81.value}
@@ -1093,7 +1140,10 @@ export default function CurriculumForm({
                     <SupportingDocument
                       disabled={
                         disabled ||
-                        QuestionData["1.8"]?.review2?.reviewer2Decision != false
+                        QuestionData?.["1.8"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.8"]?.review2?.reviewer2Decision !=
+                          "rejected"
                       }
                       QuestionId={"1.8"}
                       nameFile={`form1Curriculum84[${idx}].fileId`}
@@ -1122,8 +1172,10 @@ export default function CurriculumForm({
                       <IconButton
                         disabled={
                           disabled ||
-                          QuestionData["1.8"]?.review2?.reviewer2Decision !=
-                            false
+                          QuestionData?.["1.8"]?.review2?.reviewer2Decision ===
+                            undefined ||
+                          QuestionData?.["1.8"]?.review2?.reviewer2Decision !=
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form1Curriculum84", idx)}
@@ -1139,8 +1191,10 @@ export default function CurriculumForm({
                         <IconButton
                           disabled={
                             disabled ||
-                            QuestionData["1.8"]?.review2?.reviewer2Decision !=
-                              false
+                            QuestionData?.["1.8"]?.review2
+                              ?.reviewer2Decision === undefined ||
+                            QuestionData?.["1.8"]?.review2?.reviewer2Decision !=
+                              "rejected"
                           }
                           size="small"
                           onClick={() => handleAdd("form1Curriculum84", "1.8")}
@@ -1154,13 +1208,13 @@ export default function CurriculumForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData["1.8"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["1.8"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`1.questions[1.8]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["1.8"]?.review2?.reviewer2Message
+                    QuestionData?.["1.8"]?.review2?.reviewer2Message
                   }
                   groupId="a"
                   sectionId="1"
@@ -1168,11 +1222,11 @@ export default function CurriculumForm({
                 />
               )}
 
-            {QuestionData["1.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["1.7"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["1.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData["1.7"]?.review2?.heiResponse}
+                  message={QuestionData?.["1.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.7"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

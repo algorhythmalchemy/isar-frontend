@@ -18,6 +18,7 @@ export default function LevelTableField({
   fieldKeys,
   colLabels,
   rowHeader,
+  disabled = false,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
 
@@ -51,6 +52,7 @@ export default function LevelTableField({
                 return (
                   <TableCell key={key}>
                     <TextField
+                      disabled={disabled}
                       name={fieldName}
                       value={row[key] ?? ""}
                       onChange={(e) =>

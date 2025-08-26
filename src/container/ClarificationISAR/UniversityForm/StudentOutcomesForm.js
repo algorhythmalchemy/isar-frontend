@@ -215,7 +215,7 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData["8.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision != false
                 }
                 name={form8Student12.name}
                 value={form8Student12.value}
@@ -234,7 +234,7 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData["8.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision != false
                 }
                 name={form8Student13.name}
                 value={form8Student13.value}
@@ -275,7 +275,7 @@ function StudentOutcomesForm({
                   <SupportingDocument
                     disabled={
                       disabled ||
-                      QuestionData["8.1"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision != false
                     }
                     QuestionId={"8.1"}
                     nameFile={`form8Student1Doc[${idx}].fileId`}
@@ -302,22 +302,22 @@ function StudentOutcomesForm({
                 </Box>
               ))}
             </Box>
-            {QuestionData["8.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`8.questions[8.1]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["8.1"]?.review2?.reviewer2Message
+                    QuestionData?.["8.1"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["8.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["8.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData["8.1"]?.review2?.heiResponse}
+                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.1"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -362,7 +362,7 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData["8.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision != false
                 }
                 name={form8Student21.name}
                 value={form8Student21.value}
@@ -382,7 +382,7 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData["8.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision != false
                 }
                 name={yearsGradSeats.name}
                 value={yearsGradSeats.value}
@@ -421,7 +421,7 @@ function StudentOutcomesForm({
                   <SupportingDocument
                     disabled={
                       disabled ||
-                      QuestionData["8.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision != false
                     }
                     QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
@@ -448,22 +448,22 @@ function StudentOutcomesForm({
                 </Box>
               ))}
             </Box>
-            {QuestionData["8.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`8.questions[8.2]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["8.2"]?.review2?.reviewer2Message
+                    QuestionData?.["8.2"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["8.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["8.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData["8.2"]?.review2?.heiResponse}
+                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.2"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -493,7 +493,7 @@ function StudentOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["8.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision != false
                     }
                     name={form8Student3.name}
                     value={form8Student3.value}
@@ -514,7 +514,7 @@ function StudentOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData["8.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision != false
                     }
                     name={form8Student31.name}
                     value={form8Student31.value}
@@ -542,7 +542,7 @@ function StudentOutcomesForm({
                       <SupportingDocument
                         disabled={
                           disabled ||
-                          QuestionData["8.3"]?.review2?.reviewer2Decision !=
+                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
                             false
                         }
                         QuestionId={"8.3"}
@@ -572,22 +572,22 @@ function StudentOutcomesForm({
                 </Box>
               </Grid>
             </Grid>
-            {QuestionData["8.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`8.questions[8.3]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["8.3"]?.review2?.reviewer2Message
+                    QuestionData?.["8.3"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["8.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["8.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData["8.3"]?.review2?.heiResponse}
+                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.3"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>
@@ -670,22 +670,22 @@ function StudentOutcomesForm({
                 </Box>
               </Grid>
             </Grid>
-            {QuestionData["8.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === false &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`8.questions[8.4]clarification.heiResponse`}
                   ClarificationMessage={
-                    QuestionData["8.4"]?.review2?.reviewer2Message
+                    QuestionData?.["8.4"]?.review2?.reviewer2Message
                   }
                 />
               )}
 
-            {QuestionData["8.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === false &&
               disabled && (
                 <CommonCalrificationReplay
-                  message={QuestionData["8.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData["8.4"]?.review2?.heiResponse}
+                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.4"]?.review2?.heiResponse}
                 />
               )}
           </CardContent>

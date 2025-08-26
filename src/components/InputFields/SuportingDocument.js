@@ -26,6 +26,7 @@ const EXCEL_MIMES = [
 ];
 
 const SupportingDocument = ({
+  disabled = false,
   QuestionId,
   namePurpose,
   namepreviewUrl,
@@ -143,6 +144,7 @@ const SupportingDocument = ({
             {t("View_File")}
           </Button>
           <Button
+            disabled={disabled}
             variant="text"
             startIcon={<ClearIcon />}
             onClick={clearSelection}
@@ -160,7 +162,10 @@ const SupportingDocument = ({
             onChange={handleFileChange}
           />
           <TextField
-            disabled={Boolean(fileObj && !message.startsWith("Click upload"))}
+            disabled={
+              Boolean(fileObj && !message.startsWith("Click upload")) ||
+              disabled
+            }
             name={nameFile}
             label={t("Select File")}
             variant="outlined"
@@ -168,12 +173,7 @@ const SupportingDocument = ({
             value={fileName}
             onClick={openFileDialog}
             error={Boolean(getIn(touched, nameFile) && getIn(errors, nameFile))}
-            // helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
-            helperText={
-              getIn(touched, nameFile) && getIn(errors, nameFile)
-                ? t(getIn(errors, nameFile))
-                : ""
-            }
+            helperText={getIn(touched, nameFile) && getIn(errors, nameFile)}
             InputProps={{
               readOnly: true,
               endAdornment: (

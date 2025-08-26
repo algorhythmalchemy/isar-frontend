@@ -2,10 +2,11 @@ import { TextField } from "@mui/material";
 import { getIn, useFormikContext } from "formik";
 import React from "react";
 
-function InputTextField({ name, value, label }) {
+function InputTextField({ name, value, label, disabled = false }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   return (
     <TextField
+      disabled={disabled}
       error={Boolean(getIn(touched, name) && getIn(errors, name))}
       helperText={getIn(touched, name) && getIn(errors, name)}
       type="number"

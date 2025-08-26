@@ -36,8 +36,13 @@ const ITEMS = [
   { id: "f", label: "Industry/Community collaboration" },
 ];
 
-export default function CollaborationTable({ name, QuestionId }) {
+export default function CollaborationTable({
+  name,
+  QuestionId,
+  disabled = false,
+}) {
   const { t } = useTranslation();
+
   const { values, errors, touched, setFieldValue } = useFormikContext();
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
@@ -212,12 +217,14 @@ export default function CollaborationTable({ name, QuestionId }) {
                 <TableCell>{ITEMS[idx].label}</TableCell>
                 <TableCell>
                   <Checkbox
+                    disabled={disabled}
                     checked={row.national}
                     onChange={handleToggle(idx, "national")}
                   />
                 </TableCell>
                 <TableCell>
                   <Checkbox
+                    disabled={disabled}
                     checked={row.international}
                     onChange={handleToggle(idx, "international")}
                   />
@@ -238,6 +245,7 @@ export default function CollaborationTable({ name, QuestionId }) {
                             View
                           </Button>
                           <Button
+                            disabled={disabled}
                             variant="text"
                             startIcon={<ClearIcon />}
                             onClick={() => handleClear(idx)}
@@ -248,6 +256,7 @@ export default function CollaborationTable({ name, QuestionId }) {
                       ) : (
                         <>
                           <input
+                            disabled={disabled}
                             type="file"
                             style={{ display: "none" }}
                             ref={(el) => (fileInputRefs.current[idx] = el)}
@@ -255,6 +264,7 @@ export default function CollaborationTable({ name, QuestionId }) {
                             accept=".pdf,.xls,.xlsx"
                           />
                           <TextField
+                            disabled={disabled}
                             size="small"
                             fullWidth
                             placeholder="Choose a file"

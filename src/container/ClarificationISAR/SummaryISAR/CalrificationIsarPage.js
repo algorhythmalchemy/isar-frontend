@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/system/Box";
 import UniversityForm from "../UniversityForm";
 import { useAuth } from "@/context/AuthContext";
-import { getIsarHeiResponse } from "@/lib/axiosApiServices";
+import { getIsarHeiResponse, getIsarHeiSummary } from "@/lib/axiosApiServices";
 
 let data = {
   a: {
@@ -921,8 +921,16 @@ function CalrificationIsarPage() {
 
   const getDataCalrificationHei = async () => {
     try {
-      const res = await getIsarHeiResponse();
-      console.log(res?.data);
+      const res = await getIsarHeiResponse(userInfo?.instituteId);
+      setHeiData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getSummaryData = async () => {
+    try {
+      const res = await getIsarHeiSummary(userInfo?.instituteId);
     } catch (error) {
       console.error(error);
     }
@@ -930,6 +938,7 @@ function CalrificationIsarPage() {
 
   useEffect(() => {
     getDataCalrificationHei();
+    getSummaryData();
   }, []);
 
   return (
@@ -940,7 +949,7 @@ function CalrificationIsarPage() {
       <Divider />
       <UniversityForm
         disabled={false}
-        data={data}
+        data={heiData}
         InitialValues={initialValues}
       />
     </Box>
