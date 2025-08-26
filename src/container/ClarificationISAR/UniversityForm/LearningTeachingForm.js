@@ -238,7 +238,8 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form5Strategy"
                   value={form5Strategy.value}
@@ -254,7 +255,7 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -265,7 +266,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
@@ -309,7 +310,8 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
@@ -323,7 +325,7 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -334,7 +336,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
@@ -367,7 +369,8 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
@@ -379,7 +382,7 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -390,7 +393,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
@@ -420,7 +423,8 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.4"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
@@ -436,7 +440,7 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -447,7 +451,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
@@ -479,7 +483,8 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.5"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
@@ -494,7 +499,7 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["5.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -505,7 +510,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.5"]?.review2?.reviewer2Message}
@@ -537,7 +542,8 @@ export default function LearningSectionForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
@@ -550,7 +556,7 @@ export default function LearningSectionForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["5.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -561,7 +567,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.6"]?.review2?.reviewer2Message}
@@ -623,7 +629,8 @@ export default function LearningSectionForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form5TeachingDays.name}
                   value={form5TeachingDays.value}
@@ -657,7 +664,8 @@ export default function LearningSectionForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form5ExamToResultDays.name}
                   value={form5ExamToResultDays.value}
@@ -691,7 +699,8 @@ export default function LearningSectionForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["5.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form5ResultToDegreeDays.name}
                   value={form5ResultToDegreeDays.value}
@@ -734,7 +743,7 @@ export default function LearningSectionForm({
                       disabled={
                         disabled ||
                         QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       QuestionId={"5.7"}
                       namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
@@ -764,7 +773,7 @@ export default function LearningSectionForm({
                         disabled={
                           disabled ||
                           QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form5Learning7Doc", idx)}
@@ -781,7 +790,7 @@ export default function LearningSectionForm({
                           disabled={
                             disabled ||
                             QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() => handleAdd("form5Learning7Doc", "5.7")}
@@ -795,7 +804,7 @@ export default function LearningSectionForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["5.7"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["5.7"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -806,7 +815,7 @@ export default function LearningSectionForm({
                 />
               )}
 
-            {QuestionData?.["5.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["5.7"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.7"]?.review2?.reviewer2Message}

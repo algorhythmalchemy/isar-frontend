@@ -221,7 +221,8 @@ export default function FinancialResourcesForm({
                   label="Financial Year"
                   disabled={
                     disabled ||
-                    QuestionData?.["4.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                 />
               </Grid>
@@ -257,7 +258,7 @@ export default function FinancialResourcesForm({
                       disabled={
                         disabled ||
                         QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form4Financial12Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial12Doc[${idx}].previewUrl`}
@@ -286,7 +287,7 @@ export default function FinancialResourcesForm({
                         disabled={
                           disabled ||
                           QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form4Financial12Doc", idx)}
@@ -303,7 +304,7 @@ export default function FinancialResourcesForm({
                           disabled={
                             disabled ||
                             QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -345,7 +346,8 @@ export default function FinancialResourcesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["4.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form4Financial14.name}
                   value={form4Financial14.value}
@@ -387,7 +389,7 @@ export default function FinancialResourcesForm({
                       disabled={
                         disabled ||
                         QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form4Financial14Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial14Doc[${idx}].previewUrl`}
@@ -416,7 +418,7 @@ export default function FinancialResourcesForm({
                         disabled={
                           disabled ||
                           QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form4Financial14Doc", idx)}
@@ -433,7 +435,7 @@ export default function FinancialResourcesForm({
                           disabled={
                             disabled ||
                             QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -449,7 +451,7 @@ export default function FinancialResourcesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["4.1"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -460,7 +462,7 @@ export default function FinancialResourcesForm({
                 />
               )}
 
-            {QuestionData?.["4.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
@@ -512,7 +514,8 @@ export default function FinancialResourcesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["4.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form4Financial22.name}
                   value={form4Financial22.value}
@@ -554,7 +557,7 @@ export default function FinancialResourcesForm({
                       disabled={
                         disabled ||
                         QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
@@ -583,7 +586,7 @@ export default function FinancialResourcesForm({
                         disabled={
                           disabled ||
                           QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form4Financial21Doc", idx)}
@@ -600,7 +603,7 @@ export default function FinancialResourcesForm({
                           disabled={
                             disabled ||
                             QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -650,7 +653,8 @@ export default function FinancialResourcesForm({
                   label="Financial Year"
                   disabled={
                     disabled ||
-                    QuestionData?.["4.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                 />
               </Grid>
@@ -686,7 +690,7 @@ export default function FinancialResourcesForm({
                       disabled={
                         disabled ||
                         QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
@@ -715,7 +719,7 @@ export default function FinancialResourcesForm({
                         disabled={
                           disabled ||
                           QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form4Financial22Doc", idx)}
@@ -732,7 +736,7 @@ export default function FinancialResourcesForm({
                           disabled={
                             disabled ||
                             QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -748,7 +752,7 @@ export default function FinancialResourcesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["4.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -759,7 +763,7 @@ export default function FinancialResourcesForm({
                 />
               )}
 
-            {QuestionData?.["4.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.2"]?.review2?.reviewer2Message}
@@ -792,7 +796,8 @@ export default function FinancialResourcesForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["4.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["4.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form4Financial3"
                   value={form4Financial3.value}
@@ -806,7 +811,7 @@ export default function FinancialResourcesForm({
               {/* you can reuse the supporting‐doc block if 4.3 needs docs, mapping form4Financial3Doc */}
             </Grid>
 
-            {QuestionData?.["4.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -817,7 +822,7 @@ export default function FinancialResourcesForm({
                 />
               )}
 
-            {QuestionData?.["4.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.3"]?.review2?.reviewer2Message}

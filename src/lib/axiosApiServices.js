@@ -1292,11 +1292,16 @@ export const UpadateIsarHeiResponse = async (
   return res && res.data ? res.data : null;
 };
 
-export const getIsarHeiResponse = async (
-  institutionId = "db9c6f63-f346-446a-b6f8-1027e6f6be1d"
-) => {
+export const getIsarHeiResponse = async (institutionId) => {
   const token = getAuthToken();
   const path = `/clarification/v4.1.3/get-hei-data/v1?institutionId=${institutionId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getIsarHeiSummary = async (institutionId) => {
+  const token = getAuthToken();
+  const path = `/clarification/v4.1.3/get-summary/hei/v1?institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };

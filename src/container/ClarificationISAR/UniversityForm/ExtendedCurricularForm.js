@@ -222,7 +222,8 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field1"
                   value={form6Field1.value}
@@ -235,7 +236,7 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["6.1"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -245,7 +246,7 @@ function ExtendedCurricularForm({
                   }
                 />
               )}
-            {QuestionData?.["6.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.1"]?.review2?.reviewer2Message}
@@ -277,7 +278,8 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field2"
                   value={form6Field2.value}
@@ -290,7 +292,7 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["6.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -301,7 +303,7 @@ function ExtendedCurricularForm({
                 />
               )}
 
-            {QuestionData?.["6.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.2"]?.review2?.reviewer2Message}
@@ -334,7 +336,8 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field3"
                   value={form6Field3.value}
@@ -348,7 +351,7 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["6.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -359,7 +362,7 @@ function ExtendedCurricularForm({
                 />
               )}
 
-            {QuestionData?.["6.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.3"]?.review2?.reviewer2Message}
@@ -400,7 +403,8 @@ function ExtendedCurricularForm({
                     label="Please Enter Number"
                     disabled={
                       disabled ||
-                      QuestionData?.["6.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                   />
                 </FormControl>
@@ -418,7 +422,8 @@ function ExtendedCurricularForm({
                     label="Please Enter Number"
                     disabled={
                       disabled ||
-                      QuestionData?.["6.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                   />
                 </FormControl>
@@ -455,7 +460,7 @@ function ExtendedCurricularForm({
                       disabled={
                         disabled ||
                         QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
@@ -484,7 +489,7 @@ function ExtendedCurricularForm({
                         disabled={
                           disabled ||
                           QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form6Field6Doc", idx)}
@@ -501,7 +506,7 @@ function ExtendedCurricularForm({
                           disabled={
                             disabled ||
                             QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() => handleAdd("form6Field6Doc", "6.4")}
@@ -515,7 +520,7 @@ function ExtendedCurricularForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["6.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision == "rejected" &&
               disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -526,7 +531,7 @@ function ExtendedCurricularForm({
                 />
               )}
 
-            {QuestionData?.["6.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.4"]?.review2?.reviewer2Message}
@@ -587,7 +592,8 @@ function ExtendedCurricularForm({
                 <LevelTableField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.5"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field8"
                   value={values.form6Field8}
@@ -621,7 +627,7 @@ function ExtendedCurricularForm({
                       disabled={
                         disabled ||
                         QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       QuestionId={"6.5"}
                       nameFile={`form6Field9Doc[${idx}].fileId`}
@@ -651,7 +657,7 @@ function ExtendedCurricularForm({
                         disabled={
                           disabled ||
                           QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form6Field9Doc", idx)}
@@ -668,7 +674,7 @@ function ExtendedCurricularForm({
                           disabled={
                             disabled ||
                             QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() => handleAdd("form6Field9Doc")}
@@ -682,7 +688,7 @@ function ExtendedCurricularForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["6.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -693,7 +699,7 @@ function ExtendedCurricularForm({
                 />
               )}
 
-            {QuestionData?.["6.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.5"]?.review2?.reviewer2Message}
@@ -738,7 +744,8 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field10"
                   value={form6Field10.value}
@@ -769,7 +776,8 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field11"
                   value={form6Field11.value}
@@ -790,7 +798,8 @@ function ExtendedCurricularForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["6.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form6Field12"
                   value={form6Field12.value}
@@ -799,7 +808,7 @@ function ExtendedCurricularForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["6.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["6.6"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -810,7 +819,7 @@ function ExtendedCurricularForm({
                 />
               )}
 
-            {QuestionData?.["6.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["6.6"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.6"]?.review2?.reviewer2Message}

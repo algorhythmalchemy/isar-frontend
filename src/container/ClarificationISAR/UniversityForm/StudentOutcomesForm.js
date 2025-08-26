@@ -215,7 +215,8 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData?.["8.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
                 name={form8Student12.name}
                 value={form8Student12.value}
@@ -234,7 +235,8 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData?.["8.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
                 name={form8Student13.name}
                 value={form8Student13.value}
@@ -275,7 +277,8 @@ function StudentOutcomesForm({
                   <SupportingDocument
                     disabled={
                       disabled ||
-                      QuestionData?.["8.1"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     QuestionId={"8.1"}
                     nameFile={`form8Student1Doc[${idx}].fileId`}
@@ -302,7 +305,7 @@ function StudentOutcomesForm({
                 </Box>
               ))}
             </Box>
-            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -313,7 +316,7 @@ function StudentOutcomesForm({
                 />
               )}
 
-            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
@@ -362,7 +365,8 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData?.["8.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
                 name={form8Student21.name}
                 value={form8Student21.value}
@@ -382,7 +386,8 @@ function StudentOutcomesForm({
               <FinancialYearField
                 disabled={
                   disabled ||
-                  QuestionData?.["8.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
                 name={yearsGradSeats.name}
                 value={yearsGradSeats.value}
@@ -421,7 +426,8 @@ function StudentOutcomesForm({
                   <SupportingDocument
                     disabled={
                       disabled ||
-                      QuestionData?.["8.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
@@ -448,7 +454,7 @@ function StudentOutcomesForm({
                 </Box>
               ))}
             </Box>
-            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -459,7 +465,7 @@ function StudentOutcomesForm({
                 />
               )}
 
-            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
@@ -493,7 +499,8 @@ function StudentOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["8.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form8Student3.name}
                     value={form8Student3.value}
@@ -514,7 +521,8 @@ function StudentOutcomesForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["8.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form8Student31.name}
                     value={form8Student31.value}
@@ -543,7 +551,7 @@ function StudentOutcomesForm({
                         disabled={
                           disabled ||
                           QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         QuestionId={"8.3"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
@@ -572,7 +580,7 @@ function StudentOutcomesForm({
                 </Box>
               </Grid>
             </Grid>
-            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -583,7 +591,7 @@ function StudentOutcomesForm({
                 />
               )}
 
-            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
@@ -670,7 +678,7 @@ function StudentOutcomesForm({
                 </Box>
               </Grid>
             </Grid>
-            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -681,7 +689,7 @@ function StudentOutcomesForm({
                 />
               )}
 
-            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.4"]?.review2?.reviewer2Message}

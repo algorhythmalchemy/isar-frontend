@@ -274,7 +274,8 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["2.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
@@ -313,7 +314,7 @@ export default function FacultyForm({
                       disabled={
                         disabled ||
                         QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
@@ -343,7 +344,7 @@ export default function FacultyForm({
                         disabled={
                           disabled ||
                           QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form2Faculty4Doc", idx)}
@@ -361,7 +362,7 @@ export default function FacultyForm({
                           disabled={
                             disabled ||
                             QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -400,7 +401,8 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["2.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
@@ -439,7 +441,7 @@ export default function FacultyForm({
                       disabled={
                         disabled ||
                         QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
@@ -469,7 +471,7 @@ export default function FacultyForm({
                         disabled={
                           disabled ||
                           QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form2Faculty7Doc", idx)}
@@ -487,7 +489,7 @@ export default function FacultyForm({
                           disabled={
                             disabled ||
                             QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -503,7 +505,7 @@ export default function FacultyForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -514,7 +516,7 @@ export default function FacultyForm({
                 />
               )}
 
-            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
@@ -600,7 +602,8 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["2.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
@@ -639,7 +642,7 @@ export default function FacultyForm({
                       disabled={
                         disabled ||
                         QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
@@ -669,7 +672,7 @@ export default function FacultyForm({
                         disabled={
                           disabled ||
                           QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form2Faculty10Doc", idx)}
@@ -687,7 +690,7 @@ export default function FacultyForm({
                           disabled={
                             disabled ||
                             QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -727,7 +730,8 @@ export default function FacultyForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["2.3"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
@@ -767,7 +771,7 @@ export default function FacultyForm({
                       disabled={
                         disabled ||
                         QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
@@ -797,7 +801,7 @@ export default function FacultyForm({
                         disabled={
                           disabled ||
                           QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form2Faculty13Doc", idx)}
@@ -815,7 +819,7 @@ export default function FacultyForm({
                           disabled={
                             disabled ||
                             QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -831,7 +835,7 @@ export default function FacultyForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -842,7 +846,7 @@ export default function FacultyForm({
                 />
               )}
 
-            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["2.3"]?.review2?.reviewer2Message}

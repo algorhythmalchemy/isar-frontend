@@ -116,7 +116,9 @@ function CommonClarificationField({
       <Button
         variant="contained"
         onClick={UpdateResponseData}
-        disabled={getIn(values, FormName) === ""}
+        disabled={
+          getIn(values, FormName) === "" || getIn(values, FormName) === null
+        }
         sx={{ mt: "20px", alignSelf: "flex-end" }}
       >
         Update Response

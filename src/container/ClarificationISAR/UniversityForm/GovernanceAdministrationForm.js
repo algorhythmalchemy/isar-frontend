@@ -206,7 +206,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field1"
                   value={form7Field1.value}
@@ -219,7 +220,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.1"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -230,7 +231,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.1"]?.review2?.reviewer2Message}
@@ -261,7 +262,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field2"
                   value={form7Field2.value}
@@ -275,7 +277,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -286,7 +288,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
@@ -321,7 +323,8 @@ function GovernanceAdministrationForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["7.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form7Field3.name}
                     value={form7Field3.value}
@@ -344,7 +347,8 @@ function GovernanceAdministrationForm({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["7.2"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                     name={form7Field4.name}
                     value={form7Field4.value}
@@ -353,7 +357,7 @@ function GovernanceAdministrationForm({
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -364,7 +368,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
@@ -397,7 +401,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field5"
                   value={form7Field5.value}
@@ -411,7 +416,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -422,7 +427,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.3"]?.review2?.reviewer2Message}
@@ -456,7 +461,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.4"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field6"
                   value={form7Field6.value}
@@ -470,7 +476,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -481,7 +487,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.4"]?.review2?.reviewer2Message}
@@ -514,7 +520,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.5"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field7"
                   value={form7Field7.value}
@@ -532,7 +539,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -543,7 +550,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.5"]?.review2?.reviewer2Message}
@@ -586,7 +593,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.6"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field8"
                   value={form7Field8.value}
@@ -604,7 +612,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -615,7 +623,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.6"]?.review2?.reviewer2Message}
@@ -656,7 +664,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.7"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field9"
                   value={form7Field9.value}
@@ -673,7 +682,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.7"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.7"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -684,7 +693,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.7"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.7"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.7"]?.review2?.reviewer2Message}
@@ -714,7 +723,8 @@ function GovernanceAdministrationForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["7.8"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.8"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field10"
                   value={form7Field10.value}
@@ -733,7 +743,7 @@ function GovernanceAdministrationForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.8"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.8"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -744,7 +754,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.8"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.8"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.8"]?.review2?.reviewer2Message}
@@ -778,14 +788,15 @@ function GovernanceAdministrationForm({
                 <CollaborationTable
                   disabled={
                     disabled ||
-                    QuestionData?.["7.9"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["7.9"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name="form7Field11"
                   options={collaborationOptions}
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.9"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.9"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -796,7 +807,7 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.9"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.9"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.9"]?.review2?.reviewer2Message}
@@ -865,13 +876,13 @@ function GovernanceAdministrationForm({
                     disabled={
                       disabled ||
                       QuestionData?.["7.10"]?.review2?.reviewer2Decision !=
-                        false
+                        "rejected"
                     }
                   />
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData?.["7.10"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["7.10"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -882,7 +893,8 @@ function GovernanceAdministrationForm({
                 />
               )}
 
-            {QuestionData?.["7.10"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["7.10"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.10"]?.review2?.reviewer2Message}

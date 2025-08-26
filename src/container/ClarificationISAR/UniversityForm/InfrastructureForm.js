@@ -394,7 +394,8 @@ export default function InfrastructureForm({
                 FACILITIES={table1}
                 disabled={
                   disabled ||
-                  QuestionData?.["3.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
               />
             ) : (
@@ -404,13 +405,14 @@ export default function InfrastructureForm({
                 FACILITIES={table2}
                 disabled={
                   disabled ||
-                  QuestionData?.["3.1"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
               />
             )}
           </CardContent>
 
-          {QuestionData?.["3.1"]?.review2?.reviewer2Decision == false &&
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision == "rejected" &&
             !disabled && (
               <CommonClarificationField
                 SubmitForm={SubmitForm}
@@ -420,7 +422,7 @@ export default function InfrastructureForm({
                 }
               />
             )}
-          {QuestionData?.["3.1"]?.review2?.reviewer2Decision === false &&
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision === "rejected" &&
             disabled && (
               <CommonCalrificationReplay
                 message={QuestionData?.["3.1"]?.review2?.reviewer2Message}
@@ -457,7 +459,8 @@ export default function InfrastructureForm({
                 label="Year 1"
                 disabled={
                   disabled ||
-                  QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
               />
               <YearField
@@ -466,7 +469,8 @@ export default function InfrastructureForm({
                 label="Year 2"
                 disabled={
                   disabled ||
-                  QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
               />
               <YearField
@@ -475,7 +479,8 @@ export default function InfrastructureForm({
                 label="Year 3"
                 disabled={
                   disabled ||
-                  QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
                 }
               />
             </Box>
@@ -492,7 +497,7 @@ export default function InfrastructureForm({
               label="Financial Year"
               disabled={
                 disabled ||
-                QuestionData?.["3.2"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.2"]?.review2?.reviewer2Decision != "rejected"
               }
             />
 
@@ -517,7 +522,7 @@ export default function InfrastructureForm({
                       disabled={
                         disabled ||
                         QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
@@ -552,7 +557,7 @@ export default function InfrastructureForm({
                         disabled={
                           disabled ||
                           QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() =>
@@ -571,7 +576,7 @@ export default function InfrastructureForm({
                           disabled={
                             disabled ||
                             QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -587,7 +592,7 @@ export default function InfrastructureForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["3.2"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -598,7 +603,7 @@ export default function InfrastructureForm({
                 />
               )}
 
-            {QuestionData?.["3.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.2"]?.review2?.reviewer2Message}
@@ -621,7 +626,7 @@ export default function InfrastructureForm({
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
-                QuestionData?.["3.3"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.3"]?.review2?.reviewer2Decision != "rejected"
               }
               QuestionId="3.3"
               name="form3Infrastructure3"
@@ -638,7 +643,7 @@ export default function InfrastructureForm({
               ]}
             />
 
-            {QuestionData?.["3.3"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -649,7 +654,7 @@ export default function InfrastructureForm({
                 />
               )}
 
-            {QuestionData?.["3.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.3"]?.review2?.reviewer2Message}
@@ -686,7 +691,8 @@ export default function InfrastructureForm({
                     label={"Please Enter Number"}
                     disabled={
                       disabled ||
-                      QuestionData?.["3.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                   />
                 </FormControl>
@@ -720,7 +726,8 @@ export default function InfrastructureForm({
                     label={"Please Enter Number"}
                     disabled={
                       disabled ||
-                      QuestionData?.["3.4"]?.review2?.reviewer2Decision != false
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
                     }
                   />
                 </FormControl>
@@ -746,7 +753,7 @@ export default function InfrastructureForm({
                       disabled={
                         disabled ||
                         QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       QuestionId={"3.4"}
                       nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
@@ -781,7 +788,7 @@ export default function InfrastructureForm({
                         disabled={
                           disabled ||
                           QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() =>
@@ -800,7 +807,7 @@ export default function InfrastructureForm({
                           disabled={
                             disabled ||
                             QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
-                              false
+                              "rejected"
                           }
                           size="small"
                           onClick={() =>
@@ -816,7 +823,7 @@ export default function InfrastructureForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["3.4"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -827,7 +834,7 @@ export default function InfrastructureForm({
                 />
               )}
 
-            {QuestionData?.["3.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.4"]?.review2?.reviewer2Message}
@@ -852,7 +859,7 @@ export default function InfrastructureForm({
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
-                QuestionData?.["3.5"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.5"]?.review2?.reviewer2Decision != "rejected"
               }
               QuestionId="3.5"
               name="form3Infrastructure5"
@@ -865,7 +872,7 @@ export default function InfrastructureForm({
                 "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
               ]}
             />
-            {QuestionData?.["3.5"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.5"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -875,7 +882,7 @@ export default function InfrastructureForm({
                   }
                 />
               )}
-            {QuestionData?.["3.5"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.5"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.5"]?.review2?.reviewer2Message}
@@ -898,7 +905,7 @@ export default function InfrastructureForm({
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
-                QuestionData?.["3.6"]?.review2?.reviewer2Decision != false
+                QuestionData?.["3.6"]?.review2?.reviewer2Decision != "rejected"
               }
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
@@ -909,7 +916,7 @@ export default function InfrastructureForm({
               otherDetailsName="form3Infrastructures6Other"
             />
 
-            {QuestionData?.["3.6"]?.review2?.reviewer2Decision == false &&
+            {QuestionData?.["3.6"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -920,7 +927,7 @@ export default function InfrastructureForm({
                 />
               )}
 
-            {QuestionData?.["3.6"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["3.6"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.6"]?.review2?.reviewer2Message}

@@ -222,7 +222,8 @@ function SustainabilityOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form10Field3.name}
                   value={form10Field3.value}
@@ -247,7 +248,8 @@ function SustainabilityOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form10Field5.name}
                   value={form10Field5.value}
@@ -276,7 +278,8 @@ function SustainabilityOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form10Field7.name}
                   value={form10Field7.value}
@@ -301,7 +304,8 @@ function SustainabilityOutcomesForm({
                 <FinancialYearField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.1"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   name={form10Field9.name}
                   value={form10Field9.value}
@@ -345,7 +349,7 @@ function SustainabilityOutcomesForm({
                       disabled={
                         disabled ||
                         QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
-                          false
+                          "rejected"
                       }
                       QuestionId="10.1.2.2"
                       nameFile={`form10Field10Doc[${idx}].fileId`}
@@ -375,7 +379,7 @@ function SustainabilityOutcomesForm({
                         disabled={
                           disabled ||
                           QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
-                            false
+                            "rejected"
                         }
                         size="small"
                         onClick={() => handleRemove("form10Field10Doc", idx)}
@@ -392,7 +396,7 @@ function SustainabilityOutcomesForm({
                           disabled={
                             disabled ||
                             QuestionData?.["10.1"]?.review2
-                              ?.reviewer2Decision != false
+                              ?.reviewer2Decision != "rejected"
                           }
                           size="small"
                           onClick={() => handleAdd("form10Field10Doc", "10.1")}
@@ -406,7 +410,8 @@ function SustainabilityOutcomesForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["10.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -417,7 +422,8 @@ function SustainabilityOutcomesForm({
                 />
               )}
 
-            {QuestionData?.["10.1"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.1"]?.review2?.reviewer2Message}
@@ -450,7 +456,8 @@ function SustainabilityOutcomesForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.2"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   QuestionId="10.2"
                   name="form10Field11"
@@ -469,7 +476,8 @@ function SustainabilityOutcomesForm({
 
               {/* reuse supporting-docs block with form10Field10Doc if needed */}
             </Grid>
-            {QuestionData?.["10.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.2"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -480,7 +488,8 @@ function SustainabilityOutcomesForm({
                 />
               )}
 
-            {QuestionData?.["10.2"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.2"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.2"]?.review2?.reviewer2Message}
@@ -524,7 +533,8 @@ function SustainabilityOutcomesForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.3"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   QuestionId="10.3"
                   name="form10Field12"
@@ -541,7 +551,8 @@ function SustainabilityOutcomesForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["10.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -551,7 +562,8 @@ function SustainabilityOutcomesForm({
                   }
                 />
               )}
-            {QuestionData?.["10.3"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.3"]?.review2?.reviewer2Message}
@@ -584,7 +596,8 @@ function SustainabilityOutcomesForm({
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
-                    QuestionData?.["10.4"]?.review2?.reviewer2Decision != false
+                    QuestionData?.["10.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
                   }
                   QuestionId="10.4"
                   name="form10Field13"
@@ -598,7 +611,8 @@ function SustainabilityOutcomesForm({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["10.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
@@ -608,7 +622,8 @@ function SustainabilityOutcomesForm({
                   }
                 />
               )}
-            {QuestionData?.["10.4"]?.review2?.reviewer2Decision === false &&
+            {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===
+              "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.4"]?.review2?.reviewer2Message}
