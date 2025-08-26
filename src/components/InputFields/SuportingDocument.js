@@ -38,7 +38,9 @@ const SupportingDocument = ({
   const [fileName, setFileName] = useState("");
   const [fileObj, setFileObj] = useState(null);
   const [fileType, setFileType] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    "Upload a PDF or XLS/XLSX file (maximum size: 5 MB)."
+  );
   const { setFieldValue, values, errors, touched } = useFormikContext();
 
   const handleFileChange = (e) => {
@@ -124,6 +126,7 @@ const SupportingDocument = ({
     setFieldValue(nameFile, "");
     setFieldValue(namepreviewUrl, "");
     setFieldValue(namePurpose, "");
+    setMessage(t("Only PDF or Excel (.xls, .xlsx) files are allowed."));
   };
 
   const openFileDialog = () => {
@@ -195,7 +198,7 @@ const SupportingDocument = ({
               color={
                 message.includes("upload") || message.includes("failed")
                   ? "error"
-                  : "textPrimary"
+                  : "error"
               }
             >
               {message}

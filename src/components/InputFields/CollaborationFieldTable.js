@@ -16,6 +16,7 @@ import {
   FormControl,
   FormHelperText,
   Button,
+  Typography,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
@@ -74,6 +75,10 @@ export default function CollaborationTable({
   };
 
   const handleToggle = (idx, field) => (e) => {
+    setMessages((m) => ({
+      ...m,
+      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+    }));
     const next = [...rows];
     next[idx][field] = e.target.checked;
     if (!next[idx].national && !next[idx].international) {
@@ -185,7 +190,10 @@ export default function CollaborationTable({
     next[idx].supportingDocuments = [];
     next[idx].fileName = "";
     next[idx].previewUrl = "";
-    setMessages((m) => ({ ...m, [idx]: "" }));
+    setMessages((m) => ({
+      ...m,
+      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+    }));
     writeBack(next);
   };
 
@@ -284,13 +292,13 @@ export default function CollaborationTable({
                             }}
                             error={Boolean(docsError && docsTouched)}
                           />
-                          <FormHelperText>
+                          <Typography color="error">
                             {docsTouched && docsError
                               ? Array.isArray(docsError)
                                 ? docsError[0]?.fileId || ""
                                 : docsError
                               : messages[idx]}
-                          </FormHelperText>
+                          </Typography>
                         </>
                       )}
                     </FormControl>

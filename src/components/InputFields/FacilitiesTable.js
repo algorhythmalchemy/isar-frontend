@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useFormikContext } from "formik";
 import {
   Table,
@@ -41,6 +41,16 @@ export default function FacilitiesTable({
   const [fileObjs, setFileObjs] = useState({});
   const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
+
+  useEffect(() => {
+    FACILITIES.map((fac, idx) => {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+      }));
+    });
+    console.log(FACILITIES);
+  }, [FACILITIES]);
 
   // Ensure we always have an array in formik
   const existing = Array.isArray(values[name]) ? values[name] : [];
@@ -191,7 +201,10 @@ export default function FacilitiesTable({
     };
     arr[idx] = item;
     setFieldValue(name, arr);
-    setMessages((m) => ({ ...m, [idx]: "" }));
+    setMessages((m) => ({
+      ...m,
+      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+    }));
   };
 
   return (

@@ -59,6 +59,10 @@ function MultiSelectCheckboxField({
   const [disabledUpload, setDisabledUpload] = useState({});
 
   const handleToggle = (purpose, idx) => {
+    setMessages((m) => ({
+      ...m,
+      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+    }));
     const exists = selected.some((item) => item.optionId == idx);
     let updated;
     if (exists) {
@@ -208,7 +212,10 @@ function MultiSelectCheckboxField({
       return c;
     });
     setDisabledUpload((d) => ({ ...d, [idx]: false }));
-    setMessages((m) => ({ ...m, [idx]: null }));
+    setMessages((m) => ({
+      ...m,
+      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+    }));
     // Clear in Formik
     setFieldValue(
       name,
