@@ -49,7 +49,6 @@ export default function FacilitiesTable2({
         [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
       }));
     });
-    console.log(FACILITIES);
   }, [FACILITIES]);
 
   const existing = Array.isArray(values[name]) ? values[name] : [];

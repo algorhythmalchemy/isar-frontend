@@ -49,7 +49,6 @@ export default function FacilitiesTable({
         [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
       }));
     });
-    console.log(FACILITIES);
   }, [FACILITIES]);
 
   // Ensure we always have an array in formik
