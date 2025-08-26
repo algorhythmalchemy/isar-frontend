@@ -50,7 +50,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
-import { validationSchema } from "./GeneralDetailsValidationSchema";
+import { getValidationSchema } from "./GeneralDetailsValidationSchema";
 import { useTranslation } from "react-i18next";
 
 export default function GeneralInformationCollege({
@@ -210,7 +210,7 @@ export default function GeneralInformationCollege({
   //     })
   //   ),
   // });
-
+  const validationSchema = getValidationSchema(t);
   const formik = useFormik({
     initialValues: {
       institutionDetails: {},

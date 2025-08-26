@@ -59,7 +59,7 @@ import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
 import CommonMessageBox from "../CommonMessageBox";
-import { validationSchema } from "./GeneralvalidationUniversity";
+import { getValidationSchema } from "./GeneralvalidationUniversity";
 import { useTranslation } from "react-i18next";
 
 function hasClarificationMessage(fieldsArray) {
@@ -258,6 +258,8 @@ export default function GeneralInformation({
   //     })
   //   ),
   // });
+
+  const validationSchema = getValidationSchema(t);
 
   const formik = useFormik({
     initialValues: {

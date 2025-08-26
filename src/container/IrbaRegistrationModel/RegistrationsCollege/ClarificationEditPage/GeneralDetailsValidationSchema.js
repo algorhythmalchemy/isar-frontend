@@ -12,585 +12,701 @@ const websiteRegex =
   /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/;
 
 // This is the new, corrected schema structure
-export const validationSchema = Yup.object({
-  // General Information Step 2
-  // --- 2.1 & 2.2: Top-level fields ---
-  collegeName: Yup.string()
-    .matches(
-      /^[A-Za-z .\-()\/,'&]+$/,
-      "Only alphabets and characters . - ( ) / , ' & are allowed"
-    )
-    .required("Required"),
-  aisheCertificateFileId: Yup.string().required("File required"),
-  addressLine1: Yup.string()
-    .required("Address Line 1 Required")
-    .min(10, "Minimum 10 characters required")
-    .max(500, "Maximum 500 characters allowed"),
+export const getValidationSchema = (t) =>
+  Yup.object({
+    // General Information Step 2
+    // --- 2.1 & 2.2: Top-level fields ---
+    collegeName: Yup.string()
+      .matches(
+        /^[A-Za-z .\-()\/,'&]+$/,
+        t("Only alphabets and characters . - ( ) / , ' & are allowed")
+      )
+      .required(t("Required")),
+    aisheCertificateFileId: Yup.string().required(t("File required")),
+    addressLine1: Yup.string()
+      .required(t("Address Line 1 Required"))
+      .min(10, t("Minimum 10 characters required"))
+      .max(500, t("Maximum 500 characters allowed")),
 
-  addressLine2: Yup.string()
-    .min(10, "Minimum 10 characters required")
-    .max(500, "Maximum 500 characters allowed"),
-  state: Yup.string().required("state Required"),
-  district: Yup.string().required("district Required"),
-  city: Yup.string().required("city Required"),
-  pincode: Yup.string()
-    .required("Pincode is required")
-    .min(6, "Pincode must be 6 digits")
-    .max(6, "Pincode must be 6 digits")
-    .matches(
-      /^[1-9][0-9]{5}$/,
-      "Pincode must be exactly 6 digits and cannot start with 0"
+    addressLine2: Yup.string()
+      .min(10, t("Minimum 10 characters required"))
+      .max(500, t("Maximum 500 characters allowed")),
+    state: Yup.string().required(t("state Required")),
+    district: Yup.string().required(t("district Required")),
+    city: Yup.string().required(t("city Required")),
+    pincode: Yup.string()
+      .required(t("Pincode is required"))
+      .min(6, t("Pincode must be 6 digits"))
+      .max(6, t("Pincode must be 6 digits"))
+      .matches(
+        /^[1-9][0-9]{5}$/,
+        t("Pincode must be exactly 6 digits and cannot start with 0")
+      ),
+    location: Yup.string()
+      .oneOf(
+        ["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"],
+        "Invalid location selected"
+      )
+      .required(t("Location is required")),
+    website: Yup.string()
+      .matches(websiteRegex, t("Enter a valid URL"))
+      .min(5, t("Minimum 10 characters required"))
+      .max(100, t("Maximum 500 characters allowed"))
+      .required(t("Website URL is required")),
+
+    // Communication Section
+    instiHeadName: Yup.string()
+      .matches(
+        /^[A-Za-z.&\s]+$/,
+        t("Only alphabets, dot (.), space, and & are allowed")
+      )
+      .required(t("Name of the Head of the Institution required")),
+
+    instiDesignation: Yup.string()
+      .matches(
+        /^[A-Za-z.,&\s]*$/,
+        t("Only alphabets, dot (.), comma (,), space, and & are allowed")
+      )
+      .required(t("Designation is required")),
+
+    instiRegisteredMobile: Yup.string()
+      .required(t(t("Mobile number is required")))
+      .test("valid-mobile", t("Enter a valid mobile number"), (value) =>
+        /^\d{10}$/.test(value || "")
+      ),
+
+    instiAlternateMobile: Yup.string()
+      .nullable()
+      .test(
+        "valid-alt",
+        t("Alternate mobile must be 10 digits"),
+        function (value) {
+          if (!value) return true; // allow empty
+          return /^\d{10}$/.test(value);
+        }
+      ),
+
+    instiRegisteredEmail: Yup.string()
+      .matches(emailRegex, t(t("Enter a valid email address")))
+      .required(t("Email is required")),
+
+    instiAlternateEmail: Yup.string()
+      .nullable()
+      .matches(emailRegex, t(t("Enter a valid email address"))),
+
+    iqacName: Yup.string()
+      .matches(
+        /^[A-Za-z.&\s]+$/,
+        t("Only alphabets, dot (.), space, and & are allowed")
+      )
+      .required(t("Name of the IQAC Director required")),
+
+    iqacDesignation: Yup.string()
+      .matches(
+        /^[A-Za-z.,&\s]*$/,
+        t("Only alphabets, dot (.), comma (,), space, and & are allowed")
+      )
+      .required(t("Designation is required")),
+
+    iqacMobile: Yup.string()
+      .matches(/^[0-9]{10}$/, t("Enter valid 10-digit mobile number"))
+      .required(t("Mobile number is required")),
+
+    iqacAlternateMobile: Yup.string()
+      .matches(/^[0-9]{10}$/, t("Enter valid 10-digit mobile number"))
+      .notRequired(),
+
+    iqacEmail: Yup.string()
+      .matches(emailRegex, t("Enter a valid email address"))
+      .required(t("Email is required")),
+
+    iqacAlternateEmail: Yup.string()
+      .matches(emailRegex, t("Enter a valid email"))
+      .notRequired(),
+
+    // 2.8 Minority Status of the College
+    minorityStatus: Yup.string().required(
+      t("Minority status of the college required")
     ),
-  location: Yup.string()
-    .oneOf(
-      ["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"],
-      "Invalid location selected"
-    )
-    .required("Location is required"),
-  website: Yup.string()
-    .matches(websiteRegex, "Enter a valid URL")
-    .min(5, "Minimum 10 characters required")
-    .max(100, "Maximum 500 characters allowed")
-    .required("Website URL is required"),
+    minorityStatusYesFileId: Yup.string().when("minorityStatus", {
+      is: "yes",
+      then: (schema) => schema.required(t("File required")),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+    // 2.9 Nature of the College by Management
 
-  // Communication Section
-  instiHeadName: Yup.string()
-    .matches(
-      /^[A-Za-z.&\s]+$/,
-      "Only alphabets, dot (.), space, and & are allowed"
-    )
-    .required(" Name of the Head of the Institution required"),
+    natureByManagement: Yup.string()
+      .oneOf(["Private", "Government"], "Invalid selection")
+      .required(t("Nature of the College by Management is required")),
 
-  instiDesignation: Yup.string()
-    .matches(
-      /^[A-Za-z.,&\s]*$/,
-      "Only alphabets, dot (.), comma (,), space, and & are allowed"
-    )
-    .required("Designation is required"),
-
-  instiRegisteredMobile: Yup.string()
-    .required("Mobile number is required")
-    .test("valid-mobile", "Enter a valid mobile number", (value) =>
-      /^\d{10}$/.test(value || "")
+    natureOfFunding: Yup.string().when("natureByManagement", {
+      is: "Private",
+      then: (schema) => schema.required(t("Nature of the College required")),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+    // 2.10 Specify the College by Gender
+    genderSpecific: Yup.string().required(
+      t("Specify the College by Gender required")
     ),
 
-  instiAlternateMobile: Yup.string()
-    .nullable()
-    .test("valid-alt", "Alternate mobile must be 10 digits", function (value) {
-      if (!value) return true; // allow empty
-      return /^\d{10}$/.test(value);
+    // --- 2.11: Student Enrollment ---
+    maleStudents: Yup.number()
+      .typeError(t("Only digits are allowed"))
+      .required(t("Male student count is required"))
+      .min(0, t("Minimum value is 0"))
+      .max(100000, t("Maximum value is 100000"))
+      .test(
+        "male-count-for-womens-college",
+        t("Male student count must be 0 for a Women's College"),
+        function (value) {
+          // 'this.parent' refers to the entire form's values object
+          const { genderSpecific } = this.parent;
+          if (genderSpecific === "Women's College") {
+            return value === 0; // Must be 0
+          }
+          return true; // Otherwise, any value is fine
+        }
+      ),
+
+    femaleStudents: Yup.number()
+      .typeError(t("Only digits are allowed"))
+      .required(t("Female student count is required"))
+      .min(0, t("Minimum value is 0"))
+      .max(100000, t("Maximum value is 100000"))
+      .test(
+        "female-count-for-mens-college",
+        t("Female student count must be 0 for a Men's College"),
+        function (value) {
+          const { genderSpecific } = this.parent;
+          if (genderSpecific === "Men's College") {
+            return value === 0; // Must be 0
+          }
+          return true; // Otherwise, any value is fine
+        }
+      ),
+
+    transgenderStudents: Yup.number()
+      .typeError(t("Only digits are allowed"))
+      .required(t("Transgender student count is required"))
+      .min(0, t("Minimum value is 0"))
+      .max(100000, t("Maximum value is 100000")),
+
+    // --- 2.12: Accreditation ---
+    // 2.12 Are you previously accredited?
+    previouslyAccredited: Yup.string().required(
+      t("Are you previously accredited required")
+    ),
+    // if yes
+    previouslyAccreditedYes: Yup.array()
+      .of(
+        Yup.object().shape({
+          cycle: Yup.string()
+            .matches(/^[1-5]$/, t("Cycle must be a digit between 1 and 5"))
+            .required(t("Cycle is required")),
+
+          grade: Yup.string()
+            // .matches(/^[A-Za-z+]+$/, 'Only alphabets and "+" are allowed')
+            // .min(1)
+            // .max(3, 'Grade must be at most 3 characters')
+            .required(t("Grade is required")),
+
+          cgpa: Yup.number()
+            .typeError(t("CGPA must be a number"))
+            .required(t("CGPA is required"))
+            .min(1, t("Minimum CGPA is 1.0"))
+            .max(4, t("Maximum CGPA is 4.0"))
+            .test(
+              "max-2-decimal",
+              t("Only up to two decimal places are allowed"),
+              (value) => {
+                if (value == null) return true; // allow Yup to handle required
+                return /^\d+(\.\d{1,2})?$/.test(value.toString());
+              }
+            ),
+
+          // declarationDate: Yup.date()
+          //   .required('Declaration date is required')
+          //   .max(new Date(), 'Declaration date must be in the past'),
+
+          declarationDate: Yup.date()
+            .required(t("Declaration date is required"))
+            .max(new Date(), t("Declaration date must be in the past"))
+            .test(
+              "is-after-establishment",
+              t("Declaration date must be after Date of Establishment"),
+              function (value) {
+                const { doeotuDate } = this.options.context;
+
+                if (!doeotuDate || !value) return true;
+
+                const establishmentDate = dayjs(doeotuDate, "MM-YYYY").startOf(
+                  "month"
+                );
+                const declaration = dayjs(value);
+
+                return declaration.isAfter(establishmentDate, "day"); // strictly after
+              }
+            ),
+        })
+      )
+      .max(10, t("You can only enter up to 10 accreditation records")),
+
+    // --- CLARIFICATION OBJECTS ---
+    // This section validates the "Clarification response" TextFields,
+    // making them required only when their corresponding `isClarificationRequired` flag is true.
+    institutionDetails: Yup.object({
+      name: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      aisheCertificateDocument: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      addressLine1: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      addressLine2: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      townOrCity: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      district: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      state: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      pincode: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      locationType: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      websiteUrl: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
     }),
 
-  instiRegisteredEmail: Yup.string()
-    .matches(emailRegex, "Enter a valid email address")
-    .required("Email is required"),
+    communicationDetails: Yup.object({
+      headOfInstitution: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      headDesignation: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      alternateMobileNumber: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      alternateEmailId: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+    }),
 
-  instiAlternateEmail: Yup.string()
-    .nullable()
-    .matches(emailRegex, "Enter a valid email address"),
+    qualityAssuranceDetails: Yup.object({
+      iqacDirectorName: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      directorDesignation: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      primaryMobileNumber: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      alternateMobileNumber: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      officialEmailId: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      alternateEmailId: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+    }),
 
-  iqacName: Yup.string()
-    .matches(
-      /^[A-Za-z.&\s]+$/,
-      "Only alphabets, dot (.), space, and & are allowed"
-    )
-    .required(" Name of the IQAC Director required"),
+    classification: Yup.object({
+      genderClassification: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      natureByManagement: Yup.object({
+        ownership: Yup.object({
+          clarificationResponse: Yup.string().when("isClarificationRequired", {
+            is: true,
+            then: (schema) =>
+              schema
+                .min(
+                  5,
+                  t("Clarification response must be at least 5 characters")
+                )
+                .max(
+                  500,
+                  t("Clarification response cannot exceed 500 characters")
+                )
+                .required(t("Clarification response is required")),
+          }),
+        }),
+        privateCategory: Yup.object({
+          clarificationResponse: Yup.string().when("isClarificationRequired", {
+            is: true,
+            then: (schema) =>
+              schema
+                .min(
+                  5,
+                  t("Clarification response must be at least 5 characters")
+                )
+                .max(
+                  500,
+                  t("Clarification response cannot exceed 500 characters")
+                )
+                .required(t("Clarification response is required")),
+          }),
+        }),
+      }),
+    }),
 
-  iqacDesignation: Yup.string()
-    .matches(
-      /^[A-Za-z.,&\s]*$/,
-      "Only alphabets, dot (.), comma (,), space, and & are allowed"
-    )
-    .required("Designation is required"),
+    minorityStatusObj: Yup.object({
+      minorityInstitution: Yup.object({
+        // Corresponds to the radio button's clarification
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      minorityCertificateDocument: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+    }),
 
-  iqacMobile: Yup.string()
-    .matches(/^[0-9]{10}$/, "Enter valid 10-digit mobile number")
-    .required("Mobile number is required"),
+    studentEnrollment: Yup.object({
+      male: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+      // female: Yup.object({
+      //   clarificationResponse: Yup.string().when("isClarificationRequired", {
+      //     is: true,
+      //     then: (schema) => schema.required(t("Clarification response is required")),
+      //   }),
+      // }),
+      transgender: Yup.object({
+        clarificationResponse: Yup.string().when("isClarificationRequired", {
+          is: true,
+          then: (schema) =>
+            schema
+              .min(5, t("Clarification response must be at least 5 characters"))
+              .max(
+                500,
+                t("Clarification response cannot exceed 500 characters")
+              )
+              .required(t("Clarification response is required")),
+        }),
+      }),
+    }),
 
-  iqacAlternateMobile: Yup.string()
-    .matches(/^[0-9]{10}$/, "Enter valid 10-digit mobile number")
-    .notRequired(),
-
-  iqacEmail: Yup.string()
-    .matches(emailRegex, "Enter a valid email address")
-    .required("Email is required"),
-
-  iqacAlternateEmail: Yup.string()
-    .matches(emailRegex, "Enter a valid email")
-    .notRequired(),
-
-  // 2.8 Minority Status of the College
-  minorityStatus: Yup.string().required(
-    "Minority status of the college required"
-  ),
-  minorityStatusYesFileId: Yup.string().when("minorityStatus", {
-    is: "yes",
-    then: (schema) => schema.required("File required"),
-    otherwise: (schema) => schema.notRequired(),
-  }),
-  // 2.9 Nature of the College by Management
-
-  natureByManagement: Yup.string()
-    .oneOf(["Private", "Government"], "Invalid selection")
-    .required("Nature of the College by Management is required"),
-
-  natureOfFunding: Yup.string().when("natureByManagement", {
-    is: "Private",
-    then: (schema) => schema.required("Nature of the College required"),
-    otherwise: (schema) => schema.notRequired(),
-  }),
-  // 2.10 Specify the College by Gender
-  genderSpecific: Yup.string().required(
-    "Specify the College by Gender required "
-  ),
-
-  // --- 2.11: Student Enrollment ---
-  maleStudents: Yup.number()
-    .typeError("Only digits are allowed")
-    .required("Male student count is required")
-    .min(0, "Minimum value is 0")
-    .max(100000, "Maximum value is 100000")
-    .test(
-      "male-count-for-womens-college",
-      "Male student count must be 0 for a Women's College",
-      function (value) {
-        // 'this.parent' refers to the entire form's values object
-        const { genderSpecific } = this.parent;
-        if (genderSpecific === "Women's College") {
-          return value === 0; // Must be 0
-        }
-        return true; // Otherwise, any value is fine
-      }
-    ),
-
-  femaleStudents: Yup.number()
-    .typeError("Only digits are allowed")
-    .required("Female student count is required")
-    .min(0, "Minimum value is 0")
-    .max(100000, "Maximum value is 100000")
-    .test(
-      "female-count-for-mens-college",
-      "Female student count must be 0 for a Men's College",
-      function (value) {
-        const { genderSpecific } = this.parent;
-        if (genderSpecific === "Men's College") {
-          return value === 0; // Must be 0
-        }
-        return true; // Otherwise, any value is fine
-      }
-    ),
-
-  transgenderStudents: Yup.number()
-    .typeError("Only digits are allowed")
-    .required("Transgender student count is required")
-    .min(0, "Minimum value is 0")
-    .max(100000, "Maximum value is 100000"),
-
-  // --- 2.12: Accreditation ---
-  // 2.12 Are you previously accredited?
-  previouslyAccredited: Yup.string().required(
-    "Are you previously accredited required"
-  ),
-  // if yes
-  previouslyAccreditedYes: Yup.array()
-    .of(
-      Yup.object().shape({
-        cycle: Yup.string()
-          .matches(/^[1-5]$/, "Cycle must be a digit between 1 and 5")
-          .required("Cycle is required"),
-
-        grade: Yup.string()
-          // .matches(/^[A-Za-z+]+$/, 'Only alphabets and "+" are allowed')
-          // .min(1)
-          // .max(3, 'Grade must be at most 3 characters')
-          .required("Grade is required"),
-
-        cgpa: Yup.number()
-          .typeError("CGPA must be a number")
-          .required("CGPA is required")
-          .min(1, "Minimum CGPA is 1.0")
-          .max(4, "Maximum CGPA is 4.0")
-          .test(
-            "max-2-decimal",
-            "Only up to two decimal places are allowed",
-            (value) => {
-              if (value == null) return true; // allow Yup to handle required
-              return /^\d+(\.\d{1,2})?$/.test(value.toString());
-            }
-          ),
-
-        // declarationDate: Yup.date()
-        //   .required('Declaration date is required')
-        //   .max(new Date(), 'Declaration date must be in the past'),
-
-        declarationDate: Yup.date()
-          .required("Declaration date is required")
-          .max(new Date(), "Declaration date must be in the past")
-          .test(
-            "is-after-establishment",
-            "Declaration date must be after Date of Establishment",
-            function (value) {
-              const { doeotuDate } = this.options.context;
-
-              if (!doeotuDate || !value) return true;
-
-              const establishmentDate = dayjs(doeotuDate, "MM-YYYY").startOf(
-                "month"
-              );
-              const declaration = dayjs(value);
-
-              return declaration.isAfter(establishmentDate, "day"); // strictly after
-            }
-          ),
+    accreditationRecords: Yup.array().of(
+      Yup.object({
+        cycle: Yup.object({
+          clarificationResponse: Yup.string().when("isClarificationRequired", {
+            is: true,
+            then: (schema) =>
+              schema
+                .min(
+                  5,
+                  t("Clarification response must be at least 5 characters")
+                )
+                .max(
+                  500,
+                  t("Clarification response cannot exceed 500 characters")
+                )
+                .required(t("Clarification response is required")),
+          }),
+        }),
+        grade: Yup.object({
+          clarificationResponse: Yup.string().when("isClarificationRequired", {
+            is: true,
+            then: (schema) =>
+              schema
+                .min(
+                  5,
+                  t("Clarification response must be at least 5 characters")
+                )
+                .max(
+                  500,
+                  t("Clarification response cannot exceed 500 characters")
+                )
+                .required(t("Clarification response is required")),
+          }),
+        }),
+        cgpa: Yup.object({
+          clarificationResponse: Yup.string().when("isClarificationRequired", {
+            is: true,
+            then: (schema) =>
+              schema
+                .min(
+                  5,
+                  t("Clarification response must be at least 5 characters")
+                )
+                .max(
+                  500,
+                  t("Clarification response cannot exceed 500 characters")
+                )
+                .required(t("Clarification response is required")),
+          }),
+        }),
+        declarationDate: Yup.object({
+          clarificationResponse: Yup.string().when("isClarificationRequired", {
+            is: true,
+            then: (schema) =>
+              schema
+                .min(
+                  5,
+                  t("Clarification response must be at least 5 characters")
+                )
+                .max(
+                  500,
+                  t("Clarification response cannot exceed 500 characters")
+                )
+                .required(t("Clarification response is required")),
+          }),
+        }),
       })
-    )
-    .max(10, "You can only enter up to 10 accreditation records"),
-
-  // --- CLARIFICATION OBJECTS ---
-  // This section validates the "Clarification response" TextFields,
-  // making them required only when their corresponding `isClarificationRequired` flag is true.
-  institutionDetails: Yup.object({
-    name: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    aisheCertificateDocument: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    addressLine1: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    addressLine2: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    townOrCity: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    district: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    state: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    pincode: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    locationType: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    websiteUrl: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-  }),
-
-  communicationDetails: Yup.object({
-    headOfInstitution: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    headDesignation: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    alternateMobileNumber: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    alternateEmailId: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-  }),
-
-  qualityAssuranceDetails: Yup.object({
-    iqacDirectorName: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    directorDesignation: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    primaryMobileNumber: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    alternateMobileNumber: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    officialEmailId: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    alternateEmailId: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-  }),
-
-  classification: Yup.object({
-    genderClassification: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    natureByManagement: Yup.object({
-      ownership: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema
-              .min(5, "Clarification response must be at least 5 characters")
-              .max(500, "Clarification response cannot exceed 500 characters")
-              .required("Clarification response is required"),
-        }),
-      }),
-      privateCategory: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema
-              .min(5, "Clarification response must be at least 5 characters")
-              .max(500, "Clarification response cannot exceed 500 characters")
-              .required("Clarification response is required"),
-        }),
-      }),
-    }),
-  }),
-
-  minorityStatusObj: Yup.object({
-    minorityInstitution: Yup.object({
-      // Corresponds to the radio button's clarification
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    minorityCertificateDocument: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-  }),
-
-  studentEnrollment: Yup.object({
-    male: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-    // female: Yup.object({
-    //   clarificationResponse: Yup.string().when("isClarificationRequired", {
-    //     is: true,
-    //     then: (schema) => schema.required("Clarification response is required"),
-    //   }),
-    // }),
-    transgender: Yup.object({
-      clarificationResponse: Yup.string().when("isClarificationRequired", {
-        is: true,
-        then: (schema) =>
-          schema
-            .min(5, "Clarification response must be at least 5 characters")
-            .max(500, "Clarification response cannot exceed 500 characters")
-            .required("Clarification response is required"),
-      }),
-    }),
-  }),
-
-  accreditationRecords: Yup.array().of(
-    Yup.object({
-      cycle: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema
-              .min(5, "Clarification response must be at least 5 characters")
-              .max(500, "Clarification response cannot exceed 500 characters")
-              .required("Clarification response is required"),
-        }),
-      }),
-      grade: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema
-              .min(5, "Clarification response must be at least 5 characters")
-              .max(500, "Clarification response cannot exceed 500 characters")
-              .required("Clarification response is required"),
-        }),
-      }),
-      cgpa: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema
-              .min(5, "Clarification response must be at least 5 characters")
-              .max(500, "Clarification response cannot exceed 500 characters")
-              .required("Clarification response is required"),
-        }),
-      }),
-      declarationDate: Yup.object({
-        clarificationResponse: Yup.string().when("isClarificationRequired", {
-          is: true,
-          then: (schema) =>
-            schema
-              .min(5, "Clarification response must be at least 5 characters")
-              .max(500, "Clarification response cannot exceed 500 characters")
-              .required("Clarification response is required"),
-        }),
-      }),
-    })
-  ),
-});
+    ),
+  });
 
 export const AcademicValidationSchema = Yup.object({
   // --- Main Field Validations ---
