@@ -97,6 +97,9 @@ const routes = {
   //ISAR Clarification
   ISAR_CLARIFICATION: "/isar/clarification",
 
+  //ISAR Summary
+  ISAR_SUMMARY: "/isar/summary",
+
   //tickets Rasing Routes
   TICKET_RAISING: "/ticket/ticketraising",
   TICKET_RESLOVED: "/ticket/ticketresloved",
