@@ -33,6 +33,7 @@ export default function CurriculumForm({
   setCountValue,
   disabled,
   QuestionData,
+  Ref,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -246,6 +247,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.1"
+          key={"1.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -334,6 +338,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.2"
+          key={"1.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -414,6 +421,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.3"
+          key={"1.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -477,6 +487,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.4"
+          key={"1.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -717,6 +730,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.5"
+          key={"1.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -776,6 +792,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.6"
+          key={"1.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -848,6 +867,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.7"
+          key={"1.7"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -1036,6 +1058,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.8"
+          key={"1.8"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>

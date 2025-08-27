@@ -96,7 +96,7 @@ function IsarSummaryTable() {
                 onClick={() => {
                   router.push({
                     pathname: "/isar/clarification",
-                    query: { field: q?.fieldId },
+                    query: { section: sectionKey, field: q?.fieldId },
                   });
                 }}
               >

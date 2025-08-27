@@ -182,7 +182,13 @@ function StudentOutcomesForm({
     <Grid container direction="column" spacing={3}>
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.1"
+          key={"8.1"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.1 Student Enrollment</Typography>
@@ -329,7 +335,13 @@ function StudentOutcomesForm({
 
       {/* 8.2 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.2"
+          key={"8.2"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.2 Graduate Progression</Typography>
@@ -478,7 +490,13 @@ function StudentOutcomesForm({
 
       {/* 8.3 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.3"
+          key={"8.3"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -604,7 +622,13 @@ function StudentOutcomesForm({
 
       {/* Final “Database” section */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.4"
+          key={"8.4"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">

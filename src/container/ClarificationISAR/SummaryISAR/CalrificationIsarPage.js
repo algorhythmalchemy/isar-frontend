@@ -7,25 +7,17 @@ import { useAuth } from "@/context/AuthContext";
 import { getIsarHeiResponse, getIsarHeiSummary } from "@/lib/axiosApiServices";
 import Grid from "@mui/system/Grid";
 import { useTranslation } from "react-i18next";
-import TableContainer from "@mui/material/TableContainer";
-import Table from "@mui/material/Table";
-import Paper from "@mui/material/Paper";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TableCell from "@mui/material/TableCell";
-import TableBody from "@mui/material/TableBody";
-import Button from "@mui/material/Button";
-import { object } from "prop-types";
+import { useRouter } from "next/router";
+import { useDispatch } from "react-redux";
+import { setStep } from "@/store/isarQualitySlice";
 
 function CalrificationIsarPage() {
+  const router = useRouter();
+  const { section, field } = router.query;
+  const dispatch = useDispatch();
   const { t } = useTranslation();
-
-  const [initialValues, setInitialValues] = useState({});
-
   const { userInfo } = useAuth();
-
   const [heiData, setHeiData] = useState({});
-
   const getDataCalrificationHei = async () => {
     try {
       const res = await getIsarHeiResponse(userInfo?.instituteId);
@@ -46,6 +38,7 @@ function CalrificationIsarPage() {
   useEffect(() => {
     getDataCalrificationHei();
     getSummaryData();
+    dispatch(setStep(section - 1));
   }, []);
 
   return (
@@ -59,7 +52,8 @@ function CalrificationIsarPage() {
           <UniversityForm
             disabled={false}
             data={heiData}
-            InitialValues={initialValues}
+            SectinKey={section}
+            FieldId={field}
           />
         </Box>
       </Grid>

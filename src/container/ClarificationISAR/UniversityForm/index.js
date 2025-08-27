@@ -1285,7 +1285,8 @@ export default function UniversityForm({
   disabled,
   status,
   data,
-  InitialValues,
+  SectinKey,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -1444,21 +1445,13 @@ export default function UniversityForm({
   ];
 
   useEffect(() => {
-    // Find which sectionKey corresponds to currentStep
-    let count = 0;
-    outer: for (const group of sectionGroups) {
-      for (const section of group.sections) {
-        if (count === currentStep) {
-          const node = sectionRefs.current[section.key];
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          break outer;
-        }
-        count++;
-      }
+    if (FieldId && sectionRefs.current[FieldId]) {
+      sectionRefs.current[FieldId].scrollIntoView({
+        behavior: "smooth",
+        block: "start", // or "center", "nearest"
+      });
     }
-  }, [currentStep]);
+  }, [FieldId]);
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -2562,7 +2555,6 @@ export default function UniversityForm({
                         width: "95%",
                         mx: "auto",
                       }}
-                      ref={(el) => (sectionRefs.current[item.key] = el)}
                     >
                       <Accordion
                         expanded={currentStep === globalIndex}
@@ -2634,6 +2626,7 @@ export default function UniversityForm({
                               QuestionData={item?.questionData}
                               disabled={disabled}
                               SubmitForm={submitForm}
+                              Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
                           {/* <Box mt={2} display="flex" justifyContent="flex-end">
