@@ -147,9 +147,9 @@ export const handleGeneralInfo = async (
   formik.setFieldValue("femaleStudents", studentEnrollment.female || 0);
   formik.setFieldValue(
     "transgenderStudents",
-    studentEnrollment.transgender || ""
+    studentEnrollment.transgender || 0
   );
-  formik.setFieldValue("totalStudents", studentEnrollment.total || "");
+  formik.setFieldValue("totalStudents", studentEnrollment.total || 0);
 
   formik.setFieldValue(
     "previouslyAccredited",
@@ -422,9 +422,9 @@ export const handleGeneralInfoUni = async (
   formik.setFieldValue("femaleStudents", studentEnrollment.female || 0);
   formik.setFieldValue(
     "transgenderStudents",
-    studentEnrollment.transgender || ""
+    studentEnrollment.transgender || 0
   );
-  formik.setFieldValue("totalStudents", studentEnrollment.total || "");
+  formik.setFieldValue("totalStudents", studentEnrollment.total || 0);
 
   formik.setFieldValue(
     "previouslyAccredited",
