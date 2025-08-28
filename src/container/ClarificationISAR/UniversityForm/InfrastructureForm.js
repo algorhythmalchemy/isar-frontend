@@ -89,6 +89,7 @@ export default function InfrastructureForm({
   disabled,
   QuestionData,
   SubmitForm,
+  Ref,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();

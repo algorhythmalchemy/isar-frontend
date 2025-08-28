@@ -1308,7 +1308,7 @@ export const getIsarHeiSummary = async (institutionId) => {
 
 export const UpdateIsarHeiStatus = async (institutionId, payload) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.3/update-global-status/v1?institutionId==${institutionId}`;
+  const path = `/clarification/v4.1.3/update-global-status/v1?institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };

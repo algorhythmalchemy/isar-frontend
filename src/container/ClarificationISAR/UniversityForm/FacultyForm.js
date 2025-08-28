@@ -30,6 +30,7 @@ export default function FacultyForm({
   disabled,
   QuestionData,
   SubmitForm,
+  Ref,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();

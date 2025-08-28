@@ -27,6 +27,7 @@ function ResearchInnovationOutcomesForm({
   setCountValue,
   disabled,
   QuestionData,
+  Ref,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();

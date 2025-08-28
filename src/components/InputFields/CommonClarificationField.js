@@ -8,6 +8,7 @@ import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import Button from "@mui/material/Button";
 import { UpadateIsarHeiResponse } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import useNotifier from "../NotifierProvider/useNotifier";
 
 function CommonClarificationField({
   SubmitForm,
@@ -29,6 +30,7 @@ function CommonClarificationField({
 
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const UpdateResponseData = async () => {
     try {
@@ -52,9 +54,28 @@ function CommonClarificationField({
         questionId,
         payload
       );
+      notify({
+        message: res?.message || "Status Submitted Successfully",
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
       // handle res if needed
     } catch (error) {
-      console.error(error);
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 

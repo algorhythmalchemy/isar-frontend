@@ -32,6 +32,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
 import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
+import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
@@ -1311,6 +1312,36 @@ export default function UniversityForm({
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
+  const FinalDataHeiUpdate = async () => {
+    const payload = {
+      status: "r2-marking-pending",
+    };
+    try {
+      const res = await UpdateIsarHeiStatus(InstId, payload);
+      notify({
+        message: res?.message || "Submitted Successfully",
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (error) {
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const sectionRefs = useRef({});
   // Group sections under headings
   const sectionGroups = [
@@ -1458,15 +1489,7 @@ export default function UniversityForm({
       const res = await submitCurriculum(payload, InstId);
       if (res) {
         setCurriculumFormCount(8);
-        // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setStep(null))
       }
     } catch (error) {
       notify({
@@ -1490,14 +1513,6 @@ export default function UniversityForm({
       if (res) {
         setFacultyFormCount(3);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1521,14 +1536,6 @@ export default function UniversityForm({
       if (res) {
         setInfrastructureFormCount(6);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1552,14 +1559,6 @@ export default function UniversityForm({
       if (res) {
         setFinancialFormCount(3);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1582,14 +1581,6 @@ export default function UniversityForm({
       if (res) {
         setLearningTeachingFormCount(7);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1613,14 +1604,6 @@ export default function UniversityForm({
       if (res) {
         setExtendedFormCount(7);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1644,14 +1627,6 @@ export default function UniversityForm({
       if (res) {
         setGovernanceFormCount(7);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1675,14 +1650,6 @@ export default function UniversityForm({
       if (res) {
         setStudentOutcomesFormCount(10);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1706,14 +1673,6 @@ export default function UniversityForm({
       if (res) {
         setResearchInnovationFormCount(7);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1737,14 +1696,6 @@ export default function UniversityForm({
       if (res) {
         setSustainabilityFormCount(7);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (error) {
       notify({
@@ -1768,14 +1719,7 @@ export default function UniversityForm({
       if (res) {
         setUniquenessFormCount(4);
         // dispatch(setStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+
         router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
       }
     } catch (error) {
@@ -2671,7 +2615,14 @@ export default function UniversityForm({
           justifyContent: "center",
         }}
       >
-        <Button variant="contained">Submit To Coordinator</Button>
+        <Button
+          variant="contained"
+          onClick={() => {
+            FinalDataHeiUpdate();
+          }}
+        >
+          Submit To Coordinator
+        </Button>
       </Box>
     </>
   );
