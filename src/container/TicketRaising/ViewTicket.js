@@ -136,21 +136,7 @@ const ViewTicket = () => {
 
   // ✅ Move this inside the component
   const handleMarkAsSolved = async () => {
-    // const confirmed = window.confirm(
-    //   "Are you sure you want to mark this ticket as solved?"
-    // );
-    // if (!confirmed) return;
     setMarkSolvedOpen(true);
-
-    try {
-      await ClosingIssue(ticketId, "CLOSED"); // API call to close ticket
-      const res = await GetReplayDataAdmin(ticketId);
-      setReplayData(res?.data);
-    } catch (error) {
-      const errorMessage =
-        error?.response?.data?.message || "Failed to mark ticket as solved";
-      console.error("Failed to mark as solved", error);
-    }
   };
   const handleConfirmMarkSolved = async () => {
     setMarkSolvedOpen(false);
@@ -159,8 +145,6 @@ const ViewTicket = () => {
       const res = await GetReplayDataAdmin(ticketId);
       setReplayData(res?.data);
     } catch (error) {
-      const errorMessage =
-        error?.response?.data?.message || "Failed to mark ticket as solved";
       console.error("Failed to mark as solved", error);
     }
   };
@@ -467,7 +451,7 @@ const ViewTicket = () => {
             </button>
             <button
               onClick={handleMarkAsSolved}
-              disabled={replayData.status === "CLOSED"} // Disable button if closed
+              disabled={replayData.status === "CLOSED"}
               style={{
                 marginTop: 20,
                 marginLeft: "20px",
@@ -483,38 +467,38 @@ const ViewTicket = () => {
               }}
             >
               Mark as Solved
+              <Dialog
+                open={dialogOpen}
+                onClose={() => setDialogOpen(false)}
+                aria-labelledby="delete-dialog-title"
+              >
+                <DialogTitle id="delete-dialog-title">
+                  Confirmation Message:
+                </DialogTitle>
+                <DialogContent>
+                  <DialogContentText>
+                    This problem is solved, wants
+                  </DialogContentText>
+                </DialogContent>
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  <Button
+                    color="error"
+                    onClick={() => setDialogOpen(false)}
+                    variant="outlined"
+                  >
+                    {t("Cancel")}
+                  </Button>
+                  <Button
+                    onClick={statusClarificationUpdate}
+                    color="success"
+                    variant="contained"
+                    autoFocus
+                  >
+                    {t("Submit")}
+                  </Button>
+                </DialogActions>
+              </Dialog>
             </button>
-            <Dialog
-              open={dialogOpen}
-              onClose={() => setDialogOpen(false)}
-              aria-labelledby="delete-dialog-title"
-            >
-              <DialogTitle id="delete-dialog-title">
-                Confirmation Message:
-              </DialogTitle>
-              <DialogContent>
-                <DialogContentText>
-                  This problem is solved, wants
-                </DialogContentText>
-              </DialogContent>
-              <DialogActions sx={{ px: 3, pb: 2 }}>
-                <Button
-                  color="error"
-                  onClick={() => setDialogOpen(false)}
-                  variant="outlined"
-                >
-                  {t("Cancel")}
-                </Button>
-                <Button
-                  onClick={statusClarificationUpdate}
-                  color="success"
-                  variant="contained"
-                  autoFocus
-                >
-                  {t("Submit")}
-                </Button>
-              </DialogActions>
-            </Dialog>
           </div>
         </div>
       </div>
@@ -622,7 +606,6 @@ const ViewTicket = () => {
         onClose={() => setMarkSolvedOpen(false)}
         onSubmit={handleConfirmMarkSolved}
       />
-      ;
     </div>
   );
 };
