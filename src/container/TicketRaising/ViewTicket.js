@@ -1,17 +1,29 @@
 import React from "react";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import {
+  Box,
+  Typography,
+  Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from "@mui/material";
 import {
   GetReplayDataAdmin,
-  //   postComment,
-  //   updateTicketStatus,
   ClosingIssue,
   PreviewFile,
   ReplayMeassageTicket,
   UploadImges,
-} from "@/lib/axiosApiServices"; // <-- Add these
+} from "@/lib/axiosApiServices";
 import { FaCircle, FaStar } from "react-icons/fa";
-
+import { useTranslation } from "react-i18next";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import Image from "next/image";
+import DialogContentText from "@mui/material/DialogContentText";
+import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 const timeAgo = (dateString) => {
   const now = new Date();
   const commentDate = new Date(dateString);
@@ -33,10 +45,18 @@ const timeAgo = (dateString) => {
 const ViewTicket = () => {
   const router = useRouter();
   const { ticketId } = router.query;
-
+  const { t } = useTranslation();
+  const fileInputRef = useRef(null);
   const [replayData, setReplayData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [newComment, setNewComment] = useState("");
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [seeImage, setSeeImage] = useState("");
+  const [open, setOpen] = useState(false);
+  const [commentImageId, setCommentImageId] = useState(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [markSolvedOpen, setMarkSolvedOpen] = useState(false);
+  const [markSolvedText, setMarkSolvedText] = useState("");
 
   useEffect(() => {
     if (!ticketId) return;
@@ -56,45 +76,187 @@ const ViewTicket = () => {
     fetchReplayData();
   }, [ticketId]);
 
+  // Formik setup
+  const formik = useFormik({
+    initialValues: {
+      category: "",
+      title: "",
+      description: "",
+      image: "",
+      priority: "",
+    },
+    validationSchema: Yup.object({
+      category: Yup.string().required("Category is required"),
+      title: Yup.string().required("Title is required"),
+      description: Yup.string().required("Description is required"),
+      priority: Yup.string().required("Priority is required"),
+    }),
+    onSubmit: (values) => {
+      const payload = {
+        title: values.title,
+        subject: "",
+        description: values.description,
+        categoryId: values.category,
+        priority: values.priority,
+        createdByUserId: userInfo?.family_name,
+        mediaIds: values.image ? [values.image] : [],
+      };
+      NewCreateTicket(payload);
+    },
+  });
+
   // ✅ Move this inside the component
   const handleAddComment = async () => {
-    if (!newComment.trim()) return;
+    if (!newComment.trim() && !commentImageId) {
+      return;
+    }
 
-    // You need the current userId — get this from your auth or context
-    const userId = "06351368-acd5-467d-b5a8-68f136acf2ce"; // replace with real user ID
+    const userId = "06351368-acd5-467d-b5a8-68f136acf2ce"; // your actual user id here
 
     try {
-      const res = await ReplayMeassageTicket({
+      const payload = {
         ticketId,
         message: newComment,
         userId,
-      });
-      //   alert(res.data.message || "Comment added successfully!");
-      setNewComment(""); // clear input
-      // Refresh comments
+        mediaIds: commentImageId ? [commentImageId] : [],
+      };
+
+      const res = await ReplayMeassageTicket(payload);
+
+      setNewComment("");
+      setCommentImageId(null); // clear after send
+
+      // Refresh data
       const updated = await GetReplayDataAdmin(ticketId);
       setReplayData(updated?.data);
     } catch (error) {
-      const errorMessage =
-        error.response?.data?.message || "Failed to add comment.";
-      //   alert(errorMessage);
-      console.error(error);
+      console.error("Failed to send comment", error);
     }
   };
 
   // ✅ Move this inside the component
   const handleMarkAsSolved = async () => {
+    // const confirmed = window.confirm(
+    //   "Are you sure you want to mark this ticket as solved?"
+    // );
+    // if (!confirmed) return;
+    setMarkSolvedOpen(true);
+
     try {
       await ClosingIssue(ticketId, "CLOSED"); // API call to close ticket
       const res = await GetReplayDataAdmin(ticketId);
       setReplayData(res?.data);
-      alert(res.message || "Ticket marked as solved!");
     } catch (error) {
-      // Try to extract message from error response
       const errorMessage =
         error?.response?.data?.message || "Failed to mark ticket as solved";
-      alert(errorMessage);
       console.error("Failed to mark as solved", error);
+    }
+  };
+  const handleConfirmMarkSolved = async () => {
+    setMarkSolvedOpen(false);
+    try {
+      await ClosingIssue(ticketId, "CLOSED");
+      const res = await GetReplayDataAdmin(ticketId);
+      setReplayData(res?.data);
+    } catch (error) {
+      const errorMessage =
+        error?.response?.data?.message || "Failed to mark ticket as solved";
+      console.error("Failed to mark as solved", error);
+    }
+  };
+
+  // Upload image handler
+  const handleFileChange = async (event) => {
+    const file = event.currentTarget.files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("mediaPurpose", "ticket raise");
+    try {
+      const res = await UploadImges(formData);
+      formik.setFieldValue("image", res?.data?.mediaId);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  // Preview image handler
+  const handlePreview = async (e, mediaId) => {
+    e.preventDefault();
+    try {
+      const result = await PreviewFile(String(mediaId));
+      if (result instanceof Blob) {
+        const blobUrl = URL.createObjectURL(result);
+        setSeeImage(blobUrl);
+      } else {
+        // alert("File not available for preview.");
+      }
+    } catch (err) {
+    } finally {
+      setPreviewOpen(true);
+    }
+  };
+
+  const handleCancelImage = () => {
+    formik.setFieldValue("image", null);
+    if (fileInputRef.current) fileInputRef.current.value = null;
+    setPreviewOpen(false);
+  };
+  const handleClickOpen = async () => {
+    if (!replayData.mediaIds || replayData.mediaIds.length === 0) {
+      // alert("No image available.");
+      return;
+    }
+
+    try {
+      const result = await PreviewFile(String(replayData.mediaIds[0])); // Assuming mediaIds is an array
+      if (result instanceof Blob) {
+        const blobUrl = URL.createObjectURL(result);
+        setSeeImage(blobUrl);
+        setOpen(true);
+      } else {
+        // alert("Image preview not available.");
+      }
+    } catch (error) {
+      console.error(error);
+      // alert("Failed to load image.");
+    }
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setSeeImage(null);
+  };
+
+  const statusClarificationUpdate = async () => {
+    setDialogOpen(false);
+    try {
+      const data = statusClarification(
+        clarificationId,
+        institutionId,
+        "clarification_submitted"
+      );
+      notify({
+        message: data?.message || `Clarification Updated`,
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+      router.reload();
+    } catch (err) {
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
     }
   };
 
@@ -187,6 +349,15 @@ const ViewTicket = () => {
               >
                 {comment.message}
               </div>
+              <div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
+                {comment.mediaIds.map((id) => (
+                  <div key={id} style={{ marginBottom: 16 }}>
+                    <Button size="small" onClick={(e) => handlePreview(e, id)}>
+                      {t("View Image")}
+                    </Button>
+                  </div>
+                ))}
+              </div>
               <hr style={{ marginTop: 20, borderColor: "#ddd" }} />
             </div>
           ))
@@ -210,48 +381,143 @@ const ViewTicket = () => {
                 replayData.status === "CLOSED" ? "#f0f0f0" : "white",
               cursor: replayData.status === "CLOSED" ? "not-allowed" : "auto",
             }}
-            disabled={replayData.status === "CLOSED"} // Disable textarea if closed
+            disabled={replayData.status === "CLOSED"}
           />
-          <button
-            onClick={handleAddComment}
-            disabled={replayData.status === "CLOSED"} // Disable button if closed
-            style={{
-              marginTop: 10,
-              padding: "8px 16px",
-              backgroundColor:
-                replayData.status === "CLOSED" ? "#aaa" : "#0078d4",
-              color: "#fff",
-              border: "none",
-              borderRadius: 4,
-              cursor:
-                replayData.status === "CLOSED" ? "not-allowed" : "pointer",
-              fontWeight: "bold",
-            }}
+
+          <Button variant="outlined" component="label">
+            {t("Upload Image")} ({t("Optional")})
+            <input
+              ref={fileInputRef}
+              type="file"
+              hidden
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.currentTarget.files[0];
+                if (!file) return;
+
+                const formData = new FormData();
+                formData.append("file", file);
+                formData.append("mediaPurpose", "comment");
+
+                try {
+                  const res = await UploadImges(formData);
+                  setCommentImageId(res.data.mediaId);
+                } catch (error) {
+                  console.error(error);
+                }
+              }}
+              disabled={replayData.status === "CLOSED"}
+            />
+          </Button>
+          {commentImageId && (
+            <Button
+              sx={{ ml: 2 }}
+              variant="text"
+              onClick={(e) => handlePreview(e, commentImageId)}
+            >
+              {t("Preview Image")}
+            </Button>
+          )}
+
+          {/* Image Preview Dialog */}
+          <Dialog
+            open={previewOpen}
+            onClose={() => setPreviewOpen(false)}
+            maxWidth="xs"
           >
-            Send
-          </button>
-          <button
-            onClick={handleMarkAsSolved}
-            disabled={replayData.status === "CLOSED"} // Disable button if closed
-            style={{
-              marginTop: 20,
-              marginLeft: "20px",
-              padding: "8px 16px",
-              backgroundColor:
-                replayData.status === "CLOSED" ? "#aaa" : "#4caf50",
-              color: "#fff",
-              border: "none",
-              borderRadius: 4,
-              cursor:
-                replayData.status === "CLOSED" ? "not-allowed" : "pointer",
-              fontWeight: "bold",
-            }}
-          >
-            Mark as Solved
-          </button>
+            <DialogTitle>{t("Image Preview")}</DialogTitle>
+            <DialogContent>
+              {seeImage ? (
+                <Box
+                  component="img"
+                  src={seeImage}
+                  alt="Preview"
+                  sx={{ width: "100%" }}
+                />
+              ) : (
+                <Typography>{t("No image to preview")}</Typography>
+              )}
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button>
+              <Button onClick={() => setPreviewOpen(false)} variant="contained">
+                {t("Close")}
+              </Button>
+            </DialogActions>
+          </Dialog>
+
+          <div>
+            <button
+              onClick={handleAddComment}
+              disabled={replayData.status === "CLOSED"} // Disable button if closed
+              style={{
+                marginTop: 10,
+                padding: "8px 16px",
+                backgroundColor:
+                  replayData.status === "CLOSED" ? "#aaa" : "#0078d4",
+                color: "#fff",
+                border: "none",
+                borderRadius: 4,
+                cursor:
+                  replayData.status === "CLOSED" ? "not-allowed" : "pointer",
+                fontWeight: "bold",
+              }}
+            >
+              Send
+            </button>
+            <button
+              onClick={handleMarkAsSolved}
+              disabled={replayData.status === "CLOSED"} // Disable button if closed
+              style={{
+                marginTop: 20,
+                marginLeft: "20px",
+                padding: "8px 16px",
+                backgroundColor:
+                  replayData.status === "CLOSED" ? "#aaa" : "#4caf50",
+                color: "#fff",
+                border: "none",
+                borderRadius: 4,
+                cursor:
+                  replayData.status === "CLOSED" ? "not-allowed" : "pointer",
+                fontWeight: "bold",
+              }}
+            >
+              Mark as Solved
+            </button>
+            <Dialog
+              open={dialogOpen}
+              onClose={() => setDialogOpen(false)}
+              aria-labelledby="delete-dialog-title"
+            >
+              <DialogTitle id="delete-dialog-title">
+                Confirmation Message:
+              </DialogTitle>
+              <DialogContent>
+                <DialogContentText>
+                  This problem is solved, wants
+                </DialogContentText>
+              </DialogContent>
+              <DialogActions sx={{ px: 3, pb: 2 }}>
+                <Button
+                  color="error"
+                  onClick={() => setDialogOpen(false)}
+                  variant="outlined"
+                >
+                  {t("Cancel")}
+                </Button>
+                <Button
+                  onClick={statusClarificationUpdate}
+                  color="success"
+                  variant="contained"
+                  autoFocus
+                >
+                  {t("Submit")}
+                </Button>
+              </DialogActions>
+            </Dialog>
+          </div>
         </div>
       </div>
-
       {/* Right side: Ticket details */}
       <div
         style={{
@@ -322,9 +588,41 @@ const ViewTicket = () => {
               <td style={{ fontWeight: "bold", padding: "6px 0" }}>Category</td>
               <td>{replayData.categoryName}</td>
             </tr>
+            <tr>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Image</td>
+              <td>
+                <Button variant="outlined" onClick={handleClickOpen}>
+                  {t("See Image")}
+                </Button>
+              </td>
+            </tr>
+            <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+              <DialogTitle>{t("Image Preview")}</DialogTitle>
+              <DialogContent>
+                {seeImage ? (
+                  <Box
+                    component="img"
+                    src={seeImage}
+                    alt="Preview"
+                    sx={{ width: "100%" }}
+                  />
+                ) : (
+                  <Typography>{t("No image to preview")}</Typography>
+                )}
+              </DialogContent>
+            </Dialog>
           </tbody>
         </table>
       </div>
+      <ClarificationDialog
+        open={markSolvedOpen}
+        fieldLabel="Mark Ticket as Solved"
+        value={markSolvedText}
+        onChange={setMarkSolvedText}
+        onClose={() => setMarkSolvedOpen(false)}
+        onSubmit={handleConfirmMarkSolved}
+      />
+      ;
     </div>
   );
 };
