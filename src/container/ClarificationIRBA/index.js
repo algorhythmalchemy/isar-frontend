@@ -15,7 +15,7 @@ export default function ClarificationIRBA() {
   return (
     <Box>
       <Grid container spacing={1}>
-        <Grid size={12}>
+        <Grid size={{ xs: 11, sm: 12, md: 12 }}>
           <Box
             display="flex"
             justifyContent="space-between"
@@ -41,7 +41,7 @@ export default function ClarificationIRBA() {
           <IrbaTable />
         </Grid>
         {showCompleted && (
-          <Grid size={12}>
+          <Grid size={{ xs: 11, sm: 12, md: 12 }}>
             <Divider />
             <Box
               display="flex"
