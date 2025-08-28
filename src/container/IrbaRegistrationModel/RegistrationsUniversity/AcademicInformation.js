@@ -211,7 +211,7 @@ export default function AcademicInformation({
     ),
     country: Yup.string()
       .required(t("Country is required"))
-      .min(10, t("Minimum 10 characters required"))
+      .min(2, t("Minimum 2 characters required"))
       .max(500, t("Maximum 500 characters allowed")),
 
     state: Yup.string()
@@ -1452,6 +1452,7 @@ export default function AcademicInformation({
         answered={answered}
         total={total}
       /> */}
+
       <form onSubmit={formik.handleSubmit}>
         <Container sx={{ mt: 3 }}>
           <Grid container spacing={2}>
