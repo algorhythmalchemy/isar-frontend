@@ -305,28 +305,27 @@ export default function TeamLeadUsersPage() {
               </Typography>
               <Box component="form" noValidate onSubmit={formik.handleSubmit}>
                 <Grid container spacing={3}>
-                  {[t("First Name"), t("Last Name"), t("Email")].map(
-                    (field) => (
-                      <Grid key={field} size={{ xs: 12 }}>
-                        <TextField
-                          fullWidth
-                          id={field}
-                          name={field}
-                          label={field.replace(/^\w/, (c) => c.toUpperCase())}
-                          value={formik.values[field]}
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          error={
-                            formik.touched[field] &&
-                            Boolean(formik.errors[field])
-                          }
-                          helperText={
-                            formik.touched[field] && formik.errors[field]
-                          }
-                        />
-                      </Grid>
-                    )
-                  )}
+                  {[
+                    { name: "firstName", label: t("First Name") },
+                    { name: "lastName", label: t("Last Name") },
+                    { name: "email", label: t("Email") },
+                  ].map(({ name, label }) => (
+                    <Grid key={name} size={{ xs: 12 }}>
+                      <TextField
+                        fullWidth
+                        id={name}
+                        name={name}
+                        label={label}
+                        value={formik.values[name]}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          formik.touched[name] && Boolean(formik.errors[name])
+                        }
+                        helperText={formik.touched[name] && formik.errors[name]}
+                      />
+                    </Grid>
+                  ))}
 
                   {/* Mobile with digit restriction */}
                   <Grid size={{ xs: 12 }}>
