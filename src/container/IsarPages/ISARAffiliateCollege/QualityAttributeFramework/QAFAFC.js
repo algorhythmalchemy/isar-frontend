@@ -1730,7 +1730,7 @@ const QAFAFC = () => {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
