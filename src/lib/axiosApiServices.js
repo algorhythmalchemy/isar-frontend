@@ -1287,7 +1287,7 @@ export const UpadateIsarHeiResponse = async (
   payload
 ) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.2/update-question/hei/v1?institutionId=${institutionId}&groupId=${groupId}&sectionId=${sectionId}&questionId=${questionId}`;
+  const path = `/clarification/v4.1.3/update-question/hei/v1?institutionId=${institutionId}&groupId=${groupId}&sectionId=${sectionId}&questionId=${questionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };

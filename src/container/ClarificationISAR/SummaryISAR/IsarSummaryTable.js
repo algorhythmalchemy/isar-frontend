@@ -1,4 +1,6 @@
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import { useAuth } from "@/context/AuthContext";
+import { getIsarHeiSummary } from "@/lib/axiosApiServices";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
@@ -11,13 +13,29 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/system/Box";
 import { useRouter } from "next/router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 function IsarSummaryTable() {
   const [clarificationHistData, setClarificationHistData] = useState({});
+  const [heiSummaryData, setHeiSummaryData] = useState({});
   const { t } = useTranslation();
   const router = useRouter();
+  const { userInfo } = useAuth();
+
+  const getSummaryData = async () => {
+    try {
+      const res = await getIsarHeiSummary(userInfo?.instituteId);
+      console.log(res, "res data");
+      setHeiSummaryData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    getSummaryData();
+  }, []);
 
   const backendData = {
     a: {
@@ -111,7 +129,7 @@ function IsarSummaryTable() {
 
   return (
     <Grid container direction={"column"}>
-      <Grid item>
+      {/* <Grid item>
         <Typography variant="h5">
           {t("Clarifications requested by Reviewr")}
         </Typography>
@@ -148,10 +166,10 @@ function IsarSummaryTable() {
             </TableBody>
           </Table>
         </TableContainer>
-      </Grid>
+      </Grid> */}
 
       <Grid item>
-        <Typography variant="h6" gutterBottom>
+        <Typography variant="h5" gutterBottom>
           {t("Clarification_Summary")}
         </Typography>
         <TableContainer component={Paper}>
@@ -179,7 +197,7 @@ function IsarSummaryTable() {
 
             {/* Table Body */}
             <TableBody>
-              {Object.entries(backendData).map(([groupKey, groupData]) =>
+              {Object.entries(heiSummaryData).map(([groupKey, groupData]) =>
                 renderGroup(groupKey, groupData)
               )}
             </TableBody>
