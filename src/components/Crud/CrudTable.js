@@ -12,14 +12,16 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  TextField,
   Box,
   IconButton,
+  Typography,
 } from "@mui/material";
-
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import DialogContentText from "@mui/material/DialogContentText";
 import { useTranslation } from "react-i18next";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 export default function CrudTable({
   columns = [],
@@ -27,73 +29,95 @@ export default function CrudTable({
   onCreate,
   onUpdate,
   onDelete,
+  formSteps = [],
 }) {
-  const [openStep1, setOpenStep1] = useState(false);
-  const [openStep2, setOpenStep2] = useState(false);
-  const [editingRow, setEditingRow] = useState(null);
   const { t } = useTranslation();
-  const [formData, setFormData] = useState({
-    name: "",
-    description: "",
-    lowPriorityTime: "",
-    mediumPriorityTime: "",
-    highPriorityTime: "",
-    urgentPriorityTime: "",
-  });
+  const [openDialog, setOpenDialog] = useState(false);
+  const [editingRow, setEditingRow] = useState(null);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [formData, setFormData] = useState({});
+  const [errors, setErrors] = useState({});
+  const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
+  const [rowToDelete, setRowToDelete] = useState(null);
 
   const handleOpen = (row = null) => {
     if (row) {
-      setFormData({ ...row });
       setEditingRow(row);
+      setFormData(row);
     } else {
-      setFormData({
-        name: "",
-        description: "",
-        lowPriorityTime: "",
-        mediumPriorityTime: "",
-        highPriorityTime: "",
-        urgentPriorityTime: "",
-      });
       setEditingRow(null);
+      setFormData({});
     }
-    setOpenStep1(true);
-  };
-
-  const handleCloseAll = () => {
-    setOpenStep1(false);
-    setOpenStep2(false);
-    setEditingRow(null);
-    setFormData({});
+    setErrors({});
+    setCurrentStep(0);
+    setOpenDialog(true);
   };
 
   const handleChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleStep1Submit = () => {
-    setOpenStep1(false);
-    setOpenStep2(true);
+  const validateStep = async () => {
+    try {
+      await formSteps[currentStep].validationSchema.validate(formData, {
+        abortEarly: false,
+      });
+      setErrors({});
+      return true;
+    } catch (err) {
+      const validationErrors = {};
+      err.inner.forEach((e) => {
+        validationErrors[e.path] = e.message;
+      });
+      setErrors(validationErrors);
+      return false;
+    }
   };
 
-  const handleFinalSubmit = () => {
-    if (editingRow) {
-      onUpdate?.(formData);
+  const handleNextOrSubmit = async () => {
+    const isValid = await validateStep();
+    if (!isValid) return;
+
+    if (currentStep < formSteps.length - 1) {
+      setCurrentStep((prev) => prev + 1);
     } else {
-      onCreate?.(formData);
+      if (editingRow) {
+        await onUpdate?.(formData);
+      } else {
+        await onCreate?.(formData);
+      }
+      handleCloseAll();
     }
-    handleCloseAll();
+  };
+
+  const handlePrevStep = () => {
+    setCurrentStep((prev) => prev - 1);
+  };
+
+  const handleCloseAll = () => {
+    setOpenDialog(false);
+    setEditingRow(null);
+    setFormData({});
+    setCurrentStep(0);
+    setErrors({});
+  };
+
+  const handleDeleteWithConfirmation = (row) => {
+    setRowToDelete(row);
+    setConfirmationDialogOpen(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (rowToDelete) {
+      await onDelete?.(rowToDelete);
+    }
+    setConfirmationDialogOpen(false);
   };
 
   return (
     <>
       {/* Add Button */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "flex-end",
-          mb: 2,
-        }}
-      >
+      <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
         <Button
           variant="contained"
           color="primary"
@@ -110,48 +134,38 @@ export default function CrudTable({
             <TableRow sx={{ backgroundColor: "primary.main" }}>
               {columns.map((col) => (
                 <TableCell
+                  key={col.field}
                   sx={{
                     color: "white",
                     borderRight: 1,
                     borderColor: "divider",
                   }}
-                  key={col.field}
                 >
                   {col.headerName}
                 </TableCell>
               ))}
-              <TableCell
-                sx={{
-                  color: "white",
-                  borderRight: 1,
-                  borderColor: "divider",
-                }}
-              >
-                {t("Actions")}
-              </TableCell>
+              <TableCell sx={{ color: "white" }}>{t("Actions")}</TableCell>
             </TableRow>
           </TableHead>
-
           <TableBody>
             {data.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow key={row.categoryId || row.id}>
                 {columns.map((col) => (
-                  <TableCell key={col.field}>{row[col.field]}</TableCell>
+                  <TableCell key={col.field}>
+                    {row[col.field] !== undefined ? row[col.field] : "null"}
+                  </TableCell>
                 ))}
                 <TableCell>
                   <IconButton
-                    aria-label="edit"
-                    color="primary"
                     onClick={() => handleOpen(row)}
+                    color="primary"
                     size="small"
-                    sx={{ mr: 1 }}
                   >
                     <EditIcon />
                   </IconButton>
                   <IconButton
-                    aria-label="delete"
+                    onClick={() => handleDeleteWithConfirmation(row)}
                     color="error"
-                    onClick={() => onDelete?.(row)}
                     size="small"
                   >
                     <DeleteIcon />
@@ -163,70 +177,59 @@ export default function CrudTable({
         </Table>
       </TableContainer>
 
-      {/* Step 1 Dialog */}
-      <Dialog open={openStep1} onClose={handleCloseAll}>
-        <DialogTitle>{editingRow ? "Edit Entry" : "Add Entry"}</DialogTitle>
+      {/* Form Dialog */}
+      <Dialog
+        open={openDialog}
+        onClose={handleCloseAll}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>
+          {editingRow ? t("Edit Entry") : t("Add Entry")} -{" "}
+          {formSteps[currentStep]?.title}
+        </DialogTitle>
         <DialogContent>
-          <TextField
-            margin="dense"
-            label="Name"
-            fullWidth
-            value={formData.name}
-            onChange={(e) => handleChange("name", e.target.value)}
-          />
-          <TextField
-            margin="dense"
-            label="Description"
-            fullWidth
-            value={formData.description}
-            onChange={(e) => handleChange("description", e.target.value)}
-          />
+          {formSteps[currentStep]?.render({
+            values: formData,
+            handleChange,
+            errors,
+          })}
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCloseAll}>{t("Cancel")}</Button>
-          <Button onClick={handleStep1Submit} variant="contained">
-            {editingRow ? "Update & Next" : "Next"}
+          {currentStep > 0 && (
+            <Button onClick={handlePrevStep}>{t("Back")}</Button>
+          )}
+          <Button onClick={handleNextOrSubmit} variant="contained">
+            {currentStep === formSteps.length - 1 ? t("Submit") : t("Next")}
           </Button>
         </DialogActions>
       </Dialog>
 
-      {/* Step 2 Dialog */}
-      <Dialog open={openStep2} onClose={handleCloseAll}>
-        <DialogTitle>{t("Set Priority Times")}</DialogTitle>
+      {/* Confirmation Dialog */}
+      <Dialog
+        open={confirmationDialogOpen}
+        onClose={() => setConfirmationDialogOpen(false)}
+      >
+        <DialogTitle>{t("Confirmation")}</DialogTitle>
         <DialogContent>
-          <TextField
-            margin="dense"
-            label="Low Priority Time"
-            fullWidth
-            value={formData.lowPriorityTime}
-            onChange={(e) => handleChange("lowPriorityTime", e.target.value)}
-          />
-          <TextField
-            margin="dense"
-            label="Medium Priority Time"
-            fullWidth
-            value={formData.mediumPriorityTime}
-            onChange={(e) => handleChange("mediumPriorityTime", e.target.value)}
-          />
-          <TextField
-            margin="dense"
-            label="High Priority Time"
-            fullWidth
-            value={formData.highPriorityTime}
-            onChange={(e) => handleChange("highPriorityTime", e.target.value)}
-          />
-          <TextField
-            margin="dense"
-            label="Urgent Priority Time"
-            fullWidth
-            value={formData.urgentPriorityTime}
-            onChange={(e) => handleChange("urgentPriorityTime", e.target.value)}
-          />
+          <DialogContentText>
+            {t("Are you sure you want to delete this entry?")}
+          </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCloseAll}>{t("Cancel")}</Button>
-          <Button onClick={handleFinalSubmit} variant="contained">
-            {editingRow ? "Update" : "Create"}
+          <Button
+            onClick={() => setConfirmationDialogOpen(false)}
+            color="error"
+          >
+            {t("Cancel")}
+          </Button>
+          <Button
+            onClick={handleDeleteConfirm}
+            variant="contained"
+            color="success"
+          >
+            {t("Delete")}
           </Button>
         </DialogActions>
       </Dialog>

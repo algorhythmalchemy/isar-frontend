@@ -1317,8 +1317,8 @@ export const UpdateIsarHeiStatus = async (institutionId, payload) => {
 
 export const createTicketCategory = async (payload) => {
   const token = getAuthToken();
-  const path = "api/ticketing/categories/create";
-  const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
+  const path = "/ticketing/categories/create";
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
   return res?.data ?? null;
 };
 
@@ -1330,20 +1330,60 @@ export const getTicketCategory = async (categoryId = "all") => {
 };
 
 export const updateTicketCategory = async (categoryId, payload) => {
-  try {
-    const token = getAuthToken();
-    const path = `api/ticketing/categories/update/${categoryId}`;
-    const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
-    return res?.data ?? null;
-  } catch (error) {
-    console.error("Error updating category:", error);
-    throw error;
-  }
+  const token = getAuthToken();
+  const path = `/ticketing/categories/update/${categoryId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
 };
 
 export const deleteTicketCategory = async (categoryId) => {
   const token = getAuthToken();
-  const path = `ticketing/categories/delete/${categoryId}`;
-  const res = await axiosInstance(BASE_URL_MEDIA, token).post(path);
+  const path = `/ticketing/categories/delete/${categoryId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path);
+  return res?.data ?? null;
+};
+
+// ==================== Ticket Category Settings APIs ==================== //
+
+export const createTicketCategorySettings = async (categoryId, payload) => {
+  const token = getAuthToken();
+  const path = "/ticketing/category-settings/create";
+
+  // Make sure categoryId is inside payload, or add it here if missing
+  const fullPayload = {
+    categoryId,
+    ...payload,
+  };
+
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, fullPayload);
+  return res?.data ?? null;
+};
+
+export const getTicketCategorySettings = async (settingId = "all") => {
+  console.log("settingIdfetch", settingId);
+  const token = getAuthToken();
+  const path = `/ticketing/category-settings/fetch/${settingId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getTicketCategorySettingsByCategoryId = async (categoryId) => {
+  const token = getAuthToken();
+  const path = `/ticketing/category-settings/fetch/category/${categoryId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const updateTicketCategorySettings = async (settingId, payload) => {
+  const token = getAuthToken();
+  const path = `/ticketing/category-settings/update/${settingId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const deleteTicketCategorySettings = async (settingId) => {
+  const token = getAuthToken();
+  const path = `ticketing/category-settings/delete/${settingId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path);
   return res?.data ?? null;
 };

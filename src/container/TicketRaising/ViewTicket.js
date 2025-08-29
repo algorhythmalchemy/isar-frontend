@@ -149,20 +149,6 @@ const ViewTicket = () => {
     }
   };
 
-  // Upload image handler
-  const handleFileChange = async (event) => {
-    const file = event.currentTarget.files[0];
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("mediaPurpose", "ticket raise");
-    try {
-      const res = await UploadImges(formData);
-      formik.setFieldValue("image", res?.data?.mediaId);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   // Preview image handler
   const handlePreview = async (e, mediaId) => {
     e.preventDefault();

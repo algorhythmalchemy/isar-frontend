@@ -1,3 +1,4 @@
+// pages/admin/CategoryManagementFromAdmin.js
 import React, { useEffect, useState } from "react";
 import CrudTable from "@/components/Crud/CrudTable";
 import {
@@ -5,67 +6,243 @@ import {
   getTicketCategory,
   updateTicketCategory,
   deleteTicketCategory,
+  createTicketCategorySettings,
+  getTicketCategorySettings,
+  updateTicketCategorySettings,
+  deleteTicketCategorySettings,
 } from "@/lib/axiosApiServices";
 import { useTranslation } from "react-i18next";
-import { Box, Typography } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
+import * as Yup from "yup";
+import { useFormik } from "formik";
 
 const CategoryManagementFromAdmin = () => {
+  const { t } = useTranslation();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { t } = useTranslation();
 
-  const fetchCategories = async () => {
+  const fetchCategoriesWithSettings = async () => {
     try {
       setLoading(true);
-      const response = await getTicketCategory();
-      setRows(response.data || []);
+      const categoriesResponse = await getTicketCategory();
+      const categories =
+        categoriesResponse.data?.data || categoriesResponse.data;
+      const settingsResponse = await getTicketCategorySettings("all");
+      const settings = settingsResponse.data || settingsResponse;
+      const settingsMap = new Map(settings.map((s) => [s.categoryId, s]));
+
+      const mergedRows = categories.map((cat) => {
+        const setting = settingsMap.get(cat.categoryId) || {};
+        return {
+          ...cat,
+          settingId: setting.settingId || null,
+          autoEscalationEnabled: setting.autoEscalationEnabled || false,
+          lowPriorityTime: setting.lowPriorityEscalateAfter / 60 || "",
+          mediumPriorityTime: setting.mediumPriorityEscalateAfter / 60 || "",
+          highPriorityTime: setting.highPriorityEscalateAfter / 60 || "",
+          urgentPriorityTime: setting.urgentPriorityEscalateAfter / 60 || "",
+        };
+      });
+
+      setRows(mergedRows);
     } catch (error) {
-      console.error("Failed to fetch ticket categories", error);
+      console.error("Failed to fetch:", error);
     } finally {
       setLoading(false);
     }
   };
 
+  const handleCreate = async (formData) => {
+    const categoryRes = await createTicketCategory({
+      name: formData.name,
+      description: formData.description,
+    });
+
+    const categoryData = categoryRes.data?.data || categoryRes.data;
+
+    const settingsPayload = {
+      autoEscalationEnabled: false,
+      lowPriorityEscalateAfter: parseInt(formData.lowPriorityTime, 10) * 60,
+      mediumPriorityEscalateAfter:
+        parseInt(formData.mediumPriorityTime, 10) * 60,
+      highPriorityEscalateAfter: parseInt(formData.highPriorityTime, 10) * 60,
+      urgentPriorityEscalateAfter:
+        parseInt(formData.urgentPriorityTime, 10) * 60,
+    };
+
+    const settingsRes = await createTicketCategorySettings(
+      categoryData.categoryId,
+      settingsPayload
+    );
+    const settingsData = settingsRes.data || settingsRes;
+
+    setRows((prev) => [
+      ...prev,
+      {
+        ...categoryData,
+        ...settingsData,
+        lowPriorityTime: settingsData.lowPriorityEscalateAfter / 60,
+        mediumPriorityTime: settingsData.mediumPriorityEscalateAfter / 60,
+        highPriorityTime: settingsData.highPriorityEscalateAfter / 60,
+        urgentPriorityTime: settingsData.urgentPriorityEscalateAfter / 60,
+      },
+    ]);
+  };
+
+  const handleUpdate = async (formData) => {
+    const updatedCategoryRes = await updateTicketCategory(formData.categoryId, {
+      name: formData.name,
+      description: formData.description,
+    });
+    const updatedCategory =
+      updatedCategoryRes.data?.data || updatedCategoryRes.data;
+
+    const updatedSettingsRes = await updateTicketCategorySettings(
+      formData.settingId,
+      {
+        categoryId: formData.categoryId,
+        autoEscalationEnabled: false,
+        lowPriorityEscalateAfter: parseInt(formData.lowPriorityTime, 10) * 60,
+        mediumPriorityEscalateAfter:
+          parseInt(formData.mediumPriorityTime, 10) * 60,
+        highPriorityEscalateAfter: parseInt(formData.highPriorityTime, 10) * 60,
+        urgentPriorityEscalateAfter:
+          parseInt(formData.urgentPriorityTime, 10) * 60,
+      }
+    );
+
+    const updatedSettings = updatedSettingsRes.data || updatedSettingsRes;
+
+    setRows((prev) =>
+      prev.map((row) =>
+        row.categoryId === formData.categoryId
+          ? {
+              ...row,
+              ...updatedCategory,
+              ...updatedSettings,
+              lowPriorityTime: updatedSettings.lowPriorityEscalateAfter / 60,
+              mediumPriorityTime:
+                updatedSettings.mediumPriorityEscalateAfter / 60,
+              highPriorityTime: updatedSettings.highPriorityEscalateAfter / 60,
+              urgentPriorityTime:
+                updatedSettings.urgentPriorityEscalateAfter / 60,
+            }
+          : row
+      )
+    );
+  };
+
+  const handleDelete = async (row) => {
+    if (row.settingId) {
+      await deleteTicketCategorySettings(row.settingId);
+    }
+    await deleteTicketCategory(row.categoryId);
+
+    setRows((prev) => prev.filter((r) => r.categoryId !== row.categoryId));
+  };
+
   useEffect(() => {
-    fetchCategories();
+    fetchCategoriesWithSettings();
   }, []);
-
-  const handleCreate = async (newData) => {
-    try {
-      const response = await createTicketCategory(newData);
-      setRows((prev) => [...prev, response.data]);
-    } catch (error) {
-      console.error("Create failed:", error);
-    }
-  };
-
-  const handleUpdate = async (updatedData) => {
-    try {
-      const response = await updateTicketCategory(updatedData.id, updatedData);
-      setRows((prev) =>
-        prev.map((row) => (row.id === updatedData.id ? response.data : row))
-      );
-    } catch (error) {
-      console.error("Update failed:", error);
-    }
-  };
-
-  const handleDelete = async (rowToDelete) => {
-    try {
-      await deleteTicketCategory(rowToDelete.id);
-      setRows((prev) => prev.filter((row) => row.id !== rowToDelete.id));
-    } catch (error) {
-      console.error("Delete failed:", error);
-    }
-  };
 
   const columns = [
     { field: "name", headerName: "Name" },
     { field: "description", headerName: "Description" },
-    { field: "lowPriorityTime", headerName: "Low Priority " },
-    { field: "mediumPriorityTime", headerName: "Medium Priority " },
-    { field: "highPriorityTime", headerName: "High Priority " },
-    { field: "urgentPriorityTime", headerName: "Urgent Priority " },
+    { field: "lowPriorityTime", headerName: "Low Priority" },
+    { field: "mediumPriorityTime", headerName: "Medium Priority" },
+    { field: "highPriorityTime", headerName: "High Priority" },
+    { field: "urgentPriorityTime", headerName: "Urgent Priority" },
+  ];
+
+  const formSteps = [
+    {
+      title: "Basic Info",
+      validationSchema: Yup.object({
+        name: Yup.string().required("Name is required"),
+        description: Yup.string().required("Description is required"),
+      }),
+      render: ({ values, handleChange, errors }) => (
+        <>
+          <TextField
+            autoComplete="off"
+            margin="dense"
+            label="Name"
+            fullWidth
+            value={values.name || ""}
+            onChange={(e) => handleChange("name", e.target.value)}
+            error={!!errors.name}
+            helperText={errors.name}
+          />
+          <TextField
+            autoComplete="off"
+            margin="dense"
+            label="Description"
+            fullWidth
+            value={values.description || ""}
+            onChange={(e) => handleChange("description", e.target.value)}
+            error={!!errors.description}
+            helperText={errors.description}
+          />
+        </>
+      ),
+    },
+    {
+      title: "Priority Times",
+      validationSchema: Yup.object({
+        lowPriorityTime: Yup.number().required().positive().integer(),
+        mediumPriorityTime: Yup.number().required().positive().integer(),
+        highPriorityTime: Yup.number().required().positive().integer(),
+        urgentPriorityTime: Yup.number().required().positive().integer(),
+      }),
+      render: ({ values, handleChange, errors }) => (
+        <>
+          <TextField
+            autoComplete="off"
+            margin="dense"
+            label="Low Priority Time"
+            fullWidth
+            value={values.lowPriorityTime || ""}
+            onChange={(e) => handleChange("lowPriorityTime", e.target.value)}
+            error={!!errors.lowPriorityTime}
+            helperText={errors.lowPriorityTime}
+            type="number"
+          />
+          <TextField
+            autoComplete="off"
+            margin="dense"
+            label="Medium Priority Time"
+            fullWidth
+            value={values.mediumPriorityTime || ""}
+            onChange={(e) => handleChange("mediumPriorityTime", e.target.value)}
+            error={!!errors.mediumPriorityTime}
+            helperText={errors.mediumPriorityTime}
+            type="number"
+          />
+          <TextField
+            autoComplete="off"
+            margin="dense"
+            label="High Priority Time"
+            fullWidth
+            value={values.highPriorityTime || ""}
+            onChange={(e) => handleChange("highPriorityTime", e.target.value)}
+            error={!!errors.highPriorityTime}
+            helperText={errors.highPriorityTime}
+            type="number"
+          />
+          <TextField
+            autoComplete="off"
+            margin="dense"
+            label="Urgent Priority Time"
+            fullWidth
+            value={values.urgentPriorityTime || ""}
+            onChange={(e) => handleChange("urgentPriorityTime", e.target.value)}
+            error={!!errors.urgentPriorityTime}
+            helperText={errors.urgentPriorityTime}
+            type="number"
+          />
+        </>
+      ),
+    },
   ];
 
   return (
@@ -80,6 +257,7 @@ const CategoryManagementFromAdmin = () => {
         onCreate={handleCreate}
         onUpdate={handleUpdate}
         onDelete={handleDelete}
+        formSteps={formSteps}
       />
     </Box>
   );
