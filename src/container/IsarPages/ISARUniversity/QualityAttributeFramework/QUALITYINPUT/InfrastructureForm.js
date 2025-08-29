@@ -435,16 +435,22 @@ export default function InfrastructureForm({ setCountValue }) {
                 name={form3Infrastructure2Year1.name}
                 value={form3Infrastructure2Year1.value}
                 label={t("Year 1")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
               />
               <YearField
                 name={form3Infrastructure2Year2.name}
                 value={form3Infrastructure2Year2.value}
                 label={t("Year 2")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
               />
               <YearField
                 name={form3Infrastructure2Year3.name}
                 value={form3Infrastructure2Year3.value}
                 label={t("Year 3")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
               />
             </Box>
 
@@ -458,6 +464,8 @@ export default function InfrastructureForm({ setCountValue }) {
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Grid container>

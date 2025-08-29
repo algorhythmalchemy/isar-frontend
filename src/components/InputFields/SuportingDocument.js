@@ -39,7 +39,7 @@ const SupportingDocument = ({
   const [fileObj, setFileObj] = useState(null);
   const [fileType, setFileType] = useState("");
   const [message, setMessage] = useState(
-    "Upload a PDF or XLS/XLSX file (maximum size: 5 MB)."
+    `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`
   );
   const { setFieldValue, values, errors, touched } = useFormikContext();
 
@@ -55,7 +55,9 @@ const SupportingDocument = ({
     }
 
     if (file.type !== PDF_MIME && !EXCEL_MIMES.includes(file.type)) {
-      setMessage(t("Only PDF or Excel (.xls, .xlsx) files are allowed."));
+      setMessage(
+        t(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`)
+      );
       return;
     }
 
@@ -126,7 +128,9 @@ const SupportingDocument = ({
     setFieldValue(nameFile, "");
     setFieldValue(namepreviewUrl, "");
     setFieldValue(namePurpose, "");
-    setMessage(t("Only PDF or Excel (.xls, .xlsx) files are allowed."));
+    setMessage(
+      t(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`)
+    );
   };
 
   const openFileDialog = () => {
@@ -152,7 +156,7 @@ const SupportingDocument = ({
             startIcon={<ClearIcon />}
             onClick={clearSelection}
           >
-            {t("Clear")}
+            {t("Remove")}
           </Button>
         </Box>
       ) : (

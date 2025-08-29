@@ -33,6 +33,7 @@ export default function FacilitiesTable({
   QuestionId,
   FACILITIES,
   disabled = false,
+  acceptedFileTypes = ".pdf,.xls,.xlsx",
 }) {
   const { t } = useTranslation();
 
@@ -46,7 +47,7 @@ export default function FacilitiesTable({
     FACILITIES.map((fac, idx) => {
       setMessages((m) => ({
         ...m,
-        [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+        [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
       }));
     });
   }, [FACILITIES]);
@@ -202,7 +203,7 @@ export default function FacilitiesTable({
     setFieldValue(name, arr);
     setMessages((m) => ({
       ...m,
-      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
     }));
   };
 
@@ -305,7 +306,7 @@ export default function FacilitiesTable({
                         startIcon={<ClearIcon />}
                         onClick={() => handleClear(idx)}
                       >
-                        {t("Clear")}
+                        {t("Remove")}
                       </Button>
                     </Box>
                   ) : (

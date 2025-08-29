@@ -353,8 +353,12 @@ const InfrastructureAFC = ({ setCountValue }) => {
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
               ]}
+              label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Grid container>

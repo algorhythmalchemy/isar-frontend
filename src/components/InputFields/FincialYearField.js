@@ -27,6 +27,8 @@ export default function FinancialYearField({
   option,
   label = "Financial Year",
   disabled = false,
+  InputMode,
+  Pattern,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   const { t } = useTranslation();
@@ -85,18 +87,18 @@ export default function FinancialYearField({
                         variant="outlined"
                         value={row?.[fieldKey] || ""}
                         onChange={(e) =>
-                          setFieldValue(fieldName, Number(e.target.value))
+                          setFieldValue(fieldName, e.target.value)
                         }
                         error={Boolean(fieldError)}
                         helperText={fieldError}
                         fullWidth
-                        slotProps={{
-                          input: {
-                            readOnly: false,
-                            inputMode: "numeric",
-                            pattern: "[0-9]*",
-                            maxLength: 5,
-                          },
+                        InputLabelProps={{
+                          shrink: true,
+                        }}
+                        inputProps={{
+                          inputMode: InputMode,
+                          pattern: Pattern,
+                          maxLength: 5,
                         }}
                         sx={{
                           "& .MuiOutlinedInput-root": {

@@ -416,6 +416,8 @@ const InfrastructureATC = ({ setCountValue }) => {
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Typography>
@@ -430,6 +432,8 @@ const InfrastructureATC = ({ setCountValue }) => {
                 "Total Revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Grid container>
