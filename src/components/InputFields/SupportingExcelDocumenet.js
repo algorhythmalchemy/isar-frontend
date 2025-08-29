@@ -30,7 +30,7 @@ function SupportingExcelDocument(props) {
     namePurpose,
     namepreviewUrl,
     nameFile,
-    acceptedFileTypes = DEFAULT_ACCEPT,
+    acceptedFileTypes = ".pdf,.xls,.xlsx",
   } = props;
 
   const fileInputRef = useRef(null);
@@ -174,7 +174,7 @@ function SupportingExcelDocument(props) {
               startIcon={<ClearIcon />}
               onClick={handleClear}
             >
-              Clear
+              Remove
             </Button>
           </Box>
         </Box>

@@ -330,7 +330,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -479,7 +479,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

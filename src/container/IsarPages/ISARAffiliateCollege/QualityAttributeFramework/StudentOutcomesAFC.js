@@ -866,7 +866,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                         namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student16Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        acceptedFileTypes=".xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"

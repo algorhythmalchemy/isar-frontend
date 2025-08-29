@@ -41,6 +41,7 @@ export default function CollaborationTable({
   name,
   QuestionId,
   disabled = false,
+  acceptedFileTypes = ".pdf,.xls,.xlsx",
 }) {
   const { t } = useTranslation();
 
@@ -77,7 +78,7 @@ export default function CollaborationTable({
   const handleToggle = (idx, field) => (e) => {
     setMessages((m) => ({
       ...m,
-      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
     }));
     const next = [...rows];
     next[idx][field] = e.target.checked;
@@ -192,7 +193,7 @@ export default function CollaborationTable({
     next[idx].previewUrl = "";
     setMessages((m) => ({
       ...m,
-      [idx]: "Upload a PDF or XLS/XLSX file (maximum size: 5 MB).",
+      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
     }));
     writeBack(next);
   };
@@ -258,7 +259,7 @@ export default function CollaborationTable({
                             startIcon={<ClearIcon />}
                             onClick={() => handleClear(idx)}
                           >
-                            Clear
+                            Remove
                           </Button>
                         </Box>
                       ) : (
