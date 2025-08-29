@@ -30,6 +30,7 @@ const GlobalEditor = ({ value, onChange, onBlur, error, helperText }) => {
             "wordcount",
             "autoresize",
             "directionality",
+            "image",
           ],
           toolbar: [
             "sliding",
