@@ -1,4 +1,3 @@
-// pages/admin/CategoryManagementFromAdmin.js
 import React, { useEffect, useState } from "react";
 import CrudTable from "@/components/Crud/CrudTable";
 import {

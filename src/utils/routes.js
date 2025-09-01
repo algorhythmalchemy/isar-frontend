@@ -113,6 +113,9 @@ const routes = {
 
   //Category Routes
   CATEGORY: "/ticket/category",
+
+  //Roles Routes
+  ROLES: "/ticket/roles",
 };
 
 export default routes;

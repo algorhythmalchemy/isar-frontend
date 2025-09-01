@@ -1413,3 +1413,33 @@ export const updateAssessorDetails = async (payload) => {
   const res = await axiosInstance(BASE_URL_ADMIN, token).post(path, payload);
   return res?.data ?? null;
 };
+
+// ==================== Ticket Roles APIs ==================== //
+
+export const createTicketRoles = async (payload) => {
+  const token = getAuthToken();
+  const path = "/ticketing/roles/create";
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const getTicketRoles = async (roleId = "all") => {
+  const token = getAuthToken();
+  const path = `/ticketing/roles/fetch/${roleId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const updateTicketRoles = async (roleId, payload) => {
+  const token = getAuthToken();
+  const path = `/ticketing/roles/update/${roleId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const deleteTicketRoles = async (roleId) => {
+  const token = getAuthToken();
+  const path = `/ticketing/roles/delete/${roleId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path);
+  return res?.data ?? null;
+};
