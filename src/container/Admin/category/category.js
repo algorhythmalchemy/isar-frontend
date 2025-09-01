@@ -15,11 +15,13 @@ import { useTranslation } from "react-i18next";
 import { Box, TextField, Typography } from "@mui/material";
 import * as Yup from "yup";
 import { useFormik } from "formik";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const CategoryManagementFromAdmin = () => {
   const { t } = useTranslation();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { notify } = useNotifier();
 
   const fetchCategoriesWithSettings = async () => {
     try {
@@ -53,40 +55,80 @@ const CategoryManagementFromAdmin = () => {
   };
 
   const handleCreate = async (formData) => {
-    const categoryRes = await createTicketCategory({
-      name: formData.name,
-      description: formData.description,
-    });
+    try {
+      const categoryRes = await createTicketCategory({
+        name: formData.name,
+        description: formData.description,
+      });
 
-    const categoryData = categoryRes.data?.data || categoryRes.data;
+      const categoryData = categoryRes.data?.data || categoryRes.data;
 
-    const settingsPayload = {
-      autoEscalationEnabled: false,
-      lowPriorityEscalateAfter: parseInt(formData.lowPriorityTime, 10) * 60,
-      mediumPriorityEscalateAfter:
-        parseInt(formData.mediumPriorityTime, 10) * 60,
-      highPriorityEscalateAfter: parseInt(formData.highPriorityTime, 10) * 60,
-      urgentPriorityEscalateAfter:
-        parseInt(formData.urgentPriorityTime, 10) * 60,
-    };
+      const settingsPayload = {
+        autoEscalationEnabled: false,
+        lowPriorityEscalateAfter: parseInt(formData.lowPriorityTime, 10) * 60,
+        mediumPriorityEscalateAfter:
+          parseInt(formData.mediumPriorityTime, 10) * 60,
+        highPriorityEscalateAfter: parseInt(formData.highPriorityTime, 10) * 60,
+        urgentPriorityEscalateAfter:
+          parseInt(formData.urgentPriorityTime, 10) * 60,
+      };
+      if (categoryRes) {
+        try {
+          const settingsRes = await createTicketCategorySettings(
+            categoryData.categoryId,
+            settingsPayload
+          );
 
-    const settingsRes = await createTicketCategorySettings(
-      categoryData.categoryId,
-      settingsPayload
-    );
-    const settingsData = settingsRes.data || settingsRes;
+          if (settingsRes) {
+            notify({
+              message: settingsRes?.message || "Added Category successfully",
+              variant: "success",
+              anchorOrigin: {
+                vertical: "top",
+                horizontal: "center",
+              },
+            });
+          }
+          const settingsData = settingsRes.data || settingsRes;
 
-    setRows((prev) => [
-      ...prev,
-      {
-        ...categoryData,
-        ...settingsData,
-        lowPriorityTime: settingsData.lowPriorityEscalateAfter / 60,
-        mediumPriorityTime: settingsData.mediumPriorityEscalateAfter / 60,
-        highPriorityTime: settingsData.highPriorityEscalateAfter / 60,
-        urgentPriorityTime: settingsData.urgentPriorityEscalateAfter / 60,
-      },
-    ]);
+          setRows((prev) => [
+            ...prev,
+            {
+              ...categoryData,
+              ...settingsData,
+              lowPriorityTime: settingsData.lowPriorityEscalateAfter / 60,
+              mediumPriorityTime: settingsData.mediumPriorityEscalateAfter / 60,
+              highPriorityTime: settingsData.highPriorityEscalateAfter / 60,
+              urgentPriorityTime: settingsData.urgentPriorityEscalateAfter / 60,
+            },
+          ]);
+        } catch (err) {
+          notify({
+            message:
+              err?.response?.data?.message ||
+              err?.message ||
+              "Somthing Went Wrong!!!",
+            variant: "error",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "center",
+            },
+          });
+        }
+      }
+    } catch (err) {
+      notify({
+        message:
+          err?.response?.data?.message ||
+          err?.message ||
+          "Somthing Went Wrong!!!",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "center",
+        },
+      });
+    }
   };
 
   const handleUpdate = async (formData) => {
