@@ -278,6 +278,16 @@ const routesConfig = {
   },
 
   // Admin , Dean , TeamLead
+  [routes?.ASSESSOR]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.ADDASSESSOR]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
   [routes?.MANAGEROLE]: {
     guestOnly: false,
     protected: true,

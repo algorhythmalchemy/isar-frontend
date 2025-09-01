@@ -31,6 +31,7 @@ export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";
 export const DASHBOARD_BASE_URL = BASE_URL + "/api/dashboard/";
 export const CHATBOT_BASE_URL = BASE_URL + "/api/chatbotadmin/";
 export const CHATBOT_BASE_URL_LIVECHAT = BASE_URL + "/api/chatbot/";
+export const BASE_URL_ADMIN = "http://10.244.2.76:8091/registration";
 
 export const MEDIA_VIEW_URL = BASE_URL;
 export const PAYMENT_REPORT_URL = BASE_URL + "/";

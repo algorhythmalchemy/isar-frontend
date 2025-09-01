@@ -16,6 +16,7 @@ import {
   CHATBOT_BASE_URL,
   CHATBOT_BASE_URL_LIVECHAT,
   BASE_URL_STG,
+  BASE_URL_ADMIN,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -1385,5 +1386,30 @@ export const deleteTicketCategorySettings = async (settingId) => {
   const token = getAuthToken();
   const path = `ticketing/category-settings/delete/${settingId}`;
   const res = await axiosInstance(BASE_URL_STG, token).post(path);
+  return res?.data ?? null;
+};
+
+export const UpdateNewAssessorDetails = async (payload) => {
+  const token = getAuthToken();
+  const path = `/bulkupload/excel/assessor-details`;
+  const res = await axiosInstance(
+    BASE_URL_ADMIN,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const fetchAssessorDetails = async () => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details/registered`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  return res?.data ?? null;
+};
+
+export const updateAssessorDetails = async (payload) => {
+  const token = getAuthToken();
+  const path = `/assessor/registered-detail/update`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path, payload);
   return res?.data ?? null;
 };
