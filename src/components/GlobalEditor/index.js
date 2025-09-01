@@ -4,6 +4,7 @@ import FormHelperText from "@mui/material/FormHelperText";
 import { Editor } from "@tinymce/tinymce-react";
 
 import { TINYMCE_SCRIPT_URL } from "@/lib/apiConstant";
+import Typography from "@mui/material/Typography";
 
 const GlobalEditor = ({ value, onChange, onBlur, error, helperText }) => {
   const editorRef = useRef(null);
@@ -90,6 +91,10 @@ const GlobalEditor = ({ value, onChange, onBlur, error, helperText }) => {
         }}
         onBlur={onBlur}
       />
+
+      <Typography color="error">
+        Note: Text length should be between 5–600 characters.
+      </Typography>
 
       {error && helperText && (
         <FormHelperText error sx={{ pl: 2 }}>

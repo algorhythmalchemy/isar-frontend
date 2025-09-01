@@ -11,7 +11,7 @@ function AutoFieldText({ name, value, label }) {
         gap: 1,
       }}
     >
-      <TextField
+      {/* <TextField
         name={name}
         value={value}
         label={label}
@@ -31,12 +31,13 @@ function AutoFieldText({ name, value, label }) {
         }}
         onChange={(e) => setFieldValue(name, e.target.value)}
         disabled={true}
-      />
+      /> */}
       <Typography
         sx={{
           color: "#162F6A",
           opacity: "20%",
           alignSelf: "center",
+          marginTop: "10px",
         }}
       >
         (Auto-calculated value based on the formula)

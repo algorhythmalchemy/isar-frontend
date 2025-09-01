@@ -494,7 +494,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              {/* <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
@@ -517,7 +517,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                     </FormHelperText>
                   )}
                 </FormControl>
-              </Grid> */}
+              </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(

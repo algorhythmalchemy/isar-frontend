@@ -31,7 +31,7 @@ const ExecutiveSummaryU = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
-  const maxWords = 250;
+  const maxWords = 600;
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
