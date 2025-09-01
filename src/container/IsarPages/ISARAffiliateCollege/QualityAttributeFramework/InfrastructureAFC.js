@@ -324,7 +324,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title={t("Resources expenditure")} />
             </Box>
-            {/* <Typography sx={{ mt: 1 }}>
+            <Typography sx={{ mt: 1 }}>
               {t(
                 "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
               )}
@@ -332,7 +332,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
-            /> */}
+            />
 
             {/* <Typography sx={{ mt: 2 }}>
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
