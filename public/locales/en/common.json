@@ -1776,5 +1776,9 @@
   "No comments available": "No comments available",
   "Add to conversation": "Add to conversation",
   "Note": "Note",
-  "Text length should be between 5–600 characters.": "Text length should be between 5–600 characters."
+  "Text length should be between 5–600 characters.": "Text length should be between 5–600 characters.",
+  "Category is required": "Category is required",
+  "Title is required": "Title is required",
+  "Description is required": "Description is required",
+  "Priority is required": "Priority is required"
 }

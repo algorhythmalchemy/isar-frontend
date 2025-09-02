@@ -175,10 +175,10 @@ export default function TicketRaisingPage() {
       priority: "",
     },
     validationSchema: Yup.object({
-      category: Yup.string().required("Category is required"),
-      title: Yup.string().required("Title is required"),
-      description: Yup.string().required("Description is required"),
-      priority: Yup.string().required("Priority is required"),
+      category: Yup.string().required(t("Category is required")),
+      title: Yup.string().required(t("Title is required")),
+      description: Yup.string().required(t("Description is required")),
+      priority: Yup.string().required(t("Priority is required")),
     }),
     onSubmit: (values) => {
       const payload = {

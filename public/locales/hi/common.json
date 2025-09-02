@@ -1774,5 +1774,9 @@
   "No comments available": "कोई टिप्पणी उपलब्ध नहीं है",
   "Add to conversation": "बातचीत में जोड़ें",
   "Note": "नोट",
-  "Text length should be between 5–600 characters.": "पाठ की लंबाई 5-600 वर्णों के बीच होनी चाहिए"
+  "Text length should be between 5–600 characters.": "पाठ की लंबाई 5-600 वर्णों के बीच होनी चाहिए",
+  "Category is required": "श्रेणी की आवश्यकता है",
+  "Title is required": "शीर्षक की आवश्यकता है",
+  "Description is required": "वर्णन की आवश्यकता है",
+  "Priority is required": "प्राथमिकता की जरूरत है"
 }
