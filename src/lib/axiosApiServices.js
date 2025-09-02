@@ -1389,31 +1389,6 @@ export const deleteTicketCategorySettings = async (settingId) => {
   return res?.data ?? null;
 };
 
-export const UpdateNewAssessorDetails = async (payload) => {
-  const token = getAuthToken();
-  const path = `/bulkupload/excel/assessor-details`;
-  const res = await axiosInstance(
-    BASE_URL_ADMIN,
-    token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
-  ).post(path, payload);
-  return res && res.data ? res.data : null;
-};
-
-export const fetchAssessorDetails = async () => {
-  const token = getAuthToken();
-  const path = `/assessor/get-details/registered`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
-  return res?.data ?? null;
-};
-
-export const updateAssessorDetails = async (payload) => {
-  const token = getAuthToken();
-  const path = `/assessor/registered-detail/update`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path, payload);
-  return res?.data ?? null;
-};
-
 // ==================== Ticket Roles APIs ==================== //
 
 export const createTicketRoles = async (payload) => {
@@ -1458,4 +1433,65 @@ export const getUser = async () => {
   const path = "/user/getall";
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res && res.data ? res.data : null;
+};
+
+/* Manage Assessor */
+export const UpdateNewAssessorDetails = async (payload) => {
+  const token = getAuthToken();
+  const path = `/bulkupload/excel/assessor-details`;
+  const res = await axiosInstance(
+    BASE_URL_ADMIN,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const fetchAssessorDetails = async () => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details/registered`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  return res?.data ?? null;
+};
+
+export const updateAssessorDetails = async (payload) => {
+  const token = getAuthToken();
+  const path = `/assessor/registered-detail/update`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const getCompletedAssessorDetails = async () => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details/completed`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  return res?.data ?? null;
+};
+
+export const getAssessorDetailsById = async (uid) => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details/${uid}`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  return res?.data ?? null;
+};
+
+export const acceptAssessor = async (uid) => {
+  const token = getAuthToken();
+  const path = `/assessor/${uid}/accepted`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  return res?.data ?? null;
+};
+
+export const rejectedAssessor = async (uid) => {
+  const token = getAuthToken();
+  const path = `/assessor/${uid}/rejected`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  return res?.data ?? null;
+};
+
+export const deleteAssessorById = async (uid) => {
+  const token = getAuthToken();
+  const path = `/assessor/remove/${uid}`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  return res?.data ?? null;
 };
