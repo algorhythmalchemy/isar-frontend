@@ -14,19 +14,26 @@ import {
   TextField,
   CircularProgress,
   Box,
+  Typography,
+  IconButton,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import {
+  deleteAssessorById,
   fetchAssessorDetails,
   updateAssessorDetails,
 } from "@/lib/axiosApiServices";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+
+import CloseIcon from "@mui/icons-material/Close";
 
 const Assessors = () => {
   const [users, setUsers] = useState(null);
   const [loading, setLoading] = useState(true); // loader for fetching data
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const { notify } = useNotifier();
 
   const loadUsers = () => {
     setLoading(true);
@@ -35,7 +42,18 @@ const Assessors = () => {
         setUsers(res);
       })
       .catch((err) => {
-        console.log("error", err);
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);
@@ -65,20 +83,78 @@ const Assessors = () => {
     onSubmit: async (values, { setSubmitting }) => {
       const payload = { userId: selectedUser.userId, ...values };
       try {
-        await updateAssessorDetails(payload);
+        const res = await updateAssessorDetails(payload);
+        notify({
+          message: res?.message || `${selectedUser?.name} Updated`,
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+        handleClose();
         loadUsers();
-        setOpenDialog(false);
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
       } finally {
         setSubmitting(false);
       }
     },
   });
 
+  // close dialog
+  const handleClose = () => {
+    setOpenDialog(false);
+    setSelectedUser(null);
+  };
+
   const handleEdit = (user) => {
     setSelectedUser(user);
     setOpenDialog(true);
+  };
+
+  const handleDelete = (user) => {
+    setLoading(true);
+    deleteAssessorById(user?.userId)
+      .then((res) => {
+        loadUsers();
+        notify({
+          message: res?.message || `${selectedUser?.name} Deleted`,
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .catch((err) => {
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   if (loading) {
@@ -94,6 +170,7 @@ const Assessors = () => {
       <Table>
         <TableHead>
           <TableRow>
+            <TableCell>Sr. No</TableCell>
             <TableCell>Name</TableCell>
             <TableCell>Email</TableCell>
             <TableCell>Mobile</TableCell>
@@ -102,15 +179,34 @@ const Assessors = () => {
         </TableHead>
         <TableBody>
           {users && users?.data.length > 0 ? (
-            users?.data.map((user) => (
+            users?.data.map((user, index) => (
               <TableRow key={user.userId}>
+                <TableCell>{index + 1}</TableCell>
                 <TableCell>{user.name}</TableCell>
                 <TableCell>{user.emailId}</TableCell>
                 <TableCell>{user.mobileNo}</TableCell>
                 <TableCell>
-                  <Button variant="contained" onClick={() => handleEdit(user)}>
-                    Update
-                  </Button>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      gap: 1,
+                    }}
+                  >
+                    <Button
+                      variant="contained"
+                      onClick={() => handleEdit(user)}
+                      size="small"
+                      color="warning"
+                      loading={loading}
+                    >
+                      Update
+                    </Button>
+                    <DeleteWithConfirm
+                      user={user}
+                      handleDelete={handleDelete}
+                      loading={loading}
+                    />
+                  </Box>
                 </TableCell>
               </TableRow>
             ))
@@ -124,8 +220,17 @@ const Assessors = () => {
         </TableBody>
       </Table>
 
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
-        <DialogTitle>Update User</DialogTitle>
+      <Dialog open={openDialog}>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography variant="h6">
+            {`(${selectedUser?.name}) `}
+            Update User
+          </Typography>
+          <IconButton onClick={handleClose} color="error">
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+
         <form onSubmit={formik.handleSubmit}>
           <DialogContent
             sx={{
@@ -185,3 +290,46 @@ const Assessors = () => {
 };
 
 export default Assessors;
+
+function DeleteWithConfirm({ user, handleDelete, loading }) {
+  const [openConfirm, setOpenConfirm] = useState(false);
+
+  const handleOpen = () => setOpenConfirm(true);
+  const handleClose = () => setOpenConfirm(false);
+
+  const confirmDelete = () => {
+    handleDelete(user); // your delete logic
+    handleClose();
+  };
+
+  return (
+    <>
+      <Button
+        variant="contained"
+        size="small"
+        color="error"
+        onClick={handleOpen}
+        loading={loading}
+      >
+        Delete
+      </Button>
+
+      <Dialog open={openConfirm} onClose={handleClose}>
+        <DialogTitle>Confirm Delete</DialogTitle>
+        <DialogContent>
+          <Typography>
+            Are you sure you want to delete <b>{user.name}</b>?
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose} color="inherit">
+            Cancel
+          </Button>
+          <Button onClick={confirmDelete} color="error" variant="contained">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+}

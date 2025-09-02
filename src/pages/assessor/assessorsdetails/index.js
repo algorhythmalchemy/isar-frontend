@@ -1,4 +1,4 @@
-import CompletedAssessors from "@/container/Admin/Assessor/CompletedAssessors";
+import AssessorsList from "@/container/Admin/Assessor/AssessorsList";
 import Box from "@mui/material/Box";
 import Head from "next/head";
 import React from "react";
@@ -9,7 +9,7 @@ export default function CompletedAssessorsDetails() {
       <Head>
         <title>Completed Assessors</title>
       </Head>
-      <CompletedAssessors />
+      <AssessorsList />
     </Box>
   );
 }

@@ -83,8 +83,8 @@ export const sidebarItems = [
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Completed Assessor",
-        path: routes?.COMPLETEDASSESSOR,
+        text: "Assessor List",
+        path: routes?.ASSESSORLIST,
         roles: [ROLES?.ADMIN],
       },
     ],

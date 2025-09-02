@@ -1468,9 +1468,9 @@ export const updateAssessorDetails = async (payload) => {
   return res?.data ?? null;
 };
 
-export const getCompletedAssessorDetails = async () => {
+export const getAssessorDetails = async () => {
   const token = getAuthToken();
-  const path = `/assessor/get-details/completed`;
+  const path = `/assessor/get-details`;
   const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
   return res?.data ?? null;
 };

@@ -288,7 +288,7 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
-  [routes?.COMPLETEDASSESSOR]: {
+  [routes?.ASSESSORLIST]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
