@@ -22,8 +22,8 @@ const routes = {
   COORDINATOR_CLARIFICATION_UNIVERSITY: "/irbatable/university",
 
   // Admin
-  ASSESSOR: "/admin/assessor",
-  ADDASSESSOR: "/admin/assessor/addassessordetails",
+  ASSESSOR: "/assessor",
+  ADDASSESSOR: "/assessor/addassessordetails",
   MANAGEROLE: "/admin/managerole",
   MANAGEUSER: "/admin/manageuser",
   MANAGEORGANIZATION: "/admin/manageorganization",

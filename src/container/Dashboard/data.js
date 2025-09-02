@@ -68,6 +68,23 @@ export const sidebarItems = [
     ],
   },
   {
+    text: "Manage Assessor",
+    type: "accordion",
+    roles: [ROLES?.ADMIN],
+    children: [
+      {
+        text: "registerd assessor",
+        path: routes?.ASSESSOR,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Add new assessor",
+        path: routes?.ADDASSESSOR,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
+  },
+  {
     text: "manage_isar",
     type: "accordion",
     roles: [ROLES?.HEI],
