@@ -1443,3 +1443,19 @@ export const deleteTicketRoles = async (roleId) => {
   const res = await axiosInstance(BASE_URL_STG, token).post(path);
   return res?.data ?? null;
 };
+
+// ==================== Ticket Staff APIs ==================== //
+
+export const staffCategory = async (payload) => {
+  const token = getAuthToken();
+  const path = "/ticketing/staff-category/assign";
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
+};
+
+export const getUser = async () => {
+  const token = getAuthToken();
+  const path = "/user/getall";
+  const res = await axiosInstance(BASE_URL_UM, token).get(path);
+  return res && res.data ? res.data : null;
+};

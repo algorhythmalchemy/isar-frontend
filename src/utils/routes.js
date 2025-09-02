@@ -116,6 +116,9 @@ const routes = {
 
   //Roles Routes
   ROLES: "/ticket/roles",
+
+  //Staff Routes
+  STAFF: "/ticket/staff",
 };
 
 export default routes;

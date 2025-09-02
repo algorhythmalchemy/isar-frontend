@@ -48,6 +48,11 @@ const CategoryManagementFromAdmin = () => {
       setRows(mergedRows);
     } catch (error) {
       console.error("Failed to fetch:", error);
+      notify({
+        message: t("Failed to fetch categories"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     } finally {
       setLoading(false);
     }
@@ -80,7 +85,7 @@ const CategoryManagementFromAdmin = () => {
 
           if (settingsRes) {
             notify({
-              message: settingsRes?.message || "Added Category successfully",
+              message: categoryRes?.message || t("Added Category successfully"),
               variant: "success",
               anchorOrigin: {
                 vertical: "top",
@@ -106,7 +111,7 @@ const CategoryManagementFromAdmin = () => {
             message:
               err?.response?.data?.message ||
               err?.message ||
-              "Somthing Went Wrong!!!",
+              t("Something went wrong!!!"),
             variant: "error",
             anchorOrigin: {
               vertical: "top",
@@ -120,7 +125,7 @@ const CategoryManagementFromAdmin = () => {
         message:
           err?.response?.data?.message ||
           err?.message ||
-          "Somthing Went Wrong!!!",
+          t("Something went wrong!!!"),
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -131,55 +136,97 @@ const CategoryManagementFromAdmin = () => {
   };
 
   const handleUpdate = async (formData) => {
-    const updatedCategoryRes = await updateTicketCategory(formData.categoryId, {
-      name: formData.name,
-      description: formData.description,
-    });
-    const updatedCategory =
-      updatedCategoryRes.data?.data || updatedCategoryRes.data;
+    try {
+      const updatedCategoryRes = await updateTicketCategory(
+        formData.categoryId,
+        {
+          name: formData.name,
+          description: formData.description,
+        }
+      );
+      const updatedCategory =
+        updatedCategoryRes.data?.data || updatedCategoryRes.data;
 
-    const updatedSettingsRes = await updateTicketCategorySettings(
-      formData.settingId,
-      {
-        categoryId: formData.categoryId,
-        autoEscalationEnabled: false,
-        lowPriorityEscalateAfter: parseInt(formData.lowPriorityTime, 10) * 60,
-        mediumPriorityEscalateAfter:
-          parseInt(formData.mediumPriorityTime, 10) * 60,
-        highPriorityEscalateAfter: parseInt(formData.highPriorityTime, 10) * 60,
-        urgentPriorityEscalateAfter:
-          parseInt(formData.urgentPriorityTime, 10) * 60,
-      }
-    );
+      const updatedSettingsRes = await updateTicketCategorySettings(
+        formData.settingId,
+        {
+          categoryId: formData.categoryId,
+          autoEscalationEnabled: false,
+          lowPriorityEscalateAfter: parseInt(formData.lowPriorityTime, 10) * 60,
+          mediumPriorityEscalateAfter:
+            parseInt(formData.mediumPriorityTime, 10) * 60,
+          highPriorityEscalateAfter:
+            parseInt(formData.highPriorityTime, 10) * 60,
+          urgentPriorityEscalateAfter:
+            parseInt(formData.urgentPriorityTime, 10) * 60,
+        }
+      );
 
-    const updatedSettings = updatedSettingsRes.data || updatedSettingsRes;
+      const updatedSettings = updatedSettingsRes.data || updatedSettingsRes;
 
-    setRows((prev) =>
-      prev.map((row) =>
-        row.categoryId === formData.categoryId
-          ? {
-              ...row,
-              ...updatedCategory,
-              ...updatedSettings,
-              lowPriorityTime: updatedSettings.lowPriorityEscalateAfter / 60,
-              mediumPriorityTime:
-                updatedSettings.mediumPriorityEscalateAfter / 60,
-              highPriorityTime: updatedSettings.highPriorityEscalateAfter / 60,
-              urgentPriorityTime:
-                updatedSettings.urgentPriorityEscalateAfter / 60,
-            }
-          : row
-      )
-    );
+      setRows((prev) =>
+        prev.map((row) =>
+          row.categoryId === formData.categoryId
+            ? {
+                ...row,
+                ...updatedCategory,
+                ...updatedSettings,
+                lowPriorityTime: updatedSettings.lowPriorityEscalateAfter / 60,
+                mediumPriorityTime:
+                  updatedSettings.mediumPriorityEscalateAfter / 60,
+                highPriorityTime:
+                  updatedSettings.highPriorityEscalateAfter / 60,
+                urgentPriorityTime:
+                  updatedSettings.urgentPriorityEscalateAfter / 60,
+              }
+            : row
+        )
+      );
+
+      notify({
+        message:
+          updatedCategoryRes.message || "Category updated successfullyyyyy",
+        variant: "success",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
+    } catch (err) {
+      console.error("Error updating category:", err);
+      notify({
+        message:
+          updatedCategoryRes.message ||
+          message ||
+          t("Failed to update category"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
+    }
   };
 
   const handleDelete = async (row) => {
-    if (row.settingId) {
-      await deleteTicketCategorySettings(row.settingId);
-    }
-    await deleteTicketCategory(row.categoryId);
+    try {
+      if (row.settingId) {
+        await deleteTicketCategorySettings(row.settingId);
+      }
+      await deleteTicketCategory(row.categoryId);
 
-    setRows((prev) => prev.filter((r) => r.categoryId !== row.categoryId));
+      setRows((prev) => prev.filter((r) => r.categoryId !== row.categoryId));
+
+      notify({
+        message: t("Category deleted successfully"),
+        variant: "success",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
+    } catch (err) {
+      console.error("Error deleting category:", err);
+      notify({
+        message:
+          err?.response?.data?.message ||
+          err?.message ||
+          t("Failed to delete category"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
+    }
   };
 
   useEffect(() => {

@@ -30,6 +30,11 @@ const Roles = () => {
       setRows(response?.data || []);
     } catch (error) {
       console.error("Error fetching roles:", error);
+      notify({
+        message: t("Failed to fetch roles"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     } finally {
       setLoading(false);
     }
@@ -41,28 +46,58 @@ const Roles = () => {
 
   const handleCreate = async (newData) => {
     try {
-      await createTicketRoles(newData);
+      const response = await createTicketRoles(newData);
       fetchRoles();
+      notify({
+        message: response.message || t("Added Role successfully"),
+        variant: "success",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     } catch (error) {
       console.error("Error creating role:", error);
+      notify({
+        message: t("Failed to add Role"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     }
   };
 
   const handleUpdate = async (updatedData) => {
     try {
-      await updateTicketRoles(updatedData.roleId, updatedData);
+      const response = await updateTicketRoles(updatedData.roleId, updatedData);
       fetchRoles();
+      notify({
+        message: response.message || t("Updated Role successfully"),
+        variant: "success",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     } catch (error) {
       console.error("Error updating role:", error);
+      notify({
+        message: t("Failed to update Role"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     }
   };
 
   const handleDelete = async (dataToDelete) => {
     try {
-      await deleteTicketRoles(dataToDelete.roleId);
+      const response = await deleteTicketRoles(dataToDelete.roleId);
       fetchRoles();
+      notify({
+        message: response?.message || t("Deleted Role successfully"),
+        variant: "success",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     } catch (error) {
       console.error("Error deleting role:", error);
+      notify({
+        message: t("Failed to delete Role"),
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
     }
   };
 

@@ -412,6 +412,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.IRBAADMIN],
   },
+  [routes?.STAFF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.IRBAADMIN],
+  },
 };
 
 export default routesConfig;
