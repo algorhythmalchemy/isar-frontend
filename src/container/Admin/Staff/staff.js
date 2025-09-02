@@ -4,6 +4,7 @@ import {
   getTicketCategory,
   getTicketRoles,
   staffCategory,
+  getCategoriesWithUserId,
 } from "@/lib/axiosApiServices";
 import { useTranslation } from "react-i18next";
 import {
@@ -23,6 +24,8 @@ import {
   DialogActions,
 } from "@mui/material";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const Staff = () => {
   const { t } = useTranslation();
@@ -34,6 +37,8 @@ const Staff = () => {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedRole, setSelectedRole] = useState("");
   const [selectedUserId, setSelectedUserId] = useState(null);
+  const [selectedUserEmail, setSelectedUserEmail] = useState(null);
+  const [selectedUserName, setSelectedUserName] = useState(null);
   const [categories, setCategories] = useState([]);
   const [roles, setRoles] = useState([]);
   const { notify } = useNotifier();
@@ -47,7 +52,12 @@ const Staff = () => {
         setRows(response);
         setFilteredRows(response);
       } catch (error) {
-        notify({ message: t("Failed to fetch users"), severity: "error" });
+        notify({
+          message: t("Failed to fetch users"),
+          severity: "error",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
       } finally {
         setLoading(false);
       }
@@ -93,6 +103,8 @@ const Staff = () => {
           notify({
             message: t("Failed to load categories or roles"),
             severity: "error",
+            variant: "error",
+            anchorOrigin: { vertical: "top", horizontal: "center" },
           });
         }
       })();
@@ -105,11 +117,9 @@ const Staff = () => {
 
   const handleSelect = (user) => {
     setSelectedUserId(user.lastName);
-    notify({
-      message: `${t("Selected user")}: ${user.lastName}`,
-      severity: "info",
-    });
-    setOpenAssignDialog(true); // <- use correct state
+    setSelectedUserEmail(user.email);
+    setSelectedUserName(user.firstName);
+    setOpenAssignDialog(true);
   };
 
   const handleView = (user) => {
@@ -124,36 +134,49 @@ const Staff = () => {
     setSelectedCategory("");
     setSelectedRole("");
     setSelectedUserId(null);
+    setSelectedUserName(null);
+    setSelectedUserEmail(null);
   };
 
-  const handleSubmit = async () => {
-    if (!selectedCategory || !selectedRole) {
-      notify({
-        message: t("Please select both category and role"),
-        severity: "warning",
-      });
-      return;
-    }
-
-    try {
-      await staffCategory({
-        userId: selectedUserId,
-        categoryId: selectedCategory,
-        roleId: selectedRole,
-        isPrimary: true,
-      });
-      notify({
-        message: t("Staff assigned successfully"),
-        severity: "success",
-      });
-      handleClose();
-    } catch (error) {
-      notify({
-        message: t("Failed to assign staff"),
-        severity: "error",
-      });
-    }
-  };
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: {
+      selectedCategory: selectedCategory || "",
+      selectedRole: selectedRole || "",
+    },
+    validationSchema: Yup.object({
+      selectedCategory: Yup.string().required(t("Select a category")),
+      selectedRole: Yup.string().required(t("Select a role")),
+    }),
+    onSubmit: async (values, { setSubmitting }) => {
+      try {
+        await staffCategory({
+          email: selectedUserEmail,
+          name: selectedUserName,
+          userId: selectedUserId,
+          categoryId: values.selectedCategory,
+          roleId: values.selectedRole,
+          isPrimary: true,
+        });
+        notify({
+          message: t("Staff assigned successfully"),
+          severity: "success",
+          variant: "success",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
+        handleClose();
+      } catch (error) {
+        notify({
+          message: t("Failed to assign staff"),
+          severity: "error",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
+      } finally {
+        setSubmitting(false);
+      }
+    },
+  });
 
   return (
     <Box p={3}>
@@ -244,7 +267,7 @@ const Staff = () => {
         </Table>
       )}
 
-      {/* Form Dialog */}
+      {/* Select Dialog */}
       <Dialog
         open={openAssignDialog}
         onClose={handleClose}
@@ -252,46 +275,71 @@ const Staff = () => {
         maxWidth="sm"
       >
         <DialogTitle>{t("Assign Staff")}</DialogTitle>
-        <DialogContent>
-          <TextField
-            select
-            fullWidth
-            margin="normal"
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            SelectProps={{ native: true }}
-          >
-            <option value="">{t("Select a category")}</option>
-            {categories.map((cat) => (
-              <option key={cat.categoryId} value={cat.categoryId}>
-                {cat.name}
-              </option>
-            ))}
-          </TextField>
+        <form onSubmit={formik.handleSubmit}>
+          <DialogContent>
+            <TextField
+              select
+              fullWidth
+              margin="normal"
+              name="selectedCategory"
+              value={formik.values.selectedCategory}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.selectedCategory &&
+                Boolean(formik.errors.selectedCategory)
+              }
+              helperText={
+                formik.touched.selectedCategory &&
+                formik.errors.selectedCategory
+              }
+              SelectProps={{ native: true }}
+            >
+              <option value="">{t("Select a category")}</option>
+              {categories.map((cat) => (
+                <option key={cat.categoryId} value={cat.categoryId}>
+                  {cat.name}
+                </option>
+              ))}
+            </TextField>
 
-          <TextField
-            select
-            fullWidth
-            margin="normal"
-            value={selectedRole}
-            onChange={(e) => setSelectedRole(e.target.value)}
-            SelectProps={{ native: true }}
-          >
-            <option value="">{t("Select a role")}</option>
-            {roles?.map((role) => (
-              <option key={role.roleId} value={role.roleId}>
-                {role.roleName}
-              </option>
-            ))}
-          </TextField>
-        </DialogContent>
+            <TextField
+              select
+              fullWidth
+              margin="normal"
+              name="selectedRole"
+              value={formik.values.selectedRole}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.selectedRole &&
+                Boolean(formik.errors.selectedRole)
+              }
+              helperText={
+                formik.touched.selectedRole && formik.errors.selectedRole
+              }
+              SelectProps={{ native: true }}
+            >
+              <option value="">{t("Select a role")}</option>
+              {roles?.map((role) => (
+                <option key={role.roleId} value={role.roleId}>
+                  {role.roleName}
+                </option>
+              ))}
+            </TextField>
+          </DialogContent>
 
-        <DialogActions>
-          <Button onClick={handleClose}>{t("Cancel")}</Button>
-          <Button onClick={handleSubmit} variant="contained">
-            {t("Submit")}
-          </Button>
-        </DialogActions>
+          <DialogActions>
+            <Button onClick={handleClose}>{t("Cancel")}</Button>
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={formik.isSubmitting}
+            >
+              {t("Submit")}
+            </Button>
+          </DialogActions>
+        </form>
       </Dialog>
     </Box>
   );

@@ -1435,6 +1435,13 @@ export const getUser = async () => {
   return res && res.data ? res.data : null;
 };
 
+export const getCategoriesWithUserId = async () => {
+  const token = getAuthToken();
+  const path = `/ticketing/staff-category/fetch/categories/${userId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
 /* Manage Assessor */
 export const UpdateNewAssessorDetails = async (payload) => {
   const token = getAuthToken();
