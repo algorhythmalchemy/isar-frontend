@@ -24,6 +24,7 @@ const routes = {
   // Admin
   ASSESSOR: "/assessor",
   ADDASSESSOR: "/assessor/addassessordetails",
+  COMPLETEDASSESSOR: "/assessor/completedassessors",
   MANAGEROLE: "/admin/managerole",
   MANAGEUSER: "/admin/manageuser",
   MANAGEORGANIZATION: "/admin/manageorganization",

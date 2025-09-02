@@ -66,11 +66,7 @@ const Assessors = () => {
       const payload = { userId: selectedUser.userId, ...values };
       try {
         await updateAssessorDetails(payload);
-        setUsers((prev) =>
-          prev.map((u) =>
-            u.userId === selectedUser.userId ? { ...u, ...values } : u
-          )
-        );
+        loadUsers();
         setOpenDialog(false);
       } catch (error) {
         console.error(error);

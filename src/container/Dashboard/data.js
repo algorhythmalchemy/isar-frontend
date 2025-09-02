@@ -73,13 +73,18 @@ export const sidebarItems = [
     roles: [ROLES?.ADMIN],
     children: [
       {
-        text: "registerd assessor",
+        text: "Registerd Assessor",
         path: routes?.ASSESSOR,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Add new assessor",
+        text: "Add-IN Bulk Assessor",
         path: routes?.ADDASSESSOR,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Completed Assessor",
+        path: routes?.COMPLETEDASSESSOR,
         roles: [ROLES?.ADMIN],
       },
     ],
