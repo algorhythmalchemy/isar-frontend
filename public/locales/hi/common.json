@@ -1761,5 +1761,18 @@
   "Institutes assigned to Reviewer 1": "समीक्षक 1 को सौंपे गए संस्थान",
   "Institutes assigned to Reviewer 2": "समीक्षक 2 को सौंपे गए संस्थान",
   "Select Reviewer": "समीक्षक चुनें",
-  "Assign Reviewer": "समीक्षक नियुक्त करें"
+  "Assign Reviewer": "समीक्षक नियुक्त करें",
+  "No Clarification data available": "कोई स्पष्टीकरण डेटा उपलब्ध नहीं है",
+  "No clarification required": "स्पष्टीकरण की आवश्यकता नहीं है",
+  "Ticket Details": "टिकट का विवरण",
+  "Requester": "अनुरोधकर्ता",
+  "Created": "बनाया गया",
+  "Last activity": "अंतिम गतिविधि",
+  "Assigned to": "को सौंपा गया है",
+  "See Image": "छवि देखें",
+  "Mark as Solved": "हल के रूप में चिह्नित करें",
+  "No comments available": "कोई टिप्पणी उपलब्ध नहीं है",
+  "Add to conversation": "बातचीत में जोड़ें",
+  "Note": "नोट",
+  "Text length should be between 5–600 characters.": "पाठ की लंबाई 5-600 वर्णों के बीच होनी चाहिए"
 }

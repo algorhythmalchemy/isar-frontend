@@ -186,7 +186,7 @@ const ClarificationTableHei = () => {
                     return (
                       <TableRow>
                         <TableCell colSpan={4} align="center">
-                          No clarification required
+                          {t("No clarification required")}
                         </TableCell>
                       </TableRow>
                     );
@@ -202,16 +202,16 @@ const ClarificationTableHei = () => {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Status</TableCell>
-                  <TableCell>Created At</TableCell>
-                  <TableCell>Updated At</TableCell>
-                  <TableCell align="center">Action</TableCell>
+                  <TableCell>{t("Status")}</TableCell>
+                  <TableCell>{t("Created_At")}</TableCell>
+                  <TableCell>{t("Updated_At")}</TableCell>
+                  <TableCell align="center">{t("Actions")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 <TableRow>
                   <TableCell colSpan={4} align="center">
-                    No Clarification data available
+                    {t("No Clarification data available")}
                   </TableCell>
                 </TableRow>
               </TableBody>

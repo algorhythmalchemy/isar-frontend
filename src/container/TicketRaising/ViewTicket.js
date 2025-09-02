@@ -332,11 +332,11 @@ const ViewTicket = () => {
             </div>
           ))
         ) : (
-          <p>No comments available</p>
+          <p>{t("No comments available")}</p>
         )}
         <div style={{ marginTop: 40 }}>
           <textarea
-            placeholder="Add to conversation"
+            placeholder={t("Add to conversation")}
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             rows={4}
@@ -433,7 +433,7 @@ const ViewTicket = () => {
                 fontWeight: "bold",
               }}
             >
-              Send
+              {t("Send")}
             </button>
             <button
               onClick={handleMarkAsSolved}
@@ -452,7 +452,7 @@ const ViewTicket = () => {
                 fontWeight: "bold",
               }}
             >
-              Mark as Solved
+              {t("Mark as Solved")}
               <Dialog
                 open={dialogOpen}
                 onClose={() => setDialogOpen(false)}
@@ -501,38 +501,44 @@ const ViewTicket = () => {
           color: "#333",
         }}
       >
-        <h3>Ticket Details</h3>
+        <h3>{t("Ticket Details")}</h3>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <tbody>
             <tr>
               <td style={{ fontWeight: "bold", padding: "6px 0" }}>
-                Requester
+                {t("Requester")}
               </td>
               <td>{replayData.createdByUserName}</td>
             </tr>
             <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Created</td>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                {t("Created")}
+              </td>
               <td>{new Date(replayData.createdAt).toLocaleString()}</td>
             </tr>
             <tr>
               <td style={{ fontWeight: "bold", padding: "6px 0" }}>
-                Last activity
+                {t("Last activity")}
               </td>
               <td>{new Date(replayData.updatedAt).toLocaleString()}</td>
             </tr>
             <tr>
               <td style={{ fontWeight: "bold", padding: "6px 0" }}>
-                Assigned to
+                {t("Assigned to")}
               </td>
               <td>{replayData.assignedToUserName}</td>
             </tr>
             <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Id</td>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                {t("Id")}
+              </td>
               {/* <td>#{replayData.ticketId.slice(0, 6)}</td> */}
               <td>{replayData.ticketId}</td>
             </tr>
             <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Status</td>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                {t("Status")}
+              </td>
               <td>
                 <span
                   style={{
@@ -551,15 +557,21 @@ const ViewTicket = () => {
               </td>
             </tr>
             <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Priority</td>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                {t("Priority")}
+              </td>
               <td>{replayData.priority}</td>
             </tr>
             <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Category</td>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                {t("Category")}
+              </td>
               <td>{replayData.categoryName}</td>
             </tr>
             <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>Image</td>
+              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                {t("Image")}
+              </td>
               <td>
                 <Button variant="outlined" onClick={handleClickOpen}>
                   {t("See Image")}

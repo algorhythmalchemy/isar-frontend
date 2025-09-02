@@ -5,9 +5,11 @@ import { Editor } from "@tinymce/tinymce-react";
 
 import { TINYMCE_SCRIPT_URL } from "@/lib/apiConstant";
 import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
 const GlobalEditor = ({ value, onChange, onBlur, error, helperText }) => {
   const editorRef = useRef(null);
+  const { t } = useTranslation();
 
   return (
     <Box>
@@ -93,7 +95,7 @@ const GlobalEditor = ({ value, onChange, onBlur, error, helperText }) => {
       />
 
       <Typography color="error">
-        Note: Text length should be between 5–600 characters.
+        {t("Note")}: {t("Text length should be between 5–600 characters.")}
       </Typography>
 
       {error && helperText && (

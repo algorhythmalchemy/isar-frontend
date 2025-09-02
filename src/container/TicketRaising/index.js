@@ -304,7 +304,7 @@ export default function TicketRaisingPage() {
                         });
                       }}
                     >
-                      View Responses
+                      {t("View Responses")}
                     </Button>
                   </TableCell>
                 </TableRow>

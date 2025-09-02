@@ -586,7 +586,7 @@ const StudentDetailsCommon = () => {
                                 handleViewFile(uploadStatus[index]?.mediaId)
                               }
                             >
-                              {t("View File")}
+                              {t("View_File")}
                             </Button>
 
                             <Button
@@ -596,7 +596,7 @@ const StudentDetailsCommon = () => {
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {t("clear")}
+                              {t("Clear")}
                             </Button>
                           </Box>
                         </Grid>
