@@ -826,7 +826,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         <DataRow
           label={t("AISHE_Certificate")}
           value={formatDisplayValue(
-            generalInfo?.institutionDetails?.aisheCertificateDocument,
+            generalInfo?.institutionDetails?.aisheCertificateDocument?.fileId,
             "file"
           )}
         />
@@ -970,7 +970,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
         <DataRow
           label={t("Minority_Status_Certificate")}
           value={formatDisplayValue(
-            generalInfo?.minorityStatus?.minorityCertificateDocument,
+            generalInfo?.minorityStatus?.minorityCertificateDocument?.fileId,
             "file"
           )}
         />
@@ -1054,7 +1054,10 @@ const DynamicStepsUI = ({ previewData, type }) => {
             <DataRow label={t("Address")} value={campus.address || "N/A"} />
             <DataRow
               label={t("UGC_Approval_Document")}
-              value={formatDisplayValue(campus.approvalDocument, "file")}
+              value={formatDisplayValue(
+                campus.approvalDocument?.fileId,
+                "file"
+              )}
             />
           </Box>
         ))}
@@ -1105,7 +1108,10 @@ const DynamicStepsUI = ({ previewData, type }) => {
             />
             <DataRow
               label={t("Recognition_Document")}
-              value={formatDisplayValue(program.recognitionDocument, "file")}
+              value={formatDisplayValue(
+                program.recognitionDocument?.fileId,
+                "file"
+              )}
             />
           </Box>
         ))}
@@ -1147,7 +1153,8 @@ const DynamicStepsUI = ({ previewData, type }) => {
         <DataRow
           label={t("Section_2(f)_Document")}
           value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument,
+            academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument
+              ?.fileId,
             "file"
           )}
         />
@@ -1168,8 +1175,8 @@ const DynamicStepsUI = ({ previewData, type }) => {
         <DataRow
           label={t("Section_12(B)_Document")}
           value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section12b
-              ?.recognitionDocument,
+            academicInfo?.ugcRecognitionDetails?.section12b?.recognitionDocument
+              ?.fileId,
             "file"
           )}
         />
@@ -1190,7 +1197,8 @@ const DynamicStepsUI = ({ previewData, type }) => {
         <DataRow
           label={t("Section_3_Document")}
           value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section3?.recognitionDocument,
+            academicInfo?.ugcRecognitionDetails?.section3?.recognitionDocument
+              ?.fileId,
             "file"
           )}
         />
@@ -1227,7 +1235,8 @@ const DynamicStepsUI = ({ previewData, type }) => {
         <DataRow
           label={t("Ministry_Jurisdiction_Document")}
           value={formatDisplayValue(
-            academicInfo?.parentMinistryJurisdiction?.jurisdictionDocument,
+            academicInfo?.parentMinistryJurisdiction?.jurisdictionDocument
+              ?.fileId,
             "file"
           )}
         />
