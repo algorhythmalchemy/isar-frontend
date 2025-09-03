@@ -7,23 +7,19 @@ import {
   TableCell,
   TableBody,
   Button,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
   CircularProgress,
   Box,
   Typography,
-  IconButton,
   TableContainer,
   TablePagination,
+  Paper,
 } from "@mui/material";
 
 import {
   acceptAssessor,
   getAssessorDetails,
   rejectedAssessor,
+  searchAssessorDetails,
 } from "@/lib/axiosApiServices";
 
 import AssessorDialog from "./AssessorDialog";
@@ -37,6 +33,8 @@ export default function AssessorsList() {
   const [selectedUser, setSelectedUser] = useState(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchMode, setIsSearchMode] = useState(false);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -49,7 +47,7 @@ export default function AssessorsList() {
 
   const { notify } = useNotifier();
 
-  const loadUsers = (pageNo, size) => {
+  const loadUsers = (pageNo = page, size = rowsPerPage) => {
     setLoading(true);
     getAssessorDetails(pageNo, size)
       .then((res) => {
@@ -71,6 +69,7 @@ export default function AssessorsList() {
       })
       .finally(() => {
         setLoading(false);
+        setIsSearchMode(false);
       });
   };
 
@@ -164,6 +163,37 @@ export default function AssessorsList() {
     }
   };
 
+  const handleSearch = (query) => {
+    setIsSearchMode(true);
+    searchAssessorDetails(query)
+      .then((res) => {
+        setUsers(res);
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const handleClear = (e) => {
+    setSearchQuery(""); // clears the input
+    setPage(0);
+    loadUsers(0, rowsPerPage);
+  };
+
   if (loading) {
     return (
       <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
@@ -174,9 +204,18 @@ export default function AssessorsList() {
 
   return (
     <Box>
-      <TableContainer>
-        <SearchField onClear={() => {}} onSearch={() => {}} />
-        <Table>
+      <Typography variant="h5" align="center" gutterBottom>
+        {" "}
+        Assessors list
+      </Typography>
+      <TableContainer component={Paper} elevation={4} sx={{ p: 1 }}>
+        <SearchField
+          query={searchQuery}
+          onQueryChange={setSearchQuery}
+          onSearch={handleSearch}
+          onClear={handleClear}
+        />
+        <Table size="small">
           <TableHead>
             <TableRow>
               <TableCell>Sr.No</TableCell>
@@ -217,7 +256,7 @@ export default function AssessorsList() {
             )}
           </TableBody>
         </Table>
-        {users && users?.data && (
+        {users && users?.data && !isSearchMode && (
           <TablePagination
             component="div"
             count={users?.data?.totalItems || 0}

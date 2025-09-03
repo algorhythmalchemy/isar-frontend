@@ -42,7 +42,8 @@ export default function AssessorDialog({
     <Dialog open={openDialog} maxWidth="md">
       <DialogTitle sx={{ display: "flex", justifyContent: "space-between" }}>
         <Typography variant="h6">
-          {`(${selectedUser?.name}) `}
+          {`\t\t Current Status: ${selectedUser?.status}`}{" "}
+          {`(${selectedUser?.name}) - `}
           {actionType
             ? actionType === "accepted"
               ? "Confirm Acceptance"
@@ -84,7 +85,7 @@ export default function AssessorDialog({
       </DialogContent>
 
       <DialogActions>
-        {!actionType && (
+        {!actionType && selectedUser?.status !== "ACCEPT" && (
           <>
             <Button
               color="success"

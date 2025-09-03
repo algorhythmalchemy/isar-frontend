@@ -1503,16 +1503,16 @@ export const deleteAssessorById = async (uid) => {
   return res?.data ?? null;
 };
 
-export const searchAssessorRegistered = async (pageNo, size) => {
+export const searchAssessorRegistered = async (query) => {
   const token = getAuthToken();
-  const path = `/assessor/get-details/registered?pageNo=${pageNo}&size=${size}`;
+  const path = `/assessor/search-details/registered?search=${query}`;
   const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
   return res?.data ?? null;
 };
 
-export const searchAssessorDetails = async (pageNo, size) => {
+export const searchAssessorDetails = async (query) => {
   const token = getAuthToken();
-  const path = `/assessor/get-details?pageNo=${pageNo}&size=${size}`;
+  const path = `/assessor/search-details?search=${query}`;
   const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
   return res?.data ?? null;
 };

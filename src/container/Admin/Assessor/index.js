@@ -18,12 +18,14 @@ import {
   IconButton,
   TableContainer,
   TablePagination,
+  Paper,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import {
   deleteAssessorById,
   fetchAssessorDetails,
+  searchAssessorRegistered,
   updateAssessorDetails,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -39,6 +41,39 @@ const Assessors = () => {
   const { notify } = useNotifier();
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchMode, setIsSearchMode] = useState(false);
+
+  const handleSearch = (query) => {
+    setIsSearchMode(true);
+    searchAssessorRegistered(query)
+      .then((res) => {
+        setUsers(res);
+      })
+      .catch((err) => {
+        notify({
+          message: ` ${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "center",
+          },
+        });
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const handleClear = (e) => {
+    setSearchQuery(""); // clears the input
+    setPage(0);
+    loadUsers(0, rowsPerPage);
+  };
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -71,6 +106,7 @@ const Assessors = () => {
       })
       .finally(() => {
         setLoading(false);
+        setIsSearchMode(false);
       });
   };
 
@@ -181,9 +217,18 @@ const Assessors = () => {
 
   return (
     <Box>
-      <TableContainer>
-        <SearchField onClear={() => {}} onSearch={() => {}} />
-        <Table>
+      <Typography variant="h5" align="center" gutterBottom>
+        {" "}
+        Registered assessor list
+      </Typography>
+      <TableContainer component={Paper} elevation={4} sx={{ p: 1 }}>
+        <SearchField
+          query={searchQuery}
+          onQueryChange={setSearchQuery}
+          onSearch={handleSearch}
+          onClear={handleClear}
+        />
+        <Table size="small">
           <TableHead>
             <TableRow>
               <TableCell>Sr. No</TableCell>
@@ -235,7 +280,7 @@ const Assessors = () => {
             )}
           </TableBody>
         </Table>
-        {users && users?.data && (
+        {users && users?.data && !isSearchMode && (
           <TablePagination
             component="div"
             count={users?.data?.totalItems || 0}

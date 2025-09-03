@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   TextField,
   InputAdornment,
   IconButton,
   CircularProgress,
-  Tooltip,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -12,33 +11,30 @@ import SearchIcon from "@mui/icons-material/Search";
 import ClearIcon from "@mui/icons-material/Clear";
 
 export default function SearchField({
-  onSearch,
-  onClear,
+  query = "", // controlled by parent
+  onQueryChange, // notify parent
+  onSearch, // async search
+  onClear, // clear callback
   debounceDelay = 500,
-  canSearch = true, // parent permission
-  disabledMessage = "Search is disabled", // tooltip message
+  placeholder = "Search by Email, Name, or Mobile",
 }) {
   const [loading, setLoading] = useState(false);
-  const [debounceTimer, setDebounceTimer] = useState(null);
+
+  // Refs
+  const inputRef = useRef(null);
+  const debounceRef = useRef(null);
+  const internalClearRef = useRef(false); // true only when we cleared locally
+  const prevPropQueryRef = useRef(query);
 
   const formik = useFormik({
-    initialValues: { query: "" },
+    initialValues: { query },
+    enableReinitialize: true,
     validationSchema: Yup.object({
       query: Yup.string()
-        .test(
-          "valid-search",
-          "Enter valid Email, Mobile Number, or Name",
-          (value) => {
-            if (!value) return true;
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            const mobileRegex = /^[0-9]{10}$/;
-            return (
-              emailRegex.test(value) ||
-              mobileRegex.test(value) ||
-              value.length >= 3
-            );
-          }
-        )
+        .test("valid-search", "Enter valid input", (value) => {
+          if (!value) return true;
+          return value.length >= 1;
+        })
         .nullable(),
     }),
     onSubmit: async (values) => {
@@ -48,90 +44,118 @@ export default function SearchField({
         await onSearch(values.query);
       } finally {
         setLoading(false);
+        // keep focus after submit
+        inputRef.current?.focus();
       }
     },
   });
 
-  // Debounced search only if canSearch is true
+  // Debounced search when typing
   useEffect(() => {
-    if (!canSearch) return; // skip if parent denies
-    if (!formik.values.query) return;
-    if (formik.errors.query) return;
+    const val = formik.values.query;
+    if (!val || formik.errors.query) return;
 
-    if (debounceTimer) clearTimeout(debounceTimer);
-
-    const timer = setTimeout(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
       formik.handleSubmit();
     }, debounceDelay);
 
-    setDebounceTimer(timer);
+    return () => clearTimeout(debounceRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formik.values.query, formik.errors.query, debounceDelay]);
 
-    return () => clearTimeout(timer);
-  }, [formik.values.query, canSearch]);
+  // Detect parent-driven resets (prop -> empty) and fire onClear once
+  useEffect(() => {
+    const prev = prevPropQueryRef.current;
+    const curr = query;
 
-  // Trigger search on Enter key
+    if (prev && curr === "" && !internalClearRef.current) {
+      // parent cleared
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      onClear?.();
+      // keep focus if we’re on the page
+      inputRef.current?.focus();
+    }
+
+    // when internal clear propagates to prop, drop the flag
+    if (internalClearRef.current && curr === "") {
+      internalClearRef.current = false;
+    }
+
+    prevPropQueryRef.current = curr;
+  }, [query, onClear]);
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      if (!canSearch) return; // skip if disabled
-      if (debounceTimer) clearTimeout(debounceTimer);
+      if (debounceRef.current) clearTimeout(debounceRef.current);
       formik.handleSubmit();
+      // immediate refocus for snappy UX
+      inputRef.current?.focus();
     }
   };
 
-  // Clear input
   const handleClear = () => {
+    // mark as internal to avoid duplicate onClear via effect
+    internalClearRef.current = true;
+
+    // update local + parent
     formik.setFieldValue("query", "");
-    if (onClear) onClear();
+    onQueryChange?.("");
+
+    // call onClear exactly once here
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    onClear?.();
+
+    // keep focus
+    inputRef.current?.focus();
+  };
+
+  const handleChange = (e) => {
+    formik.handleChange(e);
+    onQueryChange?.(e.target.value);
   };
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <Tooltip title={!canSearch ? disabledMessage : ""}>
-        <span>
-          {/* span needed because Tooltip doesn’t work on disabled elements */}
-          <TextField
-            fullWidth
-            placeholder="Search by Email, Name, or Mobile"
-            variant="outlined"
-            size="small"
-            name="query"
-            value={formik.values.query}
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            onKeyDown={handleKeyDown}
-            error={formik.touched.query && Boolean(formik.errors.query)}
-            helperText={formik.touched.query && formik.errors.query}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Tooltip title={!canSearch ? disabledMessage : ""}>
-                    <span>
-                      <IconButton
-                        onClick={formik.handleSubmit}
-                        disabled={loading || !formik.values.query || !canSearch}
-                      >
-                        {loading ? (
-                          <CircularProgress size={20} />
-                        ) : (
-                          <SearchIcon />
-                        )}
-                      </IconButton>
-                    </span>
-                  </Tooltip>
-                </InputAdornment>
-              ),
-              endAdornment: formik.values.query && (
-                <InputAdornment position="end">
-                  <IconButton onClick={handleClear}>
-                    <ClearIcon />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
-        </span>
-      </Tooltip>
+      <TextField
+        inputRef={inputRef}
+        fullWidth
+        placeholder={placeholder}
+        variant="outlined"
+        size="small"
+        name="query"
+        value={formik.values.query}
+        onChange={handleChange}
+        onBlur={formik.handleBlur}
+        onKeyDown={handleKeyDown}
+        error={formik.touched.query && Boolean(formik.errors.query)}
+        helperText={formik.touched.query && formik.errors.query}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <IconButton
+                onClick={() => {
+                  if (debounceRef.current) clearTimeout(debounceRef.current);
+                  formik.handleSubmit();
+                  // keep focus after search icon click
+                  inputRef.current?.focus();
+                }}
+                disabled={loading || !formik.values.query}
+              >
+                {loading ? <CircularProgress size={20} /> : <SearchIcon />}
+              </IconButton>
+            </InputAdornment>
+          ),
+          endAdornment: formik.values.query && (
+            <InputAdornment position="end">
+              <IconButton onClick={handleClear}>
+                <ClearIcon />
+              </IconButton>
+            </InputAdornment>
+          ),
+        }}
+      />
     </form>
   );
 }
