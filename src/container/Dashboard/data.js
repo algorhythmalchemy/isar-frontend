@@ -166,6 +166,18 @@ export const sidebarItems = [
       // },
     ],
   },
+  {
+    text: "Ims",
+    type: "accordion",
+    roles: [ROLES?.ADMIN],
+    children: [
+      { text: "Role Management", path: routes?.ROLES },
+      { text: "Category Management", path: routes?.CATEGORY },
+      { text: "Staff Management", path: routes?.STAFF },
+      // { text: "Staff Issues Management", path: routes?.TICKET_RESLOVED },
+      // { text: "Users Issues Management", path: routes?.TICKET_RAISING },
+    ],
+  },
 
   // {
   //   text: "Manage DVV",
@@ -215,9 +227,9 @@ export const sidebarItems = [
     roles: [ROLES?.IRBAADMIN],
 
     children: [
-      { text: "Role Management", path: routes?.ROLES },
-      { text: "Category Management", path: routes?.CATEGORY },
-      { text: "Staff Management", path: routes?.STAFF },
+      // { text: "Role Management", path: routes?.ROLES },
+      // { text: "Category Management", path: routes?.CATEGORY },
+      // { text: "Staff Management", path: routes?.STAFF },
       { text: "Issues Management", path: routes?.TICKET_RESLOVED },
     ],
   },

@@ -16,6 +16,7 @@ import {
   PreviewFile,
   ReplayMeassageTicket,
   UploadImges,
+  escalateTicket,
 } from "@/lib/axiosApiServices";
 import { FaCircle, FaStar } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
@@ -75,6 +76,23 @@ const ViewTicket = () => {
 
     fetchReplayData();
   }, [ticketId]);
+
+  useEffect(() => {
+    if (dialogOpen && ticketId) {
+      (async () => {
+        try {
+          const userResponse = await escalateTicket(ticketId);
+          setSelectedUser(userResponse.data || null);
+        } catch (error) {
+          console.error("Failed to fetch categories for user:", error);
+        }
+      })();
+    }
+  }, [ticketId]);
+
+  const handleSearchChange = (e) => {
+    setSearchText(e.target.value);
+  };
 
   // Formik setup
   const formik = useFormik({
@@ -227,6 +245,31 @@ const ViewTicket = () => {
           horizontal: "center",
         },
       });
+    }
+  };
+
+  const handleEscalateTicket = async () => {
+    setDialogOpen(false);
+    try {
+      const payload = {
+        priority: replayData.priority,
+        assignedToUserId: replayData.assignedToUserId,
+        status: replayData.status,
+        mediaIds: replayData.mediaIds || [],
+        escalationLevel: replayData.escalationLevel || "LEVEL_1",
+        dueAt: replayData.dueAt || new Date().toISOString(),
+        closedAt: replayData.closedAt || null,
+      };
+
+      await escalateTicket(ticketId, payload);
+
+      // Optional: Notify user and refresh data
+      alert("Ticket escalated successfully.");
+      const res = await GetReplayDataAdmin(ticketId);
+      setReplayData(res?.data);
+    } catch (error) {
+      console.error("Failed to escalate ticket", error);
+      alert("Failed to escalate ticket.");
     }
   };
 
@@ -485,6 +528,57 @@ const ViewTicket = () => {
                 </DialogActions>
               </Dialog>
             </button>
+            <button
+              onClick={() => setDialogOpen(true)}
+              disabled={replayData.status === "CLOSED"}
+              style={{
+                marginTop: 20,
+                marginLeft: "20px",
+                padding: "8px 16px",
+                backgroundColor:
+                  replayData.status === "CLOSED" ? "#aaa" : "#c4762dff",
+                color: "#fff",
+                border: "none",
+                borderRadius: 4,
+                cursor:
+                  replayData.status === "CLOSED" ? "not-allowed" : "pointer",
+                fontWeight: "bold",
+              }}
+            >
+              {t("Escalate")}
+            </button>
+
+            <Dialog
+              open={dialogOpen}
+              onClose={() => setDialogOpen(false)}
+              aria-labelledby="escalate-dialog-title"
+            >
+              <DialogTitle id="escalate-dialog-title">
+                Confirmation Message:
+              </DialogTitle>
+              <DialogContent>
+                <DialogContentText>
+                  Are you sure you want to escalate this ticket?
+                </DialogContentText>
+              </DialogContent>
+              <DialogActions sx={{ px: 3, pb: 2 }}>
+                <Button
+                  color="error"
+                  onClick={() => setDialogOpen(false)}
+                  variant="outlined"
+                >
+                  {t("Cancel")}
+                </Button>
+                <Button
+                  onClick={handleEscalateTicket}
+                  color="success"
+                  variant="contained"
+                  autoFocus
+                >
+                  {t("Submit")}
+                </Button>
+              </DialogActions>
+            </Dialog>
           </div>
         </div>
       </div>

@@ -377,40 +377,37 @@ const Staff = () => {
               <Typography variant="subtitle1" gutterBottom>
                 {t("Email")}: {selectedUser[0].userEmail}
               </Typography>
-              <Box sx={{ display: "flex", gap: 4 }}>
-                <Box sx={{ flex: 1 }}>
-                  <Typography variant="subtitle2">{t("Category")}</Typography>
-                  <List
-                    style={{
-                      maxHeight: 100,
-                      overflow: "auto",
-                      border: "1px solid #ccc",
-                    }}
-                  >
+
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Category & Role")}
+              </Typography>
+
+              {/* Scrollable Table Wrapper */}
+              <div
+                style={{
+                  maxHeight: 200,
+                  overflowY: "auto",
+                  border: "1px solid #ccc",
+                  borderRadius: 4,
+                }}
+              >
+                <Table stickyHeader>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>{t("Category")}</TableCell>
+                      <TableCell>{t("Role")}</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
                     {selectedUser.map((assignment) => (
-                      <ListItem key={assignment.assignmentId}>
-                        <ListItemText primary={assignment.categoryName} />
-                      </ListItem>
+                      <TableRow key={assignment.assignmentId}>
+                        <TableCell>{assignment.categoryName}</TableCell>
+                        <TableCell>{assignment.roleName}</TableCell>
+                      </TableRow>
                     ))}
-                  </List>
-                </Box>
-                <Box sx={{ flex: 1 }}>
-                  <Typography variant="subtitle2">{t("Role")}</Typography>
-                  <List
-                    style={{
-                      maxHeight: 100,
-                      overflow: "auto",
-                      border: "1px solid #ccc",
-                    }}
-                  >
-                    {selectedUser.map((assignment) => (
-                      <ListItem key={assignment.assignmentId}>
-                        <ListItemText primary={assignment.roleName} />
-                      </ListItem>
-                    ))}
-                  </List>
-                </Box>
-              </Box>
+                  </TableBody>
+                </Table>
+              </div>
             </>
           ) : (
             <p>{t("No user selected")}</p>

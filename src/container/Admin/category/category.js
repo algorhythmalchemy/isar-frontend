@@ -236,10 +236,10 @@ const CategoryManagementFromAdmin = () => {
   const columns = [
     { field: "name", headerName: "Name" },
     { field: "description", headerName: "Description" },
-    { field: "lowPriorityTime", headerName: "Low Priority" },
-    { field: "mediumPriorityTime", headerName: "Medium Priority" },
-    { field: "highPriorityTime", headerName: "High Priority" },
-    { field: "urgentPriorityTime", headerName: "Urgent Priority" },
+    { field: "lowPriorityTime", headerName: "Low Priority (In hours)" },
+    { field: "mediumPriorityTime", headerName: "Medium Priority (In hours)" },
+    { field: "highPriorityTime", headerName: "High Priority (In hours)" },
+    { field: "urgentPriorityTime", headerName: "Urgent Priority (In hours)" },
   ];
 
   const formSteps = [

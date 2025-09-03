@@ -1442,6 +1442,13 @@ export const getCategoriesWithUserId = async (userId) => {
   return res && res.data ? res.data : null;
 };
 
+export const escalateTicket = async (ticketId, payload) => {
+  const token = getAuthToken();
+  const path = `/ticketing/tickets/escalate/${ticketId}`;
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
+};
+
 /* Manage Assessor */
 export const UpdateNewAssessorDetails = async (payload) => {
   const token = getAuthToken();
