@@ -336,7 +336,7 @@ const CategoryManagementFromAdmin = () => {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        {t("Category Management")}
+        {t("Category Management System")}
       </Typography>
       <CrudTable
         columns={columns}

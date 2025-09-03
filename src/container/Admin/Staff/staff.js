@@ -33,7 +33,6 @@ const Staff = () => {
   const [loading, setLoading] = useState(true);
   const [searchText, setSearchText] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [openAssignDialog, setOpenAssignDialog] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedRole, setSelectedRole] = useState("");
   const [selectedUserId, setSelectedUserId] = useState(null);
@@ -41,8 +40,10 @@ const Staff = () => {
   const [selectedUserName, setSelectedUserName] = useState(null);
   const [categories, setCategories] = useState([]);
   const [roles, setRoles] = useState([]);
+  const [openSelectDialog, setOpenSelectDialog] = useState(false);
+  const [openViewDialog, setOpenViewDialog] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
   const { notify } = useNotifier();
-
   // Fetch user data on mount
   useEffect(() => {
     const fetchUsers = async () => {
@@ -92,13 +93,13 @@ const Staff = () => {
   }, [searchText, rows]);
 
   useEffect(() => {
-    if (openAssignDialog) {
+    if (openSelectDialog) {
       (async () => {
         try {
           const categoriesResponse = await getTicketCategory();
           const rolesResponse = await getTicketRoles();
-          setCategories(categoriesResponse.data || []); // ✅ CORRECT
-          setRoles(rolesResponse.data || []); // ✅ assuming same structure
+          setCategories(categoriesResponse.data || []);
+          setRoles(rolesResponse.data || []);
         } catch (error) {
           notify({
             message: t("Failed to load categories or roles"),
@@ -109,7 +110,22 @@ const Staff = () => {
         }
       })();
     }
-  }, [openAssignDialog]);
+  }, [openSelectDialog]);
+
+  useEffect(() => {
+    if (openViewDialog && selectedUserId) {
+      console.log("Fetching user details for ID:", selectedUserId);
+      (async () => {
+        try {
+          const userResponse = await getCategoriesWithUserId(selectedUserId);
+          setSelectedUser(userResponse.data || null);
+          console.log("userResponseeeee", userResponse);
+        } catch (error) {
+          console.error("Failed to fetch categories for user:", error);
+        }
+      })();
+    }
+  }, [openViewDialog, selectedUserId]);
 
   const handleSearchChange = (e) => {
     setSearchText(e.target.value);
@@ -119,23 +135,26 @@ const Staff = () => {
     setSelectedUserId(user.lastName);
     setSelectedUserEmail(user.email);
     setSelectedUserName(user.firstName);
-    setOpenAssignDialog(true);
+    setOpenViewDialog(false);
+    setOpenSelectDialog(true);
   };
 
   const handleView = (user) => {
-    notify({
-      message: `${t("Viewing user")}: ${user.lastName}`,
-      severity: "info",
-    });
+    setOpenSelectDialog(false);
+    setOpenViewDialog(true);
+    setSelectedUser(null);
+    setSelectedUserId(user.lastName);
   };
 
   const handleClose = () => {
-    setOpenAssignDialog(false);
+    setOpenSelectDialog(false);
+    setOpenViewDialog(false);
     setSelectedCategory("");
     setSelectedRole("");
     setSelectedUserId(null);
     setSelectedUserName(null);
     setSelectedUserEmail(null);
+    setSelectedUser(null);
   };
 
   const formik = useFormik({
@@ -181,7 +200,7 @@ const Staff = () => {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        {t("Staff Management")}
+        {t("Staff Management System")}
       </Typography>
 
       <TextField
@@ -245,6 +264,7 @@ const Staff = () => {
                         {t("Select")}
                       </Button>
                       <Button
+                        key={user.id}
                         variant="outlined"
                         color="secondary"
                         size="small"
@@ -267,9 +287,9 @@ const Staff = () => {
         </Table>
       )}
 
-      {/* Select Dialog */}
+      {/* select Dialog */}
       <Dialog
-        open={openAssignDialog}
+        open={openSelectDialog}
         onClose={handleClose}
         fullWidth
         maxWidth="sm"
@@ -340,6 +360,37 @@ const Staff = () => {
             </Button>
           </DialogActions>
         </form>
+      </Dialog>
+
+      {/* View Dialog */}
+      <Dialog
+        open={openViewDialog}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>{t("User Details")}</DialogTitle>
+        <DialogContent>
+          {selectedUser ? (
+            <Table>
+              <TableBody>
+                <TableRow>
+                  <TableCell>{t("Name")}</TableCell>
+                  <TableCell>{selectedUser.firstName}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>{t("Email")}</TableCell>
+                  <TableCell>{selectedUser.email}</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          ) : (
+            <p>{t("No user selected")}</p>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>{t("Close")}</Button>
+        </DialogActions>
       </Dialog>
     </Box>
   );

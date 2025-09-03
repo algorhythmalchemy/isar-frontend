@@ -208,11 +208,18 @@ export const sidebarItems = [
     path: routes?.TICKET_RAISING,
   },
 
+  //admin
   {
     text: "ims",
-    type: "text",
+    type: "accordion",
     roles: [ROLES?.IRBAADMIN],
-    path: routes?.TICKET_RESLOVED,
+
+    children: [
+      { text: "Role Management", path: routes?.ROLES },
+      { text: "Category Management", path: routes?.CATEGORY },
+      { text: "Staff Management", path: routes?.STAFF },
+      { text: "Issues Management", path: routes?.TICKET_RESLOVED },
+    ],
   },
 
   {

@@ -165,7 +165,7 @@ const Roles = () => {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        {t("Roles Management")}
+        {t("Roles Management System")}
       </Typography>
       {loading ? (
         <CircularProgress />

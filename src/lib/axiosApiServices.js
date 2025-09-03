@@ -1435,7 +1435,7 @@ export const getUser = async () => {
   return res && res.data ? res.data : null;
 };
 
-export const getCategoriesWithUserId = async () => {
+export const getCategoriesWithUserId = async (userId) => {
   const token = getAuthToken();
   const path = `/ticketing/staff-category/fetch/categories/${userId}`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
