@@ -23,11 +23,14 @@ import {
 import { useTranslation } from "react-i18next";
 
 /**
- * Updated component to accept `options` as an array of objects:
- *   { optionId: number|string, optionText: string }
+ * Stores values[name] as an array of objects:
+ *   { optionId: number, documents: { purpose: string, fileId: string | null, previewUrl?: string, uploaded: boolean, questionId: number, optionId: number } }
  *
- * Formik field at `values[name]` is an array of objects:
- *   { optionId, documents: { purpose, fileId, previewUrl?, uploaded, questionId, optionId } }
+ * Props:
+ * - QuestionId: number
+ * - name: string (path to array in Formik values)
+ * - options: string[]
+ * - otherDetailsName: string  // Formik field to store "Other" text
  */
 function MultiSelectCheckboxField({
   QuestionId,
@@ -39,75 +42,59 @@ function MultiSelectCheckboxField({
 }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
-
-  // Normalize the Formik value (array of selected items)
   const raw = getIn(values, name) || [];
-  const selected = (raw || [])
+  const selected = raw
     .filter((item) => item != null && item.optionId != null)
     .filter(
       (item, idx, arr) =>
         idx === arr.findIndex((other) => other.optionId == item.optionId)
     );
 
-  // Normalize incoming options to objects with optionId & optionText
-  const normalizedOptions = (options || []).map((opt, i) => {
-    if (typeof opt === "string") return { optionId: i, optionText: opt };
-    return {
-      optionId: opt?.optionId ?? i,
-      optionText: opt?.optionText ?? String(opt),
-    };
-  });
-
   const arrayTouched = getIn(touched, name) || [];
   const arrayErrors = getIn(errors, name) || [];
 
   const inputRefs = useRef({});
-  const [fileObjs, setFileObjs] = useState({}); // keyed by optionId
+  const [fileObjs, setFileObjs] = useState({});
   const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
   const [disabledUpload, setDisabledUpload] = useState({});
 
-  const handleToggle = (purpose, optionId) => {
+  const handleToggle = (purpose, idx) => {
     setMessages((m) => ({
       ...m,
-      [optionId]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
+      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
     }));
-
-    const exists = selected.some((item) => item.optionId == optionId);
+    const exists = selected.some((item) => item.optionId == idx);
     let updated;
     if (exists) {
-      updated = selected.filter((item) => item.optionId != optionId);
+      updated = selected.filter((item) => item.optionId != idx);
     } else {
       updated = [
         ...selected,
         {
-          optionId,
+          optionId: idx,
           documents: {
             purpose,
             fileId: null,
             previewUrl: "",
             uploaded: false,
             questionId: QuestionId,
-            optionId,
+            optionId: idx,
           },
         },
       ];
     }
-
     setFieldValue(name, updated);
   };
 
-  const handleFileChange = (optionId, e) => {
+  const handleFileChange = (idx, e) => {
     const file = e.target.files?.[0] || null;
     if (!file) return;
 
     // Validate size
     const MAX_SIZE = 5 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
-      setMessages((m) => ({
-        ...m,
-        [optionId]: "Please upload a file below 5 MB.",
-      }));
+      setMessages((m) => ({ ...m, [idx]: "Please upload a file below 5 MB." }));
       return;
     }
 
@@ -124,60 +111,55 @@ function MultiSelectCheckboxField({
     if (!type) {
       setMessages((m) => ({
         ...m,
-        [optionId]: "Only PDF or Excel files are allowed.",
+        [idx]: "Only PDF or Excel files are allowed.",
       }));
       return;
     }
 
-    setFileObjs((f) => ({ ...f, [optionId]: file }));
-    setFileTypes((f) => ({ ...f, [optionId]: type }));
+    setFileObjs((f) => ({ ...f, [idx]: file }));
+    setFileTypes((f) => ({ ...f, [idx]: type }));
     setMessages((m) => ({
       ...m,
-      [optionId]: "Click upload icon to finalize upload.",
+      [idx]: "Click upload icon to finalize upload.",
     }));
-
-    // Update Formik entry temporarily so UI shows filename
+    // Update Formik entry temporarily
     setFieldValue(
       name,
       selected.map((item) =>
-        item.optionId == optionId
+        item.optionId == idx
           ? { ...item, documents: { ...item.documents, fileId: file } }
           : item
       )
     );
   };
 
-  const handleUploadClick = async (e, optionId) => {
+  const handleUploadClick = async (e, idx) => {
     e.stopPropagation();
-    const file = fileObjs[optionId];
+    const file = fileObjs[idx];
     if (!file) {
-      setMessages((m) => ({ ...m, [optionId]: "Please select a file first." }));
+      setMessages((m) => ({ ...m, [idx]: "Please select a file first." }));
       return;
     }
 
     const formData = new FormData();
     formData.append("file", file);
-    formData.append(
-      "mediaPurpose",
-      `supporting document ${QuestionId}-${optionId}`
-    );
+    formData.append("mediaPurpose", `supporting document ${QuestionId}-${idx}`);
 
     try {
       let res;
-      if (fileTypes[optionId] === "excel") {
+      if (fileTypes[idx] === "excel") {
         res = await uploadExcelFile(formData);
       } else {
         res = await uploadFile(formData);
       }
       const { mediaId, previewUrl } = res.data;
-      setMessages((m) => ({ ...m, [optionId]: "File uploaded successfully." }));
-      setDisabledUpload((d) => ({ ...d, [optionId]: true }));
-
+      setMessages((m) => ({ ...m, [idx]: "File uploaded successfully." }));
+      setDisabledUpload((d) => ({ ...d, [idx]: true }));
       // Update Formik with returned IDs
       setFieldValue(
         name,
         selected.map((item) =>
-          item.optionId == optionId
+          item.optionId == idx
             ? {
                 ...item,
                 documents: {
@@ -192,17 +174,14 @@ function MultiSelectCheckboxField({
       );
     } catch (err) {
       console.error(err);
-      setMessages((m) => ({
-        ...m,
-        [optionId]: "Upload failed. Please try again.",
-      }));
+      setMessages((m) => ({ ...m, [idx]: "Upload failed. Please try again." }));
     }
   };
 
-  const handleViewFile = async (e, optionId) => {
+  const handleViewFile = async (e, idx) => {
     e.preventDefault();
     const entryList = getIn(values, name) || [];
-    const entry = entryList.find((item) => item.optionId == optionId);
+    const entry = entryList.find((item) => item.optionId == idx);
     const mediaId = entry?.documents?.fileId;
     if (!mediaId) {
       alert("Invalid file reference.");
@@ -222,28 +201,27 @@ function MultiSelectCheckboxField({
     }
   };
 
-  const handleClear = (optionId) => {
+  const handleClear = (idx) => {
     setFileObjs((f) => {
       const c = { ...f };
-      delete c[optionId];
+      delete c[idx];
       return c;
     });
     setFileTypes((f) => {
       const c = { ...f };
-      delete c[optionId];
+      delete c[idx];
       return c;
     });
-    setDisabledUpload((d) => ({ ...d, [optionId]: false }));
+    setDisabledUpload((d) => ({ ...d, [idx]: false }));
     setMessages((m) => ({
       ...m,
-      [optionId]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
+      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
     }));
-
     // Clear in Formik
     setFieldValue(
       name,
       selected.map((item) =>
-        item.optionId == optionId
+        item.optionId == idx
           ? {
               ...item,
               documents: {
@@ -258,7 +236,7 @@ function MultiSelectCheckboxField({
     );
   };
 
-  const openFileDialog = (optionId) => inputRefs.current[optionId]?.click();
+  const openFileDialog = (idx) => inputRefs.current[idx]?.click();
 
   return (
     <FormControl
@@ -270,32 +248,31 @@ function MultiSelectCheckboxField({
         <FormHelperText sx={{ mb: 1 }}>{arrayErrors}</FormHelperText>
       )}
 
-      {normalizedOptions.map(({ optionId, optionText }) => {
-        const entry = selected.find((item) => item.optionId == optionId);
+      {options.map((purpose, idx) => {
+        const entry = selected.find((item) => item.optionId == idx);
         const isSelected = Boolean(entry);
-        const file = fileObjs[optionId];
+        const file = fileObjs[idx];
         const displayName = file?.name || "";
         const previewUrl = entry?.documents?.previewUrl;
         const selectedIndex = selected.findIndex(
-          (item) => item.optionId == optionId
+          (item) => item.optionId == idx
         );
         const fieldName = `${name}[${selectedIndex}].documents.fileId`;
         const touchedField = getIn(touched, fieldName);
         const errorField = getIn(errors, fieldName);
 
         return (
-          <Box key={String(optionId)} sx={{ mb: 2 }}>
+          <Box key={idx} sx={{ mb: 2 }}>
             <FormControlLabel
               control={
                 <Checkbox
                   checked={isSelected}
-                  onChange={() => handleToggle(optionText, optionId)}
+                  onChange={() => handleToggle(purpose, idx)}
                   disabled={disabled}
                 />
               }
-              label={optionText}
+              label={purpose}
             />
-
             {isSelected && (
               <Box width="100%">
                 {previewUrl ? (
@@ -303,7 +280,7 @@ function MultiSelectCheckboxField({
                     <Button
                       variant="outlined"
                       startIcon={<VisibilityIcon />}
-                      onClick={(e) => handleViewFile(e, optionId)}
+                      onClick={(e) => handleViewFile(e, idx)}
                     >
                       {t("View_File")}
                     </Button>
@@ -311,7 +288,7 @@ function MultiSelectCheckboxField({
                       disabled={disabled}
                       variant="text"
                       startIcon={<ClearIcon />}
-                      onClick={() => handleClear(optionId)}
+                      onClick={() => handleClear(idx)}
                     >
                       {t("Remove")}
                     </Button>
@@ -320,22 +297,21 @@ function MultiSelectCheckboxField({
                   <>
                     <input
                       type="file"
-                      accept={acceptedFileTypes}
-                      ref={(el) => (inputRefs.current[optionId] = el)}
+                      accept=".pdf,.xls,.xlsx"
+                      ref={(el) => (inputRefs.current[idx] = el)}
                       style={{ display: "none" }}
-                      onChange={(e) => handleFileChange(optionId, e)}
-                      disabled={disabledUpload[optionId] || disabled}
+                      onChange={(e) => handleFileChange(idx, e)}
+                      disabled={disabledUpload[idx] || disabled}
                     />
-
                     <TextField
                       disabled={disabled}
                       name={fieldName}
-                      label={`Upload document for ${optionText}`}
+                      label={`Upload document for ${purpose}`}
                       variant="outlined"
                       margin="normal"
                       fullWidth
                       value={displayName}
-                      onClick={() => openFileDialog(optionId)}
+                      onClick={() => openFileDialog(idx)}
                       error={Boolean(touchedField && errorField)}
                       helperText={touchedField && errorField}
                       InputProps={{
@@ -343,8 +319,8 @@ function MultiSelectCheckboxField({
                         endAdornment: (
                           <InputAdornment position="end">
                             <IconButton
-                              onClick={(e) => handleUploadClick(e, optionId)}
-                              disabled={disabledUpload[optionId]}
+                              onClick={(e) => handleUploadClick(e, idx)}
+                              disabled={disabledUpload[idx]}
                               sx={{ color: "#162F6A" }}
                             >
                               <CloudUploadIcon />
@@ -357,16 +333,14 @@ function MultiSelectCheckboxField({
                         "& .MuiOutlinedInput-root": { borderRadius: "10px" },
                       }}
                     />
-
-                    {messages[optionId] && (
+                    {messages[idx] && (
                       <Typography variant="body2" color="error">
-                        {messages[optionId]}
+                        {messages[idx]}
                       </Typography>
                     )}
                   </>
                 )}
-
-                {optionText === "Any other, please specify" && (
+                {purpose === "Any other, please specify" && (
                   <TextField
                     disabled={disabled}
                     label="Please specify"
