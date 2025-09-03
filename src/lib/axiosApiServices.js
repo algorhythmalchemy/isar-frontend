@@ -1495,3 +1495,10 @@ export const rejectedAssessor = async (uid) => {
   const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
   return res?.data ?? null;
 };
+
+export const deleteAssessorById = async (uid) => {
+  const token = getAuthToken();
+  const path = `/assessor/remove/${uid}`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  return res?.data ?? null;
+};
