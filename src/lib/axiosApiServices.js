@@ -1454,13 +1454,6 @@ export const UpdateNewAssessorDetails = async (payload) => {
   return res && res.data ? res.data : null;
 };
 
-export const fetchAssessorDetails = async () => {
-  const token = getAuthToken();
-  const path = `/assessor/get-details/registered`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
-  return res?.data ?? null;
-};
-
 export const updateAssessorDetails = async (payload) => {
   const token = getAuthToken();
   const path = `/assessor/registered-detail/update`;
@@ -1468,9 +1461,16 @@ export const updateAssessorDetails = async (payload) => {
   return res?.data ?? null;
 };
 
-export const getAssessorDetails = async () => {
+export const fetchAssessorDetails = async (pageNo, size) => {
   const token = getAuthToken();
-  const path = `/assessor/get-details`;
+  const path = `/assessor/get-details/registered?pageNo=${pageNo}&size=${size}`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  return res?.data ?? null;
+};
+
+export const getAssessorDetails = async (pageNo, size) => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details?pageNo=${pageNo}&size=${size}`;
   const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
   return res?.data ?? null;
 };
@@ -1500,5 +1500,19 @@ export const deleteAssessorById = async (uid) => {
   const token = getAuthToken();
   const path = `/assessor/remove/${uid}`;
   const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  return res?.data ?? null;
+};
+
+export const searchAssessorRegistered = async (pageNo, size) => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details/registered?pageNo=${pageNo}&size=${size}`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  return res?.data ?? null;
+};
+
+export const searchAssessorDetails = async (pageNo, size) => {
+  const token = getAuthToken();
+  const path = `/assessor/get-details?pageNo=${pageNo}&size=${size}`;
+  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
   return res?.data ?? null;
 };
