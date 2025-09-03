@@ -328,11 +328,27 @@ export default function CurriculumForm({ setCountValue }) {
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
-                      t("Feedback from Affiliated Colleges"),
+                      {
+                        optionId: 3,
+                        optionText: "Students",
+                      },
+                      {
+                        optionId: 4,
+                        optionText: "Teachers",
+                      },
+                      {
+                        optionId: 5,
+                        optionText: "Employers / Industry",
+                      },
+                      {
+                        optionId: 6,
+                        optionText: "Alumni",
+                      },
+                      {
+                        optionId: 7,
+                        optionText:
+                          "Feedback from Affiliated Colleges (not applicable for Unitary Universities)",
+                      },
                     ]}
                   />
                 </FormControl>
@@ -365,12 +381,31 @@ export default function CurriculumForm({ setCountValue }) {
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
+                  {
+                    optionId: 8,
+                    optionText: "Choice Based Credit System (CBCS)",
+                  },
+                  {
+                    optionId: 9,
+                    optionText: "Multiple Entry and Multiple Exit (MEME)",
+                  },
+                  {
+                    optionId: 10,
+                    optionText: "Academic Bank of Credits",
+                  },
+                  {
+                    optionId: 11,
+                    optionText: "Major / Minor Options",
+                  },
+                  {
+                    optionId: 12,
+                    optionText:
+                      "Use of Bharatiya Bhashas in Learning and Teaching",
+                  },
+                  {
+                    optionId: 13,
+                    optionText: "Open Electives",
+                  },
                 ]}
               />
             </FormControl>
@@ -582,9 +617,20 @@ export default function CurriculumForm({ setCountValue }) {
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}
                     options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
+                      {
+                        optionId: 14,
+                        optionText:
+                          "National Skills Qualifications Framework (NSQF) only",
+                      },
+                      {
+                        optionId: 15,
+                        optionText:
+                          "National Higher Education Qualification Framework (NHEQF) only",
+                      },
+                      {
+                        optionId: 16,
+                        optionText: "NSQF & NHEQF",
+                      },
                     ]}
                   />
                 </FormControl>
@@ -631,9 +677,18 @@ export default function CurriculumForm({ setCountValue }) {
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
+                      {
+                        optionId: 17,
+                        optionText: "Guest lectures on IKS",
+                      },
+                      {
+                        optionId: 18,
+                        optionText: "Workshops/seminars on IKS",
+                      },
+                      {
+                        optionId: 19,
+                        optionText: "Components of IKS in core curriculum",
+                      },
                     ]}
                   />
                 </FormControl>
