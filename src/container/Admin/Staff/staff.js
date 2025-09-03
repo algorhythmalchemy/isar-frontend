@@ -22,6 +22,9 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  List,
+  ListItem,
+  ListItemText,
 } from "@mui/material";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useFormik } from "formik";
@@ -43,6 +46,7 @@ const Staff = () => {
   const [openSelectDialog, setOpenSelectDialog] = useState(false);
   const [openViewDialog, setOpenViewDialog] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedAssignment, setSelectedAssignment] = useState(null);
   const { notify } = useNotifier();
   // Fetch user data on mount
   useEffect(() => {
@@ -114,12 +118,10 @@ const Staff = () => {
 
   useEffect(() => {
     if (openViewDialog && selectedUserId) {
-      console.log("Fetching user details for ID:", selectedUserId);
       (async () => {
         try {
           const userResponse = await getCategoriesWithUserId(selectedUserId);
           setSelectedUser(userResponse.data || null);
-          console.log("userResponseeeee", userResponse);
         } catch (error) {
           console.error("Failed to fetch categories for user:", error);
         }
@@ -202,7 +204,6 @@ const Staff = () => {
       <Typography variant="h4" gutterBottom>
         {t("Staff Management System")}
       </Typography>
-
       <TextField
         label={t("Search")}
         variant="outlined"
@@ -212,7 +213,6 @@ const Staff = () => {
         fullWidth
         sx={{ mb: 3, maxWidth: 400 }}
       />
-
       {loading ? (
         <CircularProgress />
       ) : (
@@ -286,7 +286,6 @@ const Staff = () => {
           </TableBody>
         </Table>
       )}
-
       {/* select Dialog */}
       <Dialog
         open={openSelectDialog}
@@ -361,7 +360,6 @@ const Staff = () => {
           </DialogActions>
         </form>
       </Dialog>
-
       {/* View Dialog */}
       <Dialog
         open={openViewDialog}
@@ -371,19 +369,49 @@ const Staff = () => {
       >
         <DialogTitle>{t("User Details")}</DialogTitle>
         <DialogContent>
-          {selectedUser ? (
-            <Table>
-              <TableBody>
-                <TableRow>
-                  <TableCell>{t("Name")}</TableCell>
-                  <TableCell>{selectedUser.firstName}</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>{t("Email")}</TableCell>
-                  <TableCell>{selectedUser.email}</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+          {Array.isArray(selectedUser) && selectedUser.length > 0 ? (
+            <>
+              <Typography variant="subtitle1" gutterBottom>
+                {t("Name")}: {selectedUser[0].userName}
+              </Typography>
+              <Typography variant="subtitle1" gutterBottom>
+                {t("Email")}: {selectedUser[0].userEmail}
+              </Typography>
+              <Box sx={{ display: "flex", gap: 4 }}>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="subtitle2">{t("Category")}</Typography>
+                  <List
+                    style={{
+                      maxHeight: 100,
+                      overflow: "auto",
+                      border: "1px solid #ccc",
+                    }}
+                  >
+                    {selectedUser.map((assignment) => (
+                      <ListItem key={assignment.assignmentId}>
+                        <ListItemText primary={assignment.categoryName} />
+                      </ListItem>
+                    ))}
+                  </List>
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="subtitle2">{t("Role")}</Typography>
+                  <List
+                    style={{
+                      maxHeight: 100,
+                      overflow: "auto",
+                      border: "1px solid #ccc",
+                    }}
+                  >
+                    {selectedUser.map((assignment) => (
+                      <ListItem key={assignment.assignmentId}>
+                        <ListItemText primary={assignment.roleName} />
+                      </ListItem>
+                    ))}
+                  </List>
+                </Box>
+              </Box>
+            </>
           ) : (
             <p>{t("No user selected")}</p>
           )}

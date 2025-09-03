@@ -275,7 +275,7 @@ const CategoryManagementFromAdmin = () => {
       ),
     },
     {
-      title: "Priority Times",
+      title: "Priority Times In Hour",
       validationSchema: Yup.object({
         lowPriorityTime: Yup.number().required().positive().integer(),
         mediumPriorityTime: Yup.number().required().positive().integer(),

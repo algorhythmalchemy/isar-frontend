@@ -66,7 +66,7 @@ export default function CrudTable({
       return true;
     } catch (err) {
       const validationErrors = {};
-      err.inner.forEach((e) => {
+      err.inner?.forEach((e) => {
         validationErrors[e.path] = e.message;
       });
       setErrors(validationErrors);
