@@ -7,7 +7,7 @@ export default function CompletedAssessorsDetails() {
   return (
     <Box>
       <Head>
-        <title>Completed Assessors</title>
+        <title>Assessors</title>
       </Head>
       <AssessorsList />
     </Box>

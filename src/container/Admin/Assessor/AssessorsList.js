@@ -16,6 +16,8 @@ import {
   Box,
   Typography,
   IconButton,
+  TableContainer,
+  TablePagination,
 } from "@mui/material";
 
 import {
@@ -23,21 +25,33 @@ import {
   getAssessorDetails,
   rejectedAssessor,
 } from "@/lib/axiosApiServices";
-import AssessorDetailsAccordion from "./AssessorDetailsAccordion";
-import CloseIcon from "@mui/icons-material/Close";
+
 import AssessorDialog from "./AssessorDialog";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import SearchField from "@/components/SearchField";
 
 export default function AssessorsList() {
   const [users, setUsers] = useState(null);
   const [loading, setLoading] = useState(true); // loader for fetching data
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
   const { notify } = useNotifier();
 
-  const loadUsers = () => {
+  const loadUsers = (pageNo, size) => {
     setLoading(true);
-    getAssessorDetails()
+    getAssessorDetails(pageNo, size)
       .then((res) => {
         setUsers(res);
       })
@@ -61,8 +75,8 @@ export default function AssessorsList() {
   };
 
   useEffect(() => {
-    loadUsers();
-  }, []);
+    loadUsers(page, rowsPerPage);
+  }, [page, rowsPerPage]);
 
   const handleView = (user) => {
     setSelectedUser(user);
@@ -160,45 +174,61 @@ export default function AssessorsList() {
 
   return (
     <Box>
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableCell>Sr.No</TableCell>
-            <TableCell>Name</TableCell>
-            <TableCell>Email</TableCell>
-            <TableCell>Mobile</TableCell>
-            <TableCell>Actions</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {users && users?.data.length > 0 ? (
-            users?.data.map((user, index) => (
-              <TableRow key={user.userId}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell>{user.name}</TableCell>
-                <TableCell>{user.emailId}</TableCell>
-                <TableCell>{user.mobileNo}</TableCell>
-                <TableCell>
-                  <Button
-                    color="info"
-                    variant="contained"
-                    onClick={() => handleView(user)}
-                    size="small"
-                  >
-                    view
-                  </Button>
+      <TableContainer>
+        <SearchField onClear={() => {}} onSearch={() => {}} />
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>Sr.No</TableCell>
+              <TableCell>Name</TableCell>
+              <TableCell>Email</TableCell>
+              <TableCell>Mobile</TableCell>
+              <TableCell>Status</TableCell>
+              <TableCell>Actions</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {users && users?.data?.records?.length > 0 ? (
+              users?.data?.records?.map((user, index) => (
+                <TableRow key={user?.userId}>
+                  <TableCell>{index + 1}</TableCell>
+                  <TableCell>{user?.name}</TableCell>
+                  <TableCell>{user?.emailId}</TableCell>
+                  <TableCell>{user?.mobileNo}</TableCell>
+                  <TableCell>{user?.status}</TableCell>
+                  <TableCell>
+                    <Button
+                      color="info"
+                      variant="contained"
+                      onClick={() => handleView(user)}
+                      size="small"
+                    >
+                      view
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={6} align="center">
+                  No Data Found
                 </TableCell>
               </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell colSpan={5} align="center">
-                No Data Found
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
+            )}
+          </TableBody>
+        </Table>
+        {users && users?.data && (
+          <TablePagination
+            component="div"
+            count={users?.data?.totalItems || 0}
+            page={page}
+            onPageChange={handleChangePage}
+            rowsPerPage={rowsPerPage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+            disabled={loading}
+          />
+        )}
+      </TableContainer>
 
       {/* Use the new AssessorDialog */}
       <AssessorDialog
