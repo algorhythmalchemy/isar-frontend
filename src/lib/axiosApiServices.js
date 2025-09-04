@@ -156,6 +156,13 @@ export const fetchAllStates = async () => {
   const res = await axiosInstance(BASE_URL_MASTER).get(path);
   return res && res.data ? res.data : null;
 };
+
+export const fetchStateById = async (stateId) => {
+  const path = `state/fetchById/${stateId}`;
+  const res = await axiosInstance(BASE_URL_MASTER).get(path);
+  return res && res.data ? res.data : null;
+};
+
 export const fetchDistrictByStateId = async (stateId) => {
   const path = `district/fetchDistrictByStateId/${stateId}`;
   const res = await axiosInstance(BASE_URL_MASTER).get(path);

@@ -39,6 +39,8 @@ import BusinessIcon from "@mui/icons-material/Business";
 import SearchIcon from "@mui/icons-material/Search";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
+  fetchAllStates,
+  fetchStateById,
   createOrganisation,
   getAllOrganisations,
   deleteOrganisation,
@@ -67,6 +69,8 @@ const OrganisationManagement = () => {
     orgName: "",
     orgAddress: "",
     roleGroupId: "",
+    stateId: "",
+    zoneId: "",
   });
   const [errors, setErrors] = useState({});
   const [organisations, setOrganisations] = useState([]);
@@ -78,6 +82,8 @@ const OrganisationManagement = () => {
   const [orgToDelete, setOrgToDelete] = useState(null);
   const [editingOrg, setEditingOrg] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [states, setStates] = useState([]);
+  const [zones, setZones] = useState([]);
   const { notify } = useNotifier();
 
   // Table state
@@ -90,7 +96,48 @@ const OrganisationManagement = () => {
   useEffect(() => {
     fetchOrganisations();
     fetchRoleGroups();
+    fetchStates();
   }, []);
+
+  const fetchStates = async () => {
+    try {
+      const response = await fetchAllStates();
+      const fetchedStates = response?.data || response;
+      if (Array.isArray(fetchedStates)) {
+        setStates(fetchedStates);
+      } else {
+        setStates([]);
+      }
+    } catch (err) {
+      console.error("Failed to fetch states", err);
+      notify({
+        message: err?.message || "Failed to fetch states",
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+  };
+
+  const fetchZonesByState = async (stateId) => {
+    try {
+      const response = await fetchStateById(stateId);
+      const stateData = response?.data || response;
+
+      if (stateData?.zone) {
+        setZones([stateData.zone]);
+      } else {
+        setZones([]);
+      }
+    } catch (err) {
+      console.error("Failed to fetch zones", err);
+      notify({
+        message: err?.message || "Failed to fetch zone",
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      setZones([]);
+    }
+  };
 
   const fetchOrganisations = async () => {
     setLoading(true);
@@ -234,6 +281,8 @@ const OrganisationManagement = () => {
     roleGroupId: yup
       .string()
       .required("Please select a role group for the organisation"),
+    stateId: yup.string().required("Please select a state"),
+    zoneId: yup.string().required("Please select a zone"),
   });
 
   const handleInputChange = (field, value) => {
@@ -247,6 +296,12 @@ const OrganisationManagement = () => {
         ...prev,
         [field]: "",
       }));
+    }
+
+    // If state is changed, reset zone
+    if (field === "stateId") {
+      fetchZonesByState(value);
+      setFormData((prev) => ({ ...prev, zoneId: "" }));
     }
   };
 
@@ -377,12 +432,20 @@ const OrganisationManagement = () => {
       const orgDetails = response.data || response;
 
       if (orgDetails) {
+        // Fetch zones for this state before opening dialog
+        if (orgDetails.stateId) {
+          await fetchZonesByState(orgDetails.stateId);
+        }
+
         setFormData({
           id: orgDetails.id || "",
           orgName: orgDetails.orgName || "",
           orgAddress: orgDetails.orgAddress || "",
           roleGroupId: orgDetails.roleGroupId || "",
+          stateId: orgDetails.stateId || "",
+          zoneId: orgDetails.zoneId || "",
         });
+
         setEditingOrg(orgDetails);
         setEditDialogOpen(true);
       }
@@ -731,6 +794,64 @@ const OrganisationManagement = () => {
                     )}
                   </FormControl>
                 </Grid>
+
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                  <FormControl fullWidth error={!!errors.stateId}>
+                    <InputLabel>{t("State")}</InputLabel>
+                    <Select
+                      value={formData.stateId}
+                      onChange={(e) =>
+                        handleInputChange("stateId", e.target.value)
+                      }
+                      input={<OutlinedInput label="State" />}
+                      disabled={submitting}
+                    >
+                      {states.map((state) => (
+                        <MenuItem key={state.stateId} value={state.stateId}>
+                          {state.stateName}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {errors.stateId && (
+                      <Typography
+                        variant="caption"
+                        color="error"
+                        sx={{ ml: 2, mt: 0.5 }}
+                      >
+                        {errors.stateId}
+                      </Typography>
+                    )}
+                  </FormControl>
+                </Grid>
+
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                  <FormControl fullWidth error={!!errors.zoneId}>
+                    <InputLabel>{t("Zone")}</InputLabel>
+                    <Select
+                      value={formData.zoneId}
+                      onChange={(e) =>
+                        handleInputChange("zoneId", e.target.value)
+                      }
+                      input={<OutlinedInput label="Zone" />}
+                      disabled={!formData.stateId || submitting}
+                    >
+                      {zones.map((zone) => (
+                        <MenuItem key={zone.zoneId} value={zone.zoneId}>
+                          {zone.zoneName}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {errors.zoneId && (
+                      <Typography
+                        variant="caption"
+                        color="error"
+                        sx={{ ml: 2, mt: 0.5 }}
+                      >
+                        {errors.zoneId}
+                      </Typography>
+                    )}
+                  </FormControl>
+                </Grid>
               </Grid>
             </Box>
           </DialogContent>
@@ -831,6 +952,64 @@ const OrganisationManagement = () => {
                         sx={{ ml: 2, mt: 0.5 }}
                       >
                         {errors.roleGroupId}
+                      </Typography>
+                    )}
+                  </FormControl>
+                </Grid>
+
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                  <FormControl fullWidth error={!!errors.stateId}>
+                    <InputLabel>{t("State")}</InputLabel>
+                    <Select
+                      value={formData.stateId}
+                      onChange={(e) =>
+                        handleInputChange("stateId", e.target.value)
+                      }
+                      input={<OutlinedInput label="State" />}
+                      disabled={submitting}
+                    >
+                      {states.map((state) => (
+                        <MenuItem key={state.stateId} value={state.stateId}>
+                          {state.stateName}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {errors.stateId && (
+                      <Typography
+                        variant="caption"
+                        color="error"
+                        sx={{ ml: 2, mt: 0.5 }}
+                      >
+                        {errors.stateId}
+                      </Typography>
+                    )}
+                  </FormControl>
+                </Grid>
+
+                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                  <FormControl fullWidth error={!!errors.zoneId}>
+                    <InputLabel>{t("Zone")}</InputLabel>
+                    <Select
+                      value={formData.zoneId}
+                      onChange={(e) =>
+                        handleInputChange("zoneId", e.target.value)
+                      }
+                      input={<OutlinedInput label="Zone" />}
+                      disabled={!formData.stateId || submitting}
+                    >
+                      {zones.map((zone) => (
+                        <MenuItem key={zone.zoneId} value={zone.zoneId}>
+                          {zone.zoneName}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {errors.zoneId && (
+                      <Typography
+                        variant="caption"
+                        color="error"
+                        sx={{ ml: 2, mt: 0.5 }}
+                      >
+                        {errors.zoneId}
                       </Typography>
                     )}
                   </FormControl>
