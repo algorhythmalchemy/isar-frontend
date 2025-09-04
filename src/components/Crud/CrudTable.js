@@ -180,9 +180,15 @@ export default function CrudTable({
       {/* Form Dialog */}
       <Dialog
         open={openDialog}
-        onClose={handleCloseAll}
+        onClose={(event, reason) => {
+          // Prevent closing on backdrop click or Escape
+          if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+            handleCloseAll();
+          }
+        }}
         fullWidth
         maxWidth="sm"
+        disableEscapeKeyDown
       >
         <DialogTitle>
           {editingRow ? t("Edit Entry") : t("Add Entry")} -{" "}
@@ -209,7 +215,12 @@ export default function CrudTable({
       {/* Confirmation Dialog */}
       <Dialog
         open={confirmationDialogOpen}
-        onClose={() => setConfirmationDialogOpen(false)}
+        onClose={(event, reason) => {
+          if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+            setConfirmationDialogOpen(false);
+          }
+        }}
+        disableEscapeKeyDown
       >
         <DialogTitle>{t("Confirmation")}</DialogTitle>
         <DialogContent>

@@ -1530,3 +1530,10 @@ export const searchAssessorDetails = async (query) => {
   const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
   return res?.data ?? null;
 };
+
+export const getTicketForAdmin = async () => {
+  const token = getAuthToken();
+  const path = "ticketing/tickets/fetch/all/admin";
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};

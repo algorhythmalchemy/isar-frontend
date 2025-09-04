@@ -25,6 +25,7 @@ import * as Yup from "yup";
 import Image from "next/image";
 import DialogContentText from "@mui/material/DialogContentText";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
+import NaaCLoader from "@/components/NaaCLoader";
 const timeAgo = (dateString) => {
   const now = new Date();
   const commentDate = new Date(dateString);
@@ -58,6 +59,7 @@ const ViewTicket = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [markSolvedOpen, setMarkSolvedOpen] = useState(false);
   const [markSolvedText, setMarkSolvedText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!ticketId) return;
@@ -129,7 +131,7 @@ const ViewTicket = () => {
       return;
     }
 
-    const userId = "06351368-acd5-467d-b5a8-68f136acf2ce"; // your actual user id here
+    const userId = "06351368-acd5-467d-b5a8-68f136acf2ce"; // your actual user id
 
     try {
       const payload = {
@@ -141,14 +143,23 @@ const ViewTicket = () => {
 
       const res = await ReplayMeassageTicket(payload);
 
+      // Clear fields
       setNewComment("");
-      setCommentImageId(null); // clear after send
+      setCommentImageId(null);
+      setErrorMessage("");
 
-      // Refresh data
+      // Refresh replies
       const updated = await GetReplayDataAdmin(ticketId);
       setReplayData(updated?.data);
     } catch (error) {
       console.error("Failed to send comment", error);
+
+      // Extract message from error response
+      const apiMessage =
+        error?.response?.data?.data?.message ||
+        "Something went wrong. Please try again.";
+
+      setErrorMessage(apiMessage);
     }
   };
 
@@ -169,6 +180,7 @@ const ViewTicket = () => {
 
   // Preview image handler
   const handlePreview = async (e, mediaId) => {
+    setLoading(true);
     e.preventDefault();
     try {
       const result = await PreviewFile(String(mediaId));
@@ -181,6 +193,7 @@ const ViewTicket = () => {
     } catch (err) {
     } finally {
       setPreviewOpen(true);
+      setLoading(false);
     }
   };
 
@@ -422,6 +435,7 @@ const ViewTicket = () => {
               disabled={replayData.status === "CLOSED"}
             />
           </Button>
+          {loading && <NaaCLoader />}
           {commentImageId && (
             <Button
               sx={{ ml: 2 }}
@@ -436,7 +450,8 @@ const ViewTicket = () => {
           <Dialog
             open={previewOpen}
             onClose={() => setPreviewOpen(false)}
-            maxWidth="xs"
+            fullScreen
+            // maxWidth="xs"
           >
             <DialogTitle>{t("Image Preview")}</DialogTitle>
             <DialogContent>
@@ -445,14 +460,14 @@ const ViewTicket = () => {
                   component="img"
                   src={seeImage}
                   alt="Preview"
-                  sx={{ width: "100%" }}
+                  sx={{ width: "100%", height: "100%", objectFit: "contain" }}
                 />
               ) : (
                 <Typography>{t("No image to preview")}</Typography>
               )}
             </DialogContent>
             <DialogActions>
-              <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button>
+              {/* <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button> */}
               <Button onClick={() => setPreviewOpen(false)} variant="contained">
                 {t("Close")}
               </Button>
@@ -478,6 +493,10 @@ const ViewTicket = () => {
             >
               {t("Send")}
             </button>
+            {errorMessage && (
+              <div style={{ color: "red", marginTop: 8 }}>{errorMessage}</div>
+            )}
+
             <button
               onClick={handleMarkAsSolved}
               disabled={replayData.status === "CLOSED"}
