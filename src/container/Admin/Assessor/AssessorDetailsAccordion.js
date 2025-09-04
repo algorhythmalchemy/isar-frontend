@@ -8,10 +8,13 @@ import {
   Grid,
   Paper,
   Box,
+  Button,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { getAssessorDetailsById } from "@/lib/axiosApiServices";
-
+import { getAssessorDetailsById, PreviewFile } from "@/lib/axiosApiServices";
+import NaaCLoader from "@/components/NaaCLoader";
+import { useTranslation } from "react-i18next";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 // ✅ Reusable Section Renderer
 function AccordionSection({ title, children }) {
   return (
@@ -26,6 +29,8 @@ function AccordionSection({ title, children }) {
 
 export default function AssessorDetailsAccordion({ uid }) {
   const [userData, setUserData] = useState(null);
+  const { t } = useTranslation();
+  const [isPreviewing, setIsPreviewing] = useState(false);
 
   useEffect(() => {
     // Replace with actual API call
@@ -36,6 +41,62 @@ export default function AssessorDetailsAccordion({ uid }) {
     };
     fetchData();
   }, []);
+
+  // Helper to format values for display
+  const formatDisplayValue = (value, fieldType) => {
+    if (value === null || value === undefined || value === "") return "N/A";
+    if (fieldType === "file") {
+      const handlePreview = async (e) => {
+        e.preventDefault();
+        setIsPreviewing(true);
+
+        try {
+          const mediaId = String(value);
+
+          if (!mediaId) {
+            alert("Invalid file reference.");
+            return;
+          }
+          const result = await PreviewFile(mediaId);
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            alert("File not available for preview.");
+          }
+        } catch (err) {
+          alert("Failed to preview file.");
+        } finally {
+          setIsPreviewing(false);
+        }
+      };
+
+      return (
+        <React.Fragment>
+          {isPreviewing && <NaaCLoader />}
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<OpenInNewIcon />}
+            onClick={handlePreview}
+            loading={isPreviewing}
+          >
+            {t("View_File")}
+          </Button>
+        </React.Fragment>
+      );
+    }
+    if (fieldType === "date") {
+      if (!value) return "N/A";
+      if (dayjs(value, ["MM-YYYY", "MMM YYYY", "YYYY"], true)?.isValid()) {
+        return value;
+      }
+      if (dayjs(value)?.isValid()) return dayjs(value).format("DD-MM-YYYY");
+      return String(value);
+    }
+    if (fieldType === "boolean") return value ? "Yes" : "No";
+    return String(value);
+  };
 
   if (!userData) return <Typography>Loading...</Typography>;
 
@@ -62,6 +123,13 @@ export default function AssessorDetailsAccordion({ uid }) {
                     <Typography>
                       State: {userData?.basicDetails?.stateMaster?.stateCode}
                     </Typography>
+                    <Box mt={0.5}>
+                      <span>Photo : </span>
+                      {formatDisplayValue(
+                        userData && userData?.basicDetails?.photoId,
+                        "file"
+                      )}
+                    </Box>
                   </Paper>
                 </Grid>
               </Grid>
@@ -76,6 +144,14 @@ export default function AssessorDetailsAccordion({ uid }) {
               </Typography>
               <Typography>
                 Email: {userData?.contactDetails?.permanentEmail}
+              </Typography>
+              <Typography>
+                Alternate Mobile:{" "}
+                {userData?.contactDetails?.altMobileNumber || "NA"}
+              </Typography>
+              <Typography>
+                Alternate Email:{" "}
+                {userData?.contactDetails?.officialEmail || "NA"}
               </Typography>
               <Grid container spacing={2} sx={{ mt: 1 }}>
                 {userData?.contactDetails?.address.map((addr) => (
@@ -110,6 +186,9 @@ export default function AssessorDetailsAccordion({ uid }) {
               <Typography>
                 Relationship: {userData?.emergencyContact?.relationship}
               </Typography>
+              <Typography variant="subtitle1">
+                Address: {userData?.emergencyContact?.address}
+              </Typography>
             </AccordionSection>
           </Grid>
 
@@ -120,18 +199,39 @@ export default function AssessorDetailsAccordion({ uid }) {
                 Highest Qualification:{" "}
                 {
                   userData?.qualificationDetails?.highestQualificationMaster
-                    .highestQualificationName
+                    ?.highestQualificationName
                 }
               </Typography>
               <Typography>
-                Specialization:{" "}
+                Field Specialization:{" "}
                 {
                   userData?.qualificationDetails?.fieldSpecializationMaster
                     ?.fieldSpecializationName
                 }
               </Typography>
+              <Typography>
+                Subject Specialization:{" "}
+                {
+                  userData?.qualificationDetails?.subjectSpecializationMaster
+                    ?.subSpecializationName
+                }
+              </Typography>
+              <Typography>
+                Qualification ID:{" "}
+                {userData?.qualificationDetails?.qualificationId}
+              </Typography>
+              <Typography>
+                Last Updated:{" "}
+                {userData?.qualificationDetails?.localDateTime
+                  ? new Date(
+                      userData.qualificationDetails.localDateTime
+                    ).toLocaleString()
+                  : "N/A"}
+              </Typography>
+
+              {/* Academic Qualifications List */}
               <Grid container spacing={2} sx={{ mt: 1 }}>
-                {userData?.qualificationDetails?.academicQualifications.map(
+                {userData?.qualificationDetails?.academicQualifications?.map(
                   (q) => (
                     <Grid
                       size={{ xs: 12 }}
@@ -143,6 +243,10 @@ export default function AssessorDetailsAccordion({ uid }) {
                         <Typography>University: {q?.university}</Typography>
                         <Typography>Year: {q?.year}</Typography>
                         <Typography>Subject: {q?.subject}</Typography>
+                        <Typography>
+                          Academic Qualification ID:{" "}
+                          {q?.academicQualificationId}
+                        </Typography>
                       </Paper>
                     </Grid>
                   )
@@ -161,10 +265,62 @@ export default function AssessorDetailsAccordion({ uid }) {
                 Institution: {userData?.professionalDetails?.institutionName}
               </Typography>
               <Typography>
-                Designation: {userData?.professionalDetails?.highestDesignation}
+                Designation:{" "}
+                {
+                  userData?.professionalDetails?.highestDesignationMaster
+                    ?.highestDesignationName
+                }
+              </Typography>
+              <Typography>
+                Institution Type:{" "}
+                {userData?.professionalDetails?.institutionType}
+              </Typography>
+              <Typography>
+                AISHE ID: {userData?.professionalDetails?.aisheId || "N/A"}
+              </Typography>
+              <Typography>
+                Accredited:{" "}
+                {userData?.professionalDetails?.isAccredited ? "Yes" : "No"}
+              </Typography>
+              <Typography>
+                State: {userData?.professionalDetails?.stateMaster?.stateName} (
+                {userData?.professionalDetails?.stateMaster?.stateCode})
               </Typography>
               <Typography>
                 City: {userData?.professionalDetails?.institutionCity}
+              </Typography>
+              <Typography>
+                Start Date:{" "}
+                {userData?.professionalDetails?.startDate
+                  ? new Date(
+                      userData.professionalDetails.startDate
+                    ).toLocaleDateString()
+                  : "N/A"}
+              </Typography>
+              <Typography>
+                Official Website:{" "}
+                <a
+                  href={userData?.professionalDetails?.officialWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {userData?.professionalDetails?.officialWebsite}
+                </a>
+              </Typography>
+              <Typography>
+                Proof Document ID:{" "}
+                {formatDisplayValue(
+                  userData && userData?.professionalDetails?.proofDocumentId,
+                  "file"
+                )}
+              </Typography>
+              <Typography>
+                Last Updated:{" "}
+                {userData?.professionalDetails?.localDateTime
+                  ? new Date(
+                      userData.professionalDetails.localDateTime
+                    ).toLocaleString()
+                  : "N/A"}
               </Typography>
             </AccordionSection>
           </Grid>
@@ -173,7 +329,11 @@ export default function AssessorDetailsAccordion({ uid }) {
           <Grid size={{ xs: 12 }}>
             <AccordionSection title="Curriculum Vitae">
               <Typography>
-                CV File ID: {userData?.curriculumVitae?.cvFileId}
+                CV File ID:&nbsp;
+                {formatDisplayValue(
+                  userData && userData?.curriculumVitae?.cvFileId,
+                  "file"
+                )}
               </Typography>
               <Typography>
                 Updated: {userData?.curriculumVitae?.updatedAt}
