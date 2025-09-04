@@ -125,8 +125,13 @@ const OrganisationManagement = () => {
 
       if (stateData?.zone) {
         setZones([stateData.zone]);
+        setFormData((prev) => ({
+          ...prev,
+          zoneId: stateData.zone.zoneId,
+        }));
       } else {
         setZones([]);
+        setFormData((prev) => ({ ...prev, zoneId: "" }));
       }
     } catch (err) {
       console.error("Failed to fetch zones", err);
@@ -136,6 +141,7 @@ const OrganisationManagement = () => {
         anchorOrigin: { vertical: "bottom", horizontal: "right" },
       });
       setZones([]);
+      setFormData((prev) => ({ ...prev, zoneId: "" }));
     }
   };
 
@@ -298,10 +304,8 @@ const OrganisationManagement = () => {
       }));
     }
 
-    // If state is changed, reset zone
-    if (field === "stateId") {
+    if (field === "stateId" && value) {
       fetchZonesByState(value);
-      setFormData((prev) => ({ ...prev, zoneId: "" }));
     }
   };
 
@@ -706,7 +710,7 @@ const OrganisationManagement = () => {
         <Dialog
           open={addDialogOpen}
           onClose={handleAddDialogClose}
-          maxWidth="sm"
+          maxWidth="lg"
           fullWidth
           aria-labelledby="add-dialog-title"
         >
@@ -719,6 +723,7 @@ const OrganisationManagement = () => {
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
               <Grid container spacing={2}>
+                {/* Organisation Name */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
@@ -739,6 +744,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
+                {/* Organisation Address */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
@@ -763,6 +769,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
+                {/* Role Group */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
                     <InputLabel>{t("Role Group")}</InputLabel>
@@ -795,6 +802,7 @@ const OrganisationManagement = () => {
                   </FormControl>
                 </Grid>
 
+                {/* State */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.stateId}>
                     <InputLabel>{t("State")}</InputLabel>
@@ -823,35 +831,7 @@ const OrganisationManagement = () => {
                     )}
                   </FormControl>
                 </Grid>
-
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                  <FormControl fullWidth error={!!errors.zoneId}>
-                    <InputLabel>{t("Zone")}</InputLabel>
-                    <Select
-                      value={formData.zoneId}
-                      onChange={(e) =>
-                        handleInputChange("zoneId", e.target.value)
-                      }
-                      input={<OutlinedInput label="Zone" />}
-                      disabled={!formData.stateId || submitting}
-                    >
-                      {zones.map((zone) => (
-                        <MenuItem key={zone.zoneId} value={zone.zoneId}>
-                          {zone.zoneName}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                    {errors.zoneId && (
-                      <Typography
-                        variant="caption"
-                        color="error"
-                        sx={{ ml: 2, mt: 0.5 }}
-                      >
-                        {errors.zoneId}
-                      </Typography>
-                    )}
-                  </FormControl>
-                </Grid>
+                <input type="hidden" name="zoneId" value={formData.zoneId} />
               </Grid>
             </Box>
           </DialogContent>
@@ -875,7 +855,7 @@ const OrganisationManagement = () => {
         <Dialog
           open={editDialogOpen}
           onClose={handleEditDialogClose}
-          maxWidth="sm"
+          maxWidth="lg"
           fullWidth
           aria-labelledby="edit-dialog-title"
         >
@@ -888,6 +868,7 @@ const OrganisationManagement = () => {
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
               <Grid container spacing={2}>
+                {/* Organisation Name */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
@@ -904,6 +885,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
+                {/* Organisation Address */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <TextField
                     fullWidth
@@ -925,6 +907,7 @@ const OrganisationManagement = () => {
                   />
                 </Grid>
 
+                {/* Role Group */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
                     <InputLabel>{t("Role Group")}</InputLabel>
@@ -957,6 +940,7 @@ const OrganisationManagement = () => {
                   </FormControl>
                 </Grid>
 
+                {/* State */}
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                   <FormControl fullWidth error={!!errors.stateId}>
                     <InputLabel>{t("State")}</InputLabel>
@@ -986,34 +970,7 @@ const OrganisationManagement = () => {
                   </FormControl>
                 </Grid>
 
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                  <FormControl fullWidth error={!!errors.zoneId}>
-                    <InputLabel>{t("Zone")}</InputLabel>
-                    <Select
-                      value={formData.zoneId}
-                      onChange={(e) =>
-                        handleInputChange("zoneId", e.target.value)
-                      }
-                      input={<OutlinedInput label="Zone" />}
-                      disabled={!formData.stateId || submitting}
-                    >
-                      {zones.map((zone) => (
-                        <MenuItem key={zone.zoneId} value={zone.zoneId}>
-                          {zone.zoneName}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                    {errors.zoneId && (
-                      <Typography
-                        variant="caption"
-                        color="error"
-                        sx={{ ml: 2, mt: 0.5 }}
-                      >
-                        {errors.zoneId}
-                      </Typography>
-                    )}
-                  </FormControl>
-                </Grid>
+                <input type="hidden" name="zoneId" value={formData.zoneId} />
               </Grid>
             </Box>
           </DialogContent>
