@@ -27,16 +27,12 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useAuth } from "@/context/AuthContext";
 import {
-  getAdminTicketes,
-  ReslovedDataAdmin,
   UploadImges,
   PreviewFile,
   ReplayMeassageTicket,
-  GetReplayDataAdmin,
   getTicketCategory,
   getTicketForAdmin,
 } from "@/lib/axiosApiServices";
-// import AdminReplyDialog from "./AdminReplyDialog";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 const priorityOptions = ["low", "medium", "high", "urgent"];
@@ -408,12 +404,6 @@ export default function TicketOverview() {
           </TableBody>
         </Table>
       </TableContainer>
-
-      {/* <AdminReplyDialog
-        open={open}
-        handleToCloseReplay={handleClose}
-        data={replayData}
-      /> */}
 
       {/* Image Preview Dialog */}
       <Dialog

@@ -462,7 +462,7 @@ export default function TicketRaisingPage() {
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button>
+          {/* <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button> */}
           <Button onClick={() => setPreviewOpen(false)} variant="contained">
             {t("Close")}
           </Button>

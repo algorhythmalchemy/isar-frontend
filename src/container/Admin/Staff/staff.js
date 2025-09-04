@@ -289,7 +289,12 @@ const Staff = () => {
       {/* select Dialog */}
       <Dialog
         open={openSelectDialog}
-        onClose={handleClose}
+        // onClose={handleClose}
+        onClose={(event, reason) => {
+          if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+            handleClose(false);
+          }
+        }}
         fullWidth
         maxWidth="sm"
       >
@@ -363,7 +368,12 @@ const Staff = () => {
       {/* View Dialog */}
       <Dialog
         open={openViewDialog}
-        onClose={handleClose}
+        // onClose={handleClose}
+        onClose={(event, reason) => {
+          if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+            handleClose(false);
+          }
+        }}
         fullWidth
         maxWidth="sm"
       >
