@@ -54,6 +54,17 @@ export default function TicketRaisingPage() {
   const [replayMeassage, setReplayMeassage] = useState(false);
   const [replayData, setReplayData] = useState([]);
   const router = useRouter();
+
+  const priorityColors = {
+    low: "#198754 ",
+    medium: " #ffc107",
+    high: "#0d6efd ",
+    urgent: "#dc3545 ",
+  };
+  const statusColors = {
+    open: "#198754 ",
+    closed: "#ffc107",
+  };
   const handleToCloseReplay = () => {
     setReplayMeassage(false);
   };
@@ -238,6 +249,7 @@ export default function TicketRaisingPage() {
                 t("Image"),
                 t("Priority"),
                 t("Status"),
+                t("Action"),
               ].map((hdr) => (
                 <TableCell
                   key={hdr}
@@ -288,8 +300,23 @@ export default function TicketRaisingPage() {
                       "NA"
                     )}
                   </TableCell>
-                  <TableCell sx={{ borderRight: 1, borderColor: "divider" }}>
+                  <TableCell
+                    sx={{
+                      borderRight: 1,
+                      borderColor: "divider",
+                      color: priorityColors[row.priority.toLowerCase()],
+                    }}
+                  >
                     {row.priority}
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderRight: 1,
+                      borderColor: "divider",
+                      color: statusColors[row.status.toLowerCase()],
+                    }}
+                  >
+                    {row.status}
                   </TableCell>
                   <TableCell>
                     <Button

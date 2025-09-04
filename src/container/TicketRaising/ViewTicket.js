@@ -26,6 +26,7 @@ import Image from "next/image";
 import DialogContentText from "@mui/material/DialogContentText";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import NaaCLoader from "@/components/NaaCLoader";
+import { useAuth } from "@/context/AuthContext";
 const timeAgo = (dateString) => {
   const now = new Date();
   const commentDate = new Date(dateString);
@@ -60,6 +61,9 @@ const ViewTicket = () => {
   const [markSolvedOpen, setMarkSolvedOpen] = useState(false);
   const [markSolvedText, setMarkSolvedText] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const { userInfo } = useAuth();
+
+  console.log(userInfo, "userInfo");
 
   useEffect(() => {
     if (!ticketId) return;
@@ -547,25 +551,28 @@ const ViewTicket = () => {
                 </DialogActions>
               </Dialog>
             </button>
-            <button
-              onClick={() => setDialogOpen(true)}
-              disabled={replayData.status === "CLOSED"}
-              style={{
-                marginTop: 20,
-                marginLeft: "20px",
-                padding: "8px 16px",
-                backgroundColor:
-                  replayData.status === "CLOSED" ? "#aaa" : "#c4762dff",
-                color: "#fff",
-                border: "none",
-                borderRadius: 4,
-                cursor:
-                  replayData.status === "CLOSED" ? "not-allowed" : "pointer",
-                fontWeight: "bold",
-              }}
-            >
-              {t("Escalate")}
-            </button>
+            {(userInfo?.instRole === "admin" ||
+              userInfo?.instRole === "irbaadmin") && (
+              <button
+                onClick={() => setDialogOpen(true)}
+                disabled={replayData.status === "CLOSED"}
+                style={{
+                  marginTop: 20,
+                  marginLeft: "20px",
+                  padding: "8px 16px",
+                  backgroundColor:
+                    replayData.status === "CLOSED" ? "#aaa" : "#c4762dff",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: 4,
+                  cursor:
+                    replayData.status === "CLOSED" ? "not-allowed" : "pointer",
+                  fontWeight: "bold",
+                }}
+              >
+                {t("Escalate")}
+              </button>
+            )}
 
             <Dialog
               open={dialogOpen}
@@ -691,7 +698,7 @@ const ViewTicket = () => {
                 </Button>
               </td>
             </tr>
-            <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+            <Dialog open={open} onClose={handleClose} maxWidth="sm" fullScreen>
               <DialogTitle>{t("Image Preview")}</DialogTitle>
               <DialogContent>
                 {seeImage ? (
@@ -699,12 +706,18 @@ const ViewTicket = () => {
                     component="img"
                     src={seeImage}
                     alt="Preview"
-                    sx={{ width: "100%" }}
+                    sx={{ width: "100%", height: "100%", objectFit: "contain" }}
                   />
                 ) : (
                   <Typography>{t("No image to preview")}</Typography>
                 )}
               </DialogContent>
+              <DialogActions>
+                {/* <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button> */}
+                <Button onClick={() => handleClose(false)} variant="contained">
+                  {t("Close")}
+                </Button>
+              </DialogActions>
             </Dialog>
           </tbody>
         </table>
