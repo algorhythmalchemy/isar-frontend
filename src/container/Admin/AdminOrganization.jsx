@@ -722,9 +722,9 @@ const OrganisationManagement = () => {
           </DialogTitle>
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
-              <Grid container spacing={2}>
+              <Grid container spacing={2} direction="column">
                 {/* Organisation Name */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <TextField
                     fullWidth
                     label={t("Organisation Name")}
@@ -745,7 +745,7 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 {/* Organisation Address */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <TextField
                     fullWidth
                     label={t("Organisation Address")}
@@ -770,7 +770,7 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 {/* Role Group */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
                     <InputLabel>{t("Role Group")}</InputLabel>
                     <Select
@@ -803,7 +803,7 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 {/* State */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <FormControl fullWidth error={!!errors.stateId}>
                     <InputLabel>{t("State")}</InputLabel>
                     <Select
@@ -831,6 +831,8 @@ const OrganisationManagement = () => {
                     )}
                   </FormControl>
                 </Grid>
+
+                {/* Hidden Zone */}
                 <input type="hidden" name="zoneId" value={formData.zoneId} />
               </Grid>
             </Box>
@@ -867,9 +869,9 @@ const OrganisationManagement = () => {
           </DialogTitle>
           <DialogContent>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
-              <Grid container spacing={2}>
+              <Grid container spacing={2} direction="column">
                 {/* Organisation Name */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <TextField
                     fullWidth
                     label={t("Organisation Name")}
@@ -879,14 +881,18 @@ const OrganisationManagement = () => {
                       handleInputChange("orgName", e.target.value.trimStart())
                     }
                     error={!!errors.orgName}
-                    helperText={errors.orgName}
+                    helperText={
+                      errors.orgName || t("Enter the full organisation name")
+                    }
                     required
                     disabled={submitting}
+                    placeholder="e.g., Dean Organisation"
+                    autoFocus
                   />
                 </Grid>
 
                 {/* Organisation Address */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <TextField
                     fullWidth
                     label={t("Organisation Address")}
@@ -901,14 +907,17 @@ const OrganisationManagement = () => {
                       )
                     }
                     error={!!errors.orgAddress}
-                    helperText={errors.orgAddress}
+                    helperText={
+                      errors.orgAddress || t("Enter the organisation's address")
+                    }
                     required
                     disabled={submitting}
+                    placeholder="Enter the complete address"
                   />
                 </Grid>
 
                 {/* Role Group */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <FormControl fullWidth error={!!errors.roleGroupId}>
                     <InputLabel>{t("Role Group")}</InputLabel>
                     <Select
@@ -941,7 +950,7 @@ const OrganisationManagement = () => {
                 </Grid>
 
                 {/* State */}
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <FormControl fullWidth error={!!errors.stateId}>
                     <InputLabel>{t("State")}</InputLabel>
                     <Select
@@ -970,6 +979,7 @@ const OrganisationManagement = () => {
                   </FormControl>
                 </Grid>
 
+                {/* Hidden Zone */}
                 <input type="hidden" name="zoneId" value={formData.zoneId} />
               </Grid>
             </Box>
