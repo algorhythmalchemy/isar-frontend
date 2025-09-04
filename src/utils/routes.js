@@ -120,6 +120,9 @@ const routes = {
 
   //Staff Routes
   STAFF: "/ticket/staff",
+
+  //issues management from admin side Routes
+  TICKET_OVERVIEW: "/ticket/overview",
 };
 
 export default routes;

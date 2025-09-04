@@ -378,17 +378,17 @@ const routesConfig = {
   [routes?.TICKET_RAISING]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.HEI, ROLES?.ADMIN],
+    allowedRoles: [ROLES?.HEI],
   },
   [routes?.TICKET_RESLOVED]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.IRBAADMIN, ROLES?.ADMIN],
+    allowedRoles: [ROLES?.IRBAADMIN],
   },
   [routes?.TICKET_VIEW]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.IRBAADMIN, ROLES?.HEI],
+    allowedRoles: [ROLES?.IRBAADMIN, ROLES?.HEI, ROLES?.ADMIN],
   },
   [routes?.ADMIN_24_7]: {
     guestOnly: false,
@@ -421,6 +421,11 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.IRBAADMIN, ROLES?.ADMIN],
+  },
+  [routes?.TICKET_OVERVIEW]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
   },
 };
 
