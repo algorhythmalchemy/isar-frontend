@@ -832,19 +832,18 @@ const ManageUser = () => {
       <Dialog
         open={dialogOpen}
         onClose={handleDialogClose}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
         PaperProps={{ sx: { borderRadius: "16px" } }}
       >
         <DialogHeader>
-          <PersonIcon />
           {editMode ? t("Edit User Details") : t("Create New User")}
         </DialogHeader>
 
         <form onSubmit={formik.handleSubmit}>
           <DialogContent sx={{ py: 3, px: 3 }}>
-            <Grid container spacing={3}>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <Grid container spacing={3} direction="column">
+              <Grid item xs={12}>
                 <TextField
                   fullWidth
                   name="firstName"
@@ -862,7 +861,8 @@ const ManageUser = () => {
                   size="small"
                 />
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+
+              <Grid item xs={12}>
                 <TextField
                   fullWidth
                   name="lastName"
@@ -878,7 +878,8 @@ const ManageUser = () => {
                   size="small"
                 />
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+
+              <Grid item xs={12}>
                 <TextField
                   fullWidth
                   name="email"
@@ -894,7 +895,8 @@ const ManageUser = () => {
                   disabled={editMode}
                 />
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+
+              <Grid item xs={12}>
                 <TextField
                   fullWidth
                   name="mobile"
@@ -920,7 +922,8 @@ const ManageUser = () => {
                   }}
                 />
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+
+              <Grid item xs={12}>
                 <FormControl
                   fullWidth
                   size="small"
@@ -945,7 +948,8 @@ const ManageUser = () => {
                   )}
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+
+              <Grid item xs={12}>
                 <FormControl
                   fullWidth
                   size="small"
@@ -976,7 +980,7 @@ const ManageUser = () => {
               </Grid>
 
               {editMode && (
-                <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <Grid item xs={12}>
                   <FormControl
                     fullWidth
                     size="small"
