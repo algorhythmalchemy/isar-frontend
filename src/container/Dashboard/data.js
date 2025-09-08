@@ -171,8 +171,8 @@ export const sidebarItems = [
     type: "accordion",
     roles: [ROLES?.ADMIN],
     children: [
-      { text: "Role Management", path: routes?.ROLES },
       { text: "Category Management", path: routes?.CATEGORY },
+      { text: "Role Management", path: routes?.ROLES },
       { text: "Staff Management", path: routes?.STAFF },
       { text: "Ticket Overview", path: routes?.TICKET_OVERVIEW },
     ],

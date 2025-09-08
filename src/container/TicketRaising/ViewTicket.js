@@ -688,16 +688,19 @@ const ViewTicket = () => {
               </td>
               <td>{replayData.categoryName}</td>
             </tr>
-            <tr>
-              <td style={{ fontWeight: "bold", padding: "6px 0" }}>
-                {t("Image")}
-              </td>
-              <td>
-                <Button variant="outlined" onClick={handleClickOpen}>
-                  {t("See Image")}
-                </Button>
-              </td>
-            </tr>
+            {replayData.mediaIds && replayData.mediaIds.length > 0 && (
+              <tr>
+                <td style={{ fontWeight: "bold", padding: "6px 0" }}>
+                  {t("Image")}
+                </td>
+                <td>
+                  <Button variant="outlined" onClick={handleClickOpen}>
+                    {t("See Image")}
+                  </Button>
+                </td>
+              </tr>
+            )}
+
             <Dialog open={open} onClose={handleClose} maxWidth="sm" fullScreen>
               <DialogTitle>{t("Image Preview")}</DialogTitle>
               <DialogContent>

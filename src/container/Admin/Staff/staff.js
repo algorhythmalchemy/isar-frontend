@@ -25,6 +25,7 @@ import {
   List,
   ListItem,
   ListItemText,
+  TablePagination,
 } from "@mui/material";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useFormik } from "formik";
@@ -47,6 +48,8 @@ const Staff = () => {
   const [openViewDialog, setOpenViewDialog] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [selectedAssignment, setSelectedAssignment] = useState(null);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
   const { notify } = useNotifier();
   // Fetch user data on mount
   useEffect(() => {
@@ -93,6 +96,7 @@ const Staff = () => {
       });
 
       setFilteredRows(filtered);
+      setPage(0);
     }
   }, [searchText, rows]);
 
@@ -199,6 +203,16 @@ const Staff = () => {
     },
   });
 
+  // Pagination functions
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
@@ -241,41 +255,45 @@ const Staff = () => {
           </TableHead>
           <TableBody>
             {filteredRows.length > 0 ? (
-              filteredRows.map((user, index) => {
-                const key =
-                  user.userId?.toString() || user.email || `user-row-${index}`; // fallback unique key
+              filteredRows
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((user, index) => {
+                  const key =
+                    user.userId?.toString() ||
+                    user.email ||
+                    `user-row-${index}`;
 
-                return (
-                  <TableRow key={key}>
-                    <TableCell>{user.userId}</TableCell>
-                    <TableCell>{user.firstName}</TableCell>
-                    <TableCell>{user.email}</TableCell>
-                    <TableCell>
-                      {user.roleMaster?.roleGroup?.roleGroupName}
-                    </TableCell>
-                    <TableCell>
-                      <Button
-                        variant="contained"
-                        color="primary"
-                        size="small"
-                        onClick={() => handleSelect(user)}
-                        sx={{ mr: 1 }}
-                      >
-                        {t("Select")}
-                      </Button>
-                      <Button
-                        key={user.id}
-                        variant="outlined"
-                        color="secondary"
-                        size="small"
-                        onClick={() => handleView(user)}
-                      >
-                        {t("View")}
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                );
-              })
+                  return (
+                    <TableRow key={key}>
+                      <TableCell>{user.userId}</TableCell>
+                      <TableCell>{user.firstName}</TableCell>
+                      <TableCell>{user.email}</TableCell>
+                      <TableCell>
+                        {user.roleMaster?.roleGroup?.roleGroupName}
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          variant="contained"
+                          color="primary"
+                          size="small"
+                          onClick={() => handleSelect(user)}
+                          sx={{ mr: 1 }}
+                        >
+                          {t("Select")}
+                        </Button>
+                        <Button
+                          key={user.id}
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          onClick={() => handleView(user)}
+                        >
+                          {t("View")}
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
             ) : (
               <TableRow>
                 <TableCell colSpan={6} align="center">
@@ -427,6 +445,19 @@ const Staff = () => {
           <Button onClick={handleClose}>{t("Close")}</Button>
         </DialogActions>
       </Dialog>
+      {/* Pagination */}
+      <TablePagination
+        rowsPerPageOptions={[5, 10, 25]}
+        component="div"
+        rowsPerPage={rowsPerPage}
+        page={page}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+        sx={{
+          borderTop: "1px solid",
+          borderColor: "divider",
+        }}
+      />
     </Box>
   );
 };
