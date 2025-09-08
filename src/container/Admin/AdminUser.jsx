@@ -70,10 +70,21 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useTranslation } from "react-i18next";
 
 // Styled Components
+// const StyledCard = styled(Card)(({ theme }) => ({
+//   borderRadius: "12px",
+//   boxShadow: "0 4px 20px 0 rgba(0,0,0,0.08)",
+//   transition: "transform 0.3s, box-shadow 0.3s",
+//   "&:hover": {
+//     transform: "translateY(-4px)",
+//     boxShadow: "0 8px 24px 0 rgba(0,0,0,0.12)",
+//   },
+// }));
+
 const StyledCard = styled(Card)(({ theme }) => ({
   borderRadius: "12px",
   boxShadow: "0 4px 20px 0 rgba(0,0,0,0.08)",
   transition: "transform 0.3s, box-shadow 0.3s",
+  padding: theme.spacing(3), // adds 24px padding by default
   "&:hover": {
     transform: "translateY(-4px)",
     boxShadow: "0 8px 24px 0 rgba(0,0,0,0.12)",
@@ -487,27 +498,48 @@ const ManageUser = () => {
               />
             </Box>
           }
-          subheader={
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 1 }}>
-              <FilterListIcon color="action" fontSize="small" />
-              <Typography variant="body2" color="text.secondary">
-                {t("Filter and manage user accounts")}
-              </Typography>
-            </Box>
-          }
+          // subheader={
+          //   <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 1 }}>
+          //     <FilterListIcon color="action" fontSize="small" />
+          //     <Typography variant="body2" color="text.secondary">
+          //       {t("Filter and manage user accounts")}
+          //     </Typography>
+          //   </Box>
+          // }
           action={
             <Button
               variant="contained"
               startIcon={<AddIcon />}
               onClick={() => handleDialogOpen()}
-              sx={{ borderRadius: "12px", textTransform: "none", px: 3, py: 1 }}
+              sx={{
+                borderRadius: "12px",
+                textTransform: "none",
+                px: 3,
+                py: 1,
+                transition: "all 0.2s ease-in-out",
+                "&:hover": {
+                  transform: "scale(1.05)",
+                  boxShadow: theme.shadows[4],
+                },
+              }}
             >
               {t("New User")}
             </Button>
           }
           sx={{
-            borderBottom: `1px solid ${theme.palette.divider}`,
-            "& .MuiCardHeader-action": { alignSelf: "center", mt: 0 },
+            background: `linear-gradient(135deg, ${
+              theme.palette.primary.main
+            }, ${alpha(theme.palette.primary.main, 0.8)})`,
+            color: "white",
+            borderBottom: `1px solid ${alpha(theme.palette.common.white, 0.2)}`,
+            "& .MuiTypography-root": { color: "white" },
+            "& .MuiButton-root": {
+              backgroundColor: theme.palette.common.white,
+              color: theme.palette.primary.main,
+              "&:hover": {
+                backgroundColor: alpha(theme.palette.common.white, 0.9),
+              },
+            },
           }}
         />
         <Divider />
