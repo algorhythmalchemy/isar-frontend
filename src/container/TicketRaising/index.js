@@ -473,23 +473,36 @@ export default function TicketRaisingPage() {
       <Dialog
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
-        maxWidth="xs"
+        fullScreen
       >
         <DialogTitle>{t("Image Preview")}</DialogTitle>
-        <DialogContent>
+
+        <DialogContent
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100%",
+            p: 0,
+          }}
+        >
           {seeImage ? (
             <Box
               component="img"
               src={seeImage}
               alt="Preview"
-              sx={{ width: "100%" }}
+              sx={{
+                maxWidth: "100%",
+                maxHeight: "100vh",
+                objectFit: "contain",
+              }}
             />
           ) : (
             <Typography>{t("No image to preview")}</Typography>
           )}
         </DialogContent>
+
         <DialogActions>
-          {/* <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button> */}
           <Button onClick={() => setPreviewOpen(false)} variant="contained">
             {t("Close")}
           </Button>

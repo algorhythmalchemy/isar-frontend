@@ -11,7 +11,7 @@ import {
   deleteTicketCategorySettings,
 } from "@/lib/axiosApiServices";
 import { useTranslation } from "react-i18next";
-import { Box, TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography, MenuItem } from "@mui/material";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -42,6 +42,7 @@ const CategoryManagementFromAdmin = () => {
           mediumPriorityTime: setting.mediumPriorityEscalateAfter / 60 || "",
           highPriorityTime: setting.highPriorityEscalateAfter / 60 || "",
           urgentPriorityTime: setting.urgentPriorityEscalateAfter / 60 || "",
+          type: cat.type || "",
         };
       });
 
@@ -63,6 +64,7 @@ const CategoryManagementFromAdmin = () => {
       const categoryRes = await createTicketCategory({
         name: formData.name,
         description: formData.description,
+        type: formData.type,
       });
 
       const categoryData = categoryRes.data?.data || categoryRes.data;
@@ -142,6 +144,7 @@ const CategoryManagementFromAdmin = () => {
         {
           name: formData.name,
           description: formData.description,
+          type: formData.type,
         }
       );
       const updatedCategory =
@@ -236,6 +239,7 @@ const CategoryManagementFromAdmin = () => {
   const columns = [
     { field: "name", headerName: "Name" },
     { field: "description", headerName: "Description" },
+    { field: "type", headerName: "Type" },
     { field: "lowPriorityTime", headerName: "Low Priority (In hours)" },
     { field: "mediumPriorityTime", headerName: "Medium Priority (In hours)" },
     { field: "highPriorityTime", headerName: "High Priority (In hours)" },
@@ -248,6 +252,9 @@ const CategoryManagementFromAdmin = () => {
       validationSchema: Yup.object({
         name: Yup.string().required("Name is required"),
         description: Yup.string().required("Description is required"),
+        type: Yup.string()
+          .oneOf(["GENERIC", "USER_MAPPED"], "Invalid Type")
+          .required("Type is required"),
       }),
       render: ({ values, handleChange, errors }) => (
         <>
@@ -271,6 +278,19 @@ const CategoryManagementFromAdmin = () => {
             error={!!errors.description}
             helperText={errors.description}
           />
+          <TextField
+            select
+            margin="dense"
+            label="Type"
+            fullWidth
+            value={values.type || ""}
+            onChange={(e) => handleChange("type", e.target.value)}
+            error={!!errors.type}
+            helperText={errors.type}
+          >
+            <MenuItem value="GENERIC">GENERIC</MenuItem>
+            <MenuItem value="USER_MAPPED">USER_MAPPED</MenuItem>
+          </TextField>
         </>
       ),
     },
