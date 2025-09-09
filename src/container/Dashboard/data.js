@@ -56,6 +56,11 @@ export const sidebarItems = [
         roles: [ROLES?.ADMIN],
       },
       {
+        text: "Setting Questions Mapping",
+        path: routes?.SETTINGQUESTIONS,
+        roles: [ROLES?.ADMIN],
+      },
+      {
         text: "settings_manage_users",
         path: routes?.DEAN_TEAMLEAD,
         roles: [ROLES?.DEAN],

@@ -230,20 +230,41 @@ const Header = () => {
     <Dialog open={isProfileDialogOpen} onClose={handleCloseProfileDialog}>
       <DialogTitle>{t("User_Profile")}</DialogTitle>
       <DialogContent>
-        {/* We check if user exists before trying to access its properties */}
-        {user && (
+        {(user || userInfo?.instRole === "hei") && (
           <Box sx={{ minWidth: 400 }}>
-            <Typography variant="h6" gutterBottom>
-              {userInfo?.instRole !== "hei"
-                ? user?.firstName
-                : dashboardInstitutionDetails?.nameOfInstitute}
-            </Typography>
-            <DialogContentText>
-              <strong>{t("Email")}:</strong> {user?.email}
-            </DialogContentText>
-            <DialogContentText>
-              <strong>{t("Mobile")}:</strong> {user?.mobile}
-            </DialogContentText>
+            {userInfo?.instRole === "hei" && dashboardInstitutionDetails && (
+              <>
+                <Typography variant="h6" gutterBottom>
+                  {dashboardInstitutionDetails.nameOfInstitute}
+                </Typography>
+                <DialogContentText>
+                  <strong>{t("Institution_Type")}:</strong>{" "}
+                  {dashboardInstitutionDetails?.institutionType}
+                </DialogContentText>{" "}
+                <DialogContentText>
+                  <strong>{t("Mobile")}:</strong>{" "}
+                  {dashboardInstitutionDetails?.mobileNo}
+                </DialogContentText>{" "}
+                <DialogContentText>
+                  <strong>{t("Sub_Category")}:</strong>{" "}
+                  {dashboardInstitutionDetails?.subCategory}
+                </DialogContentText>
+              </>
+            )}
+
+            {userInfo?.instRole !== "hei" && user && (
+              <>
+                <Typography variant="h6" gutterBottom>
+                  {user.firstName} {user.lastName}
+                </Typography>
+                <DialogContentText>
+                  <strong>{t("Email")}:</strong> {user.email}
+                </DialogContentText>
+                <DialogContentText>
+                  <strong>{t("Mobile")}:</strong> {user.mobile}
+                </DialogContentText>
+              </>
+            )}
           </Box>
         )}
       </DialogContent>

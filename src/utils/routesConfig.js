@@ -298,7 +298,13 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
+
   [routes?.MANAGEUSER]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.SETTINGQUESTIONS]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],

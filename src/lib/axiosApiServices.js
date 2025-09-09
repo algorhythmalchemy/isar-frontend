@@ -17,6 +17,7 @@ import {
   CHATBOT_BASE_URL_LIVECHAT,
   BASE_URL_STG,
   BASE_URL_ADMIN,
+  FILTER_URL,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -1535,5 +1536,38 @@ export const getTicketForAdmin = async () => {
   const token = getAuthToken();
   const path = "ticketing/tickets/fetch/all/admin";
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getFilterDropdown = async () => {
+  const token = getAuthToken();
+  const path = "question/getInstitiuteOptions";
+  const res = await axiosInstance(FILTER_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getQuestion = async (variantId, sectionId) => {
+  const token = getAuthToken();
+  const path = `question?instituteId=1&variantId=${variantId}&sectionId=${sectionId}`;
+  const res = await axiosInstance(FILTER_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getSearchQuestion = async (text) => {
+  const token = getAuthToken();
+  const path = `question/search?text=${text}`;
+  const res = await axiosInstance(FILTER_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+export const getSearchOptions = async (text) => {
+  const token = getAuthToken();
+  const path = `question/searchOptions?text=${text}`;
+  const res = await axiosInstance(FILTER_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const toMappedTheQuestions = async (payload) => {
+  const path = `question/mapOptionsToQuestion`;
+  const res = await axiosInstance(FILTER_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };

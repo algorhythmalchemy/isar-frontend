@@ -27,6 +27,7 @@ const routes = {
   ASSESSORLIST: "/assessor/assessorsdetails",
   MANAGEROLE: "/admin/managerole",
   MANAGEUSER: "/admin/manageuser",
+  SETTINGQUESTIONS: "/admin/questions",
   MANAGEORGANIZATION: "/admin/manageorganization",
   ALLINSTITUTES: "/admin/allinstitutes",
   TRANSACTIONREPORT: "/reports/transactionreport",
