@@ -391,6 +391,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.IRBAADMIN],
   },
+  [routes?.TICKET_STATUS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.IRBAADMIN],
+  },
   [routes?.TICKET_VIEW]: {
     guestOnly: false,
     protected: true,

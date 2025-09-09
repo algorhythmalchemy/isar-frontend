@@ -237,6 +237,12 @@ export const sidebarItems = [
       { text: "Issues Management", path: routes?.TICKET_RESLOVED },
     ],
   },
+  {
+    text: "List of HEI",
+    type: "text",
+    roles: [ROLES?.IRBAADMIN],
+    path: routes?.TICKET_STATUS,
+  },
 
   {
     text: "support_24/7",
