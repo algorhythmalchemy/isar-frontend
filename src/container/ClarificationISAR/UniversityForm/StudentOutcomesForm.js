@@ -207,6 +207,11 @@ function StudentOutcomesForm({
               />
             </Box>
             {/* % admitted */}
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1.name}

@@ -531,7 +531,7 @@ function GovernanceAdministrationForm({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
-                  and nonteaching staff which include the following:
+                  and non-teaching staff which include the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -739,7 +739,7 @@ function GovernanceAdministrationForm({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.8 e-Governance</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
+                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The Institution has implemented the policy on Digital India

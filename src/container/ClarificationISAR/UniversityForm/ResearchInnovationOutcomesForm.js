@@ -520,7 +520,7 @@ function ResearchInnovationOutcomesForm({
                           "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings",
                           "Links directing to the journal source-cite website in case of digital journals ",
                           "First page of books/chapters showing author affiliation and ISBN to be provided",
-                          "any other document in support the claim, if any",
+                          "Any other document in support the claim, if any",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -909,7 +909,7 @@ function ResearchInnovationOutcomesForm({
                 title={
                   <ul>
                     {[
-                      "Random 5% sample (system generated) of ecopies of fellowship award letters may be sought during verification",
+                      "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
                       "Research fellowships provided by the institution equivalent to UGC norms will be considered",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
@@ -925,7 +925,7 @@ function ResearchInnovationOutcomesForm({
                   title={
                     <ul>
                       {[
-                        "Random 5% sample (system generated) of ecopies of fellowship award letters may be sought during verification",
+                        "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
                         "Research fellowships provided by the institution equivalent to UGC norms will be considered",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
