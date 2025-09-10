@@ -454,7 +454,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                           "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings",
                           "Links directing to the journal source-cite website in case of digital journals ",
                           "First page of books/chapters showing author affiliation and ISBN to be provided",
-                          "any other document in support the claim, if any",
+                          "Any other document in support the claim, if any",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -738,7 +738,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 title={
                   <ul>
                     {[
-                      "Random 5% sample (system generated) of ecopies of fellowship award letters may be sought during verification",
+                      "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
                       "Research fellowships provided by the institution equivalent to UGC norms will be considered",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
@@ -756,7 +756,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   title={
                     <ul>
                       {[
-                        "Random 5% sample (system generated) of ecopies of fellowship award letters may be sought during verification",
+                        "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
                         "Research fellowships provided by the institution equivalent to UGC norms will be considered",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
@@ -925,6 +925,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     )}`,
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -941,6 +942,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   name={form9External64.name}
                   value={form9External64.value}
                   option={["No. od OER"]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -1041,6 +1043,11 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 />
               </Box>
             </Box>
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "9.7.1 Number of consultancy projects and their revenue during the last three years"
+              )}
+            </Typography>
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>

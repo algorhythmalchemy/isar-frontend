@@ -282,7 +282,7 @@ const PreviewGovernanceAndAdministrationU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {t(
-                "The Institution has effective welfare measures for teaching and nonteaching staff which include the following:"
+                "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
               )}
             </Typography>
             {renderSelectedOptions(

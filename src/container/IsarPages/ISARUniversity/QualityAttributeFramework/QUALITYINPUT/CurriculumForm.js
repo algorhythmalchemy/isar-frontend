@@ -389,7 +389,6 @@ export default function CurriculumForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("1.4 Practical and Industry Focus")}
               </Typography>
-              <HelpTooltip title="Industry focus metrics" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -489,7 +488,20 @@ export default function CurriculumForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of courses with a focus on practical, industry, skillbased training, and/or field work certified by the competent authority",
+                          "List of programmes with focus on projects/internship, certified by the competent authority",
+                          "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
+                          "Copies of correspondence/MoUs may be sought during verification",
+                        ]?.map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form1Curriculum4Doc.value.map((item, idx) => (
@@ -567,7 +579,6 @@ export default function CurriculumForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
-              <HelpTooltip title="Skill-oriented courses alignment" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -687,7 +698,7 @@ export default function CurriculumForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, credited into the curriculum during the last three years"
+                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

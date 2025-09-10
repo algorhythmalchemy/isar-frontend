@@ -199,6 +199,11 @@ function StudentOutcomesForm({ setCountValue }) {
               />
             </Box>
             {/* % admitted */}
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1.name}
@@ -318,6 +323,11 @@ function StudentOutcomesForm({ setCountValue }) {
               </Box>
             </Box>
             {/* % progressing */}
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student2.name}
@@ -340,6 +350,7 @@ function StudentOutcomesForm({ setCountValue }) {
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise seats (if needed) */}
@@ -353,6 +364,7 @@ function StudentOutcomesForm({ setCountValue }) {
                 name={yearsGradSeats.name}
                 value={yearsGradSeats.value}
                 option={["Number of students who graduated"]}
+                label="Academic Year"
               />
             </Box>
 

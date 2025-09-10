@@ -425,7 +425,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and nonteaching staff which include the following"
+                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -435,6 +435,9 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   options={[
                     t(
                       "Subsidized interest/interest free loans for student and employee welfare"
+                    ),
+                    t(
+                      "Provisions/Reservations for employees' dependents in admission"
                     ),
                     t("Health and life insurance schemes"),
                     t(
@@ -571,7 +574,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">{t("7.8 e-Governance")}</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
+                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -665,7 +668,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                     <Typography variant="h6">
                       {t("7.10 Faculty Retention")}
                     </Typography>
-                    <HelpTooltip
+                    {/* <HelpTooltip
                       title={
                         <ul>
                           {[
@@ -676,7 +679,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                           ))}
                         </ul>
                       }
-                    />
+                    /> */}
                   </Box>
                   <Box mb={2}>
                     <GlobalTemplateDownload

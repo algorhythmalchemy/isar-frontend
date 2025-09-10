@@ -136,7 +136,7 @@ const PreviewFacultyResourcesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
+                      "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                     )}
                   </Typography>
                   <Typography

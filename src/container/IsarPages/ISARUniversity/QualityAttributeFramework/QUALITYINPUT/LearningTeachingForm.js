@@ -552,7 +552,7 @@ export default function LearningSectionForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the students’ year-wise during the last three years"
+                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField

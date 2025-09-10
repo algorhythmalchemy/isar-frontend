@@ -31,7 +31,7 @@ const GlobalNotesCard = ({
         {noteHeading}
       </Typography>
       <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-        {noteTitle}
+        {noteTitle}:
       </Typography>
 
       <Paper

@@ -437,7 +437,7 @@ const PreviewLearningAndTeachingU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "5.7.3.1. Number of days taken from declaration of results to handing over the degree certificate to the students’ year-wise during the last three years"
+                      "5.7.3.1. Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>

@@ -249,15 +249,22 @@ const ExtendedProfileU = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
-          "The actual online format seeks only data in specified manner which will be processed digitally."
+          "The actual online format seeks only data in a specified manner which will be processed digitally."
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
@@ -265,7 +272,7 @@ const ExtendedProfileU = () => {
       <Box p={2}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
-          noteTitle={t("Important Notes")}
+          noteTitle={t("Essential Note")}
           noteItems={noteItems}
         />
         <form onSubmit={formik.handleSubmit}>
@@ -523,7 +530,15 @@ const ExtendedProfileU = () => {
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
-                  <HelpTooltip title={t(section4SD)} />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {section4SD?.map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
                 <Grid size={{ xs: 12, md: 4 }}>
                   {formik.values.noRepeatCourseFiles.map((_, idx) => (

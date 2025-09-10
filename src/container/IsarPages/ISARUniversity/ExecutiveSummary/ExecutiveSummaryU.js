@@ -172,22 +172,29 @@ const ExecutiveSummaryU = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
-          "The actual online format seeks only data in specified manner which will be processed digitally."
+          "The actual online format seeks only data in a specified manner which will be processed digitally."
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
     <Box p={2}>
       <GlobalNotesCard
         noteHeading={t("Executive Summary")}
-        noteTitle={t("Important Notes")}
+        noteTitle={t("Essential Note")}
         noteItems={noteItems}
       />
       <form onSubmit={formik.handleSubmit}>

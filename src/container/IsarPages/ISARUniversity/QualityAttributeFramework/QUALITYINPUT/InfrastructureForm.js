@@ -84,7 +84,7 @@ const table2 = [
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
-  { id: 20, label: "Ladies Common Room", maxDigits: 1 },
+  // { id: 20, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
 export default function InfrastructureForm({ setCountValue }) {
@@ -328,11 +328,10 @@ export default function InfrastructureForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
-              <HelpTooltip title="Physical infrastructure facilities" />
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution include:"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -413,11 +412,11 @@ export default function InfrastructureForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip title="Resources expenditure" />
+              <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
+                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -427,7 +426,7 @@ export default function InfrastructureForm({ setCountValue }) {
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure year-wise during last three years (INR in lakhs)"
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
@@ -455,13 +454,15 @@ export default function InfrastructureForm({ setCountValue }) {
             </Box>
 
             <Typography>
-              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+              {t(
+                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure21.name}
               value={form3Infrastructure21.value}
               option={[
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
@@ -472,7 +473,20 @@ export default function InfrastructureForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resources",
+                          "Invoices of the purchases/subscriptions",
+                          "Duly certified extract of expenditure in the prescribed format (Refer Annexure III)",
+                          "Library advisory committee report for assessment period",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure2Doc.value.map((item, idx) => (
@@ -556,9 +570,12 @@ export default function InfrastructureForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("3.3 Research Resources")}
               </Typography>
-              <HelpTooltip title="Research resources" />
             </Box>
-
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "Research resources available at the institution during the last three years"
+              )}
+            </Typography>
             <MultiSelectCheckboxField
               QuestionId="3.3"
               name="form3Infrastructure3"
@@ -584,7 +601,7 @@ export default function InfrastructureForm({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip title="IT infrastructure facilities" />
+              <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -645,7 +662,18 @@ export default function InfrastructureForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Bills with GST numbers of the latest completed academic year highlighting internet connection plan, speed and bandwidth",
+                          "Purchase bills with GST numbers of the purchases/Stock registers accounting for the number of computers claimed",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure4Doc.value.map((item, idx) => (
@@ -729,9 +757,12 @@ export default function InfrastructureForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("3.5 Divyangjan-friendly Facilities")}
               </Typography>
-              <HelpTooltip title="Accessibility facilities" />
             </Box>
-
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "The institution has Divyangjan-friendly, barrier-free environment facilities like"
+              )}
+            </Typography>
             <MultiSelectCheckboxField
               QuestionId="3.5"
               name="form3Infrastructure5"
@@ -764,9 +795,9 @@ export default function InfrastructureForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("3.6 Innovation Resources")}
               </Typography>
-              <HelpTooltip title="Innovation resources" />
+              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-
+            <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
             <MultiSelectCheckboxField
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
