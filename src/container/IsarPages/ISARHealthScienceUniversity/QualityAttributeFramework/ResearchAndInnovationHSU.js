@@ -428,7 +428,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                           "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings",
                           "Links directing to the journal source-cite website in case of digital journals ",
                           "First page of books/chapters showing author affiliation and ISBN to be provided",
-                          "any other document in support the claim, if any",
+                          "Any other document in support the claim, if any",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

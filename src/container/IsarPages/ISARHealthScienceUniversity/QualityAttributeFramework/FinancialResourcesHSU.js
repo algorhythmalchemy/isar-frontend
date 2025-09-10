@@ -425,7 +425,7 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
                           "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
@@ -523,7 +523,7 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
                           "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>

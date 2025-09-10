@@ -382,7 +382,7 @@ const PreviewCurriculamHSU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, credited into the curriculum during the last three years"
+                      "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     )}
                   </Typography>
                   <Typography

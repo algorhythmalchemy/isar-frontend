@@ -220,7 +220,7 @@ const PreviewInfrastructureHSU = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {t(
-                "The physical infrastructure facilities available in the institution include (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
