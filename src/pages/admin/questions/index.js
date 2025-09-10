@@ -30,7 +30,7 @@ import {
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useTranslation } from "react-i18next";
-export default function index() {
+export default function Questions() {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const [instituteType, setInstituteType] = useState("");
