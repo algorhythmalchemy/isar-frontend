@@ -249,7 +249,7 @@ const ExtendedProfileATC = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
@@ -523,7 +523,15 @@ const ExtendedProfileATC = () => {
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
-                  <HelpTooltip title={t(section4SD)} />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {section4SD?.map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
                 <Grid size={{ xs: 12, md: 4 }}>
                   {formik.values.noRepeatCourseFiles.map((_, idx) => (

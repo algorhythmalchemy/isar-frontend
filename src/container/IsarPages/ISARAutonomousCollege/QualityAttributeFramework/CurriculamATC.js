@@ -396,7 +396,6 @@ const CurriculamATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.4 Practical and Industry Focus")}
               </Typography>
-              {/* <HelpTooltip title={t("Industry focus metrics")} /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -584,7 +583,6 @@ const CurriculamATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
-              {/* <HelpTooltip title={t("Skill-oriented courses alignment")} /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -712,7 +710,7 @@ const CurriculamATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, credited into the curriculum during the last three years"
+                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

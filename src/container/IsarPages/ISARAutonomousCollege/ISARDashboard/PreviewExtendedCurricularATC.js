@@ -104,12 +104,12 @@ const PreviewExtendedCurricularATC = ({ formData }) => {
 
   return (
     <Grid container direction="column" spacing={2}>
-      {/* 6.1 Domain-related Clubs, Activities and Festivals */}
+      {/* 6.1 Domain-related Clubs and Activities */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.1 Domain-related Clubs, Activities and Festivals")}
+              {t("6.1 Domain-related Clubs and Activities")}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {t("Institution has established domain-related clubs")}
@@ -165,7 +165,7 @@ const PreviewExtendedCurricularATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {t(
-                "Activities or clubs involved in promoting mental well-being of students/faculty/staff"
+                "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
               )}
             </Typography>
             {renderSelectedOptions(

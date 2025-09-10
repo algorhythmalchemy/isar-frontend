@@ -309,7 +309,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and nonteaching staff which include the following"
+                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -462,7 +462,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   <Typography variant="h6">{t("7.7 e-Governance")}</Typography>
                   <HelpTooltip
                     title={t(
-                      "Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be"
+                      "Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification"
                     )}
                   />
                 </Box>

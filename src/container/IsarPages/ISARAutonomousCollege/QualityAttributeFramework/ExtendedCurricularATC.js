@@ -211,7 +211,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs, Activities and Festivals")}
+                {t("6.1 Domain-related Clubs and Activities")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -226,7 +226,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   options={[
                     t("Domain Clubs"),
                     t(
-                      "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
+                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
                       "Participation of other institutions in the activities of the clubs"
@@ -295,7 +295,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip
                 title={t(
-                  "Attendance certificates of selected students’ and faculty members may be sought during verification"
+                  "Attendance certificates of selected student's and faculty members may be sought during verification"
                 )}
               />
             </Box>
@@ -303,7 +303,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well-being of students/faculty/staff"
+                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -334,7 +334,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               <Typography variant="h6">{t("6.4 Value Education")}</Typography>
               <HelpTooltip
                 title={t(
-                  "Attendance of students’ participation may be sought during verificatio"
+                  "Attendance of student's participation may be sought during verificatio"
                 )}
               />
             </Box>
@@ -464,7 +464,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip
                 title={t(
-                  "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
+                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                 )}
               />
             </Box> */}
@@ -475,7 +475,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip
                   title={t(
-                    "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
+                    "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                   )}
                 />
               </Box>

@@ -229,7 +229,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                     {[
                       "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
                       "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included",
+                      "Honorary Doctorate Degrees are not to be included/considered",
                       "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                       "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                     ].map((item, index) => (
@@ -248,7 +248,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       {[
                         "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
                         "Previous experience of the teachers may be considered",
-                        "Honorary Doctorate Degrees are not to be included",
+                        "Honorary Doctorate Degrees are not to be included/considered",
                         "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                         "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                       ].map((item, index) => (

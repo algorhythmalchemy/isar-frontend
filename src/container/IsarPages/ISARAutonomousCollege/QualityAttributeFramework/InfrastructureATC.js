@@ -306,11 +306,10 @@ const InfrastructureATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
-              {/* <HelpTooltip title={t("Physical infrastructure facilities")} /> */}
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution include (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
             <Box
@@ -534,7 +533,6 @@ const InfrastructureATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("3.3 Research Resources")}
               </Typography>
-              {/* <HelpTooltip title="Research resources" /> */}
             </Box>
             <Typography gutterBottom>
               {t(
@@ -722,7 +720,6 @@ const InfrastructureATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("3.5 Divyangjan-friendly Facilities")}
               </Typography>
-              {/* <HelpTooltip title="Accessibility facilities" /> */}
             </Box>
             <Typography gutterBottom>
               {t(
@@ -759,7 +756,7 @@ const InfrastructureATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.6 Innovation Resources</Typography>
-              <HelpTooltip title="Innovation resources" />
+              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
 
             <MultiSelectCheckboxField
