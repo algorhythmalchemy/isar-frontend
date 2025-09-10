@@ -465,7 +465,7 @@ const InfrastructureLEU = ({ setCountValue }) => {
               name={form3Infrastructure21.name}
               value={form3Infrastructure21.value}
               option={[
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
             />

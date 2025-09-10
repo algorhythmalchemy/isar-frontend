@@ -249,11 +249,11 @@ const ExtendedProfileLEU = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
-          "The actual online format seeks only data in specified manner which will be processed digitally."
+          "The actual online format seeks only data in a specified manner which will be processed digitally."
         )}
       </Typography>
     </>,
@@ -265,7 +265,7 @@ const ExtendedProfileLEU = () => {
       <Box p={2}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
-          noteTitle={t("Important Notes")}
+          noteTitle={t("Essential Note")}
           noteItems={noteItems}
         />
         <form onSubmit={formik.handleSubmit}>

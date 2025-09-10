@@ -655,7 +655,7 @@ const CurriculamLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.6.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, credited into the curriculum during the last three years"
+                    "1.6.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

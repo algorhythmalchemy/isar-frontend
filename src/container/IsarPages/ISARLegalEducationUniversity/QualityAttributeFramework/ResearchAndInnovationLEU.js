@@ -844,7 +844,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("9.6 Facilitating Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) of ecopies of IPR course details, LLM dissertations, program reports, copies of patent etc will be asked by the PDV during evaluation" />
+                <HelpTooltip title="Random 5% sample (system generated) of e-copies of IPR course details, LLM dissertations, program reports, copies of patent etc will be asked by the PDV during evaluation" />
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload

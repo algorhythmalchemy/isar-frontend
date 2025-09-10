@@ -272,7 +272,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip
                 title={t(
-                  "Attendance certificates of selected students’ and faculty members may be sought during verification"
+                  "Attendance certificates of selected student's and faculty members may be sought during verification"
                 )}
               />
             </Box>
@@ -438,7 +438,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip
                   title={t(
-                    "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
+                    "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                   )}
                 />
               </Box>
