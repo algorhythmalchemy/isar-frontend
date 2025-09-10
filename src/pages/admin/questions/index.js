@@ -29,7 +29,9 @@ import {
   toMappedTheQuestions,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { useTranslation } from "react-i18next";
 export default function index() {
+  const { t } = useTranslation();
   const { notify } = useNotifier();
   const [instituteType, setInstituteType] = useState("");
   const [variant, setVariant] = useState("");
@@ -187,7 +189,7 @@ export default function index() {
             <QuestionMarkIcon />
           </Box>
           <Typography variant="h5">
-            <strong> Question Mapping System</strong>
+            <strong>{t("Question Mapping System")}</strong>
           </Typography>
         </Box>
 
@@ -200,12 +202,12 @@ export default function index() {
               sx={{ display: "flex", alignItems: "center" }}
             >
               <FilterAltIcon sx={{ mr: 1 }} />
-              <strong>Filters</strong>
+              <strong>{t("Filters")}</strong>
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             {loading ? (
-              <Typography>Loading filters...</Typography>
+              <Typography>{t("Loading filters...")}</Typography>
             ) : (
               <Grid container spacing={2}>
                 <Grid size={{ xs: 12, md: 4 }}>
@@ -214,7 +216,7 @@ export default function index() {
                     required
                     name="Institute Type"
                     value={instituteType}
-                    label="Institute Type"
+                    label={t("Institute Type")}
                     onChange={(e) => setInstituteType(e.target.value)}
                     options={filterOptions.instituteTypes.map((i) => ({
                       label: i.instituteType,
@@ -228,7 +230,7 @@ export default function index() {
                     required
                     name="Variant"
                     value={variant}
-                    label="Variant"
+                    label={t("Variant")}
                     onChange={(e) => setVariant(e.target.value)}
                     options={filterOptions.variants.map((v) => ({
                       label: v.name,
@@ -242,7 +244,7 @@ export default function index() {
                     required
                     name="select section"
                     value={section}
-                    label="Section"
+                    label={t("Section")}
                     onChange={(e) => setSection(e.target.value)}
                     options={filterOptions.sections.map((s) => ({
                       label: s.sectionName,
@@ -264,7 +266,7 @@ export default function index() {
               sx={{ display: "flex", alignItems: "center" }}
             >
               <SearchIcon sx={{ mr: 1 }} />
-              <strong>Search Questions</strong>
+              <strong>{t("Search Questions")}</strong>
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
@@ -285,7 +287,7 @@ export default function index() {
                     option.id === value.id
                   }
                   renderInput={(params) => (
-                    <TextField {...params} label="Search Parent Options" />
+                    <TextField {...params} label={t("Search Parent Options")} />
                   )}
                 />
               </Grid>
@@ -303,7 +305,7 @@ export default function index() {
                     typeof option === "string" ? option : option.text
                   }
                   renderInput={(params) => (
-                    <TextField {...params} label="Search Questions" />
+                    <TextField {...params} label={t("Search Questions")} />
                   )}
                 />
               </Grid>
@@ -322,7 +324,7 @@ export default function index() {
                     option.id === value.id
                   }
                   renderInput={(params) => (
-                    <TextField {...params} label="Search Options" />
+                    <TextField {...params} label={t("Search Options")} />
                   )}
                 />
               </Grid>
@@ -339,7 +341,7 @@ export default function index() {
               sx={{ display: "flex", alignItems: "center" }}
             >
               <InsertLinkIcon sx={{ mr: 1 }} />
-              <strong>Map Question</strong>
+              <strong>{t("Map Question")}</strong>
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
@@ -350,7 +352,7 @@ export default function index() {
                   <Grid size={{ xs: 12, md: 6 }}>
                     <TextField
                       fullWidth
-                      label="Selected Parent Questions"
+                      label={t("Selected Parent Questions")}
                       value={selectedParentQue?.label || ""}
                       onChange={(e) =>
                         setSelectedParentQue((prev) => ({
@@ -363,7 +365,7 @@ export default function index() {
                   <Grid size={{ xs: 12, md: 6 }}>
                     <TextField
                       fullWidth
-                      label="Selected Question"
+                      label={t("Selected Question")}
                       value={selectedQue?.text || ""}
                       onChange={(e) =>
                         setSelectedQue((prev) => ({
@@ -376,7 +378,7 @@ export default function index() {
                   <Grid size={{ xs: 12, md: 3 }}>
                     <TextField
                       fullWidth
-                      label="Question Number"
+                      label={t("Question Number")}
                       value={questionNumber}
                       onChange={(e) => setQuestionNumber(e.target.value)}
                     />
@@ -384,7 +386,7 @@ export default function index() {
                   <Grid size={{ xs: 12, md: 3 }}>
                     <TextField
                       fullWidth
-                      label="Score"
+                      label={t("Score")}
                       value={score}
                       onChange={(e) => setScore(e.target.value)}
                     />
@@ -392,26 +394,26 @@ export default function index() {
                   <Grid size={{ xs: 12, md: 3 }}>
                     <TextField
                       fullWidth
-                      label="Instruction"
+                      label={t("Instruction")}
                       value={instruction}
                       onChange={(e) => setInstruction(e.target.value)}
-                      placeholder="Enter instruction text here"
+                      placeholder={t("Enter instruction text here")}
                     />
                   </Grid>
                   <Grid size={{ xs: 12, md: 3 }}>
                     {" "}
                     <TextField
                       fullWidth
-                      label="Tooltip"
+                      label={t("Tooltip")}
                       value={toolTip}
                       onChange={(e) => setToolTip(e.target.value)}
-                      placeholder="Enter tooltip text here"
+                      placeholder={t("Enter tooltip text here")}
                     />
                   </Grid>
                 </Grid>
 
                 <Typography variant="subtitle2" gutterBottom>
-                  Selected Options
+                  {t("Selected Options")}
                 </Typography>
                 <Box display="flex" gap={1} flexWrap="wrap">
                   {chips.map((chip, index) => (
@@ -448,7 +450,7 @@ export default function index() {
                 startIcon={<SaveIcon />}
                 onClick={mapQuestion}
               >
-                Map Question
+                {t("Map Question")}
               </Button>
               <Button
                 sx={{ textTransform: "capitalize" }}
@@ -456,7 +458,7 @@ export default function index() {
                 startIcon={<ClearIcon />}
                 onClick={clearForm}
               >
-                Clear Form
+                {t("Clear Form")}
               </Button>
             </Box>
           </AccordionDetails>
