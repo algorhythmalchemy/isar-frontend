@@ -16,7 +16,7 @@ import {
   CHATBOT_BASE_URL,
   CHATBOT_BASE_URL_LIVECHAT,
   BASE_URL_STG,
-  BASE_URL_ADMIN,
+  BASE_URL_ASSESSOR,
   FILTER_URL,
 } from "./apiConstant";
 
@@ -1462,7 +1462,7 @@ export const UpdateNewAssessorDetails = async (payload) => {
   const token = getAuthToken();
   const path = `/bulkupload/excel/assessor-details`;
   const res = await axiosInstance(
-    BASE_URL_ADMIN,
+    BASE_URL_ASSESSOR,
     token,
     CONTENT_TYPE_MULTIPART_FORM_DATA
   ).post(path, payload);
@@ -1472,63 +1472,63 @@ export const UpdateNewAssessorDetails = async (payload) => {
 export const updateAssessorDetails = async (payload) => {
   const token = getAuthToken();
   const path = `/assessor/registered-detail/update`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path, payload);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).post(path, payload);
   return res?.data ?? null;
 };
 
 export const fetchAssessorDetails = async (pageNo, size) => {
   const token = getAuthToken();
   const path = `/assessor/get-details/registered?pageNo=${pageNo}&size=${size}`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).get(path);
   return res?.data ?? null;
 };
 
 export const getAssessorDetails = async (pageNo, size) => {
   const token = getAuthToken();
   const path = `/assessor/get-details?pageNo=${pageNo}&size=${size}`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).get(path);
   return res?.data ?? null;
 };
 
 export const getAssessorDetailsById = async (uid) => {
   const token = getAuthToken();
   const path = `/assessor/get-details/${uid}`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).get(path);
   return res?.data ?? null;
 };
 
 export const acceptAssessor = async (uid) => {
   const token = getAuthToken();
   const path = `/assessor/${uid}/accepted`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).post(path);
   return res?.data ?? null;
 };
 
 export const rejectedAssessor = async (uid) => {
   const token = getAuthToken();
   const path = `/assessor/${uid}/rejected`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).post(path);
   return res?.data ?? null;
 };
 
 export const deleteAssessorById = async (uid) => {
   const token = getAuthToken();
   const path = `/assessor/remove/${uid}`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).post(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).post(path);
   return res?.data ?? null;
 };
 
 export const searchAssessorRegistered = async (query) => {
   const token = getAuthToken();
   const path = `/assessor/search-details/registered?search=${query}`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).get(path);
   return res?.data ?? null;
 };
 
 export const searchAssessorDetails = async (query) => {
   const token = getAuthToken();
   const path = `/assessor/search-details?search=${query}`;
-  const res = await axiosInstance(BASE_URL_ADMIN, token).get(path);
+  const res = await axiosInstance(BASE_URL_ASSESSOR, token).get(path);
   return res?.data ?? null;
 };
 
