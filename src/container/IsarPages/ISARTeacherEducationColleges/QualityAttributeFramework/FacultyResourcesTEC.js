@@ -264,13 +264,13 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1 Percentage of teachers with doctoral degree and similar
-                  qualifications
+                  2.2.1 Percentage of teachers with doctoral degree and other
+                  eligibilities
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
-                  Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B
-                  Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last
-                  three years
+                  Percentage of full-time teachers with two Master degrees /
+                  M.Phil / Ph.D./D.Sc./D.Litt./NET/SET during the last three
+                  years
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -286,9 +286,8 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1.1 Number of full-time teachers with
-                  Ph.D./D.M/M.Ch./D.N.B Superspeciality
-                  /LL.D/D.Sc./D.Litt./NET/SET during the last three years
+                  Number of full-time teachers with two Master degrees / M.Phil
+                  / Ph.D./ D.Sc./D.Litt. /NET/SET during the last three years
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -400,8 +399,8 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
                 <Typography sx={{ mb: 1 }}>2.2.2 Average Experience</Typography>
                 <Typography sx={{ mb: 1 }}>
                   Average teaching experience of all the full-time teachers
-                  including their previous experience (Data to be provided only
-                  for the latest completed academic year, in number of years)
+                  including previous experience (Data to be provided only for
+                  the latest completed academic year, in number of years)
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -413,7 +412,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.2.2.1 Total teaching experience of all the full-time
-                  teachers including their previous experience for the latest
+                  teachers including previous experiences for the latest
                   completed academic year
                 </Typography>
                 <FormControl component="fieldset">
@@ -575,6 +574,16 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
+                  Faculty who attended orientation programme/ faculty
+                  development programmes and/or refresher courses (Govt. of
+                  India programmes organized by MMTTC, AICTE, UGC, ARPIT and
+                  similar organisations), faculty sponsored for industrial
+                  training, social sector projects, fellowships, etc. during the
+                  last three years.
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
                   2.3.1 Percentage of faculty who attended orientation
                   programme/ faculty development programmes and/or refresher
                   courses (Govt. of India programmes organized by MMTTC, AICTE,
@@ -703,7 +712,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
                 <Typography sx={{ mb: 1 }}>
                   2.3.2 Percentage of faculty sponsored for industrial training,
                   social sector projects, fellowships, etc. during the last
-                  three years)
+                  three years
                 </Typography>
 
                 <FormControl component="fieldset">

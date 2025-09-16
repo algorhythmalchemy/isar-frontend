@@ -216,7 +216,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.1 Domain-related Clubs, Activities and Festivals
+                6.1 Domain-related Clubs and Activities
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -232,9 +232,8 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                   value={form6Field1.value}
                   options={[
                     "Domain Clubs",
-                    "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "Workshops, Seminars, any other activities conducted by the clubs",
+                    "Participation of other institutions in such activities conducted by the clubs",
                   ]}
                 />
               </Grid>
@@ -250,7 +249,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.2 Cultural Clubs, Activities and Festivals
+                6.2 Cultural Clubs, Sports Clubs, Activities and Festivals
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -258,7 +257,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Institution has established cultural clubs,
+                  6.2.1 Institution has established Cultural Clubs
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -270,6 +269,33 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                     "Participation of other institutions in the activities of the clubs",
                     "Involvement of Cultural/Professional organizations in the activities of the clubs",
                   ]}
+                />
+              </Grid>
+            </Grid>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  6.2.2 Percentage of students who participated in sports events
+                  organized by other institutions at the Inter-Collegiate
+                  (University), District, State, Regional and National levels
+                  during the last three years
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                  6.2.2.1 Number of students who participated in sports
+                </Typography>
+
+                <LevelTableField
+                  name="form6Field8"
+                  value={values.form6Field8}
+                  fieldKeys={["year1", "year2", "year3"]}
+                  colLabels={[
+                    "Level",
+                    "Inter-Collegiate (University) /District (0.5)",
+                    "State (0.3)",
+                    "Regional (0.1)",
+                    "National (0.1)",
+                  ]}
+                  rowHeader="Number of students who participated"
                 />
               </Grid>
             </Grid>
@@ -329,110 +355,15 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                   Activities which focus on inculcating values, ethics, morals,
                   etc., during the last three years.
                 </Typography>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  6.4.1Number of courses on Value Education (credit/non-credit)
-                  during the last three years
-                </Typography>
-
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form6Field4.name}
-                    value={form6Field4.value}
-                    label="Please Enter Number"
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  6.4.2 Number of lectures/seminars on Value Education during
-                  the last three years
-                </Typography>
-
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form6Field5.name}
-                    value={form6Field5.value}
-                    label="Please Enter Number"
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of courses offers related to Value Education certified by the competent authority",
-                          "Circular, time table, syllabus, attendance of students’ participation may be asked during verification",
-                          "Proofs for lectures/ seminars on Value Education",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form6Field6Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form6Field6Doc[${idx}].fileId`}
-                      namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
-                      namePurpose={`form6Field6Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
-                    />
-
-                    {form6Field6Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form6Field6Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form6Field6Doc.value.length - 1 &&
-                      form6Field6Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form6Field6Doc", "6.4")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
+                <MultiSelectCheckboxField
+                  name="form6Field3"
+                  value={form6Field3.value}
+                  options={[
+                    "Courses on Value Education (credit)",
+                    "Lectures/seminars on Value Education",
+                    "MeditatBrainstorming and other regular practices related to lecture/seminars Value Educationion",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -453,7 +384,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  6.5 Sports Clubs/Teams and Activities
+                  6.5 Community Related Activities
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
               </Box>
@@ -468,194 +399,46 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Percentage of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels during the last three years
+                  6.5.1 Community focused social awareness activities conducted
+                  by the institution on communities can be illustrated through
                 </Typography>
-
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm6Field7.touched && errorForm6Field7.error
-                  )}
-                >
-                  <AutoFieldText
-                    name={form6Field7.name}
-                    value={form6Field7.value}
-                  />
-                  {errorForm6Field7.touched && errorForm6Field7.error && (
-                    <FormHelperText>
-                      <Typography>{errorForm6Field7.error}</Typography>
-                    </FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  6.5.1 Number of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels year-wise during the last three years
-                </Typography>
-                <LevelTableField
-                  name="form6Field8"
-                  value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
-                  ]}
-                  rowHeader="Number of students who participated"
-                />
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
-                </Box>
-
-                {form6Field9Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"6.5"}
-                      nameFile={`form6Field9Doc[${idx}].fileId`}
-                      namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
-                      namePurpose={`form6Field9Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
-                    />
-
-                    {form6Field9Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form6Field9Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form6Field9Doc.value.length - 1 &&
-                      form6Field9Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form6Field9Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                6.6 Community Focused Activities
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Sample Certified reports on the activities conducted may be asked",
-                      "Geo-tagged Photographs, media articles for randomly selected social awareness activities conducted with dates and captions year-wise may be asked during verification",
-                      "Relevant documents for adoption of villages, geotagged photographs may be asked during verification",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box>
-
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  6.6.1 Community focused social awareness activities conducted
-                  by the institution can be illustrated through
-                </Typography>
-
                 <MultiSelectCheckboxField
-                  name="form6Field10"
-                  value={form6Field10.value}
-                  otherDetailsName={"form6OtherCommunityDetails"}
+                  name="form6Field3"
+                  value={form6Field3.value}
                   options={[
                     "Improved gender ratio",
                     "Improved GER",
-                    "Clean Village",
+                    "Clean Village / Swachh Bharat",
                     "Disease-free village",
                     "Awareness on finiteness of resources",
                     "Constitutional awareness",
                     "Eco-friendly communities/villages",
-                    "Improved literacy levels",
+                    "Improved literacy levels / NIPUN Bharat",
                     "Empowered women communities",
                     "School reach-out programmes",
                     "Energy literacy awareness",
                     "Electoral literacy",
-                    "Any other, please specify",
+                    "Any other to be specified",
                   ]}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.2 Health and Hygiene-related activities
+                  6.5.2 Health and Hygiene-related activities
                 </Typography>
-
                 <MultiSelectCheckboxField
-                  name="form6Field11"
-                  value={form6Field11.value}
+                  name="form6Field3"
+                  value={form6Field3.value}
                   options={[
                     "Medical camps",
                     "Blood donation camps",
                     "Promoting village sports",
                     "Educating rural students",
+                    "Preventive camps for disease / disorder",
+                    "Awareness camps for disease / disorder",
+                    "Sex education camp",
+                    "Vaccination awareness",
                   ]}
-                />
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  6.6.3
-                </Typography>
-
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={["Adoption of villages (such as UBA"]}
                 />
               </Grid>
             </Grid>

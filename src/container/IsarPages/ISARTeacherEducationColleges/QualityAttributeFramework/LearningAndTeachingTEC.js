@@ -149,19 +149,19 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Teaching-learning strategies include
+                  Student centered Teaching-learning strategies include
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
-                    "Individual learning/self-study",
-                    "Technology-based learning",
+                    "Group- teaching and learning",
+                    "Individualized /self study / notional learning",
                     "Peer teaching",
-                    "Problem-based Learning",
-                    "Any other, please specify",
+                    "Problem solving/ Experiential learning",
+                    "Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities",
+                    "Any other please specify",
                   ]}
                 />
               </Grid>
@@ -208,7 +208,6 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
-                    "Blended learning support",
                   ]}
                 />
               </Grid>
@@ -217,140 +216,7 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
         </Card>
       </Grid>
 
-      {/* 5.3 Internships,Projects, etc.  */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                5.3 Internships,Projects, etc.
-              </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  5.3 Internships,Projects, etc.
-                </Typography>
-                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"5.3"}
-                  attributeType={"affiliated"}
-                />
-              </Box>
-            </Box>
-            <Grid container direction="column" spacing={2}>
-              <Typography>
-                Percentage of students undertaking projects, internships and
-                on-the-job-training (OJT) during the last three years
-              </Typography>
-              {/* 5.7.3.1 */}
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  5.3.1 Number of students undertaking projects, internships and
-                  on-the-job-training (OJT) year-wise during the last three
-                  years
-                </Typography>
-                <FinancialYearField
-                  name={form5ResultToDegreeDays.name}
-                  value={form5ResultToDegreeDays.value}
-                  option={[
-                    "Number of students undertaking projects, internships and on-the-job-training (OJT)",
-                  ]}
-                  label="Academic Year"
-                />
-              </Grid>
-
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Academic Calendar attested by the competent authority (Registrar)",
-                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
-                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
-                          "Examination timetable released by the Controller of Examination",
-                          "Notification/Invitation reflecting the date of Convocation held",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form5Learning7Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"5.7"}
-                      namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
-                      namePurpose={`form5Learning7Doc[${idx}].purpose`}
-                      nameFile={`form5Learning7Doc[${idx}].fileId`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                    />
-
-                    {form5Learning7Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form5Learning7Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form5Learning7Doc.value.length - 1 &&
-                      form5Learning7Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 5.4 Catering to Learning Diversity */}
+      {/* 5.3 Catering to Learning Diversity */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -359,25 +225,225 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.4 Catering to Learning Diversity
+                5.3 Catering to Learning Diversity
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Support for Differential Learning includes:
+                  Mechanisms are in place to honour and address student
+                  diversities
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    "Remedial Teaching",
+                    "Identification of learner profile",
+                    "Mentoring/ Academic Counselling",
+                    "Peer Feedback/Tutoring",
+                    "Remedial Learning Engagement/ smaller group specified learning opportunities",
+                    "Enrichment courses",
                     "Bridge Courses",
-                    "Advanced Courses",
-                    "Language Proficiency Courses",
-                    "Teaching and writing examinations in Bharatiya Bhashas",
-                    "Providing textbooks in Bharatiya Bhashas",
+                    "Multilingual teaching learning process",
+                    "Formal identification of learning needs",
+                    "Providing textbooks / reference books in Bhartiya Bhashas",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.4 Internal Assessment */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">5.4 Internal Assessment</Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  Mechanisms of internal assessment is transparent robust and
+                  time bound; Institution adopts the following in internal
+                  evaluation
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Display of internal assessment marks before the term end examination",
+                    "Timely feedback on individual/group performance",
+                    "Provision of improvement opportunities",
+                    "Internal assessment Grievance Redressal System",
+                    "Assessment aligned with PLOs and CLOs",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.5 Field-Engagement / Internship: pre, during and
+post */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                5.5 Field-Engagement / Internship: pre, during and post
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.5.1 Students go through a set of activities before during
+                  and after school- based skill development including practice
+                  teaching, field engagement, practical modules and internship
+                  which encompasses certain significant skills and competencies
+                  such as
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Formulating learning outcomes",
+                    "Content mapping",
+                    "Lesson planning/ Individualized Education Plans (IEP)",
+                    "Explanations of templates / SOPs",
+                    "Demo lessons / Guided lessons",
+                    "Development of communication skills",
+                    "Pre lesson class observations",
+                    "Development of teaching skills",
+                    "Assessing student learning",
+                    "Mobilizing relevant and varied learning resources",
+                    "ICT integrated learning and teaching",
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.5.2 Internship programme is systematically planned with
+                  necessary preparedness
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Selection/identification of schools for internship:participative/on request / MOU with schools",
+                    "Orientation to school principal/teachers",
+                    "Orientation to students going for internship",
+                    "Defining role of teachers of the institution and school supervisors",
+                    "Streamlining mode/s of assessment of student performance",
+                    "Exposure to variety of school set ups in terms of boards / public – private / special – inclusive / co-ed, etc.",
+                    "Regular monitoring by faculty",
+                    "Assessment of student performance by a team from school and college",
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.5.3 Range of internee engagement during internship consists
+                  of
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Classroom teaching",
+                    "Mentoring",
+                    "Time-table preparation",
+                    "Student counselling",
+                    "PTA meetings",
+                    "Assessment of student learning – home assignments and tests",
+                    "Organizing academic and cultural events",
+                    "Maintaining documents",
+                    " Administrative responsibilities-experience/exposure",
+                    "Preparation of progress reports",
+                    "Extended curricular activities like cultural,social events / clubs / celebrations",
+                    "Sports and games",
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.5.4 Performance of students during internship is  Sample
+                  time-table assessed by the institution in terms of
+                  observations prepared by of different persons such as
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Self",
+                    "Peers(fellow interns)",
+                    "Teachers / School* Teachers",
+                    "Principal / School* Principal",
+                    "PTA meetings",
+                    "B.Ed Students / School*Students(* ‘Schools’ to be read as “TEIs” for PG programmes)",
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.5.5 Comprehensive appraisal of interns’ by each of the
+                  performance is in place. The criteria used for selected
+                  persons assessment include
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Effectiveness in class room teaching",
+                    "Competency acquired in evaluation process in schools",
+                    "Involvement in various activities of schools",
+                    "Regularity, initiative and commitment",
+                    "Adaptation to Understanding of school and its resources",
+                    "Planning and preparation for teaching",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.6 Capacity Building*/}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                5.6 Capacity Building and Skill Enhancement A range of capacity
+                building and skill enhancement initiatives are undertaken by the
+                institution such as
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <MultiSelectCheckboxField
+                  name="form5LearningDiversitySupport"
+                  value={form5LearningDiversitySupport.value}
+                  options={[
+                    "Career Counselling including focus on job search strategies, CV writing, interview skills",
+                    "Gender sensitivity in classroom",
+                    "Communicating with persons of different disabilities: Braille, Sign language and Speech training",
+                    "E-content development",
                   ]}
                 />
               </Grid>

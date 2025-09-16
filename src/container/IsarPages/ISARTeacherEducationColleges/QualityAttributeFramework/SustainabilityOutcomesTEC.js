@@ -193,11 +193,11 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   10.1.1 Percentage of student’s participation in community
                   activities during the last three years
-                </Typography>
-                <FormControl
+                </Typography> */}
+                {/* <FormControl
                   component="fieldset"
                   error={Boolean(
                     errorForm10Field1.touched && errorForm10Field1.error
@@ -210,37 +210,37 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                   {errorForm10Field1.touched && errorForm10Field1.error && (
                     <FormHelperText>{errorForm10Field1.error}</FormHelperText>
                   )}
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.1.1 Number of activities conducted by NSS/NCC and/or
+                  10.1.1 Number of activities conducted by clubs /NSS/NCC and/or
                   other recognized bodies for community engagement year-wise
                   during the last three years
                 </Typography>
               </Grid>
 
               {/* fiscal-year picker for field3 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field3.name}
                   value={form10Field3.value}
                   option={[
-                    "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
+                    "Number of activities conducted by clubs/NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
+                  label={"Academic Year"}
                 />
-              </Grid>
+              </Grid> */}
 
               {/* 10.1.1.2 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.1.2 Number of students who participated in activities
-                  conducted by NSS/NCC and/or other recognized bodies for
-                  community engagement year-wise during the last three years
+                  10.1.1.2 Percentage of students’ participation in agency (Max.
+                  community activities during the last three years
                 </Typography>
-              </Grid>
+              </Grid> */}
 
               {/* fiscal-year picker for field5 */}
               <Grid size={{ xs: 12 }}>
@@ -248,21 +248,22 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
-                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
+                    "Number of activities conducted by clubs /NSS/NCC and/or other recognized bodies for community engagement ",
+                    "Number of activities conducted by clubs /NSS/NCC and/or other recognized bodies for community engagement ",
                   ]}
+                  label={"Academic Year"}
                 />
               </Grid>
 
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2 Percentage of community activities conducted in
-                  collaboration with industry/NGOs/ professional bodies during
-                  the last three years
+                  10.1.2 Percentage of students’ participation in community
+                  activities during the last three years
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2.1 Total number of community engagement activities
-                  conducted year-wise during the last three years
+                  10.1.2.1 Number of students participated in such activities
+                  year-wise during the last three years
                 </Typography>
               </Grid>
 
@@ -272,22 +273,34 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
-                    "Total number of community engagement activities conducted",
+                    "Number of activities conducted by clubs / NSS/NCC and/or other recognized bodies for community engagement",
+                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
+                  label={"Academic Year"}
                 />
               </Grid>
+              {/* <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form10Field7.name}
+                  value={form10Field7.value}
+                  option={[
+                    "Total number of community engagement activities conducted",
+                  ]}
+                  label={"Academic Year"}
+                />
+              </Grid> */}
 
               {/* 10.1.2.2 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   10.1.2.2 Number of activities conducted in collaboration with
                   industry/NGOs/ professional bodies for community engagement
                   year-wise during the last three years
                 </Typography>
-              </Grid>
+              </Grid> */}
 
               {/* fiscal-year picker for field9 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field9.name}
                   value={form10Field9.value}
@@ -295,7 +308,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
                 />
-              </Grid>
+              </Grid> */}
 
               {/* Supporting Docs */}
 
@@ -409,7 +422,6 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                     "Segregation of Solid Waste at Source",
                     "Bio-Waste Management",
                     "e-Waste Management",
-                    "Bio-Medical Waste management",
                     "Paper waste recycling",
                   ]}
                 />
@@ -495,10 +507,8 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    "Green Audit",
                     "Energy Audit",
                     "Maintaining Clean and Green Campus",
-                    "Use of electric vehicles",
                   ]}
                 />
               </Grid>

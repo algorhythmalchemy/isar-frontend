@@ -238,6 +238,11 @@ function StudentOutcomesTEC({ setCountValue }) {
                 }
               />
             </Box>
+            <Typography gutterBottom>
+              {t(
+                "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+              )}
+            </Typography>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -257,6 +262,7 @@ function StudentOutcomesTEC({ setCountValue }) {
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
+                label={"Academic Year"}
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -396,6 +402,11 @@ function StudentOutcomesTEC({ setCountValue }) {
                 />
               </Box>
             </Box>
+            <Typography gutterBottom>
+              {t(
+                "Pass percentage of students during last three years (excluding backlog students) during the last three years."
+              )}
+            </Typography>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -413,7 +424,7 @@ function StudentOutcomesTEC({ setCountValue }) {
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of students admitted in the first year of various programmes",
+                  "Number of final year students who passed the university examination",
                 ]}
               />
             </Box>
@@ -427,7 +438,7 @@ function StudentOutcomesTEC({ setCountValue }) {
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of final year students who appeared for the university examination",
                 ]}
               />
             </Box>
@@ -532,6 +543,11 @@ function StudentOutcomesTEC({ setCountValue }) {
                 />
               </Box>
             </Box>
+            <Typography gutterBottom>
+              {t(
+                "8.3.1 Percentage of graduates progressing to higher education/ placement/employment, self- employment/entrepreneur and research during the last three year"
+              )}
+            </Typography>
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -543,8 +559,8 @@ function StudentOutcomesTEC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 8.3.1 Number of graduates progressing to higher education/
-                placement/ employment, self-employment /entrepreneur/ research
-                and social work during the last three years
+                placement/ employment, self-employment /entrepreneur and
+                research year-wise during the last three years.
               </Typography>
 
               <FinancialYearField
@@ -553,16 +569,20 @@ function StudentOutcomesTEC({ setCountValue }) {
                 option={[
                   "Number of graduates who Progressed to higher education and research",
                   "Placed through campus interviews or otherwise",
-                  "Entrepreneurs/self-employed / Social workers",
+                  "Entrepreneurs/self-employed ",
                 ]}
               />
             </Box>
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.2 Number of students graduated year-wise, during the last
-                three years
+                8.3.2 Percentage of students qualifying in CTET /TET and RCI
+                registration during the last three years
               </Typography>
+              {/* <Typography variant="body1" gutterBottom>
+                8.3.2.2 Number of students qualifying in CTET /TET and RCI
+                registration during the last three years
+              </Typography> */}
               <FinancialYearField
                 name={form8Student11.name}
                 value={form8Student11.value}
@@ -680,10 +700,11 @@ function StudentOutcomesTEC({ setCountValue }) {
               </Grid>
               <Grid>
                 <Typography>
-                  8.4.2 Number of external awards/ medals for extended
-                  curricular activities and sports at
-                  Inter-University/State/National events for students during the
-                  last three years
+                  8.4.2 Number of external awards/ medals for outstanding
+                  performance in extended curricular activities and sports at
+                  District / Inter-collegiate / University / Inter-University /
+                  State / National / events for students during the last three
+                  years
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}

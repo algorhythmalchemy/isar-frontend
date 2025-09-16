@@ -139,7 +139,7 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.1 Ratio of Capital Income Vs Capital Expenditure
+                4.1 Ratio of Revenue Income Vs Revenue Expenditure
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -148,9 +148,9 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.1 The amount received towards Capital- Government grants,
-                  management contributions, loans, endowments, etc. (INR in
-                  lakhs)
+                  The revenue income from multiple sources like Fees, R&D
+                  grants, Salary grants, Alumni contribution, Consultancy,
+                  Endowments, Donation, Scholarships, etc. (INR in lakhs)
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -172,7 +172,7 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
+                    "Total revenue income from multiple sources like Fees, R&D grants, Salary grants, Alumni contribution, Consultancy, Endowments,Donation, Scholarships, etc.",
                   ]}
                 />
               </Grid>
@@ -258,9 +258,11 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.2 The expenditure on various infrastructure like academic
-                  infrastructure, library, hostels, laboratory, equipments,
-                  residence, amenities, payment of rentals (INR in lakhs)
+                  4.1.2 The revenue expenditure on various heads like salaries,
+                  maintenance,administration,scholarships and assistance,
+                  electricity,transport, career guidance and skilling,employee
+                  benefits, extracurricular and co-curricular activities,
+                  etc.(INR in lakhs)
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -282,7 +284,7 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue expenditure on various head like salaries,maintenance, administration, scholarships,Research projects and assistance,electricity, transport, career guidance and skilling,employee benefits,extended ,curricular activities, etc.",
                   ]}
                 />
               </Grid>

@@ -143,8 +143,8 @@ const CurriculamTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Number of non-credit (Value-added courses outside the
-                  curriculum) courses offered during the last three years.
+                  Number of value added courses outside the curriculum
+                  (non-credit) offered during the last three years
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -324,7 +324,7 @@ const CurriculamTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                1.3 Feedback to the affiliating University
+                1.3 Feedback to the affiliating University, and SRA{" "}
               </Typography>
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
@@ -350,6 +350,7 @@ const CurriculamTEC = ({ setCountValue }) => {
                   "Teachers",
                   "Employers / Industry",
                   "Alumni",
+                  "Teachers / Principal of the practice teaching schools",
                 ]}
               />
               {errorForm1CurriculumFeedback.touched &&

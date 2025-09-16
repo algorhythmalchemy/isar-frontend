@@ -275,7 +275,10 @@ const TECIntialValues = {
   form10Field4: "",
   form10Field5: [{ year1: "", year2: "", year3: "" }],
   form10Field6: "",
-  form10Field7: [{ year1: "", year2: "", year3: "" }],
+  form10Field7: [
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+  ],
   form10Field8: "",
   form10Field9: [{ year1: "", year2: "", year3: "" }],
   form10Field10Doc: [

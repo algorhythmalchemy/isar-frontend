@@ -31,22 +31,21 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
-  { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
+  { id: 2, label: "Laboratories /Resource Rooms /Therapy Center" },
+  { id: 3, label: "Canteen" },
+  { id: 4, label: "Sports 	facilities" },
+  { id: 5, label: "Library" },
   { id: 6, label: "Playground" },
   { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
   { id: 8, label: "Potable drinking water facilities" },
   { id: 9, label: "Smart class rooms" },
+  { id: 10, label: "Ladies common room" },
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 11, label: "Language Lab" },
+  { id: 12, label: "Gymnasium" },
+  { id: 13, label: "Seminar halls" },
 ];
 
 const InfrastructureTEC = ({ setCountValue }) => {
@@ -239,7 +238,8 @@ const InfrastructureTEC = ({ setCountValue }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               The physical infrastructure facilities available in the
-              institution include:
+              institution includes (as per the requirements stipulated by the
+              statutory authorities) Essential and auxiliary
             </Typography>
 
             <Box
@@ -320,16 +320,18 @@ const InfrastructureTEC = ({ setCountValue }) => {
               <HelpTooltip title="Resources expenditure" />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on books, e-books and digital resources
-              (INR in lakhs)
+              Percentage of expenditure on purchase/subscription  Audited
+              income of books, e-books and digital resources during last and
+              expenditure three years
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
             />
 
-            {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            <Typography sx={{ mt: 2 }}>
+              3.2.1 Expenditure on purchase/subscription of books, e-books and
+              digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
 
             <FormControl>
@@ -338,16 +340,18 @@ const InfrastructureTEC = ({ setCountValue }) => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
-              3.2.2 Total revenue expenditure excluding salary year-wise
+              3.2.2 Total expenditure excluding salary year-wise during the last
+              three years (INR in Lakhs)
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
+                "Total expenditure excluding salary (INR in Lakhs)",
               ]}
             />
 
@@ -450,10 +454,10 @@ const InfrastructureTEC = ({ setCountValue }) => {
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                "Divyangjan-friendly washrooms",
-                "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Built environment with ramps/lifts, appropriate signage / CCTV / wheel chair friendly corridors / Public address system / well-lit classrooms / noise free fans / priority seating / multimodal learning opportunities and other facilities for easy access to Learning.",
+                "Diversity and disability committee as per UGC norms ",
+                "Compilation of relevant documents related to applicable exemptions / concessions / reservations for learning and examinations",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment, magnifying reading set, braille book, information on Indian Sign Language",
                 "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
               ]}
             />
@@ -470,7 +474,7 @@ const InfrastructureTEC = ({ setCountValue }) => {
               <HelpTooltip title="IT infrastructure facilities" />
             </Box>
 
-            <Typography sx={{ mt: 1 }}>
+            <Typography variant="h6">
               The IT infrastructure facilities available in the institution viz:
             </Typography>
 
@@ -478,7 +482,7 @@ const InfrastructureTEC = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   3.4.1 Total available bandwidth of internet connection in the
-                  Institution (in MBPS) for the latest completed academic year
+                  Institution (in MBPS)
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -490,7 +494,8 @@ const InfrastructureTEC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  3.4.2.1 Number of desktops/laptops available for student usage
+                  3.4.2 Student-Computer ratio for the latest completed academic
+                  year
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
