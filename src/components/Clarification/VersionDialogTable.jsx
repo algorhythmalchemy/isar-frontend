@@ -62,7 +62,7 @@ const VersionDialogTable = ({
                   {ele?.clarificationMessage && (
                     <Typography
                       variant="caption"
-                      color="warning.main"
+                      color="primary.main"
                       display="block"
                     >
                       Clarification: {ele.clarificationMessage}

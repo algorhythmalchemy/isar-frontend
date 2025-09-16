@@ -12,8 +12,9 @@ import {
   styled,
   tableCellClasses,
   TableCell,
-  TablePagination, // <-- 1. Import TablePagination
-  TableFooter, // <-- Import TableFooter for proper structure
+  TablePagination,
+  TableFooter,
+  TextField,
 } from "@mui/material";
 import dayjs from "dayjs";
 import { useRouter } from "next/router";
@@ -33,7 +34,7 @@ import { useTranslation } from "react-i18next";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
-    backgroundColor: theme.palette.common.black,
+    backgroundColor: theme.palette.success.dark,
     color: theme.palette.common.white,
   },
   [`&.${tableCellClasses.body}`]: {
@@ -62,6 +63,7 @@ const IrbaTableCompleted = () => {
   // --- 2. Add State for Pagination ---
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10); // You can set a default like 5, 10, or 25
+  const [searchText, setSearchText] = useState("");
 
   // --- 3. Create Handlers for Pagination ---
   const handleChangePage = (event, newPage) => {
@@ -94,6 +96,21 @@ const IrbaTableCompleted = () => {
 
   const handleView = (institution) => {
     routingCheck(institution);
+  };
+
+  const filteredData =
+    institutesData?.data?.filter((institution) => {
+      const search = searchText.toLowerCase();
+
+      const aisheIdMatch = institution?.aisheId?.toLowerCase().includes(search);
+      const nameMatch = institution?.firstName?.toLowerCase().includes(search);
+      const typeMatch = institution?.orgType?.toLowerCase().includes(search);
+
+      return aisheIdMatch || nameMatch || typeMatch;
+    }) || [];
+
+  const handleSearchChange = (e) => {
+    setSearchText(e.target.value);
   };
 
   const initFetch = (institution = null) => {
@@ -152,6 +169,19 @@ const IrbaTableCompleted = () => {
 
   return (
     <TableContainer component={Paper}>
+      <Grid container spacing={2} sx={{ p: 2 }}>
+        <TextField
+          fullWidth
+          label={t("Search")}
+          variant="outlined"
+          value={searchText}
+          onChange={handleSearchChange}
+          placeholder={t(
+            "Search by AISHE ID, Institute Name, or Institute Type"
+          )}
+          sx={{ mb: 3, maxWidth: 400 }}
+        />
+      </Grid>
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
@@ -167,7 +197,7 @@ const IrbaTableCompleted = () => {
         <TableBody>
           {institutesData && institutesData?.data?.length > 0 ? (
             // --- 4. Slice the data before mapping ---
-            institutesData.data
+            filteredData
               .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
               .map((institution, index) => (
                 <StyledTableRow key={institution?.instituteId}>
@@ -242,7 +272,7 @@ const IrbaTableCompleted = () => {
             <TablePagination
               rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
               colSpan={7} // Should match the number of columns
-              count={institutesData?.data?.length || 0}
+              count={filteredData.length}
               rowsPerPage={rowsPerPage}
               page={page}
               SelectProps={{

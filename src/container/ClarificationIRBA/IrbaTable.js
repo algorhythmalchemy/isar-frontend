@@ -14,6 +14,14 @@ import {
   TableCell,
   TablePagination,
   TableFooter,
+  TextField,
+  FormControl,
+  InputLabel,
+  Select,
+  OutlinedInput,
+  MenuItem,
+  Checkbox,
+  ListItemText,
 } from "@mui/material";
 import dayjs from "dayjs";
 import { useRouter } from "next/router";
@@ -33,10 +41,11 @@ import {
 } from "@/store/irbaClarificationSlice";
 import { STATUS_INSTITUTE } from "@/components/Clarification/clarificationConstants";
 import { useTranslation } from "react-i18next";
+import { useMemo } from "react";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
-    backgroundColor: theme.palette.common.black,
+    backgroundColor: theme.palette.primary.main,
     color: theme.palette.common.white,
   },
   [`&.${tableCellClasses.body}`]: {
@@ -64,6 +73,21 @@ const IrbaTable = () => {
   const router = useRouter();
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [searchText, setSearchText] = useState("");
+  const [selectedType, setSelectedType] = useState([]);
+  const [selectedStatus, setSelectedStatus] = useState([]);
+
+  const typeOptions = useMemo(
+    () =>
+      [...new Set(institutesData?.data?.map((i) => i.orgType))].filter(Boolean),
+    [institutesData]
+  );
+
+  const statusOptions = useMemo(
+    () =>
+      [...new Set(institutesData?.data?.map((i) => i.status))].filter(Boolean),
+    [institutesData]
+  );
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -137,6 +161,37 @@ const IrbaTable = () => {
       routingCheck(institution);
     }
   };
+  const filteredData =
+    institutesData?.data?.filter((institution) => {
+      const search = searchText.toLowerCase();
+
+      const matchesSearch =
+        institution?.aisheId?.toLowerCase().includes(search) ||
+        institution?.firstName?.toLowerCase().includes(search);
+
+      const matchesType =
+        selectedType.length === 0 ||
+        selectedType.includes(institution?.orgType);
+
+      const matchesStatus =
+        selectedStatus.length === 0 ||
+        selectedStatus.includes(institution?.status);
+
+      return matchesSearch && matchesType && matchesStatus;
+    }) || [];
+
+  const handleSearchChange = (e) => {
+    setSearchText(e.target.value);
+  };
+  const handleStatusChange = (event) => {
+    const { value } = event.target;
+    setSelectedStatus(typeof value === "string" ? value.split(",") : value);
+  };
+
+  const handleTypeChange = (event) => {
+    const { value } = event.target;
+    setSelectedType(typeof value === "string" ? value.split(",") : value);
+  };
 
   const initFetch = (institution = null) => {
     dispatch(setLoader(true));
@@ -194,6 +249,54 @@ const IrbaTable = () => {
 
   return (
     <TableContainer component={Paper}>
+      <Grid container spacing={2} sx={{ p: 2 }}>
+        <TextField
+          fullWidth
+          label={t("Search")}
+          variant="outlined"
+          value={searchText}
+          onChange={handleSearchChange}
+          placeholder={t("Search by AISHE ID, Institute Name")}
+          sx={{ mb: 3, maxWidth: 400 }}
+        />
+        <FormControl sx={{ minWidth: 200 }}>
+          <InputLabel id="type-multi-select-label">{t("Type")}</InputLabel>
+          <Select
+            labelId="type-multi-select-label"
+            multiple
+            value={selectedType}
+            onChange={handleTypeChange}
+            input={<OutlinedInput label="Institute Type" />}
+            renderValue={(selected) => selected.join(", ")}
+          >
+            {typeOptions.map((type) => (
+              <MenuItem key={type} value={type}>
+                <Checkbox checked={selectedType.includes(type)} />
+                <ListItemText primary={type} />
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+
+        <FormControl sx={{ minWidth: 200 }}>
+          <InputLabel id="status-multi-select-label">{t("Status")}</InputLabel>
+          <Select
+            labelId="status-multi-select-label"
+            multiple
+            value={selectedStatus}
+            onChange={handleStatusChange}
+            input={<OutlinedInput label="Institute Status" />}
+            renderValue={(selected) => selected.join(", ")}
+          >
+            {statusOptions.map((status) => (
+              <MenuItem key={status} value={status}>
+                <Checkbox checked={selectedStatus.includes(status)} />
+                <ListItemText primary={status} />
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </Grid>
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
@@ -209,7 +312,7 @@ const IrbaTable = () => {
         </TableHead>
         <TableBody>
           {institutesData && institutesData?.data?.length > 0 ? (
-            institutesData.data
+            filteredData
               .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
               .map((institution, index) => (
                 <StyledTableRow key={institution?.instituteId}>
@@ -285,7 +388,7 @@ const IrbaTable = () => {
             <TablePagination
               rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
               colSpan={7}
-              count={institutesData?.data?.length || 0}
+              count={filteredData.length || 0}
               rowsPerPage={rowsPerPage}
               page={page}
               SelectProps={{
