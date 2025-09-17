@@ -55,9 +55,9 @@ export default function FinancialYearField({
         <TableHead>
           <TableRow>
             <TableCell>{t(label)}</TableCell>
-            <TableCell>{t("Year-1")}</TableCell>
-            <TableCell>{t("Year-2")}</TableCell>
-            <TableCell>{t("Year-3")}</TableCell>
+            <TableCell>{t("2024-25")}</TableCell>
+            <TableCell>{t("2023-24")}</TableCell>
+            <TableCell>{t("2022-23")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
