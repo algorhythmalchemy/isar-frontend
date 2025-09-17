@@ -174,9 +174,9 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                   title={
                     <ul>
                       {[
-                        t(
-                          "May be supplemented with newspaper reports of events"
-                        ),
+                        // t(
+                        //   "May be supplemented with newspaper reports of events"
+                        // ),
                         t(
                           "Only extension activities for the benefit of the community will be considered"
                         ),
@@ -458,9 +458,9 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                       t(
                         "Diesel generator set as backup cannot be considered in this metric"
                       ),
-                      t(
-                        "Bills for the purchase of equipments for the facilities claimed may be sought during verification"
-                      ),
+                      // t(
+                      //   "Bills for the purchase of equipments for the facilities claimed may be sought during verification"
+                      // ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}

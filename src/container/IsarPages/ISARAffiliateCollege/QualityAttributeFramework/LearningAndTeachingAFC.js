@@ -183,7 +183,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.2 Learning Management System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -198,7 +198,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -242,11 +242,11 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("5.3 Internships,Projects, etc.")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Relevant proof showing timely handing over of degree certificates"
                   )}
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload

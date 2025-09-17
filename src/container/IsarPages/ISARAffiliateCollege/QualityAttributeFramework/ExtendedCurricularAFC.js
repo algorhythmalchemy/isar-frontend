@@ -298,11 +298,11 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Attendance certificates of selected students’ and faculty members may be sought during verification"
                 )}
-              />
+              /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -479,11 +479,11 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
                   )}
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -620,7 +620,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("6.6 Community Focused Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -638,7 +638,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

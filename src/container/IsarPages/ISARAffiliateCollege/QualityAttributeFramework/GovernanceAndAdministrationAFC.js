@@ -231,11 +231,11 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={t(
                       "Academic Administrative Audit (AAA) to be conducted only by external experts"
                     )}
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -388,7 +388,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.6 Grievance Handling")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -403,7 +403,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -440,11 +440,11 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">{t("7.7 e-Governance")}</Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={t(
                       "Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be"
                     )}
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(

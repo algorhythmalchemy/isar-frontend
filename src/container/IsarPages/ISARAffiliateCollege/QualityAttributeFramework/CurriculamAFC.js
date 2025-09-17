@@ -129,7 +129,7 @@ const CurriculamAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.1 Academic Enrichment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -142,7 +142,7 @@ const CurriculamAFC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -341,11 +341,11 @@ const CurriculamAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.3 Feedback to the affiliating University")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample evidence may be sought during verification for the claims made"
                 )}
-              />
+              /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(

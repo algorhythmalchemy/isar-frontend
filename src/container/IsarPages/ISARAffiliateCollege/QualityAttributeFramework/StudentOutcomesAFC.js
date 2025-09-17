@@ -386,7 +386,7 @@ function StudentOutcomesAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("8.2 Pass Percentage")}</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -401,7 +401,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload

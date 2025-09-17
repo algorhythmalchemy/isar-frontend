@@ -570,7 +570,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -585,7 +585,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
