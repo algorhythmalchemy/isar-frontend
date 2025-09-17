@@ -756,7 +756,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   title={
                     <ul>
                       {[
-                        "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
+                        // "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
                         "Research fellowships provided by the institution equivalent to UGC norms will be considered",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>

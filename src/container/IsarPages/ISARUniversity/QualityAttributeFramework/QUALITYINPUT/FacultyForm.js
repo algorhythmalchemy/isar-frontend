@@ -492,7 +492,7 @@ export default function FacultyForm({ setCountValue }) {
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -503,7 +503,7 @@ export default function FacultyForm({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

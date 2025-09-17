@@ -246,7 +246,7 @@ export default function CurriculumForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("1.1 Outcome-based curriculum")}
               </Typography>
-              <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
+              {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
@@ -353,7 +353,7 @@ export default function CurriculumForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("1.3 Curriculum Flexibility")}
               </Typography>
-              <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
+              {/* <HelpTooltip title="Sample evidence may be sought during verification for the claims made" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t("Curriculum flexibility is reflected through the following:")}
@@ -616,7 +616,7 @@ export default function CurriculumForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("1.6 Indian Knowledge System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -627,7 +627,7 @@ export default function CurriculumForm({ setCountValue }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -672,7 +672,7 @@ export default function CurriculumForm({ setCountValue }) {
                 <Typography variant="h6">
                   {t("1.7 Online and Blended Learning")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -820,7 +820,7 @@ export default function CurriculumForm({ setCountValue }) {
                 <Typography variant="h6">
                   {t("1.8 Curriculum Revision")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -831,7 +831,7 @@ export default function CurriculumForm({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

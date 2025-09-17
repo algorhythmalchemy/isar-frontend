@@ -433,21 +433,21 @@ export default function InfrastructureForm({ setCountValue }) {
               <YearField
                 name={form3Infrastructure2Year1.name}
                 value={form3Infrastructure2Year1.value}
-                label={t("Year 1")}
+                label={t("2024-25")}
                 InputMode="decimal"
                 Pattern="[0-9]*[.,]?[0-9]*"
               />
               <YearField
                 name={form3Infrastructure2Year2.name}
                 value={form3Infrastructure2Year2.value}
-                label={t("Year 2")}
+                label={t("2023-24")}
                 InputMode="decimal"
                 Pattern="[0-9]*[.,]?[0-9]*"
               />
               <YearField
                 name={form3Infrastructure2Year3.name}
                 value={form3Infrastructure2Year3.value}
-                label={t("Year 3")}
+                label={t("2022-23")}
                 InputMode="decimal"
                 Pattern="[0-9]*[.,]?[0-9]*"
               />
@@ -795,7 +795,7 @@ export default function InfrastructureForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("3.6 Innovation Resources")}
               </Typography>
-              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
+              {/* <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
             <MultiSelectCheckboxField

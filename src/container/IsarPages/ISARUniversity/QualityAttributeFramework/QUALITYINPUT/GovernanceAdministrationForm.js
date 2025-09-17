@@ -333,7 +333,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  {/* <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -474,7 +474,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.6 Efforts for Employability")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -485,7 +485,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
@@ -526,7 +526,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.7 Grievance Handling")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -537,7 +537,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -574,7 +574,7 @@ function GovernanceAdministrationForm({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">{t("7.8 e-Governance")}</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification" />
+                  {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(

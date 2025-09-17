@@ -104,8 +104,8 @@ export const sidebarItems = [
       //   path: routes?.ISAR_PROFILE,
       // },
       // { text: "isar_executive_summary", path: routes?.ISAR },
-      { text: "isar_extended_profile", path: routes?.ISAR },
-      { text: "isar_qaf", path: routes?.ISAR },
+      { text: "Basic Questions", path: routes?.ISAR },
+      { text: "Main Questions", path: routes?.ISAR },
       // {
       //   text: "isar_sss",
       //   path: routes?.ISAR_STUDENT_DETAILS,

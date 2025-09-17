@@ -285,7 +285,7 @@ function ExtendedCurricularForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              <HelpTooltip title="Attendance certificates of selected student's and faculty members may be sought during verification" />
+              {/* <HelpTooltip title="Attendance certificates of selected student's and faculty members may be sought during verification" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -458,7 +458,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                 <Typography variant="h6">
                   {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -495,9 +495,9 @@ function ExtendedCurricularForm({ setCountValue }) {
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
                     t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
@@ -581,7 +581,7 @@ function ExtendedCurricularForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("6.6 Community Focused Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -593,7 +593,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
