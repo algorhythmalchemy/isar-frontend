@@ -262,7 +262,7 @@ export default function LearningSectionForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("5.2 Learning Management System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -273,7 +273,7 @@ export default function LearningSectionForm({ setCountValue }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -310,7 +310,7 @@ export default function LearningSectionForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("5.3 Industry -Academia Linkage")}
               </Typography>
-              <HelpTooltip title="Sample evaluative report submitted by the students upon completion of field/industry visits may be" />
+              {/* <HelpTooltip title="Sample evaluative report submitted by the students upon completion of field/industry visits may be" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -422,7 +422,7 @@ export default function LearningSectionForm({ setCountValue }) {
               <Typography variant="h6">
                 {t("5.6 Academic Grievances Redressal")}
               </Typography>
-              <HelpTooltip title="Sample documents for each option may be sought during verification" />
+              {/* <HelpTooltip title="Sample documents for each option may be sought during verification" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -463,7 +463,7 @@ export default function LearningSectionForm({ setCountValue }) {
                 <Typography variant="h6">
                   {t("5.7 Adherence to Academic Calendar")}
                 </Typography>
-                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+                {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

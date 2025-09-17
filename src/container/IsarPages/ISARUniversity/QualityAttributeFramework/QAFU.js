@@ -12,7 +12,7 @@ function QAFU() {
           fontSize: "22px",
         }}
       >
-        {t("Attributes of Quality (AoQ)")}
+        {t("Main Questions")}
       </Typography>
       <Box>
         <QualityInput />

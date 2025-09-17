@@ -171,7 +171,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   title={
                     <ul>
                       {[
-                        "May be supplemented with newspaper reports of events",
+                        // "May be supplemented with newspaper reports of events",
                         "Only extension activities for the benefit of the community will be considered",
                         "Exclude national festivals",
                       ].map((item, index) => (
@@ -437,7 +437,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   <ul>
                     {[
                       "Diesel generator set as backup cannot be considered in this metric",
-                      "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
+                      // "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}

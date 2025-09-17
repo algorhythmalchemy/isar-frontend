@@ -1845,6 +1845,7 @@ export default function QualityFormContainer() {
           ...prev,
           sustainability_outcomes: true,
         }));
+        router.push("/");
       }
     } catch (error) {
       notify({
