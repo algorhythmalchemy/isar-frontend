@@ -14,17 +14,17 @@ function IsarPages() {
     try {
       const res = await getInstitutestatusByType(InstId);
       if (res?.institutionType?.toLowerCase() === ATTRIBUTE_TYPE?.UNIVERSITY) {
-        router.push(`${routes?.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY}`);
+        router.push(`${routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE}`);
       } else if (
         res?.institutionType?.toLowerCase() === ATTRIBUTE_TYPE?.COLLEGE
       ) {
         if (res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AFFILIATE) {
-          router.push(`${routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY}`);
+          router.push(`${routes?.ISAR_COLLEGE_EXTENDED_PROFILE}`);
         } else if (
           res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AUTONOMOUS ||
           res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.STANDALONE
         ) {
-          router.push(`${routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY}`);
+          router.push(`${routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE}`);
         }
       }
     } catch (error) {
