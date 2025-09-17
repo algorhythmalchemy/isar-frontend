@@ -8,6 +8,8 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
+import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -31,22 +33,34 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
-  { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
-  { id: 6, label: "Playground" },
-  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Smart class rooms" },
+  {
+    id: 2,
+    label:
+      "Teaching Laboratories / Clinical skill Laboratories/ Teaching Hospital/Diagnostic Laborator ",
+  },
+  { id: 3, label: "Simulation Centre" },
+  {
+    id: 4,
+    label:
+      "Infrastructure for community- based learning (Rural, Urban and Satellite Health Centre ",
+  },
+  { id: 5, label: "Hostel" },
+  { id: 6, label: "Canteen" },
+  { id: 7, label: "Sports facilities" },
+  { id: 8, label: "Playground" },
+  { id: 9, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 10, label: "Potable drinking water facilities" },
+  { id: 11, label: "Smart class rooms" },
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 12, label: "Language Lab" },
+  { id: 13, label: "Herbal Garden" },
+  { id: 14, label: "Animal House/Holding facility" },
+  { id: 15, label: "Gymnasium" },
+  { id: 16, label: "Seminar halls" },
+  { id: 17, label: "Faculty common room" },
+  { id: 18, label: "Ladies 	common room" },
 ];
 
 const InfrastructureHSC = ({ setCountValue }) => {
@@ -65,6 +79,8 @@ const InfrastructureHSC = ({ setCountValue }) => {
   );
   const [form3InfrastructureAuxilliary2, errorForm3InfrastructureAuxilliary2] =
     useField("form3InfrastructureAuxilliary2");
+  const [form3InfrastructureAuxilliary, errorForm3InfrastructureAuxilliary] =
+    useField("form3InfrastructureAuxilliary");
 
   const [form3Infrastructure3Auto, errorForm3Infrastructure3Auto] = useField(
     "form3Infrastructure3Auto"
@@ -98,6 +114,24 @@ const InfrastructureHSC = ({ setCountValue }) => {
 
   const [form3Infrastructure11Doc, errorForm3Infrastructure11Doc] = useField(
     "form3Infrastructure11Doc"
+  );
+  const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
+    useField("form3Infrastructures6Other");
+
+  const [form3InfrastructuresCM1, errorForm3InfrastructuresCM1] = useField(
+    "form3InfrastructuresCM1"
+  );
+  const [form3InfrastructuresCM2, errorForm3InfrastructuresCM2] = useField(
+    "form3InfrastructuresCM2"
+  );
+  const [form3InfrastructuresCM3, errorForm3InfrastructuresCM3] = useField(
+    "form3InfrastructuresCM3"
+  );
+  const [form3InfrastructuresCM4, errorForm3InfrastructuresCM4] = useField(
+    "form3InfrastructuresCM4"
+  );
+  const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
+    "form3Infrastructure42"
   );
 
   const handleAdd = (fieldName, Id) => {
@@ -302,8 +336,8 @@ const InfrastructureHSC = ({ setCountValue }) => {
               />
             ) : (
               <FacilitiesTable2
-                name={form3InfrastructureAuxilliary2.name}
-                value={form3InfrastructureAuxilliary2.value}
+                name={form3InfrastructureAuxilliary.name}
+                value={form3InfrastructureAuxilliary.value}
                 FACILITIES={table2}
               />
             )}
@@ -320,16 +354,18 @@ const InfrastructureHSC = ({ setCountValue }) => {
               <HelpTooltip title="Resources expenditure" />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on books, e-books and digital resources
-              (INR in lakhs)
+              3.2.1 Percentage of expenditure on purchase/subscription of books,
+              e-books and digital resources during last three years (INR in
+              lakhs)
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
             />
 
-            {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            <Typography sx={{ mt: 2 }}>
+              3.2.1.1 Expenditure on purchase/subscription of books, e-books and
+              digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
 
             <FormControl>
@@ -338,16 +374,18 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
-              3.2.2 Total revenue expenditure excluding salary year-wise
+              3.2.1.2 Total expenditure excluding salary year-wise during the
+              last three years (INR in Lakhs)
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Expenditure on purchase/subscription of books, e-books and dig tal resources added (INR in Lakhs)",
+                " Total expenditure excluding salary (INR in Lakhs ",
               ]}
             />
 
@@ -426,6 +464,74 @@ const InfrastructureHSC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="h6" gutterBottom>
+                  Clinical Materials
+                </Typography>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form3InfrastructuresCM1.name}
+                    value={form3InfrastructuresCM1.value}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <InputTextField
+                    name={form3InfrastructuresCM2.name}
+                    value={form3InfrastructuresCM2.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl> */}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.2.2 Number of patients treated as inpatients in the teaching hospital year-wise during the last three years"
+                  )}
+                </Typography>
+                {/* use this variable name 'form3InfrastructuresCM3' for HospitalDataTable */}
+                <HospitalDataTable />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom mt={4}>
+                  {t(
+                    "3.2.3 Average number of investigations in the teaching hospital for the last three years"
+                  )}
+                </Typography>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.3.1: Number of investigations as outpatients in the teaching hospital year-wise during the last three years."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form3InfrastructuresCM1.name}
+                    value={form3InfrastructuresCM1.value}
+                  />
+                </FormControl>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.3.2: Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
+                  )}
+                </Typography>
+                {/* use this variable name 'form3InfrastructuresCM4' for LaboratoryInvestigationsTable */}
+                <LaboratoryInvestigationsTable />
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -499,15 +605,15 @@ const InfrastructureHSC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              <Grid size={{ xs: 12 }}>
                 <Typography>
                   3.4.2.1 Number of desktops/laptops available for student’s
                   usage
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form3Infrastructure10.name}
-                    value={form3Infrastructure10.value}
+                    name={form3Infrastructure42.name}
+                    value={form3Infrastructure42.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
