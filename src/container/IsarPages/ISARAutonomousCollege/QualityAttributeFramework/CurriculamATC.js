@@ -250,11 +250,11 @@ const CurriculamATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.1 Outcome-based curriculum")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
                 )}
-              />
+              /> */}
             </Box>
             <Typography gutterBottom>
               {t(
@@ -275,7 +275,7 @@ const CurriculamATC = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {/* {form1Curriculum1?.value.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -297,7 +297,7 @@ const CurriculamATC = ({ setCountValue }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>
@@ -357,11 +357,11 @@ const CurriculamATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.3 Curriculum Flexibility")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample evidence may be sought during verification for the claims made"
                 )}
-              />
+              /> */}
             </Box>
             <Typography gutterBottom>
               {t("Curriculum flexibility is reflected through the following:")}
@@ -410,19 +410,19 @@ const CurriculamATC = ({ setCountValue }) => {
                       "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
                     )}
                   </Typography>
-                  <Box>
+                  {/* <Box>
                     <GlobalTemplateDownload
                       questionId={"1.4.1"}
                       attributeType={"autonomous"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum41.name}
                     value={form1Curriculum41.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -450,19 +450,19 @@ const CurriculamATC = ({ setCountValue }) => {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
                     )}
                   </Typography>
-                  <Box>
+                  {/* <Box>
                     <GlobalTemplateDownload
                       questionId={"1.4.2"}
                       attributeType={"autonomous"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form1Curriculum43.name}
                     value={form1Curriculum43.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -492,7 +492,7 @@ const CurriculamATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -568,7 +568,7 @@ const CurriculamATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -620,7 +620,7 @@ const CurriculamATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.6 Indian Knowledge System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -631,7 +631,7 @@ const CurriculamATC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -680,18 +680,18 @@ const CurriculamATC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("1.7 Online and Blended Learning")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
                   )}
-                />
+                /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"1.7"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -700,12 +700,12 @@ const CurriculamATC = ({ setCountValue }) => {
                     "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum7.name}
                     value={form1Curriculum7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -721,7 +721,7 @@ const CurriculamATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -795,7 +795,7 @@ const CurriculamATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -830,7 +830,7 @@ const CurriculamATC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("1.8 Curriculum Revision")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -841,14 +841,14 @@ const CurriculamATC = ({ setCountValue }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"1.7"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -857,12 +857,12 @@ const CurriculamATC = ({ setCountValue }) => {
                     "Percentage of courses introduced or revised across all programmes during the last three years"
                   }
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum8.name}
                     value={form1Curriculum8.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -878,7 +878,7 @@ const CurriculamATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -950,7 +950,7 @@ const CurriculamATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

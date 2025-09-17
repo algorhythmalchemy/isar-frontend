@@ -293,11 +293,11 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Attendance certificates of selected student's and faculty members may be sought during verification"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -374,7 +374,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -445,7 +445,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -473,18 +473,18 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                   )}
-                />
+                /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"6.5"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -493,12 +493,12 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -512,14 +512,14 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
                     t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -584,7 +584,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -601,7 +601,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("6.6 Community Focused Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -613,7 +613,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

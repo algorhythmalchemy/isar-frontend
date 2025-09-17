@@ -242,7 +242,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                 label={t("Academic Year")}
               />
             </Box>
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -293,7 +293,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -317,30 +317,30 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("8.2 Graduate Progression")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
                   )}
-                />
+                /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Typography gutterBottom>
               {t(
                 "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
               )}
             </Typography>
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student2.name}
                 value={form8Student2.value}
               />
-            </FormControl>
+            </FormControl> */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
@@ -369,7 +369,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                 option={["Number of students who graduated"]}
               />
             </Box>
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -421,7 +421,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -473,7 +473,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -519,7 +519,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -546,12 +546,12 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.4"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>
@@ -561,11 +561,11 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                   )}
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> *
                   </Box>
                   {form8Student4Doc.value.map((item, idx) => (
                     <Box
@@ -603,7 +603,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

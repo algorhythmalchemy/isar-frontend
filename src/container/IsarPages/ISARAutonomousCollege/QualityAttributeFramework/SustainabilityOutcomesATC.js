@@ -179,7 +179,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   title={
                     <ul>
                       {[
-                        "May be supplemented with newspaper reports of events",
+                        // "May be supplemented with newspaper reports of events",
                         "Only extension activities for the benefit of the community will be considered",
                         "Exclude national festivals",
                       ].map((item, index) => (
@@ -189,12 +189,12 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"10.1"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}
@@ -204,12 +204,12 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form10Field1.name}
                     value={form10Field1.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
@@ -288,7 +288,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   label={t("Academic Year")}
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -360,7 +360,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -423,7 +423,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                   <ul>
                     {[
                       "Diesel generator set as backup cannot be considered in this metric",
-                      "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
+                      // "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{t(item)}</li>
                     ))}

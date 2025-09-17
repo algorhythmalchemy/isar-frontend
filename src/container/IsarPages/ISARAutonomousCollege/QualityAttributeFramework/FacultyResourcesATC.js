@@ -203,13 +203,13 @@ const FacultyResourcesATC = ({ setCountValue }) => {
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
-            <FormControl component="fieldset">
+            {/* <FormControl component="fieldset">
               <AutoFieldText
                 name={form2Faculty1.name}
                 value={form2Faculty1.value}
                 label={""}
               />
-            </FormControl>
+            </FormControl> */}
           </CardContent>
         </Card>
       </Grid>
@@ -258,12 +258,12 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.2"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -277,12 +277,12 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                     "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty2.name}
                     value={form2Faculty2.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -298,7 +298,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -346,7 +346,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                         dispatch(saveStep({ form2Faculty4Doc: updated }));
                       }}
                     />
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -357,7 +356,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
@@ -373,7 +371,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t("2.2.2 Average Experience")}
@@ -383,12 +381,12 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                     "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty5.name}
                     value={form2Faculty5.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -404,7 +402,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -452,7 +450,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                         dispatch(saveStep({ form2Faculty7Doc: updated }));
                       }}
                     />
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -463,7 +460,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
@@ -479,7 +475,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -514,7 +510,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -525,14 +521,14 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.3"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -542,12 +538,12 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                     "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty8.name}
                     value={form2Faculty8.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -563,7 +559,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -611,7 +607,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                         dispatch(saveStep({ form2Faculty10Doc: updated }));
                       }}
                     />
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -622,7 +617,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
@@ -638,7 +632,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               {/* <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -669,7 +663,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -742,7 +736,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

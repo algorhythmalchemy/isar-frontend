@@ -64,7 +64,7 @@ const ExtendedProfileATC = () => {
         sd_lastThreeYearStudentsCount: [
           {
             purpose: values?.studentFileDesc,
-            fileId: values?.studentMediaId,
+            fileId: values?.studentMediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${values?.studentMediaId}`,
             questionId: `opt-${values?.studentMediaId}`,
             previewUrl: values?.studentPreviewUrl,
@@ -82,7 +82,7 @@ const ExtendedProfileATC = () => {
         sd_lastThreeYearTeachersCount: [
           {
             purpose: values?.teacherFileDesc,
-            fileId: values?.teacherMediaId,
+            fileId: values?.teacherMediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${values?.teacherMediaId}`,
             questionId: `opt-${values?.teacherMediaId}`,
             previewUrl: values?.teacherPreviewUrl,
@@ -94,7 +94,7 @@ const ExtendedProfileATC = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            fileId: values?.noRepeatTeacherMediaId,
+            fileId: values?.noRepeatTeacherMediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
@@ -107,7 +107,7 @@ const ExtendedProfileATC = () => {
           .filter((file) => file.mediaId && file.description)
           .map((file) => ({
             purpose: file.description,
-            fileId: file.mediaId,
+            fileId: file.mediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${file.mediaId}`,
             questionId: `opt-${file.mediaId}`,
             previewUrl: file.previewUrl,
@@ -264,7 +264,7 @@ const ExtendedProfileATC = () => {
     <FormikProvider value={formik}>
       <Box p={2}>
         <GlobalNotesCard
-          noteHeading={t("Extended Profile")}
+          noteHeading={t("Basic Questions")}
           noteTitle={t("Important Notes")}
           noteItems={noteItems}
         />
@@ -287,7 +287,7 @@ const ExtendedProfileATC = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -322,7 +322,7 @@ const ExtendedProfileATC = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -337,7 +337,7 @@ const ExtendedProfileATC = () => {
                   namepreviewUrl="studentPreviewUrl"
                   nameFile="studentMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -359,7 +359,7 @@ const ExtendedProfileATC = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24,", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -394,7 +394,7 @@ const ExtendedProfileATC = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -409,7 +409,7 @@ const ExtendedProfileATC = () => {
                     nameFile="teacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -457,7 +457,7 @@ const ExtendedProfileATC = () => {
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -472,7 +472,7 @@ const ExtendedProfileATC = () => {
                     nameFile="noRepeatTeacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -518,7 +518,7 @@ const ExtendedProfileATC = () => {
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -566,7 +566,7 @@ const ExtendedProfileATC = () => {
                     {t("Add Document")}
                   </Button>
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 

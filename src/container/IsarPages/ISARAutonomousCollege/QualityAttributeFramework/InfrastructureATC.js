@@ -398,10 +398,10 @@ const InfrastructureATC = ({ setCountValue }) => {
                 "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
-            <AutoFieldText
+            {/* <AutoFieldText
               name={form3Infrastructure2.name}
               value={form3Infrastructure2.value}
-            />
+            /> */}
 
             <Typography sx={{ mt: 2 }}>
               {t(
@@ -435,7 +435,7 @@ const InfrastructureATC = ({ setCountValue }) => {
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
-            <Grid container>
+            {/* <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -520,7 +520,7 @@ const InfrastructureATC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-            </Grid>
+            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -598,12 +598,12 @@ const InfrastructureATC = ({ setCountValue }) => {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure41.name}
                     value={form3Infrastructure41.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid>
                 <Typography>
@@ -625,7 +625,7 @@ const InfrastructureATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -706,7 +706,7 @@ const InfrastructureATC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

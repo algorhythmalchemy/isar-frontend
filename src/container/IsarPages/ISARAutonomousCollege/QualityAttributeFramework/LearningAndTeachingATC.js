@@ -232,7 +232,7 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.2 Learning Management System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -243,7 +243,7 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -396,11 +396,11 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.6 Academic Grievances Redressal")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample documents for each option may be sought during verification"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -445,18 +445,18 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   {t("5.7 Adherence to Academic Calendar")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Relevant proof showing timely handing over of degree certificates"
                   )}
-                />
+                /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"5.7"}
                   attributeType={"autonomous"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 5.7.1 */}
@@ -466,12 +466,12 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                     "5.7.1 Average number of teaching days during the last three years"
                   )}
                 </Typography>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form5Learning7.name}
                     value={form5Learning7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 5.7.1.1 */}
@@ -496,12 +496,12 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
                     "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
                   )}
                 </Typography>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form5Learning72.name}
                     value={form5Learning72.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 5.7.2.1 */}
