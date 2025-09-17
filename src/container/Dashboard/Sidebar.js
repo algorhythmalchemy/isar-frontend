@@ -29,8 +29,11 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
     try {
       const res = await getInstitutestatusByType(InstId);
 
-      if (res?.status === "accepted") {
+      if (res?.status === "accepted" && res?.statusISAR === "new") {
         setIsIsarForm(true);
+      }
+      if (res?.status === "accepted" && res?.statusISAR === "paid") {
+        setIsIsarForm(false);
       }
     } catch (error) {
       console.log(error);
@@ -125,6 +128,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
             if (main.text === "manage_isar") {
               return false;
             }
+
             // show all the other items
             return true;
           })
