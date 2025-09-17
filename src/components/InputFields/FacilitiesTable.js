@@ -230,7 +230,7 @@ export default function FacilitiesTable({
                 </Box>
               </Typography>
             </TableCell>
-            <TableCell>{t("Supporting Document")}</TableCell>
+            {/* <TableCell>{t("Supporting Document")}</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody>
@@ -290,7 +290,7 @@ export default function FacilitiesTable({
                     onChange={handleChange(idx, "details")}
                   />
                 </TableCell>
-                <TableCell>
+                {/* <TableCell>
                   {hasPreview ? (
                     <Box display="flex" gap={1} alignItems="center">
                       <Button
@@ -352,7 +352,7 @@ export default function FacilitiesTable({
                       )}
                     </>
                   )}
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             );
           })}

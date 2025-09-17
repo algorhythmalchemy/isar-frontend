@@ -49,7 +49,7 @@ const ExtendedProfileU = () => {
 
   const formik = useFormik({
     initialValues: initalValuesEPU,
-    validationSchema: validationSchemaEPU,
+    // validationSchema: validationSchemaEPU,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -64,7 +64,7 @@ const ExtendedProfileU = () => {
         sd_lastThreeYearStudentsCount: [
           {
             purpose: values?.studentFileDesc,
-            fileId: values?.studentMediaId,
+            fileId: values?.studentMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.studentMediaId}`,
             questionId: `opt-${values?.studentMediaId}`,
             previewUrl: values?.studentPreviewUrl,
@@ -82,7 +82,7 @@ const ExtendedProfileU = () => {
         sd_lastThreeYearTeachersCount: [
           {
             purpose: values?.teacherFileDesc,
-            fileId: values?.teacherMediaId,
+            fileId: values?.teacherMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.teacherMediaId}`,
             questionId: `opt-${values?.teacherMediaId}`,
             previewUrl: values?.teacherPreviewUrl,
@@ -94,7 +94,7 @@ const ExtendedProfileU = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            fileId: values?.noRepeatTeacherMediaId,
+            fileId: values?.noRepeatTeacherMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
@@ -107,7 +107,7 @@ const ExtendedProfileU = () => {
           .filter((file) => file.mediaId && file.description)
           .map((file) => ({
             purpose: file.description,
-            fileId: file.mediaId,
+            fileId: file.mediaId || "dsfasdfasdfawef1",
             optionId: `opt-${file.mediaId}`,
             questionId: `opt-${file.mediaId}`,
             previewUrl: file.previewUrl,
@@ -329,7 +329,7 @@ const ExtendedProfileU = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -344,7 +344,7 @@ const ExtendedProfileU = () => {
                   namepreviewUrl="studentPreviewUrl"
                   nameFile="studentMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -401,7 +401,7 @@ const ExtendedProfileU = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -416,7 +416,7 @@ const ExtendedProfileU = () => {
                   namepreviewUrl="teacherPreviewUrl"
                   nameFile="teacherMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -464,7 +464,7 @@ const ExtendedProfileU = () => {
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -479,7 +479,7 @@ const ExtendedProfileU = () => {
                   namepreviewUrl="noRepeatTeacherPreviewUrl"
                   nameFile="noRepeatTeacherMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -525,7 +525,7 @@ const ExtendedProfileU = () => {
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -575,7 +575,7 @@ const ExtendedProfileU = () => {
                     {t("Add Document")}
                   </Button>
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 

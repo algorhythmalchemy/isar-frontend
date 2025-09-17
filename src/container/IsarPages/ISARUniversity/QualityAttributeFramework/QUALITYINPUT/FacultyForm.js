@@ -179,13 +179,13 @@ export default function FacultyForm({ setCountValue }) {
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
-            <FormControl component="fieldset">
+            {/* <FormControl component="fieldset">
               <AutoFieldText
                 name={form2Faculty1.name}
                 value={form2Faculty1.value}
                 label={""}
               />
-            </FormControl>
+            </FormControl> */}
           </CardContent>
         </Card>
       </Grid>
@@ -234,12 +234,12 @@ export default function FacultyForm({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -255,12 +255,12 @@ export default function FacultyForm({ setCountValue }) {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty2.name}
                     value={form2Faculty2.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -276,7 +276,7 @@ export default function FacultyForm({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -326,7 +326,6 @@ export default function FacultyForm({ setCountValue }) {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -338,7 +337,6 @@ export default function FacultyForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
@@ -354,7 +352,7 @@ export default function FacultyForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
@@ -364,12 +362,12 @@ export default function FacultyForm({ setCountValue }) {
                     "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty5.name}
                     value={form2Faculty5.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -385,7 +383,7 @@ export default function FacultyForm({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -435,7 +433,6 @@ export default function FacultyForm({ setCountValue }) {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -447,7 +444,6 @@ export default function FacultyForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
@@ -463,7 +459,7 @@ export default function FacultyForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -509,12 +505,12 @@ export default function FacultyForm({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -525,12 +521,12 @@ export default function FacultyForm({ setCountValue }) {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty8.name}
                     value={form2Faculty8.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -546,7 +542,7 @@ export default function FacultyForm({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -596,7 +592,6 @@ export default function FacultyForm({ setCountValue }) {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -608,7 +603,6 @@ export default function FacultyForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
@@ -624,7 +618,7 @@ export default function FacultyForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -633,12 +627,12 @@ export default function FacultyForm({ setCountValue }) {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty11.name}
                     value={form2Faculty11.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -655,7 +649,7 @@ export default function FacultyForm({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -705,7 +699,6 @@ export default function FacultyForm({ setCountValue }) {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -717,7 +710,6 @@ export default function FacultyForm({ setCountValue }) {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton
@@ -733,7 +725,7 @@ export default function FacultyForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

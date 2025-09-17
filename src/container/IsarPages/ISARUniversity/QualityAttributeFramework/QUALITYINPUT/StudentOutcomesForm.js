@@ -204,12 +204,12 @@ function StudentOutcomesForm({ setCountValue }) {
                 "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
               )}
             </Typography>
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1.name}
                 value={form8Student1.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -243,7 +243,7 @@ function StudentOutcomesForm({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -295,7 +295,7 @@ function StudentOutcomesForm({ setCountValue }) {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -315,12 +315,12 @@ function StudentOutcomesForm({ setCountValue }) {
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             {/* % progressing */}
             <Typography sx={{ mb: 1 }}>
@@ -328,12 +328,12 @@ function StudentOutcomesForm({ setCountValue }) {
                 "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
               )}
             </Typography>
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student2.name}
                 value={form8Student2.value}
               />
-            </FormControl>
+            </FormControl> */}
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -368,7 +368,7 @@ function StudentOutcomesForm({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>Supporting Document</Typography>
                 <HelpTooltip
@@ -421,7 +421,7 @@ function StudentOutcomesForm({ setCountValue }) {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -471,7 +471,7 @@ function StudentOutcomesForm({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -514,7 +514,7 @@ function StudentOutcomesForm({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -537,12 +537,12 @@ function StudentOutcomesForm({ setCountValue }) {
                   )}
                 </Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.4"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>
@@ -552,11 +552,10 @@ function StudentOutcomesForm({ setCountValue }) {
                   )}
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
 
                   {form8Student4Doc.value.map((item, idx) => (
@@ -595,7 +594,7 @@ function StudentOutcomesForm({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

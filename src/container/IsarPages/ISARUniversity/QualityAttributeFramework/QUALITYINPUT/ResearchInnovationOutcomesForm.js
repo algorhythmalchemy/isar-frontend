@@ -259,12 +259,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.1"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -297,7 +297,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -372,7 +372,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -394,12 +394,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </Typography>
                 <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -444,7 +444,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -521,7 +521,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -585,12 +585,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("9.4 PhDs Awarded")}</Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.4"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -627,12 +627,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       )}
                     </Typography>
                   </Box>
-                  <Box mb={2}>
+                  {/* <Box mb={2}>
                     <GlobalTemplateDownload
                       questionId={"9.4b"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
 
                 <FormControl component="fieldset">
@@ -644,7 +644,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -720,7 +720,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -765,12 +765,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.5"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -811,7 +811,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
@@ -875,7 +875,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -898,12 +898,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 </Typography>
                 <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.6"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -946,7 +946,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -989,7 +989,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -1036,12 +1036,12 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.7"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
@@ -1123,7 +1123,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
               </Grid>
 
               {/* Supporting Document */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -1200,7 +1200,7 @@ function ResearchInnovationOutcomesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

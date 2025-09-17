@@ -361,7 +361,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -436,7 +436,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -460,12 +460,12 @@ function ExtendedCurricularForm({ setCountValue }) {
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"6.5"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -476,12 +476,12 @@ function ExtendedCurricularForm({ setCountValue }) {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -502,7 +502,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                   rowHeader={t("Number of students who participated")}
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
@@ -566,7 +566,7 @@ function ExtendedCurricularForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

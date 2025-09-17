@@ -220,7 +220,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -296,7 +296,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
@@ -331,7 +331,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -407,7 +407,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -461,7 +461,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -537,7 +537,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
@@ -572,7 +572,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -648,7 +648,7 @@ export default function FinancialResourcesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

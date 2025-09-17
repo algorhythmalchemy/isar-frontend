@@ -681,24 +681,24 @@ function GovernanceAdministrationForm({ setCountValue }) {
                       }
                     /> */}
                   </Box>
-                  <Box mb={2}>
+                  {/* <Box mb={2}>
                     <GlobalTemplateDownload
                       questionId={"7.10"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "Percentage of full-time teachers retained during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
             </Grid>
           </CardContent>

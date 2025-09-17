@@ -181,12 +181,12 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"10.1"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -197,12 +197,12 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form10Field1.name}
                     value={form10Field1.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 10.1.1.1 */}
@@ -296,7 +296,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
 
               {/* Supporting Docs */}
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -371,7 +371,7 @@ function SustainabilityOutcomesForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

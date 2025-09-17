@@ -31,9 +31,9 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
   getStudentDetails,
-  PreviewFilePdf,
+  // PreviewFilePdf,
   submitStudentDetails,
-  uploadSurveyFile,
+  // uploadSurveyFile,
 } from "../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -47,6 +47,22 @@ import {
 
 import routes from "@/utils/routes";
 
+// Dummy implementations
+const uploadSurveyFile = async (formData) => {
+  return Promise.resolve({
+    data: {
+      mediaId: `dummy-${Date.now()}`,
+      previewUrl: "https://dummy-preview-link.com/file.xlsx",
+    },
+  });
+};
+const PreviewFilePdf = async (mediaId) => {
+  const blob = new Blob(["Dummy file content"], {
+    type: "application/vnd.ms-excel",
+  });
+  return Promise.resolve(blob);
+};
+
 const StudentDetailsU = () => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -55,6 +71,7 @@ const StudentDetailsU = () => {
   const { notify } = useNotifier();
 
   const [uploadStatus, setUploadStatus] = useState({});
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const inputRefs = useRef([]);
 
   const initialValues = {
@@ -138,10 +155,11 @@ const StudentDetailsU = () => {
           },
         });
         if (res) {
-          router.push({
-            pathname: routes?.ISAR_PAYMENT,
-            query: { attributeType: "university" },
-          });
+          setIsSubmitted(true);
+          // router.push({
+          //   pathname: routes?.ISAR_PAYMENT,
+          //   query: { attributeType: "university" },
+          // });
         }
       })
       .catch((err) => {
@@ -429,6 +447,26 @@ const StudentDetailsU = () => {
     formik.isSubmitting ||
     formik.values.uploads.some((_, index) => !uploadStatus[index]?.success);
 
+  if (isSubmitted) {
+    return (
+      <Box
+        display="flex"
+        flexDirection="column"
+        alignItems="center"
+        justifyContent="center"
+        minHeight="60vh"
+        gap={2}
+      >
+        <Typography variant="h5" fontWeight="bold" color="success.main">
+          ISAR FORM SUBMITTED SUCCESSFULLY
+        </Typography>
+        <Button variant="contained" onClick={() => router.push("/")}>
+          Go to Home
+        </Button>
+      </Box>
+    );
+  }
+
   return (
     <Box p={2}>
       {/* Instructions & Download sample section */}
@@ -436,7 +474,7 @@ const StudentDetailsU = () => {
         noteHeading={t("Student details for satisfaction survey")}
         noteTitle={t("Instructions")}
         noteItems={noteItems}
-        buttonGroupOptions={buttonGroupOptions}
+        // buttonGroupOptions={buttonGroupOptions}
       />
 
       {/* Upload Section */}

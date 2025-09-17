@@ -1381,6 +1381,8 @@ export default function QualityFormContainer() {
 
   const sectionRefs = useRef({});
 
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1510,6 +1512,20 @@ export default function QualityFormContainer() {
     }
   }, [currentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    uniqueness: false,
+  });
+
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(payload, InstId);
@@ -1524,6 +1540,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -1555,6 +1572,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (error) {
       notify({
@@ -1586,6 +1604,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (error) {
       notify({
@@ -1617,6 +1636,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (error) {
       notify({
@@ -1633,6 +1653,7 @@ export default function QualityFormContainer() {
       });
     }
   };
+
   const submitSubmitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(payload, InstId);
@@ -1647,6 +1668,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (error) {
       notify({
@@ -1678,6 +1700,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (error) {
       notify({
@@ -1709,6 +1732,10 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -1740,6 +1767,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (error) {
       notify({
@@ -1771,6 +1799,7 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (error) {
       notify({
@@ -1802,6 +1831,10 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -1833,7 +1866,9 @@ export default function QualityFormContainer() {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
+        // router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
+        setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
+        setIsSubmitted(true);
       }
     } catch (error) {
       notify({
@@ -2512,6 +2547,29 @@ export default function QualityFormContainer() {
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     } else if (currentStep == 10) {
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
+
       // Uniqueness & Impact Form
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
@@ -2561,13 +2619,33 @@ export default function QualityFormContainer() {
       .length;
   };
 
+  if (isSubmitted) {
+    return (
+      <Box
+        display="flex"
+        flexDirection="column"
+        alignItems="center"
+        justifyContent="center"
+        minHeight="60vh"
+        gap={2}
+      >
+        <Typography variant="h5" fontWeight="bold" color="success.main">
+          ISAR FORM SUBMITTED SUCCESSFULLY
+        </Typography>
+        <Button variant="contained" onClick={() => router.push("/")}>
+          Go to Home
+        </Button>
+      </Box>
+    );
+  }
+
   return (
     <Formik
       initialValues={{
         ...valuesA,
         ...valuesB,
       }}
-      validationSchema={stepSchemas[currentStep]}
+      // validationSchema={stepSchemas[currentStep]}
       onSubmit={handleNext}
       enableReinitialize
     >

@@ -209,7 +209,7 @@ export default function CollaborationTable({
             <TableCell>{t("Items")}</TableCell>
             <TableCell>{t("National")}</TableCell>
             <TableCell>{t("International")}</TableCell>
-            <TableCell>{t("Supporting Document")}</TableCell>
+            {/* <TableCell>{t("Supporting Document")}</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody>
@@ -238,7 +238,7 @@ export default function CollaborationTable({
                     onChange={handleToggle(idx, "international")}
                   />
                 </TableCell>
-                <TableCell>
+                {/* <TableCell>
                   {needsUpload && (
                     <FormControl
                       fullWidth
@@ -304,7 +304,7 @@ export default function CollaborationTable({
                       )}
                     </FormControl>
                   )}
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             );
           })}

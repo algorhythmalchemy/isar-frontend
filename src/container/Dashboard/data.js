@@ -2,254 +2,254 @@ import { ROLES } from "@/utils/roles";
 import routes from "@/utils/routes";
 
 export const sidebarItems = [
-  {
-    text: "dashboard",
-    type: "text",
-    path: routes?.HOME,
-    roles: [ROLES?.ALL],
-  },
-  {
-    text: "irba",
-    type: "accordion",
-    roles: [ROLES?.HEI],
-    children: [
-      { text: "irba_preview", path: routes?.MAINCONTENT },
-      { text: "View Clarifications", path: routes?.CLARIFICATION },
-      { text: "irba_report", path: routes?.IRBAREPORT },
-    ],
-  },
-  {
-    text: "manage_irba",
-    type: "accordion",
-    roles: [ROLES?.COORDINATOR],
-    children: [{ text: "manage_irba_assigned", path: routes?.IRBATABLE }],
-  },
-  {
-    text: "manageisar",
-    type: "accordion",
-    roles: [ROLES?.TEAMLEAD],
-    children: [
-      {
-        text: "manage_isar_assigned_institute",
-        path: routes?.IRBAINSTITUTESASSIGN,
-      },
-    ],
-  },
-  {
-    text: "settings",
-    roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
-    type: "accordion",
-    children: [
-      {
-        text: "settings_manage_role",
-        path: routes?.MANAGEROLE,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "settings_manage_organization",
-        path: routes?.MANAGEORGANIZATION,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "settings_manage_users",
-        path: routes?.MANAGEUSER,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "Setting Questions Mapping",
-        path: routes?.SETTINGQUESTIONS,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "settings_manage_users",
-        path: routes?.DEAN_TEAMLEAD,
-        roles: [ROLES?.DEAN],
-      },
-      {
-        text: "settings_manage_users",
-        path: routes?.TL_REVIEWER,
-        roles: [ROLES?.TEAMLEAD],
-      },
-    ],
-  },
-  {
-    text: "Manage Assessor",
-    type: "accordion",
-    roles: [ROLES?.ADMIN],
-    children: [
-      {
-        text: "Registerd Assessor",
-        path: routes?.ASSESSOR,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "Add-IN Bulk Assessor",
-        path: routes?.ADDASSESSOR,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "Assessor List",
-        path: routes?.ASSESSORLIST,
-        roles: [ROLES?.ADMIN],
-      },
-    ],
-  },
+  // {
+  //   text: "dashboard",
+  //   type: "text",
+  //   path: routes?.HOME,
+  //   roles: [ROLES?.ALL],
+  // },
+  // {
+  //   text: "irba",
+  //   type: "accordion",
+  //   roles: [ROLES?.HEI],
+  //   children: [
+  //     { text: "irba_preview", path: routes?.MAINCONTENT },
+  //     { text: "View Clarifications", path: routes?.CLARIFICATION },
+  //     { text: "irba_report", path: routes?.IRBAREPORT },
+  //   ],
+  // },
+  // {
+  //   text: "manage_irba",
+  //   type: "accordion",
+  //   roles: [ROLES?.COORDINATOR],
+  //   children: [{ text: "manage_irba_assigned", path: routes?.IRBATABLE }],
+  // },
+  // {
+  //   text: "manageisar",
+  //   type: "accordion",
+  //   roles: [ROLES?.TEAMLEAD],
+  //   children: [
+  //     {
+  //       text: "manage_isar_assigned_institute",
+  //       path: routes?.IRBAINSTITUTESASSIGN,
+  //     },
+  //   ],
+  // },
+  // {
+  //   text: "settings",
+  //   roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
+  //   type: "accordion",
+  //   children: [
+  //     {
+  //       text: "settings_manage_role",
+  //       path: routes?.MANAGEROLE,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "settings_manage_organization",
+  //       path: routes?.MANAGEORGANIZATION,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "settings_manage_users",
+  //       path: routes?.MANAGEUSER,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "Setting Questions Mapping",
+  //       path: routes?.SETTINGQUESTIONS,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "settings_manage_users",
+  //       path: routes?.DEAN_TEAMLEAD,
+  //       roles: [ROLES?.DEAN],
+  //     },
+  //     {
+  //       text: "settings_manage_users",
+  //       path: routes?.TL_REVIEWER,
+  //       roles: [ROLES?.TEAMLEAD],
+  //     },
+  //   ],
+  // },
+  // {
+  //   text: "Manage Assessor",
+  //   type: "accordion",
+  //   roles: [ROLES?.ADMIN],
+  //   children: [
+  //     {
+  //       text: "Registerd Assessor",
+  //       path: routes?.ASSESSOR,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "Add-IN Bulk Assessor",
+  //       path: routes?.ADDASSESSOR,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "Assessor List",
+  //       path: routes?.ASSESSORLIST,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //   ],
+  // },
   {
     text: "manage_isar",
     type: "accordion",
     roles: [ROLES?.HEI],
     children: [
-      {
-        text: "isar_profile",
-        path: routes?.ISAR_PROFILE,
-      },
-      { text: "isar_executive_summary", path: routes?.ISAR },
+      // {
+      //   text: "isar_profile",
+      //   path: routes?.ISAR_PROFILE,
+      // },
+      // { text: "isar_executive_summary", path: routes?.ISAR },
       { text: "isar_extended_profile", path: routes?.ISAR },
       { text: "isar_qaf", path: routes?.ISAR },
-      {
-        text: "isar_sss",
-        path: routes?.ISAR_STUDENT_DETAILS,
-      },
-    ],
-  },
-  {
-    text: "reports",
-    type: "accordion",
-    roles: [ROLES?.ADMIN, ROLES?.FINANCE],
-    children: [
-      {
-        text: "reports_irba",
-        path: routes?.IRBAREPORT,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "reports_isar",
-        path: routes?.ISARREPORT,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "Transaction",
-        path: routes?.TRANSACTIONREPORT,
-        roles: [ROLES?.ADMIN, ROLES?.FINANCE],
-      },
-      {
-        text: "reports_view_coordinator",
-        path: routes?.VIEWCOORDINATOR,
-        roles: [ROLES?.ADMIN],
-      },
-    ],
-  },
-  {
-    text: "chatbot",
-    roles: [ROLES?.ADMIN],
-    type: "accordion",
-    children: [
-      {
-        text: "chatbot_overview",
-        path: routes?.CHATBOTOVERVIEW,
-        roles: [ROLES?.ADMIN],
-      },
       // {
-      //   text: "Analytics",
-      //   path: routes?.CHATBOTANALYTICS,
-      //   roles: [ROLES?.ADMIN],
-      // },
-      // {
-      //   text: "Admin Support",
-      //   path: routes?.CHATBOTADMINSUPPORT,
-      //   roles: [ROLES?.ADMIN],
-      // },
-      {
-        text: "chatbot_user_dashboard",
-        path: routes?.CHATBOTUSERSDASHBOARD,
-        roles: [ROLES?.ADMIN],
-      },
-      // {
-      //   text: "Agent",
-      //   path: routes?.CHATBOTAGENT,
-      //   roles: [ROLES?.COORDINATOR],
+      //   text: "isar_sss",
+      //   path: routes?.ISAR_STUDENT_DETAILS,
       // },
     ],
   },
-  {
-    text: "Ims",
-    type: "accordion",
-    roles: [ROLES?.ADMIN],
-    children: [
-      { text: "Category Management", path: routes?.CATEGORY },
-      { text: "Role Management", path: routes?.ROLES },
-      { text: "Staff Management", path: routes?.STAFF },
-      { text: "Ticket Overview", path: routes?.TICKET_OVERVIEW },
-    ],
-  },
-
   // {
-  //   text: "Manage DVV",
+  //   text: "reports",
   //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
+  //   roles: [ROLES?.ADMIN, ROLES?.FINANCE],
+  //   children: [
+  //     {
+  //       text: "reports_irba",
+  //       path: routes?.IRBAREPORT,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "reports_isar",
+  //       path: routes?.ISARREPORT,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "Transaction",
+  //       path: routes?.TRANSACTIONREPORT,
+  //       roles: [ROLES?.ADMIN, ROLES?.FINANCE],
+  //     },
+  //     {
+  //       text: "reports_view_coordinator",
+  //       path: routes?.VIEWCOORDINATOR,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //   ],
   // },
   // {
-  //   text: "Manage Assessment",
+  //   text: "chatbot",
+  //   roles: [ROLES?.ADMIN],
   //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
+  //   children: [
+  //     {
+  //       text: "chatbot_overview",
+  //       path: routes?.CHATBOTOVERVIEW,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     // {
+  //     //   text: "Analytics",
+  //     //   path: routes?.CHATBOTANALYTICS,
+  //     //   roles: [ROLES?.ADMIN],
+  //     // },
+  //     // {
+  //     //   text: "Admin Support",
+  //     //   path: routes?.CHATBOTADMINSUPPORT,
+  //     //   roles: [ROLES?.ADMIN],
+  //     // },
+  //     {
+  //       text: "chatbot_user_dashboard",
+  //       path: routes?.CHATBOTUSERSDASHBOARD,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     // {
+  //     //   text: "Agent",
+  //     //   path: routes?.CHATBOTAGENT,
+  //     //   roles: [ROLES?.COORDINATOR],
+  //     // },
+  //   ],
   // },
   // {
-  //   text: "Manage Appeal",
+  //   text: "Ims",
   //   type: "accordion",
-  //   children: [],
   //   roles: [ROLES?.ADMIN],
+  //   children: [
+  //     { text: "Category Management", path: routes?.CATEGORY },
+  //     { text: "Role Management", path: routes?.ROLES },
+  //     { text: "Staff Management", path: routes?.STAFF },
+  //     { text: "Ticket Overview", path: routes?.TICKET_OVERVIEW },
+  //   ],
   // },
+
+  // // {
+  // //   text: "Manage DVV",
+  // //   type: "accordion",
+  // //   children: [],
+  // //   roles: [ROLES?.ADMIN],
+  // // },
+  // // {
+  // //   text: "Manage Assessment",
+  // //   type: "accordion",
+  // //   children: [],
+  // //   roles: [ROLES?.ADMIN],
+  // // },
+  // // {
+  // //   text: "Manage Appeal",
+  // //   type: "accordion",
+  // //   children: [],
+  // //   roles: [ROLES?.ADMIN],
+  // // },
+  // // {
+  // //   text: "Manage AQAR",
+  // //   type: "accordion",
+  // //   children: [],
+  // //   roles: [ROLES?.ADMIN],
+  // // },
+
+  // // { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
+  // // {
+  // //   text: "Manage Profile Details",
+  // //   type: "link",
+  // //   roles: [ROLES?.ALL],
+  // // },
+  // // { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
+  // // { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
+  // // { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
   // {
-  //   text: "Manage AQAR",
+  //   text: "need_help",
+  //   type: "text",
+  //   roles: [ROLES?.HEI],
+  //   path: routes?.TICKET_RAISING,
+  // },
+
+  // //admin
+  // {
+  //   text: "ims",
   //   type: "accordion",
-  //   children: [],
-  //   roles: [ROLES?.ADMIN],
-  // },
+  //   roles: [ROLES?.IRBAADMIN],
 
-  // { text: "Visit Feedback", type: "link", roles: [ROLES?.ALL] },
+  //   children: [
+  //     // { text: "Role Management", path: routes?.ROLES },
+  //     // { text: "Category Management", path: routes?.CATEGORY },
+  //     // { text: "Staff Management", path: routes?.STAFF },
+  //     { text: "Issues Management", path: routes?.TICKET_RESLOVED },
+  //   ],
+  // },
   // {
-  //   text: "Manage Profile Details",
-  //   type: "link",
-  //   roles: [ROLES?.ALL],
+  //   text: "List of HEI",
+  //   type: "text",
+  //   roles: [ROLES?.IRBAADMIN],
+  //   path: routes?.TICKET_STATUS,
   // },
-  // { text: "Mock Test", type: "link", roles: [ROLES?.ALL] },
-  // { text: "Support/ Helpdesk", type: "link", roles: [ROLES?.ALL] },
-  // { text: "Guidelines", type: "link", roles: [ROLES?.ALL] },
-  {
-    text: "need_help",
-    type: "text",
-    roles: [ROLES?.HEI],
-    path: routes?.TICKET_RAISING,
-  },
 
-  //admin
-  {
-    text: "ims",
-    type: "accordion",
-    roles: [ROLES?.IRBAADMIN],
-
-    children: [
-      // { text: "Role Management", path: routes?.ROLES },
-      // { text: "Category Management", path: routes?.CATEGORY },
-      // { text: "Staff Management", path: routes?.STAFF },
-      { text: "Issues Management", path: routes?.TICKET_RESLOVED },
-    ],
-  },
-  {
-    text: "List of HEI",
-    type: "text",
-    roles: [ROLES?.IRBAADMIN],
-    path: routes?.TICKET_STATUS,
-  },
-
-  {
-    text: "support_24/7",
-    type: "text",
-    roles: [ROLES?.SUPPORT],
-    path: routes?.ADMIN_24_7,
-  },
+  // {
+  //   text: "support_24/7",
+  //   type: "text",
+  //   roles: [ROLES?.SUPPORT],
+  //   path: routes?.ADMIN_24_7,
+  // },
 ];
 
 export const registrationSteps = [

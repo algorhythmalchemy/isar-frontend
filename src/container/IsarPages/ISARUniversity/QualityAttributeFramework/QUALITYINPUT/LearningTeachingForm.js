@@ -465,12 +465,12 @@ export default function LearningSectionForm({ setCountValue }) {
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"5.7"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 5.7.1 */}
@@ -480,12 +480,12 @@ export default function LearningSectionForm({ setCountValue }) {
                     "5.7.1 Average number of teaching days during the last three years"
                   )}
                 </Typography>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form5Learning7.name}
                     value={form5Learning7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 5.7.1.1 */}
@@ -510,12 +510,12 @@ export default function LearningSectionForm({ setCountValue }) {
                     "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
                   )}
                 </Typography>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form5Learning72.name}
                     value={form5Learning72.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 5.7.2.1 */}
@@ -540,12 +540,12 @@ export default function LearningSectionForm({ setCountValue }) {
                     "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
                   )}
                 </Typography>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form5Learning74.name}
                     value={form5Learning74.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 5.7.3.1 */}
@@ -563,7 +563,7 @@ export default function LearningSectionForm({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -641,7 +641,7 @@ export default function LearningSectionForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

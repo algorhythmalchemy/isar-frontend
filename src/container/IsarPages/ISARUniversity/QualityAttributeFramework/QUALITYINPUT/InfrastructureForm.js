@@ -419,10 +419,10 @@ export default function InfrastructureForm({ setCountValue }) {
                 "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
-            <AutoFieldText
+            {/* <AutoFieldText
               name={form3Infrastructure2.name}
               value={form3Infrastructure2.value}
-            />
+            /> */}
 
             <Typography sx={{ mt: 2 }}>
               {t(
@@ -469,7 +469,7 @@ export default function InfrastructureForm({ setCountValue }) {
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
-            <Grid container>
+            {/* <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -557,7 +557,7 @@ export default function InfrastructureForm({ setCountValue }) {
                   </Box>
                 ))}
               </Grid>
-            </Grid>
+            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -631,12 +631,12 @@ export default function InfrastructureForm({ setCountValue }) {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure41.name}
                     value={form3Infrastructure41.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid>
                 <Typography>
@@ -659,7 +659,7 @@ export default function InfrastructureForm({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -743,7 +743,7 @@ export default function InfrastructureForm({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

@@ -78,7 +78,7 @@ export default function MainLayout({ children }) {
               </Grid>
             </Grid>
 
-            <ChatBot />
+            {/* <ChatBot /> */}
           </Box>
         </LocalizationProvider>
       </NotifierProvider>

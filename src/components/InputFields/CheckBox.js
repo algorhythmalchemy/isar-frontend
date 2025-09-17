@@ -273,7 +273,7 @@ function MultiSelectCheckboxField({
               }
               label={purpose}
             />
-            {isSelected && (
+            {/* {isSelected && (
               <Box width="100%">
                 {previewUrl ? (
                   <Box display="flex" gap={2}>
@@ -359,7 +359,7 @@ function MultiSelectCheckboxField({
                   />
                 )}
               </Box>
-            )}
+            )} */}
           </Box>
         );
       })}
