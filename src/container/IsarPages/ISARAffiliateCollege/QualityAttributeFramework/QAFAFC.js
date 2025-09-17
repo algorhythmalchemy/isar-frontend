@@ -1117,6 +1117,20 @@ const QAFAFC = () => {
     }
   }, [collegeAFCCurrentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    // uniqueness: false,
+  });
+
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(payload, InstId);
@@ -1131,6 +1145,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1159,6 +1174,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1187,6 +1203,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1215,6 +1232,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1243,6 +1261,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1271,6 +1290,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1299,6 +1319,10 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1327,6 +1351,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1355,6 +1380,7 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1383,6 +1409,10 @@ const QAFAFC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -1814,6 +1844,28 @@ const QAFAFC = () => {
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (collegeAFCCurrentStep == 9) {
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
