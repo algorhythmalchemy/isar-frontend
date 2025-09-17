@@ -378,7 +378,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -457,7 +457,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -537,7 +537,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                   rowHeader="Number of students who participated"
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -605,7 +605,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

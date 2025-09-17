@@ -1899,7 +1899,7 @@ const QAFAFC = () => {
         initialValues={{
           ...valuesA,
         }}
-        validationSchema={stepSchemas[collegeAFCCurrentStep]}
+        // validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

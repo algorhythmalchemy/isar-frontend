@@ -282,7 +282,7 @@ function StudentOutcomesAFC({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -359,7 +359,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -448,7 +448,7 @@ function StudentOutcomesAFC({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -525,7 +525,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -595,7 +595,7 @@ function StudentOutcomesAFC({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -677,7 +677,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -731,7 +731,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -803,7 +803,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -843,11 +843,10 @@ function StudentOutcomesAFC({ setCountValue }) {
                   )
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
 
                   {form8Student16Doc.value.map((item, idx) => (
@@ -886,7 +885,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

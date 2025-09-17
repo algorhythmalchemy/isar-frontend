@@ -345,7 +345,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
           </Grid>
         </Box>
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -371,7 +371,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11IUPartASD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -509,7 +509,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
           helperText={errorForm11IUPartB7.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -535,7 +535,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11IUPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -635,7 +635,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
           helperText={errorForm11IUPartC5.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -661,7 +661,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11IUPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -724,7 +724,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
           helperText={errorForm11SPartA3.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -750,7 +750,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11SPartASD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -868,7 +868,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
           helperText={errorForm11SPartB6.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -894,7 +894,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11SPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -994,7 +994,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
           helperText={errorForm11SPartC5.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -1020,7 +1020,7 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11SPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 

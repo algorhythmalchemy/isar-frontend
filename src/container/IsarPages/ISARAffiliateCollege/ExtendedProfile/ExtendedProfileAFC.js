@@ -61,7 +61,7 @@ const ExtendedProfileAFC = () => {
         sd_lastThreeYearStudentsCount: [
           {
             purpose: values?.studentFileDesc,
-            fileId: values?.studentMediaId,
+            fileId: values?.studentMediaId || "jkdfhjkdsahfjkdhsafhkd",
             optionId: `opt-${values?.studentMediaId}`,
             questionId: `opt-${values?.studentMediaId}`,
             previewUrl: values?.studentPreviewUrl,
@@ -79,7 +79,7 @@ const ExtendedProfileAFC = () => {
         sd_lastThreeYearTeachersCount: [
           {
             purpose: values?.teacherFileDesc,
-            fileId: values?.teacherMediaId,
+            fileId: values?.teacherMediaId || "jkdfhjkdsahfjkdhsafhkd",
             optionId: `opt-${values?.teacherMediaId}`,
             questionId: `opt-${values?.teacherMediaId}`,
             previewUrl: values?.teacherPreviewUrl,
@@ -91,7 +91,7 @@ const ExtendedProfileAFC = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            fileId: values?.noRepeatTeacherMediaId,
+            fileId: values?.noRepeatTeacherMediaId || "jkdfhjkdsahfjkdhsafhkd",
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
@@ -302,7 +302,7 @@ const ExtendedProfileAFC = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -317,7 +317,7 @@ const ExtendedProfileAFC = () => {
                   namepreviewUrl="studentPreviewUrl"
                   nameFile="studentMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -369,7 +369,7 @@ const ExtendedProfileAFC = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1">
                     {t("Supporting Document")}
@@ -384,7 +384,7 @@ const ExtendedProfileAFC = () => {
                     nameFile="teacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -426,7 +426,7 @@ const ExtendedProfileAFC = () => {
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -441,7 +441,7 @@ const ExtendedProfileAFC = () => {
                     nameFile="noRepeatTeacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 

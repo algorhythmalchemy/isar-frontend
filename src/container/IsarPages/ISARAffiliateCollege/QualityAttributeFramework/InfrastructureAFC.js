@@ -361,7 +361,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
-            <Grid container>
+            {/* <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -436,7 +436,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-            </Grid>
+            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -538,7 +538,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
@@ -611,7 +611,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
