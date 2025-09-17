@@ -1413,6 +1413,7 @@ const QAFAFC = () => {
           ...prev,
           sustainability_outcomes: true,
         }));
+        router.push("/");
       }
     } catch (error) {
       console.error("Error submitting form:", err);
