@@ -313,7 +313,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -377,7 +377,6 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityDoctoralDoc1.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -391,7 +390,6 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2FacultyQualityDoctoralDoc1.value.length - 1 &&
                       form2FacultyQualityDoctoralDoc1.value.length < 5 && (
                         <IconButton
@@ -410,7 +408,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
