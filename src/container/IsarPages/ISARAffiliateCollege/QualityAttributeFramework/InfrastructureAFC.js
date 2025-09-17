@@ -16,7 +16,7 @@ import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -329,10 +329,10 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
               )}
             </Typography>
-            <AutoFieldText
+            {/* <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
-            />
+            /> */}
 
             {/* <Typography sx={{ mt: 2 }}>
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)

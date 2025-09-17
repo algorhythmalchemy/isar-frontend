@@ -16,7 +16,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
@@ -501,7 +501,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl
+                {/* <FormControl
                   component="fieldset"
                   error={Boolean(
                     errorForm6Field7.touched && errorForm6Field7.error
@@ -516,7 +516,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                       <Typography>{errorForm6Field7.error}</Typography>
                     </FormHelperText>
                   )}
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>

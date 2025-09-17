@@ -15,7 +15,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
@@ -201,12 +201,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
               </Typography>
             </Box>
 
-            <FormControl component="fieldset">
+            {/* <FormControl component="fieldset">
               <AutoFieldText
                 name={form2FacultyRatio.name}
                 value={form2FacultyRatio.value}
               />
-            </FormControl>
+            </FormControl> */}
           </CardContent>
         </Card>
       </Grid>
@@ -284,7 +284,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.name
@@ -293,7 +293,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.value
                     }
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -420,12 +420,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                     "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultyAverageExperienceYears.name}
                     value={form2FacultyAverageExperienceYears.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -607,7 +607,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={
                       form2FacultyTeachersInDevelopmentProgramsPercentage.name
@@ -616,7 +616,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                       form2FacultyTeachersInDevelopmentProgramsPercentage.value
                     }
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -733,12 +733,12 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultySponsoredForTrainingPercentage.name}
                     value={form2FacultySponsoredForTrainingPercentage.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>

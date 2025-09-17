@@ -16,7 +16,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -204,7 +204,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
                   )}
                 </Typography>
-                <FormControl
+                {/* <FormControl
                   component="fieldset"
                   error={Boolean(
                     errorForm10Field1.touched && errorForm10Field1.error
@@ -217,7 +217,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                   {errorForm10Field1.touched && errorForm10Field1.error && (
                     <FormHelperText>{errorForm10Field1.error}</FormHelperText>
                   )}
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 10.1.1.1 */}
