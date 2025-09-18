@@ -54,8 +54,8 @@ export const validationSchemaEPATC = Yup.object().shape({
     .required("Year 3 is required")
     .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
-  studentFileDesc: Yup.string().required("File description is required"),
-  studentMediaId: Yup.string().required("File is required"),
+  // studentFileDesc: Yup.string().required("File description is required"),
+  // studentMediaId: Yup.string().required("File is required"),
 
   // Section 2: Max 4 digits
   lastThreeYearTeachersCountYear1: Yup.number()
@@ -73,8 +73,8 @@ export const validationSchemaEPATC = Yup.object().shape({
     .required("Year 3 is required")
     .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
-  teacherFileDesc: Yup.string().required("File description is required"),
-  teacherMediaId: Yup.string().required("File is required"),
+  // teacherFileDesc: Yup.string().required("File description is required"),
+  // teacherMediaId: Yup.string().required("File is required"),
 
   // Section 3: Max 4 digits
   lastThreeYearTeachersWithoutRepeatCount: Yup.number()
@@ -82,10 +82,10 @@ export const validationSchemaEPATC = Yup.object().shape({
     .required("Number of full-time teachers is required")
     .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
-  noRepeatTeacherFileDesc: Yup.string().required(
-    "File description is required"
-  ),
-  noRepeatTeacherMediaId: Yup.string().required("File is required"),
+  // noRepeatTeacherFileDesc: Yup.string().required(
+  //   "File description is required"
+  // ),
+  // noRepeatTeacherMediaId: Yup.string().required("File is required"),
 
   // Section 4: Max 5 digits - Multiple files support
   numberOfCoursesWithoutRepeatCount: Yup.number()
@@ -93,14 +93,14 @@ export const validationSchemaEPATC = Yup.object().shape({
     .required("Number of courses is required")
     .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
-  noRepeatCourseFiles: Yup.array()
-    .of(
-      Yup.object().shape({
-        description: Yup.string().required("File description is required"),
-        mediaId: Yup.string().required("File is required"),
-      })
-    )
-    .min(1, "At least one File is required"),
+  // noRepeatCourseFiles: Yup.array()
+  //   .of(
+  //     Yup.object().shape({
+  //       description: Yup.string().required("File description is required"),
+  //       mediaId: Yup.string().required("File is required"),
+  //     })
+  //   )
+  //   .min(1, "At least one File is required"),
 });
 
 // Section 1 Help Texts
