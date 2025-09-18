@@ -433,6 +433,7 @@ export default function AcademicInformation({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
               {/* <ClarifiableField
+fieldId="dataVerClasr"
                 viewOnly={viewOnly}
                 fieldName="isSRA"
                 fieldLabel="Does the university offer any programmes recognized by any
@@ -489,6 +490,7 @@ export default function AcademicInformation({
                             }
                           >
                             <ClarifiableField
+                              fieldId="dataVerClasr"
                               viewOnly={viewOnly}
                               fieldName={`sraRecognitions[${index}].sraRecognition`}
                               fieldLabel="Select"
@@ -542,6 +544,7 @@ export default function AcademicInformation({
                               }
                             >
                               <ClarifiableField
+                                fieldId="dataVerClasr"
                                 viewOnly={viewOnly}
                                 fieldName={`sraRecognitions[${index}].isSRAFile`}
                                 fieldLabel="Choose a file"
@@ -582,6 +585,7 @@ export default function AcademicInformation({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["hasRegionalCentre"] = el)}>
               {/* <ClarifiableField
+fieldId="dataVerClasr"
                 viewOnly={viewOnly}
                 fieldName="hasRegionalCentre"
                 fieldLabel="Does the university have a duly recognized Regional
@@ -637,6 +641,7 @@ export default function AcademicInformation({
                         }
                       >
                         <ClarifiableField
+                          fieldId="dataVerClasr"
                           viewOnly={viewOnly}
                           fieldName={`campuses[${index}].nameofcampus`}
                           fieldLabel="Name of the University"
@@ -676,6 +681,7 @@ export default function AcademicInformation({
                           }
                         >
                           <ClarifiableField
+                            fieldId="dataVerClasr"
                             viewOnly={viewOnly}
                             fieldName={`campuses[${index}].uploadUGC`}
                             fieldLabel="Upload UGC/MoE approval letter/provision in the
@@ -712,6 +718,7 @@ export default function AcademicInformation({
                         }
                       >
                         <ClarifiableField
+                          fieldId="dataVerClasr"
                           viewOnly={viewOnly}
                           fieldName={`campuses[${index}].country`}
                           fieldLabel="country"
@@ -754,6 +761,7 @@ export default function AcademicInformation({
                         ref={(el) => (fieldRefs.current[`state-${index}`] = el)}
                       >
                         <ClarifiableField
+                          fieldId="dataVerClasr"
                           viewOnly={viewOnly}
                           fieldName={`campuses[${index}].state`}
                           fieldLabel="Select"
@@ -808,6 +816,7 @@ export default function AcademicInformation({
                         }
                       >
                         <ClarifiableField
+                          fieldId="dataVerClasr"
                           viewOnly={viewOnly}
                           fieldName={`campuses[${index}].address`}
                           fieldLabel="Address"
@@ -847,6 +856,7 @@ export default function AcademicInformation({
                   ref={(el) => (fieldRefs.current[section.statusFieldId] = el)}
                 >
                   {/* <ClarifiableField
+fieldId="dataVerClasr"
                     viewOnly={viewOnly}
                     fieldName={section.name}
                     fieldLabel={section.label}
@@ -891,6 +901,7 @@ export default function AcademicInformation({
                       ref={(el) => (fieldRefs.current[section.docFieldId] = el)}
                     >
                       <ClarifiableField
+                        fieldId="dataVerClasr"
                         viewOnly={viewOnly}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.label}
@@ -921,6 +932,7 @@ export default function AcademicInformation({
                       }
                     >
                       <ClarifiableField
+                        fieldId="dataVerClasr"
                         viewOnly={viewOnly}
                         fieldName={dateKey}
                         fieldLabel={`Select date for ${section.label}`}
@@ -963,6 +975,7 @@ export default function AcademicInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["isUniversityministry"] = el)}>
               {/* <ClarifiableField
+fieldId="dataVerClasr"
                 viewOnly={viewOnly}
                 fieldName="isUniversityministry"
                 fieldLabel="Is the university direct under the purview of the parent
@@ -999,6 +1012,7 @@ export default function AcademicInformation({
             <Grid size={12}>
               <Box ref={(el) => (fieldRefs.current["jurisdictionType"] = el)}>
                 <ClarifiableField
+                  fieldId="dataVerClasr"
                   viewOnly={viewOnly}
                   fieldName="isUniversitystatecentral"
                   fieldLabel="is university state central"
@@ -1038,6 +1052,7 @@ export default function AcademicInformation({
                   ref={(el) => (fieldRefs.current["nameOfTheMinistry"] = el)}
                 >
                   <ClarifiableField
+                    fieldId="dataVerClasr"
                     viewOnly={viewOnly}
                     fieldName="nameofministry"
                     fieldLabel="Select"
@@ -1090,6 +1105,7 @@ export default function AcademicInformation({
                     }
                   >
                     <ClarifiableField
+                      fieldId="dataVerClasr"
                       viewOnly={viewOnly}
                       fieldName="isministryFile"
                       fieldLabel="Upload proof of establishment"
@@ -1139,6 +1155,7 @@ export default function AcademicInformation({
                         }
                       >
                         <ClarifiableField
+                          fieldId="dataVerClasr"
                           viewOnly={viewOnly}
                           fieldName={`programmes[${pIndex}].level`}
                           fieldLabel="Level"
@@ -1170,6 +1187,7 @@ export default function AcademicInformation({
                         }
                       >
                         <ClarifiableField
+                          fieldId="dataVerClasr"
                           viewOnly={viewOnly}
                           fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                           fieldLabel="No. of Programmes"
@@ -1223,6 +1241,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <ClarifiableField
+                                    fieldId="dataVerClasr"
                                     viewOnly={viewOnly}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                     fieldLabel="Degree"
@@ -1263,6 +1282,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <ClarifiableField
+                                    fieldId="dataVerClasr"
                                     viewOnly={viewOnly}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                     fieldLabel="Specialization"
@@ -1300,6 +1320,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <ClarifiableField
+                                    fieldId="dataVerClasr"
                                     viewOnly={viewOnly}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                     fieldLabel="Department"
@@ -1330,6 +1351,7 @@ export default function AcademicInformation({
                                   }
                                 >
                                   <ClarifiableField
+                                    fieldId="dataVerClasr"
                                     viewOnly={viewOnly}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                     fieldLabel=" SRA Recognition"

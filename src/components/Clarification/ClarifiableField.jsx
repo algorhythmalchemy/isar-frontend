@@ -3,8 +3,10 @@ import { Box, IconButton, Tooltip, Typography, useTheme } from "@mui/material";
 import AddCommentIcon from "@mui/icons-material/AddComment";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import EditNoteIcon from "@mui/icons-material/EditNote";
-// import HistoryIcon from "@mui/icons-material/History";
-// import VersionDialogTable from "./VersionDialogTable";
+import HistoryIcon from "@mui/icons-material/History";
+import VersionDialogTable from "./VersionDialogTable";
+import { STATUS_CLARIFICATIONS } from "./clarificationConstants";
+import { useSelector } from "react-redux";
 
 /**
  * Wraps any field and adds a clarification icon (+ or ✅) with tooltip.
@@ -15,7 +17,7 @@ const ClarifiableField = ({
   fieldLabel,
   values,
   openClarificationDialog,
-  viewOnly,
+  fieldId,
 }) => {
   const clarification = values?.clarificationData?.[fieldName];
 
@@ -24,6 +26,11 @@ const ClarifiableField = ({
     clarification?.clarificationMessage;
   const theme = useTheme();
   const [versionDialogOpen, setVersionDialogOpen] = React.useState(false);
+  const {
+    status,
+    viewOnly,
+    number: clarificationVersion,
+  } = useSelector((state) => state.irbaClarification.clarificationData);
 
   return (
     <Box>
@@ -116,25 +123,35 @@ const ClarifiableField = ({
           </Typography>
         </Box>
       )}
-      {/* <IconButton
-        color="secondary"
-        size="medium"
-        onClick={() => setVersionDialogOpen(true)}
-        sx={{ p: 0.5 }}
-      >
-        <Tooltip title="View Version History" arrow>
-          <HistoryIcon fontSize="medium" />
-        </Tooltip>
-      </IconButton>
-      <VersionDialogTable
-        open={versionDialogOpen}
-        handleClose={() => setVersionDialogOpen(false)}
-        title={`Version History for "${fieldLabel}"`}
-        versionData={versionData}
-        clarificationMessage={clarification?.clarificationMessage}
-        clarificationResponse={clarification?.clarificationResponse}
-        children={children}
-      /> */}
+      {(clarificationVersion === 1
+        ? status === STATUS_CLARIFICATIONS?.REVIEW ||
+          status === STATUS_CLARIFICATIONS?.CLOSED
+        : true) && (
+        <>
+          <IconButton
+            color="secondary"
+            size="medium"
+            onClick={() => setVersionDialogOpen(true)}
+            sx={{ p: 0.5 }}
+          >
+            <Tooltip title="View Version History" arrow>
+              <HistoryIcon fontSize="medium" />
+            </Tooltip>
+          </IconButton>
+          {versionDialogOpen && (
+            <VersionDialogTable
+              open={versionDialogOpen}
+              handleClose={() => setVersionDialogOpen(false)}
+              title={`Version History for "${fieldLabel}"`}
+              fieldId={fieldId}
+              versionData={versionData}
+              clarificationMessage={clarification?.clarificationMessage}
+              clarificationResponse={clarification?.clarificationResponse}
+              children={children}
+            />
+          )}
+        </>
+      )}
     </Box>
   );
 };

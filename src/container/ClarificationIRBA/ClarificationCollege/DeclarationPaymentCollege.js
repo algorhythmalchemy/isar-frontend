@@ -36,7 +36,7 @@ export default function DeclarationPaymentCollege({
   const [payload, setPayload] = useState(null);
 
   const [loading, setLoading] = useState(false);
-  const { clarificationId, viewOnly } = useSelector(
+  const { clarificationId } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
   const institutionData = useSelector(
@@ -244,7 +244,7 @@ export default function DeclarationPaymentCollege({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["affidavitUgcOthr"] = el)}>
               <ClarifiableField
-                viewOnly={viewOnly}
+                fieldId="declarationAndPayment.affidavitDocument"
                 fieldName="affidavitUgcOthr"
                 fieldLabel="Affidavit"
                 values={values}
@@ -283,7 +283,7 @@ export default function DeclarationPaymentCollege({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
               <ClarifiableField
-                viewOnly={viewOnly}
+                fieldId="declarationAndPayment.gstNumber"
                 fieldName="gstNumber"
                 fieldLabel="GST number"
                 values={values}

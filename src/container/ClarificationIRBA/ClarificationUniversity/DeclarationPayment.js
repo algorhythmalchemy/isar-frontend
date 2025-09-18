@@ -250,6 +250,7 @@ export default function DeclarationPayment({
                 width="100%"
               >
                 <ClarifiableField
+                  fieldId="dataVerClasr"
                   viewOnly={viewOnly}
                   fieldName="affidavitUgcOthr"
                   fieldLabel="Affidavit"
@@ -283,6 +284,7 @@ export default function DeclarationPayment({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
               <ClarifiableField
+                fieldId="dataVerClasr"
                 viewOnly={viewOnly}
                 fieldName="gstNumber"
                 fieldLabel="GST number"

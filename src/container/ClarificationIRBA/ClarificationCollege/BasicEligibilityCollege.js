@@ -45,7 +45,7 @@ export default function BasicEligibilityCollege({
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const isUpload = useSelector((state) => state.unibasic.isUpload);
-  const { clarificationId, viewOnly } = useSelector(
+  const { clarificationId } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
   const institutionData = useSelector(
@@ -266,7 +266,7 @@ export default function BasicEligibilityCollege({
           <Grid size={{ xs: 12, sm: 6 }}>
             <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
               <ClarifiableField
-                viewOnly={viewOnly}
+                fieldId="basicEligibility.establishmentInfo.establishmentDate"
                 fieldName="doeotuDate"
                 fieldLabel="Month and Year of Establishment"
                 values={values}
@@ -295,7 +295,7 @@ export default function BasicEligibilityCollege({
           <Grid size={{ xs: 12, sm: 6 }}>
             <Box ref={(el) => (fieldRefs.current["doeotu"] = el)}>
               <ClarifiableField
-                viewOnly={viewOnly}
+                fieldId="basicEligibility.establishmentInfo.establishmentDocument"
                 fieldName="doeotu"
                 fieldLabel="Document Establishment"
                 values={values}
@@ -371,7 +371,7 @@ export default function BasicEligibilityCollege({
                     <HelpTooltip title="Year of graduation of latest Batch" />
                   </Box>
                   <ClarifiableField
-                    viewOnly={viewOnly}
+                    fieldId="basicEligibility.graduationRecord.latestGraduationYear"
                     fieldName="startYear1"
                     fieldLabel="Academic Year1"
                     values={values}
@@ -397,7 +397,7 @@ export default function BasicEligibilityCollege({
                     <HelpTooltip title="Year of graduation of second latest Batch" />
                   </Box>
                   <ClarifiableField
-                    viewOnly={viewOnly}
+                    fieldId="basicEligibility.graduationRecord.secondLatestGraduationYear"
                     fieldName="startYear2"
                     fieldLabel="Academic Year2"
                     values={values}

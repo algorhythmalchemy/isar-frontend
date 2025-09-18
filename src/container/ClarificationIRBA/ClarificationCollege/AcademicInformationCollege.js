@@ -38,7 +38,7 @@ export default function AcademicInformationCollege({
   onUnsavedChanges,
   targetField,
 }) {
-  const { clarificationId, viewOnly } = useSelector(
+  const { clarificationId } = useSelector(
     (state) => state.irbaClarification.clarificationData
   );
   const institutionData = useSelector(
@@ -401,7 +401,8 @@ export default function AcademicInformationCollege({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["collegeType"] = el)}>
               {/* <ClarifiableField
-                viewOnly={viewOnly}
+fieldId={`academicInformation.`}
+                
                 fieldName="typeOfCollege"
                 fieldLabel="Type of College"
                 values={values}
@@ -442,7 +443,7 @@ export default function AcademicInformationCollege({
               }
             >
               <ClarifiableField
-                viewOnly={viewOnly}
+                fieldId="academicInformation.collegeAffiliationDetails.universityAffiliationDocumentId"
                 fieldName="typeOfCollegeFile"
                 fieldLabel="Upload University Affiliation Letter / AU degree equivalence Letter"
                 values={values}
@@ -489,7 +490,8 @@ export default function AcademicInformationCollege({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
               {/* <ClarifiableField
-                 viewOnly={viewOnly}
+fieldId={`academicInformation.`}
+                 
                  fieldName="isSRA"
                  fieldLabel="college offer any programmes recognized by Statutory
                Regulatory Authority (SRA)"
@@ -538,7 +540,7 @@ export default function AcademicInformationCollege({
                             }
                           >
                             <ClarifiableField
-                              viewOnly={viewOnly}
+                              fieldId={`academicInformation.sraCompliance.recognizedPrograms.${index}.selectedSra`}
                               fieldName={`sraRecognitions[${index}].sraRecognition`}
                               fieldLabel=" SRA Recognition"
                               values={values}
@@ -585,7 +587,7 @@ export default function AcademicInformationCollege({
                             }
                           >
                             <ClarifiableField
-                              viewOnly={viewOnly}
+                              fieldId={`academicInformation.sraCompliance.recognizedPrograms.${index}.recognitionDocument`}
                               fieldName={`sraRecognitions[${index}].isSRAFile`}
                               fieldLabel="SRA Recognition Document"
                               values={values}
@@ -661,7 +663,7 @@ export default function AcademicInformationCollege({
                           }
                         >
                           <ClarifiableField
-                            viewOnly={viewOnly}
+                            fieldId={`academicInformation.affiliatingUniversities.${index}.state.stateName`}
                             fieldName={`affiliations[${index}].state`}
                             fieldLabel="State"
                             values={values}
@@ -693,7 +695,7 @@ export default function AcademicInformationCollege({
                           }
                         >
                           <ClarifiableField
-                            viewOnly={viewOnly}
+                            fieldId={`academicInformation.affiliatingUniversities.${index}.universityName.universityName`}
                             fieldName={`affiliations[${index}].university`}
                             fieldLabel="University Name"
                             values={values}
@@ -730,7 +732,7 @@ export default function AcademicInformationCollege({
                           }
                         >
                           <ClarifiableField
-                            viewOnly={viewOnly}
+                            fieldId={`academicInformation.affiliatingUniversities.${index}.affiliationLetterDocument`}
                             fieldName={`affiliations[${index}].file`}
                             fieldLabel=" Latest Affiliation letter to be uploaded"
                             values={values}
@@ -767,7 +769,7 @@ export default function AcademicInformationCollege({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["collegeDiscipline"] = el)}>
               <ClarifiableField
-                viewOnly={viewOnly}
+                fieldId={`academicInformation.collegeAffiliationDetails.collegeDiscipline.disciplineName`}
                 fieldName="specTypeOfCollege"
                 fieldLabel="Specific Type of College(Discipline)"
                 values={values}
@@ -820,7 +822,8 @@ export default function AcademicInformationCollege({
                 </Typography>
                 <Box ref={(el) => (fieldRefs.current[section.name] = el)}>
                   {/* <ClarifiableField
-                     viewOnly={viewOnly}
+fieldId={`academicInformation.`}
+                     
                      fieldName={section.name}
                      fieldLabel={section.label}
                      values={values}
@@ -859,7 +862,7 @@ export default function AcademicInformationCollege({
                       ref={(el) => (fieldRefs.current[section.fileRefId] = el)}
                     >
                       <ClarifiableField
-                        viewOnly={viewOnly}
+                        fieldId={`academicInformation.ugcRecognitionDetails.${section.name}.recognitionDocument`}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.name}
                         values={values}
@@ -888,7 +891,7 @@ export default function AcademicInformationCollege({
                       ref={(el) => (fieldRefs.current[section.dateRefId] = el)}
                     >
                       <ClarifiableField
-                        viewOnly={viewOnly}
+                        fieldId={`academicInformation.ugcRecognitionDetails.${section.name}.dateOfRecognition`}
                         fieldName={dateKey}
                         fieldLabel="Select date (DD-MM-YYYY)"
                         values={values}
@@ -954,7 +957,7 @@ export default function AcademicInformationCollege({
                           }
                         >
                           <ClarifiableField
-                            viewOnly={viewOnly}
+                            fieldId={`academicInformation.academicProgramDetails.totalProgramsByLevel.${pIndex}.level.levelName`}
                             fieldName={`programmes[${pIndex}].level`}
                             fieldLabel="Level"
                             values={values}
@@ -991,7 +994,7 @@ export default function AcademicInformationCollege({
                           }
                         >
                           <ClarifiableField
-                            viewOnly={viewOnly}
+                            fieldId={`academicInformation.academicProgramDetails.totalProgramsByLevel.${pIndex}.numberOfPrograms`}
                             fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                             fieldLabel="No. of Programmes"
                             values={values}
@@ -1049,7 +1052,7 @@ export default function AcademicInformationCollege({
                                         }
                                       >
                                         <ClarifiableField
-                                          viewOnly={viewOnly}
+                                          fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.degreeName.programName`}
                                           fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                           fieldLabel="Degree"
                                           values={values}
@@ -1098,7 +1101,7 @@ export default function AcademicInformationCollege({
                                         }
                                       >
                                         <ClarifiableField
-                                          viewOnly={viewOnly}
+                                          fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.specializationName`}
                                           fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                           fieldLabel="Specialization"
                                           values={values}
@@ -1142,7 +1145,7 @@ export default function AcademicInformationCollege({
                                       >
                                         {/* CORRECTED: Fixed copy-paste error in fieldName */}
                                         <ClarifiableField
-                                          viewOnly={viewOnly}
+                                          fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.departmentName`}
                                           fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                           fieldLabel="Department"
                                           values={values}
@@ -1182,7 +1185,7 @@ export default function AcademicInformationCollege({
                                           }
                                         >
                                           <ClarifiableField
-                                            viewOnly={viewOnly}
+                                            fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.universityAffiliated.universityName`}
                                             fieldName={`programmes[${pIndex}].disciplines[${dIndex}].universityAffiliated`}
                                             fieldLabel="University affiliated to"
                                             values={values}
@@ -1230,7 +1233,7 @@ export default function AcademicInformationCollege({
                                         }
                                       >
                                         <ClarifiableField
-                                          viewOnly={viewOnly}
+                                          fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.sraRecognitionStatus`}
                                           fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                           fieldLabel=" SRA Recognition"
                                           values={values}
@@ -1277,7 +1280,7 @@ export default function AcademicInformationCollege({
                                           }
                                         >
                                           <ClarifiableField
-                                            viewOnly={viewOnly}
+                                            fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.affiliationStatus.affiliationStatusName`}
                                             fieldName={`programmes[${pIndex}].disciplines[${dIndex}].statusOfAffilation`}
                                             fieldLabel="Status of Affiliation"
                                             values={values}
