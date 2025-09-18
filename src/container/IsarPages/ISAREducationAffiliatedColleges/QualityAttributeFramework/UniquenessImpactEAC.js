@@ -11,8 +11,8 @@ import Typography from "@mui/material/Typography";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import HelpTooltip from "@/components/InputFields/HelpTool";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getUniquenessImpact } from "../ISAREacAPIServices";
 
@@ -344,7 +344,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
           </Grid>
         </Box>
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -370,7 +370,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11IUPartASD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -507,7 +507,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
           helperText={errorForm11IUPartB7.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -533,7 +533,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11IUPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -632,7 +632,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
           helperText={errorForm11IUPartC5.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -658,7 +658,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11IUPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -720,7 +720,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
           helperText={errorForm11SPartA3.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -746,7 +746,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11SPartASD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -863,7 +863,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
           helperText={errorForm11SPartB6.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -889,7 +889,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11SPartBSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 
@@ -988,7 +988,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
           helperText={errorForm11SPartC5.error}
         />
       </Grid>
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
           <HelpTooltip title={t("Upload supporting document")} />
@@ -1014,7 +1014,7 @@ const UniquenessImpactEAC = ({ setCountValue }) => {
             <FormHelperText>{errorForm11SPartCSD?.error}</FormHelperText>
           )}
         </FormControl>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 

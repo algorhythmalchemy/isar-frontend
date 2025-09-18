@@ -10,7 +10,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getGovernanceAdministration } from "../ISAREacAPIServices";
@@ -214,7 +214,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                   <Typography variant="h6">
                     7.3 Quality Assurance System
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  {/* <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The institution has a dynamic Internal Quality Assurance Cell
@@ -288,7 +288,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                   <Typography variant="h6">
                     7.5 Efforts for Employability
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -299,7 +299,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
@@ -336,7 +336,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.6 Grievance Handling</Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -347,7 +347,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The Institution has the following redressal cells to resolve
@@ -383,7 +383,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.7 e-Governance</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
+                  {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The Institution has implemented the policy on Digital India

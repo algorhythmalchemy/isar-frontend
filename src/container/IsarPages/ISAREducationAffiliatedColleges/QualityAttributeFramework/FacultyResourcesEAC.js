@@ -15,15 +15,15 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 
 import { getFacultyResources } from "../ISAREacAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const FacultyResourcesEAC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -237,7 +237,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">2.2 Faculty Quality</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -251,7 +251,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -301,7 +301,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -361,7 +361,6 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityDoctoralDoc1.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -375,7 +374,6 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2FacultyQualityDoctoralDoc1.value.length - 1 &&
                       form2FacultyQualityDoctoralDoc1.value.length < 5 && (
                         <IconButton
@@ -394,7 +392,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>2.2.2 Average Experience</Typography>
                 <Typography sx={{ mb: 1 }}>
@@ -425,7 +423,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -485,7 +483,6 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityExperienceDoc2.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -499,7 +496,6 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx ===
                       form2FacultyQualityExperienceDoc2.value.length - 1 &&
                       form2FacultyQualityExperienceDoc2.value.length < 5 && (
@@ -519,7 +515,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -550,7 +546,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">2.3 Faculty Development</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -561,7 +557,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -605,7 +601,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -663,7 +659,6 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2FacultyDevelopmentDoc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -677,7 +672,6 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2FacultyDevelopmentDoc.value.length - 1 &&
                       form2FacultyDevelopmentDoc.value.length < 5 && (
                         <IconButton
@@ -693,7 +687,7 @@ const FacultyResourcesEAC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

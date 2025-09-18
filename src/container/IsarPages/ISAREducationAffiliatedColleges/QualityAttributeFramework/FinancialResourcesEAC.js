@@ -14,13 +14,13 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
 import { getFinancialResourcesManagement } from "../ISAREacAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const FinancialResourcesEAC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -141,7 +141,7 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
               <Typography variant="h6">
                 4.1 Ratio of Capital Income Vs Capital Expenditure
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              {/* <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -177,7 +177,7 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -253,7 +253,7 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
@@ -289,7 +289,7 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -365,7 +365,7 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

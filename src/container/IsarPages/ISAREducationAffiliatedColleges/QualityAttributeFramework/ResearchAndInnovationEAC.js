@@ -17,13 +17,13 @@ import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 
 import { getResearchInnovationOutcomes } from "../ISAREacAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function ResearchAndInnovationEAC({ setCountValue }) {
   const { t } = useTranslation();
@@ -138,7 +138,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
                 <Typography variant="h6">
                   9.1 External Research Grants
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -150,7 +150,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -178,7 +178,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -253,7 +253,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -271,7 +271,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">9.2 Research Publications</Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -327,7 +327,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -404,7 +404,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

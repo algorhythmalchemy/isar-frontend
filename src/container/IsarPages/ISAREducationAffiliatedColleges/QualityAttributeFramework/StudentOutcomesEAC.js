@@ -15,12 +15,12 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getStudentOutcomes } from "../ISAREacAPIServices";
 
@@ -225,7 +225,7 @@ function StudentOutcomesEAC({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.1 Student Enrollment</Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -236,7 +236,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             {/* % admitted */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -276,7 +276,7 @@ function StudentOutcomesEAC({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>Supporting Document</Typography>
                 <HelpTooltip
@@ -351,7 +351,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -378,7 +378,7 @@ function StudentOutcomesEAC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">8.2 Pass Percentage</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -389,7 +389,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -436,7 +436,7 @@ function StudentOutcomesEAC({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>Supporting Document</Typography>
                 <HelpTooltip
@@ -511,7 +511,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -527,7 +527,7 @@ function StudentOutcomesEAC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">8.3 Graduate Progression</Typography>
-                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -577,7 +577,7 @@ function StudentOutcomesEAC({ setCountValue }) {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>Supporting Document</Typography>
                 <HelpTooltip
@@ -653,7 +653,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -667,7 +667,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                 8.4 Awards/Prizes/Recognitions in curricular and extended
                 curricular areas.
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>
@@ -702,7 +702,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>Supporting Document</Typography>
@@ -770,7 +770,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -806,11 +806,11 @@ function StudentOutcomesEAC({ setCountValue }) {
                   shared with NAAFC along with the online submission of QAF)
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>Supporting Document</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                    <HelpTooltip title="Upload your curriculum‐3 supporting doc here" />
                   </Box>
 
                   {form8Student16Doc.value.map((item, idx) => (
@@ -849,7 +849,7 @@ function StudentOutcomesEAC({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

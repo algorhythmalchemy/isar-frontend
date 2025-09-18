@@ -16,18 +16,18 @@ import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getInfrastructure } from "../ISAREacAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -235,7 +235,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.1 Physical Infrastructure</Typography>
-              <HelpTooltip title="Physical infrastructure facilities" />
+              {/* <HelpTooltip title="Physical infrastructure facilities" /> */}
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               The physical infrastructure facilities available in the
@@ -317,17 +317,17 @@ const InfrastructureEAC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.2 Learning Resources</Typography>
-              <HelpTooltip title="Resources expenditure" />
+              {/* <HelpTooltip title="Resources expenditure" /> */}
             </Box>
             <Typography sx={{ mt: 1 }}>
               Percentage of expenditure on purchase/subscription of books,
               e-books and digital resources during last three years (INR in
               lakhs)
             </Typography>
-            <AutoFieldText
+            {/* <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
-            />
+            /> */}
 
             {/* <Typography sx={{ mt: 2 }}>
               3.2.1 Expenditure year-wise during last three years (INR in lakhs)
@@ -356,7 +356,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
-            <Grid container>
+            {/* <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
@@ -431,7 +431,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-            </Grid>
+            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -444,7 +444,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
               <Typography variant="h6">
                 3.3 Divyangjan-friendly Facilities
               </Typography>
-              <HelpTooltip title="Accessibility facilities" />
+              {/* <HelpTooltip title="Accessibility facilities" /> */}
             </Box>
             <Typography variant="h6">
               The institution has Divyangjan-friendly, barrierfree environment
@@ -472,7 +472,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">3.4 IT Infrastructure</Typography>
-              <HelpTooltip title="IT infrastructure facilities" />
+              {/* <HelpTooltip title="IT infrastructure facilities" /> */}
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -518,7 +518,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
@@ -591,7 +591,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
