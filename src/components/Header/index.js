@@ -211,12 +211,12 @@ const Header = () => {
       open={isMenuOpen}
       onClose={handleProfileMenuClose}
     >
-      <MenuItem onClick={handleProfileClick}>
+      {/* <MenuItem onClick={handleProfileClick}>
         <ListItemIcon>
           <AccountCircleIcon fontSize="small" />
         </ListItemIcon>
         {t("View Profile")}
-      </MenuItem>
+      </MenuItem> */}
       <MenuItem onClick={handleLogout}>
         <ListItemIcon>
           <LogoutIcon fontSize="small" />
@@ -410,10 +410,10 @@ const Header = () => {
                 </Button>
               )}
 
-              <IconButton size="small" sx={{ color: "grey.700" }}>
+              {/* <IconButton size="small" sx={{ color: "grey.700" }}>
                 <NotificationsNoneIcon />
-              </IconButton>
-              <LangMenu language={language} setLanguage={setLanguage} />
+              </IconButton> */}
+              {/* <LangMenu language={language} setLanguage={setLanguage} /> */}
             </Box>
           </Box>
         </Toolbar>

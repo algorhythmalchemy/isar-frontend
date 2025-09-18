@@ -287,3 +287,17 @@ export const submitPaymentForISARU = async () => {
   const res = await axiosInstance(BASE_URL_PAYMENT_ISAR, token).post(path);
   return res && res.data ? res.data : null;
 };
+
+export const submitSurveySelection = async (payload, id) => {
+  const token = getAuthToken();
+  const path = `university/surveySelection/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getSurveySelection = async (id) => {
+  const token = getAuthToken();
+  const path = `university/getSurveySelection/${id}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
+  return res && res.data ? res.data : null;
+};

@@ -11,6 +11,9 @@ import { useTranslation } from "react-i18next";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { getInstitutestatusByType } from "@/lib/axiosApiServices";
+import Box from "@mui/material/Box";
+import NaacSurveyInstructions from "./test/NaacSurveyInstructions";
+import InstituteForm from "./test/InstituteForm";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -23,7 +26,7 @@ export default function Home() {
     try {
       const res = await getInstitutestatusByType(InstId);
 
-      if (res?.statusISAR == "new") {
+      if (res?.statusISAR === "new") {
         setIsIsarForm(true);
       }
       if (res?.statusISAR === "paid") {
@@ -56,14 +59,15 @@ export default function Home() {
         justifyContent={"center"}
         alignItems={"center"}
       >
-        <Grid size={{ xs: 12 }} sx={{ textAlign: "center" }}>
+        <Grid size={{ xs: 12 }}>
           {isIsarForm ? (
-            <Typography variant="body1" mt={2}>
-              You can start ISAR by clicking Manage ISAR showcased on left side
-            </Typography>
+            <Box p={2}>
+              <NaacSurveyInstructions />
+              <InstituteForm />
+            </Box>
           ) : (
-            <Typography variant="body1" mt={2}>
-              ISAR Form Submitted Successfully
+            <Typography variant="body1" mt={2} sx={{ textAlign: "center" }}>
+              Survey Form Submitted Successfully
             </Typography>
           )}
         </Grid>

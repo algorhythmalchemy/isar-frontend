@@ -248,11 +248,12 @@ const ExtendedProfileAFC = () => {
   return (
     <FormikProvider value={formik}>
       <Box p={2}>
-        <GlobalNotesCard
+        {/* <GlobalNotesCard
           noteHeading={t("Extended Profile")}
           noteTitle={t("Important Notes")}
           noteItems={noteItems}
-        />
+        /> */}
+        <Typography variant="h6">Basic Questions</Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
@@ -447,9 +448,9 @@ const ExtendedProfileAFC = () => {
 
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
-            <Button variant="outlined" onClick={handleBack}>
+            {/* <Button variant="outlined" onClick={handleBack}>
               {t("Back")}
-            </Button>
+            </Button> */}
             <Button
               type="submit"
               variant="contained"

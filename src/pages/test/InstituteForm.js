@@ -1,0 +1,393 @@
+import React, { useEffect, useMemo, useState } from "react";
+import Grid from "@mui/material/Grid";
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import SelectDropdown from "@/components/SelectDropdown";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+import {
+  getSurveySelection,
+  submitSurveySelection,
+} from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/router";
+import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import routes from "@/utils/routes";
+
+// ----- DATA -----
+const instituteTypes = [
+  { label: "University", value: 1 },
+  { label: "Affiliated College", value: 2 },
+  { label: "Autonomous College", value: 3 },
+];
+
+const instituteCategories = {
+  1: [
+    { label: "General", value: 1, link_key: 1 },
+    { label: "Specialized", value: 2, link_key: 2 },
+  ],
+  2: [
+    { label: "General", value: 1, link_key: 4 },
+    { label: "Specialized", value: 2, link_key: 5 },
+  ],
+  3: [{ label: "General", value: 1, link_key: 3 }],
+};
+
+const surveyCategories = {
+  1: [
+    { label: "Old and Established ( Above 50 Years Old)", value: 1 },
+    { label: "New and Upcoming (Less than 10 years old)", value: 2 },
+    { label: "Multi-disciplinary Education and Research-Intensive", value: 3 },
+    { label: "Teaching-Intensive", value: 4 },
+    { label: "Research-Intensive", value: 5 },
+    { label: "Community Engagement & Service", value: 6 },
+    { label: "Rural & Remote location", value: 7 },
+    // {
+    //   label:
+    //     "Health Sciences",
+    //   value: 8,
+    // },
+    // {
+    //   label:
+    //     "Legal Education",
+    //   value: 9,
+    // },
+    // {
+    //   label:
+    //     "Skill-Intensive",
+    //   value: 11,
+    // },
+  ],
+  2: [
+    // { label: "Old and Established ( Above 50 Years Old)", value: 1 },
+    // { label: "New and Upcoming (Less than 10 years old)", value: 2 },
+    // { label: "Multi-disciplinary Education and Research-Intensive", value: 3 },
+    // { label: "Teaching-Intensive", value: 4 },
+    // { label: "Research-Intensive", value: 5 },
+    // { label: "Community Engagement & Service", value: 6 },
+    // { label: "Rural & Remote location", value: 7 },
+    {
+      label: "Health Sciences",
+      value: 8,
+    },
+    {
+      label: "Legal Education",
+      value: 9,
+    },
+    {
+      label: "Skill-Intensive",
+      value: 11,
+    },
+  ],
+  3: [
+    { label: "Old and Established ( Above 50 Years Old)", value: 1 },
+    { label: "New and Upcoming (Less than 10 years old)", value: 2 },
+    { label: "Multi-disciplinary Education and Research-Intensive", value: 3 },
+    { label: "Teaching-Intensive", value: 4 },
+    { label: "Research-Intensive", value: 5 },
+    { label: "Community Engagement & Service", value: 6 },
+    { label: "Rural & Remote location", value: 7 },
+    // {
+    //   label:
+    //     "Health Sciences",
+    //   value: 8,
+    // },
+    // {
+    //   label:
+    //     "Legal Education",
+    //   value: 9,
+    // },
+    // {
+    //   label:
+    //     "Skill-Intensive",
+    //   value: 11,
+    // },
+  ],
+  4: [
+    { label: "Old and Established ( Above 50 Years Old)", value: 1 },
+    { label: "New and Upcoming (Less than 10 years old)", value: 2 },
+    { label: "Multi-disciplinary Education and Research-Intensive", value: 3 },
+    { label: "Teaching-Intensive", value: 4 },
+    { label: "Research-Intensive", value: 5 },
+    { label: "Community Engagement & Service", value: 6 },
+    { label: "Rural & Remote location", value: 7 },
+    // {
+    //   label:
+    //     "Health Sciences",
+    //   value: 8,
+    // },
+    // {
+    //   label:
+    //     "Legal Education",
+    //   value: 9,
+    // },
+    // {
+    //   label:
+    //     "Skill-Intensive",
+    //   value: 11,
+    // },
+  ],
+  5: [
+    {
+      label: "Health Sciences",
+      value: 8,
+    },
+    {
+      label: "Legal Education",
+      value: 9,
+    },
+    {
+      label: "Teacher education",
+      value: 10,
+    },
+  ],
+};
+
+// ----- VALIDATION -----
+const validationSchema = Yup.object({
+  instituteType: Yup.string().required("Institute Type is required"),
+  instituteCategory: Yup.string().required("Institute Category is required"),
+  surveyCategory: Yup.string().required("Survey Category is required"),
+});
+
+const InstituteForm = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+
+  console.log("user a dala ---> ", userInfo);
+
+  const { notify } = useNotifier();
+  const router = useRouter();
+
+  const [surveyFetched, setSurveyFetched] = useState(false);
+
+  const formik = useFormik({
+    initialValues: {
+      instituteType: "",
+      instituteCategory: "",
+      surveyCategory: "",
+    },
+    validationSchema,
+    onSubmit: (values) => {
+      const payload = {
+        instituteTypeId: values.instituteType,
+        categoryId: values.instituteCategory,
+        surveyOptionId: values.surveyCategory,
+      };
+
+      const isValidInstId =
+        InstId !== undefined &&
+        InstId !== null &&
+        InstId !== 0 &&
+        InstId !== "";
+      if (isValidInstId) {
+        handleFinalSubmit(payload, InstId);
+      } else {
+        notify({
+          message: "Institute ID is not valid.",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "right" },
+        });
+      }
+    },
+  });
+
+  const handleFinalSubmit = (payload, id) => {
+    submitSurveySelection(payload, id)
+      .then((res) => {
+        if (res) {
+          notify({
+            message: res?.message || "Submitted Successfully",
+            variant: "success",
+            anchorOrigin: {
+              vertical: "top",
+              horizontal: "right",
+            },
+          });
+          formik.resetForm();
+          router.push(routes?.ISAR);
+        }
+      })
+      .catch((err) => {
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      })
+      .finally(() => {
+        formik.setSubmitting(false);
+      });
+  };
+
+  // dependent options
+  const categoryOptions = useMemo(
+    () =>
+      formik.values.instituteType
+        ? instituteCategories[formik.values.instituteType] || []
+        : [],
+    [formik.values.instituteType]
+  );
+
+  const surveyOptions = useMemo(() => {
+    if (!formik.values.instituteCategory || !formik.values.instituteType)
+      return [];
+    const selectedCat = categoryOptions.find(
+      (cat) => String(cat.value) === String(formik.values.instituteCategory)
+    );
+    return selectedCat ? surveyCategories[selectedCat.link_key] || [] : [];
+  }, [
+    formik.values.instituteCategory,
+    formik.values.instituteType,
+    categoryOptions,
+  ]);
+
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchSurveySelection();
+    }
+  }, [InstId]);
+
+  const fetchSurveySelection = async () => {
+    try {
+      const res = await getSurveySelection(InstId);
+      if (res) {
+        formik.setFieldValue("instituteType", res?.instituteTypeId);
+        formik.setFieldValue("instituteCategory", res?.categoryId);
+        formik.setFieldValue("surveyCategory", res?.surveyOptionId);
+        setSurveyFetched(true);
+      }
+    } catch (err) {
+      console.log(err);
+      setSurveyFetched(false);
+    }
+  };
+
+  return (
+    <Box p={2}>
+      <form onSubmit={formik.handleSubmit}>
+        <Grid container spacing={2}>
+          {/* Instruction Message */}
+          <Grid size={{ xs: 12 }}>
+            <Box mb={2}>
+              <p>
+                To proceed with the survey, please select the relevant options
+              </p>
+            </Box>
+          </Grid>
+
+          {/* Institute Type */}
+          <Grid size={{ xs: 12, md: 4 }}>
+            <SelectDropdown
+              id="instituteType"
+              name="instituteType"
+              label="Select Institute Type"
+              options={instituteTypes}
+              value={formik.values.instituteType}
+              onChange={(e) => {
+                formik.setFieldValue("instituteType", e.target.value);
+                formik.setFieldValue("instituteCategory", "");
+                formik.setFieldValue("surveyCategory", "");
+              }}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.instituteType && formik.errors.instituteType
+              }
+              helperText={
+                formik.touched.instituteType && formik.errors.instituteType
+              }
+              placeholder="Choose Type"
+              fullWidth
+              disabled={surveyFetched}
+            />
+          </Grid>
+
+          {/* Institute Category */}
+          <Grid size={{ xs: 12, md: 4 }}>
+            <SelectDropdown
+              id="instituteCategory"
+              name="instituteCategory"
+              label="Select Institute Category"
+              options={categoryOptions}
+              value={formik.values.instituteCategory}
+              onChange={(e) => {
+                formik.setFieldValue("instituteCategory", e.target.value);
+                formik.setFieldValue("surveyCategory", "");
+              }}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.instituteCategory &&
+                formik.errors.instituteCategory
+              }
+              helperText={
+                formik.touched.instituteCategory &&
+                formik.errors.instituteCategory
+              }
+              placeholder="Choose Category"
+              fullWidth
+              // disabled={!formik.values.instituteType}
+              disabled={surveyFetched || !formik.values.instituteType}
+            />
+          </Grid>
+
+          {/* Survey Category */}
+          <Grid size={{ xs: 12, md: 4 }}>
+            <SelectDropdown
+              id="surveyCategory"
+              name="surveyCategory"
+              label="Select Survey Category"
+              options={surveyOptions}
+              value={formik.values.surveyCategory}
+              onChange={(e) =>
+                formik.setFieldValue("surveyCategory", e.target.value)
+              }
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.surveyCategory && formik.errors.surveyCategory
+              }
+              helperText={
+                formik.touched.surveyCategory && formik.errors.surveyCategory
+              }
+              placeholder="Choose Survey"
+              fullWidth
+              // disabled={!formik.values.instituteCategory}
+              disabled={surveyFetched || !formik.values.instituteCategory}
+            />
+          </Grid>
+
+          {/* Submit Button */}
+          <Grid size={{ xs: 12 }} alignItems={"flex-end"}>
+            <Box display="flex" justifyContent="flex-end">
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                endIcon={<ArrowForwardIcon />}
+                // disabled={!(formik.isValid && formik.dirty)}
+                // disabled={!(formik.isValid && formik.dirty) || !surveyFetched}
+              >
+                Save & Next
+              </Button>
+            </Box>
+          </Grid>
+        </Grid>
+      </form>
+    </Box>
+  );
+};
+
+export default InstituteForm;
