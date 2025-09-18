@@ -433,7 +433,7 @@ export default function AcademicInformation({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
               {/* <ClarifiableField
-fieldId="dataVerClasr"
+fieldId={`academicInformation.`}
                
                 fieldName="isSRA"
                 fieldLabel="Does the university offer any programmes recognized by any
@@ -490,7 +490,7 @@ fieldId="dataVerClasr"
                             }
                           >
                             <ClarifiableField
-                              fieldId="dataVerClasr"
+                              fieldId={`academicInformation.`}
                               fieldName={`sraRecognitions[${index}].sraRecognition`}
                               fieldLabel="Select"
                               values={values}
@@ -543,7 +543,7 @@ fieldId="dataVerClasr"
                               }
                             >
                               <ClarifiableField
-                                fieldId="dataVerClasr"
+                                fieldId={`academicInformation.`}
                                 fieldName={`sraRecognitions[${index}].isSRAFile`}
                                 fieldLabel="Choose a file"
                                 values={values}
@@ -583,7 +583,7 @@ fieldId="dataVerClasr"
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["hasRegionalCentre"] = el)}>
               {/* <ClarifiableField
-fieldId="dataVerClasr"
+fieldId={`academicInformation.`}
                
                 fieldName="hasRegionalCentre"
                 fieldLabel="Does the university have a duly recognized Regional
@@ -639,7 +639,7 @@ fieldId="dataVerClasr"
                         }
                       >
                         <ClarifiableField
-                          fieldId="dataVerClasr"
+                          fieldId={`academicInformation.`}
                           fieldName={`campuses[${index}].nameofcampus`}
                           fieldLabel="Name of the University"
                           values={values}
@@ -678,7 +678,7 @@ fieldId="dataVerClasr"
                           }
                         >
                           <ClarifiableField
-                            fieldId="dataVerClasr"
+                            fieldId={`academicInformation.`}
                             fieldName={`campuses[${index}].uploadUGC`}
                             fieldLabel="Upload UGC/MoE approval letter/provision in the
                         university act"
@@ -714,7 +714,7 @@ fieldId="dataVerClasr"
                         }
                       >
                         <ClarifiableField
-                          fieldId="dataVerClasr"
+                          fieldId={`academicInformation.`}
                           fieldName={`campuses[${index}].country`}
                           fieldLabel="country"
                           values={values}
@@ -756,7 +756,7 @@ fieldId="dataVerClasr"
                         ref={(el) => (fieldRefs.current[`state-${index}`] = el)}
                       >
                         <ClarifiableField
-                          fieldId="dataVerClasr"
+                          fieldId={`academicInformation.`}
                           fieldName={`campuses[${index}].state`}
                           fieldLabel="Select"
                           values={values}
@@ -810,7 +810,7 @@ fieldId="dataVerClasr"
                         }
                       >
                         <ClarifiableField
-                          fieldId="dataVerClasr"
+                          fieldId={`academicInformation.`}
                           fieldName={`campuses[${index}].address`}
                           fieldLabel="Address"
                           values={values}
@@ -849,7 +849,7 @@ fieldId="dataVerClasr"
                   ref={(el) => (fieldRefs.current[section.statusFieldId] = el)}
                 >
                   {/* <ClarifiableField
-fieldId="dataVerClasr"
+fieldId={`academicInformation.`}
                    
                     fieldName={section.name}
                     fieldLabel={section.label}
@@ -894,7 +894,7 @@ fieldId="dataVerClasr"
                       ref={(el) => (fieldRefs.current[section.docFieldId] = el)}
                     >
                       <ClarifiableField
-                        fieldId="dataVerClasr"
+                        fieldId={`academicInformation.`}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.label}
                         values={values}
@@ -924,7 +924,7 @@ fieldId="dataVerClasr"
                       }
                     >
                       <ClarifiableField
-                        fieldId="dataVerClasr"
+                        fieldId={`academicInformation.`}
                         fieldName={dateKey}
                         fieldLabel={`Select date for ${section.label}`}
                         values={values}
@@ -966,7 +966,7 @@ fieldId="dataVerClasr"
             </Typography>
             <Box ref={(el) => (fieldRefs.current["isUniversityministry"] = el)}>
               {/* <ClarifiableField
-fieldId="dataVerClasr"
+fieldId={`academicInformation.`}
                
                 fieldName="isUniversityministry"
                 fieldLabel="Is the university direct under the purview of the parent
@@ -1003,7 +1003,7 @@ fieldId="dataVerClasr"
             <Grid size={12}>
               <Box ref={(el) => (fieldRefs.current["jurisdictionType"] = el)}>
                 <ClarifiableField
-                  fieldId="dataVerClasr"
+                  fieldId={`academicInformation.`}
                   fieldName="isUniversitystatecentral"
                   fieldLabel="is university state central"
                   values={values}
@@ -1042,7 +1042,7 @@ fieldId="dataVerClasr"
                   ref={(el) => (fieldRefs.current["nameOfTheMinistry"] = el)}
                 >
                   <ClarifiableField
-                    fieldId="dataVerClasr"
+                    fieldId={`academicInformation.`}
                     fieldName="nameofministry"
                     fieldLabel="Select"
                     values={values}
@@ -1094,7 +1094,7 @@ fieldId="dataVerClasr"
                     }
                   >
                     <ClarifiableField
-                      fieldId="dataVerClasr"
+                      fieldId={`academicInformation.`}
                       fieldName="isministryFile"
                       fieldLabel="Upload proof of establishment"
                       values={values}
@@ -1143,7 +1143,7 @@ fieldId="dataVerClasr"
                         }
                       >
                         <ClarifiableField
-                          fieldId="dataVerClasr"
+                          fieldId={`academicInformation.`}
                           fieldName={`programmes[${pIndex}].level`}
                           fieldLabel="Level"
                           values={values}
@@ -1174,7 +1174,7 @@ fieldId="dataVerClasr"
                         }
                       >
                         <ClarifiableField
-                          fieldId="dataVerClasr"
+                          fieldId={`academicInformation.`}
                           fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                           fieldLabel="No. of Programmes"
                           values={values}
@@ -1227,7 +1227,7 @@ fieldId="dataVerClasr"
                                   }
                                 >
                                   <ClarifiableField
-                                    fieldId="dataVerClasr"
+                                    fieldId={`academicInformation.`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                     fieldLabel="Degree"
                                     values={values}
@@ -1267,7 +1267,7 @@ fieldId="dataVerClasr"
                                   }
                                 >
                                   <ClarifiableField
-                                    fieldId="dataVerClasr"
+                                    fieldId={`academicInformation.`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                     fieldLabel="Specialization"
                                     values={values}
@@ -1304,7 +1304,7 @@ fieldId="dataVerClasr"
                                   }
                                 >
                                   <ClarifiableField
-                                    fieldId="dataVerClasr"
+                                    fieldId={`academicInformation.`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                     fieldLabel="Department"
                                     values={values}
@@ -1334,7 +1334,7 @@ fieldId="dataVerClasr"
                                   }
                                 >
                                   <ClarifiableField
-                                    fieldId="dataVerClasr"
+                                    fieldId={`academicInformation.`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                     fieldLabel=" SRA Recognition"
                                     values={values}
