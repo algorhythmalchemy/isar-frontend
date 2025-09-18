@@ -29,10 +29,10 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
     try {
       const res = await getInstitutestatusByType(InstId);
 
-      if (res?.status === "accepted" && res?.statusISAR === "new") {
+      if (res?.statusISAR == "new") {
         setIsIsarForm(true);
       }
-      if (res?.status === "accepted" && res?.statusISAR === "paid") {
+      if (res?.statusISAR === "paid") {
         setIsIsarForm(false);
       }
     } catch (error) {
