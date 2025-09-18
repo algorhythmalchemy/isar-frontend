@@ -799,159 +799,159 @@ const stepSchemas = [
     //   .min(1, "At least one supporting document is required"),
   }),
   // Form 11 Validations
-  Yup.lazy((values) => {
-    const institutionalSchema = Yup.object().shape({
-      form11IUPartA1: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartA2: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartA3: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartA4: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartA5: Yup.string().required("This field is required"),
-      form11IUPartASD: Yup.array().min(1, "Please select at least one"),
-      form11IUPartB1: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartB2: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartB3: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartB4: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartB5: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartB6: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartB7: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartBSD: Yup.array().min(1, "Please select at least one"),
-      form11IUPartC1: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartC2: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartC3: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartC4: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartC5: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11IUPartCSD: Yup.array().min(1, "Please select at least one"),
-    });
+  // Yup.lazy((values) => {
+  //   const institutionalSchema = Yup.object().shape({
+  //     form11IUPartA1: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartA2: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartA3: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartA4: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartA5: Yup.string().required("This field is required"),
+  //     form11IUPartASD: Yup.array().min(1, "Please select at least one"),
+  //     form11IUPartB1: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartB2: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartB3: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartB4: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartB5: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartB6: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartB7: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartBSD: Yup.array().min(1, "Please select at least one"),
+  //     form11IUPartC1: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartC2: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartC3: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartC4: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartC5: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11IUPartCSD: Yup.array().min(1, "Please select at least one"),
+  //   });
 
-    // schema when Tab 2 is active
-    const situatednessSchema = Yup.object().shape({
-      form11SPartA1: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartA2: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartA3: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      // form11SPartA4: Yup.string().required("This field is required"),
+  //   // schema when Tab 2 is active
+  //   const situatednessSchema = Yup.object().shape({
+  //     form11SPartA1: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartA2: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartA3: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     // form11SPartA4: Yup.string().required("This field is required"),
 
-      // form11SPartA5: Yup.string().required("This field is required"),
-      form11SPartASD: Yup.array().min(1, "Please select at least one"),
-      form11SPartB1: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartB2: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartB3: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartB4: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartB5: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartB6: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartBSD: Yup.array().min(1, "Please select at least one"),
-      form11SPartC1: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartC2: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartC3: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartC4: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartC5: Yup.string()
-        .required("This field is required")
-        .min(5, "Minimum 5 characters required")
-        .max(500, "Maximum 500 characters allowed"),
-      form11SPartCSD: Yup.array().min(1, "Please select at least one"),
-    });
+  //     // form11SPartA5: Yup.string().required("This field is required"),
+  //     form11SPartASD: Yup.array().min(1, "Please select at least one"),
+  //     form11SPartB1: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartB2: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartB3: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartB4: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartB5: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartB6: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartBSD: Yup.array().min(1, "Please select at least one"),
+  //     form11SPartC1: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartC2: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartC3: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartC4: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartC5: Yup.string()
+  //       .required("This field is required")
+  //       .min(5, "Minimum 5 characters required")
+  //       .max(500, "Maximum 500 characters allowed"),
+  //     form11SPartCSD: Yup.array().min(1, "Please select at least one"),
+  //   });
 
-    // pick the correct one
-    switch (values?.form11AttributeType) {
-      case "institutional":
-        return institutionalSchema;
-      case "situatedness":
-        return situatednessSchema;
-      default:
-        // fallback if no valid tab yet
-        return Yup.object().shape({
-          form11AttributeType: Yup.string()
-            .oneOf(["institutional", "situatedness"])
-            .required("Please select Institutional or Situatedness"),
-        });
-    }
-  }),
+  //   // pick the correct one
+  //   switch (values?.form11AttributeType) {
+  //     case "institutional":
+  //       return institutionalSchema;
+  //     case "situatedness":
+  //       return situatednessSchema;
+  //     default:
+  //       // fallback if no valid tab yet
+  //       return Yup.object().shape({
+  //         form11AttributeType: Yup.string()
+  //           .oneOf(["institutional", "situatedness"])
+  //           .required("Please select Institutional or Situatedness"),
+  //       });
+  //   }
+  // }),
 ];
 
 const QAFAFC = () => {
