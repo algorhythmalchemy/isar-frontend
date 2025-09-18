@@ -74,10 +74,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form1CurriculumFeedback: Yup.array()
@@ -85,10 +85,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
   }),
@@ -193,10 +193,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form3Infrastructure8: Yup.string()
@@ -270,10 +270,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5EffectiveUses: Yup.array()
@@ -281,10 +281,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5LearningDiversitySupport: Yup.array()
@@ -292,10 +292,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5ResultToDegreeDays: Yup.array()
@@ -329,10 +329,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form6Field2: Yup.array()
@@ -340,10 +340,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form6Field3: Yup.array()
@@ -351,10 +351,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form6Field10: Yup.array()
@@ -362,10 +362,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form6Field11: Yup.array()
@@ -373,10 +373,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form6Field12: Yup.array()
@@ -384,10 +384,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form6Field4: Yup.string()
@@ -439,10 +439,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form7Field2: Yup.array()
@@ -450,10 +450,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form7Field3: Yup.array()
@@ -461,10 +461,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form7Field4: Yup.array()
@@ -472,10 +472,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form7Field5: Yup.array()
@@ -483,10 +483,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form7Field6: Yup.array()
@@ -494,10 +494,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form7Field7: Yup.array()
@@ -505,10 +505,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
   }),
@@ -750,10 +750,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form10Field12: Yup.array()
@@ -761,10 +761,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form10Field13: Yup.array()
@@ -772,10 +772,10 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form10Field10Doc: Yup.array()
