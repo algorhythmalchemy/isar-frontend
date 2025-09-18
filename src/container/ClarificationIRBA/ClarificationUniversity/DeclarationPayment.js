@@ -251,7 +251,6 @@ export default function DeclarationPayment({
               >
                 <ClarifiableField
                   fieldId="dataVerClasr"
-                  viewOnly={viewOnly}
                   fieldName="affidavitUgcOthr"
                   fieldLabel="Affidavit"
                   values={values}
@@ -285,7 +284,6 @@ export default function DeclarationPayment({
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="gstNumber"
                 fieldLabel="GST number"
                 values={values}

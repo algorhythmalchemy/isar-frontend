@@ -11,19 +11,105 @@ import {
   TableHead,
   TableRow,
   Box,
+  Button,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import { versionDataIRBAClarification } from "@/lib/axiosApiServices";
+import {
+  PreviewFile,
+  versionDataIRBAClarification,
+} from "@/lib/axiosApiServices";
 import useNotifier from "../NotifierProvider/useNotifier";
 import { useSelector } from "react-redux";
 import NaaCLoader from "../NaaCLoader";
+
+//icons
+import CloseIcon from "@mui/icons-material/Close";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { useTranslation } from "react-i18next";
+
+function FieldRenderer({ value }) {
+  const [isPreviewing, setIsPreviewing] = useState(false);
+  const { t } = useTranslation();
+  const { notify } = useNotifier();
+
+  const handlePreview = async (fileId, e) => {
+    e.preventDefault();
+    setIsPreviewing(true);
+
+    try {
+      const mediaId = String(fileId);
+
+      if (!mediaId) {
+        notify({
+          message: "Invalid file reference.",
+          variant: "warning",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
+        return;
+      }
+      const result = await PreviewFile(mediaId);
+      if (result instanceof Blob) {
+        const blobUrl = URL.createObjectURL(result);
+        window.open(blobUrl, "_blank", "noopener,noreferrer");
+      } else {
+        notify({
+          message: "File not available for preview.",
+          variant: "warning",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
+      }
+    } catch (err) {
+      notify({
+        message:
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred.",
+        variant: "error",
+        anchorOrigin: { vertical: "top", horizontal: "center" },
+      });
+    } finally {
+      setIsPreviewing(false);
+    }
+  };
+
+  // 👉 check type of value
+  if (typeof value === "string") {
+    return <Typography variant="body2">{value}</Typography>;
+  }
+
+  if (typeof value === "number") {
+    return <Typography variant="body2">{value}</Typography>;
+  }
+
+  if (value && typeof value === "object" && value.fileId) {
+    return (
+      <React.Fragment>
+        {isPreviewing && <NaaCLoader />}
+        <Button
+          variant="outlined"
+          size="small"
+          endIcon={<OpenInNewIcon />}
+          onClick={(e) => handlePreview(value.fileId, e)}
+          disabled={isPreviewing}
+        >
+          {t("View_File")}
+        </Button>
+      </React.Fragment>
+    );
+  }
+
+  // fallback if value is null or unexpected
+  return (
+    <Typography variant="body2">
+      {value ? JSON.stringify(value) : "-"}
+    </Typography>
+  );
+}
 
 const VersionDialogTable = React.memo(
   ({
     open,
     handleClose,
     title,
-    versionData = [],
     clarificationMessage,
     clarificationResponse,
     children,
@@ -51,9 +137,6 @@ const VersionDialogTable = React.memo(
             .slice(1)
             .filter((item) => item?.data !== null);
           setClarifications(filtered);
-        } else {
-          setOriginal(versionData[0]);
-          setClarifications(versionData.slice(1));
         }
       } catch (err) {
         notify({
@@ -93,7 +176,7 @@ const VersionDialogTable = React.memo(
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Original</TableCell>
+                  <TableCell>Original Data</TableCell>
                   {clarifications.map((_, index) => (
                     <TableCell key={index}>{`${
                       index + 1
@@ -105,23 +188,21 @@ const VersionDialogTable = React.memo(
               <TableBody>
                 <TableRow>
                   <TableCell>
-                    <Typography variant="body2">
-                      {original?.data || "-"}
-                    </Typography>
+                    <FieldRenderer value={original?.data} />
                   </TableCell>
 
                   {clarifications.map((ele, index) => (
                     <TableCell key={index}>
-                      <Typography variant="body2">
-                        {ele?.data || "-"}
-                      </Typography>
+                      <FieldRenderer value={ele?.data} />
+
                       {ele?.clarificationMessage && (
                         <Typography
                           variant="caption"
                           color="primary.main"
                           display="block"
                         >
-                          Clarification: {ele.clarificationMessage}
+                          <u>You Asked Clarification</u>:{" "}
+                          {ele.clarificationMessage}
                         </Typography>
                       )}
                       {ele?.clarificationResponse && (
@@ -130,7 +211,7 @@ const VersionDialogTable = React.memo(
                           color="error.main"
                           display="block"
                         >
-                          HEI Reply: {ele.clarificationResponse}
+                          <u> HEI Reply</u>: {ele.clarificationResponse}
                         </Typography>
                       )}
                     </TableCell>

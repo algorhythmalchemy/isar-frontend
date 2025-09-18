@@ -372,7 +372,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["name"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="universityName"
                 fieldLabel="Enter Name of the University"
                 values={values}
@@ -413,7 +412,6 @@ export default function GeneralInformation({
             >
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="aisheCertificate"
                 fieldLabel="Upload AISHE certificate"
                 values={values}
@@ -442,7 +440,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["addressLine1"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="addressLine1"
                 fieldLabel="Address Line 1"
                 values={values}
@@ -471,7 +468,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["addressLine2"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="addressLine2"
                 fieldLabel="Address Line 2"
                 values={values}
@@ -496,7 +492,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["state"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="state"
                 fieldLabel="State/UT"
                 values={values}
@@ -522,7 +517,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["district"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="district"
                 fieldLabel="District"
                 values={values}
@@ -550,7 +544,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["townOrCity"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="city"
                 fieldLabel="Enter Town/City Name"
                 values={values}
@@ -576,7 +569,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["pincode"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="pincode"
                 fieldLabel="Enter Pincode"
                 values={values}
@@ -605,7 +597,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["locationType"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="location"
                 fieldLabel="Enter location"
                 values={values}
@@ -646,7 +637,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["websiteUrl"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="website"
                 fieldLabel="e.g https://example.com | http://example.com | www.example.com |example.com"
                 values={values}
@@ -683,7 +673,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="instiHeadName"
                       fieldLabel="Institution Head Name"
                       values={values}
@@ -712,7 +701,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="instiDesignation"
                       fieldLabel="Enter the Designation"
                       values={values}
@@ -792,7 +780,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="instiAlternateMobile"
                       fieldLabel="Alternate Number (Optional)"
                       values={values}
@@ -880,7 +867,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="instiAlternateEmail"
                       fieldLabel=" Alternate e-mail (Optional)"
                       values={values}
@@ -915,7 +901,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="iqacName"
                       fieldLabel="Name of the IQAC Director"
                       values={values}
@@ -946,7 +931,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="iqacDesignation"
                       fieldLabel="Enter Designation"
                       values={values}
@@ -977,7 +961,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="iqacMobile"
                       fieldLabel=" Mobile Number"
                       values={values}
@@ -1037,7 +1020,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="iqacAlternateMobile"
                       fieldLabel="Alternate Number"
                       values={values}
@@ -1095,7 +1077,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="iqacEmail"
                       fieldLabel="Official e-mail"
                       values={values}
@@ -1124,7 +1105,6 @@ export default function GeneralInformation({
                   >
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName="iqacAlternateEmail"
                       fieldLabel=" Alternate e-mail"
                       values={values}
@@ -1153,7 +1133,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["natureByAct"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="natureOfUniversityAct"
                 fieldLabel="Select"
                 values={values}
@@ -1197,7 +1176,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["specialStatus"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="specialStatus"
                 fieldLabel="Select"
                 values={values}
@@ -1228,7 +1206,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["natureByManagement"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="natureByManagement"
                 fieldLabel="Select"
                 values={values}
@@ -1259,7 +1236,6 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["genderClassification"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="genderSpecific"
                 fieldLabel="Select"
                 values={values}
@@ -1289,7 +1265,7 @@ export default function GeneralInformation({
             <Box ref={(el) => (fieldRefs.current["minorityStatus"] = el)}>
               {/* <ClarifiableField
 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
+               
                 fieldName="minorityStatus"
                 fieldLabel="Minority Status of the University"
                 values={values}
@@ -1332,7 +1308,6 @@ fieldId="dataVerClasr"
               >
                 <ClarifiableField
                   fieldId="dataVerClasr"
-                  viewOnly={viewOnly}
                   fieldName="minorityStatusYes"
                   fieldLabel="Upload file"
                   values={values}
@@ -1362,7 +1337,6 @@ fieldId="dataVerClasr"
             <Box ref={(el) => (fieldRefs.current["type"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="typeOfUniversity"
                 fieldLabel="Type of University"
                 values={values}
@@ -1408,7 +1382,6 @@ fieldId="dataVerClasr"
             <Box ref={(el) => (fieldRefs.current["discipline"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="specificType"
                 fieldLabel="Select"
                 values={values}
@@ -1478,7 +1451,6 @@ fieldId="dataVerClasr"
                   <Box ref={(el) => (fieldRefs.current[fieldId] = el)}>
                     <ClarifiableField
                       fieldId="dataVerClasr"
-                      viewOnly={viewOnly}
                       fieldName={name}
                       fieldLabel={placeholder}
                       values={values}
@@ -1507,7 +1479,7 @@ fieldId="dataVerClasr"
             <Box ref={(el) => (fieldRefs.current["previouslyAccredited"] = el)}>
               {/* <ClarifiableField
 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
+               
                 fieldName="previouslyAccredited"
                 fieldLabel="Are you previously accredited or not"
                 values={values}
@@ -1557,7 +1529,6 @@ fieldId="dataVerClasr"
                         >
                           <ClarifiableField
                             fieldId="dataVerClasr"
-                            viewOnly={viewOnly}
                             fieldName={`previouslyAccreditedYes[${index}].cycle`}
                             fieldLabel="Enter Cycle details"
                             values={values}
@@ -1584,7 +1555,6 @@ fieldId="dataVerClasr"
                         >
                           <ClarifiableField
                             fieldId="dataVerClasr"
-                            viewOnly={viewOnly}
                             fieldName={`previouslyAccreditedYes[${index}].grade`}
                             fieldLabel="Select Grade"
                             values={values}
@@ -1622,7 +1592,6 @@ fieldId="dataVerClasr"
                         >
                           <ClarifiableField
                             fieldId="dataVerClasr"
-                            viewOnly={viewOnly}
                             fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                             fieldLabel="Enter CGPA"
                             values={values}
@@ -1648,7 +1617,6 @@ fieldId="dataVerClasr"
                         >
                           <ClarifiableField
                             fieldId="dataVerClasr"
-                            viewOnly={viewOnly}
                             fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                             fieldLabel="Date of Declaration"
                             values={values}

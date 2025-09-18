@@ -265,7 +265,6 @@ export default function BasicEligibility({
             <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
               <ClarifiableField
                 fieldId="dataVerClasr"
-                viewOnly={viewOnly}
                 fieldName="doeotuDate"
                 fieldLabel="Month and Year of Establishment"
                 values={values}
@@ -302,7 +301,6 @@ export default function BasicEligibility({
               >
                 <ClarifiableField
                   fieldId="dataVerClasr"
-                  viewOnly={viewOnly}
                   fieldName="doeotu"
                   fieldLabel="Choose a file"
                   values={values}
@@ -371,7 +369,6 @@ export default function BasicEligibility({
                 <Box ref={(el) => (fieldRefs.current["startYear1"] = el)}>
                   <ClarifiableField
                     fieldId="dataVerClasr"
-                    viewOnly={viewOnly}
                     fieldName="startYear1"
                     fieldLabel="Academic Year1"
                     values={values}
@@ -400,7 +397,6 @@ export default function BasicEligibility({
                 <Box ref={(el) => (fieldRefs.current["startYear2"] = el)}>
                   <ClarifiableField
                     fieldId="dataVerClasr"
-                    viewOnly={viewOnly}
                     fieldName="startYear2"
                     fieldLabel="Academic Year2"
                     values={values}

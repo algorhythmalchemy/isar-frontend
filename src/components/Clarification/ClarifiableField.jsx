@@ -123,7 +123,7 @@ const ClarifiableField = ({
           </Typography>
         </Box>
       )}
-      {(clarificationVersion === 1
+      {(clarificationVersion <= 1
         ? status === STATUS_CLARIFICATIONS?.REVIEW ||
           status === STATUS_CLARIFICATIONS?.CLOSED
         : true) && (
@@ -144,7 +144,6 @@ const ClarifiableField = ({
               handleClose={() => setVersionDialogOpen(false)}
               title={`Version History for "${fieldLabel}"`}
               fieldId={fieldId}
-              versionData={versionData}
               clarificationMessage={clarification?.clarificationMessage}
               clarificationResponse={clarification?.clarificationResponse}
               children={children}
@@ -157,26 +156,3 @@ const ClarifiableField = ({
 };
 
 export default ClarifiableField;
-
-const versionData = [
-  {
-    data: "Original field value from initial submission.",
-    clarificationMessage: null,
-    clarificationResponse: null,
-  },
-  {
-    data: "Updated after 1st clarification.",
-    clarificationMessage: "Please explain why this value was chosen.",
-    clarificationResponse: "We chose this based on recent data changes.",
-  },
-  // {
-  //   data: "Updated after 2nd clarification.",
-  //   clarificationMessage: "Please align with the official document.",
-  //   clarificationResponse: "Document uploaded and values updated accordingly.",
-  // },
-  // {
-  //   data: "Updated after 2nd clarification.",
-  //   clarificationMessage: "Please align with the official document.",
-  //   clarificationResponse: "Document uploaded and values updated accordingly.",
-  // },
-];

@@ -1233,7 +1233,7 @@ fieldId={`academicInformation.`}
                                         }
                                       >
                                         <ClarifiableField
-                                          fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.sraRecognitionStatus`}
+                                          fieldId={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${levelId}.${dIndex}.sraRecognitionStatus.sraName`}
                                           fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                           fieldLabel=" SRA Recognition"
                                           values={values}
