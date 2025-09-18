@@ -16,9 +16,9 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -26,7 +26,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getExtendedCurricularEngagements } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ExtendedCurricularHSC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -286,7 +286,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               <Typography variant="h6">
                 6.3 Mental Well-being Clubs and Activities
               </Typography>
-              <HelpTooltip title="Attendance certificates of selected students’ and faculty members may be sought during verification" />
+              {/* <HelpTooltip title="Attendance certificates of selected students’ and faculty members may be sought during verification" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -358,7 +358,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -433,7 +433,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -455,7 +455,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   6.5 Sports Clubs/Teams and Activities
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -479,10 +479,10 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                     errorForm6Field7.touched && errorForm6Field7.error
                   )}
                 >
-                  <AutoFieldText
+                  {/* <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
-                  />
+                  /> */}
                   {errorForm6Field7.touched && errorForm6Field7.error && (
                     <FormHelperText>
                       <Typography>{errorForm6Field7.error}</Typography>
@@ -509,7 +509,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                   rowHeader="Number of students who participated"
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
@@ -573,7 +573,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -588,7 +588,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               <Typography variant="h6">
                 6.6 Community Focused Activities
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -600,7 +600,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

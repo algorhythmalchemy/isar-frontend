@@ -16,16 +16,16 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getSustainabilityOutcomes } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function SustainabilityOutcomesHSC({ setCountValue }) {
   const { t } = useTranslation();
@@ -168,7 +168,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">10.1 Community Activities</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -180,7 +180,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -203,10 +203,10 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                     errorForm10Field1.touched && errorForm10Field1.error
                   )}
                 >
-                  <AutoFieldText
+                  {/* <AutoFieldText
                     name={form10Field1.name}
                     value={form10Field1.value}
-                  />
+                  /> */}
                   {errorForm10Field1.touched && errorForm10Field1.error && (
                     <FormHelperText>{errorForm10Field1.error}</FormHelperText>
                   )}
@@ -299,7 +299,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
 
               {/* Supporting Docs */}
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -374,7 +374,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -432,7 +432,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
               <Typography variant="h6">
                 10.3 Progressing towards Net Zero
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -443,7 +443,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

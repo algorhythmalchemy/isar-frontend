@@ -15,13 +15,13 @@ import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getLearningTeaching } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const LearningAndTeachingHSC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -181,7 +181,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
               <Typography variant="h6">
                 5.2 Learning Management System
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -192,7 +192,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -235,7 +235,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   5.3 Internships,Projects, etc.
                 </Typography>
-                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+                {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -266,7 +266,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -344,7 +344,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
