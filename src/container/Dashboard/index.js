@@ -42,11 +42,11 @@ const Dashboard = () => {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Box sx={{ display: "flex" }}>
-          <Sidebar
+          {/* <Sidebar
             items={sidebarItems}
             activeView={activeView}
             setActiveView={setActiveView}
-          />
+          /> */}
           <MainContent
             activeView={activeView}
             registrationSteps={registrationSteps}
