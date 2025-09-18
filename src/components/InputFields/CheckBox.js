@@ -273,9 +273,9 @@ function MultiSelectCheckboxField({
               }
               label={purpose}
             />
-            {/* {isSelected && (
+            {isSelected && (
               <Box width="100%">
-                {previewUrl ? (
+                {/* {previewUrl ? (
                   <Box display="flex" gap={2}>
                     <Button
                       variant="outlined"
@@ -339,7 +339,7 @@ function MultiSelectCheckboxField({
                       </Typography>
                     )}
                   </>
-                )}
+                )} */}
                 {purpose === "Any other, please specify" && (
                   <TextField
                     disabled={disabled}
@@ -359,7 +359,7 @@ function MultiSelectCheckboxField({
                   />
                 )}
               </Box>
-            )} */}
+            )}
           </Box>
         );
       })}
