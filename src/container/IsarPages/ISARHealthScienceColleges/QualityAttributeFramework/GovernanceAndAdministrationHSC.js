@@ -159,10 +159,8 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
-                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
-                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    "The IDP/strategic plan along with long-term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional websit ",
+                    "Displaying vision and mission and quality policy in various strategic locations, on th  website, brochures, and advertisements",
                   ]}
                 />
               </Grid>
@@ -226,10 +224,9 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
-                    "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution",
-                    "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
-                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
+                    "IQAS/IQAC involves all relevant stakeholders.",
+                    "IQAS/IQAC involves all relevant stakeholders",
+                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
                     "Practice of Quality Circles",
                   ]}
                 />
@@ -251,26 +248,100 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.4 Student and Employee Welfare
+                    7.4 Hospital Quality Assurance
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and nonteaching staff which include the following:
+                  7.4.1 Accreditations certifications received by the teaching
+                  hospital attached to the institute from various bodies, such
+                  as NABH, NABL, ISO and other national and international
+                  agencies of repute
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                  7.4.2 Infection prevention and control practices are
+                  implemented in the hospital and campus premises to ensure the
+                  safety and well-being of staff, students, and visitors:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field4"
                   value={form7Field4.value}
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
+                    "Bio-Medical Waste disposal practices",
+                    "Periodic sterilization and disinfection of all clinical areas",
+                    "Immunization for all care givers and trainees",
+                    "Documented antimicrobial usage policy",
+                    "Patient Safety Manuals",
+                  ]}
+                />
+                <Typography variant="body1" gutterBottom>
+                  7.4.3 Hospital Quality Assurance Committee (HQAC) periodically
+                  conducts and monitors:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form7Field4"
+                  value={form7Field4.value}
+                  otherDetailsName={"form7Field4OtherDetails"}
+                  options={[
+                    "Hospital safety and quality facility audits",
+                    "PTraining and awareness in Hospital infection control, Patient safety etc",
+                    "Mock Drills",
+                    "Hospital quality indicators",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">
+                    7.5 Student and Employee Welfare
+                  </Typography>
+                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
+                </Box>
+                <Typography variant="body1" gutterBottom>
+                  7.5.1 The Institution has effective welfare measures for
+                  teaching and non-teaching staff and other beneficiaries which
+                  include the following:
+                </Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
+                        "Avoid programmes conducted as part of the curriculum",
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+
+                {/* <Typography variant="body1" gutterBottom>
+                  The Institution has effective welfare measures for teaching
+                  and non-teaching staff which include the following:
+                </Typography> */}
+                <MultiSelectCheckboxField
+                  name="form7Field5"
+                  value={form7Field5.value}
+                  otherDetailsName="form7Field5OtherDetails"
+                  options={[
                     "Subsidized interest/interest free loans for student and employee welfare",
+                    "Provisions/Reservations for employees' dependents in admission",
                     "Health and life insurance schemes",
-                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
-                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
+                    "Scholarships for needy students, free ships/ fee waivers",
                     "CAS and other promotion avenues for faculty and staff",
-                    "Safety audit and resultant maintenance for continuous quality living and ambience",
-                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
                     "Any other, please specify",
                   ]}
                 />
@@ -290,56 +361,8 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.5 Efforts for Employability
+                    7.6 Efforts for Employability
                   </Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
-                          "Avoid programmes conducted as part of the curriculum",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
-                <MultiSelectCheckboxField
-                  name="form7Field5"
-                  value={form7Field5.value}
-                  otherDetailsName="form7Field5OtherDetails"
-                  options={[
-                    "Aptitude development",
-                    "Communication development",
-                    "Personality development",
-                    "Life Skills workshops",
-                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
-                    "Mentoring/Career counseling for Employability",
-                    "Job-Ready Courses",
-                    "Any other, please specify",
-                  ]}
-                />
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.6 Grievance Handling</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -353,22 +376,19 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                     }
                   />
                 </Box>
-                <Typography variant="body1" gutterBottom>
-                  The Institution has the following redressal cells to resolve
-                  grievances
-                </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field6"
                   value={form7Field6.value}
                   otherDetailsName="form7Field6OtherDetails"
                   options={[
-                    "Complaints committee",
-                    "Anti-Ragging Cell",
-                    "Grievance redressal Cell",
-                    "Ombudsperson",
-                    "Access to e-Samadhan portal",
-                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
-                    "Any other, please specify",
+                    "Aptitude development",
+                    "Communication development",
+                    "Personality development",
+                    "Life Skill workshops",
+                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
+                    "Mentoring/Career counselling for Employability",
+                    "Job-ready courses",
+                    "Any other employability-related initiatives",
                   ]}
                 />
               </Grid>
@@ -386,12 +406,46 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.7 e-Governance</Typography>
+                  <Typography variant="h6">7.7 Grievance Handling</Typography>
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has implemented the policy on Digital India
-                  and its egovernance activities are reflected through:
+                  The Institution has the following redressal cells to resolve
+                  grievances:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form7Field7"
+                  value={form7Field7.value}
+                  otherDetailsName="form7Field7OtherDetails"
+                  options={[
+                    "Complaints committee",
+                    "Anti Ragging Cell",
+                    "Grievance redressal Cell",
+                    "Access to e-Samadhan portal",
+                    "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
+                    "Specify if, there is any other Cell",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">7.8 e-Governance</Typography>
+                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
+                </Box>
+                <Typography variant="body1" gutterBottom>
+                  The Institution has implemented policy on Digital India and
+                  its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
@@ -400,12 +454,9 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   options={[
                     "NAD implementation",
                     "ABC implementation",
-                    "Administration including complaint management and paperless office",
+                    "Administration including complaint management and paperless office.",
                     "Finance and Accounts through digital systems",
-                    "Student Admission and Support through e-governance platforms",
-                    "Digital services in augmenting examination section",
-                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                    "Secured IT System",
+                    "Use of e-governance/ institutional MIS/ERP or similar platform",
                     "Any other, please specify",
                   ]}
                 />

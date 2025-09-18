@@ -216,7 +216,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.1 Domain-related Clubs, Activities and Festivals
+                6.1 Domain-related Clubs and Activities
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -232,9 +232,9 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                   value={form6Field1.value}
                   options={[
                     "Domain Clubs",
-                    "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "Hackathons, Workshops, Seminars, any other activities conducted by the clubs",
+                    "Participation of other institutions in such activities conducted by the clubs",
+                    "Involvement of Industry/Professional bodies in such activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -332,8 +332,8 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.4.1Number of courses on Value Education (credit/non-credit)
-                  during the last three years
+                  6.4.1Number of courses on Value Education (non-credit) during
+                  the last three years
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -469,8 +469,9 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   Percentage of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels during the last three years
+                  organized by other institutions at the inter- Collegiate
+                  (University) , District, State, Regional and National levels
+                  during the last three years
                 </Typography>
 
                 <FormControl
@@ -493,15 +494,17 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.5.1 Number of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels year-wise during the last three years
+                  organized by other institutions at the Inter- Collegiate
+                  (University) , District, State, Regional and National levels
+                  year-wise during the last three years
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
                   colLabels={[
                     "Level",
+                    "Inter- Collegiate (University)/ District (0.5)",
                     "State W1 (0.4)",
                     "Regional W2 (0.3)",
                     "National W3 (0.3)",
@@ -607,7 +610,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.6.1 Community focused social awareness activities conducted
-                  by the institution can be illustrated through
+                  by the institution on communities can be illustrated through
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -655,7 +658,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                 <MultiSelectCheckboxField
                   name="form6Field12"
                   value={form6Field12.value}
-                  options={["Adoption of villages (such as UBA"]}
+                  options={["Adoption of villages (such as UBA)"]}
                 />
               </Grid>
             </Grid>

@@ -273,7 +273,8 @@ const InfrastructureHSC = ({ setCountValue }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               The physical infrastructure facilities available in the
-              institution include:
+              institution includes (as per the requirements stipulated by the
+              statutory authorities):
             </Typography>
 
             <Box
@@ -385,7 +386,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
               value={form3Infrastructure5.value}
               option={[
                 "Expenditure on purchase/subscription of books, e-books and dig tal resources added (INR in Lakhs)",
-                " Total expenditure excluding salary (INR in Lakhs ",
+                " Total expenditure excluding salary (INR in Lakhs)",
               ]}
             />
 
@@ -515,7 +516,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 </Typography>
                 <Typography sx={{ mt: 1 }}>
                   {t(
-                    "3.2.3.1: Number of investigations as outpatients in the teaching hospital year-wise during the last three years."
+                    "3.2.3.1 Number of investigations as outpatients in the teaching hospital year-wise during the last three years."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -526,7 +527,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 </FormControl>
                 <Typography sx={{ mt: 1 }}>
                   {t(
-                    "3.2.3.2: Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
+                    "3.2.3.2 Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
                   )}
                 </Typography>
                 {/* use this variable name 'form3InfrastructuresCM4' for LaboratoryInvestigationsTable */}
@@ -596,7 +597,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  3.4.2.1 Number of desktops/laptops available for student usage
+                  3.4.2 Student-Computer ratio for completed academic year
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -692,6 +693,17 @@ const InfrastructureHSC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
+              </Grid>
+              <Grid>
+                <Typography sx={{ mt: 2 }}>
+                  3.4.3 Institution has the telemedicine facility : Yes/No
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form3Infrastructure9Auto.name}
+                    value={form3Infrastructure9Auto.value}
+                  />
+                </FormControl>*/}
               </Grid>
             </Grid>
           </CardContent>

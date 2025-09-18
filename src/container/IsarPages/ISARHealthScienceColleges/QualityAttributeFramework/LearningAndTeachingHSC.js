@@ -29,11 +29,12 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
   const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
     "form5OtherStrategyDetails"
   );
+  const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
   const [form5EffectiveUses, errorForm5effectiveUses] =
     useField("form5EffectiveUses");
   const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
@@ -41,6 +42,11 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
 
   const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
     "form5ResultToDegreeDays"
+  );
+  const [form4Financial6Doc, errorForm4Financial6Doc] =
+    useField("form4Financial6Doc");
+  const [form4Financial32Doc, errorForm4Financial32Doc] = useField(
+    "form4Financial32Doc"
   );
 
   const [form5Learning7Doc, errorForm5Learning7Doc] =
@@ -156,12 +162,54 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
                     "Individual learning/self-study",
-                    "Technology-based learning",
+                    "Bedside learning",
                     "Peer teaching",
+                    "Technology-based learning",
                     "Problem-based Learning",
-                    "Any other, please specify",
+                    "Evidence-based medicine and practice through appropriate incorporation of e- resource ",
+                    "Community-based learning",
+                    "Any other",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                5.1.2 Clinical Enrichment Approaches
+              </Typography>
+              {/* <HelpTooltip title="Select all that apply" /> */}
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.1.2.1. Number of Inter-disciplinary /trans- disciplinary
+                  courses offered by the institute in AI, ML, IOT, 3D Printing,
+                  Computational Biology, Robotics, etc. across all the
+                  programmes in a year:
+                </Typography>
+              </Grid>
+            </Grid>
+
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  5.1.2.2. Institute effectively facilitates special
+                  competencies in the training of the learners in all its
+                  programme relating to:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5Strategy"
+                  value={form5Strategy.value}
+                  otherDetailsName="form5OtherStrategyDetails"
+                  options={[
+                    "Attitude, Ethics Communication and Humanities",
+                    "Interdisciplinary and trans-disciplinary knowledge and skills",
+                    "Clinical clerkship (learner doctor method of clinical training) to expose every learner to all aspects of clinical car ",
+                    "Knowledge and complementary role of Indian System of Medicine in healthcare",
                   ]}
                 />
               </Grid>
@@ -208,7 +256,6 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
-                    "Blended learning support",
                   ]}
                 />
               </Grid>
@@ -224,16 +271,10 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                5.3 Internships,Projects, etc.
-              </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  5.3 Internships,Projects, etc.
+                  5.3 Holistic and Experiential Learning
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
@@ -245,15 +286,55 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
               </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Typography>
-                Percentage of students undertaking projects, internships and
+              <Typography variant="h6">
+                5.3.1 Holistic Approach to Healthcare
+              </Typography>
+            </Grid>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  The institute seamlessly integrates cross-cutting issues
+                  relevant to the professional development of the learner by
+                  incorporating
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form5EffectiveUses"
+                  value={form5EffectiveUses.value}
+                  options={[
+                    "Foundation course",
+                    "Integration of various specialties for a holistic approach to healthcare",
+                    "Early Clinical Exposure in hospital and community settings",
+                    "Elective courses in Intra-disciplinary, Inter- disciplinary and trans-disciplinary domains (AI, ML, IOT, 3D Printing, Computational Biology, Robotics etc.)",
+                    "Opportunities for community-based learning (eg. FAP, DRP)",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  5.3.2 Internships, Projects, etc.
+                </Typography>
+                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+              </Box>
+              <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"5.3"}
+                  attributeType={"affiliated"}
+                />
+              </Box>
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Typography variant="h6">
+                Percentage of students undertaking projects, internships, and
                 on-the-job-training (OJT) during the last three years
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.3.1 Number of students undertaking projects, internships and
-                  on-the-job-training (OJT) year-wise during the last three
+                  5.3.2.1 Number of students undertaking projects, internships,
+                  and on-the-job- training (OJT) year-wise during the last three
                   years
                 </Typography>
                 <FinancialYearField
@@ -374,7 +455,6 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                   options={[
                     "Remedial Teaching",
                     "Bridge Courses",
-                    "Advanced Courses",
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",

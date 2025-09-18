@@ -257,6 +257,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
+                label="Academic year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -271,6 +272,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
+                label="Academic year"
               />
             </Box>
 
@@ -413,8 +415,9 @@ function StudentOutcomesHSC({ setCountValue }) {
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of students admitted in the first year of various programmes",
+                  "Number of final year sstudents who passed sthe university sexaminatio s",
                 ]}
+                label="Academic year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -427,8 +430,9 @@ function StudentOutcomesHSC({ setCountValue }) {
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of final year students who appeared for the university examination",
                 ]}
+                label="Academic year"
               />
             </Box>
 
@@ -544,7 +548,7 @@ function StudentOutcomesHSC({ setCountValue }) {
               <Typography variant="body1" gutterBottom>
                 8.3.1 Number of graduates progressing to higher education/
                 placement/ employment, self-employment /entrepreneur/ research
-                and social work during the last three years
+                and social work year-wise during the last three years
               </Typography>
 
               <FinancialYearField
@@ -555,6 +559,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise seats (if needed) */}
@@ -567,6 +572,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
+                label="Academic Year"
               />
             </Box>
 
@@ -681,9 +687,9 @@ function StudentOutcomesHSC({ setCountValue }) {
               <Grid>
                 <Typography>
                   8.4.2 Number of external awards/ medals for extended
-                  curricular activities and sports at
-                  Inter-University/State/National events for students during the
-                  last three years
+                  curricular activities and sports at District/University/
+                  Inter- university/State/National events for students during
+                  the last three years
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
