@@ -1964,9 +1964,28 @@ const QAFAFC = () => {
 
   return (
     <Box>
-      <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          {t("Main Questions")}
+        </Typography>
+        <Button
+          variant="contained"
+          onClick={() => {
+            router.push("/isar/affiliatecollege/extendedprofile/");
+          }}
+        >
+          Go Back
+        </Button>
+      </Box>
+
       <Formik
         initialValues={{
           ...valuesA,
