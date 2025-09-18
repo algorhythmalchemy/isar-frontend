@@ -10,7 +10,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getGovernanceAdministration } from "../ISARTecAPIServices";
@@ -214,7 +214,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
                   <Typography variant="h6">
                     7.3 Quality Assurance System
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  {/* <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The institution has a dynamic Internal Quality Assurance Cell
@@ -286,7 +286,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.5 Grievance Handling</Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -297,7 +297,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The Institution has the following redressal cells to resolve
@@ -332,7 +332,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.6 e-Governance</Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -343,7 +343,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   The Institution has implemented policy on Digital India and

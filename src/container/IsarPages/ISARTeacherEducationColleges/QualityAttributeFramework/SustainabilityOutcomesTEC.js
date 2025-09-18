@@ -16,16 +16,16 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getSustainabilityOutcomes } from "../ISARTecAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function SustainabilityOutcomesTEC({ setCountValue }) {
   const { t } = useTranslation();
@@ -168,7 +168,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">10.1 Community Activities</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -180,7 +180,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -312,7 +312,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
 
               {/* Supporting Docs */}
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -387,7 +387,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -444,7 +444,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
               <Typography variant="h6">
                 10.3 Progressing towards Net Zero
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -455,7 +455,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

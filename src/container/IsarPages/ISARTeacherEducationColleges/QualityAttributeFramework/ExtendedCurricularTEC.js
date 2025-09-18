@@ -16,9 +16,9 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
+// import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -26,7 +26,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getExtendedCurricularEngagements } from "../ISARTecAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ExtendedCurricularTEC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -312,7 +312,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
               <Typography variant="h6">
                 6.3 Mental Well-being Clubs and Activities
               </Typography>
-              <HelpTooltip title="Attendance certificates of selected students’ and faculty members may be sought during verification" />
+              {/* <HelpTooltip title="Attendance certificates of selected students’ and faculty members may be sought during verification" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -386,7 +386,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                 <Typography variant="h6">
                   6.5 Community Related Activities
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" /> */}
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload

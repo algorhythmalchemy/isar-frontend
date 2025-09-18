@@ -16,14 +16,14 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import HelpTooltip from "@/components/InputFields/HelpTool";
+// import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getCurriculum } from "../ISARTecAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+// import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const CurriculamTEC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -127,7 +127,7 @@ const CurriculamTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">1.1 Academic Enrichment</Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -138,7 +138,7 @@ const CurriculamTEC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -166,7 +166,7 @@ const CurriculamTEC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>
                   <HelpTooltip
@@ -250,7 +250,7 @@ const CurriculamTEC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -269,7 +269,7 @@ const CurriculamTEC = ({ setCountValue }) => {
                   <Typography variant="h6">
                     1.2 Indian Knowledge System
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -280,7 +280,7 @@ const CurriculamTEC = ({ setCountValue }) => {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   The promotion of Indian Knowledge System (IKS) is through
@@ -326,7 +326,7 @@ const CurriculamTEC = ({ setCountValue }) => {
               <Typography variant="h6">
                 1.3 Feedback to the affiliating University, and SRA{" "}
               </Typography>
-              <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
+              {/* <HelpTooltip title="Sample evidence may be sought during verification for the claims made" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               Institution obtains feedback on the curriculum from the following
