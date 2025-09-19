@@ -27,7 +27,7 @@ import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIService
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function ExtendedCurricularForm({ setCountValue }) {
+function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -86,108 +86,117 @@ function ExtendedCurricularForm({ setCountValue }) {
   const fetchExtendedCurricular = async () => {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
+      if (res) {
+        setCountValue(7);
 
-      // setFieldValue(
-      //   "form6Field7",
-      //   res?.sportsParticipation?.percentageOfStudentParticipated
-      // );
+        onFormLoadComplete();
 
-      setFieldValue(
-        "form6Field1",
-        res?.domainRelatedEngagements?.supportingDocuments === null
-          ? []
-          : res?.domainRelatedEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
+        // setFieldValue(
+        //   "form6Field7",
+        //   res?.sportsParticipation?.percentageOfStudentParticipated
+        // );
 
-      setFieldValue(
-        "form6Field2",
-        res?.culturalEngagements?.supportingDocuments === null
-          ? []
-          : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
+        setFieldValue(
+          "form6Field1",
+          res?.domainRelatedEngagements?.supportingDocuments === null
+            ? []
+            : res?.domainRelatedEngagements?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
 
-      setFieldValue(
-        "form6Field3",
-        res?.mentalWellbeing?.supportingDocuments === null
-          ? []
-          : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
-
-      setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
-      setFieldValue("form6Field5", res?.valueEducation?.lecturesSeminarsCount);
-
-      // if you still want the raw docs array
-      setFieldValue(
-        "form6Field6Doc",
-        res?.valueEducation?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
-        ]
-      );
-
-      setFieldValue("form6Field8", [
-        res?.sportsParticipation?.participationData?.state,
-        res?.sportsParticipation?.participationData?.regional,
-        res?.sportsParticipation?.participationData?.national,
-      ]);
-
-      setFieldValue(
-        "form6Field9Doc",
-        res?.sportsParticipation?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
-        ]
-      );
-
-      setFieldValue(
-        "form6Field10",
-        res?.communityAndHealth?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-              (item) => ({
+        setFieldValue(
+          "form6Field2",
+          res?.culturalEngagements?.supportingDocuments === null
+            ? []
+            : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
                 optionId: item?.optionId,
                 documents: item,
-              })
-            )
-      );
+              }))
+        );
 
-      // other‑details field
-      setFieldValue(
-        "form6OtherCommunityDetails",
-        res?.communityAndHealth?.communityFocus?.otherCommunityDetails
-      );
-
-      setFieldValue(
-        "form6Field11",
-        res?.communityAndHealth?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-              (item) => ({
+        setFieldValue(
+          "form6Field3",
+          res?.mentalWellbeing?.supportingDocuments === null
+            ? []
+            : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
                 optionId: item?.optionId,
                 documents: item,
-              })
-            )
-      );
+              }))
+        );
 
-      setFieldValue(
-        "form6Field12",
-        res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-      );
-      setCountValue(7);
+        setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+        setFieldValue(
+          "form6Field5",
+          res?.valueEducation?.lecturesSeminarsCount
+        );
+
+        // if you still want the raw docs array
+        setFieldValue(
+          "form6Field6Doc",
+          res?.valueEducation?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue("form6Field8", [
+          res?.sportsParticipation?.participationData?.state,
+          res?.sportsParticipation?.participationData?.regional,
+          res?.sportsParticipation?.participationData?.national,
+        ]);
+
+        setFieldValue(
+          "form6Field9Doc",
+          res?.sportsParticipation?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form6Field10",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        // other‑details field
+        setFieldValue(
+          "form6OtherCommunityDetails",
+          res?.communityAndHealth?.communityFocus?.otherCommunityDetails
+        );
+
+        setFieldValue(
+          "form6Field11",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        setFieldValue(
+          "form6Field12",
+          res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+      }
     } catch (err) {
       console.error(err);
     }

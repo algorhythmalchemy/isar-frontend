@@ -87,7 +87,10 @@ const table2 = [
   // { id: 20, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
-export default function InfrastructureForm({ setCountValue }) {
+export default function InfrastructureForm({
+  setCountValue,
+  onFormLoadComplete,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -183,133 +186,139 @@ export default function InfrastructureForm({ setCountValue }) {
   const fetchInfrastructure = async () => {
     try {
       const res = await getInfrastructure(InstId);
+      if (res) {
+        setCountValue(6);
 
-      const essentials = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "ESSENTIAL")
-        .map((item, idx) => {
-          // now `idx` is the index *within* the filtered list
-          if (idx == 3 || idx == 4) {
+        onFormLoadComplete();
+
+        const essentials = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "ESSENTIAL")
+          .map((item, idx) => {
+            // now `idx` is the index *within* the filtered list
+            if (idx == 3 || idx == 4) {
+              return {
+                number: item.details?.capacity,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else if (idx == 8) {
+              return {
+                number: item.booleanValue?.isAvailable.toString(),
+                details: item.booleanValue?.details,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else {
+              return {
+                number: item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            }
+          });
+
+        const auxiliaries = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "AUXILIARY")
+          .map((item, idx) => {
+            // you can consolidate the multiple `index === ...` checks here too
+            const useCapacity = idx >= 3 && idx <= 8;
             return {
-              number: item.details?.capacity,
+              number: useCapacity ? item.details?.capacity : item.details?.text,
               details: item.details?.facilitiesDescription,
               supportingDocuments: item.supportingDocuments[0],
             };
-          } else if (idx == 8) {
-            return {
-              number: item.booleanValue?.isAvailable.toString(),
-              details: item.booleanValue?.details,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          } else {
-            return {
-              number: item.details?.text,
-              details: item.details?.facilitiesDescription,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          }
-        });
+          });
 
-      const auxiliaries = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "AUXILIARY")
-        .map((item, idx) => {
-          // you can consolidate the multiple `index === ...` checks here too
-          const useCapacity = idx >= 3 && idx <= 8;
-          return {
-            number: useCapacity ? item.details?.capacity : item.details?.text,
-            details: item.details?.facilitiesDescription,
-            supportingDocuments: item.supportingDocuments[0],
-          };
-        });
+        setFieldValue("form3Infrastructure1", essentials);
+        setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-      setFieldValue("form3Infrastructure1", essentials);
-      setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
+        // setFieldValue(
+        //   "form3Infrastructure2",
+        //   res?.learningResources?.percentageOfExpenditure
+        // );
 
-      // setFieldValue(
-      //   "form3Infrastructure2",
-      //   res?.learningResources?.percentageOfExpenditure
-      // );
+        setFieldValue(
+          "form3Infrastructure2Year1",
+          res?.learningResources?.expenditureOnBooks?.year1
+        );
+        setFieldValue(
+          "form3Infrastructure2Year2",
+          res?.learningResources?.expenditureOnBooks?.year2
+        );
+        setFieldValue(
+          "form3Infrastructure2Year3",
+          res?.learningResources?.expenditureOnBooks?.year3
+        );
+        setFieldValue("form3Infrastructure21", [
+          res?.learningResources?.totalExpenditureExcludingSalary,
+        ]);
+        setFieldValue(
+          "form3Infrastructure2Doc",
+          res?.learningResources?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.2",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form3Infrastructure3",
+          res?.researchResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructure3Other",
+          res?.researchResources?.otherResourceDetails
+        );
 
-      setFieldValue(
-        "form3Infrastructure2Year1",
-        res?.learningResources?.expenditureOnBooks?.year1
-      );
-      setFieldValue(
-        "form3Infrastructure2Year2",
-        res?.learningResources?.expenditureOnBooks?.year2
-      );
-      setFieldValue(
-        "form3Infrastructure2Year3",
-        res?.learningResources?.expenditureOnBooks?.year3
-      );
-      setFieldValue("form3Infrastructure21", [
-        res?.learningResources?.totalExpenditureExcludingSalary,
-      ]);
-      setFieldValue(
-        "form3Infrastructure2Doc",
-        res?.learningResources?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.2",
-            previewUrl: "",
-          },
-        ]
-      );
-      setFieldValue(
-        "form3Infrastructure3",
-        res?.researchResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructure3Other",
-        res?.researchResources?.otherResourceDetails
-      );
+        // setFieldValue(
+        //   "form3Infrastructure41",
+        //   res?.itInfrastructure?.studentComputerRatio
+        // );
 
-      // setFieldValue(
-      //   "form3Infrastructure41",
-      //   res?.itInfrastructure?.studentComputerRatio
-      // );
-
-      setFieldValue(
-        "form3Infrastructure4",
-        res?.itInfrastructure?.totalBandwidthMbps
-      );
-      setFieldValue(
-        "form3Infrastructure42",
-        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
-      );
-      setFieldValue(
-        "form3Infrastructure4Doc",
-        res?.itInfrastructure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.4",
-            previewUrl: "",
-          },
-        ]
-      );
-      setFieldValue(
-        "form3Infrastructure5",
-        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructures6",
-        res?.innovationResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructures6Other",
-        res?.innovationResources?.otherResourcesdetails
-      );
-      setCountValue(6);
+        setFieldValue(
+          "form3Infrastructure4",
+          res?.itInfrastructure?.totalBandwidthMbps
+        );
+        setFieldValue(
+          "form3Infrastructure42",
+          res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+        );
+        setFieldValue(
+          "form3Infrastructure4Doc",
+          res?.itInfrastructure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.4",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form3Infrastructure5",
+          res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form3Infrastructures6",
+          res?.innovationResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructures6Other",
+          res?.innovationResources?.otherResourcesdetails
+        );
+      }
     } catch (err) {
       console.error(err);
     }

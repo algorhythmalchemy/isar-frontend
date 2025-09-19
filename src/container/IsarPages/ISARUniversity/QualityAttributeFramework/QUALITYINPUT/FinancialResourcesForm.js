@@ -23,7 +23,10 @@ import { getFinancialResourcesManagement } from "../../ISARUniversityAPIServices
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-export default function FinancialResourcesForm({ setCountValue }) {
+export default function FinancialResourcesForm({
+  setCountValue,
+  onFormLoadComplete,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -91,80 +94,85 @@ export default function FinancialResourcesForm({ setCountValue }) {
   const fetchFinancialResources = async () => {
     try {
       const res = await getFinancialResourcesManagement(InstId);
-      setFieldValue("form4Financial12", [
-        res?.capitalData?.capitalIncome?.data,
-      ]);
+      if (res) {
+        setCountValue(3);
 
-      setFieldValue(
-        "form4Financial12Doc",
-        res?.capitalData?.capitalIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.1",
-            previewUrl: "",
-          },
-        ]
-      );
+        onFormLoadComplete();
 
-      setFieldValue("form4Financial14", [
-        res?.capitalData?.capitalExpenditure?.data,
-      ]);
+        setFieldValue("form4Financial12", [
+          res?.capitalData?.capitalIncome?.data,
+        ]);
 
-      setFieldValue(
-        "form4Financial14Doc",
-        res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue(
+          "form4Financial12Doc",
+          res?.capitalData?.capitalIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue("form4Financial22", [
-        res?.revenueData?.revenueIncome?.data,
-      ]);
+        setFieldValue("form4Financial14", [
+          res?.capitalData?.capitalExpenditure?.data,
+        ]);
 
-      setFieldValue(
-        "form4Financial21Doc",
-        res?.revenueData?.revenueIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.2.1",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue(
+          "form4Financial14Doc",
+          res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.2",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue("form4Financial24", [
-        res?.revenueData?.revenueExpenditure?.data,
-      ]);
+        setFieldValue("form4Financial22", [
+          res?.revenueData?.revenueIncome?.data,
+        ]);
 
-      setFieldValue(
-        "form4Financial22Doc",
-        res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.2.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue(
+          "form4Financial21Doc",
+          res?.revenueData?.revenueIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial3",
-        res?.financialSustainabilityControls?.supportingDocuments.map(
-          (item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          })
-        ) || []
-      );
-      setCountValue(3);
+        setFieldValue("form4Financial24", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
+
+        setFieldValue(
+          "form4Financial22Doc",
+          res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form4Financial3",
+          res?.financialSustainabilityControls?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          ) || []
+        );
+      }
     } catch (err) {
       console.error(err);
     }

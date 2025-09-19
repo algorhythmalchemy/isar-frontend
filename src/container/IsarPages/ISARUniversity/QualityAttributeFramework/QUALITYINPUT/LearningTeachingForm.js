@@ -26,7 +26,10 @@ import { getLearningTeaching } from "../../ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-export default function LearningSectionForm({ setCountValue }) {
+export default function LearningSectionForm({
+  setCountValue,
+  onFormLoadComplete,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -113,100 +116,104 @@ export default function LearningSectionForm({ setCountValue }) {
   const fetchLearningAndTeaching = async () => {
     try {
       const res = await getLearningTeaching(InstId);
+      if (res) {
+        setCountValue(7);
 
-      setFieldValue(
-        "form5OtherStrategyDetails",
-        res?.pedagogicalApproaches?.otherStrategyDetails
-      );
-      setFieldValue(
-        "form5Strategy",
-        res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5EffectiveUses",
-        res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5IndustryAcademiaLinkage",
-        res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AssessmentComponents",
-        res?.assessmentComponents?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AssessmentOtherDetails",
-        res?.assessmentComponents?.otherComponentDetails
-      );
-      setFieldValue(
-        "form5LearningDiversitySupport",
-        res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AcademicGrievanceRedressal",
-        res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue("form5TeachingDays", [
-        res?.academicCalendarAdherence?.teachingDays != null
-          ? res.academicCalendarAdherence.teachingDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        onFormLoadComplete();
 
-      setFieldValue("form5ExamToResultDays", [
-        res?.academicCalendarAdherence?.examToResultDays != null
-          ? res.academicCalendarAdherence.examToResultDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue(
+          "form5OtherStrategyDetails",
+          res?.pedagogicalApproaches?.otherStrategyDetails
+        );
+        setFieldValue(
+          "form5Strategy",
+          res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5EffectiveUses",
+          res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5IndustryAcademiaLinkage",
+          res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentComponents",
+          res?.assessmentComponents?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentOtherDetails",
+          res?.assessmentComponents?.otherComponentDetails
+        );
+        setFieldValue(
+          "form5LearningDiversitySupport",
+          res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AcademicGrievanceRedressal",
+          res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue("form5TeachingDays", [
+          res?.academicCalendarAdherence?.teachingDays != null
+            ? res.academicCalendarAdherence.teachingDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue("form5ResultToDegreeDays", [
-        res?.academicCalendarAdherence?.resultToDegreeDays != null
-          ? res.academicCalendarAdherence.resultToDegreeDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue("form5ExamToResultDays", [
+          res?.academicCalendarAdherence?.examToResultDays != null
+            ? res.academicCalendarAdherence.examToResultDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      // setFieldValue(
-      //   "form5Learning7",
-      //   res?.academicCalendarAdherence?.averageTeachingDays
-      // );
-      // setFieldValue(
-      //   "form5Learning72",
-      //   res?.academicCalendarAdherence?.examToResultAvg
-      // );
-      // setFieldValue(
-      //   "form5Learning74",
-      //   res?.academicCalendarAdherence?.resultToDegreeAvg
-      // );
+        setFieldValue("form5ResultToDegreeDays", [
+          res?.academicCalendarAdherence?.resultToDegreeDays != null
+            ? res.academicCalendarAdherence.resultToDegreeDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue(
-        "form5Learning7Doc",
-        res?.academicCalendarAdherence?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "5.7",
-            previewUrl: "",
-          },
-        ]
-      );
-      setCountValue(7);
+        // setFieldValue(
+        //   "form5Learning7",
+        //   res?.academicCalendarAdherence?.averageTeachingDays
+        // );
+        // setFieldValue(
+        //   "form5Learning72",
+        //   res?.academicCalendarAdherence?.examToResultAvg
+        // );
+        // setFieldValue(
+        //   "form5Learning74",
+        //   res?.academicCalendarAdherence?.resultToDegreeAvg
+        // );
+
+        setFieldValue(
+          "form5Learning7Doc",
+          res?.academicCalendarAdherence?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "5.7",
+              previewUrl: "",
+            },
+          ]
+        );
+      }
     } catch (err) {
       console.error(err);
     }

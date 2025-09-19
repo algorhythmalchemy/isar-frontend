@@ -25,7 +25,7 @@ import { getFacultyResources } from "../../ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-export default function FacultyForm({ setCountValue }) {
+export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -81,8 +81,11 @@ export default function FacultyForm({ setCountValue }) {
   const fetchFacultyResources = async () => {
     try {
       const data = await getFacultyResources(InstId);
-      setCountValue(3);
       if (data) {
+        setCountValue(3);
+
+        onFormLoadComplete();
+
         // Faculty-Student Ratio
         // setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
 
@@ -95,7 +98,7 @@ export default function FacultyForm({ setCountValue }) {
         setFieldValue(
           "form2Faculty3",
           data?.facultyQualityDoctoralDto
-            ?.teachersWithDoctoralOrEquivalentCount || ""
+            ?.teachersWithDoctoralOrEquivalentCount ?? ""
         );
         setFieldValue(
           "form2Faculty4Doc",
@@ -112,7 +115,7 @@ export default function FacultyForm({ setCountValue }) {
         setFieldValue(
           "form2Faculty6",
           data?.facultyQualityExperienceDto
-            ?.totalFacultyTeachingExperienceYears || ""
+            ?.totalFacultyTeachingExperienceYears ?? ""
         );
         setFieldValue(
           "form2Faculty7Doc",
@@ -129,7 +132,7 @@ export default function FacultyForm({ setCountValue }) {
         // );
         setFieldValue(
           "form2Faculty9",
-          data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+          data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount ?? ""
         );
         setFieldValue(
           "form2Faculty10Doc",
@@ -147,7 +150,7 @@ export default function FacultyForm({ setCountValue }) {
         setFieldValue(
           "form2Faculty12",
           data?.facultyDevelopmentTrainingDto
-            ?.facultySponsoredForTrainingCount || ""
+            ?.facultySponsoredForTrainingCount ?? ""
         );
         setFieldValue(
           "form2Faculty13Doc",
@@ -218,7 +221,7 @@ export default function FacultyForm({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -232,7 +235,7 @@ export default function FacultyForm({ setCountValue }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
