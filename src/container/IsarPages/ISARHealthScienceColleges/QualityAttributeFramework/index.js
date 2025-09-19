@@ -31,6 +31,11 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import routes from "@/utils/routes";
 import HSCIntialValues from "./HSCIntialValues";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogActions from "@mui/material/DialogActions";
 
 // Section A Forms
 const CurriculamHSC = lazy(() => import("./CurriculamHSC"));
@@ -877,6 +882,16 @@ const QAFHSC = () => {
 
   const sectionRefs = useRef({});
 
+  const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
+
+  const handleOpenConfirmDialog = () => {
+    setOpenConfirmDialog(true);
+  };
+
+  const handleCloseConfirmDialog = () => {
+    setOpenConfirmDialog(false);
+  };
+
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1006,6 +1021,20 @@ const QAFHSC = () => {
     }
   }, [collegeAFCCurrentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    // uniqueness: false,
+  });
+
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(payload, InstId);
@@ -1020,6 +1049,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -1047,6 +1077,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (error) {
       notify({
@@ -1074,6 +1105,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (error) {
       notify({
@@ -1101,6 +1133,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (error) {
       notify({
@@ -1128,6 +1161,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (error) {
       notify({
@@ -1155,6 +1189,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (error) {
       notify({
@@ -1182,6 +1217,10 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -1209,6 +1248,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (error) {
       notify({
@@ -1236,6 +1276,7 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (error) {
       notify({
@@ -1263,6 +1304,11 @@ const QAFHSC = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
+        router.push("/");
       }
     } catch (error) {
       notify({
@@ -1276,33 +1322,38 @@ const QAFHSC = () => {
     }
   };
 
-  const submitUniquenessImpactForm11 = async (payload) => {
-    try {
-      const res = await submitUniquenessImpact(payload, InstId);
-      if (res) {
-        setUniquenessFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        router.push(routes?.ISAR_COLLEGE_STUDENT_DETAILS);
-      }
-    } catch (error) {
-      notify({
-        message: error?.message || "Something went wrong",
-        variant: "error",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-    }
-  };
+  // const submitUniquenessImpactForm11 = async (payload) => {
+  //   try {
+  //     const res = await submitUniquenessImpact(payload, InstId);
+  //     if (res) {
+  //       setUniquenessFormCount(1);
+  //       dispatch(setCollegeAFCStep(null));
+  //       notify({
+  //         message: res?.message || "Submitted Successfully",
+  //         variant: "success",
+  //         anchorOrigin: {
+  //           vertical: "top",
+  //           horizontal: "right",
+  //         },
+  //       });
+  //       router.push(routes?.ISAR_COLLEGE_STUDENT_DETAILS);
+  //     }
+  //   } catch (error) {
+  //     notify({
+  //       message: error?.message || "Something went wrong",
+  //       variant: "error",
+  //       anchorOrigin: {
+  //         vertical: "top",
+  //         horizontal: "right",
+  //       },
+  //     });
+  //   }
+  // };
+
+  const totalSections = sectionGroups.reduce(
+    (sum, group) => sum + group.sections.length,
+    0
+  );
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
@@ -1688,6 +1739,28 @@ const QAFHSC = () => {
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (collegeAFCCurrentStep == 9) {
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1732,45 +1805,46 @@ const QAFHSC = () => {
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (collegeAFCCurrentStep == 10) {
-      // Uniqueness & Impact Form
-      const isInstitutional =
-        stepValues?.form11AttributeType === "institutional";
-      const prefix = isInstitutional ? "form11IU" : "form11S";
-      const form11Payload = {
-        id: "11.1",
-        reportAttributeType: stepValues?.form11AttributeType || "",
-        entryA: {
-          attributeType: stepValues?.form11AttributeType || "",
-          title: stepValues?.[`${prefix}PartA1`] || "",
-          briefNote: stepValues?.[`${prefix}PartA2`] || "",
-          contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
-          conceptualization: stepValues?.[`${prefix}PartA4`] || "",
-          implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
-          implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
-        },
-        entryB: {
-          stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
-          areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
-          stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
-          resources: stepValues?.[`${prefix}PartB4`] || "",
-          communication: stepValues?.[`${prefix}PartB5`] || "",
-          collaboration: stepValues?.[`${prefix}PartB6`] || "",
-          challenges: stepValues?.[`${prefix}PartB7`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
-        },
-        entryC: {
-          successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
-          plan: stepValues?.[`${prefix}PartC2`] || "",
-          impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
-          commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
-          details: stepValues?.[`${prefix}PartC5`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
-        },
-      };
-      submitUniquenessImpactForm11(form11Payload);
     }
+    // else if (collegeAFCCurrentStep == 10) {
+    //   // Uniqueness & Impact Form
+    //   const isInstitutional =
+    //     stepValues?.form11AttributeType === "institutional";
+    //   const prefix = isInstitutional ? "form11IU" : "form11S";
+    //   const form11Payload = {
+    //     id: "11.1",
+    //     reportAttributeType: stepValues?.form11AttributeType || "",
+    //     entryA: {
+    //       attributeType: stepValues?.form11AttributeType || "",
+    //       title: stepValues?.[`${prefix}PartA1`] || "",
+    //       briefNote: stepValues?.[`${prefix}PartA2`] || "",
+    //       contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
+    //       conceptualization: stepValues?.[`${prefix}PartA4`] || "",
+    //       implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
+    //       implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
+    //       supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
+    //     },
+    //     entryB: {
+    //       stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
+    //       areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
+    //       stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
+    //       resources: stepValues?.[`${prefix}PartB4`] || "",
+    //       communication: stepValues?.[`${prefix}PartB5`] || "",
+    //       collaboration: stepValues?.[`${prefix}PartB6`] || "",
+    //       challenges: stepValues?.[`${prefix}PartB7`] || "",
+    //       supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
+    //     },
+    //     entryC: {
+    //       successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
+    //       plan: stepValues?.[`${prefix}PartC2`] || "",
+    //       impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
+    //       commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
+    //       details: stepValues?.[`${prefix}PartC5`] || "",
+    //       supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
+    //     },
+    //   };
+    //   submitUniquenessImpactForm11(form11Payload);
+    // }
     setSubmitting(false);
   };
 
@@ -1784,9 +1858,27 @@ const QAFHSC = () => {
 
   return (
     <Box>
-      <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <Typography variant="h6" gutterBottom>
+          {t("Main Questions")}
+        </Typography>
+        <Button
+          variant="contained"
+          onClick={() => {
+            router.push("/isar/affiliatecollege/extendedprofile/");
+          }}
+        >
+          Go Back
+        </Button>
+      </Box>
       <Formik
         initialValues={{
           ...HSCIntialValues,
@@ -1795,142 +1887,203 @@ const QAFHSC = () => {
         onSubmit={handleNext}
         enableReinitialize
       >
-        {({ isSubmitting, submitForm }) => (
-          <Form>
-            {sectionGroups.map((group, gi) => (
-              <Box key={gi} mb={4} mt={2}>
-                {/* Group header */}
-                <Typography
-                  variant="h6"
-                  sx={{
-                    px: 2,
-                    py: 1,
-                    backgroundColor: "#f5f5f5",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {group.header}
-                </Typography>
-
-                {/* Sections under this group */}
-                {group.sections.map((item, idx) => {
-                  const globalIndex =
-                    sectionGroups
-                      .slice(0, gi)
-                      .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
-                  const answered = getAnsweredCount(item.key);
-                  const FormComponent = item?.form;
-                  return (
-                    <Paper
-                      key={item.key}
-                      elevation={1}
+        {({ isSubmitting, submitForm }) => {
+          const handleConfirmSubmit = () => {
+            handleCloseConfirmDialog();
+            submitForm(); // This will trigger the Formik onSubmit
+          };
+          return (
+            <>
+              <Form>
+                {sectionGroups.map((group, gi) => (
+                  <Box key={gi} mb={4} mt={2}>
+                    {/* Group header */}
+                    <Typography
+                      variant="h6"
                       sx={{
-                        borderRadius: "20px",
-                        my: 2,
-                        overflow: "hidden",
-                        width: "95%",
-                        mx: "auto",
+                        px: 2,
+                        py: 1,
+                        backgroundColor: "#f5f5f5",
+                        borderRadius: "8px",
                       }}
-                      ref={(el) => (sectionRefs.current[item.key] = el)}
                     >
-                      <Accordion
-                        expanded={collegeAFCCurrentStep === globalIndex}
-                        onChange={() =>
-                          dispatch(
-                            setCollegeAFCStep(
-                              collegeAFCCurrentStep === globalIndex
-                                ? null
-                                : globalIndex
-                            )
-                          )
-                        }
-                        TransitionProps={{ unmountOnExit: true }}
-                      >
-                        <AccordionSummary
+                      {group.header}
+                    </Typography>
+
+                    {/* Sections under this group */}
+                    {group.sections.map((item, idx) => {
+                      const globalIndex =
+                        sectionGroups
+                          .slice(0, gi)
+                          .reduce((sum, grp) => sum + grp.sections.length, 0) +
+                        idx;
+                      const answered = getAnsweredCount(item.key);
+                      const FormComponent = item?.form;
+                      return (
+                        <Paper
+                          key={item.key}
+                          elevation={1}
                           sx={{
-                            backgroundColor: "rgba(22, 47, 106, 0.1)",
-                            color: "#162F6A",
+                            borderRadius: "20px",
+                            my: 2,
+                            overflow: "hidden",
+                            width: "95%",
+                            mx: "auto",
                           }}
+                          ref={(el) => (sectionRefs.current[item.key] = el)}
                         >
-                          <Box
-                            sx={{
-                              display: "flex",
-                              justifyContent: "space-between",
-                              width: "100%",
-                            }}
+                          <Accordion
+                            expanded={collegeAFCCurrentStep === globalIndex}
+                            onChange={() =>
+                              dispatch(
+                                setCollegeAFCStep(
+                                  collegeAFCCurrentStep === globalIndex
+                                    ? null
+                                    : globalIndex
+                                )
+                              )
+                            }
+                            TransitionProps={{ unmountOnExit: true }}
                           >
-                            <Box
+                            <AccordionSummary
                               sx={{
-                                display: "flex",
+                                backgroundColor: "rgba(22, 47, 106, 0.1)",
+                                color: "#162F6A",
                               }}
                             >
-                              {item.questions == item?.total && (
-                                <Box
-                                  sx={{
-                                    width: 24,
-                                    height: 24,
-                                    bgcolor: "#4caf50", // green[500]
-                                    borderRadius: 1, // small rounded corners
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                  }}
-                                >
-                                  <CheckIcon
-                                    sx={{ fontSize: 16, color: "#fff" }}
-                                  />
-                                </Box>
-                              )}
-                              <Typography
+                              <Box
                                 sx={{
-                                  ml: 2,
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                  width: "100%",
                                 }}
                               >
-                                {item.title}
-                              </Typography>
-                            </Box>
-                            {item.questions == item?.total && (
-                              <Typography>
-                                Answered: {item?.total} / {item.questions}
-                              </Typography>
-                            )}
-                          </Box>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                          <Suspense
-                            fallback={<Typography>Loading form…</Typography>}
-                          >
-                            <FormComponent setCountValue={item?.setCount} />
-                          </Suspense>
-                          <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setCollegeAFCStep(globalIndex - 1))
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                  }}
+                                >
+                                  {item.questions == item?.total && (
+                                    <Box
+                                      sx={{
+                                        width: 24,
+                                        height: 24,
+                                        bgcolor: "#4caf50", // green[500]
+                                        borderRadius: 1, // small rounded corners
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                      }}
+                                    >
+                                      <CheckIcon
+                                        sx={{ fontSize: 16, color: "#fff" }}
+                                      />
+                                    </Box>
+                                  )}
+                                  <Typography
+                                    sx={{
+                                      ml: 2,
+                                    }}
+                                  >
+                                    {item.title}
+                                  </Typography>
+                                </Box>
+                                {item.questions == item?.total && (
+                                  <Typography>
+                                    Answered: {item?.total} / {item.questions}
+                                  </Typography>
+                                )}
+                              </Box>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                              <Suspense
+                                fallback={
+                                  <Typography>Loading form…</Typography>
                                 }
-                                sx={{ mr: 1 }}
                               >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={isSubmitting}
-                              onClick={submitForm}
-                            >
-                              {t("Save & Next")}
-                            </Button>
-                          </Box>
-                        </AccordionDetails>
-                      </Accordion>
-                    </Paper>
-                  );
-                })}
-              </Box>
-            ))}
-          </Form>
-        )}
+                                <FormComponent setCountValue={item?.setCount} />
+                              </Suspense>
+                              <Box
+                                mt={2}
+                                display="flex"
+                                justifyContent="flex-end"
+                              >
+                                {globalIndex > 0 && (
+                                  <Button
+                                    variant="outlined"
+                                    onClick={() =>
+                                      dispatch(
+                                        setCollegeAFCStep(globalIndex - 1)
+                                      )
+                                    }
+                                    sx={{ mr: 1 }}
+                                  >
+                                    {t("Back")}
+                                  </Button>
+                                )}
+                                {globalIndex === totalSections - 1 ? (
+                                  // This is the last section
+                                  <Button
+                                    variant="contained"
+                                    color="success"
+                                    disabled={isSubmitting}
+                                    onClick={handleOpenConfirmDialog}
+                                  >
+                                    {t("Submit")}
+                                  </Button>
+                                ) : (
+                                  // Not the last section
+                                  <Button
+                                    variant="contained"
+                                    disabled={isSubmitting}
+                                    onClick={submitForm}
+                                  >
+                                    {t("Save & Next")}
+                                  </Button>
+                                )}
+                              </Box>
+                            </AccordionDetails>
+                          </Accordion>
+                        </Paper>
+                      );
+                    })}
+                  </Box>
+                ))}
+              </Form>
+
+              <Dialog
+                open={openConfirmDialog}
+                // onClose={handleCloseConfirmDialog}
+                aria-labelledby="confirm-submit-dialog-title"
+                aria-describedby="confirm-submit-dialog-description"
+              >
+                <DialogTitle id="confirm-submit-dialog-title">
+                  {t("Confirm Submission")}
+                </DialogTitle>
+                <DialogContent>
+                  <DialogContentText id="confirm-submit-dialog-description">
+                    {t(
+                      "Are you sure you want to submit the ISAR form? This action cannot be undone."
+                    )}
+                  </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                  <Button onClick={handleCloseConfirmDialog} color="primary">
+                    {t("Cancel")}
+                  </Button>
+                  <Button
+                    onClick={handleConfirmSubmit}
+                    color="success"
+                    variant="contained"
+                    autoFocus
+                  >
+                    {t("Confirm & Submit")}
+                  </Button>
+                </DialogActions>
+              </Dialog>
+            </>
+          );
+        }}
       </Formik>
     </Box>
   );
