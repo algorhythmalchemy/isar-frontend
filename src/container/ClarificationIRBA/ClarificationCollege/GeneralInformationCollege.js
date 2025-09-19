@@ -492,7 +492,7 @@ export default function GeneralInformationCollege({
             <Box ref={(el) => (fieldRefs.current["state"] = el)}>
               <ClarifiableField
                 dataQuery="generalInformation.institutionDetails.state.stateName"
-                ficlarificationQueryeldId="generalInformation.institutionDetails.state.stateName"
+                clarificationQuery="generalInformation.institutionDetails.state"
                 fieldName="state"
                 fieldLabel="State"
                 values={values}
@@ -518,7 +518,7 @@ export default function GeneralInformationCollege({
             <Box ref={(el) => (fieldRefs.current["district"] = el)}>
               <ClarifiableField
                 dataQuery="generalInformation.institutionDetails.district.districtName"
-                clarificationQuery="generalInformation.institutionDetails.district.districtName"
+                clarificationQuery="generalInformation.institutionDetails.district"
                 fieldName="district"
                 fieldLabel="District"
                 values={values}
@@ -1222,7 +1222,7 @@ fieldId="dataVerClasr"
             <Box ref={(el) => (fieldRefs.current["ownership"] = el)}>
               <ClarifiableField
                 dataQuery="generalInformation.classificationForClg.natureByManagement.ownership"
-                clarificationQuery="generalInformation.classificationForClg.natureByManagement.ownership"
+                clarificationQuery="generalInformation.classification.natureByManagement.ownership"
                 fieldName="natureByManagement"
                 fieldLabel="Nature of the College by Management"
                 values={values}
@@ -1256,7 +1256,7 @@ fieldId="dataVerClasr"
               <Box ref={(el) => (fieldRefs.current["privateCategory"] = el)}>
                 <ClarifiableField
                   dataQuery="generalInformation.classificationForClg.natureByManagement.privateCategory.managementTypeName"
-                  clarificationQuery="generalInformation.classificationForClg.natureByManagement.privateCategory.managementTypeName"
+                  clarificationQuery="generalInformation.classification.natureByManagement.privateCategory"
                   fieldName="natureOfFunding"
                   fieldLabel="nature by management"
                   values={values}
@@ -1289,7 +1289,7 @@ fieldId="dataVerClasr"
             <Box ref={(el) => (fieldRefs.current["genderClassification"] = el)}>
               <ClarifiableField
                 dataQuery="generalInformation.classificationForClg.genderClassification.genderCategory"
-                clarificationQuery="generalInformation.classificationForClg.genderClassification.genderCategory"
+                clarificationQuery="generalInformation.classification.genderClassification"
                 fieldName="genderSpecific"
                 fieldLabel="Specify the College by Gender"
                 values={values}
@@ -1382,7 +1382,7 @@ fieldId="dataVerClasr"
                     ) : (
                       <ClarifiableField
                         dataQuery={`generalInformation.studentEnrollment.${refId}`}
-                        fielclarificationQuerydId={`generalInformation.studentEnrollment.${refId}`}
+                        clarificationQuery={`generalInformation.studentEnrollment.${refId}`}
                         fieldName={name}
                         fieldLabel={label}
                         values={values}
