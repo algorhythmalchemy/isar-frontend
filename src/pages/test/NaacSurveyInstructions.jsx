@@ -14,7 +14,7 @@ const NaacSurveyInstructions = () => {
         </p>
 
         <p style={styles.greeting}>
-          <span style={styles.boldItalic}>Greetings from NAAC.</span>
+          <span style={styles.boldItalic}>Welcome to NAAC Survey 2025!</span>
         </p>
 
         {/* Introduction */}
