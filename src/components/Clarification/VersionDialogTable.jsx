@@ -12,6 +12,7 @@ import {
   TableRow,
   Box,
   Button,
+  Divider,
 } from "@mui/material";
 import {
   PreviewFile,
@@ -136,6 +137,7 @@ const VersionDialogTable = React.memo(
           const filtered = res.data
             .slice(1)
             .filter((item) => item?.data !== null);
+          // filtered.pop();
           setClarifications(filtered);
         }
       } catch (err) {
@@ -161,7 +163,7 @@ const VersionDialogTable = React.memo(
     if (!open) return null; // render nothing if not open
 
     return (
-      <Dialog open={open} fullWidth maxWidth="md">
+      <Dialog open={open} fullWidth maxWidth="lg">
         <DialogTitle sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography variant="h6">{title}</Typography>
           <IconButton onClick={handleClose}>
@@ -173,7 +175,7 @@ const VersionDialogTable = React.memo(
           <NaaCLoader />
         ) : (
           <DialogContent>
-            <Table>
+            <Table component={"table"} border={1}>
               <TableHead>
                 <TableRow>
                   <TableCell>Original Data</TableCell>
@@ -198,20 +200,29 @@ const VersionDialogTable = React.memo(
                       {ele?.clarificationMessage && (
                         <Typography
                           variant="caption"
-                          color="primary.main"
+                          color="success.main"
                           display="block"
+                          sx={{
+                            whiteSpace: "pre-wrap",
+                            wordBreak: "break-word",
+                          }}
                         >
                           <u>You Asked Clarification</u>:{" "}
                           {ele.clarificationMessage}
                         </Typography>
                       )}
+                      <Divider />
                       {ele?.clarificationResponse && (
                         <Typography
                           variant="caption"
                           color="error.main"
                           display="block"
+                          sx={{
+                            whiteSpace: "pre-wrap",
+                            wordBreak: "break-word",
+                          }}
                         >
-                          <u> HEI Reply</u>: {ele.clarificationResponse}
+                          <u>HEI Reply</u>: {ele.clarificationResponse}
                         </Typography>
                       )}
                     </TableCell>
@@ -227,19 +238,28 @@ const VersionDialogTable = React.memo(
                     {clarificationMessage && (
                       <Typography
                         variant="caption"
-                        color="warning.main"
+                        color="success.main"
                         display="block"
+                        sx={{
+                          whiteSpace: "pre-wrap",
+                          wordBreak: "break-word",
+                        }}
                       >
-                        Clarification: {clarificationMessage}
+                        <u>You Asked Clarification</u>: {clarificationMessage}
                       </Typography>
                     )}
+                    <Divider />
                     {clarificationResponse && (
                       <Typography
                         variant="caption"
                         color="error.main"
                         display="block"
+                        sx={{
+                          whiteSpace: "pre-wrap",
+                          wordBreak: "break-word",
+                        }}
                       >
-                        HEI Reply: {clarificationResponse}
+                        <u>HEI Reply</u>:{clarificationResponse}
                       </Typography>
                     )}
                   </TableCell>
