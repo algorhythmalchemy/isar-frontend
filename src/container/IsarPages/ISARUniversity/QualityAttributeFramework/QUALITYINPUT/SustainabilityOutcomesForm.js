@@ -26,7 +26,7 @@ import { getSustainabilityOutcomes } from "../../ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function SustainabilityOutcomesForm({ setCountValue }) {
+function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -76,63 +76,66 @@ function SustainabilityOutcomesForm({ setCountValue }) {
   const fetchSustainabilityOutcomes = async () => {
     try {
       const res = await getSustainabilityOutcomes(InstId);
+      if (res) {
+        setCountValue(7);
 
-      // setFieldValue("form10Field1",res?.)
+        onFormLoadComplete();
 
-      setFieldValue("form10Field3", [
-        res?.communityActivities?.nssNccActivities?.activitiesConducted,
-      ]);
-      setFieldValue("form10Field5", [
-        res?.communityActivities?.nssNccActivities?.studentsParticipated,
-      ]);
+        // setFieldValue("form10Field1",res?.)
 
-      setFieldValue("form10Field7", [
-        res?.communityActivities?.collaborationActivities
-          ?.totalCommunityActivities,
-      ]);
-      setFieldValue("form10Field9", [
-        res?.communityActivities?.collaborationActivities
-          ?.collaborationActivitiesConducted,
-      ]);
+        setFieldValue("form10Field3", [
+          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        ]);
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
 
-      setFieldValue(
-        "form10Field10Doc",
-        res?.communityActivities?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-        ]
-      );
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
+        ]);
 
-      setFieldValue(
-        "form10Field11",
+        setFieldValue(
+          "form10Field10Doc",
+          res?.communityActivities?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+          ]
+        );
 
-        res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form10Field11",
 
-      setFieldValue(
-        "form10Field12",
-        res?.netZeroProgression?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form10OtherMeasureDetails",
-        res?.netZeroProgression?.otherMeasureDetails
-      );
+        setFieldValue(
+          "form10Field12",
+          res?.netZeroProgression?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form10Field13",
-        res?.greenAudits?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form10OtherMeasureDetails",
+          res?.netZeroProgression?.otherMeasureDetails
+        );
 
-      setCountValue(7);
+        setFieldValue(
+          "form10Field13",
+          res?.greenAudits?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+      }
     } catch (err) {
       console.error(err);
     }

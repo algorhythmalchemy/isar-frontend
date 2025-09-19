@@ -39,7 +39,7 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 
-import { saveStep, setStep } from "@/store/isarQualitySlice";
+import { setStep } from "@/store/isarQualitySlice";
 
 import routes from "@/utils/routes";
 
@@ -70,21 +70,21 @@ const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
     form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
-    form1Curriculum1Doc: Yup.object().shape({
-      purpose: Yup.string().when("form1Curriculum1", {
-        is: true,
-        then: (schema) =>
-          schema.required("Purpose is required when curriculum is selected"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      fileId: Yup.string().when("form1Curriculum1", {
-        is: true,
-        then: (schema) => schema.required("Please upload a file"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      questionId: Yup.string(), // keep as is, since static
-      previewUrl: Yup.string(), // optional preview URL
-    }),
+    // form1Curriculum1Doc: Yup.object().shape({
+    //   purpose: Yup.string().when("form1Curriculum1", {
+    //     is: true,
+    //     then: (schema) =>
+    //       schema.required("Purpose is required when curriculum is selected"),
+    //     otherwise: (schema) => schema.notRequired(),
+    //   }),
+    //   fileId: Yup.string().when("form1Curriculum1", {
+    //     is: true,
+    //     then: (schema) => schema.required("Please upload a file"),
+    //     otherwise: (schema) => schema.notRequired(),
+    //   }),
+    //   questionId: Yup.string(), // keep as is, since static
+    //   previewUrl: Yup.string(), // optional preview URL
+    // }),
     form1Curriculum42: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -100,72 +100,72 @@ const stepSchemas = [
     form1Curriculum81: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form1Curriculum7Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form1Curriculum84: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form1Curriculum4Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form1Curriculum7Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form1Curriculum84: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form1Curriculum3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form1Curriculum5: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
   }),
@@ -183,38 +183,38 @@ const stepSchemas = [
     form2Faculty6: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Faculty4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form2Faculty7Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form2Faculty10Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form2Faculty13Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form2Faculty4Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form2Faculty7Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form2Faculty10Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form2Faculty13Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 3 Validations
   Yup.object().shape({
@@ -227,64 +227,64 @@ const stepSchemas = [
           details: Yup.string().required("Required"),
         })
       ),
-    form3InfrastructureAuxilliary: Yup.array()
-      .length(10, "You must add exactly 11 items in Auxilliary form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3InfrastructureAuxilliary: Yup.array()
+    //   .length(8, "You must add exactly 9 items in Auxilliary form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     form3Infrastructure3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form3Infrastructure5: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form3Infrastructures6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
-    form3Infrastructure2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form3Infrastructure4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form3Infrastructure2Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form3Infrastructure4Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
     form3Infrastructure21: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
@@ -380,123 +380,121 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().required(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().required(),
+          // }),
         })
       ),
-    form4Financial12Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form4Financial14Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form4Financial21Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form4Financial22Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form4Financial12Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form4Financial14Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form4Financial21Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form4Financial22Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 5 Validations
   Yup.object().shape({
-    form5Strategy: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
+    form5Strategy: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
     form5EffectiveUses: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5AssessmentComponents: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5LearningDiversitySupport: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5AcademicGrievanceRedressal: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5IndustryAcademiaLinkage: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5AcademicGrievanceRedressal: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
+          // optionId: Yup.number().required(),
+          // documents: Yup.object().shape({
+          //   fileId: Yup.string().nullable().required("please Upload Document"),
+          //   previewUrl: Yup.string().nullable(),
+          // }),
         })
       ),
     form5TeachingDays: Yup.array()
@@ -544,83 +542,71 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form5Learning7Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form5Learning7Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 6 Validations
   Yup.object().shape({
-    form6Field1: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form6Field2: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form6Field3: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form6Field10: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form6Field11: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form6Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
+    form6Field1: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field2: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field3: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field10: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field11: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -646,155 +632,139 @@ const stepSchemas = [
       )
       .min(1, "At least one row is required")
       .required("Table data is required"),
-    form6Field6Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form6Field9Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form6Field6Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form6Field9Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 7 Validations
   Yup.object().shape({
-    form7Field1: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field2: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field6: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field7: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field8: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field9: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field10: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form7Field11: Yup.array()
-      .length(6, "You must provide exactly 6 collaboration entries")
-      .of(
-        Yup.object()
-          .shape({
-            collaborationId: Yup.string().required(
-              "Collaboration ID is required"
-            ),
-            national: Yup.boolean().required("Please specify if national"),
-            international: Yup.boolean().required(
-              "Please specify if international"
-            ),
-            supportingDocuments: Yup.array()
-              // conditionally require whenever a checkbox is true
-              .when(["national", "international"], {
-                is: (national, international) => national || international,
-                then: (schema) =>
-                  schema
-                    .min(1, "At least one supporting document is required")
-                    .of(
-                      Yup.object().shape({
-                        fileId: Yup.string().required("File ID is required"),
-                      })
-                    ),
-                otherwise: (schema) =>
-                  schema
-                    // you can still enforce the shape if desired,
-                    // but allow an empty array when neither is checked
-                    .of(
-                      Yup.object().shape({
-                        fileId: Yup.string().required("File ID is required"),
-                      })
-                    ),
-              }),
-          })
-          // optional: still ensure at least one of the two boxes is checked
-          .test(
-            "at-least-one-checkbox",
-            "Please select either national or international",
-            (value) => value?.national || value?.international
-          )
-      ),
+    form7Field1: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field2: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field5: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field6: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field7: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field8: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field9: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field10: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    // form7Field11: Yup.array()
+    //   .length(6, "You must provide exactly 6 collaboration entries")
+    //   .of(
+    //     Yup.object()
+    //       .shape({
+    //         collaborationId: Yup.string().required(
+    //           "Collaboration ID is required"
+    //         ),
+    //         national: Yup.boolean().required("Please specify if national"),
+    //         international: Yup.boolean().required(
+    //           "Please specify if international"
+    //         ),
+    //         supportingDocuments: Yup.array()
+    //           // conditionally require whenever a checkbox is true
+    //           .when(["national", "international"], {
+    //             is: (national, international) => national || international,
+    //             then: (schema) =>
+    //               schema
+    //                 .min(1, "At least one supporting document is required")
+    //                 .of(
+    //                   Yup.object().shape({
+    //                     fileId: Yup.string().required("File ID is required"),
+    //                   })
+    //                 ),
+    //             otherwise: (schema) =>
+    //               schema
+    //                 // you can still enforce the shape if desired,
+    //                 // but allow an empty array when neither is checked
+    //                 .of(
+    //                   Yup.object().shape({
+    //                     fileId: Yup.string().required("File ID is required"),
+    //                   })
+    //                 ),
+    //           }),
+    //       })
+    //       // optional: still ensure at least one of the two boxes is checked
+    //       .test(
+    //         "at-least-one-checkbox",
+    //         "Please select either national or international",
+    //         (value) => value?.national || value?.international
+    //       )
+    //   ),
   }),
   // Form 8 Validations
   Yup.object().shape({
@@ -864,38 +834,38 @@ const stepSchemas = [
     form8Student31: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form8Student1Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form8Student2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form8Student3Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form8Student4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form8Student1Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form8Student2Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form8Student3Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form8Student4Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 9 Validations
   Yup.object().shape({
@@ -1043,62 +1013,62 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form9External1Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External5Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External6Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External7Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form9External1Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form9External2Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form9External4Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form9External2Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form9External5Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form9External6Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
+    // form9External7Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 10 Validations
   Yup.object().shape({
@@ -1162,47 +1132,41 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form10Field11: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form10Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form10Field13: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form10Field10Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    form10Field11: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form10Field12: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form10Field13: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    // form10Field10Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 11 Validations
   Yup.lazy((values) => {
@@ -1395,6 +1359,7 @@ export default function QualityFormContainer() {
       sections: [
         {
           key: "curriculum",
+          statusKey: "curriculum",
           title: t("1. Curriculum"),
           questions: 8,
           total: curriculumFormCount,
@@ -1403,6 +1368,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "faculty",
+          statusKey: "faculty_resources",
           title: t("2. Faculty Resources"),
           questions: 3,
           total: facultyFormCount,
@@ -1411,6 +1377,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "infrastructure",
+          statusKey: "infrastructure",
           title: t("3. Infrastructure"),
           questions: 6,
           total: infrastructureFormCount,
@@ -1419,6 +1386,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "financial",
+          statusKey: "financial_resources",
           title: t("4. Financial Resources & Management"),
           questions: 3,
           total: financialFormCount,
@@ -1432,6 +1400,7 @@ export default function QualityFormContainer() {
       sections: [
         {
           key: "learningTeaching",
+          statusKey: "learning_teaching",
           title: t("5. Learning & Teaching"),
           questions: 7,
           total: learningTeachingFormCount,
@@ -1440,6 +1409,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "Extended",
+          statusKey: "extended_curricular",
           title: t("6. Extended Curricular Engagements"),
           questions: 7,
           total: extendedFormCount,
@@ -1448,6 +1418,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "Governance",
+          statusKey: "governance_administration",
           title: t("7. Governance & Administration"),
           questions: 7,
           total: governanceFormCount,
@@ -1461,6 +1432,7 @@ export default function QualityFormContainer() {
       sections: [
         {
           key: "studentOutcomes",
+          statusKey: "student_outcomes",
           title: t("8. Student Outcomes"),
           questions: 10,
           total: studentOutcomesFormCount,
@@ -1469,6 +1441,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "researchInnovation",
+          statusKey: "research_innovation",
           title: t("9. Research & Innovation Outcomes"),
           questions: 7,
           total: researchInnovationFormCount,
@@ -1477,6 +1450,7 @@ export default function QualityFormContainer() {
         },
         {
           key: "Sustainability",
+          statusKey: "sustainability_outcomes",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 7,
           total: sustainabilityFormCount,
@@ -1490,6 +1464,7 @@ export default function QualityFormContainer() {
     //   sections: [
     //     {
     //       key: "uniqueness",
+    //       statusKey: "uniqueness",
     //       title: t("11. Uniqueness‑Impact/Situatedness"),
     //       questions: 4,
     //       total: uniquenessFormCount,
@@ -1535,6 +1510,10 @@ export default function QualityFormContainer() {
     sustainability_outcomes: false,
     // uniqueness: false,
   });
+
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -1632,7 +1611,7 @@ export default function QualityFormContainer() {
     }
   };
 
-  const submitFinancialResourcesManagementForm4 = async (payload) => {
+  const submitFinancialResourcesForm4 = async (payload) => {
     try {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
@@ -1664,7 +1643,7 @@ export default function QualityFormContainer() {
     }
   };
 
-  const submitSubmitLearningTeachingForm5 = async (payload) => {
+  const submitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(payload, InstId);
       if (res) {
@@ -1696,7 +1675,7 @@ export default function QualityFormContainer() {
     }
   };
 
-  const submitExtendedCurricularEngagementsForm6 = async (payload) => {
+  const submitExtendedCurricularForm6 = async (payload) => {
     try {
       const res = await submitExtendedCurricularEngagements(payload, InstId);
       if (res) {
@@ -1845,7 +1824,7 @@ export default function QualityFormContainer() {
           ...prev,
           sustainability_outcomes: true,
         }));
-        router.push("/");
+        router.push(routes?.HOME);
       }
     } catch (error) {
       notify({
@@ -2176,7 +2155,7 @@ export default function QualityFormContainer() {
           ),
         },
       };
-      submitFinancialResourcesManagementForm4(form4PayLoad);
+      submitFinancialResourcesForm4(form4PayLoad);
     } else if (currentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
@@ -2255,7 +2234,7 @@ export default function QualityFormContainer() {
           resultToDegreeAvg: 0,
         },
       };
-      submitSubmitLearningTeachingForm5(form5PayLoad);
+      submitLearningTeachingForm5(form5PayLoad);
     } else if (currentStep == 5) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
@@ -2331,7 +2310,7 @@ export default function QualityFormContainer() {
           },
         },
       };
-      submitExtendedCurricularEngagementsForm6(form6PayLoad);
+      submitExtendedCurricularForm6(form6PayLoad);
     } else if (currentStep == 6) {
       // Governance and Administration Form
       const form7Payload = {
@@ -2624,14 +2603,6 @@ export default function QualityFormContainer() {
     setSubmitting(false);
   };
 
-  // Helper to count answered fields in each section
-  const getAnsweredCount = (sectionKey) => {
-    const sectionData = valuesA[sectionKey] || {};
-    // If it's an object, count non-empty values
-    return Object.values(sectionData).filter((v) => v !== "" && v != null)
-      .length;
-  };
-
   const handleOpenConfirmDialog = () => {
     setOpenConfirmDialog(true);
   };
@@ -2646,11 +2617,29 @@ export default function QualityFormContainer() {
         ...valuesA,
         ...valuesB,
       }}
-      // validationSchema={stepSchemas[currentStep]}
+      validationSchema={stepSchemas[currentStep]}
       onSubmit={handleNext}
       enableReinitialize
     >
       {({ isSubmitting, submitForm }) => {
+        {
+          /* {({ isSubmitting, submitForm, errors, submitCount }) => {
+        useEffect(() => {
+          // `submitCount` is a number that increments each time submission is attempted.
+          // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
+          // We then check if the `errors` object is not empty.
+          if (submitCount > 0 && Object.keys(errors).length > 0) {
+            console.log("--- FORM VALIDATION FAILED ---");
+            console.log("Current Step:", currentStep);
+            console.log("Validation Errors:", errors);
+            notify({
+              message: "Please fill out all required fields correctly.",
+              variant: "error",
+            });
+          }
+        }, [submitCount]); // This effect runs whenever submitCount changes */
+        }
+
         const handleConfirmSubmit = () => {
           handleCloseConfirmDialog();
           submitForm(); // This will trigger the Formik onSubmit
@@ -2680,7 +2669,6 @@ export default function QualityFormContainer() {
                         .slice(0, gi)
                         .reduce((sum, grp) => sum + grp.sections.length, 0) +
                       idx;
-                    const answered = getAnsweredCount(item.key);
                     const FormComponent = item?.form;
                     return (
                       <Paper
@@ -2761,7 +2749,12 @@ export default function QualityFormContainer() {
                             <Suspense
                               fallback={<Typography>Loading form…</Typography>}
                             >
-                              <FormComponent setCountValue={item?.setCount} />
+                              <FormComponent
+                                setCountValue={item?.setCount}
+                                onFormLoadComplete={() =>
+                                  handleFormLoadComplete(item.statusKey)
+                                }
+                              />
                             </Suspense>
                             <Box
                               mt={2}
@@ -2821,7 +2814,7 @@ export default function QualityFormContainer() {
               <DialogContent>
                 <DialogContentText id="confirm-submit-dialog-description">
                   {t(
-                    "Are you sure you want to submit the ISAR form? This action cannot be undone."
+                    "Are you sure you want to submit the survey form? This action cannot be undone."
                   )}
                 </DialogContentText>
               </DialogContent>

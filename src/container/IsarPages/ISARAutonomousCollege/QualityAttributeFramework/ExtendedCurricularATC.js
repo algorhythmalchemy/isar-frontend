@@ -26,7 +26,7 @@ import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ExtendedCurricularATC = ({ setCountValue }) => {
+const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -83,6 +83,8 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(6);
+
+          onFormLoadComplete();
 
           // setFieldValue(
           //   "form6Field7",
@@ -332,11 +334,11 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("6.4 Value Education")}</Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Attendance of student's participation may be sought during verificatio"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid>

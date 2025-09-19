@@ -25,7 +25,7 @@ import { getFacultyResources } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FacultyResourcesATC = ({ setCountValue }) => {
+const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -81,9 +81,11 @@ const FacultyResourcesATC = ({ setCountValue }) => {
   const fetchFacultyResources = () => {
     getFacultyResources(InstId)
       .then((res) => {
-        setCountValue(3);
-
         if (res) {
+          setCountValue(3);
+
+          onFormLoadComplete();
+
           // 2.1 Faculty-Student Ratio
           // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
 
@@ -97,7 +99,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
           setFieldValue(
             "form2Faculty3",
             res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentCount || ""
+              ?.teachersWithDoctoralOrEquivalentCount ?? ""
           );
           setFieldValue(
             "form2Faculty4Doc",
@@ -119,7 +121,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
           setFieldValue(
             "form2Faculty6",
             res?.facultyQualityExperienceDto
-              ?.totalFacultyTeachingExperienceYears || ""
+              ?.totalFacultyTeachingExperienceYears ?? ""
           );
           setFieldValue(
             "form2Faculty7Doc",
@@ -142,7 +144,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
           // );
           setFieldValue(
             "form2Faculty9",
-            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount ?? ""
           );
           setFieldValue(
             "form2Faculty10Doc",
@@ -165,7 +167,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
           setFieldValue(
             "form2Faculty12",
             res?.facultyDevelopmentTrainingDto
-              ?.facultySponsoredForTrainingCount || ""
+              ?.facultySponsoredForTrainingCount ?? ""
           );
           setFieldValue(
             "form2Faculty13Doc",
@@ -242,7 +244,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -256,7 +258,7 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

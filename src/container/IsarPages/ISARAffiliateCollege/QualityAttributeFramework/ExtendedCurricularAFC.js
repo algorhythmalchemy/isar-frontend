@@ -28,7 +28,7 @@ import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ExtendedCurricularAFC = ({ setCountValue }) => {
+const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -89,6 +89,8 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(6);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form6Field7",

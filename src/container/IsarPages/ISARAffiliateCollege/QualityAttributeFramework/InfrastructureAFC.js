@@ -49,7 +49,7 @@ const table2 = [
   { id: 14, label: "Ladies 	common room" },
 ];
 
-const InfrastructureAFC = ({ setCountValue }) => {
+const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -132,6 +132,8 @@ const InfrastructureAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
+
+          onFormLoadComplete();
 
           const essentials = res?.physicalInfrastructure?.facilities
             .filter((item) => item.facilityType === "ESSENTIAL")

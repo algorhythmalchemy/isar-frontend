@@ -22,7 +22,7 @@ import { getFinancialResourcesManagement } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FinancialResourcesATC = ({ setCountValue }) => {
+const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -73,6 +73,8 @@ const FinancialResourcesATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(1);
+
+          onFormLoadComplete();
 
           // 4.1 Ratio of Capital Income Vs Capital Expenditure
 
@@ -131,11 +133,11 @@ const FinancialResourcesATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Supporting documents should be in the name of the applicant institution only"
                 )}
-              />
+              /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

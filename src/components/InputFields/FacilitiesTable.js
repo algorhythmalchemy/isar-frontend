@@ -238,7 +238,6 @@ export default function FacilitiesTable({
           {FACILITIES.map((fac, idx) => {
             const doc = facilitiesArr[idx].supportingDocuments;
             const hasPreview = Boolean(doc.previewUrl);
-            console.log(facilitiesArr[idx].number, fac);
 
             return (
               <TableRow key={fac.id}>

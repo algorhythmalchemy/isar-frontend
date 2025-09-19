@@ -22,7 +22,7 @@ import { getStudentOutcomes } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const StudentOutcomesATC = ({ setCountValue }) => {
+const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -63,6 +63,8 @@ const StudentOutcomesATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
+
+          onFormLoadComplete();
 
           // setFieldValue(
           //   "form8Student1",
@@ -187,7 +189,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -198,19 +200,19 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Typography gutterBottom>
               {t(
                 "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
               )}
             </Typography>
-            <FormControl fullWidth sx={{ mb: 3 }}>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1.name}
                 value={form8Student1.value}
               />
-            </FormControl>
+            </FormControl> */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
@@ -526,17 +528,17 @@ const StudentOutcomesATC = ({ setCountValue }) => {
       </Grid>
 
       {/* 8.4 Learning Experience */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
                   "8.4 Learning Experience (Student and Alumni Feedback survey)"
                 )}
               </Typography>
               <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-            </Box> */}
+            </Box>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -546,12 +548,12 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
               </Box>
-              {/* <Box mb={2}>
+              <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.4"}
                   attributeType={"autonomous"}
                 />
-              </Box> */}
+              </Box>
             </Box>
             <Grid container>
               <Grid>
@@ -561,11 +563,10 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                   )}
                 </Typography>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> *
                   </Box>
                   {form8Student4Doc.value.map((item, idx) => (
                     <Box
@@ -603,11 +604,11 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid> */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

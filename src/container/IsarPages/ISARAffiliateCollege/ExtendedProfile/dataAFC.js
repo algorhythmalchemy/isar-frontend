@@ -31,17 +31,17 @@ export const validationSchemaEPAFC = Yup.object().shape({
   lastThreeYearStudentsCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
     .required("Year 1 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
   lastThreeYearStudentsCountYear2: Yup.number()
     .typeError("Year 2 must be a number")
     .required("Year 2 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
   lastThreeYearStudentsCountYear3: Yup.number()
     .typeError("Year 3 must be a number")
     .required("Year 3 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
   // studentFileDesc: Yup.string().required("File description is required"),
   // studentMediaId: Yup.string().required("File is required"),
@@ -50,17 +50,17 @@ export const validationSchemaEPAFC = Yup.object().shape({
   lastThreeYearTeachersCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
     .required("Year 1 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
   lastThreeYearTeachersCountYear2: Yup.number()
     .typeError("Year 2 must be a number")
     .required("Year 2 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
   lastThreeYearTeachersCountYear3: Yup.number()
     .typeError("Year 3 must be a number")
     .required("Year 3 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
   // teacherFileDesc: Yup.string().required("File description is required"),
   // teacherMediaId: Yup.string().required("File is required"),
@@ -69,7 +69,7 @@ export const validationSchemaEPAFC = Yup.object().shape({
   lastThreeYearTeachersWithoutRepeatCount: Yup.number()
     .typeError("Teacher count must be a number")
     .required("Number of full-time teachers is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
   // noRepeatTeacherFileDesc: Yup.string().required(
   //   "File description is required"

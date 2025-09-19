@@ -22,7 +22,7 @@ import { getGovernanceAdministration } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function GovernanceAdministrationForm({ setCountValue }) {
+function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -70,109 +70,115 @@ function GovernanceAdministrationForm({ setCountValue }) {
   const fetchGovernanceAndAdministration = async () => {
     try {
       const res = await getGovernanceAdministration(InstId);
+      if (res) {
+        setCountValue(7);
 
-      setFieldValue(
-        "form7Field1",
-        res?.institutionalDevelopmentPlan?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form7Field2",
-        res?.effectiveLeadership?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        onFormLoadComplete();
 
-      setFieldValue(
-        "form7Field3",
-        res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-      );
-      setFieldValue(
-        "form7Field4",
-        res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
-      );
-      setFieldValue(
-        "form7Field3",
-        res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-      );
-      setFieldValue(
-        "form7Field5",
-        res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field1",
+          res?.institutionalDevelopmentPlan?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form7Field2",
+          res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field6",
-        res?.statutoryCompliance?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field3",
+          res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+        );
+        setFieldValue(
+          "form7Field4",
+          res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
+        );
+        setFieldValue(
+          "form7Field3",
+          res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+        );
+        setFieldValue(
+          "form7Field5",
+          res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field7",
-        res?.employeeWelfare?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field6",
+          res?.statutoryCompliance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field7OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
-      setFieldValue(
-        "form7Field8",
-        res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field7",
+          res?.employeeWelfare?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field8OtherDetails",
-        res?.effortsForEmployability?.otherEmployabilityDetails
-      );
+        setFieldValue(
+          "form7Field7OtherDetails",
+          res?.employeeWelfare?.otherWelfareDetails
+        );
+        setFieldValue(
+          "form7Field8",
+          res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field7OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
-      setFieldValue(
-        "form7Field9",
-        res?.grievanceHandling?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field8OtherDetails",
+          res?.effortsForEmployability?.otherEmployabilityDetails
+        );
 
-      setFieldValue(
-        "form7Field9OtherDetails",
-        res?.grievanceHandling?.otherCellDetails
-      );
+        setFieldValue(
+          "form7Field7OtherDetails",
+          res?.employeeWelfare?.otherWelfareDetails
+        );
+        setFieldValue(
+          "form7Field9",
+          res?.grievanceHandling?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field10",
-        res?.egovernance?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field9OtherDetails",
+          res?.grievanceHandling?.otherCellDetails
+        );
 
-      setFieldValue(
-        "form7Field10OtherDetails",
-        res?.egovernance?.otherEgovDetails
-      );
+        setFieldValue(
+          "form7Field10",
+          res?.egovernance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
+        setFieldValue(
+          "form7Field10OtherDetails",
+          res?.egovernance?.otherEgovDetails
+        );
 
-      // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
-      setCountValue(7);
+        setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
+
+        // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+      }
     } catch (err) {
       console.error(err);
     }

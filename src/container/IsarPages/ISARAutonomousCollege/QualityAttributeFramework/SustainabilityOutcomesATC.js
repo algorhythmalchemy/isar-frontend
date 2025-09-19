@@ -26,7 +26,7 @@ import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const SustainabilityOutcomesATC = ({ setCountValue }) => {
+const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -78,6 +78,8 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
+
+          onFormLoadComplete();
 
           // setFieldValue("form10Field1",res?.)
 

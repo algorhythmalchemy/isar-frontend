@@ -27,7 +27,7 @@ import { getCurriculum } from "../../ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-export default function CurriculumForm({ setCountValue }) {
+export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -110,9 +110,11 @@ export default function CurriculumForm({ setCountValue }) {
   const fetchCurriculum = async () => {
     try {
       const data = await getCurriculum(InstId);
-      setCountValue(8);
-
       if (data) {
+        setCountValue(8);
+
+        onFormLoadComplete();
+
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",

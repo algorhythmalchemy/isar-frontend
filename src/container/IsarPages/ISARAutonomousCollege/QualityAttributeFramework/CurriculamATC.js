@@ -28,7 +28,7 @@ import { getCurriculum } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const CurriculamATC = ({ setCountValue }) => {
+const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -113,6 +113,8 @@ const CurriculamATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(8);
+
+          onFormLoadComplete();
 
           // 1.1 Outcome-based curriculum
           setFieldValue(

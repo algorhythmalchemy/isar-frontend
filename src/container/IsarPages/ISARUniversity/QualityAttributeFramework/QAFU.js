@@ -1,9 +1,19 @@
-import { Box, Button, Typography } from "@mui/material";
-import QualityInput from "./QUALITYINPUT/QualityFormContainer";
+import React from "react";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
+
+import QualityInput from "./QUALITYINPUT/QualityFormContainer";
+
+import routes from "@/utils/routes";
 
 function QAFU() {
   const { t } = useTranslation();
+  const router = useRouter();
   return (
     <Box>
       <Box
@@ -21,10 +31,10 @@ function QAFU() {
         <Button
           variant="contained"
           onClick={() => {
-            router.push("/isar/university/extendedprofile/");
+            router.push(routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE);
           }}
         >
-          Go Back
+          {t("Go Back")}
         </Button>
       </Box>
 

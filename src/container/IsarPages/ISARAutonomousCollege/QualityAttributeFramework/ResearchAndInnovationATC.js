@@ -25,7 +25,7 @@ import { getResearchInnovationOutcomes } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ResearchAndInnovationATC = ({ setCountValue }) => {
+const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -92,6 +92,8 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
         if (res) {
           setCountValue(4);
 
+          onFormLoadComplete();
+
           setFieldValue("form9External12", [
             res?.externalResearchGrants?.projectsCount,
           ]);
@@ -124,9 +126,10 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
             ]
           );
 
-          setFieldValue("form9External3", [
-            res?.researchQuality?.highIndex || "0",
-          ]);
+          setFieldValue(
+            "form9External3",
+            res?.researchQuality?.highIndex || "0"
+          );
 
           setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
@@ -487,7 +490,7 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
-              <HelpTooltip title={t("INFLIBNET will be verifying the data")} />
+              {/* <HelpTooltip title={t("INFLIBNET will be verifying the data")} /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

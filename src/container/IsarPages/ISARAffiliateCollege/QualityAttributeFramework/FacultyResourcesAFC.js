@@ -25,7 +25,7 @@ import { getFacultyResources } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FacultyResourcesAFC = ({ setCountValue }) => {
+const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -116,6 +116,8 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(3);
+
+          onFormLoadComplete();
 
           setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
 

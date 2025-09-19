@@ -360,7 +360,7 @@ const ExtendedProfileATC = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["2024-25", "2023-24,", "2022-23"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>

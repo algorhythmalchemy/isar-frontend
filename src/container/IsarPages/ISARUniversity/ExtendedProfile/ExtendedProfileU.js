@@ -49,7 +49,7 @@ const ExtendedProfileU = () => {
 
   const formik = useFormik({
     initialValues: initalValuesEPU,
-    // validationSchema: validationSchemaEPU,
+    validationSchema: validationSchemaEPU,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(

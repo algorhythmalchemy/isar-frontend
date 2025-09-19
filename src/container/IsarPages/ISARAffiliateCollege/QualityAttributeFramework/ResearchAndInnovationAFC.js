@@ -25,7 +25,7 @@ import { getResearchInnovationOutcomes } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function ResearchAndInnovationAFC({ setCountValue }) {
+function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -73,6 +73,9 @@ function ResearchAndInnovationAFC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(2);
+
+          onFormLoadComplete();
+
           setFieldValue("form9External1", [
             res?.externalResearchGrants?.projectsCount,
           ]);
@@ -145,9 +148,9 @@ function ResearchAndInnovationAFC({ setCountValue }) {
                         t(
                           "Grants other than research projects not to be considered"
                         ),
-                        t(
-                          "Sponsorship to conferences / seminars, etc. to be avoided"
-                        ),
+                        // t(
+                        //   "Sponsorship to conferences / seminars, etc. to be avoided"
+                        // ),
                         t(
                           "The duration of the grant period should fall within the assessment period"
                         ),
