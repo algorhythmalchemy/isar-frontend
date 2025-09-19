@@ -158,9 +158,6 @@ const InstituteForm = () => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
-  console.log("user a dala ---> ", userInfo);
-
   const { notify } = useNotifier();
   const router = useRouter();
 
@@ -272,7 +269,7 @@ const InstituteForm = () => {
         setSurveyFetched(true);
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       setSurveyFetched(false);
     }
   };
