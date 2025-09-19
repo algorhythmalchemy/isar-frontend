@@ -1377,7 +1377,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1406,7 +1405,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1435,7 +1433,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1464,7 +1461,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1493,7 +1489,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1522,7 +1517,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1554,7 +1548,6 @@ const QAFATC = () => {
         }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1583,7 +1576,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1612,7 +1604,6 @@ const QAFATC = () => {
         setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1645,7 +1636,6 @@ const QAFATC = () => {
         router.push("/");
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
         message: err?.message || "Something went wrong",
         variant: "error",
@@ -1674,7 +1664,7 @@ const QAFATC = () => {
   //       router.push(routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS);
   //     }
   //   } catch (err) {
-  //     console.error("Error submitting form:", err);
+  //
   //     notify({
   //       message: err?.message || "Something went wrong",
   //       variant: "error",
