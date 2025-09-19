@@ -253,7 +253,7 @@ export default function FacilitiesTable2({
                     multiline
                     rows={2}
                     inputProps={{ maxLength: 250 }}
-                    placeholder={fac.detailsHint || ""}
+                    placeholder={fac.detailsHint}
                     name={`${name}[${idx}].details`}
                     value={facilitiesArr[idx].details}
                     onChange={handleChange(idx, "details")}
