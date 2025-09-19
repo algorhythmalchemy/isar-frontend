@@ -17,7 +17,7 @@ import { getGovernanceAdministration } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function GovernanceAndAdministrationAFC({ setCountValue }) {
+function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -47,6 +47,8 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(7);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form7Field1",
@@ -332,7 +334,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {t("7.5 Efforts for Employability")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -347,7 +349,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching

@@ -5,6 +5,11 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
@@ -37,11 +42,6 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogActions from "@mui/material/DialogActions";
 
 // Section A Forms
 const CurriculamAFC = lazy(() => import("./CurriculamAFC"));
@@ -84,7 +84,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
+          // optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -95,7 +95,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
+          // optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -203,7 +203,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
+          // optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -276,22 +276,20 @@ const stepSchemas = [
   }),
   // Form 5 Validations
   Yup.object().shape({
-    form5Strategy: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
+    form5Strategy: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
     form5EffectiveUses: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
+          // optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -302,7 +300,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          optionId: Yup.number().required(),
+          // optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -335,72 +333,60 @@ const stepSchemas = [
   }),
   // Form 6 Validations
   Yup.object().shape({
-    form6Field1: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form6Field2: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form6Field3: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form6Field10: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form6Field11: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form6Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
+    form6Field1: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field2: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field3: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field10: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field11: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -445,83 +431,69 @@ const stepSchemas = [
   }),
   // Form 7 Validations
   Yup.object().shape({
-    form7Field1: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form7Field2: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form7Field3: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form7Field4: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form7Field5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form7Field6: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form7Field7: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
+    form7Field1: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field2: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field3: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field4: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field5: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field6: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field7: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
   }),
   // Form 8 Validations
   Yup.object().shape({
@@ -756,39 +728,33 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form10Field11: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form10Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
-    form10Field13: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
+    form10Field11: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form10Field12: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form10Field13: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
     // form10Field10Doc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -978,15 +944,8 @@ const QAFAFC = () => {
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const sectionRefs = useRef({});
+
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
-
-  const handleOpenConfirmDialog = () => {
-    setOpenConfirmDialog(true);
-  };
-
-  const handleCloseConfirmDialog = () => {
-    setOpenConfirmDialog(false);
-  };
 
   // Group sections under headings
   const sectionGroups = [
@@ -995,6 +954,7 @@ const QAFAFC = () => {
       sections: [
         {
           key: "curriculum",
+          statusKey: "curriculum",
           title: t("1. Curriculum"),
           questions: 3,
           form: CurriculamAFC,
@@ -1003,6 +963,7 @@ const QAFAFC = () => {
         },
         {
           key: "faculty",
+          statusKey: "faculty_resources",
           title: t("2. Faculty Resources"),
           questions: 3,
           form: FacultyResourcesAFC,
@@ -1011,6 +972,7 @@ const QAFAFC = () => {
         },
         {
           key: "infrastructure",
+          statusKey: "infrastructure",
           title: t("3. Infrastructure"),
           questions: 4,
           form: InfrastructureAFC,
@@ -1019,6 +981,7 @@ const QAFAFC = () => {
         },
         {
           key: "financial",
+          statusKey: "financial_resources",
           title: t("4. Financial Resources & Management"),
           questions: 1,
           form: FinancialResourcesAFC,
@@ -1032,6 +995,7 @@ const QAFAFC = () => {
       sections: [
         {
           key: "learningTeaching",
+          statusKey: "learning_teaching",
           title: t("5. Learning & Teaching"),
           questions: 4,
           form: LearningAndTeachingAFC,
@@ -1040,6 +1004,7 @@ const QAFAFC = () => {
         },
         {
           key: "Extended",
+          statusKey: "extended_curricular",
           title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularAFC,
@@ -1048,6 +1013,7 @@ const QAFAFC = () => {
         },
         {
           key: "Governance",
+          statusKey: "governance_administration",
           title: t("7. Governance & Administration"),
           questions: 7,
           form: GovernanceAndAdministrationAFC,
@@ -1061,6 +1027,7 @@ const QAFAFC = () => {
       sections: [
         {
           key: "studentOutcomes",
+          statusKey: "student_outcomes",
           title: t("8. Student Outcomes"),
           questions: 5,
           form: StudentOutcomesAFC,
@@ -1069,6 +1036,7 @@ const QAFAFC = () => {
         },
         {
           key: "researchInnovation",
+          statusKey: "research_innovation",
           title: t("9. Research & Innovation Outcomes"),
           questions: 2,
           form: ResearchAndInnovationAFC,
@@ -1077,6 +1045,7 @@ const QAFAFC = () => {
         },
         {
           key: "Sustainability",
+          statusKey: "sustainability_outcomes",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesAFC,
@@ -1099,6 +1068,11 @@ const QAFAFC = () => {
     //   ],
     // },
   ];
+
+  const totalSections = sectionGroups.reduce(
+    (sum, group) => sum + group.sections.length,
+    0
+  );
 
   useEffect(() => {
     // Find which sectionKey corresponds to collegeAFCCurrentStep
@@ -1131,6 +1105,10 @@ const QAFAFC = () => {
     // uniqueness: false,
   });
 
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
+
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(payload, InstId);
@@ -1149,11 +1127,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1177,11 +1159,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1205,11 +1191,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1233,11 +1223,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1261,11 +1255,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1289,11 +1287,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1320,11 +1322,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1348,11 +1354,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1376,11 +1386,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1408,11 +1422,15 @@ const QAFAFC = () => {
       }
     } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -1436,20 +1454,20 @@ const QAFAFC = () => {
   //     }
   //   } catch (error) {
   //     notify({
-  //       message: err?.message || "Something went wrong",
+  //       message: `${
+  //         error?.response?.data?.message ||
+  //         error?.message ||
+  //         "An unexpected server error occurred."
+  //       }`,
   //       variant: "error",
   //       anchorOrigin: {
-  //         vertical: "top",
-  //         horizontal: "right",
+  //         vertical: "bottom",
+  //         horizontal: "center",
   //       },
   //     });
   //   }
   // };
 
-  const totalSections = sectionGroups.reduce(
-    (sum, group) => sum + group.sections.length,
-    0
-  );
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
       // Curriculum Form
@@ -1834,6 +1852,8 @@ const QAFAFC = () => {
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (collegeAFCCurrentStep == 9) {
+      // Sustainability Outcomes Form
+
       // Get all keys from the status object except the last one ('uniqueness')
       const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
 
@@ -1856,7 +1876,7 @@ const QAFAFC = () => {
         setSubmitting(false); // Stop the form's submitting state
         return; // Exit the function
       }
-      // Sustainability Outcomes Form
+
       const form10Payload = {
         communityActivities: {
           id: "10.1",
@@ -1943,12 +1963,12 @@ const QAFAFC = () => {
     setSubmitting(false);
   };
 
-  // Helper to count answered fields in each section
-  const getAnsweredCount = (sectionKey) => {
-    const sectionData = valuesA[sectionKey] || {};
-    // If it's an object, count non-empty values
-    return Object.values(sectionData).filter((v) => v !== "" && v != null)
-      .length;
+  const handleOpenConfirmDialog = () => {
+    setOpenConfirmDialog(true);
+  };
+
+  const handleCloseConfirmDialog = () => {
+    setOpenConfirmDialog(false);
   };
 
   return (
@@ -1968,27 +1988,43 @@ const QAFAFC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push("/isar/affiliatecollege/extendedprofile/");
+            router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
           }}
         >
-          Go Back
+          {t("Go Back")}
         </Button>
       </Box>
-
       <Formik
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[collegeAFCCurrentStep]}
+        validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
         {({ isSubmitting, submitForm }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
+          useEffect(() => {
+            // `submitCount` is a number that increments each time submission is attempted.
+            // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
+            // We then check if the `errors` object is not empty.
+            if (submitCount > 0 && Object.keys(errors).length > 0) {
+              console.log("--- FORM VALIDATION FAILED ---");
+              console.log("Current Step:", collegeAFCCurrentStep);
+              console.log("Validation Errors:", errors);
+              notify({
+                message: "Please fill out all required fields correctly.",
+                variant: "error",
+              });
+            }
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
+
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();
             submitForm(); // This will trigger the Formik onSubmit
           };
-
           return (
             <>
               <Form>
@@ -2014,7 +2050,6 @@ const QAFAFC = () => {
                           .slice(0, gi)
                           .reduce((sum, grp) => sum + grp.sections.length, 0) +
                         idx;
-                      const answered = getAnsweredCount(item.key);
                       const FormComponent = item?.form;
                       return (
                         <Paper
@@ -2099,7 +2134,12 @@ const QAFAFC = () => {
                                   <Typography>Loading form…</Typography>
                                 }
                               >
-                                <FormComponent setCountValue={item?.setCount} />
+                                <FormComponent
+                                  setCountValue={item?.setCount}
+                                  onFormLoadComplete={() =>
+                                    handleFormLoadComplete(item.statusKey)
+                                  }
+                                />
                               </Suspense>
                               <Box
                                 mt={2}
@@ -2161,7 +2201,7 @@ const QAFAFC = () => {
                 <DialogContent>
                   <DialogContentText id="confirm-submit-dialog-description">
                     {t(
-                      "Are you sure you want to submit the ISAR form? This action cannot be undone."
+                      "Are you sure you want to submit the survey form? This action cannot be undone."
                     )}
                   </DialogContentText>
                 </DialogContent>

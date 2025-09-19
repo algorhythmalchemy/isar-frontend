@@ -22,7 +22,7 @@ import { getFinancialResourcesManagement } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FinancialResourcesAFC = ({ setCountValue }) => {
+const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -71,6 +71,8 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(1);
+
+          onFormLoadComplete();
 
           setFieldValue("form4Financial2", [
             res?.revenueData?.revenueIncome?.data || {

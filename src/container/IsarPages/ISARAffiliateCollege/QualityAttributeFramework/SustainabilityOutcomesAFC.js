@@ -27,7 +27,7 @@ import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function SustainabilityOutcomesAFC({ setCountValue }) {
+function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -78,6 +78,8 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(4);
+
+          onFormLoadComplete();
 
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,

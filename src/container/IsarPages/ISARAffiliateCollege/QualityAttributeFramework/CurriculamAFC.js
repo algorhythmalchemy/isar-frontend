@@ -25,7 +25,7 @@ import { getCurriculum } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const CurriculamAFC = ({ setCountValue }) => {
+const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -77,6 +77,8 @@ const CurriculamAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(3);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form1CurriculumAcademic",
@@ -151,23 +153,12 @@ const CurriculamAFC = ({ setCountValue }) => {
                     "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                   )}
                 </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm1CurriculumAcademic.touched &&
-                      errorForm1CurriculumAcademic.error
-                  )}
-                >
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
+                    label={t("Please Enter Number")}
                   />
-                  {errorForm1CurriculumAcademic.touched &&
-                    errorForm1CurriculumAcademic.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 

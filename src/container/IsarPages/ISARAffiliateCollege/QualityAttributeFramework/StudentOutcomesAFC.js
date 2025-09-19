@@ -26,7 +26,7 @@ import { getStudentOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function StudentOutcomesAFC({ setCountValue }) {
+function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -95,6 +95,8 @@ function StudentOutcomesAFC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(5);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form8Student2",
@@ -543,11 +545,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 <Typography variant="h6">
                   {t("8.3 Graduate Progression")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
                   )}
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -810,14 +812,14 @@ function StudentOutcomesAFC({ setCountValue }) {
       </Grid>
 
       {/* 8.5 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 8.5 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
-            </Box> */}
+            </Box>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -826,12 +828,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   )}
                 </Typography>
               </Box>
-              {/* <Box mb={2}>
+              <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.5"}
                   attributeType={"affiliated"}
                 />
-              </Box> */}
+              </Box>
             </Box>
             <Grid container>
               <Grid>
@@ -843,7 +845,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                   )
                 </Typography>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -885,11 +887,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid> */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 }

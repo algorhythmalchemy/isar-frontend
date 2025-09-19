@@ -23,7 +23,7 @@ import { getLearningTeaching } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const LearningAndTeachingAFC = ({ setCountValue }) => {
+const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -78,6 +78,8 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form5OtherStrategyDetails",
