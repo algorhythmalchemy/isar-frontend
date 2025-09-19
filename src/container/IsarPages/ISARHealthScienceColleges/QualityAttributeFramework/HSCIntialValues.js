@@ -119,8 +119,11 @@ const HSCIntialValues = {
 
   // Form 5 - Learning & Teaching
   form5Strategy: [],
+  form51Strategy: "",
+  form52Strategy: [],
   form5OtherStrategyDetails: "",
   form5EffectiveUses: [],
+  form53ResultToDegreeDays: [],
   form5LearningDiversitySupport: [],
   form5ResultToDegreeDays: [{ year1: "", year2: "", year3: "" }],
   form5Learning7Doc: [
@@ -182,6 +185,10 @@ const HSCIntialValues = {
   form7Field6OtherDetails: "",
   form7Field7: [],
   form7Field7OtherDetails: "",
+
+  form7FieldNew2Text: "",
+  form7FieldNew2: [],
+  form7FieldNew3: [],
 
   // Form 8 - Student Outcomes
   form8Student1Auto: "",

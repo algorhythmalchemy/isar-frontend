@@ -16,6 +16,8 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getGovernanceAdministration } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import FormControl from "@mui/material/FormControl";
+import InputTextField from "@/components/InputFields/InputTextField";
 
 function GovernanceAndAdministrationHSC({ setCountValue }) {
   const { t } = useTranslation();
@@ -33,6 +35,11 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
   const [form7Field6, errorForm7Field6] = useField("form7Field6");
   const [form7Field7, errorForm7Field7] = useField("form7Field7");
   const [form7Field8, errorForm7Field8] = useField("form7Field8");
+
+  const [form7FieldNew2Text, errorform7FieldNew2Text] =
+    useField("form7FieldNew2Text");
+  const [form7FieldNew2, errorform7FieldNew2] = useField("form7FieldNew2");
+  const [form7FieldNew3, errorform7FieldNew3] = useField("form7FieldNew3");
 
   useEffect(() => {
     const isValidInstId =
@@ -159,10 +166,8 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
-                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
                     "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
-                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
                   ]}
                 />
               </Grid>
@@ -251,7 +256,73 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.4 Student and Employee Welfare
+                    7.4 Hospital Quality Assurance
+                  </Typography>
+                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
+                </Box>
+
+                <Typography sx={{ mb: 1 }}>
+                  7.4.1 Accreditations certifications received by the teaching
+                  hospital attached to the institute from various bodies, such
+                  as NABH, NABL, ISO and other national and international
+                  agencies of repute
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form7FieldNew2Text.name}
+                    value={form7FieldNew2Text.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+
+                <Typography variant="body1" gutterBottom>
+                  7.4.2 Infection prevention and control practices are
+                  implemented in the hospital and campus premises to ensure the
+                  safety and well-being of staff, students, and visitors:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form7Field4"
+                  value={form7FieldNew2.value}
+                  options={[
+                    "Bio-Medical Waste disposal practices",
+                    "Periodic sterilization and disinfection of all clinical areas",
+                    " Immunization for all care givers and trainees",
+                    "Documented antimicrobial usage policy ",
+                    "Patient Safety Manuals",
+                  ]}
+                />
+
+                <Typography variant="body1" gutterBottom>
+                  7.4.3 Hospital Quality Assurance Committee (HQAC) periodically
+                  conducts and monitors:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="orm7FieldNew3"
+                  value={form7Field4.value}
+                  options={[
+                    " Hospital safety and quality facility audits ",
+                    ". Training and awareness in Hospital infection control, Patient safety etc",
+                    " Mock Drills",
+                    " Hospital quality indicators  ",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">
+                    7.5 Student and Employee Welfare
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
@@ -290,7 +361,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.5 Efforts for Employability
+                    7.6 Efforts for Employability
                   </Typography>
                   {/* <HelpTooltip
                     title={
@@ -339,7 +410,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.6 Grievance Handling</Typography>
+                  <Typography variant="h6">7.7 Grievance Handling</Typography>
                   {/* <HelpTooltip
                     title={
                       <ul>
@@ -386,7 +457,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.7 e-Governance</Typography>
+                  <Typography variant="h6">7.8 e-Governance</Typography>
                   {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>

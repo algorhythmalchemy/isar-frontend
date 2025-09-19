@@ -1642,8 +1642,18 @@ const QAFHSC = () => {
             (item) => item?.documents
           ),
         },
-        employeeWelfare: {
+
+        hospitalQualityAssuranceDto: {
           id: "7.4",
+          selectedOptionIds: stepValues?.form7FieldNew2?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form7FieldNew2?.map(
+            (item) => item?.documents
+          ),
+        },
+        employeeWelfare: {
+          id: "7.5",
           selectedWelfareIds: stepValues?.form7Field4.map(
             (item) => item?.optionId
           ),
@@ -1653,7 +1663,7 @@ const QAFHSC = () => {
           ),
         },
         effortsForEmployability: {
-          id: "7.5",
+          id: "7.6",
           selectedEmployabilityIds: stepValues?.form7Field5.map(
             (item) => item?.optionId
           ),
@@ -1663,7 +1673,7 @@ const QAFHSC = () => {
           ),
         },
         grievanceHandling: {
-          id: "7.6",
+          id: "7.7",
           selectedRedressalCellIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
@@ -1673,7 +1683,7 @@ const QAFHSC = () => {
           ),
         },
         egovernance: {
-          id: "7.7",
+          id: "7.8",
           selectedEgovIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),

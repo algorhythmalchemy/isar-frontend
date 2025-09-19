@@ -21,6 +21,8 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getLearningTeaching } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import FormControl from "@mui/material/FormControl";
+import InputTextField from "@/components/InputFields/InputTextField";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const LearningAndTeachingHSC = ({ setCountValue }) => {
@@ -45,6 +47,11 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
 
   const [form5Learning7Doc, errorForm5Learning7Doc] =
     useField("form5Learning7Doc");
+  const [form51Strategy, errorForm51Strategy] = useField("form51Strategy");
+  const [form52Strategy, errorForm52Strategy] = useField("form52Strategy");
+  const [form53ResultToDegreeDays, errorForm53ResultToDegreeDays] = useField(
+    "form53ResultToDegreeDays"
+  );
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -149,7 +156,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Teaching-learning strategies include
+                  5.1.1 Teaching-learning strategies include
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
@@ -162,6 +169,40 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                     "Peer teaching",
                     "Problem-based Learning",
                     "Any other, please specify",
+                  ]}
+                />
+
+                <Typography variant="body1" gutterBottom>
+                  5.1.2 Teaching-learning strategies include
+                </Typography>
+
+                <Typography sx={{ mb: 1 }}>
+                  5.1.2.1 Number of Inter-disciplinary /trans disciplinary
+                  courses offered by the institute in AI, ML, IOT, 3D Printing,
+                  Computational Biology, Robotics, etc. across all the
+                  programmes in a year
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form51Strategy.name}
+                    value={form51Strategy.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+
+                <Typography variant="body1" gutterBottom>
+                  5.1.2.2 Institute effectively facilitates special competencies
+                  in the training of the learners in all its programme relating
+                  to:
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form52Strategy"
+                  value={form52Strategy.value}
+                  options={[
+                    " Attitude, Ethics Communication and Humanities",
+                    "Interdisciplinary and trans-disciplinary knowledge and skills",
+                    "Clinical clerkship (learner doctor method of clinical training) to expose every  learner to all aspects of clinical care ",
+                    " Knowledge and complementary role of  Indian System of Medicine in healthcare ",
                   ]}
                 />
               </Grid>
@@ -224,24 +265,49 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.3 Internships,Projects, etc.
+                5.3 Holistic and Experiential Learning .
               </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
+              {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
+            </Box>
+
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  5.3.1 Holistic Approach to Healthcare
+                </Typography>
+                {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
+              </Box>
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              {/* 5.7.3.1 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  The institute seamlessly integrates cross-cutting issues
+                  relevant to the professional development of the learner by
+                  incorporating
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form53ResultToDegreeDays"
+                  value={form53ResultToDegreeDays.value}
+                  options={[
+                    "Foundation course",
+                    "Integration of various specialties for a holistic  approach to healthcare ",
+                    "Early Clinical Exposure in hospital and community settings",
+                    "Elective courses in Intra-disciplinary, Inter disciplinary and trans-disciplinary    domains  (AI, ML, IOT, 3D Printing, Computational Biology, Robotics etc.)",
+                    "Opportunities for community-based learning (eg. FAP, DRP)",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   5.3 Internships,Projects, etc.
                 </Typography>
                 {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"5.3"}
-                  attributeType={"affiliated"}
-                />
               </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
