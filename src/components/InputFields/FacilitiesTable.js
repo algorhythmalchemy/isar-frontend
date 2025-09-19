@@ -74,7 +74,6 @@ export default function FacilitiesTable({
     };
   });
 
-  console.log(facilitiesArr);
 
   const handleChange = (idx, field) => (e) => {
     const arr = Array.isArray(values[name]) ? [...values[name]] : [];
@@ -239,6 +238,7 @@ export default function FacilitiesTable({
           {FACILITIES.map((fac, idx) => {
             const doc = facilitiesArr[idx].supportingDocuments;
             const hasPreview = Boolean(doc.previewUrl);
+            console.log(facilitiesArr[idx].number, fac);
 
             return (
               <TableRow key={fac.id}>
@@ -249,18 +249,18 @@ export default function FacilitiesTable({
                     <RadioGroup
                       row
                       name={`${name}[${idx}].number`}
-                      value={facilitiesArr[idx].number}
+                      value={String(facilitiesArr[idx].number)}
                       onChange={handleChange(idx, "number")}
                     >
                       <FormControlLabel
                         disabled={disabled}
-                        value={true}
+                        value="true"
                         control={<Radio />}
                         label="Yes"
                       />
                       <FormControlLabel
                         disabled={disabled}
-                        value={false}
+                        value="false"
                         control={<Radio />}
                         label="No"
                       />
