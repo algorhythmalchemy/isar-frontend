@@ -18,7 +18,7 @@ import { useTranslation } from "react-i18next";
 
 // import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+// import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
@@ -188,12 +188,12 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"10.1"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

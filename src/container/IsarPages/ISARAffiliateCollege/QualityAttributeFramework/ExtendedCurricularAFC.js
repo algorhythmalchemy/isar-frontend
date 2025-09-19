@@ -17,7 +17,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 // import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+// import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
@@ -485,12 +485,12 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                   )}
                 /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"6.5"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

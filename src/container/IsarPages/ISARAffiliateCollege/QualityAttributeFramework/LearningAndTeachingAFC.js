@@ -14,7 +14,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+// import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
@@ -248,12 +248,12 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                   )}
                 /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"5.3"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Typography>

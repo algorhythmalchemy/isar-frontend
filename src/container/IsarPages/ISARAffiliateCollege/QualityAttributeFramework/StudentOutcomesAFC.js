@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 
 // import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
+// import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
@@ -403,12 +403,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   }
                 /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             {/* % admitted */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -549,12 +549,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   )}
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.3"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             {/* % progressing */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -826,12 +826,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   )}
                 </Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.5"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>
