@@ -540,7 +540,7 @@ fieldId={`academicInformation.`}
                             }
                           >
                             <ClarifiableField
-                              fieldId={`academicInformation.sraCompliance.recognizedPrograms.${index}.selectedSra`}
+                              fieldId={`academicInformation.sraCompliance.recognizedPrograms.${index}.selectedSra.sraName`}
                               fieldName={`sraRecognitions[${index}].sraRecognition`}
                               fieldLabel=" SRA Recognition"
                               values={values}
@@ -862,7 +862,7 @@ fieldId={`academicInformation.`}
                       ref={(el) => (fieldRefs.current[section.fileRefId] = el)}
                     >
                       <ClarifiableField
-                        fieldId={`academicInformation.ugcRecognitionDetails.${section.name}.recognitionDocument`}
+                        fieldId={`academicInformation.ugcRecognitionDetails.${section.name.toLowerCase()}.recognitionDocument`}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.name}
                         values={values}
@@ -891,7 +891,7 @@ fieldId={`academicInformation.`}
                       ref={(el) => (fieldRefs.current[section.dateRefId] = el)}
                     >
                       <ClarifiableField
-                        fieldId={`academicInformation.ugcRecognitionDetails.${section.name}.dateOfRecognition`}
+                        fieldId={`academicInformation.ugcRecognitionDetails.${section.name.toLowerCase()}.dateOfRecognition`}
                         fieldName={dateKey}
                         fieldLabel="Select date (DD-MM-YYYY)"
                         values={values}

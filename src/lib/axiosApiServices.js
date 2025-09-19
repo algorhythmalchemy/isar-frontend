@@ -1184,9 +1184,13 @@ export const submitStep3CollegeStatus = async (
   return res?.data ?? null;
 };
 
-export const versionDataIRBAClarification = async (feildId, institutionId) => {
+export const versionDataIRBAClarification = async (
+  dataQuery,
+  clarificationQuery,
+  institutionId
+) => {
   const token = getAuthToken();
-  const path = `versioning/get-version-data/v2?institutionId=${institutionId}&query=${feildId}`;
+  const path = `versioning/get-version-data/v2?institutionId=${institutionId}&dataQuery=${dataQuery}&clarificationQuery=${clarificationQuery}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };

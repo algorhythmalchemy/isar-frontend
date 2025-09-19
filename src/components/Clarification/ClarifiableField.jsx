@@ -17,7 +17,8 @@ const ClarifiableField = ({
   fieldLabel,
   values,
   openClarificationDialog,
-  fieldId,
+  dataQuery,
+  clarificationQuery,
 }) => {
   const clarification = values?.clarificationData?.[fieldName];
 
@@ -143,7 +144,8 @@ const ClarifiableField = ({
               open={versionDialogOpen}
               handleClose={() => setVersionDialogOpen(false)}
               title={`Version History for "${fieldLabel}"`}
-              fieldId={fieldId}
+              dataQuery={dataQuery}
+              clarificationQuery={clarificationQuery}
               clarificationMessage={clarification?.clarificationMessage}
               clarificationResponse={clarification?.clarificationResponse}
               children={children}

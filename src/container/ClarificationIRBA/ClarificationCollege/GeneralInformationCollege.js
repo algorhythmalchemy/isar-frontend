@@ -1200,7 +1200,7 @@ fieldId="dataVerClasr"
             </Typography>
             <Box ref={(el) => (fieldRefs.current["ownership"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.classificationForClg.natureByManagement"
+                fieldId="generalInformation.classificationForClg.natureByManagement.ownership"
                 fieldName="natureByManagement"
                 fieldLabel="Nature of the College by Management"
                 values={values}
@@ -1233,7 +1233,7 @@ fieldId="dataVerClasr"
             {values?.natureByManagement === "Private" && (
               <Box ref={(el) => (fieldRefs.current["privateCategory"] = el)}>
                 <ClarifiableField
-                  fieldId="generalInformation.classificationForClg.natureByManagement.privateCategory"
+                  fieldId="generalInformation.classificationForClg.natureByManagement.privateCategory.managementTypeName"
                   fieldName="natureOfFunding"
                   fieldLabel="nature by management"
                   values={values}

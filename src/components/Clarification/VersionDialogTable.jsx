@@ -114,7 +114,8 @@ const VersionDialogTable = React.memo(
     clarificationMessage,
     clarificationResponse,
     children,
-    fieldId,
+    dataQuery,
+    clarificationQuery,
   }) => {
     const [original, setOriginal] = useState({});
     const [clarifications, setClarifications] = useState([]);
@@ -123,12 +124,18 @@ const VersionDialogTable = React.memo(
       (state) => state?.irbaClarification?.institutionData
     );
     const [loading, setLoading] = useState(false);
+    const {
+      status,
+      viewOnly,
+      number: clarificationVersion,
+    } = useSelector((state) => state.irbaClarification.clarificationData);
 
     const getData = async () => {
       setLoading(true);
       try {
         const res = await versionDataIRBAClarification(
-          fieldId,
+          dataQuery,
+          clarificationQuery,
           institutionData?.instituteId
         );
         if (res?.data?.length) {
@@ -232,7 +239,8 @@ const VersionDialogTable = React.memo(
                 <TableRow>
                   <TableCell colSpan={1 + clarifications.length}>
                     <Typography variant="subtitle2" gutterBottom>
-                      Current Version
+                      Current Version for the clarification version{" "}
+                      {clarificationVersion}
                     </Typography>
                     <Box mb={1}>{children}</Box>
                     {clarificationMessage && (

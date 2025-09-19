@@ -266,7 +266,8 @@ export default function BasicEligibilityCollege({
           <Grid size={{ xs: 12, sm: 6 }}>
             <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
               <ClarifiableField
-                fieldId="basicEligibility.establishmentInfo.establishmentDate"
+                dataQuery="basicEligibility.establishmentInfo.establishmentDate"
+                clarificationQuery="basicEligibility.establishmentInfo.establishmentDate"
                 fieldName="doeotuDate"
                 fieldLabel="Month and Year of Establishment"
                 values={values}
@@ -295,7 +296,8 @@ export default function BasicEligibilityCollege({
           <Grid size={{ xs: 12, sm: 6 }}>
             <Box ref={(el) => (fieldRefs.current["doeotu"] = el)}>
               <ClarifiableField
-                fieldId="basicEligibility.establishmentInfo.establishmentDocument"
+                dataQuery="basicEligibility.establishmentInfo.establishmentDocument"
+                clarificationQuery="basicEligibility.establishmentInfo.establishmentDocument"
                 fieldName="doeotu"
                 fieldLabel="Document Establishment"
                 values={values}
@@ -371,7 +373,8 @@ export default function BasicEligibilityCollege({
                     <HelpTooltip title="Year of graduation of latest Batch" />
                   </Box>
                   <ClarifiableField
-                    fieldId="basicEligibility.graduationRecord.latestGraduationYear"
+                    dataQuery="basicEligibility.graduationRecord.latestGraduationYear"
+                    clarificationQuery="basicEligibility.graduationRecord.latestGraduationYear"
                     fieldName="startYear1"
                     fieldLabel="Academic Year1"
                     values={values}
@@ -397,7 +400,8 @@ export default function BasicEligibilityCollege({
                     <HelpTooltip title="Year of graduation of second latest Batch" />
                   </Box>
                   <ClarifiableField
-                    fieldId="basicEligibility.graduationRecord.secondLatestGraduationYear"
+                    dataQuery="basicEligibility.graduationRecord.secondLatestGraduationYear"
+                    clarificationQuery="basicEligibility.graduationRecord.secondLatestGraduationYear"
                     fieldName="startYear2"
                     fieldLabel="Academic Year2"
                     values={values}
