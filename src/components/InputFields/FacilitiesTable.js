@@ -67,12 +67,14 @@ export default function FacilitiesTable({
       optionId: fac.id,
     };
     return {
-      number: row.number || "",
+      number: row.number,
       details: row.details || "",
       fileName: support.fileName || "",
       supportingDocuments: support,
     };
   });
+
+  console.log(facilitiesArr);
 
   const handleChange = (idx, field) => (e) => {
     const arr = Array.isArray(values[name]) ? [...values[name]] : [];
