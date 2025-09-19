@@ -20,7 +20,7 @@ import { getLearningTeaching } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const LearningAndTeachingATC = ({ setCountValue }) => {
+const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -82,6 +82,8 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
     getLearningTeaching(InstId)
       .then((res) => {
         setCountValue(7);
+
+        onFormLoadComplete();
 
         if (res) {
           // 5.1 Pedagogical Approaches
@@ -280,11 +282,11 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.3 Industry -Academia Linkage")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample evaluative report submitted by the students upon completion of field/industry visits may be"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

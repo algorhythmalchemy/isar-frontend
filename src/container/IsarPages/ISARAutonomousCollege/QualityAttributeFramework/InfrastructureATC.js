@@ -85,7 +85,7 @@ const table2 = [
   },
 ];
 
-const InfrastructureATC = ({ setCountValue }) => {
+const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -174,6 +174,8 @@ const InfrastructureATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(5);
+
+          onFormLoadComplete();
 
           const essentials = res?.physicalInfrastructure?.facilities
             .filter((item) => item.facilityType === "ESSENTIAL")

@@ -18,7 +18,10 @@ import { getGovernanceAdministration } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const GovernanceAndAdministrationATC = ({ setCountValue }) => {
+const GovernanceAndAdministrationATC = ({
+  setCountValue,
+  onFormLoadComplete,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -63,6 +66,8 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(8);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form7Field1",
@@ -359,7 +364,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.5 Efforts for Employability")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -370,7 +375,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
