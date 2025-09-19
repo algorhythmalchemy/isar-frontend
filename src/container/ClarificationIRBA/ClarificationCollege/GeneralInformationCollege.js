@@ -365,7 +365,8 @@ export default function GeneralInformationCollege({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["name"] = el)}>
               <ClarifiableField
-                fieldId="basicDetails.nameOfInstitute"
+                dataQuery="basicDetails.nameOfInstitute"
+                clarificationQuery="basicDetails.nameOfInstitute"
                 fieldName="collegeName"
                 fieldLabel="Enter Name of the University"
                 values={values}
@@ -407,7 +408,8 @@ export default function GeneralInformationCollege({
               ref={(el) => (fieldRefs.current["aisheCertificateDocument"] = el)}
             >
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.aisheCertificateDocument"
+                dataQuery="generalInformation.institutionDetails.aisheCertificateDocument"
+                clarificationQuery="generalInformation.institutionDetails.aisheCertificateDocument"
                 fieldName="aisheCertificate"
                 fieldLabel="AISHE Certificate"
                 values={values}
@@ -435,7 +437,8 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">2.3 {t("Address_Line_One")}</Typography>
             <Box ref={(el) => (fieldRefs.current["addressLine1"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.addressLine1"
+                dataQuery="generalInformation.institutionDetails.addressLine1"
+                clarificationQuery="generalInformation.institutionDetails.addressLine1"
                 fieldName="addressLine1"
                 fieldLabel="Address Line 1"
                 values={values}
@@ -463,7 +466,8 @@ export default function GeneralInformationCollege({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["addressLine2"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.addressLine2"
+                dataQuery="generalInformation.institutionDetails.addressLine2"
+                clarificationQuery="generalInformation.institutionDetails.addressLine2"
                 fieldName="addressLine2"
                 fieldLabel="Address Line 2"
                 values={values}
@@ -487,7 +491,8 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">{t("State_UT")}</Typography>
             <Box ref={(el) => (fieldRefs.current["state"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.state.stateName"
+                dataQuery="generalInformation.institutionDetails.state.stateName"
+                ficlarificationQueryeldId="generalInformation.institutionDetails.state.stateName"
                 fieldName="state"
                 fieldLabel="State"
                 values={values}
@@ -512,7 +517,8 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">{t("District")}</Typography>
             <Box ref={(el) => (fieldRefs.current["district"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.district.districtName"
+                dataQuery="generalInformation.institutionDetails.district.districtName"
+                clarificationQuery="generalInformation.institutionDetails.district.districtName"
                 fieldName="district"
                 fieldLabel="District"
                 values={values}
@@ -539,7 +545,8 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">{t("Town_City")}</Typography>
             <Box ref={(el) => (fieldRefs.current["townOrCity"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.townOrCity"
+                dataQuery="generalInformation.institutionDetails.townOrCity"
+                clarificationQuery="generalInformation.institutionDetails.townOrCity"
                 fieldName="city"
                 fieldLabel="Town/City "
                 values={values}
@@ -564,7 +571,8 @@ export default function GeneralInformationCollege({
             <Typography variant="h6">{t("Pincode")}</Typography>
             <Box ref={(el) => (fieldRefs.current["pincode"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.pincode"
+                dataQuery="generalInformation.institutionDetails.pincode"
+                clarificationQuery="generalInformation.institutionDetails.pincode"
                 fieldName="pincode"
                 fieldLabel="Pincode"
                 values={values}
@@ -586,7 +594,8 @@ export default function GeneralInformationCollege({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["locationType"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.locationType"
+                dataQuery="generalInformation.institutionDetails.locationType"
+                clarificationQuery="generalInformation.institutionDetails.locationType"
                 fieldName="location"
                 fieldLabel="Location(Type)"
                 values={values}
@@ -626,7 +635,8 @@ export default function GeneralInformationCollege({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["websiteUrl"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.institutionDetails.websiteUrl"
+                dataQuery="generalInformation.institutionDetails.websiteUrl"
+                clarificationQuery="generalInformation.institutionDetails.websiteUrl"
                 fieldName="website"
                 fieldLabel="Website URL"
                 values={values}
@@ -664,7 +674,8 @@ export default function GeneralInformationCollege({
                     ref={(el) => (fieldRefs.current["headOfInstitution"] = el)}
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.communicationDetails.headOfInstitution"
+                      dataQuery="generalInformation.communicationDetails.headOfInstitution"
+                      clarificationQuery="generalInformation.communicationDetails.headOfInstitution"
                       fieldName="instiHeadName"
                       fieldLabel="Name of the Head of the Institution"
                       values={values}
@@ -693,7 +704,8 @@ export default function GeneralInformationCollege({
                     ref={(el) => (fieldRefs.current["headDesignation"] = el)}
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.communicationDetails.headDesignation"
+                      dataQuery="generalInformation.communicationDetails.headDesignation"
+                      clarificationQuery="generalInformation.communicationDetails.headDesignation"
                       fieldName="instiDesignation"
                       fieldLabel="Designation"
                       values={values}
@@ -773,7 +785,8 @@ export default function GeneralInformationCollege({
                     }
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.communicationDetails.alternateMobileNumber"
+                      dataQuery="generalInformation.communicationDetails.alternateMobileNumber"
+                      clarificationQuery="generalInformation.communicationDetails.alternateMobileNumber"
                       fieldName="instiAlternateMobile"
                       fieldLabel=" Alternate Number (Optional)"
                       values={values}
@@ -852,7 +865,8 @@ export default function GeneralInformationCollege({
                   >
                     {" "}
                     <ClarifiableField
-                      fieldId="generalInformation.communicationDetails.alternateEmailId"
+                      dataQuery="generalInformation.communicationDetails.alternateEmailId"
+                      clarificationQuery="generalInformation.communicationDetails.alternateEmailId"
                       fieldName="instiAlternateEmail"
                       fieldLabel=" Alternate e-mail (Optional)"
                       values={values}
@@ -886,7 +900,8 @@ export default function GeneralInformationCollege({
                     ref={(el) => (fieldRefs.current["iqacDirectorName"] = el)}
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.qualityAssuranceDetails.iqacDirectorName"
+                      dataQuery="generalInformation.qualityAssuranceDetails.iqacDirectorName"
+                      clarificationQuery="generalInformation.qualityAssuranceDetails.iqacDirectorName"
                       fieldName="iqacName"
                       fieldLabel="Name of the IQAC Director"
                       values={values}
@@ -917,7 +932,8 @@ export default function GeneralInformationCollege({
                     }
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.qualityAssuranceDetails.directorDesignation"
+                      dataQuery="generalInformation.qualityAssuranceDetails.directorDesignation"
+                      fielclarificationQuerydId="generalInformation.qualityAssuranceDetails.directorDesignation"
                       fieldName="iqacDesignation"
                       fieldLabel="Designation"
                       values={values}
@@ -948,7 +964,8 @@ export default function GeneralInformationCollege({
                     }
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.qualityAssuranceDetails.primaryMobileNumber"
+                      dataQuery="generalInformation.qualityAssuranceDetails.primaryMobileNumber"
+                      clarificationQuery="generalInformation.qualityAssuranceDetails.primaryMobileNumber"
                       fieldName="iqacMobile"
                       fieldLabel="Mobile Number"
                       values={values}
@@ -1007,7 +1024,8 @@ export default function GeneralInformationCollege({
                     }
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.qualityAssuranceDetails.alternateMobileNumber"
+                      dataQuery="generalInformation.qualityAssuranceDetails.alternateMobileNumber"
+                      clarificationQuery="generalInformation.qualityAssuranceDetails.alternateMobileNumber"
                       fieldName="iqacAlternateMobile"
                       fieldLabel=" Alternate Number (Optional)"
                       values={values}
@@ -1063,7 +1081,8 @@ export default function GeneralInformationCollege({
                     ref={(el) => (fieldRefs.current["officialEmailId"] = el)}
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.qualityAssuranceDetails.officialEmailId"
+                      dataQuery="generalInformation.qualityAssuranceDetails.officialEmailId"
+                      clarificationQuery="generalInformation.qualityAssuranceDetails.officialEmailId"
                       fieldName="iqacEmail"
                       fieldLabel="Official e-mail"
                       values={values}
@@ -1092,7 +1111,8 @@ export default function GeneralInformationCollege({
                     ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
                   >
                     <ClarifiableField
-                      fieldId="generalInformation.qualityAssuranceDetails.alternateEmailId"
+                      dataQuery="generalInformation.qualityAssuranceDetails.alternateEmailId"
+                      clarificationQuery="generalInformation.qualityAssuranceDetails.alternateEmailId"
                       fieldName="iqacAlternateEmail"
                       fieldLabel="Alternate e-mail (Optional)"
                       values={values}
@@ -1165,7 +1185,8 @@ fieldId="dataVerClasr"
                       }
                     >
                       <ClarifiableField
-                        fieldId="generalInformation.minorityStatus.minorityCertificateDocument"
+                        dataQuery="generalInformation.minorityStatus.minorityCertificateDocument"
+                        clarificationQuery="generalInformation.minorityStatus.minorityCertificateDocument"
                         fieldName="minorityStatusYes"
                         fieldLabel="Minority status"
                         values={values}
@@ -1200,7 +1221,8 @@ fieldId="dataVerClasr"
             </Typography>
             <Box ref={(el) => (fieldRefs.current["ownership"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.classificationForClg.natureByManagement.ownership"
+                dataQuery="generalInformation.classificationForClg.natureByManagement.ownership"
+                clarificationQuery="generalInformation.classificationForClg.natureByManagement.ownership"
                 fieldName="natureByManagement"
                 fieldLabel="Nature of the College by Management"
                 values={values}
@@ -1233,7 +1255,8 @@ fieldId="dataVerClasr"
             {values?.natureByManagement === "Private" && (
               <Box ref={(el) => (fieldRefs.current["privateCategory"] = el)}>
                 <ClarifiableField
-                  fieldId="generalInformation.classificationForClg.natureByManagement.privateCategory.managementTypeName"
+                  dataQuery="generalInformation.classificationForClg.natureByManagement.privateCategory.managementTypeName"
+                  clarificationQuery="generalInformation.classificationForClg.natureByManagement.privateCategory.managementTypeName"
                   fieldName="natureOfFunding"
                   fieldLabel="nature by management"
                   values={values}
@@ -1265,7 +1288,8 @@ fieldId="dataVerClasr"
             </Typography>
             <Box ref={(el) => (fieldRefs.current["genderClassification"] = el)}>
               <ClarifiableField
-                fieldId="generalInformation.classificationForClg.genderClassification.genderCategory"
+                dataQuery="generalInformation.classificationForClg.genderClassification.genderCategory"
+                clarificationQuery="generalInformation.classificationForClg.genderClassification.genderCategory"
                 fieldName="genderSpecific"
                 fieldLabel="Specify the College by Gender"
                 values={values}
@@ -1357,7 +1381,8 @@ fieldId="dataVerClasr"
                       </Box>
                     ) : (
                       <ClarifiableField
-                        fieldId={`generalInformation.studentEnrollment.${refId}`}
+                        dataQuery={`generalInformation.studentEnrollment.${refId}`}
+                        fielclarificationQuerydId={`generalInformation.studentEnrollment.${refId}`}
                         fieldName={name}
                         fieldLabel={label}
                         values={values}
@@ -1434,7 +1459,8 @@ fieldId="dataVerClasr"
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.previousAccreditation.accreditationRecords.${index}.cycle`}
+                            dataQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.cycle`}
+                            clarificationQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.cycle`}
                             fieldName={`previouslyAccreditedYes[${index}].cycle`}
                             fieldLabel={`Cycle ${index + 1} - Number`}
                             values={values}
@@ -1460,7 +1486,8 @@ fieldId="dataVerClasr"
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.previousAccreditation.accreditationRecords.${index}.grade.gradeName`}
+                            dataQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.grade.gradeName`}
+                            clarificationQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.grade.gradeName`}
                             fieldName={`previouslyAccreditedYes[${index}].grade`}
                             fieldLabel={`Cycle ${index + 1} - Grade`}
                             values={values}
@@ -1499,7 +1526,8 @@ fieldId="dataVerClasr"
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.previousAccreditation.accreditationRecords.${index}.cgpa`}
+                            dataQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.cgpa`}
+                            clarificationQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.cgpa`}
                             fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                             fieldLabel={`Cycle ${index + 1} - CGPA`}
                             values={values}
@@ -1525,7 +1553,8 @@ fieldId="dataVerClasr"
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.previousAccreditation.accreditationRecords.${index}.declarationDate`}
+                            dataQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.declarationDate`}
+                            clarificationQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.declarationDate`}
                             fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                             fieldLabel={`Cycle ${index + 1} - Date`}
                             values={values}

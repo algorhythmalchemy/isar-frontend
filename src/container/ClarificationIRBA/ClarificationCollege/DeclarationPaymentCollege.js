@@ -244,7 +244,8 @@ export default function DeclarationPaymentCollege({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["affidavitUgcOthr"] = el)}>
               <ClarifiableField
-                fieldId="declarationAndPayment.affidavitDocument"
+                dataQuery="declarationAndPayment.affidavitDocument"
+                clarificationQuery="declarationAndPayment.affidavitDocument"
                 fieldName="affidavitUgcOthr"
                 fieldLabel="Affidavit"
                 values={values}
@@ -283,7 +284,8 @@ export default function DeclarationPaymentCollege({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
               <ClarifiableField
-                fieldId="declarationAndPayment.gstNumber"
+                dataQuery="declarationAndPayment.gstNumber"
+                clarificationQuery="declarationAndPayment.gstNumber"
                 fieldName="gstNumber"
                 fieldLabel="GST number"
                 values={values}
