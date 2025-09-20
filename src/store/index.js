@@ -6,6 +6,7 @@ import isarAFCSlice from "./isarAFCSlice";
 import isarATCSlice from "./isarATCSlice";
 import isarHSUSlice from "./isarHSUSlice";
 import isarLEUSlice from "./isarLEUSlice";
+import isarSKUSlice from "./isarSKUSlice";
 import isarqualityform from "./isarQualitySlice";
 import irbaClarificationReducer from "./irbaClarificationSlice";
 import universityBasicSlice from "./universityBasicEligibilitySlice";
@@ -26,6 +27,7 @@ const store = configureStore({
     isaratcform: isarATCSlice,
     isarhsuform: isarHSUSlice,
     isarleuform: isarLEUSlice,
+    isarskuform: isarSKUSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,
