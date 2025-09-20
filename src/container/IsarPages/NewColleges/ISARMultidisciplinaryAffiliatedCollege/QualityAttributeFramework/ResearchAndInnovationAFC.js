@@ -184,7 +184,20 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
                   option={["Number of projects"]}
                 />
               </Grid>
-
+   <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.1.3 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies "
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External1.name}
+                  value={form9External1.value}
+                  option={["multidisciplinary research projects (INR in Lakhs) "]}
+                />
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -328,14 +341,33 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                    "9.2.2.1 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
                   )}
                 </Typography>
+              
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External4.name}
                     value={form9External4.value}
                     placeholder="Enter total books/publications"
+                  />
+                </FormControl>
+                  <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years"
+                  )}
+                </Typography>
+
+                 <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years"
+                  )}
+                </Typography>
+                 <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External3.name}
+                    value={form9External3.value}
+                    placeholder="Enter total publications"
                   />
                 </FormControl>
               </Grid>

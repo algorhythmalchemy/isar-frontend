@@ -154,7 +154,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "The Institution has clearly stated its vision and mission which are  aligned with the Institutional Development Plan (IDP) / strategic plan through: "
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -162,17 +162,15 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                   value={form7Field1.value}
                   options={[
                     t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
+                      " The IDP/strategic plan along with long-term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
                     ),
                     t(
                       "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
                     ),
                     t(
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
+                      "Special focus given in IDP for Multi-disciplinary programs and Research"
                     ),
-                    t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    ),
+                
                   ]}
                 />
               </Grid>

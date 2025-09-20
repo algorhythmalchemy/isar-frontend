@@ -168,7 +168,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -297,8 +297,52 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 />
               </Grid>
 
-              {/* Supporting Docs */}
+              {/* 10.1.2.3 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "10.1.2.3 Does HEI have a sustainability centre or equivalent in the campus?"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  QuestionId="10.3"
+                  name="form10Field12"
+                  value={form10Field12.value}
+                  otherDetailsName={"form10OtherMeasureDetails"}
+                  options={[
+                    t(
+                      "Yes, fully functional with dedicated staff and resources"
+                    ),
+                    t("Yes, exists but with limited functionality"),
+                    t("No, such a centre or body does not exist"),
+                  ]}
+                />
+              </Grid>
 
+              {/* 10.1.2.4 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "10.1.2.4 Does HEI have a sustainability centre or equivalent in the campu?"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  QuestionId="10.3"
+                  name="form10Field12"
+                  value={form10Field12.value}
+                  otherDetailsName={"form10OtherMeasureDetails"}
+                  options={[
+                    t("Solar energy/Wind energy"),
+                    t("Biogas plant"),
+                    t("Wheeling to the Grid"),
+                    t("Sensor-based energy conservation"),
+                    t("Use of LED bulbs/ power efficient equipment"),
+                    t("Any other, please specify"),
+                  ]}
+                />
+              </Grid>
+
+              {/* Supporting Docs */}
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -308,6 +352,9 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                         {[
                           "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
                           "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
+                          "Relevant supporting document for selected option(s)",
+                          "Annual reports mentioning the activities conducted by sustainability centre or equivalent",
+                          "Sanction Letter and Utilization Certificate of sustainability research projects"
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -461,14 +508,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   name="form10Field12"
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
-                  options={[
-                    t("Solar energy"),
-                    t("Biogas plant"),
-                    t("Wheeling to the Grid"),
-                    t("Sensor-based energy conservation"),
-                    t("Use of LED bulbs/ power efficient equipment"),
-                    t("Any other, please specify"),
-                  ]}
+                  options={[t("More than 5"), t("3–5"), t("1–2"), t("None")]}
                 />
               </Grid>
             </Grid>

@@ -113,6 +113,27 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.ISAR_LEAGAL_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  [routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_TEACHER_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
   [routes?.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
     guestOnly: false,
     protected: true,

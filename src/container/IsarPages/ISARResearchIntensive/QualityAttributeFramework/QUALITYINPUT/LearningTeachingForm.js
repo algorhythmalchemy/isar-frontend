@@ -373,6 +373,7 @@ export default function LearningSectionForm({
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
+                    t("Doctoral committee constitution"),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -408,6 +409,7 @@ export default function LearningSectionForm({
                     t("Bridge Courses"),
                     t("Advanced Courses"),
                     t("Language Proficiency Courses"),
+                    t("Research proposal /publications writing Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
                   ]}
@@ -444,6 +446,9 @@ export default function LearningSectionForm({
                     t("Re-totaling"),
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
+                    t("Delay in thesis evaluation"),
+                    t("Change of Guide"),
+                    t("Extension of Ph.D tenure"),
                   ]}
                 />
               </Grid>

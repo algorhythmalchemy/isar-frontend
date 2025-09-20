@@ -248,11 +248,33 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("1.1 Outcome-based curriculum")}
               </Typography>
+              <br />
               {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1.name}
+                value={form1Curriculum1.value}
+              />
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
+              )}
+            </FormControl>
+            <br />
+            <br />
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "1.1.2 Does the institution offer research-focused UG/PG programs"
               )}
             </Typography>
             <FormControl
@@ -273,7 +295,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
+                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs \n\nAdvanced research lab/instrumentation center/certified labs" />
                 </Box>
                 <SupportingDocument
                   QuestionId={"1.1"}

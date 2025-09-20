@@ -218,7 +218,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs, Activities and Festivals")}
+                {t("6.1 Domain-related Clubs and Activities")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -234,11 +234,12 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Multi–disciplinary Clubs"),
                     t(
-                      "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
+                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
@@ -647,7 +648,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                    "6.6.1 Community focused  social awareness activities conducted by the institution on communities can be illustrated through"
                   )}
                 </Typography>
 
@@ -656,6 +657,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
+                     t("Multidisciplinary  focused environmental Sustainability Projects"),
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),
@@ -668,7 +670,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    t("Any other to be specified (Social awareness and impact level to be added)"),
                   ]}
                 />
               </Grid>
