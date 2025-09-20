@@ -234,7 +234,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                      "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -274,7 +274,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                      "Involvement of local Cultural/Professional organizations in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -641,7 +641,10 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    t(" Vocational training"),
+                    t(
+                      " Any other to be specified (Social awareness and impact level to be added)"
+                    ),
                   ]}
                   QuestionId="6.6.1"
                 />

@@ -479,10 +479,10 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
                 </Typography>
-                <AutoFieldText
+                {/* <AutoFieldText
                   name={form3Infrastructure2.name}
                   value={form3Infrastructure2.value}
-                />
+                /> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -534,7 +534,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -620,7 +620,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
@@ -631,12 +631,12 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3InfrastructuresCM1.name}
                     value={form3InfrastructuresCM1.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -747,12 +747,12 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   }
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure41.name}
                     value={form3Infrastructure41.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
@@ -799,7 +799,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -883,7 +883,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

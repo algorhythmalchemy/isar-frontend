@@ -40,6 +40,11 @@ const GovernanceAndAdministrationATC = ({
       collaborationId: "collab_industry_community",
       label: "Industry / Community collaboration",
     },
+    {
+      collaborationId: "collab_special_collaborations",
+      label:
+        "Special collaborations to overcome disadvantage of Rural and remote location ",
+    },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -393,9 +398,15 @@ const GovernanceAndAdministrationATC = ({
                     t(
                       "Organizing pooled campus interviews / Job Fair/Placement Drives"
                     ),
+                    t(
+                      "Special efforts for employability of students from Rural and Remote locations "
+                    ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    t(
+                      "Special efforts for employability of students from Rural and Remote locations "
+                    ),
+                    t("Any other employability related initiatives "),
                   ]}
                 />
               </Grid>

@@ -1827,7 +1827,7 @@ const QAFEAC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push("/isar/affiliatecollege/extendedprofile/");
+            router.push(routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           Go Back

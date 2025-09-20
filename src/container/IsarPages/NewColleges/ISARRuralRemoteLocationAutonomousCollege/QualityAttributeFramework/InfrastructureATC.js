@@ -397,7 +397,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "Percentage expenditure for purchase/subscription of books, e-books and digital resources/offline digital books during last three years (INR in lakhs)"
               )}
             </Typography>
             {/* <AutoFieldText
@@ -407,7 +407,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources//offline digital books added (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -551,9 +551,9 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 t("Membership/subscription of e – Shodh Sindhu"),
                 t("Discipline-specific Databases"),
                 t("Plagiarism Check software"),
-                t("Licensed statistical software"),
+                t("Licensed or Open Source Statistical Software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                t("Any other to be specified  "),
               ]}
             />
           </CardContent>
