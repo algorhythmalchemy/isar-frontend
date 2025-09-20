@@ -199,10 +199,10 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                   "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
-              <AutoFieldText
+              {/* <AutoFieldText
                 name={form8Student1.name}
                 value={form8Student1.value}
-              />
+              /> */}
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -235,7 +235,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -287,7 +287,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -303,12 +303,12 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -316,10 +316,10 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                   "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                 )}
               </Typography>
-              <AutoFieldText
+              {/* <AutoFieldText
                 name={form8Student2.name}
                 value={form8Student2.value}
-              />
+              /> */}
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -353,7 +353,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>Supporting Document</Typography>
                 <HelpTooltip
@@ -406,7 +406,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -456,7 +456,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -499,14 +499,14 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.4 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -578,7 +578,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

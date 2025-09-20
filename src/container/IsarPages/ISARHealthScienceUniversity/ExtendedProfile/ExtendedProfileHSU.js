@@ -64,7 +64,7 @@ const ExtendedProfileHSU = () => {
         sd_lastThreeYearStudentsCount: [
           {
             purpose: values?.studentFileDesc,
-            fileId: values?.studentMediaId,
+            fileId: values?.studentMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.studentMediaId}`,
             questionId: `opt-${values?.studentMediaId}`,
             previewUrl: values?.studentPreviewUrl,
@@ -82,7 +82,7 @@ const ExtendedProfileHSU = () => {
         sd_lastThreeYearTeachersCount: [
           {
             purpose: values?.teacherFileDesc,
-            fileId: values?.teacherMediaId,
+            fileId: values?.teacherMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.teacherMediaId}`,
             questionId: `opt-${values?.teacherMediaId}`,
             previewUrl: values?.teacherPreviewUrl,
@@ -94,7 +94,7 @@ const ExtendedProfileHSU = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            fileId: values?.noRepeatTeacherMediaId,
+            fileId: values?.noRepeatTeacherMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
@@ -107,7 +107,7 @@ const ExtendedProfileHSU = () => {
           .filter((file) => file.mediaId && file.description)
           .map((file) => ({
             purpose: file.description,
-            fileId: file.mediaId,
+            fileId: file.mediaId || "dsfasdfasdfawef1",
             optionId: `opt-${file.mediaId}`,
             questionId: `opt-${file.mediaId}`,
             previewUrl: file.previewUrl,
@@ -121,7 +121,7 @@ const ExtendedProfileHSU = () => {
     submitExtendedProfile(payload, InstId)
       .then((res) => {
         notify({
-          message: res?.message || "Submitted Successfully",
+          message: res?.message || `${t("Submitted Successfully")}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -134,7 +134,7 @@ const ExtendedProfileHSU = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: err?.message || `${t("Something went wrong")}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -257,23 +257,31 @@ const ExtendedProfileHSU = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
     <FormikProvider value={formik}>
       <Box p={2}>
-        <GlobalNotesCard
-          noteHeading={t("Extended Profile")}
+        {/* <GlobalNotesCard
+          noteHeading={t("Basic Questions")}
           noteTitle={t("Essential Note")}
           noteItems={noteItems}
-        />
+        /> */}
+        <Typography variant="h6">Basic Questions</Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "1. Number of students on roll year-wise during the last three years"
+                "Number of students on roll year-wise during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -287,7 +295,7 @@ const ExtendedProfileHSU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -313,11 +321,16 @@ const ExtendedProfileHSU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -332,7 +345,7 @@ const ExtendedProfileHSU = () => {
                   namepreviewUrl="studentPreviewUrl"
                   nameFile="studentMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -340,7 +353,7 @@ const ExtendedProfileHSU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "2. Number of full-time teachers on rolls year-wise during the last three years"
+                "Number of full-time teachers on rolls year-wise during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -354,7 +367,7 @@ const ExtendedProfileHSU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -380,26 +393,31 @@ const ExtendedProfileHSU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="teacher"
-                    namePurpose="teacherFileDesc"
-                    namepreviewUrl="teacherPreviewUrl"
-                    nameFile="teacherMediaId"
-                  />
-                </Grid>
               </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="teacher"
+                  namePurpose="teacherFileDesc"
+                  namepreviewUrl="teacherPreviewUrl"
+                  nameFile="teacherMediaId"
+                />
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -407,7 +425,7 @@ const ExtendedProfileHSU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
+                "Number of full-time teachers on rolls (without repeat count) during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -424,7 +442,7 @@ const ExtendedProfileHSU = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Number of full-time teachers"
+                  placeholder={t("Number of full-time teachers")}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -435,28 +453,34 @@ const ExtendedProfileHSU = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="noRepeatTeacher"
-                    namePurpose="noRepeatTeacherFileDesc"
-                    namepreviewUrl="noRepeatTeacherPreviewUrl"
-                    nameFile="noRepeatTeacherMediaId"
-                  />
-                </Grid>
               </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="noRepeatTeacher"
+                  namePurpose="noRepeatTeacherFileDesc"
+                  namepreviewUrl="noRepeatTeacherPreviewUrl"
+                  nameFile="noRepeatTeacherMediaId"
+                />
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -464,7 +488,7 @@ const ExtendedProfileHSU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "4. Number of courses (without repeat count) across all the programmes during the last three years."
+                "Number of courses (without repeat count) across all the programmes during the last three years."
               )}
               <HelpTooltip
                 title={
@@ -490,13 +514,19 @@ const ExtendedProfileHSU = () => {
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
                   }
+                  // helperText={
+                  //   formik.touched.numberOfCoursesWithoutRepeatCount &&
+                  //   formik.errors.numberOfCoursesWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     formik.errors.numberOfCoursesWithoutRepeatCount
+                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -531,7 +561,9 @@ const ExtendedProfileHSU = () => {
                         ]);
                       } else {
                         notify({
-                          message: "You can upload a maximum of 5 files.",
+                          message: `${t(
+                            "You can upload a maximum of 5 files."
+                          )}`,
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",
@@ -544,15 +576,15 @@ const ExtendedProfileHSU = () => {
                     {t("Add Document")}
                   </Button>
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
-            <Button variant="outlined" onClick={handleBack}>
+            {/* <Button variant="outlined" onClick={handleBack}>
               {t("Back")}
-            </Button>
+            </Button> */}
             <Button
               type="submit"
               variant="contained"

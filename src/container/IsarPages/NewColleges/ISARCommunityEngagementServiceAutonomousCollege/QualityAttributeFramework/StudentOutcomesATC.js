@@ -47,6 +47,12 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form8Student3Doc, errorForm8Student3Doc] =
     useField("form8Student3Doc");
 
+  const [form8Student23New, errorForm8Student23New] =
+    useField("form8Student23New");
+
+  const [form8Student31New, errorForm8Student31New] =
+    useField("form8Student31New");
+
   const [form8Student4Doc, errorForm8Student4Doc] =
     useField("form8Student4Doc");
 
@@ -371,6 +377,32 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 option={["Number of students who graduated"]}
               />
             </Box>
+            <Box sx={{ mb: 3 }}>
+              <Typography gutterBottom>
+                {t(
+                  "8.2.3 Percentage of students employed in community service and in NGOs"
+                )}
+              </Typography>
+              {/* <FormControl fullWidth sx={{ mb: 3 }}>
+              <AutoFieldText
+                name={form8Student2.name}
+                value={form8Student2.value}
+              />
+            </FormControl> */}
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.2.3.1 Number of students employed in community service and in NGOs durig the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student23New.name}
+                value={form8Student23New.value}
+                option={[
+                  "Number of students employed in community service and in NGOs during the last three years",
+                ]}
+                label="Academic year"
+              />
+            </Box>
             {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
@@ -471,6 +503,21 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form8Student31.name}
                     value={form8Student31.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid>
+                <Typography>
+                  {t(
+                    "8.3.3 Number of external Awards and Recognitions for, community and services areas Communal harmony, litigation free community, crime free etc., received by the students during the last three years."
+                  )}
+                </Typography>
+                {/* 8.3.2 sports & extended curricular */}
+                <FormControl sx={{ mb: 3 }}>
+                  <InputTextField
+                    name={form8Student31New.name}
+                    value={form8Student31New.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>

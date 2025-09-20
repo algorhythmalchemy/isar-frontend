@@ -16,6 +16,18 @@ const TECIntialValues = {
   form1Curriculum42: "",
   form1Curriculum43: "",
   form1Curriculum44: "",
+  form1Curriculum44New: "",
+  form1Curriculum81New: "",
+  form2Faculty6New: "",
+  form2Faculty9New: "",
+  form4Financial24New: "",
+  form8Student31New: [{ year1: "", year2: "", year3: "" }],
+  form8Student23New: [{ year1: "", year2: "", year3: "" }],
+  form10Field12New: "",
+  form10Field12New1: "",
+  form10Field12New2: "",
+  form10Field12New3: "",
+  form10Field12New4: "",
   form1Curriculum45: "",
   form1Curriculum4Doc: [
     {

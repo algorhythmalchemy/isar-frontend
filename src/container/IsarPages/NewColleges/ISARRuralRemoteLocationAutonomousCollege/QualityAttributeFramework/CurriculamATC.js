@@ -337,8 +337,9 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     options={[
                       t("Students"),
                       t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
+                      t("Employers / Local Industry"),
+                      t("Alumni  "),
+                      t("Representatives from Local bodies"),
                     ]}
                   />
                 </FormControl>

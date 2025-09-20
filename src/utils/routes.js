@@ -75,6 +75,16 @@ const routes = {
   ISAR_LE_UNIVERSITY_STUDENT_DETAILS:
     "/isar/legaleducationuniversity/studentdetails",
 
+  // ISAR - Skill University
+  ISAR_SK_UNIVERSITY_DASHBOARD: "/isar/skilluniversity/isardashboard",
+  ISAR_SK_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/skilluniversity/profileofuniversity",
+  ISAR_SK_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/skilluniversity/executivesummary",
+  ISAR_SK_UNIVERSITY_EXTENDED_PROFILE: "/isar/skilluniversity/extendedprofile",
+  ISAR_SK_UNIVERSITY_QAF: "/isar/skilluniversity/qaf",
+  ISAR_SK_UNIVERSITY_STUDENT_DETAILS: "/isar/skilluniversity/studentdetails",
+
   // ISAR - Affiliate College
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
   ISAR_COLLEGE_PROFILE_OF_COLLEGE:
