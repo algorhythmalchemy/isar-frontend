@@ -209,6 +209,8 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
+                    t("Community Service Learning (CSL)"),
+                    t("Community-immersed Learning (CIL)"),
                     t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
                     t("Technology-based learning"),
@@ -299,7 +301,10 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry experts"),
+                    t("Lectures from Industry/micro business expert "),
+                    t(
+                      "Interfacing Gramodyog Vikas Yojana (KVIC) & Central Cottage Industries Corporation Limited"
+                    ),
                     t(
                       "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
                     ),

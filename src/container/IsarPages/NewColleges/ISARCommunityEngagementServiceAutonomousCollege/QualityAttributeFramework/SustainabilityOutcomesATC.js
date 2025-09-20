@@ -41,10 +41,20 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
-
+  form10Field12New;
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+  const [form10Field12New, errorForm10Field12New] =
+    useField("form10Field12New"); // []
+  const [form10Field12New1, errorForm10Field12New1] =
+    useField("form10Field12New1"); // []
+  const [form10Field12New2, errorForm10Field12New2] =
+    useField("form10Field12New2"); // []
+  const [form10Field12New3, errorForm10Field12New3] =
+    useField("form10Field12New3"); // []
+  const [form10Field12New4, errorForm10Field12New4] =
+    useField("form10Field12New4"); // []
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -175,7 +185,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities/Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -290,6 +300,104 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   label={t("Academic Year")}
                 />
               </Grid>
+
+              <CardContent>
+                <Box sx={{ display: "flex" }}>
+                  {/* <Typography variant="h6">
+                    {t("10.3 Progressing towards Net Zero")}
+                  </Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Diesel generator set as backup cannot be considered in this metric",
+                          // "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  /> */}
+                </Box>
+                <Grid container direction="column" spacing={2}>
+                  <Grid size={{ xs: 12 }}>
+                    <Typography variant="body1" gutterBottom>
+                      {t(
+                        "10.1.3 Initiatives taken by the HEI to improve community environmental quality"
+                      )}
+                    </Typography>
+                    <MultiSelectCheckboxField
+                      QuestionId="10.3"
+                      name="form10Field12"
+                      value={form10Field12New.value}
+                      otherDetailsName={"form10OtherMeasureDetails"}
+                      options={[
+                        t("reduced pollution"),
+                        t("increased green cover"),
+                        t("improved waste management"),
+                        t("reduction in carbon footprint/energy usage"),
+                      ]}
+                    />
+                  </Grid>
+                </Grid>
+                <Grid container direction="column" spacing={2}>
+                  <Grid size={{ xs: 12 }}>
+                    <Typography variant="body1" gutterBottom>
+                      {t(
+                        "10.1.4 HEI’s intervention led to green livelihood opportunities in the community"
+                      )}
+                    </Typography>
+                    <MultiSelectCheckboxField
+                      QuestionId="10.3"
+                      name="form10Field12"
+                      value={form10Field12New1.value}
+                      otherDetailsName={"form10OtherMeasureDetails"}
+                      options={[
+                        t("organic farming"),
+                        t("solar technician roles"),
+                        t("agriculture entrepreneur"),
+                        t("Any other specify"),
+                      ]}
+                    />
+                  </Grid>
+                </Grid>
+                <Grid container direction="column" spacing={2}>
+                  <Grid size={{ xs: 12 }}>
+                    <Typography variant="body1" gutterBottom>
+                      {t(
+                        "10.1.5 Economic benefits to community members as a result of sustainability programs"
+                      )}
+                    </Typography>
+                    <MultiSelectCheckboxField
+                      QuestionId="10.3"
+                      name="form10Field12"
+                      value={form10Field12New3.value}
+                      otherDetailsName={"form10OtherMeasureDetails"}
+                      options={[
+                        t("reduced energy bills"),
+                        t("increased income from eco-friendly enterprises"),
+                        t("Any other specify"),
+                      ]}
+                    />
+                  </Grid>
+                </Grid>
+                <Grid container direction="column" spacing={2}>
+                  <Grid size={{ xs: 12 }}>
+                    <Typography variant="body1" gutterBottom>
+                      {t(
+                        "10.1.6 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability"
+                      )}
+                    </Typography>
+                    <MultiSelectCheckboxField
+                      QuestionId="10.3"
+                      name="form10Field12"
+                      value={form10Field12New4.value}
+                      otherDetailsName={"form10OtherMeasureDetails"}
+                      options={[t("Yes"), t("No")]}
+                    />
+                  </Grid>
+                </Grid>
+              </CardContent>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -446,7 +554,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind Energy"),
                     t("Biogas plant"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
@@ -476,7 +584,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
+                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -490,6 +598,28 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Use of electric vehicles"),
                   ]}
                 />
+              </Grid>
+            </Grid>
+          </CardContent>
+          <CardContent>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "10.4.2 Number of local schools, local firm, or households replicated any green models demonstrated by the HEI?"
+                  )}
+                </Typography>
+                {/* <MultiSelectCheckboxField
+                  QuestionId="10.4"
+                  name="form10Field13"
+                  value={form10Field13.value}
+                  options={[
+                    t("Green Audit"),
+                    t("Energy Audit"),
+                    t("Maintaining Clean and Green Campus"),
+                    t("Use of electric vehicles"),
+                  ]}
+                /> */}
               </Grid>
             </Grid>
           </CardContent>
