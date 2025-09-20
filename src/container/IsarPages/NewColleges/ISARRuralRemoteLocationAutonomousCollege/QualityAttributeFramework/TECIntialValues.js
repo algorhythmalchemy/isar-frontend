@@ -276,6 +276,8 @@ const TECIntialValues = {
   form7Field10: [],
   form7Field10OtherDetails: "",
   form7Field11: [],
+  form10Field14: "",
+  form10Field15: "",
   // form7Field11Doc: [
   //   { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
   // ],
