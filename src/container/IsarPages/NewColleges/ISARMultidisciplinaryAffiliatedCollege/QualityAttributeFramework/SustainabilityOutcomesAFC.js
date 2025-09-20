@@ -170,7 +170,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1  Community Activities/Promotion of SDGs ")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -474,7 +474,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                    "The facilities for alternate sources of energy and energy conservation measures in the institution include:"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -483,9 +483,8 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind Energy"),
                     t("Biogas plant"),
-                    t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),

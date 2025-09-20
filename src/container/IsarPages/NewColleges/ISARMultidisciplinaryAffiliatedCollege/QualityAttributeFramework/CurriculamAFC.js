@@ -44,6 +44,11 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1CurriculumFeedback, errorForm1CurriculumFeedback] = useField(
     "form1CurriculumFeedback"
   );
+   const [form1CurriculumAcademicNwe1, errorForm1CurriculumAcademicNwe1] = useField(
+    "form1CurriculumAcademicNwe1"
+  );
+
+  
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -157,6 +162,20 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+                <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.1.2 Number of Certificate courses (non credit) with multidisciplinary focus"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1CurriculumAcademicNwe1.name}
+                    value={form1CurriculumAcademicNwe1.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
