@@ -42,6 +42,7 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 import routes from "@/utils/routes";
+import TECIntialValues from "./TECIntialValues";
 
 // Section A Forms
 const CurriculamATC = lazy(() => import("./CurriculamATC"));
@@ -1151,7 +1152,7 @@ const stepSchemas = [
   // }),
 ];
 
-const QAFATC = () => {
+const QCEAU = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -2377,7 +2378,7 @@ const QAFATC = () => {
       </Box>
       <Formik
         initialValues={{
-          ...valuesA,
+          ...TECIntialValues,
         }}
         validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}

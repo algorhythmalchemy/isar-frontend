@@ -38,6 +38,14 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
+
+  const [form1Curriculum1New1, errorForm1Curriculum1New1] = useField(
+    "form1Curriculum1New1"
+  );
+  const [form1Curriculum1New2, errorForm1Curriculum1New2] = useField(
+    "form1Curriculum1New2"
+  );
+
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
@@ -272,6 +280,42 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <YesNoField
                 name={form1Curriculum1.name}
                 value={form1Curriculum1.value}
+              />
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
+              )}
+            </FormControl>
+
+            <Typography gutterBottom>
+              {t("Does the curriculum framework")}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New1.name}
+                value={form1Curriculum1New1.value}
+              />
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
+              )}
+            </FormControl>
+
+            <Typography gutterBottom>
+              {t("Does the curriculum framework")}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New2.name}
+                value={form1Curriculum1New2.value}
               />
               {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
