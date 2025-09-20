@@ -251,7 +251,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {t("9.1 External Research Grants (Increase the score)")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -260,6 +260,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                         "Grants other than research projects not to be considered",
                         "Sponsorship to conferences / seminars, etc. to be avoided",
                         "The duration of the grant period should fall within the assessment period",
+                        "Recognition letter from the respective awarding agency",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -302,6 +303,23 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   name={form9External14.name}
                   value={form9External14.value}
                   option={["Grants (INR in Lakhs)"]}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.1.3 Number of department and labs recognized for external funding DST-FIST, DRDO, CoE, UGC-SAP etc., during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External14.name}
+                  value={form9External14.value}
+                  option={[
+                    "Number of department and labs recognized for external funding DST FIST, DRDO, CoE, UGC-SAP etc)",
+                  ]}
                 />
               </Grid>
 

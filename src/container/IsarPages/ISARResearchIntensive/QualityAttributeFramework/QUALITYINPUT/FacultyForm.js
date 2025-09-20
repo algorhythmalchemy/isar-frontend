@@ -211,6 +211,7 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                       "Honorary Doctorate Degrees are not to be included/considered",
                       "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                       "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
+                      "Faculty with Research experience means – faculty with funded projects, PDF, experience from research organisation/institutes"
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -386,6 +387,32 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                   />
                 </FormControl>
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3 Percentage of teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3.1 Number of full-time teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty3.name}
+                    value={form2Faculty3.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty5.name}
+                    value={form2Faculty5.value}
+                  />
+                </FormControl> */}
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -552,7 +579,8 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                     title={
                       <ul>
                         {[
-                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
+                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online), including programs with research focus certified by the competent authority",
+                          "e-copies of certificate for completing training programs with research focus",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
@@ -651,6 +679,34 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                   />
                 </FormControl>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty11.name}
+                    value={form2Faculty11.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3.1 Number of full-time teachers who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty12.name}
+                    value={form2Faculty12.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
 
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -659,7 +715,8 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                     title={
                       <ul>
                         {[
-                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
+                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online), including programs with research focus certified by the competent authority",
+                          "e-copies of certificate for completing training programs with research focus",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
