@@ -17,6 +17,13 @@ import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import routes from "@/utils/routes";
 
+// MUI Dialog imports (added)
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import Typography from "@mui/material/Typography";
+
 // ----- DATA -----
 const instituteTypes = [
   { label: "University", value: 1 },
@@ -163,6 +170,9 @@ const InstituteForm = () => {
 
   const [surveyFetched, setSurveyFetched] = useState(false);
 
+  // Dialog state (added)
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
   const formik = useFormik({
     initialValues: {
       instituteType: "",
@@ -274,6 +284,23 @@ const InstituteForm = () => {
     }
   };
 
+  // Confirm dialog handlers (added)
+  const openConfirmDialog = (e) => {
+    // prevent default form submit when the button is clicked
+    if (e && e.preventDefault) e.preventDefault();
+    setConfirmOpen(true);
+  };
+
+  const handleConfirm = async () => {
+    setConfirmOpen(false);
+    // use formik.submitForm to trigger validation + onSubmit
+    await formik.submitForm();
+  };
+
+  const handleCancel = () => {
+    setConfirmOpen(false);
+  };
+
   return (
     <Box p={2}>
       <form onSubmit={formik.handleSubmit}>
@@ -370,10 +397,13 @@ const InstituteForm = () => {
           <Grid size={{ xs: 12 }} alignItems={"flex-end"}>
             <Box display="flex" justifyContent="flex-end">
               <Button
-                type="submit"
+                // changed to type="button" so we open confirmation dialog first
+                type="button"
                 variant="contained"
                 size="large"
                 endIcon={<ArrowForwardIcon />}
+                onClick={openConfirmDialog}
+                // keep original comment lines intact (no functional change to other logic)
                 // disabled={!(formik.isValid && formik.dirty)}
                 // disabled={!(formik.isValid && formik.dirty) || !surveyFetched}
               >
@@ -383,6 +413,35 @@ const InstituteForm = () => {
           </Grid>
         </Grid>
       </form>
+
+      {/* Confirmation Dialog (added) */}
+      <Dialog
+        open={confirmOpen}
+        onClose={handleCancel}
+        aria-labelledby="confirm-save-dialog-title"
+      >
+        <DialogTitle id="confirm-save-dialog-title">
+          Confirm Submission
+        </DialogTitle>
+        <DialogContent>
+          <Typography>
+            choice once selected by the institution cannot be edited. Please
+            make sure the correct choice before moving forward.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCancel} disabled={formik.isSubmitting}>
+            Cancel
+          </Button>
+          <Button
+            onClick={handleConfirm}
+            variant="contained"
+            disabled={formik.isSubmitting}
+          >
+            Confirm
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };
