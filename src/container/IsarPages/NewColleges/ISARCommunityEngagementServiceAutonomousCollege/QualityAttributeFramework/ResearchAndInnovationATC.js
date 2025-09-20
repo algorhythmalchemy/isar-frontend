@@ -54,7 +54,8 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form9External73, errorForm9External73] = useField("form9External73");
   // const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
-  // const [form9External76, errorForm9External76] = useField("form9External76");
+  const [form9External14New, errorForm9External14New] =
+    useField("form9External14New");
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
@@ -248,6 +249,22 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   option={["Grants (INR in Lakhs)"]}
                 />
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "3. Number of projects in collaboration with community-based participatory research."
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External14New.name}
+                  value={form9External14New.value}
+                  option={[
+                    "Number of projects in collaboration with Community- based participatory research",
+                  ]}
+                />
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -391,6 +408,20 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography sx={{ mb: 2 }}>
                   {t(
                     "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External21.name}
+                    value={form9External21.value}
+                    placeholder="Enter total books/publications"
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3. No of publication focusing on social science research, water, health, climate change, crisis"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -582,7 +613,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.4.1 Number of consultancy projects and their revenue during the last three years"
+                    "9.4.1 Number of community based consultancy projects and their revenue during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -590,7 +621,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1.1 Number of consultancy projects year-wise during the last three years"
+                    "9.4.1.1 Number of community based consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -622,12 +653,12 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.4.2 Number of training and social welfare programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.2.1 Number of training programmes year-wise during the last three years"
+                    "9.4.2.1 Number of training and social welfare programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>

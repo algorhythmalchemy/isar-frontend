@@ -32,14 +32,16 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
-  { id: 3, label: "Smart classrooms" },
-  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
-  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
-  { id: 6, label: "Sports facilities" },
-  { id: 7, label: "Playgrounds" },
-  { id: 8, label: "Separate, clean washrooms for girls & boys" },
-  { id: 9, label: "Potable drinking water facilities", type: "radio" },
-  { id: 10, label: "Ladies Common Room" },
+  { id: 3, label: "Facilities/Resources sharing with community" },
+  { id: 4, label: "Infrastructure/facilities for social wellbeing training" },
+  { id: 5, label: "Smart classrooms" },
+  { id: 6, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
+  { id: 7, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
+  { id: 8, label: "Sports facilities" },
+  { id: 9, label: "Playgrounds" },
+  { id: 10, label: "Separate, clean washrooms for girls & boys" },
+  { id: 11, label: "Potable drinking water facilities", type: "radio" },
+  { id: 12, label: "Ladies Common Room" },
 ];
 
 const table2 = [
@@ -311,7 +313,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) "
               )}
             </Typography>
             <Box

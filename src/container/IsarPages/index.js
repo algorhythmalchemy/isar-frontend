@@ -19,12 +19,24 @@ function IsarPages() {
         res?.institutionType?.toLowerCase() === ATTRIBUTE_TYPE?.COLLEGE
       ) {
         if (res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AFFILIATE) {
-          router.push(`${routes?.ISAR_COLLEGE_EXTENDED_PROFILE}`);
+          if (res?.instituteDiscipline?.toLowerCase() === "legal education") {
+            router.push(`${routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE}`);
+          } else if (res?.instituteDiscipline?.toLowerCase() === "general") {
+            router.push(`${routes?.ISAR_COLLEGE_EXTENDED_PROFILE}`);
+          } else if (
+            res?.instituteDiscipline?.toLowerCase() === "teacher education"
+          ) {
+            router.push(`${routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE}`);
+          }
         } else if (
           res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AUTONOMOUS ||
           res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.STANDALONE
         ) {
-          router.push(`${routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE}`);
+          if (res?.instituteDiscipline?.toLowerCase() === "legal education") {
+            router.push(`${routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE}`);
+          } else if (res?.instituteDiscipline?.toLowerCase() === "general") {
+            router.push(`${routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE}`);
+          }
         }
       }
     } catch (error) {

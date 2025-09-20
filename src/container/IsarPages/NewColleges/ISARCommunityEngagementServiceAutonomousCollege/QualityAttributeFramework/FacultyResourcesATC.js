@@ -40,6 +40,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
     useField("form2Faculty4Doc");
   const [form2Faculty5, errorForm2Faculty5] = useField("form2Faculty5");
   const [form2Faculty6, errorForm2Faculty6] = useField("form2Faculty6");
+  const [form2Faculty6New, errorForm2Faculty6New] =
+    useField("form2Faculty6New");
+
+  const [form2Faculty9New, errorForm2Faculty9New] =
+    useField("form2Faculty9New");
+
   const [form2Faculty7Doc, errorForm2Faculty7Doc] =
     useField("form2Faculty7Doc");
   const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
@@ -404,6 +410,34 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.2.3 Percentage of teachers having Experience in community engagement"
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty5.name}
+                    value={form2Faculty5.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.2.3.1 Number of full-time teachers having Experience in community engagement"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty6New.name}
+                    value={form2Faculty6New.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -537,7 +571,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -660,6 +694,34 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    " 2.3.3 Percentage of faculty who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE) "
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty8.name}
+                    value={form2Faculty8.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.3.3.1 Number of faculty members who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE):"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty9New.name}
+                    value={form2Faculty9New.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

@@ -40,6 +40,14 @@ const GovernanceAndAdministrationATC = ({
       collaborationId: "collab_industry_community",
       label: "Industry / Community collaboration",
     },
+    {
+      collaborationId: "collab_collaboration_programs",
+      label: "Community & Services collaboration programs with NGO",
+    },
+    {
+      collaborationId: "collab_community_service",
+      label: "Collaborative programs for community service",
+    },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -179,6 +187,13 @@ const GovernanceAndAdministrationATC = ({
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">
+                    {t(
+                      "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                    )}
+                  </Typography>
+                </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
@@ -199,6 +214,9 @@ const GovernanceAndAdministrationATC = ({
                     ),
                     t(
                       "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                    ),
+                    t(
+                      "Special focus given in IDP for community and services oriented programs and Research"
                     ),
                   ]}
                 />

@@ -42,6 +42,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form2Faculty6, errorForm2Faculty6] = useField("form2Faculty6");
   const [form2Faculty7Doc, errorForm2Faculty7Doc] =
     useField("form2Faculty7Doc");
+
+  const [form2FacultyRes223, errorForm2FacultyRes223] =
+    useField("form2FacultyRes223");
+  const [form2FacultyRes2231, errorForm2FacultyRes2231] =
+    useField("form2FacultyRes2231");
+
   const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
   const [form2Faculty9, errorForm2Faculty9] = useField("form2Faculty9");
   const [form2Faculty10Doc, errorForm2Faculty10Doc] =
@@ -50,6 +56,11 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form2Faculty12, errorForm2Faculty12] = useField("form2Faculty12");
   const [form2Faculty13Doc, errorForm2Faculty13Doc] =
     useField("form2Faculty13Doc");
+
+  const [form2FacultyRes233, errorForm2FacultyRes233] =
+    useField("form2FacultyRes233");
+  const [form2FacultyRes2331, errorForm2FacultyRes2331] =
+    useField("form2FacultyRes2331");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -135,6 +146,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
             ]
           );
 
+          // 2.2.3 Industry/Research Experience
+          setFieldValue(
+            "form2FacultyRes2231",
+            res?.facultyQualityResearchExpDto?.teachersWithIndustryOrResearchExperienceCount ?? ""
+          );
+
           // 2.3 Faculty Development
           // 2.3.1 Teachers in development programs
           // setFieldValue(
@@ -180,6 +197,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+
+          // 2.3.3 Programs with Research Focus
+          setFieldValue(
+            "form2FacultyRes2331",
+            res?.facultyDevelopmentResearchDto?.teachersInResearchProgramsCount ?? ""
+          );
         } else {
           console.error("No data found");
         }
@@ -223,28 +246,10 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
-                      "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included/considered",
-                      "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
-                      "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-                {/* <HelpTooltip
+                <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -253,19 +258,14 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                         "Honorary Doctorate Degrees are not to be included/considered",
                         "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                         "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
+                        "Faculty with Research experience means- faculty with funded projects, PDF, experience from research organisation/institutes",
                       ].map((item, index) => (
                         <li key={index}>{t(item)}</li>
                       ))}
                     </ul>
                   }
-                /> */}
-              </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"2.2"}
-                  attributeType={"autonomous"}
                 />
-              </Box> */}
+              </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -279,12 +279,6 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty2.name}
-                    value={form2Faculty2.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -300,80 +294,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of teachers with qualifications and their total experience, certified by the competent authority",
-                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form2Faculty4Doc.value?.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form2Faculty4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
-                      namePurpose={`form2Faculty4Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
-                      }}
-                    />
-                    {form2Faculty4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form2Faculty4Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form2Faculty4Doc.value.length - 1 &&
-                      form2Faculty4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form2Faculty4Doc", "2.2.1.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t("2.2.2 Average Experience")}
@@ -383,12 +304,6 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty5.name}
-                    value={form2Faculty5.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -404,115 +319,46 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of teachers with qualifications and their total experience, certified by the competent authority",
-                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.2.3 Percentage of teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.2.3.1 Number of full-time teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyRes2231.name}
+                    value={form2FacultyRes2231.value}
+                    label={t("Please Enter Number")}
                   />
-                </Box>
-                {form2Faculty7Doc.value?.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form2Faculty7Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
-                      namePurpose={`form2Faculty7Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty7Doc: updated }));
-                      }}
-                    />
-                    {form2Faculty7Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form2Faculty7Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form2Faculty7Doc.value.length - 1 &&
-                      form2Faculty7Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form2Faculty7Doc", "2.2.2.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+                </FormControl>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
-      {/* 2.2 Faculty Development */}
+      {/* 2.3 Faculty Development */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("2.3 Faculty Development")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
-                      "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
-                {/* <HelpTooltip
+                <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -523,29 +369,17 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                /> */}
-              </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"2.3"}
-                  attributeType={"autonomous"}
                 />
-              </Box> */}
+              </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty8.name}
-                    value={form2Faculty8.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -561,94 +395,6 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
-                          "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form2Faculty10Doc.value?.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form2Faculty10Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
-                      namePurpose={`form2Faculty10Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty10Doc: updated }));
-                      }}
-                    />
-                    {form2Faculty10Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form2Faculty10Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form2Faculty10Doc.value.length - 1 &&
-                      form2Faculty10Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form2Faculty10Doc", "2.3.1.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t(
-                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty11.name}
-                    value={form2Faculty11.value}
-                  />
-                </FormControl>
-              </Grid> */}
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -665,80 +411,27 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                 </FormControl>
               </Grid>
 
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
-                          "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.3.3.1 Number of full-time teachers who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyRes2331.name}
+                    value={form2FacultyRes2331.value}
+                    label={t("Please Enter Number")}
                   />
-                </Box>
-                {form2Faculty13Doc.value?.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form2Faculty13Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
-                      namePurpose={`form2Faculty13Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
-                      }}
-                    />
-                    {form2Faculty13Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form2Faculty13Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form2Faculty13Doc.value.length - 1 &&
-                      form2Faculty13Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form2Faculty13Doc", "2.3.2.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+                </FormControl>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>

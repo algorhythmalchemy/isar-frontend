@@ -244,6 +244,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 label={t("Academic Year")}
               />
             </Box>
+
             {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
@@ -296,6 +297,30 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Box>
               ))}
             </Box> */}
+
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years_____"
+                )}
+              </Typography>
+            </Box>
+
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.1  Total number students (first generation learners, girls, marginalised community in) admitted in the  first year of various programmes year-wise, during the last three years "
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student12.name}
+                value={form8Student12.value}
+                option={[
+                  "Number of students (first generation learners, girls, marginalise d community in) admitted in the first year of various programmes ",
+                ]}
+                label={t("Academic Year")}
+              />
+            </Box>
           </CardContent>
         </Card>
       </Grid>

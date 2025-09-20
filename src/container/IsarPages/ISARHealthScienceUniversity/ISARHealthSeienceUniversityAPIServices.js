@@ -22,14 +22,14 @@ import { getAuthToken } from "@/utils/authTokenManager";
 // HEALTH SCIENCE UNIVERSITY - Executive Summary
 export const submitExecutiveSummary = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitExecutiveSummary/${id}`;
+  const path = `healthscience-university/submitExecutiveSummary/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExecutiveSummary = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getExecutiveSummary/${id}`;
+  const path = `healthscience-university/getExecutiveSummary/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -37,14 +37,14 @@ export const getExecutiveSummary = async (id) => {
 // HEALTH SCIENCE UNIVERSITY - Extended Profile
 export const submitExtendedProfile = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitExtendedProfile/${id}`;
+  const path = `healthscience-university/submitExtendedProfile/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExtendedProfile = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getExtendedProfile/${id}`;
+  const path = `healthscience-university/getExtendedProfile/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -54,14 +54,14 @@ export const getExtendedProfile = async (id) => {
 // 1. Curriculum
 export const submitCurriculum = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitCurriculum/${id}`;
+  const path = `healthscience-university/submitCurriculum/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getCurriculum = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getCurriculum/${id}`;
+  const path = `healthscience-university/getCurriculum/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -69,14 +69,14 @@ export const getCurriculum = async (id) => {
 // 2. Faculty Resources
 export const submitFacultyResources = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitFacultyResources/${id}`;
+  const path = `healthscience-university/submitFacultyResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getFacultyResources = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getFacultyResources/${id}`;
+  const path = `healthscience-university/getFacultyResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -84,14 +84,14 @@ export const getFacultyResources = async (id) => {
 // 3. Infrastructure
 export const submitInfrastructure = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitInfrastructureDetails/${id}`;
+  const path = `healthscience-university/submitInfrastructureDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getInfrastructure = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getInfrastructureDetails/${id}`;
+  const path = `healthscience-university/getInfrastructureDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -99,14 +99,14 @@ export const getInfrastructure = async (id) => {
 // 4. Financial Resources & Management
 export const submitFinancialResourcesManagement = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitFinancialResources/${id}`;
+  const path = `healthscience-university/submitFinancialResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getFinancialResourcesManagement = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getFinancialResources/${id}`;
+  const path = `healthscience-university/getFinancialResources/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -115,14 +115,14 @@ export const getFinancialResourcesManagement = async (id) => {
 // 5. Learning & Teaching
 export const submitLearningTeaching = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitLearningandTeaching/${id}`;
+  const path = `healthscience-university/submitLearningandTeaching/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getLearningTeaching = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getLearningAndTeaching/${id}`;
+  const path = `healthscience-university/getLearningAndTeaching/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -130,14 +130,14 @@ export const getLearningTeaching = async (id) => {
 // 6. Extended Curricular Engagements
 export const submitExtendedCurricularEngagements = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitExtendedCurricularAndCommunityEngagements/${id}`;
+  const path = `healthscience-university/submitExtendedCurricularAndCommunityEngagements/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExtendedCurricularEngagements = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getExtendedCurricularAndCommunityEngagements/${id}`;
+  const path = `healthscience-university/getExtendedCurricularAndCommunityEngagements/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -145,14 +145,14 @@ export const getExtendedCurricularEngagements = async (id) => {
 // 7. Governance & Administration
 export const submitGovernanceAdministration = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitGovernanceAndAdministration/${id}`;
+  const path = `healthscience-university/submitGovernanceAndAdministration/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getGovernanceAdministration = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getGovernanceAndAdministration/${id}`;
+  const path = `healthscience-university/getGovernanceAndAdministration/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -161,14 +161,14 @@ export const getGovernanceAdministration = async (id) => {
 // 8. Student Outcomes
 export const submitStudentOutcomes = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitStudentOutcome/${id}`;
+  const path = `healthscience-university/submitStudentOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getStudentOutcomes = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getStudentOutcome/${id}`;
+  const path = `healthscience-university/getStudentOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -176,14 +176,14 @@ export const getStudentOutcomes = async (id) => {
 // 9. Research & Innovation Outcomes
 export const submitResearchInnovationOutcomes = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitResearchAndInnovationOutcome/${id}`;
+  const path = `healthscience-university/submitResearchAndInnovationOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getResearchInnovationOutcomes = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getResearchAndInnovationOutcome/${id}`;
+  const path = `healthscience-university/getResearchAndInnovationOutcome/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -191,14 +191,14 @@ export const getResearchInnovationOutcomes = async (id) => {
 // 10. Sustainability Outcomes
 export const submitSustainabilityOutcomes = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitSustainabilityAndGreenInitiatives/${id}`;
+  const path = `healthscience-university/submitSustainabilityAndGreenInitiatives/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getSustainabilityOutcomes = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getSustainabilityAndGreenInitiatives/${id}`;
+  const path = `healthscience-university/getSustainabilityAndGreenInitiatives/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -207,14 +207,14 @@ export const getSustainabilityOutcomes = async (id) => {
 // 11. Uniqueness & Impact
 export const submitUniquenessImpact = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitUniqueness/${id}`;
+  const path = `healthscience-university/submitUniqueness/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getUniquenessImpact = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getUniqueness/${id}`;
+  const path = `healthscience-university/getUniqueness/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -222,14 +222,14 @@ export const getUniquenessImpact = async (id) => {
 // HEALTH SCIENCE UNIVERSITY - Student Details
 export const submitStudentDetails = async (payload, id) => {
   const token = getAuthToken();
-  const path = `health-science-university/submitSurveyDetails/${id}`;
+  const path = `healthscience-university/submitSurveyDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getStudentDetails = async (id) => {
   const token = getAuthToken();
-  const path = `health-science-university/getSurveyDetails/${id}`;
+  const path = `healthscience-university/getSurveyDetails/${id}`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };

@@ -36,10 +36,15 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form1Curriculum1, errorForm1Curriculum1] =
-    useField("form1Curriculum1");
-  const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
-    "form1Curriculum1Doc"
+  const [form1Curriculum11, errorForm1Curriculum11] =
+    useField("form1Curriculum11");
+  const [form1Curriculum11Doc, errorForm1Curriculum11Doc] = useField(
+    "form1Curriculum11Doc"
+  );
+  const [form1Curriculum12, errorForm1Curriculum12] =
+    useField("form1Curriculum12");
+  const [form1Curriculum12Doc, errorForm1Curriculum12Doc] = useField(
+    "form1Curriculum12Doc"
   );
   const [form1Curriculum2, errorForm1Curriculum2] =
     useField("form1Curriculum2");
@@ -116,14 +121,24 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
           onFormLoadComplete();
 
-          // 1.1 Outcome-based curriculum
+          // 1.1.1 Outcome-based curriculum
           setFieldValue(
-            "form1Curriculum1",
+            "form1Curriculum11",
             res?.outcomeBasedCurriculum?.isObeAligned
           );
           setFieldValue(
-            "form1Curriculum1Doc",
+            "form1Curriculum11Doc",
             res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          );
+
+          // 1.1.2 Assessment Mapping
+          setFieldValue(
+            "form1Curriculum12",
+            res?.outcomeBasedCurriculum?.hasAssessmentMapping
+          );
+          setFieldValue(
+            "form1Curriculum12Doc",
+            res?.outcomeBasedCurriculum?.supportingDocuments[1]
           );
 
           // 1.2 Stakeholder Participation
@@ -149,18 +164,10 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           // 1.4 Practical and Industry Focus
-          // setFieldValue(
-          //   "form1Curriculum41",
-          //   res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
-          // );
           setFieldValue(
             "form1Curriculum42",
             res?.practicalAndIndustryFocus?.skillBasedCoursesCount
           );
-          // setFieldValue(
-          //   "form1Curriculum43",
-          //   res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-          // );
           setFieldValue(
             "form1Curriculum44",
             res?.practicalAndIndustryFocus?.programsWithProjectsCount
@@ -203,10 +210,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum71",
             res?.onlineAndBlendedLearning?.onlineCoursesCount
           );
-          // setFieldValue(
-          //   "form1Curriculum7",
-          //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-          // );
           setFieldValue(
             "form1Curriculum7Doc",
             res?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -215,10 +218,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           // 1.8 Curriculum Revision
-          // setFieldValue(
-          //   "form1Curriculum8",
-          //   res?.curriculumRevision?.revisedCoursesPercentage
-          // ),
           setFieldValue(
             "form1Curriculum81",
             res?.curriculumRevision?.revisedCoursesCount
@@ -241,7 +240,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* 1.1 Outcome-based curriculum */}
+      {/* 1.1.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -250,13 +249,13 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {t("1.1.1 Outcome-based curriculum")}
               </Typography>
-              {/* <HelpTooltip
+              <HelpTooltip
                 title={t(
                   "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
                 )}
-              /> */}
+              />
             </Box>
             <Typography gutterBottom>
               {t(
@@ -266,18 +265,21 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             <FormControl
               component="fieldset"
               error={Boolean(
-                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+                errorForm1Curriculum11.touched && errorForm1Curriculum11.error
               )}
             >
               <YesNoField
-                name={form1Curriculum1.name}
-                value={form1Curriculum1.value}
+                name={form1Curriculum11.name}
+                value={form1Curriculum11.value}
               />
-              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
-                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
-              )}
+              {errorForm1Curriculum11.touched &&
+                errorForm1Curriculum11.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum11.error}
+                  </FormHelperText>
+                )}
             </FormControl>
-            {/* {form1Curriculum1?.value.toString() == "true" && (
+            {String(form1Curriculum11.value) === "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -288,10 +290,10 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </Box>
                 <SupportingDocument
-                  QuestionId={"1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
+                  QuestionId={"1.1.1"}
+                  namePurpose={`${form1Curriculum11Doc.name}.purpose`}
+                  nameFile={`${form1Curriculum11Doc.name}.fileId`}
+                  namepreviewUrl={`${form1Curriculum11Doc.name}.previewUrl`}
                   acceptedFileTypes=".pdf,.xls,.xlsx"
                   maxFileSizeMB={10}
                   fullWidth
@@ -299,7 +301,68 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )} */}
+            )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 1.1.2 Assessment Mapping */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.1.2 Assessment Mapping")}
+              </Typography>
+            </Box>
+            <Typography gutterBottom>
+              {t(
+                "Does the Curriculum framework have provision for Assessment mapping with learning outcomes?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum12.touched && errorForm1Curriculum12.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum12.name}
+                value={form1Curriculum12.value}
+              />
+              {errorForm1Curriculum12.touched &&
+                errorForm1Curriculum12.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum12.error}
+                  </FormHelperText>
+                )}
+            </FormControl>
+            {String(form1Curriculum12.value) === "true" && (
+              <Box>
+                <Box sx={{ display: "flex", mt: 2 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={t(
+                      "Relevant pages of the curriculum/evaluation manual highlighting the provisions of mapping with learning outcomes"
+                    )}
+                  />
+                </Box>
+                <SupportingDocument
+                  QuestionId={"1.1.2"}
+                  namePurpose={`${form1Curriculum12Doc.name}.purpose`}
+                  nameFile={`${form1Curriculum12Doc.name}.fileId`}
+                  namepreviewUrl={`${form1Curriculum12Doc.name}.previewUrl`}
+                  acceptedFileTypes=".pdf,.xls,.xlsx"
+                  maxFileSizeMB={10}
+                  fullWidth
+                  title="Choose a file"
+                  placeholder="Choose a file"
+                />
+              </Box>
+            )}
           </CardContent>
         </Card>
       </Grid>

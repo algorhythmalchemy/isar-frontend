@@ -25,6 +25,7 @@ import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -45,6 +46,9 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+
+  const [form10Field14, errorForm10Field14] = useField("form10Field14");
+  const [form10Field15, errorForm10Field15] = useField("form10Field14");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -175,7 +179,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community activities / Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -290,6 +294,75 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   label={t("Academic Year")}
                 />
               </Grid>
+
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "10.1.3  HEI’s intervention led to green livelihood opportunities in the rural/remote location "
+                    )}
+                  </Typography>
+                  <MultiSelectCheckboxField
+                    QuestionId="10.4"
+                    name="form10Field13"
+                    value={form10Field13.value}
+                    options={[
+                      t("  organic farming "),
+                      t(" solar technician roles "),
+                      t(" agriculture entrepreneur "),
+                      t("Any other specify "),
+                    ]}
+                  />
+                </Grid>
+              </Grid>
+
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "10.1.4 Economic benefits  to rural/remote location community members as a result of sustainability programs  "
+                    )}
+                  </Typography>
+                  <MultiSelectCheckboxField
+                    QuestionId="10.4"
+                    name="form10Field13"
+                    value={form10Field13.value}
+                    options={[
+                      t(" reduce energy bills "),
+                      t("  increased income from ecofriendly enterprises  "),
+                      t(" Agricultural productivity"),
+                      t(" Cost Savings for Households  "),
+                      t(" Funding and Market Linkages  "),
+                      t("  Entrepreneurship Development  "),
+                    ]}
+                  />
+                </Grid>
+              </Grid>
+
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "10.1.5 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning?   "
+                    )}
+                  </Typography>
+                  <YesNoField
+                    name={form10Field15.name}
+                    value={form10Field15.value}
+                  />
+                </Grid>
+              </Grid>
+
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "10.1.6 Number of Sustainable Development Goals (SDGs) addressed by HEI through rural/remote location community initiatives?"
+                    )}
+                  </Typography>
+                </Grid>
+              </Grid>
+
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -446,7 +519,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind energy"),
                     t("Biogas plant"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
@@ -476,7 +549,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
+                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -489,6 +562,21 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Maintaining Clean and Green Campus"),
                     t("Use of electric vehicles"),
                   ]}
+                />
+              </Grid>
+            </Grid>
+
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "10.4.2  Does HEI publish a Newsletter covering rural and remote areas activities? "
+                  )}
+                </Typography>
+
+                <YesNoField
+                  name={form10Field14.name}
+                  value={form10Field14.value}
                 />
               </Grid>
             </Grid>

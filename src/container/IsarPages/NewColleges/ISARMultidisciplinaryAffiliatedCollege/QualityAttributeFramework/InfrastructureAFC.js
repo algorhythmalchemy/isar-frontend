@@ -32,13 +32,14 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
-  { id: 6, label: "Playground" },
-  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Smart class rooms" },
+   { id:3, label: "Flexible Learning Spaces  for multidisciplinary and  Interdisci plinary studies and Collaboration Hubs " },
+  { id: 4, label: "Hostel" },
+  { id: 5, label: "Canteen" },
+  { id: 6, label: "Sports 	facilities" },
+  { id: 7, label: "Playground" },
+  { id: 8, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 9, label: "Potable drinking water facilities" },
+  { id: 10, label: "Smart class rooms" },
 ];
 
 const table2 = [
@@ -439,6 +440,27 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid> */}
+            <Typography>
+  {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+</Typography>
+<FinancialYearField
+  name={form3Infrastructure5.name}
+  value={form3Infrastructure5.value}
+  option={[
+    "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+    "Total revenueexpenditure excluding salary (INR in Lakhs)",
+  ]}
+  label={t("Financial Year")}
+  InputMode="decimal"
+  Pattern="[0-9]*[.,]?[0-9]*"
+/>
+
+{/* 3.2.3*/}
+<Typography>
+  3.2.3 Whether upgraded Libraries with specific resources are there to
+  promote Multidisciplinary learning ?
+</Typography>
+
           </CardContent>
         </Card>
       </Grid>
@@ -455,7 +477,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography variant="h6">
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "The institution has Divyangjan-friendly, barrier-free environment facilities like:"
               )}
             </Typography>
 
@@ -474,8 +496,9 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
                 t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                  "Multidisciplinary research centers/facilities"
                 ),
+                
               ]}
             />
           </CardContent>

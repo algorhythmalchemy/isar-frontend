@@ -299,11 +299,11 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry experts"),
+                    t(" Lectures from local Industry/micro business experts  "),
                     t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
+                      "Collaborative workshops/ seminars/conferences/Webinars with local industry and  other stakeholders"
                     ),
-                    t("Field/Industry visit"),
+                    t("Educational tour/Field/Industry visit"),
                   ]}
                 />
               </Grid>

@@ -229,7 +229,7 @@ const CurriculamHSU = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {/* {form1Curriculum1?.value.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -251,7 +251,7 @@ const CurriculamHSU = ({ setCountValue }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>
@@ -327,6 +327,7 @@ const CurriculamHSU = ({ setCountValue }) => {
             <Typography gutterBottom>
               {t("Curriculum flexibility is reflected through the following:")}
             </Typography>
+
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
                 QuestionId={"1.3"}
@@ -451,12 +452,12 @@ const CurriculamHSU = ({ setCountValue }) => {
                   )}
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"1.7"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -465,12 +466,12 @@ const CurriculamHSU = ({ setCountValue }) => {
                     "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum6.name}
                     value={form1Curriculum6.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -486,7 +487,7 @@ const CurriculamHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -560,7 +561,7 @@ const CurriculamHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

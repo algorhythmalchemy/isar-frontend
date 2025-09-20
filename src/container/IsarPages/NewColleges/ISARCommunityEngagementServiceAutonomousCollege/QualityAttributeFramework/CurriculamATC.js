@@ -38,6 +38,14 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
+
+  const [form1Curriculum1New1, errorForm1Curriculum1New1] = useField(
+    "form1Curriculum1New1"
+  );
+  const [form1Curriculum1New2, errorForm1Curriculum1New2] = useField(
+    "form1Curriculum1New2"
+  );
+
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
@@ -52,6 +60,12 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
     useField("form1Curriculum42");
   const [form1Curriculum43, errorForm1Curriculum43] =
     useField("form1Curriculum43");
+  const [form1Curriculum44New, errorForm1Curriculum44New] = useField(
+    "form1Curriculum44New"
+  );
+  const [form1Curriculum81New, errorForm1Curriculum81New] = useField(
+    "form1Curriculum81New"
+  );
   const [form1Curriculum44, errorForm1Curriculum44] =
     useField("form1Curriculum44");
   const [form1Curriculum45, errorForm1Curriculum45] =
@@ -260,7 +274,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -272,6 +286,46 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <YesNoField
                 name={form1Curriculum1.name}
                 value={form1Curriculum1.value}
+              />
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
+              )}
+            </FormControl>
+
+            <Typography gutterBottom>
+              {t(
+                "1.1.2 Does the curriculum framework have courses/components in courses with community focus "
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New1.name}
+                value={form1Curriculum1New1.value}
+              />
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
+              )}
+            </FormControl>
+
+            <Typography gutterBottom>
+              {t(
+                "1.1.3 Does the curriculum have a provision for Field action projects "
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New2.name}
+                value={form1Curriculum1New2.value}
               />
               {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
@@ -339,6 +393,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                       t("Teachers"),
                       t("Employers / Industry"),
                       t("Alumni"),
+                      t("Representatives of Society/Community"),
                     ]}
                   />
                 </FormControl>
@@ -490,6 +545,47 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form1Curriculum45.name}
                     value={form1Curriculum45.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                {/* <Typography gutterBottom>
+                  {t(
+                    "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
+                  )}
+                </Typography> */}
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                  <Typography>
+                    {t(
+                      "1.4.3 Percentage of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic yea "
+                    )}
+                  </Typography>
+                  {/* <Box>
+                    <GlobalTemplateDownload
+                      questionId={"1.4.2"}
+                      attributeType={"autonomous"}
+                    />
+                  </Box> */}
+                </Box>
+                {/* <FormControl>
+                  <AutoFieldText
+                    name={form1Curriculum43.name}
+                    value={form1Curriculum43.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.3.1. Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic yea "
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum44New.name}
+                    value={form1Curriculum44New.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -651,6 +747,9 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t(
+                        "Certificate courses related to preserving local knowledge/skills "
+                      ),
                     ]}
                   />
                 </FormControl>
@@ -856,7 +955,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "1.8.1 Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three year "
                   }
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -869,7 +968,35 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                    "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum81New.name}
+                    value={form1Curriculum81New.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {
+                    "1.8.2 Percentage of courses introduced or revised with community focus across all programmes during the last three years______  "
+                  }
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum8.name}
+                    value={form1Curriculum8.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.8.2.1 Number of courses introduced or revised with community focus across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

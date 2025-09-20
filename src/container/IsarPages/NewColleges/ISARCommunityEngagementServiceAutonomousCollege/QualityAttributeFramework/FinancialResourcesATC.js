@@ -40,6 +40,9 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial22Doc, errorForm4Financial22Doc] = useField(
     "form4Financial22Doc"
   );
+  const [form4Financial24New, errorForm4Financial24New] = useField(
+    "form4Financial24New"
+  );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -254,6 +257,27 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
                   label={t("Financial Year")}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.1.3. Percentage of CSR/Endowments funds for Community service programs and researches out of the total revenue income during last three years"
+                  )}
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.1.3.1 Total Amount received from CSR/Endowments funds for Community service programs and researches income during last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial24New.name}
+                  value={form4Financial24New.value}
+                  option={[
+                    "Total Amount received from CSR/En dowments funds for Community service programs and researches",
+                  ]}
                 />
               </Grid>
 
