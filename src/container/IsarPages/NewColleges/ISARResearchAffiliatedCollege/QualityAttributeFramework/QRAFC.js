@@ -42,7 +42,7 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
-import TECIntialValues from "../TECIntialValues";
+import TECIntialValues from "./TECIntialValues";
 
 // Section A Forms
 const CurriculamAFC = lazy(() => import("./CurriculamAFC"));

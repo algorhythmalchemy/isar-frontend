@@ -42,7 +42,7 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 import routes from "@/utils/routes";
-import TECIntialValues from "../TECIntialValues";
+import TECIntialValues from "./TECIntialValues";
 
 // Section A Forms
 const CurriculamATC = lazy(() => import("./CurriculamATC"));
