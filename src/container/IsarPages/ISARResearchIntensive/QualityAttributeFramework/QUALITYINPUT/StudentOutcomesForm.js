@@ -187,14 +187,16 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t("8.1 Student Enrollment")}
+                {t(
+                  "8.1 Student Enrollment (including Ph.D and 4 year degree Programmes) (modified score) Add a row in table for capturing phd students %"
+                )}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
                       "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                      "Student’s admission M.Phil./Ph.D., and 4 year degree Programmes to be included Diploma, Certificate Programmes not to be included",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -229,12 +231,36 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 ]}
                 label="Academic Year"
               />
+              <FinancialYearField
+                name={form8Student12.name}
+                value={form8Student12.value}
+                option={[
+                  "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes",
+                ]}
+                label="Academic Year"
+              />
             </Box>
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student13.name}
+                value={form8Student13.value}
+                option={[
+                  "Number of sanctioned seats in the first year of various programmes",
+                ]}
+                label="Academic Year"
+              />
+            </Box>
+
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.4 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
                 )}
               </Typography>
               <FinancialYearField
