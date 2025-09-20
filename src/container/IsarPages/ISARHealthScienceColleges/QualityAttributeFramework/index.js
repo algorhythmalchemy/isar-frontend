@@ -1644,13 +1644,37 @@ const QAFHSC = () => {
         },
 
         hospitalQualityAssuranceDto: {
-          id: "7.4",
-          selectedOptionIds: stepValues?.form7FieldNew2?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: stepValues?.form7FieldNew2?.map(
-            (item) => item?.documents
-          ),
+          accreditations: {
+            id: "7.4.1",
+            accreditationCount: stepValues?.form7FieldNew2Text,
+            supportingDocuments: [
+              {
+                purpose: "string",
+                fileId: "string",
+                optionId: "string",
+                questionId: "string",
+                previewUrl: "string",
+              },
+            ],
+          },
+          infectionControlPractices: {
+            id: "7.4.2",
+            selectedPractices: stepValues?.form7FieldNew2.map(
+              (item) => item?.documents
+            ),
+            supportingDocuments: stepValues?.form7FieldNew2.map(
+              (item) => item?.documents
+            ),
+          },
+          hqacMonitoringActivities: {
+            id: "7.4.3",
+            selectedActivities: stepValues?.form7FieldNew3.map(
+              (item) => item?.documents
+            ),
+            supportingDocuments: stepValues?.form7FieldNew3.map(
+              (item) => item?.documents
+            ),
+          },
         },
         employeeWelfare: {
           id: "7.5",

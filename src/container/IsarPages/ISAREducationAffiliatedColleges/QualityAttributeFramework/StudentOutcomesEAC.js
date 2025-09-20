@@ -391,12 +391,12 @@ function StudentOutcomesEAC({ setCountValue }) {
                   }
                 /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             {/* % admitted */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -529,12 +529,12 @@ function StudentOutcomesEAC({ setCountValue }) {
                 <Typography variant="h6">8.3 Graduate Progression</Typography>
                 {/* <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.3"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             {/* % progressing */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -791,12 +791,12 @@ function StudentOutcomesEAC({ setCountValue }) {
                   8.5 Learning Experience (Student and Alumni Feedback survey)
                 </Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.5"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>

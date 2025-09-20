@@ -131,6 +131,29 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
             "form7Field7OtherDetails",
             res?.egovernance?.otherEgovDetails
           );
+
+          setFieldValue(
+            "form7FieldNew2Text",
+            res?.hospitalQualityAssuranceDto?.accreditations?.accreditationCount
+          );
+          setFieldValue(
+            "form7FieldNew2",
+            res?.hospitalQualityAssuranceDto?.infectionControlPractices?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form7FieldNew3",
+            res?.hospitalQualityAssuranceDto?.hqacMonitoringActivities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
         } else {
           console.error("No data found");
         }

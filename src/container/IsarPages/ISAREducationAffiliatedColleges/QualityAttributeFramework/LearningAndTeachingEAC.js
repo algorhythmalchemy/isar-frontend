@@ -234,12 +234,12 @@ const LearningAndTeachingEAC = ({ setCountValue }) => {
                 </Typography>
                 {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"5.3"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Typography>

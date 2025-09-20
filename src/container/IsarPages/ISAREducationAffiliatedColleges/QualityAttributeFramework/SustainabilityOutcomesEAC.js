@@ -182,12 +182,12 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
                   }
                 /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"10.1"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

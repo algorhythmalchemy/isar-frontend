@@ -152,12 +152,12 @@ function ResearchAndInnovationHsc({ setCountValue }) {
                   }
                 /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.1"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -272,12 +272,12 @@ function ResearchAndInnovationHsc({ setCountValue }) {
                 <Typography variant="h6">9.2 Research Publications</Typography>
                 {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.2"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

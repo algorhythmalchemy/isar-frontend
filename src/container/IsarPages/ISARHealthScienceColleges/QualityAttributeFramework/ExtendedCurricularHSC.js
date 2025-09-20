@@ -457,12 +457,12 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                 </Typography>
                 {/* <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" /> */}
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"6.5"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
