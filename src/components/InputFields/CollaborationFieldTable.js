@@ -42,6 +42,7 @@ export default function CollaborationTable({
   QuestionId,
   disabled = false,
   acceptedFileTypes = ".pdf,.xls,.xlsx",
+  options,
 }) {
   const { t } = useTranslation();
 
@@ -52,7 +53,7 @@ export default function CollaborationTable({
   const [messages, setMessages] = useState({});
 
   const existing = Array.isArray(values[name]) ? values[name] : [];
-  const rows = ITEMS.map((item, idx) => {
+  const rows = options.map((item, idx) => {
     const entry = existing[idx] || {};
     const docs = entry.supportingDocuments || [];
     return {
@@ -223,7 +224,7 @@ export default function CollaborationTable({
             return (
               <TableRow key={row.collaborationId}>
                 <TableCell>{idx + 1}</TableCell>
-                <TableCell>{ITEMS[idx].label}</TableCell>
+                <TableCell>{options[idx].label}</TableCell>
                 <TableCell>
                   <Checkbox
                     disabled={disabled}
