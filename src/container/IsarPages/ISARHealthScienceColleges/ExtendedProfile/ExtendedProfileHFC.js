@@ -248,11 +248,12 @@ const ExtendedProfileAFC = () => {
   return (
     <FormikProvider value={formik}>
       <Box p={2}>
-        <GlobalNotesCard
+        {/* <GlobalNotesCard
           noteHeading={t("Extended Profile")}
           noteTitle={t("Important Notes")}
           noteItems={noteItems}
-        />
+        /> */}
+        <Typography variant="h6">Basic Questions</Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
@@ -272,7 +273,7 @@ const ExtendedProfileAFC = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -302,7 +303,7 @@ const ExtendedProfileAFC = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -317,7 +318,7 @@ const ExtendedProfileAFC = () => {
                   namepreviewUrl="studentPreviewUrl"
                   nameFile="studentMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -339,7 +340,7 @@ const ExtendedProfileAFC = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -369,7 +370,7 @@ const ExtendedProfileAFC = () => {
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1">
                     {t("Supporting Document")}
@@ -384,7 +385,7 @@ const ExtendedProfileAFC = () => {
                     nameFile="teacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -426,7 +427,7 @@ const ExtendedProfileAFC = () => {
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -441,15 +442,15 @@ const ExtendedProfileAFC = () => {
                     nameFile="noRepeatTeacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
-            <Button variant="outlined" onClick={handleBack}>
+            {/* <Button variant="outlined" onClick={handleBack}>
               {t("Back")}
-            </Button>
+            </Button> */}
             <Button
               type="submit"
               variant="contained"
