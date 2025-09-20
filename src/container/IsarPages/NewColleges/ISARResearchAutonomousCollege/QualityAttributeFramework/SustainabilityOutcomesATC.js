@@ -39,6 +39,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
   const [form10Field7, errorForm10Field7] = useField("form10Field7"); // [{ year1, year2, year3 }]
   const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
+  const [form10Metric1013, errorForm10Metric1013] = useField("form10Metric1013");
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
 
@@ -175,7 +176,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -288,6 +289,25 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
                   label={t("Academic Year")}
+                />
+              </Grid>
+
+              {/* 10.1.3 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "10.1.3 How many sustainability research projects have been done so far?"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  name="form10Metric1013"
+                  value={form10Metric1013.value}
+                  options={[
+                    t("None"),
+                    t("1-2"),
+                    t("3-5"),
+                    t("More than 5"),
+                  ]}
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
@@ -446,7 +466,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind energy"),
                     t("Biogas plant"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),

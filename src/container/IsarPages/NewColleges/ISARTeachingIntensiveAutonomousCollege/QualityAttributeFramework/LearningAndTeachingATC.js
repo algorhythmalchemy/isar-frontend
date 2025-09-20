@@ -212,6 +212,9 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
                     t("Technology-based learning"),
+                    t("Role play"),
+                    t("Simulation"),
+                    t("Group Discussion"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
                     t("Any other, please specify"),
@@ -263,6 +266,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
                     t("Blended learning support"),
+                    t("Online Demonstration"),
                   ]}
                 />
               </Grid>
@@ -304,6 +308,8 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                       "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
                     ),
                     t("Field/Industry visit"),
+                    t("Education tour"),
+                    t("Industry externship"),
                   ]}
                 />
               </Grid>
@@ -417,6 +423,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Re-totaling"),
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
+                    t("Supplementary exams within the semester"),
                   ]}
                 />
               </Grid>
