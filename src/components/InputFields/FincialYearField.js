@@ -61,7 +61,7 @@ export default function FinancialYearField({
           </TableRow>
         </TableHead>
         <TableBody>
-          {value.map((row, rowIndex) => {
+          {value?.map((row, rowIndex) => {
             const label =
               option?.[rowIndex] || option?.[0] || `Row ${rowIndex + 1}`;
 
