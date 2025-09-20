@@ -121,7 +121,7 @@ const ExtendedProfileU = () => {
     submitExtendedProfile(payload, InstId)
       .then((res) => {
         notify({
-          message: res?.message || `${t("Submitted Successfully")}`,
+          message: "Basic Question Submitted Successfully",
           variant: "success",
           anchorOrigin: {
             vertical: "top",
