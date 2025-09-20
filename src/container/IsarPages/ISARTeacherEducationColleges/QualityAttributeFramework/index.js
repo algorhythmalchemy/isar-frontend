@@ -1882,7 +1882,7 @@ const QAFTEC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}

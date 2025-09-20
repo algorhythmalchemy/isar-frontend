@@ -116,19 +116,19 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-    form1Curriculum84: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form1Curriculum84: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          // optionId: Yup.number().required(),
+          optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -139,7 +139,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          // optionId: Yup.number().required(),
+          optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -150,7 +150,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          // optionId: Yup.number().required(),
+          optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -161,7 +161,7 @@ const stepSchemas = [
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          // optionId: Yup.number().required(),
+          optionId: Yup.number().required(),
           // documents: Yup.object().shape({
           //   fileId: Yup.string().nullable().required("please Upload Document"),
           //   previewUrl: Yup.string().nullable(),
@@ -2351,6 +2351,8 @@ const QAFATC = () => {
   const handleCloseConfirmDialog = () => {
     setOpenConfirmDialog(false);
   };
+
+  console.log(collegATCCurrentStep, "collegATCCurrentStep");
 
   return (
     <Box>

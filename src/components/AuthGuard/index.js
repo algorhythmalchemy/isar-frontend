@@ -173,18 +173,35 @@ export default function AuthGuard({ children }) {
               .replace(/stand[ -]?alone/g, "stand-alone");
 
           const institutionType = norm(instituteData.institutionType);
+          const instituteDiscipline = norm(instituteData.instituteDiscipline);
           const subCategory = norm(instituteData.subCategory);
 
-          const isarAccessMap = {
-            university: "/isar/university",
-            "affiliated college": "/isar/affiliatecollege",
-            "autonomous college": "/isar/autonomouscollege",
-            "stand-alone institution": "/isar/autonomouscollege",
+          console.log(subCategory, "subCategory");
+
+          const isarUniversityAccessMap = {
+            general: "/isar/university",
           };
 
-          const typeKey =
-            institutionType === "college" ? subCategory : institutionType;
-          const allowedPrefix = isarAccessMap[typeKey];
+          const isarCollegeAffility = {
+            general: "/isar/affiliatecollege",
+            "legal education": "/isar/leagalaffiliatecollege",
+            "teacher education": "/isar/teacheraffilityeducationcollege",
+          };
+
+          const isarCollegeAutonomous = {
+            general: "/isar/autonomouscollege",
+            "legal education": "/isar/leagalaffiliatecollege",
+          };
+
+          const allowedPrefix =
+            institutionType === "college"
+              ? subCategory == "autonomous college"
+                ? isarCollegeAutonomous[instituteDiscipline]
+                : isarCollegeAffility[instituteDiscipline]
+              : isarUniversityAccessMap[instituteDiscipline];
+          console.log(allowedPrefix, "allowedPrefix");
+
+          console.log(!allowedPrefix || !path.startsWith(allowedPrefix));
 
           if (!allowedPrefix || !path.startsWith(allowedPrefix)) {
             return false; // block if route not allowed for this institution type/subcategory
