@@ -198,12 +198,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 {t("2.1 Faculty-Student Ratio")}
               </Typography>
             </Box>
-            <FormControl component="fieldset">
+            {/* <FormControl component="fieldset">
               <AutoFieldText
                 name={form2Faculty1.name}
                 value={form2Faculty1.value}
               />
-            </FormControl>
+            </FormControl> */}
           </CardContent>
         </Card>
       </Grid>
@@ -234,12 +234,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 2.2.1 */}
@@ -254,12 +254,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     "Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty2.name}
                     value={form2Faculty2.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               {/* 2.2.1.1 */}
               <Grid size={{ xs: 12 }}>
@@ -277,7 +277,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               {/* 2.2.1 Doc */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -350,7 +350,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               {/* 2.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -361,12 +361,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     "Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty5.name}
                     value={form2Faculty5.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               {/* 2.2.2.1 */}
               <Grid size={{ xs: 12 }}>
@@ -404,7 +404,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               {/* 2.2.3 Doc */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -477,7 +477,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -508,12 +508,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.3"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -524,12 +524,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               {/* 2.3.1 */}
               <Grid size={{ xs: 12 }}>
@@ -547,7 +547,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               {/* 2.3.1 Doc */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -620,7 +620,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               {/* 2.3.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -637,7 +637,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               {/* 2.3.2. Doc */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -710,7 +710,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
