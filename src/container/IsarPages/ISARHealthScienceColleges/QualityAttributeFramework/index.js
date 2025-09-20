@@ -1643,24 +1643,18 @@ const QAFHSC = () => {
           ),
         },
 
-        hospitalQualityAssuranceDto: {
+        hospitalQualityAssurance: {
           accreditations: {
             id: "7.4.1",
-            accreditationCount: stepValues?.form7FieldNew2Text,
-            supportingDocuments: [
-              {
-                purpose: "string",
-                fileId: "string",
-                optionId: "string",
-                questionId: "string",
-                previewUrl: "string",
-              },
-            ],
+            accreditationCount: Number(stepValues?.form7FieldNew2Text),
+            supportingDocuments: stepValues?.form7FieldNew2.map(
+              (item) => item?.documents
+            ),
           },
           infectionControlPractices: {
             id: "7.4.2",
             selectedPractices: stepValues?.form7FieldNew2.map(
-              (item) => item?.documents
+              (item) => item?.optionId
             ),
             supportingDocuments: stepValues?.form7FieldNew2.map(
               (item) => item?.documents
@@ -1669,7 +1663,7 @@ const QAFHSC = () => {
           hqacMonitoringActivities: {
             id: "7.4.3",
             selectedActivities: stepValues?.form7FieldNew3.map(
-              (item) => item?.documents
+              (item) => item?.optionId
             ),
             supportingDocuments: stepValues?.form7FieldNew3.map(
               (item) => item?.documents

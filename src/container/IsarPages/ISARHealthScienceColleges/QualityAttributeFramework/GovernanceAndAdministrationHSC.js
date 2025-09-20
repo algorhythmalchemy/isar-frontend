@@ -134,11 +134,11 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
 
           setFieldValue(
             "form7FieldNew2Text",
-            res?.hospitalQualityAssuranceDto?.accreditations?.accreditationCount
+            res?.hospitalQualityAssurance?.accreditations?.accreditationCount
           );
           setFieldValue(
             "form7FieldNew2",
-            res?.hospitalQualityAssuranceDto?.infectionControlPractices?.supportingDocuments.map(
+            res?.hospitalQualityAssurance?.infectionControlPractices?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -147,7 +147,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
           );
           setFieldValue(
             "form7FieldNew3",
-            res?.hospitalQualityAssuranceDto?.hqacMonitoringActivities?.supportingDocuments.map(
+            res?.hospitalQualityAssurance?.hqacMonitoringActivities?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -304,7 +304,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   safety and well-being of staff, students, and visitors:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form7Field4"
+                  name="form7FieldNew2"
                   value={form7FieldNew2.value}
                   options={[
                     "Bio-Medical Waste disposal practices",
@@ -320,8 +320,8 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   conducts and monitors:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="orm7FieldNew3"
-                  value={form7Field4.value}
+                  name="form7FieldNew3"
+                  value={form7FieldNew3.value}
                   options={[
                     " Hospital safety and quality facility audits ",
                     ". Training and awareness in Hospital infection control, Patient safety etc",
