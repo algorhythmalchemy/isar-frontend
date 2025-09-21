@@ -31,7 +31,7 @@ function QAFRI() {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_RS_UNIVERSITY_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
