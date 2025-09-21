@@ -495,6 +495,63 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
+
+  //new college
+
+  [routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HSC_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  [routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_CESAU_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  [routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_CESAF_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  [routes?.ISAR_TIAF_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_TIAF_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  [routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_TIAU_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
 };
 
 export default routesConfig;

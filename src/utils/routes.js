@@ -145,6 +145,33 @@ const routes = {
 
   //issues management from admin side Routes
   TICKET_OVERVIEW: "/ticket/overview",
+
+  //newCollege Routes
+
+  //Health Science Colleges
+  ISAR_HSC_COLLEGE_EXTENDED_PROFILE:
+    "/isar/healthsciencecolleges/extendedprofile",
+  ISAR_HSC_COLLEGE_QAF: "/isar/healthsciencecolleges/qaf",
+
+  // Community Engagement and Service Autonomous
+  ISAR_CESAU_COLLEGE_EXTENDED_PROFILE:
+    "/isar/communityengagementaucollege/extendedprofile",
+  ISAR_CESAU_COLLEGE_QAF: "/isar/communityengagementaucollege/qaf",
+
+  // Community Engagement and Service Affiliated
+  ISAR_CESAF_COLLEGE_EXTENDED_PROFILE:
+    "/isar/communityengagementaftcollege/extendedprofile",
+  ISAR_CESAF_COLLEGE_QAF: "/isar/communityengagementaftcollege/qaf",
+
+  //Teaching Intensive Affility College
+  ISAR_TIAF_COLLEGE_EXTENDED_PROFILE:
+    "/isar/teachingintensiveaffilitycollege/extendedprofile",
+  ISAR_TIAF_COLLEGE_QAF: "/isar/teachingintensiveaffilitycollege/qaf",
+
+  //Teaching Intensive Autonomous College
+  ISAR_TIAU_COLLEGE_EXTENDED_PROFILE:
+    "/isar/teachingintensiveautonomouscollege/extendedprofile",
+  ISAR_TIAU_COLLEGE_QAF: "/isar/teachingintensiveautonomouscollege/qaf",
 };
 
 export default routes;
