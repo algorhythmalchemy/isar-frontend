@@ -70,8 +70,9 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
     useField("form1Curriculum7");
   const [form1Curriculum71, errorForm1Curriculum71] =
     useField("form1Curriculum71");
-  const [form1Curriculum7Doc, errorForm1Curriculum7Doc] =
-    useField("form1Curriculum7Doc");
+  const [form1Curriculum7Doc, errorForm1Curriculum7Doc] = useField(
+    "form1Curriculum7Doc"
+  );
 
   const [form1Curriculum8, errorForm1Curriculum8] =
     useField("form1Curriculum8");
@@ -174,15 +175,16 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
           ]
         );
 
-        // 1.5 Skill Orientation
+        // // 1.5 Skill Orientation
         setFieldValue(
           "form1Curriculum5",
-          data.skillOrientation?.frameworkDocuments[0]?.documents.map(
-            (item, index) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })
-          )
+          data.skillOrientation?.frameworkDocuments[0]?.optionId || 0
+          // ?.documents.map(
+          //   (item, index) => ({
+          //     optionId: item?.optionId,
+          //     documents: item,
+          //   })
+          // )
         );
 
         // 1.6 Indian Knowledge System

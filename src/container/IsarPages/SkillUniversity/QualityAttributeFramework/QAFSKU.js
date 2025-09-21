@@ -116,14 +116,14 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-    form1Curriculum84: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form1Curriculum84: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -146,17 +146,17 @@ const stepSchemas = [
           // }),
         })
       ),
-    form1Curriculum5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          // optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
+    // form1Curriculum5: Yup.array()
+    //   .min(1, "Please select at least one option.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // optionId: Yup.number().required(),
+    //       // documents: Yup.object().shape({
+    //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //       //   previewUrl: Yup.string().nullable(),
+    //       // }),
+    //     })
+    //   ),
     form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -218,14 +218,14 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 10 items Essential form.")
-      .of(
-        Yup.object().shape({
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(10, "You must add exactly 10 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     // form3InfrastructureAuxilliary: Yup.array()
     //   .length(9, "You must add exactly 9 items in Auxilliary form.")
     //   .of(
@@ -272,19 +272,19 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-    form3Infrastructure22: Yup.array().of(
-      Yup.object().shape({
-        year1: Yup.number()
-          .typeError("Year‑1 must be a number")
-          .required("Year‑1 is required"),
-        year2: Yup.number()
-          .typeError("Year‑2 must be a number")
-          .required("Year‑2 is required"),
-        year3: Yup.number()
-          .typeError("Year‑3 must be a number")
-          .required("Year‑3 is required"),
-      })
-    ),
+    // form3Infrastructure22: Yup.array().of(
+    //   Yup.object().shape({
+    //     year1: Yup.number()
+    //       .typeError("Year‑1 must be a number")
+    //       .required("Year‑1 is required"),
+    //     year2: Yup.number()
+    //       .typeError("Year‑2 must be a number")
+    //       .required("Year‑2 is required"),
+    //     year3: Yup.number()
+    //       .typeError("Year‑3 must be a number")
+    //       .required("Year‑3 is required"),
+    //   })
+    // ),
     form3Infrastructure21: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
@@ -1741,12 +1741,13 @@ const QAFSKU = () => {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
+              optionId: stepValues?.form1Curriculum5,
+              // ?.map((item) =>
+              //   item?.optionId.toString()
+              // ),
+              // documents: stepValues?.form1Curriculum5?.map(
+              //   (item) => item?.documents
+              // ),
             },
           ],
         },
@@ -1831,8 +1832,8 @@ const QAFSKU = () => {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -1898,7 +1899,7 @@ const QAFSKU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
+          expenditureOnBooks: stepValues?.form3Infrastructure22 || 0,
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
@@ -2386,9 +2387,8 @@ const QAFSKU = () => {
         onSubmit={handleNext}
         enableReinitialize
       >
-        {({ isSubmitting, submitForm }) => {
-          {
-            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
+        {/* {({ isSubmitting, submitForm }) => { */}
+        {({ isSubmitting, submitForm, errors, submitCount }) => {
           useEffect(() => {
             // `submitCount` is a number that increments each time submission is attempted.
             // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -2402,8 +2402,7 @@ const QAFSKU = () => {
                 variant: "error",
               });
             }
-          }, [submitCount]); // This effect runs whenever submitCount changes */
-          }
+          }, [submitCount]); // This effect runs whenever submitCount changes
 
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();

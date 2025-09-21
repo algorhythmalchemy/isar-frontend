@@ -28,7 +28,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum5: [],
+    form1Curriculum5: "",
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
@@ -120,7 +120,7 @@ const initialState = {
     form3Infrastructure2Year2: "",
     form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
-    // form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
+    form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure2Doc: [
       {
         purpose: "",

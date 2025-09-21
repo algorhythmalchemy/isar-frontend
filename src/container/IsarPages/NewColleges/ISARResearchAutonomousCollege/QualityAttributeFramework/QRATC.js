@@ -147,17 +147,17 @@ const stepSchemas = [
           // }),
         })
       ),
-    form1Curriculum5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          // optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
-        })
-      ),
+    // form1Curriculum5: Yup.array()
+    //   .min(1, "Please select at least one option.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // optionId: Yup.number().required(),
+    //       // documents: Yup.object().shape({
+    //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //       //   previewUrl: Yup.string().nullable(),
+    //       // }),
+    //     })
+    //   ),
     form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -1740,12 +1740,13 @@ const QRATC = () => {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
+              optionId: stepValues?.form1Curriculum5,
+              // ?.map((item) =>
+              //   item?.optionId.toString()
+              // ),
+              // documents: stepValues?.form1Curriculum5?.map(
+              //   (item) => item?.documents
+              // ),
             },
           ],
         },

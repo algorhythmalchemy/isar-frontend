@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BASE_URL_ISAR,
+  // BASE_URL_ISAR,
   BASE_URL_MEDIA,
   BASE_URL_PAYMENT_ISAR,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
@@ -11,7 +11,7 @@ import { axiosInstance } from "@/lib/axiosApiServices";
 
 import { getAuthToken } from "@/utils/authTokenManager";
 
-// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
+const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
 // const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar/";
 // const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar/";
 
@@ -37,14 +37,16 @@ export const getExecutiveSummary = async (id) => {
 // AUTONOMOUS COLLEGE - Extended Profile
 export const submitExtendedProfile = async (payload, id) => {
   const token = getAuthToken();
-  const path = `skill-university/submitExtendedProfile/${id}`;
+  // const path = `skill-university/submitExtendedProfile/${id}`;
+  const path = `/form/${id}/sections/0`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getExtendedProfile = async (id) => {
   const token = getAuthToken();
-  const path = `skill-university/getExtendedProfile/${id}`;
+  // const path = `skill-university/getExtendedProfile/${id}`;
+  const path = `/form/${id}/sections/0`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -54,14 +56,16 @@ export const getExtendedProfile = async (id) => {
 // 1. Curriculum
 export const submitCurriculum = async (payload, id) => {
   const token = getAuthToken();
-  const path = `skill-university/submitCurriculum/${id}`;
+  // const path = `skill-university/submitCurriculum/${id}`;
+  const path = `/form/${id}/sections/1`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getCurriculum = async (id) => {
   const token = getAuthToken();
-  const path = `skill-university/getCurriculum/${id}`;
+  // const path = `skill-university/getCurriculum/${id}`;
+  const path = `/form/${id}/sections/1`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -69,14 +73,16 @@ export const getCurriculum = async (id) => {
 // 2. Faculty Resources
 export const submitFacultyResources = async (payload, id) => {
   const token = getAuthToken();
-  const path = `skill-university/submitFacultyResources/${id}`;
+  // const path = `skill-university/submitFacultyResources/${id}`;
+  const path = `/form/${id}/sections/2`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getFacultyResources = async (id) => {
   const token = getAuthToken();
-  const path = `skill-university/getFacultyResources/${id}`;
+  // const path = `skill-university/getFacultyResources/${id}`;
+  const path = `/form/${id}/sections/2`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -84,14 +90,16 @@ export const getFacultyResources = async (id) => {
 // 3. Infrastructure
 export const submitInfrastructure = async (payload, id) => {
   const token = getAuthToken();
-  const path = `skill-university/submitInfrastructureDetails/${id}`;
+  // const path = `skill-university/submitInfrastructureDetails/${id}`;
+  const path = `/form/${id}/sections/3`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getInfrastructure = async (id) => {
   const token = getAuthToken();
-  const path = `skill-university/getInfrastructureDetails/${id}`;
+  // const path = `skill-university/getInfrastructureDetails/${id}`;
+  const path = `/form/${id}/sections/3`;
   const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };

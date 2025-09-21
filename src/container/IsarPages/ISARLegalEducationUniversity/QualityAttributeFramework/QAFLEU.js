@@ -1825,12 +1825,13 @@ const QAFLEU = () => {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
+              optionId: stepValues?.form1Curriculum5,
+              // ?.map((item) =>
+              //   item?.optionId.toString()
+              // ),
+              // documents: stepValues?.form1Curriculum5?.map(
+              //   (item) => item?.documents
+              // ),
             },
           ],
         },

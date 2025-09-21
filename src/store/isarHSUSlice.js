@@ -29,7 +29,7 @@ const initialState = {
     //     previewUrl: "",
     //   },
     // ],
-    form1Curriculum5: [],
+    form1Curriculum5: "",
     form1Curriculum6: "",
     form1Curriculam61: "",
     form1Curriculum6Doc: [

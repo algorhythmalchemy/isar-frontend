@@ -684,17 +684,17 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <FormControlLabel
-                      value="NSQF only"
+                      value="0"
                       control={<Radio />}
                       label={t("NSQF only")}
                     />
                     <FormControlLabel
-                      value="NHEQF only"
+                      value="1"
                       control={<Radio />}
                       label={t("NHEQF only")}
                     />
                     <FormControlLabel
-                      value="NSQF & NHEQF"
+                      value="2"
                       control={<Radio />}
                       label={t("NSQF & NHEQF")}
                     />

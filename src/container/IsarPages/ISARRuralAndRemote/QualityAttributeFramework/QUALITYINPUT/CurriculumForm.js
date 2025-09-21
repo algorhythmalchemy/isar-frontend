@@ -177,15 +177,16 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
           ]
         );
 
-        // 1.5 Skill Orientation
+        // // 1.5 Skill Orientation
         setFieldValue(
           "form1Curriculum5",
-          data.skillOrientation?.frameworkDocuments[0]?.documents.map(
-            (item, index) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })
-          )
+          data.skillOrientation?.frameworkDocuments[0]?.optionId || 0
+          // ?.documents.map(
+          //   (item, index) => ({
+          //     optionId: item?.optionId,
+          //     documents: item,
+          //   })
+          // )
         );
 
         // 1.6 Indian Knowledge System
@@ -338,7 +339,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                       t("Employers / local Industry"),
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
-                      t("Representatives from Local bodies")
+                      t("Representatives from Local bodies"),
                     ]}
                   />
                 </FormControl>
@@ -604,17 +605,17 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                     }}
                   >
                     <FormControlLabel
-                      value="NSQF only"
+                      value="0"
                       control={<Radio />}
                       label={t("NSQF only")}
                     />
                     <FormControlLabel
-                      value="NHEQF only"
+                      value="1"
                       control={<Radio />}
                       label={t("NHEQF only")}
                     />
                     <FormControlLabel
-                      value="NSQF & NHEQF"
+                      value="2"
                       control={<Radio />}
                       label={t("NSQF & NHEQF")}
                     />

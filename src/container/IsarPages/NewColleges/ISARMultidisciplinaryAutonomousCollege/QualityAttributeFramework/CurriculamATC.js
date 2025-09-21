@@ -440,7 +440,9 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
-                  t("Enabling multi-disciplinarity by providing range of electives"),
+                  t(
+                    "Enabling multi-disciplinarity by providing range of electives"
+                  ),
                 ]}
               />
             </FormControl>
@@ -569,17 +571,17 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <FormControlLabel
-                      value="NSQF only"
+                      value="0"
                       control={<Radio />}
                       label={t("NSQF only")}
                     />
                     <FormControlLabel
-                      value="NHEQF only"
+                      value="1"
                       control={<Radio />}
                       label={t("NHEQF only")}
                     />
                     <FormControlLabel
-                      value="NSQF & NHEQF"
+                      value="2"
                       control={<Radio />}
                       label={t("NSQF & NHEQF")}
                     />

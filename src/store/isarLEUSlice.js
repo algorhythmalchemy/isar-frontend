@@ -28,7 +28,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum5: [],
+    form1Curriculum5: "",
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
