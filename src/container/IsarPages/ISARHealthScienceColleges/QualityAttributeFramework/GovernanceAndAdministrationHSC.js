@@ -18,7 +18,7 @@ import { getGovernanceAdministration } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
-
+  import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function GovernanceAndAdministrationHSC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -50,7 +50,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId)
+    getAllDataFormNew(InstId, 7)
       .then((res) => {
         if (res) {
           setCountValue(7);

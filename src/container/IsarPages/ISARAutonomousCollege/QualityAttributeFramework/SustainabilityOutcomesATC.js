@@ -25,7 +25,7 @@ import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -74,7 +74,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId)
+    getAllDataFormNew(InstId, 10)
       .then((res) => {
         if (res) {
           setCountValue(4);

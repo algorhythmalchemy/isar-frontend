@@ -20,7 +20,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
-  initalValuesEPU,
+  initalValuesEPRARU,
   section1,
   section1SD,
   section2,
@@ -29,8 +29,8 @@ import {
   section3SD,
   section4,
   section4SD,
-  validationSchemaEPU,
-} from "./dataU";
+  validationSchemaEPRARU,
+} from "./dataRARU";
 import {
   getExtendedProfile,
   submitExtendedProfile,
@@ -40,7 +40,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
 
-const ExtendedProfileU = () => {
+const ExtendedProfileRARU = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -48,8 +48,8 @@ const ExtendedProfileU = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPU,
-    validationSchema: validationSchemaEPU,
+    initialValues: initalValuesEPRARU,
+    validationSchema: validationSchemaEPRARU,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -129,7 +129,7 @@ const ExtendedProfileU = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_UNIVERSITY_QAF);
+          router.push(routes?.ISAR_RAR_UNIVERSITY_QAF);
         }
       })
       .catch((err) => {
@@ -227,7 +227,7 @@ const ExtendedProfileU = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPU);
+          formik.setValues(initalValuesEPRARU);
         }
       })
       .catch((err) => {
@@ -237,7 +237,7 @@ const ExtendedProfileU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_RAR_UNIVERSITY_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [
@@ -599,4 +599,4 @@ const ExtendedProfileU = () => {
   );
 };
 
-export default ExtendedProfileU;
+export default ExtendedProfileRARU;

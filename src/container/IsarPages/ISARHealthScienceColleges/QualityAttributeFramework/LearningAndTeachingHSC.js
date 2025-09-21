@@ -24,7 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const LearningAndTeachingHSC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -81,7 +81,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getAllDataFormNew(InstId, 5)
       .then((res) => {
         if (res) {
           setCountValue(4);

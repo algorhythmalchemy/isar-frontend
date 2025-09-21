@@ -22,7 +22,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -85,7 +85,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId)
+    getAllDataFormNew(InstId, 6)
       .then((res) => {
         if (res) {
           setCountValue(6);

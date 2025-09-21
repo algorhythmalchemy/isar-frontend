@@ -8,6 +8,9 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -27,6 +30,7 @@ import { getCurriculum } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -123,7 +127,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getAllDataFormNew(InstId, 1)
       .then((res) => {
         if (res) {
           setCountValue(8);
@@ -135,6 +139,16 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum1",
             res?.outcomeBasedCurriculum?.isObeAligned
           );
+
+          setFieldValue(
+            "form1Curriculum1New1",
+            res?.outcomeBasedCurriculum?.isObeAligned1
+          );
+          setFieldValue(
+            "form1Curriculum1New2",
+            res?.outcomeBasedCurriculum?.isObeAligned2
+          );
+
           setFieldValue(
             "form1Curriculum1Doc",
             res?.outcomeBasedCurriculum?.supportingDocuments[0]
@@ -193,12 +207,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           // 1.5 Skill Orientation
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
-              (item, index) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+            res?.skillOrientation?.frameworkDocuments
           );
 
           // 1.6 Indian Knowledge System
@@ -237,6 +246,11 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum81",
             res?.curriculumRevision?.revisedCoursesCount
           );
+          setFieldValue(
+            "form1Curriculum81New",
+            res?.curriculumRevision?.revisedCoursesCount1
+          );
+
           setFieldValue(
             "form1Curriculum84",
             res?.curriculumRevision?.supportingDocuments || [
@@ -690,16 +704,31 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
+                  <RadioGroup
+                    row
+                    aria-label="form1Curriculum5"
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
+                    onChange={(event) => {
+                      setFieldValue("form1Curriculum5", event.target.value);
+                    }}
+                  >
+                    <FormControlLabel
+                      value="NSQF only"
+                      control={<Radio />}
+                      label={t("NSQF only")}
+                    />
+                    <FormControlLabel
+                      value="NHEQF only"
+                      control={<Radio />}
+                      label={t("NHEQF only")}
+                    />
+                    <FormControlLabel
+                      value="NSQF & NHEQF"
+                      control={<Radio />}
+                      label={t("NSQF & NHEQF")}
+                    />
+                  </RadioGroup>
                 </FormControl>
               </Grid>
             </Grid>

@@ -252,6 +252,7 @@ const TECIntialValues = {
 
   // Form 9 - Research & Innovation Outcomes
   form9External1: [{ year1: "", year2: "", year3: "" }],
+  form9External1New: [{ year1: "", year2: "", year3: "" }],
   form9External2Doc: [
     {
       purpose: "",

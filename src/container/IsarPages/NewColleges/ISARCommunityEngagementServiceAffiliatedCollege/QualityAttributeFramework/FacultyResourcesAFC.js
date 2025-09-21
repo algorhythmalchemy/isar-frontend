@@ -24,6 +24,7 @@ import { getFacultyResources } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -124,7 +125,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId)
+    getAllDataFormNew(InstId, 2)
       .then((res) => {
         if (res) {
           setCountValue(3);
@@ -155,6 +156,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue(
+            "form2FacultyTotalFacultyTeachingExperienceYearsNew",
+            res?.facultyQualityExperienceDto
+              ?.totalFacultyTeachingExperienceYears1
+          );
+
+          setFieldValue(
             "form2FacultyAverageExperienceYears",
             res?.facultyQualityExperienceDto?.averageExperienceYears || 0
           );
@@ -182,6 +189,13 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.facultyDevelopmentTrainingDto
               ?.form2FacultySponsoredForTrainingCount || 0
           );
+
+          setFieldValue(
+            "form2FacultySponsoredForTrainingCountNew",
+            res?.facultyDevelopmentTrainingDto
+              ?.form2FacultySponsoredForTrainingCount1 || 0
+          );
+
           setFieldValue(
             "form2FacultySponsoredForTrainingPercentage",
             res?.facultyDevelopmentTrainingDto
