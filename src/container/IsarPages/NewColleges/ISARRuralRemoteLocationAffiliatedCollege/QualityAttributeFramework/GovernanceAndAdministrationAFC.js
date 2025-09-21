@@ -367,6 +367,8 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t(
                       "Organizing pooled campus interviews / Job Fair/Placement Drives"
                     ),
+
+                    t("Special efforts for employability of students from Rural and Remote locations"),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),

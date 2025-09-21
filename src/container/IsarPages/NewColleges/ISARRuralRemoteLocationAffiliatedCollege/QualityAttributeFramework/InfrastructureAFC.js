@@ -32,16 +32,16 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
   { id: 6, label: "Playground" },
   { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Smart class rooms" },
 ];
 
 const table2 = [
+  { id: 8, label: "Potable drinking water facilities" },
+  { id: 3, label: "Hostel" },
+  { id: 5, label: "Sports 	facilities" },
+  { id: 9, label: "Smart class rooms" },
+  { id: 4, label: "Canteen" },
   { id: 10, label: "Language Lab" },
   { id: 11, label: "Gymnasium" },
   { id: 12, label: "Seminar halls" },
@@ -328,7 +328,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
+                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources/offline digital books during last three years (INR in lakhs)"
               )}
             </Typography>
             {/* <AutoFieldText
@@ -355,7 +355,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books added (INR in Lakhs) ",
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
@@ -468,7 +468,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 ),
                 t("Divyangjan-friendly washrooms"),
                 t(
-                  "Signage including tactile path, lights, display boards and sign posts"
+                  "Signage including tactile path, lights, display boards and sign posts (in local language also)"
                 ),
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"

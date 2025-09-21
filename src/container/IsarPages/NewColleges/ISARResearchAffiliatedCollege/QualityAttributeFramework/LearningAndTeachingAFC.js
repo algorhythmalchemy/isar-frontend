@@ -402,6 +402,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("Research proposal/publications writing Courses"),
                   ]}
                 />
               </Grid>
