@@ -1409,7 +1409,7 @@ const QCEAU = () => {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 3);
       if (res) {
         setInfrastructureFormCount(5);
         dispatch(setCollegeATCStep(null));
@@ -1441,7 +1441,7 @@ const QCEAU = () => {
 
   const submitFinancialResourcesForm4 = async (payload) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 4);
       if (res) {
         setFinancialFormCount(1);
         dispatch(setCollegeATCStep(null));
@@ -1473,7 +1473,7 @@ const QCEAU = () => {
 
   const submitLearningTeachingForm5 = async (payload) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 5);
       if (res) {
         setLearningTeachingFormCount(7);
         dispatch(setCollegeATCStep(null));
@@ -1505,7 +1505,7 @@ const QCEAU = () => {
 
   const submitExtendedCurricularForm6 = async (payload) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 6);
       if (res) {
         setExtendedFormCount(6);
         dispatch(setCollegeATCStep(null));
@@ -1636,7 +1636,7 @@ const QCEAU = () => {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 10);
       if (res) {
         setSustainabilityFormCount(4);
         dispatch(setCollegeATCStep(null));
