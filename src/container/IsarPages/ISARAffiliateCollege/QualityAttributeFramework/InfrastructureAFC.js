@@ -28,7 +28,7 @@ import { getInfrastructure } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
@@ -128,7 +128,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
-    getInfrastructure(InstId)
+    getAllDataFormNew(InstId, 3)
       .then((res) => {
         if (res) {
           setCountValue(4);

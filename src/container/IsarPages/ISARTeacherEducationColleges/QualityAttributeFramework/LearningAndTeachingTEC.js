@@ -22,7 +22,7 @@ import { getLearningTeaching } from "../ISARTecAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const LearningAndTeachingTEC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -74,7 +74,7 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getAllDataFormNew(InstId, 5)
       .then((res) => {
         if (res) {
           setCountValue(4);

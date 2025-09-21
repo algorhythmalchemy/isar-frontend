@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next";
 // import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { getFacultyResources } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -112,7 +112,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId)
+    getAllDataFormNew(InstId, 2)
       .then((res) => {
         if (res) {
           setCountValue(3);

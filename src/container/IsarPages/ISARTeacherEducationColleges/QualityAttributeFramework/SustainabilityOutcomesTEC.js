@@ -26,7 +26,7 @@ import { getSustainabilityOutcomes } from "../ISARTecAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function SustainabilityOutcomesTEC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -74,7 +74,7 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId)
+    getAllDataFormNew(InstId, 10)
       .then((res) => {
         if (res) {
           setCountValue(4);

@@ -24,6 +24,7 @@ import { getResearchInnovationOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -69,7 +70,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId)
+    getAllDataFormNew(InstId, 9)
       .then((res) => {
         if (res) {
           setCountValue(2);

@@ -23,7 +23,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getStudentOutcomes } from "../ISARTecAPIServices";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 
 function StudentOutcomesTEC({ setCountValue }) {
@@ -91,7 +91,7 @@ function StudentOutcomesTEC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+   getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(5);
