@@ -342,6 +342,38 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
+  // ISAR - Multidisciplinary University
+  [routes?.ISAR_MLT_UNIVERSITY_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_UNIVERSITY_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_UNIVERSITY_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_UNIVERSITY_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_UNIVERSITY_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
   // ISAR - Rural & Remote University
   [routes?.ISAR_RAR_UNIVERSITY_DASHBOARD]: {
     guestOnly: false,
