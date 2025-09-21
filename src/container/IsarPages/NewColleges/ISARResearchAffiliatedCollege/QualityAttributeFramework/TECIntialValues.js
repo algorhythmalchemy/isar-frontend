@@ -59,6 +59,9 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
+  form2FacultyIndustryResearchExperience: "",
+  form2FacultyResearchFocusPrograms: "",
+
 
   // Form 3 - Faculty Resources
   form3InfrastructureType: "Essential",
@@ -116,6 +119,9 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
+  form4FinancialFundGenerated: [{ year1: "", year2: "", year3: "" }],
+  form4FinancialExpenditureResearch: [{ year1: "", year2: "", year3: "" }],
+
 
   // Form 5 - Learning & Teaching
   form5Strategy: [],
