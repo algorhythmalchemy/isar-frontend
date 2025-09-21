@@ -21,6 +21,7 @@ import { getFinancialResourcesManagement } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
 
 const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -40,6 +41,8 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial22Doc, errorForm4Financial22Doc] = useField(
     "form4Financial22Doc"
   );
+  const [form4Financial25, errorForm4Financial25] = useField("form4Financial25");
+  const [form4Financial26, errorForm4Financial26] = useField("form4Financial26");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -55,7 +58,7 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
     if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
       const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
+      updated.splice(idx, 1);
       setFieldValue(fieldName, updated);
     }
   };
@@ -73,41 +76,25 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .then((res) => {
         if (res) {
           setCountValue(1);
-
           onFormLoadComplete();
 
-          // 4.1 Ratio of Capital Income Vs Capital Expenditure
-
-          // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
-          // 4.2.1 Revenue Income
           setFieldValue("form4Financial22", [
             res?.revenueData?.revenueIncome?.data,
           ]);
           setFieldValue(
             "form4Financial21Doc",
             res?.revenueData?.revenueIncome?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "4.2.1",
-                previewUrl: "",
-              },
+              { purpose: "", fileId: "", questionId: "4.1.1", previewUrl: "" },
             ]
           );
 
-          // 4.2.2 Revenue Expenditure
           setFieldValue("form4Financial24", [
             res?.revenueData?.revenueExpenditure?.data,
           ]);
           setFieldValue(
             "form4Financial22Doc",
             res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "4.2.2",
-                previewUrl: "",
-              },
+              { purpose: "", fileId: "", questionId: "4.1.2", previewUrl: "" },
             ]
           );
         } else {
@@ -116,223 +103,70 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       })
       .catch((err) => {
         console.error(err);
-      })
-      .finally(() => {});
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* 4.2 Revenue Income vs Expenditure */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
-              </Typography>
-              {/* <HelpTooltip
-                title={t(
-                  "Supporting documents should be in the name of the applicant institution only"
-                )}
-              /> */}
+              <Typography variant="h6">{t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}</Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              {/* 4.1.1 Revenue Income */}
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
-                  )}
+                  {t("4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)")}
                 </Typography>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form4Financial22.name}
                   value={form4Financial22.value}
-                  option={[
-                    "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
-                  ]}
+                  option={["Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc"]}
                   label={t("Financial Year")}
                 />
               </Grid>
 
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA for self-financing institutions",
-                          "Audit extracts of the audited income and expenditure statement certified by head of the institution Government Institutions",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form4Financial21Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form4Financial21Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial21Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
-                      }}
-                    />
-                    {form4Financial21Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form4Financial21Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form4Financial21Doc.value.length - 1 &&
-                      form4Financial21Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form4Financial21Doc", "4.2.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
-
-              {/* 4.1.2 Revenue Income */}
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
-                  )}
+                  {t("4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)")}
                 </Typography>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form4Financial24.name}
                   value={form4Financial24.value}
-                  option={[
-                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
-                  ]}
+                  option={["Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc."]}
                   label={t("Financial Year")}
                 />
               </Grid>
 
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA for self-financing institutions",
-                          "Audit extracts of the audited income and expenditure statement certified by head of the institution Government Institutions",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
+              <Grid item xs={12}>
+                <Typography variant="h6" sx={{ mt: 2 }}>
+                  {t("4.1.2 Percentage of revenue income through multi-disciplinary programs and researches")}
+                </Typography>
+                <AutoFieldText name={form4Financial25.name} value={form4Financial25.value} />
+              </Grid>
 
-                {form4Financial22Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form4Financial22Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial22Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
-                    />
-                    {form4Financial22Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form4Financial22Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form4Financial22Doc.value.length - 1 &&
-                      form4Financial22Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form4Financial22Doc", "4.2.2")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+              <Grid item xs={12}>
+                <Typography variant="body1" gutterBottom>
+                  {t("4.1.2.1 Total revenue income through multi-disciplinary programs and researches during last three years")}
+                </Typography>
+              </Grid>
+
+              <Grid item xs={12}>
+                <FinancialYearField
+                  name={form4Financial26.name}
+                  value={form4Financial26.value}
+                  option={["Total revenue income through multi-disciplinary programs and researches"]}
+                  label={t("Financial Year")}
+                />
+              </Grid>
             </Grid>
           </CardContent>
         </Card>

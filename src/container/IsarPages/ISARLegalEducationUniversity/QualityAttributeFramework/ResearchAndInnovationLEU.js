@@ -25,7 +25,7 @@ import { getResearchInnovationOutcomes } from "../ISARLegalEducationUniversityAP
 
 import { useAuth } from "@/context/AuthContext";
 
-const ResearchAndInnovationLEU = ({ setCountValue }) => {
+const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -108,7 +108,11 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(7);
+
+          onFormLoadComplete();
+
           // setFieldValue("form9External12", [
           //   res?.externalResearchGrants?.projectsCount,
           // ]);
@@ -237,12 +241,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.1"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -275,7 +279,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -350,7 +354,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -368,12 +372,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -418,7 +422,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -495,7 +499,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -555,12 +559,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("9.4 PhDs Awarded")}</Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.4"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -594,12 +598,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                       )}
                     </Typography>
                   </Box>
-                  <Box mb={2}>
+                  {/* <Box mb={2}>
                     <GlobalTemplateDownload
                       questionId={"9.4b"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
 
                 <FormControl component="fieldset">
@@ -611,7 +615,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -687,7 +691,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -717,12 +721,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.5"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -763,7 +767,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
@@ -827,7 +831,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -846,12 +850,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) of e-copies of IPR course details, LLM dissertations, program reports, copies of patent etc will be asked by the PDV during evaluation" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.6"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -895,7 +899,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -938,7 +942,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -969,12 +973,12 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"9.7"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
@@ -1056,7 +1060,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
               </Grid>
 
               {/* Supporting Document */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -1133,7 +1137,7 @@ const ResearchAndInnovationLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
