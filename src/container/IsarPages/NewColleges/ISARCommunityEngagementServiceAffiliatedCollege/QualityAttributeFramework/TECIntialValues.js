@@ -1,6 +1,8 @@
 const TECIntialValues = {
   // Form 1 - Curriculum
   form1CurriculumAcademic: "",
+  form1CurriculumAcademicNew1: "",
+  form1CurriculumAcademicNew2: "",
   form1CurriculumAcademicDoc: [
     {
       purpose: "",
@@ -28,6 +30,7 @@ const TECIntialValues = {
   ],
   form2FacultyAverageExperienceYears: "",
   form2FacultyTotalFacultyTeachingExperienceYears: "",
+  form2FacultyTotalFacultyTeachingExperienceYearsNew: "",
   form2FacultyQualityExperienceDoc2: [
     {
       purpose: "",
@@ -50,6 +53,7 @@ const TECIntialValues = {
   ],
   form2FacultySponsoredForTrainingPercentage: "",
   form2FacultySponsoredForTrainingCount: "",
+  form2FacultySponsoredForTrainingCountNew: "",
   form2FacultyDevelopmentTrainingDoc2: [
     {
       purpose: "",
@@ -208,6 +212,7 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
+  form8Student14New: "",
   form8Student9Auto: "",
   form8Student10: [
     { higherEducation: "", placed: "", entrepreneur: "" },
@@ -258,6 +263,7 @@ const TECIntialValues = {
   ],
   form9External3: "",
   form9External4: "",
+  form9External4New: "",
   form9External5Doc: [
     {
       purpose: "",
@@ -275,6 +281,10 @@ const TECIntialValues = {
   form10Field4: "",
   form10Field5: [{ year1: "", year2: "", year3: "" }],
   form10Field6: "",
+  form10Field6New1: [],
+  form10Field6New2: [],
+  form10Field6New3: [],
+
   form10Field7: [
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },

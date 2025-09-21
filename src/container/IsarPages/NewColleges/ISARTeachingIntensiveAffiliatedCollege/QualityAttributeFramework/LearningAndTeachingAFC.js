@@ -160,11 +160,12 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
-                    t("Technology-based learning"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
+                    t("Role play"),
+                    t("Simulation"),
+                    "Group Discussion",
                     t("Any other, please specify"),
                   ]}
                 />
@@ -217,7 +218,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
-                    t("Blended learning support"),
+                    t("Online Demonstration"),
                   ]}
                 />
               </Grid>

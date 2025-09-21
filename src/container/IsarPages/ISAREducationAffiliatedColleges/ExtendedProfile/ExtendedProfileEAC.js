@@ -17,11 +17,6 @@ import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-import {
-  getExtendedProfile,
-  submitExtendedProfile,
-} from "../ISARHscAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
@@ -29,6 +24,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import {
   initalValuesEPEAC,
   initalValuesEPEACsection1,
+  section1,
   section1SD,
   section2,
   section2SD,
@@ -36,6 +32,10 @@ import {
   section3SD,
   validationSchemaEPEAC,
 } from "./dataEAC";
+import {
+  getExtendedProfile,
+  submitExtendedProfile,
+} from "../ISAREacAPIServices";
 
 const ExtendedProfileAFC = () => {
   const { t } = useTranslation();
@@ -114,7 +114,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push("/isar/leagalaffiliatecollege/qaf");
         }
       })
       .catch((err) => {

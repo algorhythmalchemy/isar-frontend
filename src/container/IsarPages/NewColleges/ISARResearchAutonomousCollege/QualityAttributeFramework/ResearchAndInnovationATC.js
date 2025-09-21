@@ -33,28 +33,25 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  // const [form9External1, errorForm9External1] = useField("form9External1");
   const [form9External12, errorForm9External12] = useField("form9External12");
-  // const [form9External13, errorForm9External13] = useField("form9External13");
   const [form9External14, errorForm9External14] = useField("form9External14");
+  const [form9Metric913, errorForm9Metric913] = useField("form9Metric913");
+  const [form9Metric914, errorForm9Metric914] = useField("form9Metric914");
   const [form9External1Doc, errorForm9External1Doc] =
     useField("form9External1Doc");
 
   const [form9External2, errorForm9External2] = useField("form9External2");
   const [form9External21, errorForm9External21] = useField("form9External21");
+  const [form9Metric923, errorForm9Metric923] = useField("form9Metric923");
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
 
   const [form9External3, errorForm9External3] = useField("form9External3");
   const [form9External31, errorForm9External31] = useField("form9External31");
 
-  // const [form9External7, errorForm9External7] = useField("form9External7");
   const [form9External71, errorForm9External71] = useField("form9External71");
-  // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
-  // const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
-  // const [form9External76, errorForm9External76] = useField("form9External76");
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
@@ -102,6 +99,14 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.externalResearchGrants?.grantsReceived,
           ]);
 
+          setFieldValue("form9Metric913", [
+            res?.externalResearchGrants?.recognizedLabsCount,
+          ]);
+
+          setFieldValue("form9Metric914", [
+            res?.externalResearchGrants?.jrfSrfCount,
+          ]);
+
           setFieldValue(
             "form9External1Doc",
             res?.externalResearchGrants?.supportingDocuments || [
@@ -118,6 +123,8 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
             "form9External21",
             res?.researchPublications?.bookAndChapterCount
           );
+
+          setFieldValue("form9Metric923", res?.researchPublications?.iprData);
 
           setFieldValue(
             "form9External2Doc",
@@ -175,24 +182,6 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.1 External Research Grants")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants other than research projects not to be considered",
-                      "Sponsorship to conferences / seminars, etc. to be avoided",
-                      "The duration of the grant period should fall within the assessment period",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -212,18 +201,12 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   }
                 />
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"9.1"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each) for research project during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -237,7 +220,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years."
                   )}
                 </Typography>
               </Grid>
@@ -248,105 +231,50 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   option={["Grants (INR in Lakhs)"]}
                 />
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies",
-                          "Proof of bank transaction for grants received from non-government sources",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form9External1Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId="9.1"
-                      nameFile={`form9External1Doc[${idx}].fileId`}
-                      namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
-                      namePurpose={`form9External1Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External1Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External1Doc: updated }));
-                      }}
-                    />
-                    {form9External1Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form9External1Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form9External1Doc.value.length - 1 &&
-                      form9External1Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form9External1Doc", "9.1")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.1.3 Number of department and labs recognized for external funding DST-FIST, DRDO, COE, UGC-SAP etc., during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9Metric913.name}
+                  value={form9Metric913.value}
+                  option={["Number of department and labs"]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.1.4 Number of JRFs and SRFs in the institution during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9Metric914.name}
+                  value={form9Metric914.value}
+                  option={["Number of JRFs and SRFs"]}
+                />
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
-      {/* 9.2 Research Publications */}
+      {/* 9.2 Research Publications and IPR */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.2 Research Publications")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Calendar year publications to be considered (Jan-Dec)"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {t("9.2 Research Publications and IPR")}
                 </Typography>
                 <HelpTooltip
                   title={t(
@@ -354,23 +282,17 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 />
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"9.2"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS/ journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
                   )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS/ journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -385,7 +307,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                    "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/Policy documents/book chapters and/or translated in Bhartiya Bhashas during the last three years"
                   )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
@@ -401,81 +323,21 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings",
-                          "Links directing to the journal source-cite website in case of digital journals ",
-                          "First page of books/chapters showing author affiliation and ISBN to be provided",
-                          "Any other document in support the claim, if any",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
+              {/* 9.2.3 IPR */}
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9Metric923.name}
+                    value={form9Metric923.value}
+                    placeholder="Enter total IPR"
                   />
-                </Box>
-                {form9External2Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId="9.2.2"
-                      nameFile={`form9External2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
-                      namePurpose={`form9External2Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                    />
-                    {form9External2Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form9External2Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form9External2Doc.value.length - 1 &&
-                      form9External2Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form9External2Doc", "9.2")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+                </FormControl>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -490,7 +352,6 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
-              {/* <HelpTooltip title={t("INFLIBNET will be verifying the data")} /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -533,24 +394,6 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.4 Consultancy and Training")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants received for research projects are not to be included.",
-                      "Consultancy fee from any sister institution / same Trust will not be considered.",
-                      "Corporate training is inclusive of all monetized training",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -570,12 +413,6 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   }
                 />
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"9.4"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 9.4.1 */}
@@ -655,82 +492,6 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                   ]}
                 />
               </Grid>
-              {/* Supporting Document */}
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Certified list of consultancy projects with details",
-                          "CA/FO certified copies of audited statements of accounts indicating the revenue generated through corporate training/ consultancy",
-                          "Certified list of Training Programmes conducted along with brief reports with date and captions",
-                          "Proof of bank transactions for funds received highlighting the same",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form9External7Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId="9.4.2.2"
-                      nameFile={`form9External7Doc[${idx}].fileId`}
-                      namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
-                      namePurpose={`form9External7Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External7Doc: updated }));
-                      }}
-                    />
-                    {form9External7Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form9External7Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form9External7Doc.value.length - 1 &&
-                      form9External7Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form9External7Doc", "9.7")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

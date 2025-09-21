@@ -57,6 +57,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
     form2FacultyTotalFacultyTeachingExperienceYears,
     errorForm2FacultyTotalFacultyTeachingExperienceYears,
   ] = useField("form2FacultyTotalFacultyTeachingExperienceYears");
+
+  const [
+    form2FacultyTotalFacultyTeachingExperienceYearsNew,
+    errorForm2FacultyTotalFacultyTeachingExperienceYearsNew,
+  ] = useField("form2FacultyTotalFacultyTeachingExperienceYearsNew");
+
   const [
     form2FacultyQualityExperienceDoc2,
     errorForm2FacultyQualityExperienceDoc2,
@@ -79,6 +85,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
     form2FacultySponsoredForTrainingCount,
     errorForm2FacultySponsoredForTrainingCount,
   ] = useField("form2FacultySponsoredForTrainingCount");
+
+  const [
+    form2FacultySponsoredForTrainingCountNew,
+    errorForm2FacultySponsoredForTrainingCountNew,
+  ] = useField("form2FacultySponsoredForTrainingCountNew");
+
   const [
     form2FacultyDevelopmentTrainingDoc2,
     errorForm2FacultyDevelopmentTrainingDoc2,
@@ -141,6 +153,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.facultyQualityExperienceDto
               ?.totalFacultyTeachingExperienceYears
           );
+
           setFieldValue(
             "form2FacultyAverageExperienceYears",
             res?.facultyQualityExperienceDto?.averageExperienceYears || 0
@@ -438,6 +451,38 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                     name={form2FacultyTotalFacultyTeachingExperienceYears.name}
                     value={
                       form2FacultyTotalFacultyTeachingExperienceYears.value
+                    }
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3 Percentage of teachers having Experience in community engagement"
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2FacultyAverageExperienceYears.name}
+                    value={form2FacultyAverageExperienceYears.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3.1 Number of full-time teachers having Experience in community engagement "
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={
+                      form2FacultyTotalFacultyTeachingExperienceYearsNew.name
+                    }
+                    value={
+                      form2FacultyTotalFacultyTeachingExperienceYearsNew.value
                     }
                     label={t("Please Enter Number")}
                   />
@@ -746,6 +791,36 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form2FacultySponsoredForTrainingCount.name}
                     value={form2FacultySponsoredForTrainingCount.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  2.3.3 Percentage of faculty who attended FDPs related
+                  Institutional Social Responsibility (ISR) and Community
+                  Engagement (CE):
+                </Typography>
+
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2FacultySponsoredForTrainingPercentage.name}
+                    value={form2FacultySponsoredForTrainingPercentage.value}
+                  />
+                </FormControl> */}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  2.3.3.1 Number of faculty members who attended FDPs related
+                  Institutional Social Responsibility (ISR) and Community
+                  Engagement (CE):
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultySponsoredForTrainingCountNew.name}
+                    value={form2FacultySponsoredForTrainingCountNew.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

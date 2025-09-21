@@ -227,14 +227,15 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Research clubs"),
                     t(
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
                     t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                      "Involvement of Industry/Professional bodies in such activities of the clubs"
                     ),
                   ]}
                 />

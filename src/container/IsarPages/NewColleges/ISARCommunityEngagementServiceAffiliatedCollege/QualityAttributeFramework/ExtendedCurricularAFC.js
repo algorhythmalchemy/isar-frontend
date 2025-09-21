@@ -243,6 +243,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    "Activities conducted by the clubs Interfacing Gramodyog Vikas Yojana  (KVIC) and Interfacing The Central Cottage Industries Corporation Limited ",
                   ]}
                 />
               </Grid>
@@ -656,6 +657,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
+                    "Vocational training",
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),
@@ -668,6 +670,10 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
+                    " Research on livelihood, education or digital inclusion",
+                    "Socio-Economic Impact Studies ",
+                    " Cultural and Linguistic Documentation ",
+                    "Research-backed recommendations for local authorities ",
                     t("Any other, please specify"),
                   ]}
                 />
@@ -685,6 +691,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    "Mental health surveys",
                   ]}
                 />
               </Grid>

@@ -141,7 +141,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {t("4.1.1  Ratio of Revenue Income Vs Revenue Expenditure ")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -155,7 +155,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
                   )}
                 </Typography>
                 {/* <FormControl
@@ -266,10 +266,64 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
 
               {/* 4.1.2 Expenditure */}
+         
               <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial5.name}
+                  value={form4Financial5.value}
+                  option={[
+                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                  ]}
+                />
+              </Grid>
+  <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
+                  )}
+                </Typography>
+                {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
+                >
+                  <InputTextField
+                    name={form4Financial1.name}
+                    value={form4Financial1.value}
+                    label=""
+                  />
+                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
+                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+              </Grid>
+
+
+                   <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    " 4.2.3: Percentage of revenue  income through multi-disciplinary programs and researches "
+                  )}
+                </Typography>
+                {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
+                >
+                  <InputTextField
+                    name={form4Financial13.name}
+                    value={form4Financial13.value}
+                    label=""
+                  />
+                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
+                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+              </Grid>
+
+
+    <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.1.2.1  Total revenue  income through multi-disciplinary programs and researches during last three years "
                   )}
                 </Typography>
                 {/* <FormControl
@@ -292,11 +346,10 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue  income through multi disciplinary programs and researches ",
                   ]}
                 />
               </Grid>
-
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -381,7 +434,9 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Grid>
           </CardContent>
         </Card>
+
       </Grid>
+      
     </Grid>
   );
 };

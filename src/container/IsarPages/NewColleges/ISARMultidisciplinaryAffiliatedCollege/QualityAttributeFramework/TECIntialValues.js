@@ -1,6 +1,7 @@
 const TECIntialValues = {
   // Form 1 - Curriculum
   form1CurriculumAcademic: "",
+  form1CurriculumAcademicNwe1:"",
   form1CurriculumAcademicDoc: [
     {
       purpose: "",

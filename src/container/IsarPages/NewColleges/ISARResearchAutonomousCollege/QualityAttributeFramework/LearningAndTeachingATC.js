@@ -342,6 +342,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
+                    t("Doctoral committee review"),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -377,6 +378,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Bridge Courses"),
                     t("Advanced Courses"),
                     t("Language Proficiency Courses"),
+                    t("Research proposal/publications writing Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
                   ]}
@@ -417,6 +419,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Re-totaling"),
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
+                    t("Change of Guide"),
                   ]}
                 />
               </Grid>

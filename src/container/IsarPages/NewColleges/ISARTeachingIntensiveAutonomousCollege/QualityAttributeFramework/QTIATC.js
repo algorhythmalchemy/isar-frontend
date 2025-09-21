@@ -2370,7 +2370,7 @@ const QTIATC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}

@@ -2370,7 +2370,7 @@ const QCEAU = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}

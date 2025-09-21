@@ -1901,7 +1901,7 @@ const QAFHSC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push("/isar/affiliatecollege/extendedprofile/");
+            router.push(routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           Go Back

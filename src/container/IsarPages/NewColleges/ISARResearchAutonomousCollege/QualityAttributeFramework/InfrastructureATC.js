@@ -33,13 +33,16 @@ const table1 = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
   { id: 3, label: "Smart classrooms" },
-  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
-  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
-  { id: 6, label: "Sports facilities" },
-  { id: 7, label: "Playgrounds" },
-  { id: 8, label: "Separate, clean washrooms for girls & boys" },
-  { id: 9, label: "Potable drinking water facilities", type: "radio" },
-  { id: 10, label: "Ladies Common Room" },
+  { id: 4, label: "Advanced research lab/instrumentation center/certified labs" },
+  { id: 5, label: "Innovation/tinkering labs" },
+  { id: 6, label: "Incubation center" },
+  { id: 7, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
+  { id: 8, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
+  { id: 9, label: "Sports facilities" },
+  { id: 10, label: "Playgrounds" },
+  { id: 11, label: "Separate, clean washrooms for girls & boys" },
+  { id: 12, label: "Potable drinking water facilities", type: "radio" },
+  { id: 13, label: "Ladies Common Room" },
 ];
 
 const table2 = [
@@ -553,6 +556,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
+                t("Specialized Research software"),
                 t("Any other, please specify"),
               ]}
             />
