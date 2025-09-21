@@ -21,6 +21,7 @@ import { getStudentOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -39,6 +40,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student21, errorForm8Student21] = useField("form8Student21");
   const [form8Student23, errorForm8Student23] = useField("form8Student23");
+
   const [form8Student2Doc, errorForm8Student2Doc] =
     useField("form8Student2Doc");
 
@@ -65,7 +67,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -125,6 +127,13 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue(
+            "form8Student23New",
+            res?.graduateProgression?.studentsGraduated != null
+              ? [res?.graduateProgression?.studentsGraduated1]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
             "form8Student2Doc",
             res?.graduateProgression?.supportingDocuments || [
               {
@@ -144,6 +153,11 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form8Student31",
             ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          );
+
+          setFieldValue(
+            "form8Student31New",
+            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount1
           );
 
           setFieldValue(
