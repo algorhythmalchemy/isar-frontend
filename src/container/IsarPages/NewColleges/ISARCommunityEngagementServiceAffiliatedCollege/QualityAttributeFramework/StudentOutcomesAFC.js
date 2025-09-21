@@ -23,7 +23,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getStudentOutcomes } from "../ISARAffiliateAPIServices";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 
 function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
@@ -94,7 +94,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(5);

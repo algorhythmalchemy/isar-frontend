@@ -17,7 +17,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getGovernanceAdministration } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const GovernanceAndAdministrationATC = ({
   setCountValue,
   onFormLoadComplete,
@@ -62,7 +62,7 @@ const GovernanceAndAdministrationATC = ({
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId)
+    getAllDataFormNew(InstId, 7)
       .then((res) => {
         if (res) {
           setCountValue(8);

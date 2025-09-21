@@ -21,7 +21,7 @@ import { getFinancialResourcesManagement } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -67,7 +67,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId)
+    getAllDataFormNew(InstId, 4)
       .then((res) => {
         if (res) {
           setCountValue(1);
