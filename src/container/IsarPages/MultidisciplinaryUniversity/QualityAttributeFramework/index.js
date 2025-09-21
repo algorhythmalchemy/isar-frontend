@@ -11,7 +11,7 @@ import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
 import routes from "@/utils/routes";
 
-function QMultidisciplinaryUniversity() {
+function QAFMLTU() {
   const { t } = useTranslation();
   const router = useRouter();
   return (
@@ -31,7 +31,7 @@ function QMultidisciplinaryUniversity() {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_MLT_UNIVERSITY_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
@@ -45,4 +45,4 @@ function QMultidisciplinaryUniversity() {
   );
 }
 
-export default QMultidisciplinaryUniversity;
+export default QAFMLTU;

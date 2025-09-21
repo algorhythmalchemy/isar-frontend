@@ -24,6 +24,7 @@ import { getResearchInnovationOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -34,6 +35,9 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   const { values, setFieldValue } = useFormikContext();
 
   const [form9External1, errorForm9External1] = useField("form9External1");
+  const [form9External1New, errorform9External1New] =
+    useField("form9External1New");
+
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
   const [form9External3, errorForm9External3] = useField("form9External3");
@@ -72,7 +76,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId)
+    getAllDataFormNew(InstId, 9)
       .then((res) => {
         if (res) {
           setCountValue(2);
@@ -82,6 +86,11 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
           setFieldValue("form9External1", [
             res?.externalResearchGrants?.projectsCount,
           ]);
+
+          setFieldValue("form9External1New", [
+            res?.externalResearchGrants?.projectsCount1,
+          ]);
+
           setFieldValue(
             "form9External2Doc",
             res?.externalResearchGrants?.supportingDocuments || [
@@ -198,8 +207,8 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form9External1.name}
-                  value={form9External1.value}
+                  name={form9External1New.name}
+                  value={form9External1New.value}
                   option={[
                     "Number of projects in collaborati on with community-based participatory research",
                   ]}

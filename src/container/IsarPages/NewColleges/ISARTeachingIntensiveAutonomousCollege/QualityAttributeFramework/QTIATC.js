@@ -1377,7 +1377,7 @@ const QTIATC = () => {
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const res = await submitFacultyResources(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 2);
       if (res) {
         setFacultyFormCount(3);
         dispatch(setCollegeATCStep(null));
@@ -1409,7 +1409,7 @@ const QTIATC = () => {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 3);
       if (res) {
         setInfrastructureFormCount(5);
         dispatch(setCollegeATCStep(null));
@@ -1441,7 +1441,7 @@ const QTIATC = () => {
 
   const submitFinancialResourcesForm4 = async (payload) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 4);
       if (res) {
         setFinancialFormCount(1);
         dispatch(setCollegeATCStep(null));
@@ -1473,7 +1473,7 @@ const QTIATC = () => {
 
   const submitLearningTeachingForm5 = async (payload) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 5);
       if (res) {
         setLearningTeachingFormCount(7);
         dispatch(setCollegeATCStep(null));
@@ -1505,7 +1505,7 @@ const QTIATC = () => {
 
   const submitExtendedCurricularForm6 = async (payload) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 6);
       if (res) {
         setExtendedFormCount(6);
         dispatch(setCollegeATCStep(null));
@@ -1537,7 +1537,7 @@ const QTIATC = () => {
 
   const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 7);
       if (res) {
         setGovernanceFormCount(8);
         dispatch(setCollegeATCStep(null));
@@ -1572,7 +1572,7 @@ const QTIATC = () => {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {
         setStudentOutcomesFormCount(4);
         dispatch(setCollegeATCStep(null));
@@ -1604,7 +1604,7 @@ const QTIATC = () => {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 9);
       if (res) {
         setResearchInnovationFormCount(4);
         dispatch(setCollegeATCStep(null));
@@ -1636,7 +1636,7 @@ const QTIATC = () => {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 10);
       if (res) {
         setSustainabilityFormCount(4);
         dispatch(setCollegeATCStep(null));

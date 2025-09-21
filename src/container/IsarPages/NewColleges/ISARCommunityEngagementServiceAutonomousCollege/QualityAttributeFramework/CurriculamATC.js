@@ -30,6 +30,7 @@ import { getCurriculum } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -126,7 +127,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getAllDataFormNew(InstId, 1)
       .then((res) => {
         if (res) {
           setCountValue(8);
@@ -138,6 +139,16 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum1",
             res?.outcomeBasedCurriculum?.isObeAligned
           );
+
+          setFieldValue(
+            "form1Curriculum1New1",
+            res?.outcomeBasedCurriculum?.isObeAligned1
+          );
+          setFieldValue(
+            "form1Curriculum1New2",
+            res?.outcomeBasedCurriculum?.isObeAligned2
+          );
+
           setFieldValue(
             "form1Curriculum1Doc",
             res?.outcomeBasedCurriculum?.supportingDocuments[0]
@@ -196,12 +207,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           // 1.5 Skill Orientation
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
-              (item, index) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+            res?.skillOrientation?.frameworkDocuments
           );
 
           // 1.6 Indian Knowledge System
@@ -240,6 +246,11 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum81",
             res?.curriculumRevision?.revisedCoursesCount
           );
+          setFieldValue(
+            "form1Curriculum81New",
+            res?.curriculumRevision?.revisedCoursesCount1
+          );
+
           setFieldValue(
             "form1Curriculum84",
             res?.curriculumRevision?.supportingDocuments || [

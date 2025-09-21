@@ -26,6 +26,7 @@ import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -74,7 +75,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId)
+    getAllDataFormNew(InstId, 10)
       .then((res) => {
         if (res) {
           setCountValue(4);

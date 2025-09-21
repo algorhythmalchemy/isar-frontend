@@ -27,7 +27,7 @@ import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -85,7 +85,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId)
+    getAllDataFormNew(InstId, 6)
       .then((res) => {
         if (res) {
           setCountValue(6);

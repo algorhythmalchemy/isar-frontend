@@ -18,7 +18,7 @@ import { useTranslation } from "react-i18next";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
 import { getFinancialResourcesManagement } from "../ISARTecAPIServices";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -67,7 +67,7 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId)
+    getAllDataFormNew(InstId, 4)
       .then((res) => {
         if (res) {
           setCountValue(1);

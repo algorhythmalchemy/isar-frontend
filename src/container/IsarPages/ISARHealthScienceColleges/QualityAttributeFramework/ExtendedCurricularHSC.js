@@ -27,7 +27,7 @@ import { getExtendedCurricularEngagements } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const ExtendedCurricularHSC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -85,7 +85,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId)
+    getAllDataFormNew(InstId, 6)
       .then((res) => {
         if (res) {
           setCountValue(6);

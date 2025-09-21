@@ -37,6 +37,12 @@ export default function FinancialResourcesForm({
   const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
+  const [form4Financial4_1_2_2, errorForm4Financial4_1_2_2] = useField(
+    "form4Financial4_1_2_2"
+  );
+  const [form4Financial4_1_2_2_1, errorForm4Financial4_1_2_2_1] = useField(
+    "form4Financial4_1_2_2_1"
+  );
   const [form4Financial13, errorForm4Financial13] =
     useField("form4Financial13");
   const [form4Financial14, errorForm4Financial14] =
@@ -55,6 +61,9 @@ export default function FinancialResourcesForm({
   //   useField("form4Financial23");
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
+  const [form4Financial4_2_2_1, errorForm4Financial4_2_2_1] = useField(
+    "form4Financial4_2_2_1"
+  );
   const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
     "form4Financial21Doc"
   );
@@ -348,16 +357,36 @@ export default function FinancialResourcesForm({
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "4.1.2.1 : Amount received towards capital expenditure of multidiscipline centre during last three years"
+                    "4.1.2.1  Amount received towards capital expenditure of multidiscipline centre during last three years"
                   )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "4.1.2.2: Expenditure incurred onwards capital expenditure of multi-discipline centre during last three years"
+                    "4.1.2.2 Expenditure incurred onwards capital expenditure of multi-discipline centre during last three years"
                   )}
                 </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial4_1_2_2.name}
+                  value={form4Financial4_1_2_2.value}
+                  option={[
+                    "Total Amount received towards capital expenditure of multidiscipline centre",
+                  ]}
+                  label="Financial Year"
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial4_1_2_2_1.name}
+                  value={form4Financial4_1_2_2_1.value}
+                  option={[
+                    "Total Expenditure incurred onwards capital expenditure of multidiscipline centre",
+                  ]}
+                  label="Financial Year"
+                />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -599,7 +628,30 @@ export default function FinancialResourcesForm({
                   label="Financial Year"
                 />
               </Grid>
-
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.2.2 Percentage of revenue income through multi-disciplinary programs and researches"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.2.2.1 Total revenue income through through multi-disciplinary programs and researches"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial4_2_2_1.name}
+                  value={form4Financial4_2_2_1.value}
+                  option={[
+                    "Total revenue income through multidisciplinary programs and researches",
+                  ]}
+                  label="Financial Year"
+                />
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>

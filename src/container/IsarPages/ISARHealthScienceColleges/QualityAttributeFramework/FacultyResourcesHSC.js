@@ -24,7 +24,7 @@ import { getFacultyResources } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const FacultyResourcesHSC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -112,7 +112,7 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId)
+    getAllDataFormNew(InstId, 2)
       .then((res) => {
         if (res) {
           setCountValue(3);

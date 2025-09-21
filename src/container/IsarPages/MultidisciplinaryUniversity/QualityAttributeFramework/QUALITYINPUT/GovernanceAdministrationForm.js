@@ -41,6 +41,11 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
       collaborationId: "collab_industry_community",
       label: "Industry / Community collaboration",
     },
+    {
+      collaborationId:
+        "national_and_international_multidiscipline_collaboration",
+      label: "National and international Multidiscipline collaboration",
+    },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -220,6 +225,9 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                     ),
                     t(
                       "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                    ),
+                    t(
+                      "Special focus given in IDP for Multi-disciplinary programs and Research"
                     ),
                   ]}
                 />

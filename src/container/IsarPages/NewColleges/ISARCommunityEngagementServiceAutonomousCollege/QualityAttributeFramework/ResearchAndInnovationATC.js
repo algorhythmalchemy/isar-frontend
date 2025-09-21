@@ -24,6 +24,7 @@ import { getResearchInnovationOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -42,6 +43,9 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form9External2, errorForm9External2] = useField("form9External2");
   const [form9External21, errorForm9External21] = useField("form9External21");
+  const [form9External21New, errorForm9External21New] =
+    useField("form9External21New");
+
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
 
@@ -88,7 +92,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId)
+    getAllDataFormNew(InstId, 9)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -101,6 +105,10 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue("form9External14", [
             res?.externalResearchGrants?.grantsReceived,
+          ]);
+
+          setFieldValue("form9External14New", [
+            res?.externalResearchGrants?.grantsReceived1,
           ]);
 
           setFieldValue(
@@ -118,6 +126,11 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form9External21",
             res?.researchPublications?.bookAndChapterCount
+          );
+
+          setFieldValue(
+            "form9External21New",
+            res?.researchPublications?.bookAndChapterCount1
           );
 
           setFieldValue(
@@ -426,8 +439,8 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form9External21.name}
-                    value={form9External21.value}
+                    name={form9External21New.name}
+                    value={form9External21New.value}
                     placeholder="Enter total books/publications"
                   />
                 </FormControl>

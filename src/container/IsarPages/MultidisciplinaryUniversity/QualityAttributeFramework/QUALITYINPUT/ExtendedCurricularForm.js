@@ -228,6 +228,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Multi–disciplinary Clubs"),
                     t(
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
@@ -618,6 +619,9 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
+                    t(
+                      "Multidisciplinary focused environmental Sustainability Projects"
+                    ),
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),

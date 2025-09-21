@@ -24,7 +24,7 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getExtendedCurricularEngagements } from "../ISARTecAPIServices";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -85,7 +85,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId)
+    getAllDataFormNew(InstId, 6)
       .then((res) => {
         if (res) {
           setCountValue(6);

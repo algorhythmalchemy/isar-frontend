@@ -25,7 +25,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import { getStudentOutcomes } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function StudentOutcomesHSC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -91,7 +91,7 @@ function StudentOutcomesHSC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(5);

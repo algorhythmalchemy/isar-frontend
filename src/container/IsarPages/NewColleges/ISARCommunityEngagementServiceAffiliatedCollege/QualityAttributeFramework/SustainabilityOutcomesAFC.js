@@ -26,6 +26,7 @@ import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -80,7 +81,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId)
+    getAllDataFormNew(InstId, 10)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -104,6 +105,26 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
           ]);
 
           setFieldValue(
+            "form10Field6New1",
+
+            res?.communityActivities?.supportingDocuments1.map((item) => ({
+              optionId: item?.optionId,
+            }))
+          );
+          setFieldValue(
+            "form10Field6New2",
+            res?.communityActivities?.supportingDocuments2.map((item) => ({
+              optionId: item?.optionId,
+            }))
+          );
+          setFieldValue(
+            "form10Field6New3",
+            res?.communityActivities?.supportingDocuments3.map((item) => ({
+              optionId: item?.optionId,
+            }))
+          );
+
+          setFieldValue(
             "form10Field10Doc",
             res?.communityActivities?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
@@ -112,7 +133,6 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -130,6 +150,14 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
           setFieldValue(
             "form10OtherMeasureDetails",
             res?.netZeroProgression?.otherMeasureDetails
+          );
+
+          setFieldValue(
+            "form10Field13",
+            res?.greenAudits?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
 
           setFieldValue(

@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getGovernanceAdministration } from "../ISARTecAPIServices";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 
 function GovernanceAndAdministrationTEC({ setCountValue }) {
@@ -43,7 +43,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId)
+    getAllDataFormNew(InstId, 7)
       .then((res) => {
         if (res) {
           setCountValue(7);

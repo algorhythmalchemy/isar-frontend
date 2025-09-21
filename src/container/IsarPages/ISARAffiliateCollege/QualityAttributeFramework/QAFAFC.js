@@ -43,7 +43,6 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
 import { submitAllDataForm } from "@/lib/axiosApiServices";
-
 // Section A Forms
 const CurriculamAFC = lazy(() => import("./CurriculamAFC"));
 const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesAFC"));
@@ -1176,7 +1175,7 @@ const QAFAFC = () => {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 3);
       if (res) {
         setInfrastructureFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1208,7 +1207,7 @@ const QAFAFC = () => {
 
   const submitFinancialResourcesForm4 = async (payload) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 4);
       if (res) {
         setFinancialFormCount(1);
         dispatch(setCollegeAFCStep(null));
@@ -1240,7 +1239,7 @@ const QAFAFC = () => {
 
   const submitLearningTeachingForm5 = async (payload) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 5);
       if (res) {
         setLearningTeachingFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1272,7 +1271,7 @@ const QAFAFC = () => {
 
   const submitExtendedCurricularForm6 = async (payload) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 6);
       if (res) {
         setExtendedFormCount(6);
         dispatch(setCollegeAFCStep(null));
@@ -1304,7 +1303,7 @@ const QAFAFC = () => {
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 7);
       if (res) {
         setGovernanceFormCount(7);
         dispatch(setCollegeAFCStep(null));
@@ -1339,7 +1338,7 @@ const QAFAFC = () => {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {
         setStudentOutcomesFormCount(5);
         dispatch(setCollegeAFCStep(null));
@@ -1371,7 +1370,7 @@ const QAFAFC = () => {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 9);
       if (res) {
         setResearchInnovationFormCount(2);
         dispatch(setCollegeAFCStep(null));
@@ -1403,7 +1402,7 @@ const QAFAFC = () => {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 10);
       if (res) {
         setSustainabilityFormCount(4);
         dispatch(setCollegeAFCStep(null));

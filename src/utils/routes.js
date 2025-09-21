@@ -122,6 +122,19 @@ const routes = {
   ISAR_TEI_UNIVERSITY_STUDENT_DETAILS:
     "/isar/teachingintensiveuniversity/studentdetails",
 
+  // ISAR - Multidisciplinary University
+  ISAR_MLT_UNIVERSITY_DASHBOARD:
+    "/isar/multidisciplinaryuniversity/isardashboard",
+  ISAR_MLT_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/multidisciplinaryuniversity/profileofuniversity",
+  ISAR_MLT_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/multidisciplinaryuniversity/executivesummary",
+  ISAR_MLT_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/multidisciplinaryuniversity/extendedprofile",
+  ISAR_MLT_UNIVERSITY_QAF: "/isar/multidisciplinaryuniversity/qaf",
+  ISAR_MLT_UNIVERSITY_STUDENT_DETAILS:
+    "/isar/multidisciplinaryuniversity/studentdetails",
+
   // ISAR - Rural & Remote University
   ISAR_RAR_UNIVERSITY_DASHBOARD: "/isar/ruralandremoteuniversity/isardashboard",
   ISAR_RAR_UNIVERSITY_PROFILE_OF_UNIVERSITY:

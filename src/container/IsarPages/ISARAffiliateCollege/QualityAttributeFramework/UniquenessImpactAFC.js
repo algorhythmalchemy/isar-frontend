@@ -19,6 +19,7 @@ import { getUniquenessImpact } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
+import { getAllDataFormNews } from "@/lib/axiosApiServices";
 
 const UniquenessImpactAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -112,7 +113,7 @@ const UniquenessImpactAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact(InstId)
+    getAllDataFormNew(InstId)
       .then((res) => {
         if (res) {
           setCountValue(1);

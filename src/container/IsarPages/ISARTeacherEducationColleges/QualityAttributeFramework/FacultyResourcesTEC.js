@@ -21,7 +21,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import InputTextField from "@/components/InputFields/InputTextField";
 
 import { getFacultyResources } from "../ISARTecAPIServices";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -112,7 +112,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId)
+    getAllDataFormNew(InstId, 2)
       .then((res) => {
         if (res) {
           setCountValue(3);

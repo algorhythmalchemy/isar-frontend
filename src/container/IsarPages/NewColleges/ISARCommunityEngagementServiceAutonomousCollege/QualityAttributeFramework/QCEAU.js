@@ -43,6 +43,7 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 import routes from "@/utils/routes";
 import TECIntialValues from "./TECIntialValues";
+import { submitAllDataForm } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculamATC = lazy(() => import("./CurriculamATC"));
@@ -117,14 +118,14 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-    form1Curriculum84: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form1Curriculum84: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -219,14 +220,14 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 10 items Essential form.")
-      .of(
-        Yup.object().shape({
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(10, "You must add exactly 10 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     // form3InfrastructureAuxilliary: Yup.array()
     //   .length(9, "You must add exactly 9 items in Auxilliary form.")
     //   .of(
@@ -626,48 +627,48 @@ const stepSchemas = [
         // }),
       })
     ),
-    form7Field11: Yup.array()
-      .length(6, "You must provide exactly 6 collaboration entries")
-      .of(
-        Yup.object()
-          .shape({
-            collaborationId: Yup.string().required(
-              "Collaboration ID is required"
-            ),
-            national: Yup.boolean().required("Please specify if national"),
-            international: Yup.boolean().required(
-              "Please specify if international"
-            ),
-            // supportingDocuments: Yup.array()
-            //   // conditionally require whenever a checkbox is true
-            //   .when(["national", "international"], {
-            //     is: (national, international) => national || international,
-            //     then: (schema) =>
-            //       schema
-            //         .min(1, "At least one supporting document is required")
-            //         .of(
-            //           Yup.object().shape({
-            //             fileId: Yup.string().required("File ID is required"),
-            //           })
-            //         ),
-            //     otherwise: (schema) =>
-            //       schema
-            //         // you can still enforce the shape if desired,
-            //         // but allow an empty array when neither is checked
-            //         .of(
-            //           Yup.object().shape({
-            //             fileId: Yup.string().required("File ID is required"),
-            //           })
-            //         ),
-            //   }),
-          })
-          // optional: still ensure at least one of the two boxes is checked
-          .test(
-            "at-least-one-checkbox",
-            "Please select either national or international",
-            (value) => value?.national || value?.international
-          )
-      ),
+    // form7Field11: Yup.array()
+    //   .length(8, "You must provide exactly 6 collaboration entries")
+    //   .of(
+    //     Yup.object()
+    //       .shape({
+    //         collaborationId: Yup.string().required(
+    //           "Collaboration ID is required"
+    //         ),
+    //         national: Yup.boolean().required("Please specify if national"),
+    //         international: Yup.boolean().required(
+    //           "Please specify if international"
+    //         ),
+    //         // supportingDocuments: Yup.array()
+    //         //   // conditionally require whenever a checkbox is true
+    //         //   .when(["national", "international"], {
+    //         //     is: (national, international) => national || international,
+    //         //     then: (schema) =>
+    //         //       schema
+    //         //         .min(1, "At least one supporting document is required")
+    //         //         .of(
+    //         //           Yup.object().shape({
+    //         //             fileId: Yup.string().required("File ID is required"),
+    //         //           })
+    //         //         ),
+    //         //     otherwise: (schema) =>
+    //         //       schema
+    //         //         // you can still enforce the shape if desired,
+    //         //         // but allow an empty array when neither is checked
+    //         //         .of(
+    //         //           Yup.object().shape({
+    //         //             fileId: Yup.string().required("File ID is required"),
+    //         //           })
+    //         //         ),
+    //         //   }),
+    //       })
+    //       // optional: still ensure at least one of the two boxes is checked
+    //       .test(
+    //         "at-least-one-checkbox",
+    //         "Please select either national or international",
+    //         (value) => value?.national || value?.international
+    //       )
+    //   ),
   }),
   // Form 8 Validations
   Yup.object().shape({
@@ -1344,7 +1345,7 @@ const QCEAU = () => {
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const res = await submitCurriculum(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 1);
       if (res) {
         setCurriculumFormCount(8);
         dispatch(setCollegeATCStep(null));
@@ -1376,7 +1377,7 @@ const QCEAU = () => {
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const res = await submitFacultyResources(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 2);
       if (res) {
         setFacultyFormCount(3);
         dispatch(setCollegeATCStep(null));
@@ -1536,7 +1537,7 @@ const QCEAU = () => {
 
   const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 7);
       if (res) {
         setGovernanceFormCount(8);
         dispatch(setCollegeATCStep(null));
@@ -1571,7 +1572,7 @@ const QCEAU = () => {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {
         setStudentOutcomesFormCount(4);
         dispatch(setCollegeATCStep(null));
@@ -1603,7 +1604,7 @@ const QCEAU = () => {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 9);
       if (res) {
         setResearchInnovationFormCount(4);
         dispatch(setCollegeATCStep(null));
@@ -1709,6 +1710,8 @@ const QCEAU = () => {
           id: "1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           isObeAligned: stepValues?.form1Curriculum1,
+          isObeAligned1: stepValues?.form1Curriculum1New1,
+          isObeAligned1: stepValues?.form1Curriculum1New2,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1772,6 +1775,7 @@ const QCEAU = () => {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
+          revisedCoursesCount1: stepValues?.form1Curriculum81New,
         },
       };
       submitCurriculumForm1(form1PayLoad);
@@ -2186,12 +2190,15 @@ const QCEAU = () => {
             year3: stepValues?.form8Student21[2],
           },
           studentsGraduated: stepValues?.form8Student23[0],
+
+          studentsGraduated1: stepValues?.form8Student23New[0],
           supportingDocuments: stepValues?.form8Student2Doc,
         },
         awardsAndRecognitions: {
           id: "8.3",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          curricularAndSportsAwardsCount1: stepValues?.form8Student31New,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
         learningExperienceSurvey: {
@@ -2207,12 +2214,14 @@ const QCEAU = () => {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          grantsReceived1: stepValues?.form9External14New[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
+          bookAndChapterCount1: stepValues?.form9External21New,
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {

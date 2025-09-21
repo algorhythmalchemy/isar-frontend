@@ -24,6 +24,7 @@ import { getFacultyResources } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -85,7 +86,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId)
+    getAllDataFormNew(InstId, 2)
       .then((res) => {
         if (res) {
           setCountValue(3);
