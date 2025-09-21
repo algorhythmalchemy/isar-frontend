@@ -291,7 +291,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {/* {form1Curriculum1?.value.toString() == "true" && (
+            {form1Curriculum1?.value.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -309,7 +309,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                 />
               </Box>
-            )} */}
+            )}
           </CardContent>
         </Card>
       </Grid>

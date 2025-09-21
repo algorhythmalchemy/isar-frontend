@@ -37,7 +37,7 @@ const table1 = [
   { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
   { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
   { id: 6, label: "Sports facilities" },
-  { id: 7, label: "Playgrounds" },
+  { id: 7, label: "Playground" },
   { id: 8, label: "Separate, clean washrooms for girls & boys" },
   { id: 9, label: "Potable drinking water facilities", type: "radio" },
   { id: 10, label: "Ladies Common Room" },
@@ -61,7 +61,7 @@ const table2 = [
   },
   {
     id: 16,
-    label: "Guest House",
+    label: "Guest House facility",
     maxDigits: 1,
     detailsHint: "Number of rooms:",
   },
@@ -425,7 +425,7 @@ export default function InfrastructureForm({
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources/offline digital books during last three years (INR in lakhs)"
               )}
             </Typography>
             {/* <AutoFieldText
@@ -435,7 +435,7 @@ export default function InfrastructureForm({
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
@@ -486,7 +486,7 @@ export default function InfrastructureForm({
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resources",
+                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resourcess/offline digital books",
                           "Invoices of the purchases/subscriptions",
                           "Duly certified extract of expenditure in the prescribed format (Refer Annexure III)",
                           "Library advisory committee report for assessment period",
@@ -595,7 +595,7 @@ export default function InfrastructureForm({
                 t("Membership/subscription of e – Shodh Sindhu"),
                 t("Discipline-specific Databases"),
                 t("Plagiarism Check software"),
-                t("Licensed statistical software"),
+                t("Licensed or Open Source Statistical Software"),
                 t("Discipline-specific simulation software"),
                 t("Any other, please specify"),
               ]}

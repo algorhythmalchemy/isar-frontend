@@ -41,6 +41,11 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
       collaborationId: "collab_industry_community",
       label: "Industry / Community collaboration",
     },
+    {
+      collaborationId: "collab_special",
+      label:
+        "Special collaborations to overcome disadvantage of Rural and remote location",
+    },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -511,6 +516,9 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
+                    t(
+                      "Special efforts for employability of students from Rural and Remote locations"
+                    ),
                     t("Any other, please specify"),
                   ]}
                 />
