@@ -43,8 +43,8 @@ export const validationSchemaEPHFC = Yup.object().shape({
     .required("Year 3 is required")
     .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
-  studentFileDesc: Yup.string().required("File description is required"),
-  studentMediaId: Yup.string().required("File is required"),
+  // studentFileDesc: Yup.string().required("File description is required"),
+  // studentMediaId: Yup.string().required("File is required"),
 
   // Section 2: Max 4 digits
   lastThreeYearTeachersCountYear1: Yup.number()
@@ -62,8 +62,8 @@ export const validationSchemaEPHFC = Yup.object().shape({
     .required("Year 3 is required")
     .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
-  teacherFileDesc: Yup.string().required("File description is required"),
-  teacherMediaId: Yup.string().required("File is required"),
+  // teacherFileDesc: Yup.string().required("File description is required"),
+  // teacherMediaId: Yup.string().required("File is required"),
 
   // Section 3: Max 4 digits
   lastThreeYearTeachersWithoutRepeatCount: Yup.number()
@@ -71,10 +71,10 @@ export const validationSchemaEPHFC = Yup.object().shape({
     .required("Number of full-time teachers is required")
     .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
-  noRepeatTeacherFileDesc: Yup.string().required(
-    "File description is required"
-  ),
-  noRepeatTeacherMediaId: Yup.string().required("File is required"),
+  // noRepeatTeacherFileDesc: Yup.string().required(
+  //   "File description is required"
+  // ),
+  // noRepeatTeacherMediaId: Yup.string().required("File is required"),
 });
 
 // Section 1 Help Texts
