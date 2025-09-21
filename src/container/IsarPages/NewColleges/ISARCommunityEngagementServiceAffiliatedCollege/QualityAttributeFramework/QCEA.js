@@ -1372,7 +1372,7 @@ const QCEA = () => {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 9);
       if (res) {
         setResearchInnovationFormCount(2);
         dispatch(setCollegeAFCStep(null));
@@ -1404,7 +1404,7 @@ const QCEA = () => {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 10);
       if (res) {
         setSustainabilityFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1851,6 +1851,7 @@ const QCEA = () => {
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External1[0],
+          projectsCount1: stepValues?.form9External1New[0],
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchPublications: {
@@ -1899,6 +1900,16 @@ const QCEA = () => {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
+
+          supportingDocuments1: stepValues?.form10Field6New1?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments2: stepValues?.form10Field6New2?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments3: stepValues?.form10Field6New3?.map(
+            (item) => item?.optionId
+          ),
         },
         waterAndWasteManagement: {
           id: "10.2",
