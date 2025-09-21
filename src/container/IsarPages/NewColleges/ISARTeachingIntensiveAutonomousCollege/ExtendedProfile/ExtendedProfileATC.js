@@ -39,7 +39,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
-
+import { getAllDataFormNew, submitAllDataForm } from "@/lib/axiosApiServices";
 const ExtendedProfileATC = () => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -118,7 +118,7 @@ const ExtendedProfileATC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId)
+    submitAllDataForm(payload, InstId, 0)
       .then((res) => {
         notify({
           message: "Basic Question Submitted Successfully",
@@ -154,7 +154,7 @@ const ExtendedProfileATC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId)
+    getAllDataFormNew(InstId, 0)
       .then((res) => {
         if (res) {
           formik.setValues({

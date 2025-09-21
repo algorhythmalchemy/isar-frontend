@@ -1177,7 +1177,7 @@ const QCEA = () => {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 3);
       if (res) {
         setInfrastructureFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1209,7 +1209,7 @@ const QCEA = () => {
 
   const submitFinancialResourcesForm4 = async (payload) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 4);
       if (res) {
         setFinancialFormCount(1);
         dispatch(setCollegeAFCStep(null));
@@ -1241,7 +1241,7 @@ const QCEA = () => {
 
   const submitLearningTeachingForm5 = async (payload) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 5);
       if (res) {
         setLearningTeachingFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1273,7 +1273,7 @@ const QCEA = () => {
 
   const submitExtendedCurricularForm6 = async (payload) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 6);
       if (res) {
         setExtendedFormCount(6);
         dispatch(setCollegeAFCStep(null));
@@ -1305,7 +1305,7 @@ const QCEA = () => {
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 7);
       if (res) {
         setGovernanceFormCount(7);
         dispatch(setCollegeAFCStep(null));
@@ -1340,7 +1340,7 @@ const QCEA = () => {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {
         setStudentOutcomesFormCount(5);
         dispatch(setCollegeAFCStep(null));

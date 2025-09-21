@@ -19,7 +19,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getLearningTeaching } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -79,7 +79,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getAllDataFormNew(InstId, 5)
       .then((res) => {
         setCountValue(7);
 
