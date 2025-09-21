@@ -39,6 +39,9 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial6Doc, errorForm4Financial6Doc] =
     useField("form4Financial6Doc");
 
+  const [form4FinancialFundGenerated, errorForm4FinancialFundGenerated] = useField("form4FinancialFundGenerated");
+  const [form4FinancialExpenditureResearch, errorForm4FinancialExpenditureResearch] = useField("form4FinancialExpenditureResearch");
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -141,7 +144,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -155,22 +158,9 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs)"
                   )}
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -178,113 +168,18 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
+                    "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc.",
                   ]}
                 />
               </Grid>
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form4Financial32Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form4Financial32Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial32Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial32Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form4Financial32Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial32Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial32Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial32Doc: updated }));
-                      }}
-                    />
-
-                    {form4Financial32Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form4Financial32Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form4Financial32Doc.value.length - 1 &&
-                      form4Financial32Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form4Financial32Doc", "4.1.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
 
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.1.2 The revenue expenditure on various heads like research funds, seed money, salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs)"
                   )}
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
-                >
-                  <InputTextField
-                    name={form4Financial13.name}
-                    value={form4Financial13.value}
-                    label=""
-                  />
-                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
-                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -292,92 +187,48 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue expenditure on various heads like research funds, seed money, salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
                 />
               </Grid>
 
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
+              {/* 4.1.2 Percentage of fund generated */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.1.2 Percentage of fund generated for research and seed money out of the total income"
+                  )}
+                </Typography>
+              </Grid>
 
-                {form4Financial6Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form4Financial6Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial6Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial6Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form4Financial6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial6Doc: updated }));
-                      }}
-                    />
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4FinancialFundGenerated.name}
+                  value={form4FinancialFundGenerated.value}
+                  option={[
+                    "Total revenue income from multiple sources like research funds, seed money, Support for attending research conferences",
+                  ]}
+                />
+              </Grid>
 
-                    {form4Financial6Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form4Financial6Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
+              {/* 4.2.2 Percentage of Expenditure */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.2.2. Percentage of Expenditure towards research and seed money out of the total expenditure"
+                  )}
+                </Typography>
+              </Grid>
 
-                    {idx === form4Financial6Doc.value.length - 1 &&
-                      form4Financial6Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form4Financial6Doc", "4.1.2")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4FinancialExpenditureResearch.name}
+                  value={form4FinancialExpenditureResearch.value}
+                  option={[
+                    "Total Expenditure towards like research funds, seed money, Support for attending research conferences",
+                  ]}
+                />
+              </Grid>
             </Grid>
           </CardContent>
         </Card>

@@ -41,6 +41,13 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
+  const [form1Curriculum12, errorForm1Curriculum12] =
+    useField("form1Curriculum12");
+  const [form1Curriculum121, errorForm1Curriculum121] =
+    useField("form1Curriculum121");
+  const [form1Curriculum122, errorForm1Curriculum122] =
+    useField("form1Curriculum122");
+
   const [form1Curriculum2, errorForm1Curriculum2] =
     useField("form1Curriculum2");
   const [form1Curriculum3, errorForm1Curriculum3] =
@@ -56,6 +63,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
     useField("form1Curriculum44");
   const [form1Curriculum45, errorForm1Curriculum45] =
     useField("form1Curriculum45");
+  const [form1Curriculum46, errorForm1Curriculum46] =
+    useField("form1Curriculum46");
 
   const [form1Curriculum4Doc, errorForm1Curriculum4Doc] = useField(
     "form1Curriculum4Doc"
@@ -78,6 +87,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
     useField("form1Curriculum8");
   const [form1Curriculum81, errorForm1Curriculum81] =
     useField("form1Curriculum81");
+  const [form1Curriculum82, errorForm1Curriculum82] =
+    useField("form1Curriculum82");
   const [form1Curriculum84, errorForm1Curriculum84] =
     useField("form1Curriculum84");
 
@@ -260,7 +271,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -300,6 +311,49 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Box>
             )} */}
+            <Grid container direction="column" spacing={2} mt={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.1.2 Percentage of programs with Multidisciplinary focus"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum12.name}
+                    value={form1Curriculum12.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.1.2.1 Number of programs with Multidisciplinary focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum121.name}
+                    value={form1Curriculum121.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.1.2.2 Total number of programmes during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum122.name}
+                    value={form1Curriculum122.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -380,6 +434,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("Enabling multi-disciplinarity by providing range of electives"),
                 ]}
               />
             </FormControl>
@@ -401,35 +456,18 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
                       "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
                     )}
                   </Typography>
-                  {/* <Box>
-                    <GlobalTemplateDownload
-                      questionId={"1.4.1"}
-                      attributeType={"autonomous"}
-                    />
-                  </Box> */}
                 </Box>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form1Curriculum41.name}
-                    value={form1Curriculum41.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
+                    "1.4.1.2 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -441,35 +479,18 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
                     )}
                   </Typography>
-                  {/* <Box>
-                    <GlobalTemplateDownload
-                      questionId={"1.4.2"}
-                      attributeType={"autonomous"}
-                    />
-                  </Box> */}
                 </Box>
-                {/* <FormControl>
-                  <AutoFieldText
-                    name={form1Curriculum43.name}
-                    value={form1Curriculum43.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
+                    "1.4.2.3 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -483,7 +504,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.4.2.2 Total number of programmes during the latest completed academic year."
+                    "1.4.2.4 Total number of programmes during the latest completed academic year."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -494,83 +515,21 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of courses with a focus on practicals, industry, skill-based training, and/or field work certified by Head of the institutions.",
-                          "List of Programme with focus on projects / internship, certified by the Head of the institutions",
-                          "Approved minutes of BoS / Academic Council meeting highlighting the claims made",
-                          "Copies of correspondence / MoUs may be sought during verification",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.4.3 Projects focusing Real life problems/ Capstone projects"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <MultiSelectCheckboxField
+                    QuestionId={"1.4.3"}
+                    name={"form1Curriculum46"}
+                    value={form1Curriculum46.value}
+                    options={[]}
                   />
-                </Box>
-                {form1Curriculum4Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"1.4"}
-                      nameFile={`form1Curriculum4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
-                      }}
-                    />
-                    {form1Curriculum4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form1Curriculum4Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form1Curriculum4Doc.value.length - 1 &&
-                      form1Curriculum4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form1Curriculum4Doc", "1.4")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+                </FormControl>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -622,18 +581,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("1.6 Indian Knowledge System")}
               </Typography>
-              {/* <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Only activities related to IKS to be claimed",
-                      "Report should consists photographs, circulars, notifications, correspondence",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -667,33 +614,12 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.7 Online and Blended Learning")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   {t("1.7 Online and Blended Learning")}
                 </Typography>
-                {/* <HelpTooltip
-                  title={t(
-                    "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                  )}
-                /> */}
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"1.7"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -702,12 +628,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form1Curriculum7.name}
-                    value={form1Curriculum7.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -723,81 +643,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
-                          "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form1Curriculum7Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"1.7"}
-                      nameFile={`form1Curriculum7Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Curriculum7Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Curriculum7Doc[${idx}].purpose`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
-                      }}
-                    />
-                    {form1Curriculum7Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form1Curriculum7Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form1Curriculum7Doc.value.length - 1 &&
-                      form1Curriculum7Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form1Curriculum7Doc", "1.7")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -810,47 +655,12 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.8 Curriculum Revision")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) will be asked",
-                      "Renaming/minor changes in the course content not to be claimed",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   {t("1.8 Curriculum Revision")}
                 </Typography>
-                {/* <HelpTooltip
-                  title={
-                    <ul>
-                      {[
-                        "Random 5% sample (system generated) will be asked",
-                        "Renaming/minor changes in the course content not to be claimed",
-                      ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
-                      ))}
-                    </ul>
-                  }
-                /> */}
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"1.7"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -859,12 +669,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Percentage of courses introduced or revised across all programmes during the last three years"
                   }
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form1Curriculum8.name}
-                    value={form1Curriculum8.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
@@ -880,79 +684,19 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
-                          "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "1.8.2 While reviewing the Curriculum whether the institution is focusing on multi-disciplinary learning?"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <YesNoField
+                    name={form1Curriculum82.name}
+                    value={form1Curriculum82.value}
                   />
-                </Box>
-                {form1Curriculum84.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"1.8"}
-                      nameFile={`form1Curriculum84[${idx}].fileId`}
-                      namepreviewUrl={`form1Curriculum84[${idx}].previewUrl`}
-                      namePurpose={`form1Curriculum84[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
-                      }}
-                    />
-                    {form1Curriculum84.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form1Curriculum84", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form1Curriculum84.value.length - 1 &&
-                      form1Curriculum84.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form1Curriculum84", "1.8")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+                </FormControl>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>

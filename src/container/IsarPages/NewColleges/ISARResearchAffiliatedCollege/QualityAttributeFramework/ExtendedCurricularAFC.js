@@ -234,6 +234,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Research clubs"),
                     t(
                       "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
                     ),

@@ -42,65 +42,65 @@ export const validationSchemaEPLEU = Yup.object().shape({
   lastThreeYearStudentsCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
     .required("Year 1 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
   lastThreeYearStudentsCountYear2: Yup.number()
     .typeError("Year 2 must be a number")
     .required("Year 2 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
   lastThreeYearStudentsCountYear3: Yup.number()
     .typeError("Year 3 must be a number")
     .required("Year 3 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
-  studentFileDesc: Yup.string().required("File description is required"),
-  studentMediaId: Yup.string().required("File is required"),
+  // studentFileDesc: Yup.string().required("File description is required"),
+  // studentMediaId: Yup.string().required("File is required"),
 
   // Section 2: Max 4 digits
   lastThreeYearTeachersCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
     .required("Year 1 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
   lastThreeYearTeachersCountYear2: Yup.number()
     .typeError("Year 2 must be a number")
     .required("Year 2 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
   lastThreeYearTeachersCountYear3: Yup.number()
     .typeError("Year 3 must be a number")
     .required("Year 3 is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
-  teacherFileDesc: Yup.string().required("File description is required"),
-  teacherMediaId: Yup.string().required("File is required"),
+  // teacherFileDesc: Yup.string().required("File description is required"),
+  // teacherMediaId: Yup.string().required("File is required"),
 
   // Section 3: Max 4 digits
   lastThreeYearTeachersWithoutRepeatCount: Yup.number()
     .typeError("Teacher count must be a number")
     .required("Number of full-time teachers is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(9999, "Cannot be more than 4 digits"),
-  noRepeatTeacherFileDesc: Yup.string().required(
-    "File description is required"
-  ),
-  noRepeatTeacherMediaId: Yup.string().required("File is required"),
+  // noRepeatTeacherFileDesc: Yup.string().required(
+  //   "File description is required"
+  // ),
+  // noRepeatTeacherMediaId: Yup.string().required("File is required"),
 
   // Section 4: Max 5 digits - Multiple files support
   numberOfCoursesWithoutRepeatCount: Yup.number()
     .typeError("Course count must be a number")
     .required("Number of courses is required")
-    .positive("Must be positive")
+    // .positive("Must be positive")
     .max(99999, "Cannot be more than 5 digits"),
-  noRepeatCourseFiles: Yup.array()
-    .of(
-      Yup.object().shape({
-        description: Yup.string().required("File description is required"),
-        mediaId: Yup.string().required("File is required"),
-      })
-    )
-    .min(1, "At least one File is required"),
+  // noRepeatCourseFiles: Yup.array()
+  //   .of(
+  //     Yup.object().shape({
+  //       description: Yup.string().required("File description is required"),
+  //       mediaId: Yup.string().required("File is required"),
+  //     })
+  //   )
+  //   .min(1, "At least one File is required"),
 });
 
 // Section 1 Help Texts
@@ -115,7 +115,7 @@ export const section1SD = [
 
 // Section 2 Help Texts
 export const section2 = [
-  "Random 5% sample (system-generated) appointment letters will be asked for validation",
+  // "Random 5% sample (system-generated) appointment letters will be asked for validation",
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
   "Teachers who have taught less than two semesters/ten months to be excluded from all assessment years",
   "Librarian, Director of Physical Education, etc. not to be considered ",
@@ -126,7 +126,7 @@ export const section2SD = [
 
 // Section 3 Help Texts
 export const section3 = [
-  "Random 5% sample (system-generated) appointment letters will be asked for validation",
+  // "Random 5% sample (system-generated) appointment letters will be asked for validation",
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
   "“Without repeat count” means one full-time teacher to be counted only once during last three years",
   "Teachers who have taught less than two semesters/ten months to be excluded from all assessment years",

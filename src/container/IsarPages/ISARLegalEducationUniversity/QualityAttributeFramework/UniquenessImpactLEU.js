@@ -20,7 +20,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
-const UniquenessImpactLEU = ({ setCountValue }) => {
+const UniquenessImpactLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -116,7 +116,11 @@ const UniquenessImpactLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(1);
+
+          onFormLoadComplete();
+
           // setFieldValue("form11AttributeType", res?.reportAttributeType);
           // if (res?.reportAttributeType === "institutional") {
           //   const A = res.entryA || {};

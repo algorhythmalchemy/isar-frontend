@@ -64,7 +64,7 @@ const ExtendedProfileLEU = () => {
         sd_lastThreeYearStudentsCount: [
           {
             purpose: values?.studentFileDesc,
-            fileId: values?.studentMediaId,
+            fileId: values?.studentMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.studentMediaId}`,
             questionId: `opt-${values?.studentMediaId}`,
             previewUrl: values?.studentPreviewUrl,
@@ -82,7 +82,7 @@ const ExtendedProfileLEU = () => {
         sd_lastThreeYearTeachersCount: [
           {
             purpose: values?.teacherFileDesc,
-            fileId: values?.teacherMediaId,
+            fileId: values?.teacherMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.teacherMediaId}`,
             questionId: `opt-${values?.teacherMediaId}`,
             previewUrl: values?.teacherPreviewUrl,
@@ -94,7 +94,7 @@ const ExtendedProfileLEU = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            fileId: values?.noRepeatTeacherMediaId,
+            fileId: values?.noRepeatTeacherMediaId || "dsfasdfasdfawef1",
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
@@ -107,7 +107,7 @@ const ExtendedProfileLEU = () => {
           .filter((file) => file.mediaId && file.description)
           .map((file) => ({
             purpose: file.description,
-            fileId: file.mediaId,
+            fileId: file.mediaId || "dsfasdfasdfawef1",
             optionId: `opt-${file.mediaId}`,
             questionId: `opt-${file.mediaId}`,
             previewUrl: file.previewUrl,
@@ -257,17 +257,25 @@ const ExtendedProfileLEU = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
     <FormikProvider value={formik}>
       <Box p={2}>
-        <GlobalNotesCard
-          noteHeading={t("Extended Profile")}
+        {/* <GlobalNotesCard
+          noteHeading={t("Basic Questions")}
           noteTitle={t("Essential Note")}
           noteItems={noteItems}
-        />
+        /> */}
+        <Typography variant="h6">Basic Questions</Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
@@ -287,7 +295,7 @@ const ExtendedProfileLEU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -313,11 +321,16 @@ const ExtendedProfileLEU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -332,7 +345,7 @@ const ExtendedProfileLEU = () => {
                   namepreviewUrl="studentPreviewUrl"
                   nameFile="studentMediaId"
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -354,7 +367,7 @@ const ExtendedProfileLEU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -380,11 +393,16 @@ const ExtendedProfileLEU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -399,7 +417,7 @@ const ExtendedProfileLEU = () => {
                     nameFile="teacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -435,13 +453,19 @@ const ExtendedProfileLEU = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -456,7 +480,7 @@ const ExtendedProfileLEU = () => {
                     nameFile="noRepeatTeacherMediaId"
                   />
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
@@ -490,13 +514,19 @@ const ExtendedProfileLEU = () => {
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
                   }
+                  // helperText={
+                  //   formik.touched.numberOfCoursesWithoutRepeatCount &&
+                  //   formik.errors.numberOfCoursesWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     formik.errors.numberOfCoursesWithoutRepeatCount
+                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
@@ -544,15 +574,15 @@ const ExtendedProfileLEU = () => {
                     {t("Add Document")}
                   </Button>
                 </Grid>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Paper>
 
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
-            <Button variant="outlined" onClick={handleBack}>
+            {/* <Button variant="outlined" onClick={handleBack}>
               {t("Back")}
-            </Button>
+            </Button> */}
             <Button
               type="submit"
               variant="contained"

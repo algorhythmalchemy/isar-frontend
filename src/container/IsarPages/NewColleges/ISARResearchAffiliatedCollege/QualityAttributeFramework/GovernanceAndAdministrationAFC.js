@@ -369,6 +369,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
+                    t("Research skill workshops/trainings"),
                     t("Any other, please specify"),
                   ]}
                 />

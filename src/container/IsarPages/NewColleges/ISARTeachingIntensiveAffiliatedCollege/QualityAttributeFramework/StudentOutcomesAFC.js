@@ -25,6 +25,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getStudentOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -91,7 +92,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(5);

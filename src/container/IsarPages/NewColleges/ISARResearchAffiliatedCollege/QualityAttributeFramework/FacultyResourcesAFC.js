@@ -84,6 +84,9 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
     errorForm2FacultyDevelopmentTrainingDoc2,
   ] = useField("form2FacultyDevelopmentTrainingDoc2");
 
+  const [form2FacultyIndustryResearchExperience, errorForm2FacultyIndustryResearchExperience] = useField("form2FacultyIndustryResearchExperience");
+  const [form2FacultyResearchFocusPrograms, errorForm2FacultyResearchFocusPrograms] = useField("form2FacultyResearchFocusPrograms");
+
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -443,6 +446,22 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3 Percentage of teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyIndustryResearchExperience.name}
+                    value={
+                      form2FacultyIndustryResearchExperience.value
+                    }
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -746,6 +765,21 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form2FacultySponsoredForTrainingCount.name}
                     value={form2FacultySponsoredForTrainingCount.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyResearchFocusPrograms.name}
+                    value={form2FacultyResearchFocusPrograms.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

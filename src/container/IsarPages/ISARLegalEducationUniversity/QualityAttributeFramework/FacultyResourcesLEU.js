@@ -25,7 +25,7 @@ import { getFacultyResources } from "../ISARLegalEducationUniversityAPIServices"
 
 import { useAuth } from "@/context/AuthContext";
 
-const FacultyResourcesLEU = ({ setCountValue }) => {
+const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -83,7 +83,11 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(3);
+
+          onFormLoadComplete();
+
           // // Faculty-Student Ratio
           // setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
 
@@ -202,13 +206,13 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
               </Typography>
             </Box>
 
-            <FormControl component="fieldset">
+            {/* <FormControl component="fieldset">
               <AutoFieldText
                 name={form2Faculty1.name}
                 value={form2Faculty1.value}
                 label={""}
               />
-            </FormControl>
+            </FormControl> */}
           </CardContent>
         </Card>
       </Grid>
@@ -239,12 +243,12 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -260,12 +264,12 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty2.name}
                     value={form2Faculty2.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -281,7 +285,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -357,7 +361,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
@@ -367,12 +371,12 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                     "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty5.name}
                     value={form2Faculty5.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -388,7 +392,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -464,7 +468,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -495,12 +499,12 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -511,12 +515,12 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty8.name}
                     value={form2Faculty8.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -532,7 +536,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -607,7 +611,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -616,12 +620,12 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
 
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty11.name}
                     value={form2Faculty11.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -638,7 +642,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -713,7 +717,7 @@ const FacultyResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

@@ -35,16 +35,16 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { values, setFieldValue } = useFormikContext();
 
   const [form10Field1, errorForm10Field1] = useField("form10Field1");
-  const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
-  const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
-  const [form10Field7, errorForm10Field7] = useField("form10Field7"); // [{ year1, year2, year3 }]
-  const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
+  const [form10Field3, errorForm10Field3] = useField("form10Field3");
+  const [form10Field5, errorForm10Field5] = useField("form10Field5");
+  const [form10Field7, errorForm10Field7] = useField("form10Field7");
+  const [form10Field9, errorForm10Field9] = useField("form10Field9");
   const [form10Field10Doc, errorForm10Field10Doc] =
-    useField("form10Field10Doc"); // [{ purpose, fileId }]
+    useField("form10Field10Doc");
 
-  const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
-  const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
-  const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+  const [form10Field11, errorForm10Field11] = useField("form10Field11");
+  const [form10Field12, errorForm10Field12] = useField("form10Field12");
+  const [form10Field13, errorForm10Field13] = useField("form10Field13");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -60,7 +60,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
     if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
       const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
+      updated.splice(idx, 1);
       setFieldValue(fieldName, updated);
     }
   };
@@ -78,10 +78,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
-
           onFormLoadComplete();
-
-          // setFieldValue("form10Field1",res?.)
 
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,
@@ -108,7 +105,6 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -141,47 +137,22 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       })
       .catch((err) => {
         console.error(err);
-      })
-      .finally(() => {});
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
       {/* 10.1 Community Activities */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.1 Community Activities")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t("10.1 Community Activities")}
-                </Typography>
+                <Typography variant="h6">{t("10.1 Community activities / Promotion of SDGs")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        // "May be supplemented with newspaper reports of events",
                         "Only extension activities for the benefit of the community will be considered",
                         "Exclude national festivals",
                       ].map((item, index) => (
@@ -191,211 +162,91 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   }
                 />
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"10.1"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
-              {/* 10.1.1 */}
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                  )}
-                </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form10Field1.name}
-                    value={form10Field1.value}
-                  />
-                </FormControl> */}
-              </Grid>
-              {/* 10.1.1.1 */}
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  {t("10.1.1 Percentage of student’s participation in community activities during the last three years")}
                 </Typography>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
+                <Typography variant="body1" gutterBottom>
+                  {t("10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years")}
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form10Field3.name}
                   value={form10Field3.value}
-                  option={[
-                    "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
-                  ]}
+                  option={["Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement"]}
                   label={t("Academic Year")}
                 />
               </Grid>
-              {/* 10.1.1.2 */}
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  {t("10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years")}
                 </Typography>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form10Field5.name}
                   value={form10Field5.value}
-                  option={[
-                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
-                  ]}
+                  option={["Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"]}
                   label={t("Academic Year")}
                 />
               </Grid>
-              {/* 10.1.2.1 */}
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
-                  )}
+                  {t("10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years")}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                  )}
+                  {t("10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years")}
                 </Typography>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form10Field7.name}
                   value={form10Field7.value}
-                  option={[
-                    "Total number of community engagement activities conducted",
-                  ]}
+                  option={["Total number of community engagement activities conducted"]}
                   label={t("Academic Year")}
                 />
               </Grid>
-              {/* 10.1.2.2 */}
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                  )}
+                  {t("10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years")}
                 </Typography>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form10Field9.name}
                   value={form10Field9.value}
-                  option={[
-                    "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
-                  ]}
+                  option={["Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement"]}
                   label={t("Academic Year")}
                 />
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
-                          "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form10Field10Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId="10.1.2.2"
-                      nameFile={`form10Field10Doc[${idx}].fileId`}
-                      namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
-                      namePurpose={`form10Field10Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
-                    />
-                    {form10Field10Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form10Field10Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this documents"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form10Field10Doc.value.length - 1 &&
-                      form10Field10Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form10Field10Doc", "10.1")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another documents"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
       {/* 10.2 Water Conservation */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.2 Water Conservation and Waste Management")}
-              </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+              <Typography variant="h6">{t("10.2 Water Conservation and Waste Management")}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The institution effectively implements measures to conserve resources and manage waste through"
-                  )}
+                  {t("The institution effectively implements measures to conserve resources and manage waste through")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
-                    t(
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
-                    ),
+                    t("Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"),
                     t("Waste water recycling and management"),
                     t("Segregation of Solid Waste at Source"),
                     t("Bio-Waste Management"),
@@ -410,22 +261,16 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       </Grid>
 
       {/* 10.3 Progressing towards Net Zero */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.3 Progressing towards Net Zero")}
-              </Typography>
+              <Typography variant="h6">{t("10.3 Progressing towards Net Zero")}</Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
                       "Diesel generator set as backup cannot be considered in this metric",
-                      // "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{t(item)}</li>
                     ))}
@@ -434,11 +279,9 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               />
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
-                  )}
+                  {t("The facilities for alternate sources of energy and energy conservation measures in the institution includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"
@@ -446,7 +289,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind Energy"),
                     t("Biogas plant"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
@@ -460,24 +303,16 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       </Grid>
 
       {/* 10.4 Green Audits and Initiatives */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
-              </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+              <Typography variant="h6">{t("10.4 Green Audits and Initiatives")}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
+                  {t("Environmental Quality of the institution and its surrounding is regularly monitored by")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.4"
