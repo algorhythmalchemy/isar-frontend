@@ -43,6 +43,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
 import TECIntialValues from "./TECIntialValues";
+import { submitAllDataForm } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculamAFC = lazy(() => import("./CurriculamAFC"));
@@ -161,24 +162,24 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(9, "You must add exactly 9 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
-    form3InfrastructureAuxilliary2: Yup.array()
-      .length(5, "You must add exactly 5 items in Auxilliary form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(9, "You must add exactly 9 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
+    // form3InfrastructureAuxilliary2: Yup.array()
+    //   .length(5, "You must add exactly 5 items in Auxilliary form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     form3Infrastructure5: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
@@ -1110,9 +1111,9 @@ const QTIAFC = () => {
     setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
   };
 
-  const submitCurriculumForm1 = async (payload) => {
+  const submitCurriculumForm1 = async (payload, sectionId) => {
     try {
-      const res = await submitCurriculum(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setCurriculumFormCount(3);
         dispatch(setCollegeAFCStep(null));
@@ -1142,9 +1143,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitFacultyResourcesForm2 = async (payload) => {
+  const submitFacultyResourcesForm2 = async (payload, sectionId) => {
     try {
-      const res = await submitFacultyResources(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setFacultyFormCount(3);
         dispatch(setCollegeAFCStep(null));
@@ -1174,9 +1175,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitInfrastructureForm3 = async (payload) => {
+  const submitInfrastructureForm3 = async (payload, sectionId) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setInfrastructureFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1206,9 +1207,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitFinancialResourcesForm4 = async (payload) => {
+  const submitFinancialResourcesForm4 = async (payload, sectionId) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setFinancialFormCount(1);
         dispatch(setCollegeAFCStep(null));
@@ -1238,9 +1239,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitLearningTeachingForm5 = async (payload) => {
+  const submitLearningTeachingForm5 = async (payload, sectionId) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setLearningTeachingFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1270,9 +1271,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitExtendedCurricularForm6 = async (payload) => {
+  const submitExtendedCurricularForm6 = async (payload, sectionId) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setExtendedFormCount(6);
         dispatch(setCollegeAFCStep(null));
@@ -1302,9 +1303,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitGovernanceAndAdministrationForm7 = async (payload) => {
+  const submitGovernanceAndAdministrationForm7 = async (payload, sectionId) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setGovernanceFormCount(7);
         dispatch(setCollegeAFCStep(null));
@@ -1337,9 +1338,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitStudentOutcomesForm8 = async (payload) => {
+  const submitStudentOutcomesForm8 = async (payload, sectionId) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setStudentOutcomesFormCount(5);
         dispatch(setCollegeAFCStep(null));
@@ -1369,9 +1370,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitResearchInnovationOutcomesForm9 = async (payload) => {
+  const submitResearchInnovationOutcomesForm9 = async (payload, sectionId) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setResearchInnovationFormCount(2);
         dispatch(setCollegeAFCStep(null));
@@ -1401,9 +1402,9 @@ const QTIAFC = () => {
     }
   };
 
-  const submitSustainabilityOutcomesForm10 = async (payload) => {
+  const submitSustainabilityOutcomesForm10 = async (payload, sectionId) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, sectionId);
       if (res) {
         setSustainabilityFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1497,7 +1498,7 @@ const QTIAFC = () => {
           ),
         },
       };
-      submitCurriculumForm1(form1PayLoad);
+      submitCurriculumForm1(form1PayLoad, 1);
     } else if (collegeAFCCurrentStep == 1) {
       // Faculty Resources Form
       const form2PayLoad = {
@@ -1526,7 +1527,7 @@ const QTIAFC = () => {
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
       };
-      submitFacultyResourcesForm2(form2PayLoad);
+      submitFacultyResourcesForm2(form2PayLoad, 2);
     } else if (collegeAFCCurrentStep == 2) {
       // Infrastructure Form
       const form3PayLoad = {
@@ -1585,7 +1586,7 @@ const QTIAFC = () => {
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
         },
       };
-      submitInfrastructureForm3(form3PayLoad);
+      submitInfrastructureForm3(form3PayLoad, 3);
     } else if (collegeAFCCurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
@@ -1602,7 +1603,7 @@ const QTIAFC = () => {
           },
         },
       };
-      submitFinancialResourcesForm4(form4PayLoad);
+      submitFinancialResourcesForm4(form4PayLoad, 4);
     } else if (collegeAFCCurrentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
@@ -1647,7 +1648,7 @@ const QTIAFC = () => {
           ojtPercentage: 0,
         },
       };
-      submitLearningTeachingForm5(form5PayLoad);
+      submitLearningTeachingForm5(form5PayLoad, 5);
     } else if (collegeAFCCurrentStep == 5) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
@@ -1723,7 +1724,7 @@ const QTIAFC = () => {
           },
         },
       };
-      submitExtendedCurricularForm6(form6PayLoad);
+      submitExtendedCurricularForm6(form6PayLoad, 6);
     } else if (collegeAFCCurrentStep == 6) {
       // Governance and Administration Form
       const form7Payload = {
@@ -1797,7 +1798,7 @@ const QTIAFC = () => {
           ),
         },
       };
-      submitGovernanceAndAdministrationForm7(form7Payload);
+      submitGovernanceAndAdministrationForm7(form7Payload, 7);
     } else if (collegeAFCCurrentStep == 7) {
       // Student Outcomes Form
       const form8Payload = {
@@ -1835,7 +1836,7 @@ const QTIAFC = () => {
           supportingDocuments: stepValues?.form8Student16Doc,
         },
       };
-      submitStudentOutcomesForm8(form8Payload);
+      submitStudentOutcomesForm8(form8Payload, 8);
     } else if (collegeAFCCurrentStep == 8) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
@@ -1851,7 +1852,7 @@ const QTIAFC = () => {
           supportingDocuments: stepValues?.form9External5Doc,
         },
       };
-      submitResearchInnovationOutcomesForm9(form9Payload);
+      submitResearchInnovationOutcomesForm9(form9Payload, 9);
     } else if (collegeAFCCurrentStep == 9) {
       // Sustainability Outcomes Form
 
@@ -1920,7 +1921,7 @@ const QTIAFC = () => {
           ),
         },
       };
-      submitSustainabilityOutcomesForm10(form10Payload);
+      submitSustainabilityOutcomesForm10(form10Payload, 10);
     }
     // } else if (collegeAFCCurrentStep == 10) {
     //   // Uniqueness & Impact Form
