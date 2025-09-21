@@ -42,6 +42,7 @@ import { useAuth } from "@/context/AuthContext";
 import { setStep } from "@/store/isarQualitySlice";
 
 import routes from "@/utils/routes";
+import { intialFormvalue } from "./intialFormvalue";
 
 // Section A Forms
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
@@ -2614,8 +2615,7 @@ export default function QualityFormContainer() {
   return (
     <Formik
       initialValues={{
-        ...valuesA,
-        ...valuesB,
+        ...intialFormvalue,
       }}
       validationSchema={stepSchemas[currentStep]}
       onSubmit={handleNext}

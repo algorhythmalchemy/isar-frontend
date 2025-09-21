@@ -41,7 +41,18 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
     useField("form9External1Doc");
 
   const [form9External2, errorForm9External2] = useField("form9External2");
+  const [form9External9_1_3, errorForm9External9_1_3] =
+    useField("form9External9_1_3");
+  const [form9External9_1_3_1, errorForm9External9_1_3_1] = useField(
+    "form9External9_1_3_1"
+  );
   const [form9External21, errorForm9External21] = useField("form9External21");
+  const [form9External9_2_3, errorForm9External9_2_3] = useField(
+    "form9External9_2_3 "
+  );
+  const [form9External9_2_3_1, errorForm9External9_2_3_1] = useField(
+    "form9External9_2_3_1 "
+  );
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
 
@@ -50,6 +61,8 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
   const [form9External4, errorForm9External4] = useField("form9External4");
   const [form9External41, errorForm9External41] = useField("form9External41");
+  const [form9External9_4_3, errorForm9External9_4_3] =
+    useField("form9External9_4_3");
   const [form9External4Doc, errorForm9External4Doc] =
     useField("form9External4Doc");
 
@@ -67,6 +80,9 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
   // const [form9External7, errorForm9External7] = useField("form9External7");
   const [form9External71, errorForm9External71] = useField("form9External71");
+  const [form9External9_7_1_3, errorForm9External9_7_1_3] = useField(
+    "form9External9_7_1_3"
+  );
   // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
   // const [form9External74, errorForm9External74] = useField("form9External74");
@@ -279,7 +295,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                    "9.1.3 Number of externally funded research projects  (excluding multidisciplinary) through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -293,7 +309,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                    "9.1.4 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -304,7 +320,27 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   option={["Grants (INR in Lakhs)"]}
                 />
               </Grid>
-
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.1.3 Number of externally funded multidisciplinary research projects received from Government and NonGovernment sources such as industry, corporate houses,international bodies"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External9_1_3.name}
+                    value={form9External9_1_3.value}
+                    placeholder="Enter total publications"
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External9_1_3_1.name}
+                  value={form9External9_1_3_1.value}
+                  option={["multidisciplinary research projects (INRin Lakhs)"]}
+                />
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -419,7 +455,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                    "9.2.1.2 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -451,7 +487,34 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   />
                 </FormControl>
               </Grid>
-
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External9_2_3.name}
+                    value={form9External9_2_3.value}
+                    placeholder="Enter total books/publications"
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External9_2_3_1.name}
+                    value={form9External9_2_3_1.value}
+                    placeholder="Enter total books/publications"
+                  />
+                </FormControl>
+              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -647,6 +710,25 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External41.name}
                     value={form9External41.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <Typography>
+                      {t(
+                        "9.4.3 Number of PhDs awarded by the institution in multidisciplinary area during the last three years"
+                      )}
+                    </Typography>
+                  </Box>
+                </Box>
+
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External9_4_3.name}
+                    value={form9External9_4_3.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -1061,7 +1143,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.1 Number of consultancy projects year-wise during the last three years"
+                    "9.7.1.1 Number of consultancy projects excluding in multidisciplinary area year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1077,7 +1159,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.7.1.2 Revenue generated through consultancy projects excluding in multidisciplinary area year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1090,7 +1172,24 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   ]}
                 />
               </Grid>
-
+              <Grid size={{ xs: 12 }}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "9.7.1.3. Number of consultancy projects and their revenue in multidisciplinary area during the last three years"
+                    )}
+                  </Typography>
+                </Grid>
+                <Grid size={{ xs: 12 }}>
+                  <FinancialYearField
+                    name={form9External9_7_1_3.name}
+                    value={form9External9_7_1_3.value}
+                    option={[
+                      "Number of consultancy projects in multidis ciplinary area",
+                    ]}
+                  />
+                </Grid>
+              </Grid>
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>

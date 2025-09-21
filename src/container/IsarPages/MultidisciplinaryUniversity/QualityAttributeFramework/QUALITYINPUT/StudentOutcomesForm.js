@@ -33,6 +33,9 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form8Student1, errorForm8Student1] = useField("form8Student1");
   const [form8Student12, errorForm8Student12] = useField("form8Student12");
   const [form8Student13, errorForm8Student13] = useField("form8Student13");
+  const [form8Student8_1_2_2_1, errorForm8Student8_1_2_2_1] = useField(
+    "form8Student8_1_2_2_1"
+  );
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
 
@@ -45,6 +48,12 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
   // Section 8.3 awards/prizes
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student8_1_2_1, errorForm8Student8_1_2_1] = useField(
+    "form8Student8_1_2_1"
+  );
+  const [form8Student8_1_2_2, errorForm8Student8_1_2_2] = useField(
+    "form8Student8_1_2_2"
+  );
   const [form8Student31, errorForm8Student31] = useField("form8Student31");
   const [form8Student3Doc, errorForm8Student3Doc] =
     useField("form8Student3Doc");
@@ -205,7 +214,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             {/* % admitted */}
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
               )}
             </Typography>
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -218,7 +227,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -234,7 +243,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -246,7 +255,51 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 label="Academic Year"
               />
             </Box>
-
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2 Percentage of students admitted in the first year of various multidisciplinary programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                )}
+              </Typography>
+              <FormControl sx={{ mb: 3 }}>
+                <InputTextField
+                  name={form8Student8_1_2_1.name}
+                  value={form8Student8_1_2_1.value}
+                  label={t("Please Enter Number")}
+                />
+              </FormControl>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.2 Total number of sanctioned seats in the first year of various programmes yearwise, during the last three years"
+                )}
+              </Typography>
+              <FormControl sx={{ mb: 3 }}>
+                <InputTextField
+                  name={form8Student8_1_2_2.name}
+                  value={form8Student8_1_2_2.value}
+                  label={t("Please Enter Number")}
+                />
+              </FormControl>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+              <FinancialYearField
+                name={form8Student8_1_2_2_1.name}
+                value={form8Student8_1_2_2_1.value}
+                option={[
+                  "Number of sanctioned seats in the first year of various multidisciplinary programmes",
+                ]}
+                label="Academic Year"
+              />
+            </Box>
             {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>

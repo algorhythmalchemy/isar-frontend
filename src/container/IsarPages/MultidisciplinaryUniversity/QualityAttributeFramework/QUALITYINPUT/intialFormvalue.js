@@ -21,6 +21,8 @@ export const intialFormvalue = {
   form1Curriculum44: "",
   form1Curriculum45: "",
   form1Curriculum1_8_2_1: "",
+  form9External9_1_3: "",
+
   form1CurriculumRadioButton2: "",
   form1CurriculumRadioButton3: "",
   form10Field10_4_2: "",
@@ -131,7 +133,13 @@ export const intialFormvalue = {
   form3Infrastructure2Year1: "",
   form3Infrastructure2Year2: "",
   form3Infrastructure2Year3: "",
+  form9External9_2_3: "",
+  form9External9_2_3_1: "",
   form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
+  form4Financial4_2_2_1: [{ year1: "", year2: "", year3: "" }],
+  form8Student8_1_2_2_1: [{ year1: "", year2: "", year3: "" }],
+  form9External9_1_3_1: [{ year1: "", year2: "", year3: "" }],
+  form9External9_7_1_3: [{ year1: "", year2: "", year3: "" }],
   // form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
   form3Infrastructure2Doc: [
     {
@@ -172,6 +180,7 @@ export const intialFormvalue = {
       previewUrl: "",
     },
   ],
+  form4Financial4_1_2_2: [{ year1: "", year2: "", year3: "" }],
   form4Financial4_1_2_2_1: [{ year1: "", year2: "", year3: "" }],
   errorForm9External9_1_2: [{ year1: "", year2: "", year3: "" }],
   form4Financial4_1_2_2_2: [{ year1: "", year2: "", year3: "" }],

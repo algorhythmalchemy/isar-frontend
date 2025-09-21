@@ -244,11 +244,13 @@ export default function LearningSectionForm({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
+                    t("Case-Based and Scenario-Based Learning"),
+                    t("Flipped Classroom with multidisciplinary Content"),
+                    t("Problem-based Learning"),
                     t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
                     t("Technology-based learning"),
                     t("Peer teaching"),
-                    t("Problem-based Learning"),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -330,10 +332,13 @@ export default function LearningSectionForm({
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry experts"),
                     t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
+                      "Collaborative workshops/ seminars/conferences/hackathons /Webinars with industry and other stakeholders"
                     ),
+                    t(
+                      "Collaborations and activities with multidisciplinary focus"
+                    ),
+                    t("Lectures from Industry experts"),
                     t("Field/Industry visit"),
                   ]}
                 />
