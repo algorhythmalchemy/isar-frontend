@@ -162,17 +162,12 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                   value={form7Field1.value}
                   options={[
                     t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
                       "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
                     ),
                     t(
                       "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
                     ),
-                    t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    ),
+                    "Special focus given in IDP for community and services oriented programs and Research",
                   ]}
                 />
               </Grid>

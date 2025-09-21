@@ -1,6 +1,7 @@
 import React from "react";
 
 import Box from "@mui/material/Box";
+
 import Head from "next/head";
 import QAFRI from "@/container/IsarPages/ISARResearchIntensive/QualityAttributeFramework/QAFRI";
 import QTeachingIntensiveUniversity from "@/container/IsarPages/TeachingIntensiveUniversity/QualityAttributeFramework/QTeachingIntensiveUniversity";

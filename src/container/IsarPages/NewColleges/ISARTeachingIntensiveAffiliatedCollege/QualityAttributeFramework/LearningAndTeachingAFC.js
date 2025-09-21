@@ -22,6 +22,7 @@ import { getLearningTeaching } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -74,7 +75,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getAllDataFormNew(InstId, 5)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -160,11 +161,12 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
-                    t("Technology-based learning"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
+                    t("Role play"),
+                    t("Simulation"),
+                    "Group Discussion",
                     t("Any other, please specify"),
                   ]}
                 />
@@ -217,7 +219,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
-                    t("Blended learning support"),
+                    t("Online Demonstration"),
                   ]}
                 />
               </Grid>

@@ -85,6 +85,30 @@ const routes = {
   ISAR_SK_UNIVERSITY_QAF: "/isar/skilluniversity/qaf",
   ISAR_SK_UNIVERSITY_STUDENT_DETAILS: "/isar/skilluniversity/studentdetails",
 
+  // ISAR - Research University
+  ISAR_RS_UNIVERSITY_DASHBOARD: "/isar/researchuniversity/isardashboard",
+  ISAR_RS_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/researchuniversity/profileofuniversity",
+  ISAR_RS_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/researchuniversity/executivesummary",
+  ISAR_RS_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/researchuniversity/extendedprofile",
+  ISAR_RS_UNIVERSITY_QAF: "/isar/researchuniversity/qaf",
+  ISAR_RS_UNIVERSITY_STUDENT_DETAILS: "/isar/researchuniversity/studentdetails",
+
+  // ISAR - Community Engagement University
+  ISAR_CE_UNIVERSITY_DASHBOARD:
+    "/isar/communityengagementuniversity/isardashboard",
+  ISAR_CE_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/communityengagementuniversity/profileofuniversity",
+  ISAR_CE_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/communityengagementuniversity/executivesummary",
+  ISAR_CE_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/communityengagementuniversity/extendedprofile",
+  ISAR_CE_UNIVERSITY_QAF: "/isar/communityengagementuniversity/qaf",
+  ISAR_CE_UNIVERSITY_STUDENT_DETAILS:
+    "/isar/communityengagementuniversity/studentdetails",
+
   // ISAR - Affiliate College
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
   ISAR_COLLEGE_PROFILE_OF_COLLEGE:
@@ -94,11 +118,12 @@ const routes = {
   ISAR_COLLEGE_QAF: "/isar/affiliatecollege/qaf",
   ISAR_COLLEGE_STUDENT_DETAILS: "/isar/affiliatecollege/studentdetails",
 
-  //ISAR - Legal Affility College
+  // ISAR - Legal Affility College
   ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE:
     "/isar/leagalaffiliatecollege/extendedprofile",
   ISAR_LEAGAL_COLLEGE_QAF: "/isar/leagalaffiliatecollege/qaf",
 
+  // ISAR - Teacher Affility College
   ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE:
     "/isar/teacheraffilityeducationcollege/extendedprofile",
   ISAR_TEACHER_COLLEGE_QAF: "/isar/teacheraffilityeducationcollege/qaf",
@@ -144,6 +169,33 @@ const routes = {
 
   //issues management from admin side Routes
   TICKET_OVERVIEW: "/ticket/overview",
+
+  //newCollege Routes
+
+  //Health Science Colleges
+  ISAR_HSC_COLLEGE_EXTENDED_PROFILE:
+    "/isar/healthsciencecolleges/extendedprofile",
+  ISAR_HSC_COLLEGE_QAF: "/isar/healthsciencecolleges/qaf",
+
+  // Community Engagement and Service Autonomous
+  ISAR_CESAU_COLLEGE_EXTENDED_PROFILE:
+    "/isar/communityengagementaucollege/extendedprofile",
+  ISAR_CESAU_COLLEGE_QAF: "/isar/communityengagementaucollege/qaf",
+
+  // Community Engagement and Service Affiliated
+  ISAR_CESAF_COLLEGE_EXTENDED_PROFILE:
+    "/isar/communityengagementaftcollege/extendedprofile",
+  ISAR_CESAF_COLLEGE_QAF: "/isar/communityengagementaftcollege/qaf",
+
+  //Teaching Intensive Affility College
+  ISAR_TIAF_COLLEGE_EXTENDED_PROFILE:
+    "/isar/teachingintensiveaffilitycollege/extendedprofile",
+  ISAR_TIAF_COLLEGE_QAF: "/isar/teachingintensiveaffilitycollege/qaf",
+
+  //Teaching Intensive Autonomous College
+  ISAR_TIAU_COLLEGE_EXTENDED_PROFILE:
+    "/isar/teachingintensiveautonomouscollege/extendedprofile",
+  ISAR_TIAU_COLLEGE_QAF: "/isar/teachingintensiveautonomouscollege/qaf",
 };
 
 export default routes;

@@ -27,6 +27,7 @@ import { getCurriculum } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -41,6 +42,14 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1Curriculum11Doc, errorForm1Curriculum11Doc] = useField(
     "form1Curriculum11Doc"
   );
+
+  const [form1Curriculum1New1, errorForm1Curriculum1New1] = useField(
+    "form1Curriculum1New1"
+  );
+  const [form1Curriculum1New2, errorForm1Curriculum1New2] = useField(
+    "form1Curriculum1New2"
+  );
+
   const [form1Curriculum12, errorForm1Curriculum12] =
     useField("form1Curriculum12");
   const [form1Curriculum12Doc, errorForm1Curriculum12Doc] = useField(
@@ -114,7 +123,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getAllDataFormNew(InstId, 1)
       .then((res) => {
         if (res) {
           setCountValue(8);
@@ -125,6 +134,14 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form1Curriculum11",
             res?.outcomeBasedCurriculum?.isObeAligned
+          );
+          setFieldValue(
+            "form1Curriculum1New1",
+            res?.outcomeBasedCurriculum?.isObeAligned1
+          );
+          setFieldValue(
+            "form1Curriculum1New2",
+            res?.outcomeBasedCurriculum?.isObeAligned2
           );
           setFieldValue(
             "form1Curriculum11Doc",
@@ -279,7 +296,30 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {String(form1Curriculum11.value) === "true" && (
+
+            <Typography gutterBottom>
+              {t(
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum11.touched && errorForm1Curriculum11.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New1.name}
+                value={form1Curriculum1New1.value}
+              />
+              {errorForm1Curriculum11.touched &&
+                errorForm1Curriculum11.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum11.error}
+                  </FormHelperText>
+                )}
+            </FormControl>
+            {/* {String(form1Curriculum11.value) === "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -301,7 +341,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>
@@ -330,8 +370,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               )}
             >
               <YesNoField
-                name={form1Curriculum12.name}
-                value={form1Curriculum12.value}
+                name={form1Curriculum1New2.name}
+                value={form1Curriculum1New2.value}
               />
               {errorForm1Curriculum12.touched &&
                 errorForm1Curriculum12.error && (
@@ -340,29 +380,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {String(form1Curriculum12.value) === "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Relevant pages of the curriculum/evaluation manual highlighting the provisions of mapping with learning outcomes"
-                    )}
-                  />
-                </Box>
-                <SupportingDocument
-                  QuestionId={"1.1.2"}
-                  namePurpose={`${form1Curriculum12Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum12Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum12Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
           </CardContent>
         </Card>
       </Grid>

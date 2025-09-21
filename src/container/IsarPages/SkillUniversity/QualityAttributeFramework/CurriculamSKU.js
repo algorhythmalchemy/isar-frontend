@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -22,12 +23,12 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import YesNoField from "@/components/InputFields/YesNoField";
 
-import { getCurriculum } from "../../ISARUniversityAPIServices";
+import { getCurriculum } from "../ISARSkillUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
+const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -248,33 +249,11 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("1.1 Outcome-based curriculum")}
               </Typography>
-              <br />
               {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              )}
-            </Typography>
-            <FormControl
-              component="fieldset"
-              error={Boolean(
-                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
-              )}
-            >
-              <YesNoField
-                name={form1Curriculum1.name}
-                value={form1Curriculum1.value}
-              />
-              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
-                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
-              )}
-            </FormControl>
-            <br />
-            <br />
-            <Typography sx={{ mb: 1 }}>
-              {t(
-                "1.1.2 Does the institution offer research-focused UG/PG programs"
+                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -295,7 +274,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs \n\nAdvanced research lab/instrumentation center/certified labs" />
+                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                 </Box>
                 <SupportingDocument
                   QuestionId={"1.1"}
@@ -342,7 +321,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "Inputs on curriculum design received from the following stakeholders are analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -389,12 +368,17 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
+                  t("National Credit Framework (NCrF)"),
                   t("Choice Based Credit System (CBCS)"),
                   t("Multiple Entry and Multiple Exit (MEME)"),
                   t("Academic Bank of Credits"),
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t(
+                    "Creditisation of On the Job training/ Industry experience ☐"
+                  ),
+                  t("Internship and apprenticeship"),
                 ]}
               />
             </FormControl>
@@ -402,7 +386,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         </Card>
       </Grid>
 
-      {/* 1.4 Practical and Industry Focus */}
+      {/* 1.4 Practical, Skill Development and Industry Focus */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -411,14 +395,14 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical and Industry Focus")}
+                {t("1.4 Practical, Skill Development and Industry Focus")}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
+                    "1.4.1 Percentage of courses with emphasis on skill-based training, internship, On-the-job training and/or field work during the last three years"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -436,7 +420,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
-                      "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
+                      "1.4.1.1 Number of courses with emphasis on skill-based training, On-the-job training and/or field work during the last three years"
                     )}
                   </Typography>
                   {/* <Box>
@@ -463,7 +447,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
-                      "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
+                      "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited in the curriculum in association with Industry/corporate during the latest completed academic year"
                     )}
                   </Typography>
                   {/* <Box>
@@ -483,7 +467,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
+                    "1.4.2.1 Number of programmes with projects / internships, On the job training, (semester-long, summer, winter, etc.) in association with Industry/corporate bodies credited into the curriculum during the latest completed academic year."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -497,7 +481,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.4.2.2 Total number of programmes during the latest completed academic year."
+                    "1.4.2.2 Total number of programmes in association with Industry/corporate bodies during the latest completed academic year."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -607,9 +591,9 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
-                  )}
+                  {
+                    "1.5.1 Skill-oriented/ Skill-based courses as per NCrF, offered by the institution are aligned with:"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -621,6 +605,88 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                       t("NHEQF only"),
                       t("NSQF & NHEQF"),
                     ]}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.5.2 Percentage of Skill/Vocational courses aligned with the NSQF and International Occupation Standards during the last three years"
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum41.name}
+                    value={form1Curriculum41.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "a. Total number of Skill /Vocational programme aligned with NSQF and International Occupation Standards during the last three years."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum45.name}
+                    value={form1Curriculum45.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "b. Total number of programmes during the last three years"
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum41.name}
+                    value={form1Curriculum41.value}
+                  />
+                </FormControl> */}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.5.3. Total number of Recognised Prior Learning (RPL) courses included in the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum45.name}
+                    value={form1Curriculum45.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.5.4. Number of new skill qualifications developed (approved by NCVET) during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum45.name}
+                    value={form1Curriculum45.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.5.5. Number of new skill-based courses/qualifications developed based on international occupation standards during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum45.name}
+                    value={form1Curriculum45.value}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -669,6 +735,8 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("Heritage or Indian Traditional Certificate courses"),
+                      t("Courses on 64 Kalas under IKS"),
                     ]}
                   />
                 </FormControl>
@@ -709,7 +777,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "Percentage of online courses offered through SWAYAM/ SWAYAM Plus and other platforms recognized by the University and MOOCs courses developed and implemented for Skill/ Vocational courses aligned with NSQF, which are credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -722,7 +790,21 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum71.name}
+                    value={form1Curriculum71.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "Number of MOOCs courses developed and implemented for Skill/Vocational courses aligned with NSQF, which are credited into the curriculumn during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -817,7 +899,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         </Card>
       </Grid>
 
-      {/* 1.8 Curriculum Revision */}
+      {/* 1.8 Curriculum/ Qualifications Revision */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -825,7 +907,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.8 Curriculum Revision</Typography>
+              <Typography variant="h6">1.8 Curriculum/ Qualifications Revision</Typography>
               <HelpTooltip
                 title={
                   <ul>
@@ -868,7 +950,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "Percentage of new skill-based/vocational courses(NSQF aligned) in association with industry introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -881,7 +963,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.8.1 Number of courses introduced or revised across all programmes during the last three years"
+                    "a. Number of new skill-based / vocational courses (NSQF aligned) in association with Industry introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -975,4 +1057,6 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
       </Grid>
     </Grid>
   );
-}
+};
+
+export default CurriculamSKU;

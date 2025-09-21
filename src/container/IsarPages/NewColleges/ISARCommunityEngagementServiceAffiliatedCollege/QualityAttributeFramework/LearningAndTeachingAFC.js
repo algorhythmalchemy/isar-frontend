@@ -160,9 +160,9 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
-                    t("Individual learning/self-study"),
-                    t("Technology-based learning"),
+                    t("Community Service Learning (CSL)"),
+                    t("Community-immersed Learning (CIL) "),
+                    t("Individual learning/self study"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
                     t("Any other, please specify"),

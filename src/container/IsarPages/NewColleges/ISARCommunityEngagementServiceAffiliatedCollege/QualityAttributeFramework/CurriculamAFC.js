@@ -24,6 +24,7 @@ import { getCurriculum } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -44,6 +45,11 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1CurriculumFeedback, errorForm1CurriculumFeedback] = useField(
     "form1CurriculumFeedback"
   );
+
+  const [form1CurriculumAcademicNew1, errorForm1CurriculumAcademicNew1] =
+    useField("form1CurriculumAcademicNew1");
+  const [form1CurriculumAcademicNew2, errorForm1CurriculumAcademicNew2] =
+    useField("form1CurriculumAcademicNew2");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -150,7 +156,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
+                    "1.1.1 Number of non-credit (Value added courses outside the curriculum) courses offered during the last three years _"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -159,6 +165,47 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
                     value={form1CurriculumAcademic.value}
                     label={t("Please Enter Number")}
                   />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.1.2 Number of certificate courses with community focus"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1CurriculumAcademicNew1.name}
+                    value={form1CurriculumAcademicNew1.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "Does the institution encourage non credited projects on community issues?"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm1CurriculumAcademicNew2.touched &&
+                      errorForm1CurriculumAcademicNew2.error
+                  )}
+                >
+                  <YesNoField
+                    name={form1CurriculumAcademicNew2.name}
+                    value={form1CurriculumAcademicNew2.value}
+                  />
+                  {errorForm1CurriculumAcademicNew2.touched &&
+                    errorForm1CurriculumAcademicNew2.error && (
+                      <FormHelperText>
+                        {errorForm1CurriculumAcademicNew2.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
 
@@ -279,6 +326,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
                           t(
                             "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities"
                           ),
+                          " Certificate courses related to preserving local knowledge/skills ",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

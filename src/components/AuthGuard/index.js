@@ -186,11 +186,18 @@ export default function AuthGuard({ children }) {
             general: "/isar/affiliatecollege",
             "legal education": "/isar/leagalaffiliatecollege",
             "teacher education": "/isar/teacheraffilityeducationcollege",
+            "health science": "/isar/healthsciencecolleges",
+            "teaching intensive": "/isar/teachingintensiveaffilitycollege",
+            "community engagement and service":
+              "/isar/communityengagementaftcollege",
           };
 
           const isarCollegeAutonomous = {
             general: "/isar/autonomouscollege",
             "legal education": "/isar/leagalaffiliatecollege",
+            "teaching intensive": "/isar/teachingintensiveautonomouscollege",
+            "community engagement and service":
+              "/isar/communityengagementaucollege",
           };
 
           const allowedPrefix =

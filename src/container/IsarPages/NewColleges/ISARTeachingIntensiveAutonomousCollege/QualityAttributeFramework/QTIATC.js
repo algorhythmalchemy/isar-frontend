@@ -43,6 +43,7 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 import routes from "@/utils/routes";
 import TECIntialValues from "./TECIntialValues";
+import { submitAllDataForm } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculamATC = lazy(() => import("./CurriculamATC"));
@@ -70,7 +71,7 @@ const UniquenessImpactATC = lazy(() => import("./UniquenessImpactATC"));
 const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
-    form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
+    form1Curriculum11: Yup.boolean().required("Please select Yes or No"),
     // form1Curriculum1Doc: Yup.object().shape({
     //   purpose: Yup.string().when("form1Curriculum1", {
     //     is: true,
@@ -117,14 +118,14 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-    form1Curriculum84: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    // form1Curriculum84: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -1344,7 +1345,7 @@ const QTIATC = () => {
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const res = await submitCurriculum(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 1);
       if (res) {
         setCurriculumFormCount(8);
         dispatch(setCollegeATCStep(null));
@@ -1708,7 +1709,9 @@ const QTIATC = () => {
         outcomeBasedCurriculum: {
           id: "1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          isObeAligned: stepValues?.form1Curriculum1,
+          isObeAligned: stepValues?.form1Curriculum11,
+          isObeAligned1: stepValues?.form1Curriculum1New1,
+          isObeAligned2: stepValues?.form1Curriculum1New2,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -2370,7 +2373,7 @@ const QTIATC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}

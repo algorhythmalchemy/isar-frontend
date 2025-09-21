@@ -40,6 +40,10 @@ const GovernanceAndAdministrationATC = ({
       collaborationId: "collab_industry_community",
       label: "Industry / Community collaboration",
     },
+    {
+      collaborationId: "collab_multi_discipline",
+      label: "National and international Multi-discipline collaboration",
+    },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -158,48 +162,32 @@ const GovernanceAndAdministrationATC = ({
       })
       .catch((err) => {
         console.error(err);
-      })
-      .finally(() => {});
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
       {/* 7.1 Institutional Development Plan */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.1 Institutional Development Plan")}
-                  </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
+                  <Typography variant="h6">{t("7.1 Institutional Development Plan")}</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
-                  )}
+                  {t("7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t(
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
-                    ),
-                    t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    ),
+                    t("Stakeholder’s involvement in the formulation of IDP/strategic plan"),
+                    t("Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"),
+                    t("The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"),
+                    t("Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"),
+                    t("Special focus given in IDP for Multi-disciplinary programs and Research"),
                   ]}
                 />
               </Grid>
@@ -209,38 +197,26 @@ const GovernanceAndAdministrationATC = ({
       </Grid>
 
       {/* 7.2 Effective Leadership */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.2 Effective Leadership")}
-                  </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
+                  <Typography variant="h6">{t("7.2 Effective Leadership")}</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.2 Effective leadership is reflected in various Institutional practices through:"
-                  )}
+                  {t("7.2 Effective leadership is reflected in various Institutional practices through:")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    t(
-                      "Adequate representation of stakeholders in decision-making"
-                    ),
+                    t("Adequate representation of stakeholders in decision-making"),
                     t("Delegation of administrative powers"),
                     t("Delegation of financial powers"),
                     t("Effective feedback system"),
-                    t(
-                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
-                    ),
+                    t("Inclusion and diversity in leadership (e.g. gender/cadre)"),
                   ]}
                 />
               </Grid>
@@ -249,45 +225,25 @@ const GovernanceAndAdministrationATC = ({
         </Card>
       </Grid>
       {/* 7.3 Quality Assurance System */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.3 Quality Assurance System")}
-                  </Typography>
-                  {/* <HelpTooltip
-                    title={t(
-                      "Academic Administrative Audit (AAA) to be conducted only by external experts"
-                    )}
-                  /> */}
+                  <Typography variant="h6">{t("7.3 Quality Assurance System")}</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
-                  )}
+                  {t("The institution has a dynamic Internal Quality Assurance Cell/System and its facets are")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
-                    t(
-                      "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
-                    ),
-                    t(
-                      "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution"
-                    ),
-                    t(
-                      "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
-                    ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    ),
+                    t("IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"),
+                    t("IQAC/IQAS/CIQA intertwines its activities with various committees of the institution"),
+                    t("IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"),
+                    t("Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"),
                     t("Practice of Quality Circles"),
                   ]}
                 />
@@ -298,50 +254,30 @@ const GovernanceAndAdministrationATC = ({
       </Grid>
 
       {/* 7.4 Student and Employee Welfare"*/}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.4 Student and Employee Welfare")}
-                  </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
+                  <Typography variant="h6">{t("7.4 Student and Employee Welfare")}</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
-                  )}
+                  {t("The Institution has effective welfare measures for teaching and non-teaching staff which include the following")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
                   options={[
-                    t(
-                      "Subsidized interest/interest free loans for student and employee welfare"
-                    ),
-                    t(
-                      "Provisions/Reservations for employees' dependents in admission"
-                    ),
+                    t("Subsidized interest/interest free loans for student and employee welfare"),
+                    t("Provisions/Reservations for employees' dependents in admission"),
                     t("Health and life insurance schemes"),
-                    t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    ),
-                    t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    ),
+                    t("Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"),
+                    t("Policy on various types of leave (such as sabbatical and study leave) and academic concessions"),
                     t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
-                    ),
+                    t("Safety audit and resultant maintenance for continuous quality living and ambience"),
+                    t("Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -352,35 +288,14 @@ const GovernanceAndAdministrationATC = ({
       </Grid>
 
       {/* 7.5 Efforts for Employability */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.5 Efforts for Employability")}
-                  </Typography>
-                  {/* <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
-                          "Avoid programmes conducted as part of the curriculum",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  /> */}
+                  <Typography variant="h6">{t("7.5 Efforts for Employability")}</Typography>
                 </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
                 <MultiSelectCheckboxField
                   name="form7Field8"
                   value={form7Field8.value}
@@ -390,9 +305,7 @@ const GovernanceAndAdministrationATC = ({
                     t("Communication development"),
                     t("Personality development"),
                     t("Life Skills workshops"),
-                    t(
-                      "Organizing pooled campus interviews / Job Fair/Placement Drives"
-                    ),
+                    t("Organizing pooled campus interviews / Job Fair/Placement Drives"),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),
@@ -405,35 +318,16 @@ const GovernanceAndAdministrationATC = ({
       </Grid>
 
       {/* 7.6 Grievance Handling */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.6 Grievance Handling")}
-                  </Typography>
-                  {/* <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Reports of the management of grievances from the concerned committee/Cell may be sought",
-                          "The mechanism of redressal document to be uploaded and should be available as a document and preferably hosted on the HEI’s website",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  /> */}
+                  <Typography variant="h6">{t("7.6 Grievance Handling")}</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The Institution has the following redressal cells to resolve grievances"
-                  )}
+                  {t("The Institution has the following redressal cells to resolve grievances")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field9"
@@ -455,26 +349,16 @@ const GovernanceAndAdministrationATC = ({
       </Grid>
 
       {/* 7.7 e-Governance */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">{t("7.7 e-Governance")}</Typography>
-                  {/* <HelpTooltip
-                    title={t(
-                      "Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification"
-                    )}
-                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
-                  )}
+                  {t("The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field10"
@@ -483,17 +367,11 @@ const GovernanceAndAdministrationATC = ({
                   options={[
                     t("NAD implementation"),
                     t("ABC implementation"),
-                    t(
-                      "Administration including complaint management and paperless office"
-                    ),
+                    t("Administration including complaint management and paperless office"),
                     t("Finance and Accounts through digital systems"),
-                    t(
-                      "Student Admission and Support through e-governance platforms"
-                    ),
+                    t("Student Admission and Support through e-governance platforms"),
                     t("Digital services in augmenting examination section"),
-                    t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
-                    ),
+                    t("Use of Samarth e-governance/Institutional MIS/ERP or similar platform"),
                     t("Secured IT System"),
                     t("Any other, please specify"),
                   ]}
@@ -505,31 +383,20 @@ const GovernanceAndAdministrationATC = ({
       </Grid>
 
       {/* 7.8 National and International Collaborations */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
+      <Grid item xs={12}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.8 National and International Collaborations")}
-                  </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
+                  <Typography variant="h6">{t("7.8 National and International Collaborations")}</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The University promotes national and/or international Collaborations through"
-                  )}
+                  {t("The University promotes national and/or international Collaborations through")}
                 </Typography>
               </Grid>
-              <Grid>
-                <CollaborationTable
-                  name="form7Field11"
-                  options={collaborationOptions}
-                />
+              <Grid item>
+                <CollaborationTable name="form7Field11" options={collaborationOptions} />
               </Grid>
             </Grid>
           </CardContent>

@@ -32,8 +32,8 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
+  { id: 3, label: "Facilities/Resources sharing with community " },
+  { id: 4, label: "Infrastructure/facilities for social wellbeing training " },
   { id: 5, label: "Sports 	facilities" },
   { id: 6, label: "Playground" },
   { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },

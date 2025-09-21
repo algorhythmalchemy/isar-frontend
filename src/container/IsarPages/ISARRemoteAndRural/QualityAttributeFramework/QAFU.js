@@ -11,7 +11,7 @@ import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
 import routes from "@/utils/routes";
 
-function QAFRI() {
+function QAFU() {
   const { t } = useTranslation();
   const router = useRouter();
   return (
@@ -45,4 +45,4 @@ function QAFRI() {
   );
 }
 
-export default QAFRI;
+export default QAFU;

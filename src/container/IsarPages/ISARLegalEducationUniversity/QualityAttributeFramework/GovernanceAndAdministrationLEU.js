@@ -21,7 +21,10 @@ import { getGovernanceAdministration } from "../ISARLegalEducationUniversityAPIS
 
 import { useAuth } from "@/context/AuthContext";
 
-const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
+const GovernanceAndAdministrationLEU = ({
+  setCountValue,
+  onFormLoadComplete,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -71,7 +74,11 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(10);
+
+          onFormLoadComplete();
+
           // setFieldValue(
           //   "form7Field1",
           //   res?.institutionalDevelopmentPlan?.supportingDocuments.map(
@@ -595,12 +602,12 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                       {t("7.10 Faculty Retention")}
                     </Typography>
                   </Box>
-                  <Box mb={2}>
+                  {/* <Box mb={2}>
                     <GlobalTemplateDownload
                       questionId={"7.10"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(

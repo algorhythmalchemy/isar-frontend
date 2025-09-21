@@ -63,6 +63,10 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form8Student16Doc, errorForm8Student16Doc] =
     useField("form8Student16Doc");
 
+  const [form8Student17, errorForm8Student17] = useField("form8Student17");
+  const [form8Student18Doc, errorForm8Student18Doc] =
+    useField("form8Student18Doc");
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -207,6 +211,20 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 questionId: "8.5",
                 previewUrl: "",
               },
+            ]
+          );
+
+          setFieldValue(
+            "form8Student17",
+            res?.studentEnrollment?.firstGenStudents != null
+              ? [res?.studentEnrollment?.firstGenStudents]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student18Doc",
+            res?.studentEnrollment?.firstGenSupportingDocuments || [
+              { purpose: "", fileId: "", questionId: "8.1.2", previewUrl: "" },
             ]
           );
         } else {
@@ -362,6 +380,100 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 </Box>
               ))}
             </Box> */}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student17.name}
+                value={form8Student17.value}
+                option={[
+                  "Number of students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes",
+                ]}
+              />
+            </Box>
+            <Box>
+              <Box sx={{ display: "flex", mt: 2 }}>
+                <Typography>{t("Supporting Document")}</Typography>
+                <HelpTooltip
+                  title={
+                    <ul>
+                      {[
+                        t(
+                          "List of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats"
+                        ),
+                      ].map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </Box>
+
+              {values.form8Student18Doc?.map((item, idx) => (
+                <Box
+                  key={idx}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    mb: 2,
+                    position: "relative",
+                  }}
+                >
+                  <SupportingDocument
+                    QuestionId={"8.1.2"}
+                    nameFile={`form8Student18Doc[${idx}].fileId`}
+                    namepreviewUrl={`form8Student18Doc[${idx}].previewUrl`}
+                    namePurpose={`form8Student18Doc[${idx}].purpose`}
+                    value={item.fileItem}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="Upload supporting document"
+                  />
+
+                  {values.form8Student18Doc.length > 1 && (
+                    <IconButton
+                      size="small"
+                      onClick={() => handleRemove("form8Student18Doc", idx)}
+                      sx={{ ml: 1, color: "error.main" }}
+                      aria-label="Remove this document"
+                    >
+                      <DeleteOutlineOutlinedIcon fontSize="small" />
+                    </IconButton>
+                  )}
+
+                  {idx === values.form8Student18Doc.length - 1 &&
+                    values.form8Student18Doc.length < 5 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleAdd("form8Student18Doc", "8.1.2")}
+                        sx={{ color: "#162F6A", ml: 1 }}
+                        aria-label="Add another document"
+                      >
+                        <AddIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                </Box>
+              ))}
+            </Box>
           </CardContent>
         </Card>
       </Grid>

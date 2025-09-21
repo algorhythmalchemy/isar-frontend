@@ -237,7 +237,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                         "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
                       ),
                       t(
-                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
+                        "Student’s admission to M.Phil./Ph.D., 4 year degree Programmes to be included Diploma, Certificate Programmes not to be included"
                       ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>

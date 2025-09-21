@@ -42,6 +42,7 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
+import { submitAllDataForm } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculamAFC = lazy(() => import("./CurriculamAFC"));
@@ -1111,7 +1112,7 @@ const QAFAFC = () => {
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const res = await submitCurriculum(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 1);
       if (res) {
         setCurriculumFormCount(3);
         dispatch(setCollegeAFCStep(null));
@@ -1143,7 +1144,7 @@ const QAFAFC = () => {
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const res = await submitFacultyResources(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 2);
       if (res) {
         setFacultyFormCount(3);
         dispatch(setCollegeAFCStep(null));

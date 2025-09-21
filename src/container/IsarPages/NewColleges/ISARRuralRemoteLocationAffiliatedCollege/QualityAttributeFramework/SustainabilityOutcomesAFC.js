@@ -46,6 +46,9 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+  const [form10Field14, errorForm10Field14] = useField("form10Field14"); // []
+  const [form10Field15, errorForm10Field15] = useField("form10Field15"); // []
+  const [form10Field16, errorForm10Field16] = useField("form10Field16"); // []
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -133,6 +136,30 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form10Field14",
+            res?.communityActivities?.greenLivelihood?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form10Field15",
+            res?.communityActivities?.economicBenefits?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form10Field16",
+            res?.greenAudits?.newsletter?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
         } else {
           console.error("No data found");
         }
@@ -170,7 +197,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -398,6 +425,60 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
         </Card>
       </Grid>
 
+      {/* 10.1.3 HEI's intervention led to green livelihood opportunities */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "10.1.3 HEI's intervention led to green livelihood opportunities in the rural/remote location"
+                )}
+              </Typography>
+            </Box>
+            <MultiSelectCheckboxField
+              QuestionId="10.1.3"
+              name="form10Field14"
+              value={form10Field14.value}
+              options={[
+                t("organic farming"),
+                t("solar technician roles"),
+                t("agriculture entrepreneur"),
+                t("Any other specify"),
+              ]}
+            />
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 10.1.4 Economic benefits to rural/remote location community members */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
+                )}
+              </Typography>
+            </Box>
+            <MultiSelectCheckboxField
+              QuestionId="10.1.4"
+              name="form10Field15"
+              value={form10Field15.value}
+              options={[
+                t("Reduced energy bills"),
+                t("Increased income from eco-friendly enterprises"),
+                t("Agricultural productivity"),
+                t("Cost Savings for Households"),
+                t("Funding and Market Linkages"),
+                t("Entrepreneurship Development"),
+              ]}
+            />
+          </CardContent>
+        </Card>
+      </Grid>
+
       {/* 10.2 Water Conservation */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -483,7 +564,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind energy"),
                     t("Biogas plant"),
                     t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),
@@ -506,17 +587,12 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
+                {t("10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
-                </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.4"
                   name="form10Field13"
@@ -530,6 +606,27 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 />
               </Grid>
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities? Yes/No */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities? Yes/No"
+                )}
+              </Typography>
+            </Box>
+            <MultiSelectCheckboxField
+              QuestionId="10.4.2"
+              name="form10Field16"
+              value={form10Field16.value}
+              options={[t("Yes"), t("No")]}
+            />
           </CardContent>
         </Card>
       </Grid>
