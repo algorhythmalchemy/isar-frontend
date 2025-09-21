@@ -8,6 +8,9 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -690,16 +693,31 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
+                  <RadioGroup
+                    row
+                    aria-label="form1Curriculum5"
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
+                    onChange={(event) => {
+                      setFieldValue("form1Curriculum5", event.target.value);
+                    }}
+                  >
+                    <FormControlLabel
+                      value="NSQF only"
+                      control={<Radio />}
+                      label={t("NSQF only")}
+                    />
+                    <FormControlLabel
+                      value="NHEQF only"
+                      control={<Radio />}
+                      label={t("NHEQF only")}
+                    />
+                    <FormControlLabel
+                      value="NSQF & NHEQF"
+                      control={<Radio />}
+                      label={t("NSQF & NHEQF")}
+                    />
+                  </RadioGroup>
                 </FormControl>
               </Grid>
             </Grid>
