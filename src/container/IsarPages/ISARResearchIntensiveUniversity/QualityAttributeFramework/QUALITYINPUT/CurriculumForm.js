@@ -20,6 +20,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import RadioSelectField from "@/components/InputFields/RadioSelectField";
 import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getCurriculum } from "../../ISARUniversityAPIServices";
@@ -69,9 +70,8 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
     useField("form1Curriculum7");
   const [form1Curriculum71, errorForm1Curriculum71] =
     useField("form1Curriculum71");
-  const [form1Curriculum7Doc, errorForm1Curriculum7Doc] = useField(
-    "form1Curriculum7Doc"
-  );
+  const [form1Curriculum7Doc, errorForm1Curriculum7Doc] =
+    useField("form1Curriculum7Doc");
 
   const [form1Curriculum8, errorForm1Curriculum8] =
     useField("form1Curriculum8");
@@ -515,7 +515,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   <HelpTooltip
                     title={
                       <ul>
-                        {[
+                        {[ 
                           "List of courses with a focus on practical, industry, skillbased training, and/or field work certified by the competent authority",
                           "List of programmes with focus on projects/internship, certified by the competent authority",
                           "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
@@ -612,8 +612,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
+                  <RadioSelectField
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}
                     options={[
@@ -643,7 +642,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               {/* <HelpTooltip
                 title={
                   <ul>
-                    {[
+                    {[ 
                       "Only activities related to IKS to be claimed",
                       "Report should consists photographs, circulars, notifications, correspondence",
                     ].map((item, index) => (
@@ -740,7 +739,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   <HelpTooltip
                     title={
                       <ul>
-                        {[
+                        {[ 
                           "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
                           "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
                         ].map((item, index) => (
@@ -829,7 +828,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <HelpTooltip
                 title={
                   <ul>
-                    {[
+                    {[ 
                       "Random 5% sample (system generated) will be asked",
                       "Renaming/minor changes in the course content not to be claimed",
                     ].map((item, index) => (
@@ -847,7 +846,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 {/* <HelpTooltip
                   title={
                     <ul>
-                      {[
+                      {[ 
                         "Random 5% sample (system generated) will be asked",
                         "Renaming/minor changes in the course content not to be claimed",
                       ].map((item, index) => (
@@ -888,7 +887,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form1Curriculum81.name}
                     value={form1Curriculum81.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -899,7 +898,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   <HelpTooltip
                     title={
                       <ul>
-                        {[
+                        {[ 
                           "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
                           "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
                         ].map((item, index) => (
