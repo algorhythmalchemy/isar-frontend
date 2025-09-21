@@ -268,9 +268,14 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
-                  )}
+                  4.1.2 Percentage of CSR/Endowments funds for Community service
+                  programs and researches out of the total revenue income during
+                  last three years
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                  4.1.2.1: Total Amount received from CSR/Endowments funds for
+                  Community service programs and researches during last three
+                  years
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -292,7 +297,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total Amount received  from CSR/Endowments funds  for Community service programs and researches",
                   ]}
                 />
               </Grid>

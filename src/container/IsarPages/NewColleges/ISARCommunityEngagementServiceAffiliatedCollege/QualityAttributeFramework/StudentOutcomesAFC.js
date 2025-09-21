@@ -41,6 +41,9 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form8Student4Doc, errorForm2Student4Doc] =
     useField("form8Student4Doc");
 
+  const [form8Student14New, errorForm8Student14New] =
+    useField("form8Student14New");
+
   const [form8Student5Auto, errorForm8Student5Auto] =
     useField("form8Student5Auto");
   const [form8Student6, errorForm8Student6] = useField("form8Student6");
@@ -586,14 +589,20 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
-                  "8.3.2 Number of students graduated year-wise, during the last three years"
-                )}
+                8.3.2 Percentage of students employed in community service and
+                in NGOsduring the last three years
+              </Typography>
+              <Typography variant="body1" gutterBottom>
+                8.3.2.1 number of students employed in community service and in
+                NGOsduring the last three years
               </Typography>
               <FinancialYearField
                 name={form8Student11.name}
                 value={form8Student11.value}
-                option={["Number of students who graduated"]}
+                option={[
+                  "Number of students employed in community service and in NGOs ",
+                ]}
+                label="Academic year "
               />
             </Box>
 
@@ -807,91 +816,29 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 </Box>
               </Grid> */}
             </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
 
-      {/* 8.5 Final “Database” section */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                8.5 Learning Experience (Student and Alumni Feedback survey)
-              </Typography>
-            </Box>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t(
-                    "8.5 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
-                </Typography>
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.5"}
-                  attributeType={"affiliated"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
+            <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  (
-                  {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAFC along with the online submission of QAF"
-                  )}
-                  )
+                  8.4.3 Number of external Awards and Recognitions for,
+                  community and services areas (eg: Communal harmony, litigation
+                  free community, crime free etc.,) received by the students
+                  during the last three years.
                 </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                  </Box>
 
-                  {form8Student16Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"1.8"}
-                        nameFile={`form8Student16Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student16Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                        onChange={(file) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
+                {/* 8.3.2 sports & extended curricular */}
+                <FormControl sx={{ mb: 3 }}>
+                  <InputTextField
+                    name={form8Student14New.name}
+                    value={form8Student14New.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid> */}
+      </Grid>
     </Grid>
   );
 }

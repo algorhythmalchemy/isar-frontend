@@ -46,6 +46,12 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+  const [form10Field6New1, errorform10Field6New1] =
+    useField("form10Field6New1"); // []
+  const [form10Field6New2, errorform10Field6New2] =
+    useField("form10Field6New2"); // []
+  const [form10Field6New3, errorform10Field6New3] =
+    useField("form10Field6New3"); // []
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -170,7 +176,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  10.1 Community Activities / Promotion of SDGs
                 </Typography>
                 <HelpTooltip
                   title={
@@ -393,6 +399,60 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   </Box>
                 ))}
               </Grid> */}
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.3 Initiatives taken by the HEI to improve community
+                  environmental quality
+                </Typography>
+                <MultiSelectCheckboxField
+                  QuestionId="10.1.3"
+                  name="form10Field6New1"
+                  value={form10Field6New1.value}
+                  options={[
+                    "reduced pollution",
+                    "increased green cover",
+                    "improved waste management",
+                    "reduction in carbon footprint/energy usage",
+                  ]}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.4 HEI’s intervention led to green livelihood
+                  opportunities in the community
+                </Typography>
+
+                <MultiSelectCheckboxField
+                  QuestionId="10.1.4"
+                  name="form10Field6New2"
+                  value={form10Field6New2.value}
+                  options={[
+                    " organic farming ",
+                    "solar technician roles",
+                    "agriculture entrepreneur",
+                    "Any other specify ",
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.1.5 Economic benefits to community members as a result of
+                  sustainability programs
+                </Typography>
+
+                <MultiSelectCheckboxField
+                  QuestionId="10.1.5"
+                  name="form10Field6New3"
+                  value={form10Field6New3.value}
+                  options={[
+                    " reduced energy bills ",
+                    "increased income from eco friendly enterprises",
+                    "Any other specify ",
+                  ]}
+                />
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -483,7 +543,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy /Wind energy"),
                     t("Biogas plant"),
                     t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),
@@ -528,6 +588,13 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     t("Use of electric vehicles"),
                   ]}
                 />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  10.4.2 Number of local schools, local firm, or households
+                  replicated any green models demonstrated by the HEI?
+                </Typography>
               </Grid>
             </Grid>
           </CardContent>
