@@ -23,7 +23,7 @@ import { getFinancialResourcesManagement } from "../ISARLegalEducationUniversity
 
 import { useAuth } from "@/context/AuthContext";
 
-const FinancialResourcesLEU = ({ setCountValue }) => {
+const FinancialResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -93,7 +93,11 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(3);
+
+          onFormLoadComplete();
+
           // // 4.1 Ratio of Capital Income Vs Capital Expenditure
           // setFieldValue("form4Financial12", [
           //   res?.capitalData?.capitalIncome?.data,
@@ -204,7 +208,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -280,7 +284,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
@@ -302,7 +306,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -378,7 +382,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -418,7 +422,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -494,7 +498,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
 
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
@@ -516,7 +520,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -592,7 +596,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

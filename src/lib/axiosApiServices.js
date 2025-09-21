@@ -18,6 +18,7 @@ import {
   BASE_URL_STG,
   BASE_URL_ASSESSOR,
   FILTER_URL,
+  BASE_URL_ISAR,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -1569,5 +1570,19 @@ export const getSearchOptions = async (text) => {
 export const toMappedTheQuestions = async (payload) => {
   const path = `question/mapOptionsToQuestion`;
   const res = await axiosInstance(FILTER_URL).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const submitAllDataForm = async (payload, instituteId, sectionId) => {
+  const token = getAuthToken();
+  const path = `form/${instituteId}/sections/${sectionId}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getAllDataFormNew = async (instituteId, sectionId) => {
+  const token = getAuthToken();
+  const path = `form/${instituteId}/sections/${sectionId}`;
+  const res = await axiosInstance(BASE_URL_ISAR, token).get(path);
   return res && res.data ? res.data : null;
 };

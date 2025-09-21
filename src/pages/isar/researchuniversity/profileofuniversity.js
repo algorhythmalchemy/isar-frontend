@@ -1,0 +1,28 @@
+import React from "react";
+
+import Box from "@mui/material/Box";
+
+import Head from "next/head";
+
+export default function ProfileOfRIUniversity() {
+  return (
+    <Box>
+      <Head>
+        <title>Profile of Research Intensive University | NAAC</title>
+        <meta
+          name="description"
+          content="NAAC Profile of Research Intensive University"
+        />
+        <meta
+          property="og:title"
+          content="Profile of Research Intensive University"
+        />
+        <meta
+          property="og:description"
+          content="NAAC Profile of Research Intensive University"
+        />
+      </Head>
+      <p>Profile of Research Intensive University</p>
+    </Box>
+  );
+}

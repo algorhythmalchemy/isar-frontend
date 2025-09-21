@@ -28,7 +28,7 @@ import { getCurriculum } from "../ISARLegalEducationUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const CurriculamLEU = ({ setCountValue }) => {
+const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -113,7 +113,11 @@ const CurriculamLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(7);
+
+          onFormLoadComplete();
+
           // // 1.1 Outcome-based curriculum
           // setFieldValue(
           //   "form1Curriculum1",
@@ -251,7 +255,7 @@ const CurriculamLEU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.1 Outcome-based curriculum")}
               </Typography>
-              <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
+              {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
@@ -272,7 +276,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {/* {form1Curriculum1?.value.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -290,7 +294,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                   placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>
@@ -359,7 +363,7 @@ const CurriculamLEU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("1.3 Curriculum Flexibility")}
               </Typography>
-              <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
+              {/* <HelpTooltip title="Sample evidence may be sought during verification for the claims made" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t("Curriculum flexibility is reflected through the following:")}
@@ -404,12 +408,12 @@ const CurriculamLEU = ({ setCountValue }) => {
                     "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum41.name}
                     value={form1Curriculum41.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
@@ -418,12 +422,12 @@ const CurriculamLEU = ({ setCountValue }) => {
                       "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
                     )}
                   </Typography>
-                  <Box>
+                  {/* <Box>
                     <GlobalTemplateDownload
                       questionId={"1.4.1"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -440,19 +444,19 @@ const CurriculamLEU = ({ setCountValue }) => {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
                     )}
                   </Typography>
-                  <Box>
+                  {/* <Box>
                     <GlobalTemplateDownload
                       questionId={"1.4.2"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
-                <FormControl>
+                {/* <FormControl>
                   <AutoFieldText
                     name={form1Curriculum43.name}
                     value={form1Curriculum43.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -483,7 +487,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -562,7 +566,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -631,12 +635,12 @@ const CurriculamLEU = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"1.7"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -645,12 +649,12 @@ const CurriculamLEU = ({ setCountValue }) => {
                     "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum7.name}
                     value={form1Curriculum7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -667,7 +671,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -744,7 +748,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -775,12 +779,12 @@ const CurriculamLEU = ({ setCountValue }) => {
                   }
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"1.8"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -789,12 +793,12 @@ const CurriculamLEU = ({ setCountValue }) => {
                     "Percentage of courses introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form1Curriculum8.name}
                     value={form1Curriculum8.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -811,7 +815,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -886,7 +890,7 @@ const CurriculamLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

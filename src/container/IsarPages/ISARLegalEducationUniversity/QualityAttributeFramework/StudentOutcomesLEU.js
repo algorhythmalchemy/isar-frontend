@@ -22,7 +22,7 @@ import { getStudentOutcomes } from "../ISARLegalEducationUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-const StudentOutcomesLEU = ({ setCountValue }) => {
+const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -71,7 +71,11 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(5);
+
+          onFormLoadComplete();
+
           // setFieldValue(
           //   "form8Student1",
           //   res?.studentEnrollment?.studentsEnrollmentPercentage
@@ -204,10 +208,10 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
-              <AutoFieldText
+              {/* <AutoFieldText
                 name={form8Student1.name}
                 value={form8Student1.value}
-              />
+              /> */}
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -240,7 +244,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -292,7 +296,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -308,12 +312,12 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -321,10 +325,10 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                 )}
               </Typography>
-              <AutoFieldText
+              {/* <AutoFieldText
                 name={form8Student2.name}
                 value={form8Student2.value}
-              />
+              /> */}
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
@@ -358,7 +362,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
               />
             </Box>
 
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>Supporting Document</Typography>
                 <HelpTooltip
@@ -411,7 +415,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   />
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>
@@ -434,10 +438,10 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                       "Percentage of graduates enrolled with State Bar Council during the last three years"
                     )}
                   </Typography>
-                  <AutoFieldText
+                  {/* <AutoFieldText
                     name={form8law1.name}
                     value={form8law1.value}
-                  />
+                  /> */}
                 </FormControl>
               </Grid>
               <Grid>
@@ -455,7 +459,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   label={t("Academic Year")}
                 />
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -498,7 +502,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -549,7 +553,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -592,14 +596,14 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.5 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -671,7 +675,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };
