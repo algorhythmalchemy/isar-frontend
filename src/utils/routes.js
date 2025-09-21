@@ -94,11 +94,12 @@ const routes = {
   ISAR_COLLEGE_QAF: "/isar/affiliatecollege/qaf",
   ISAR_COLLEGE_STUDENT_DETAILS: "/isar/affiliatecollege/studentdetails",
 
-  //ISAR - Legal Affility College
+  // ISAR - Legal Affility College
   ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE:
     "/isar/leagalaffiliatecollege/extendedprofile",
   ISAR_LEAGAL_COLLEGE_QAF: "/isar/leagalaffiliatecollege/qaf",
 
+  // ISAR - Teacher Affility College
   ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE:
     "/isar/teacheraffilityeducationcollege/extendedprofile",
   ISAR_TEACHER_COLLEGE_QAF: "/isar/teacheraffilityeducationcollege/qaf",
