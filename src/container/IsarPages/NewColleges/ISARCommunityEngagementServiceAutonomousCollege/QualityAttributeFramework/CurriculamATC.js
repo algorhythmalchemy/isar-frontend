@@ -247,6 +247,11 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.curriculumRevision?.revisedCoursesCount
           );
           setFieldValue(
+            "form1Curriculum81New",
+            res?.curriculumRevision?.revisedCoursesCount1
+          );
+
+          setFieldValue(
             "form1Curriculum84",
             res?.curriculumRevision?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
