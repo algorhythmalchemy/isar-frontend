@@ -86,7 +86,7 @@ const table2 = [
   },
 ];
 
-const InfrastructureLEU = ({ setCountValue }) => {
+const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -184,7 +184,11 @@ const InfrastructureLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(5);
+
+          onFormLoadComplete();
+
           // const essentials = res?.physicalInfrastructure?.facilities
           //   .filter((item) => item.facilityType === "ESSENTIAL")
           //   .map((item, idx) => {
@@ -428,10 +432,10 @@ const InfrastructureLEU = ({ setCountValue }) => {
                 "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years(INR in lakhs)"
               )}
             </Typography>
-            <AutoFieldText
+            {/* <AutoFieldText
               name={form3Infrastructure2.name}
               value={form3Infrastructure2.value}
-            />
+            /> */}
 
             <Typography sx={{ mt: 2 }}>
               {t(
@@ -470,7 +474,7 @@ const InfrastructureLEU = ({ setCountValue }) => {
               label={t("Financial Year")}
             />
 
-            <Grid container>
+            {/* <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -558,7 +562,7 @@ const InfrastructureLEU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-            </Grid>
+            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -626,12 +630,12 @@ const InfrastructureLEU = ({ setCountValue }) => {
                   3.4.2 Student-Computer ratio for the latest completed academic
                   year
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure41.name}
                     value={form3Infrastructure41.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid>
                 <Typography>
@@ -654,7 +658,7 @@ const InfrastructureLEU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -738,7 +742,7 @@ const InfrastructureLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>

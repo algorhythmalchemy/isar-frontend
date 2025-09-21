@@ -27,7 +27,7 @@ import { getExtendedCurricularEngagements } from "../ISARLegalEducationUniversit
 
 import { useAuth } from "@/context/AuthContext";
 
-const ExtendedCurricularLEU = ({ setCountValue }) => {
+const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -85,7 +85,11 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           console.log("res iss--> ", res);
+
           // setCountValue(6);
+
+          onFormLoadComplete();
+
           // setFieldValue(
           //   "form6Field7",
           //   res?.sportsParticipation?.percentageOfStudentParticipated
@@ -346,7 +350,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -418,7 +422,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -442,12 +446,12 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                   )}
                 />
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"6.5"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -456,12 +460,12 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
                     value={form6Field7.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -482,7 +486,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                   rowHeader={t("Number of students who participated")}
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -547,7 +551,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
