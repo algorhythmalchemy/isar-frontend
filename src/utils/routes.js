@@ -96,6 +96,32 @@ const routes = {
   ISAR_RS_UNIVERSITY_QAF: "/isar/researchuniversity/qaf",
   ISAR_RS_UNIVERSITY_STUDENT_DETAILS: "/isar/researchuniversity/studentdetails",
 
+  // ISAR - Community Engagement University
+  ISAR_CE_UNIVERSITY_DASHBOARD:
+    "/isar/communityengagementuniversity/isardashboard",
+  ISAR_CE_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/communityengagementuniversity/profileofuniversity",
+  ISAR_CE_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/communityengagementuniversity/executivesummary",
+  ISAR_CE_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/communityengagementuniversity/extendedprofile",
+  ISAR_CE_UNIVERSITY_QAF: "/isar/communityengagementuniversity/qaf",
+  ISAR_CE_UNIVERSITY_STUDENT_DETAILS:
+    "/isar/communityengagementuniversity/studentdetails",
+
+  // ISAR - Teaching Intensive University
+  ISAR_TEI_UNIVERSITY_DASHBOARD:
+    "/isar/teachingintensiveuniversity/isardashboard",
+  ISAR_TEI_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/teachingintensiveuniversity/profileofuniversity",
+  ISAR_TEI_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/teachingintensiveuniversity/executivesummary",
+  ISAR_TEI_UNIVERSITY_EXTENDED_PROFILE:
+    "/isar/teachingintensiveuniversity/extendedprofile",
+  ISAR_TEI_UNIVERSITY_QAF: "/isar/teachingintensiveuniversity/qaf",
+  ISAR_TEI_UNIVERSITY_STUDENT_DETAILS:
+    "/isar/teachingintensiveuniversity/studentdetails",
+
   // ISAR - Affiliate College
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
   ISAR_COLLEGE_PROFILE_OF_COLLEGE:

@@ -580,83 +580,42 @@ export default function FinancialResourcesForm({
                 />
               </Grid>
 
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.2.3 Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income "
+                  )}
+                </Typography>
+                <Typography variant="body2" gutterBottom>
+                  {t(
+                    "The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                  )}
+                </Typography>
+                {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(errorForm4Financial2.touched && errorForm4Financial2.error)}
+                >
+                  <InputTextField
+                    name={form4Financial2.name}
+                    value={form4Financial2.value}
+                    label=""
                   />
-                </Box>
+                  {errorForm4Financial2.touched && errorForm4Financial2.error && (
+                    <FormHelperText>{errorForm4Financial2.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+              </Grid>
 
-                {form4Financial22Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form4Financial22Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial22Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
-                    />
-
-                    {form4Financial22Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form4Financial22Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form4Financial22Doc.value.length - 1 &&
-                      form4Financial22Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form4Financial22Doc", "4.2.2")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial24.name}
+                  value={form4Financial24.value}
+                  option={[
+                    "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
+                  ]}
+                  label="Financial Year"
+                />
+              </Grid>
             </Grid>
           </CardContent>
         </Card>

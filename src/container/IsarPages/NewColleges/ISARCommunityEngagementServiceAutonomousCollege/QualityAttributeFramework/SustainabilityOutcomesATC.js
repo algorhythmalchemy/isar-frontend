@@ -41,7 +41,6 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
-  form10Field12New;
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []

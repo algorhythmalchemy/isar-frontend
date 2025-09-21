@@ -235,7 +235,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                      "Involvement of local Industry/Professional local bodies in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -275,7 +275,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                      "Involvement of local Cultural/Professional organizations in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -630,6 +630,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
+                    t("Vocational training"),
                     t("Any other, please specify"),
                   ]}
                   QuestionId="6.6.1"

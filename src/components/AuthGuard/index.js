@@ -188,7 +188,7 @@ export default function AuthGuard({ children }) {
             "teacher education": "/isar/teacheraffilityeducationcollege",
             "health science": "/isar/healthsciencecolleges",
             "teaching intensive": "/isar/teachingintensiveaffilitycollege",
-            "community engagement and Service":
+            "community engagement and service":
               "/isar/communityengagementaftcollege",
           };
 
@@ -196,7 +196,7 @@ export default function AuthGuard({ children }) {
             general: "/isar/autonomouscollege",
             "legal education": "/isar/leagalaffiliatecollege",
             "teaching intensive": "/isar/teachingintensiveautonomouscollege",
-            "community engagement and Service":
+            "community engagement and service":
               "/isar/communityengagementaucollege",
           };
 

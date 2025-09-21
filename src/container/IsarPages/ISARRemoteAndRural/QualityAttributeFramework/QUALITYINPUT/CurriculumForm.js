@@ -335,9 +335,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                     options={[
                       t("Students"),
                       t("Teachers"),
-                      t("Employers / Industry"),
+                      t("Employers / local Industry"),
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
+                      t("Representatives from Local bodies")
                     ]}
                   />
                 </FormControl>

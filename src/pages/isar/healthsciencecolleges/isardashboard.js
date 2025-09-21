@@ -18,8 +18,6 @@ export default function ISARDashboardAffiliateCollege() {
         <meta
           property="og:description"
           content="NAAC ISAR Dashboard Affiliate College"
-          Affiliate
-          College
         />
       </Head>
       <ISARDashboardAFC />

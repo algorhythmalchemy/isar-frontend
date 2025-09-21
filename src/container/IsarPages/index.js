@@ -33,7 +33,7 @@ function IsarPages() {
             router.push(`${routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE}`);
           } else if (
             res?.instituteDiscipline?.toLowerCase() ===
-            "Community engagement and service"
+            "community engagement and service"
           ) {
             router.push(`${routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE}`);
           } else if (
@@ -51,7 +51,7 @@ function IsarPages() {
             router.push(`${routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE}`);
           } else if (
             res?.instituteDiscipline?.toLowerCase() ===
-            "Community engagement and service"
+            "community engagement and service"
           ) {
             router.push(`${routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE}`);
           } else if (
