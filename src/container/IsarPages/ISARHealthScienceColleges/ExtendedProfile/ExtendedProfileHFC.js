@@ -18,13 +18,14 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
-  initalValuesEPHSC,
+  initalValuesEPHFC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
+  validationSchemaEPHFC,
   validationSchemaEPHSC,
 } from "./dataHSC";
 import {
@@ -45,8 +46,8 @@ const ExtendedProfileAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPHSC,
-    validationSchema: validationSchemaEPHSC,
+    initialValues: initalValuesEPHFC,
+    validationSchema: validationSchemaEPHFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -114,7 +115,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_HSC_COLLEGE_QAF);
         }
       })
       .catch((err) => {

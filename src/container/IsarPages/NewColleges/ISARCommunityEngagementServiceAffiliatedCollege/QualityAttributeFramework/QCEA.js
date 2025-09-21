@@ -1989,7 +1989,7 @@ const QCEA = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}

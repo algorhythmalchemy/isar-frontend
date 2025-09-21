@@ -114,7 +114,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_CESAF_COLLEGE_QAF);
         }
       })
       .catch((err) => {
