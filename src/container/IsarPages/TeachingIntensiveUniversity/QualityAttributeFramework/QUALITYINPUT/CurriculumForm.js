@@ -37,6 +37,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
+
+  const [form1Curriculum1_1_2, errorForm1Curriculum1_1_2] = useField(
+    "form1Curriculum1_1_2"
+  );
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
@@ -252,7 +256,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -268,6 +272,28 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
+            </FormControl>
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "1.1.2 Does the Curriculum framework have provisionfor Assessment mapping with learning outcomes?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1_1_2.name}
+                value={form1Curriculum1_1_2.value}
+              />
+              {errorForm1Curriculum1_1_2.touched &&
+                errorForm1Curriculum1_1_2.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum1_1_2.error}
+                  </FormHelperText>
+                )}
             </FormControl>
             {/* {form1Curriculum1?.value.toString() == "true" && (
               <Box>
@@ -332,10 +358,9 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                     options={[
                       t("Students"),
                       t("Teachers"),
-                      t("Employers / local Industry"),
+                      t("Employers / Industry"),
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
-                      t("Representatives from Local bodies")
                     ]}
                   />
                 </FormControl>

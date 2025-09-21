@@ -11,7 +11,7 @@ import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
 import routes from "@/utils/routes";
 
-function QAFU() {
+function QMultidisciplinaryUniversity() {
   const { t } = useTranslation();
   const router = useRouter();
   return (
@@ -45,4 +45,4 @@ function QAFU() {
   );
 }
 
-export default QAFU;
+export default QMultidisciplinaryUniversity;

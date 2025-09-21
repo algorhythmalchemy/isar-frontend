@@ -3,7 +3,6 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
-import QAFCEU from "@/container/IsarPages/CommunityEngagementUniversity/QualityAttributeFramework";
 
 export default function Test() {
   return (
@@ -15,7 +14,6 @@ export default function Test() {
         <meta property="og:description" content="NAAC Test" />
       </Head>
       {/* Start Code From Here */}
-      <QAFCEU />
     </Box>
   );
 }

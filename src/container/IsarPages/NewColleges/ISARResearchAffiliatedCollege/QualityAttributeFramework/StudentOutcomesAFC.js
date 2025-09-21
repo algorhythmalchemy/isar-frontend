@@ -63,6 +63,8 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form8Student16Doc, errorForm8Student16Doc] =
     useField("form8Student16Doc");
 
+  const [form8PhdStudents, errorForm8PhdStudents] = useField("form8PhdStudents");
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -280,6 +282,21 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 value={form8Student3.value}
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
+                ]}
+              />
+            </Box>
+            {/* Year‑wise sanctioned seats */}
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.4 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8PhdStudents.name}
+                value={form8PhdStudents.value}
+                option={[
+                  "Number of Ph.D students admitted",
                 ]}
               />
             </Box>
