@@ -279,7 +279,30 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {String(form1Curriculum11.value) === "true" && (
+
+            <Typography gutterBottom>
+              {t(
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum11.touched && errorForm1Curriculum11.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum11.name}
+                value={form1Curriculum11.value}
+              />
+              {errorForm1Curriculum11.touched &&
+                errorForm1Curriculum11.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum11.error}
+                  </FormHelperText>
+                )}
+            </FormControl>
+            {/* {String(form1Curriculum11.value) === "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -301,7 +324,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>
@@ -330,8 +353,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               )}
             >
               <YesNoField
-                name={form1Curriculum12.name}
-                value={form1Curriculum12.value}
+                name={form1Curriculum1New1.name}
+                value={form1Curriculum1New1.value}
               />
               {errorForm1Curriculum12.touched &&
                 errorForm1Curriculum12.error && (
@@ -340,29 +363,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {String(form1Curriculum12.value) === "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Relevant pages of the curriculum/evaluation manual highlighting the provisions of mapping with learning outcomes"
-                    )}
-                  />
-                </Box>
-                <SupportingDocument
-                  QuestionId={"1.1.2"}
-                  namePurpose={`${form1Curriculum12Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum12Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum12Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
           </CardContent>
         </Card>
       </Grid>
