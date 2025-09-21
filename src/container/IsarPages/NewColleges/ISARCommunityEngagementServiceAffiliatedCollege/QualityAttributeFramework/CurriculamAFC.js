@@ -25,6 +25,7 @@ import { getCurriculum } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 
 const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -79,7 +80,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getAllDataFormNew(InstId, 1)
       .then((res) => {
         if (res) {
           setCountValue(3);
@@ -90,6 +91,16 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
             "form1CurriculumAcademic",
             res?.academicEnrichment?.nonCreditCoursesCount
           );
+
+          setFieldValue(
+            "form1CurriculumAcademicNew1",
+            res?.academicEnrichment?.nonCreditCoursesCount1
+          );
+          setFieldValue(
+            "form1CurriculumAcademicNew2",
+            res?.academicEnrichment?.isTrue
+          );
+
           setFieldValue(
             "form1CurriculumAcademicDoc",
             res?.academicEnrichment?.supportingDocuments
